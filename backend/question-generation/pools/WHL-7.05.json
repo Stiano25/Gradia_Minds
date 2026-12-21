@@ -68,6 +68,12 @@
         {
           "label": null,
           "prompt": "Write the next term of 2, 8, 14, 20, ...",
+          "why": {
+            "WHL-7.05/s1": "You subtracted the neighbours: 8 − 2 = 6.",
+            "WHL-7.05/s2": "You checked the next pair too: 14 − 8 = 6, the same gap.",
+            "WHL-7.05/s3": "You said the rule in words: add 6.",
+            "WHL-7.05/s4": "You used the rule once more: 20 + 6 = 26."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -144,6 +150,12 @@
         {
           "label": null,
           "prompt": "Write the next two terms of 10, 13, 16, 19, ...",
+          "why": {
+            "WHL-7.05/s1": "You subtracted the neighbours: 13 − 10 = 3.",
+            "WHL-7.05/s2": "You checked the next pair too: 16 − 13 = 3, the same gap.",
+            "WHL-7.05/s3": "You said the rule in words: add 3.",
+            "WHL-7.05/s4": "You used the rule twice: 19 + 3 = 22, then 22 + 3 = 25."
+          },
           "answer": {
             "value": {
               "t": "list",
@@ -268,6 +280,12 @@
         {
           "label": null,
           "prompt": "Grace saves KSh 120 in week 1, KSh 140 in week 2 and KSh 160 in week 3, and keeps the same pattern. How much does she save in week 4? (Leave out the units when you type.)",
+          "why": {
+            "WHL-7.05/s1": "You subtracted the neighbours: 140 − 120 = 20.",
+            "WHL-7.05/s2": "You checked the next pair too: 160 − 140 = 20, the same gap.",
+            "WHL-7.05/s3": "You said the rule in words: add 20.",
+            "WHL-7.05/s4": "You used the rule once more: 160 + 20 = 180."
+          },
           "unit": {
             "want": "KSh",
             "choices": [
@@ -353,6 +371,11 @@
         {
           "label": null,
           "prompt": "Each term of 2, 5, 8, 11, ... is found by adding the same number to the term before it. State the number that is added.",
+          "why": {
+            "WHL-7.05/s1": "You subtracted the neighbours: 5 − 2 = 3.",
+            "WHL-7.05/s2": "You checked the next pair too: 8 − 5 = 3, the same gap.",
+            "WHL-7.05/s3": "You said the rule in words: add 3."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -429,6 +452,12 @@
         {
           "label": null,
           "prompt": "Find the next term of 68, 62, 56, 50, ...",
+          "why": {
+            "WHL-7.05/s1": "You subtracted the neighbours: 68 − 62 = 6.",
+            "WHL-7.05/s2": "You checked the next pair too: 62 − 56 = 6, the same gap.",
+            "WHL-7.05/s3": "You said the rule in words: subtract 6.",
+            "WHL-7.05/s4": "You used the rule once more: 50 − 6 = 44."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -505,6 +534,12 @@
         {
           "label": null,
           "prompt": "Find the missing term in 15, 22, __, 36, 43",
+          "why": {
+            "WHL-7.05/s1": "You subtracted the neighbours: 22 − 15 = 7.",
+            "WHL-7.05/s2": "You checked the far pair too: 43 − 36 = 7, the same gap.",
+            "WHL-7.05/s3": "You said the rule in words: add 7.",
+            "WHL-7.05/s4": "You used the rule from 22: 22 + 7 = 29."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -582,6 +617,12 @@
         {
           "label": null,
           "prompt": "The sequence 14, 18, 22, 26, ... goes on in the same way. Find the 8th term.",
+          "why": {
+            "WHL-7.05/s1": "You subtracted the neighbours: 18 − 14 = 4.",
+            "WHL-7.05/s2": "You checked the next pair too: 22 − 18 = 4, the same gap.",
+            "WHL-7.05/s3": "You said the rule in words: add 4.",
+            "WHL-7.05/s4": "You used the rule 7 times from the first term 14: 14 + 28 = 42."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -659,6 +700,12 @@
         {
           "label": null,
           "prompt": "A rover travels 13 km on day 1, 17 km on day 2 and 21 km on day 3. It keeps the same pattern. How many kilometres does it travel on day 8? (Leave out the units when you type.)",
+          "why": {
+            "WHL-7.05/s1": "You subtracted the neighbours: 17 − 13 = 4.",
+            "WHL-7.05/s2": "You checked the next pair too: 21 − 17 = 4, the same gap.",
+            "WHL-7.05/s3": "You said the rule in words: add 4.",
+            "WHL-7.05/s4": "You used the rule 7 times from the first term 13: 13 + 28 = 41."
+          },
           "unit": {
             "want": "km",
             "choices": [
@@ -744,6 +791,12 @@
         {
           "label": null,
           "prompt": "Find the next term of 3, 9, 27, 81, ...",
+          "why": {
+            "WHL-7.05/s1": "You subtracted the neighbours: the gaps are 6, 18 and 54, not the same.",
+            "WHL-7.05/s2": "You divided instead: 9 ÷ 3 = 3, and every pair gives 3.",
+            "WHL-7.05/s3": "You said the rule in words: multiply by 3.",
+            "WHL-7.05/s4": "You used the rule once more: 81 × 3 = 243."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -822,6 +875,12 @@
           "label": "(a)",
           "prompt": "Write the next two terms.",
           "marks": 2,
+          "why": {
+            "WHL-7.05/s1": "You subtracted the neighbours: 12 − 6 = 6.",
+            "WHL-7.05/s2": "You checked the next pair too: 18 − 12 = 6, the same gap.",
+            "WHL-7.05/s3": "You said the rule in words: add 6.",
+            "WHL-7.05/s4": "You used the rule twice: 24 + 6 = 30, then 30 + 6 = 36."
+          },
           "answer": {
             "value": {
               "t": "list",
@@ -931,6 +990,12 @@
           "label": "(b)",
           "prompt": "Hence find the 10th term.",
           "marks": 2,
+          "why": {
+            "WHL-7.05/s1": "You subtracted the neighbours: 12 − 6 = 6.",
+            "WHL-7.05/s2": "You checked the next pair too: 18 − 12 = 6, the same gap.",
+            "WHL-7.05/s3": "You said the rule in words: add 6.",
+            "WHL-7.05/s4": "You used the rule 9 times from the first term 6: 6 + 54 = 60."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -992,6 +1057,12 @@
           "label": "(c)",
           "prompt": "Hence find which term of the sequence is 102.",
           "marks": 2,
+          "why": {
+            "WHL-7.05/s1": "You subtracted the neighbours: 12 − 6 = 6.",
+            "WHL-7.05/s2": "You checked the next pair too: 18 − 12 = 6, the same gap.",
+            "WHL-7.05/s3": "You said the rule in words: add 6.",
+            "WHL-7.05/s4": "You counted 16 steps of 6 from 6 to reach 102, so it is term 17."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1058,6 +1129,12 @@
           "label": "(a)",
           "prompt": "How many seats are in row 4?",
           "marks": 1,
+          "why": {
+            "WHL-7.05/s1": "You subtracted the neighbours: 23 − 19 = 4.",
+            "WHL-7.05/s2": "You checked the next pair too: 27 − 23 = 4, the same gap.",
+            "WHL-7.05/s3": "You said the rule in words: add 4.",
+            "WHL-7.05/s4": "You used the rule once more: 27 + 4 = 31."
+          },
           "unit": {
             "want": "seats",
             "choices": [
@@ -1128,6 +1205,12 @@
           "label": "(b)",
           "prompt": "Hence find how many seats are in row 12.",
           "marks": 2,
+          "why": {
+            "WHL-7.05/s1": "You subtracted the neighbours: 23 − 19 = 4.",
+            "WHL-7.05/s2": "You checked the next pair too: 27 − 23 = 4, the same gap.",
+            "WHL-7.05/s3": "You said the rule in words: add 4.",
+            "WHL-7.05/s4": "You used the rule 11 times from the first term 19: 19 + 44 = 63."
+          },
           "unit": {
             "want": "seats",
             "choices": [
@@ -1198,6 +1281,12 @@
           "label": "(c)",
           "prompt": "The back row has 75 seats. Which row is the back row?",
           "marks": 2,
+          "why": {
+            "WHL-7.05/s1": "You subtracted the neighbours: 23 − 19 = 4.",
+            "WHL-7.05/s2": "You checked the next pair too: 27 − 23 = 4, the same gap.",
+            "WHL-7.05/s3": "You said the rule in words: add 4.",
+            "WHL-7.05/s4": "You counted 14 steps of 4 from 19 to reach 75, so it is term 15."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1277,6 +1366,12 @@
           "label": "(a)",
           "prompt": "What is the number of the 6th house?",
           "marks": 2,
+          "why": {
+            "WHL-7.05/s1": "You subtracted the neighbours: 11 − 7 = 4.",
+            "WHL-7.05/s2": "You checked the next pair too: 15 − 11 = 4, the same gap.",
+            "WHL-7.05/s3": "You said the rule in words: add 4.",
+            "WHL-7.05/s4": "You used the rule 5 times from the first term 7: 7 + 20 = 27."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1338,6 +1433,12 @@
           "label": "(b)",
           "prompt": "Hence find the number of the 24th house.",
           "marks": 2,
+          "why": {
+            "WHL-7.05/s1": "You subtracted the neighbours: 11 − 7 = 4.",
+            "WHL-7.05/s2": "You checked the next pair too: 15 − 11 = 4, the same gap.",
+            "WHL-7.05/s3": "You said the rule in words: add 4.",
+            "WHL-7.05/s4": "You used the rule 23 times from the first term 7: 7 + 92 = 99."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1417,6 +1518,12 @@
           "label": "(a)",
           "prompt": "Write the next two readings. (Leave out the % sign when you type.)",
           "marks": 2,
+          "why": {
+            "WHL-7.05/s1": "You subtracted the neighbours: 97 − 89 = 8.",
+            "WHL-7.05/s2": "You checked the next pair too: 89 − 81 = 8, the same gap.",
+            "WHL-7.05/s3": "You said the rule in words: subtract 8.",
+            "WHL-7.05/s4": "You used the rule twice: 73 − 8 = 65, then 65 − 8 = 57."
+          },
           "answer": {
             "value": {
               "t": "list",
@@ -1526,6 +1633,12 @@
           "label": "(b)",
           "prompt": "Hence find the reading at the end of hour 8. (Leave out the % sign when you type.)",
           "marks": 2,
+          "why": {
+            "WHL-7.05/s1": "You subtracted the neighbours: 97 − 89 = 8.",
+            "WHL-7.05/s2": "You checked the next pair too: 89 − 81 = 8, the same gap.",
+            "WHL-7.05/s3": "You said the rule in words: subtract 8.",
+            "WHL-7.05/s4": "You used the rule 7 times from the first term 97: 97 − 56 = 41."
+          },
           "unit": {
             "want": "%",
             "choices": [

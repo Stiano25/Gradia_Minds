@@ -1,0 +1,93 @@
+{
+  "nodeId": "DEC-7.05",
+  "items": [
+    {
+      "item": 1,
+      "prompt": "Work out 8 ÷ 0.4. Type the number.",
+      "rightAnswer": "20",
+      "wrong": [
+        {
+          "answer": "2",
+          "mistakeId": "DEC-7.05/m1",
+          "failingStep": "s2",
+          "line": "2 is smaller than 8. Dividing by 0.4 makes the answer bigger."
+        },
+        {
+          "answer": "0.2",
+          "mistakeId": "DEC-7.05/m3",
+          "failingStep": "s2",
+          "line": "0.2 is smaller than 8. Moving both points right gives 80 ÷ 4."
+        },
+        {
+          "answer": "3.2",
+          "mistakeId": "DEC-7.05/m4",
+          "failingStep": "s1",
+          "line": "8 × 0.4 multiplies the two numbers. Dividing asks how many 0.4s fit in 8."
+        }
+      ],
+      "fallback": "Count the places in 0.4, move both points right, then divide."
+    },
+    {
+      "item": 2,
+      "prompt": "Work out 0.9 ÷ 0.03. Type the number.",
+      "rightAnswer": "30",
+      "wrong": [
+        {
+          "answer": "0.3",
+          "mistakeId": "DEC-7.05/m1",
+          "failingStep": "s2",
+          "line": "0.3 is smaller than 0.9. Dividing by 0.03 makes the answer bigger."
+        },
+        {
+          "answer": "3",
+          "mistakeId": "DEC-7.05/m2",
+          "failingStep": "s2",
+          "line": "3 is smaller than 0.9, and 0.03 is far smaller. Both move two places."
+        },
+        {
+          "answer": "0.03",
+          "mistakeId": "DEC-7.05/m3",
+          "failingStep": "s2",
+          "line": "0.03 is smaller than 0.9. Both points move right, not left."
+        },
+        {
+          "answer": "0.027",
+          "mistakeId": "DEC-7.05/m4",
+          "failingStep": "s1",
+          "line": "0.027 is smaller than 0.9. 0.03 is tiny, so many of them fit."
+        }
+      ],
+      "fallback": "0.03 has two decimal places. Move both points two places right, then divide."
+    },
+    {
+      "item": 3,
+      "prompt": "Work out 1.5 ÷ 0.6. Type the decimal.",
+      "rightAnswer": "2.5",
+      "wrong": [
+        {
+          "answer": "0.25",
+          "mistakeId": "DEC-7.05/m1",
+          "failingStep": "s2",
+          "line": "0.25 is smaller than 1.5. Dividing by 0.6 makes the answer bigger."
+        },
+        {
+          "answer": "0.025",
+          "mistakeId": "DEC-7.05/m3",
+          "failingStep": "s2",
+          "line": "0.025 is far smaller than 1.5. Both points move right, not left."
+        },
+        {
+          "answer": "0.9",
+          "mistakeId": "DEC-7.05/m4",
+          "failingStep": "s1",
+          "line": "0.9 is 1.5 × 0.6, and this question divides. 0.6 is under 1, so many fit."
+        }
+      ],
+      "fallback": "0.6 has one decimal place. Move both points one place right, then divide."
+    }
+  ],
+  "problems": [
+    "DEC-7.05 item 1: DEC-7.05/m1 (point moved in 0.4 only, 8 ÷ 4) and DEC-7.05/m2 (point moved in 0.4 but not in 8) both give 2 for 8 ÷ 0.4, so 2 is listed once, under m1.",
+    "DEC-7.05 items 1 and 3: with a one-place divisor (0.4, 0.6) mistake DEC-7.05/m2 behaves exactly like DEC-7.05/m1, so m2 is only listed on item 2 (0.03, two places), where it gives 9 ÷ 3 = 3."
+  ]
+}

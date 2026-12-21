@@ -778,7 +778,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You knew −2 was greater, because it is further right on the line."
+          "INT-8.02/s1": "You drew the line with 0 and the numbers to its left: −7 and −2.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and none on the right.",
+          "INT-8.02/s3": "You knew −2 was greater, because it is further right on the line.",
+          "INT-8.02/s4": "The question asked for one number, the greater, so you wrote −2."
         },
         "templateId": "INT-8.02/t-easy-greater",
         "numbers": [
@@ -819,8 +822,10 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −1 to 3 with 0 in the middle.",
           "INT-8.02/s2": "You started at 3 and counted 4 steps.",
-          "INT-8.02/s3": "You moved left, so the number got smaller: −1."
+          "INT-8.02/s3": "You moved left, so the number got smaller: −1.",
+          "INT-8.02/s4": "You wrote the one number the question asked for: −1."
         },
         "templateId": "INT-8.02/t-easy-left",
         "numbers": [
@@ -861,7 +866,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You picked −8, the number furthest left on the line."
+          "INT-8.02/s1": "You drew the line from −8 to 2 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 1 number right of 0, with 0 in the middle.",
+          "INT-8.02/s3": "You picked −8, the number furthest left on the line.",
+          "INT-8.02/s4": "The question asked for one number, the smallest, so you wrote −8."
         },
         "templateId": "INT-8.02/t-easy-smallest",
         "numbers": [
@@ -912,8 +920,10 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −1 to 1 with 0 in the middle.",
           "INT-8.02/s2": "You started at 1 and counted 2 steps.",
-          "INT-8.02/s3": "You moved left, so the number got smaller: −1."
+          "INT-8.02/s3": "You moved left, so the number got smaller: −1.",
+          "INT-8.02/s4": "You wrote the one number the question asked for: −1."
         },
         "templateId": "INT-8.02/t-easy-left",
         "numbers": [
@@ -954,8 +964,10 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −1 to 2 with 0 in the middle.",
           "INT-8.02/s2": "You started at 2 and counted 3 steps.",
-          "INT-8.02/s3": "You moved left, so the number got smaller: −1."
+          "INT-8.02/s3": "You moved left, so the number got smaller: −1.",
+          "INT-8.02/s4": "You wrote the one number the question asked for: −1."
         },
         "templateId": "INT-8.02/t-easy-left",
         "numbers": [
@@ -996,7 +1008,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You picked −4, the number furthest left on the line."
+          "INT-8.02/s1": "You drew the line from −4 to 7 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 2 numbers right of 0.",
+          "INT-8.02/s3": "You picked −4, the number furthest left on the line.",
+          "INT-8.02/s4": "The question asked for one number, the smallest, so you wrote −4."
         },
         "templateId": "INT-8.02/t-easy-smallest",
         "numbers": [
@@ -1257,6 +1272,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −2 to 6 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 1 number right of 0.",
           "INT-8.02/s3": "You knew −2 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −2 first and 6 last, the way the question asked."
         },
@@ -1300,8 +1317,10 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −4 to 3 with 0 in the middle.",
           "INT-8.02/s2": "You started at 3 and counted 7 steps.",
-          "INT-8.02/s3": "You moved left, so the number got smaller: −4."
+          "INT-8.02/s3": "You moved left, so the number got smaller: −4.",
+          "INT-8.02/s4": "You wrote the one number the question asked for: −4."
         },
         "templateId": "INT-8.02/t-easy-left",
         "numbers": [
@@ -1342,7 +1361,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You picked −4, the number furthest left on the line."
+          "INT-8.02/s1": "You drew the line from −4 to 8 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 2 numbers right of 0.",
+          "INT-8.02/s3": "You picked −4, the number furthest left on the line.",
+          "INT-8.02/s4": "The question asked for one number, the smallest, so you wrote −4."
         },
         "templateId": "INT-8.02/t-easy-smallest",
         "numbers": [
@@ -1603,6 +1625,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −6 to 5 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 1 number right of 0.",
           "INT-8.02/s3": "You knew −6 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −6 first and 5 last, the way the question asked."
         },
@@ -1654,7 +1678,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You picked −4, the number furthest left on the line."
+          "INT-8.02/s1": "You drew the line from −4 to 9 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 2 numbers right of 0.",
+          "INT-8.02/s3": "You picked −4, the number furthest left on the line.",
+          "INT-8.02/s4": "The question asked for one number, the smallest, so you wrote −4."
         },
         "templateId": "INT-8.02/t-easy-smallest",
         "numbers": [
@@ -1705,8 +1732,10 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −2 to 1 with 0 in the middle.",
           "INT-8.02/s2": "You started at 1 and counted 3 steps.",
-          "INT-8.02/s3": "You moved left, so the number got smaller: −2."
+          "INT-8.02/s3": "You moved left, so the number got smaller: −2.",
+          "INT-8.02/s4": "You wrote the one number the question asked for: −2."
         },
         "templateId": "INT-8.02/t-easy-left",
         "numbers": [
@@ -1957,6 +1986,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −5 to 2 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 1 number right of 0.",
           "INT-8.02/s3": "You knew −5 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −5 first and 2 last, the way the question asked."
         },
@@ -2008,7 +2039,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You picked −4, the number furthest left on the line."
+          "INT-8.02/s1": "You drew the line from −4 to 4 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 1 number right of 0, with 0 in the middle.",
+          "INT-8.02/s3": "You picked −4, the number furthest left on the line.",
+          "INT-8.02/s4": "The question asked for one number, the smallest, so you wrote −4."
         },
         "templateId": "INT-8.02/t-easy-smallest",
         "numbers": [
@@ -2059,7 +2093,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You picked −9, the number furthest left on the line."
+          "INT-8.02/s1": "You drew the line from −9 to 1 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 3 numbers left of 0 and 1 number right of 0.",
+          "INT-8.02/s3": "You picked −9, the number furthest left on the line.",
+          "INT-8.02/s4": "The question asked for one number, the smallest, so you wrote −9."
         },
         "templateId": "INT-8.02/t-easy-smallest",
         "numbers": [
@@ -2110,8 +2147,10 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −4 to 4 with 0 in the middle.",
           "INT-8.02/s2": "You started at 4 and counted 8 steps.",
-          "INT-8.02/s3": "You moved left, so the number got smaller: −4."
+          "INT-8.02/s3": "You moved left, so the number got smaller: −4.",
+          "INT-8.02/s4": "You wrote the one number the question asked for: −4."
         },
         "templateId": "INT-8.02/t-easy-left",
         "numbers": [
@@ -2152,7 +2191,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You knew −2 was greater, because it is further right on the line."
+          "INT-8.02/s1": "You drew the line with 0 and the numbers to its left: −8 and −2.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and none on the right.",
+          "INT-8.02/s3": "You knew −2 was greater, because it is further right on the line.",
+          "INT-8.02/s4": "The question asked for one number, the greater, so you wrote −2."
         },
         "templateId": "INT-8.02/t-easy-greater",
         "numbers": [
@@ -2193,7 +2235,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You knew −2 was greater, because it is further right on the line."
+          "INT-8.02/s1": "You drew the line with 0 and the numbers to its left: −9 and −2.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and none on the right.",
+          "INT-8.02/s3": "You knew −2 was greater, because it is further right on the line.",
+          "INT-8.02/s4": "The question asked for one number, the greater, so you wrote −2."
         },
         "templateId": "INT-8.02/t-easy-greater",
         "numbers": [
@@ -2234,7 +2279,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You picked −8, the number furthest left on the line."
+          "INT-8.02/s1": "You drew the line from −8 to 9 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 3 numbers left of 0 and 1 number right of 0.",
+          "INT-8.02/s3": "You picked −8, the number furthest left on the line.",
+          "INT-8.02/s4": "The question asked for one number, the smallest, so you wrote −8."
         },
         "templateId": "INT-8.02/t-easy-smallest",
         "numbers": [
@@ -2285,7 +2333,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You knew −1 was greater, because it is further right on the line."
+          "INT-8.02/s1": "You drew the line with 0 and the numbers to its left: −3 and −1.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and none on the right.",
+          "INT-8.02/s3": "You knew −1 was greater, because it is further right on the line.",
+          "INT-8.02/s4": "The question asked for one number, the greater, so you wrote −1."
         },
         "templateId": "INT-8.02/t-easy-greater",
         "numbers": [
@@ -2326,7 +2377,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You knew −2 was greater, because it is further right on the line."
+          "INT-8.02/s1": "You drew the line with 0 and the numbers to its left: −3 and −2.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and none on the right.",
+          "INT-8.02/s3": "You knew −2 was greater, because it is further right on the line.",
+          "INT-8.02/s4": "The question asked for one number, the greater, so you wrote −2."
         },
         "templateId": "INT-8.02/t-easy-greater",
         "numbers": [
@@ -2367,8 +2421,10 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −2 to 2 with 0 in the middle.",
           "INT-8.02/s2": "You started at 2 and counted 4 steps.",
-          "INT-8.02/s3": "You moved left, so the number got smaller: −2."
+          "INT-8.02/s3": "You moved left, so the number got smaller: −2.",
+          "INT-8.02/s4": "You wrote the one number the question asked for: −2."
         },
         "templateId": "INT-8.02/t-easy-left",
         "numbers": [
@@ -2619,6 +2675,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −6 to 3 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 1 number right of 0.",
           "INT-8.02/s3": "You knew −6 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −6 first and 3 last, the way the question asked."
         },
@@ -2662,8 +2720,10 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −3 to 2 with 0 in the middle.",
           "INT-8.02/s2": "You started at 2 and counted 5 steps.",
-          "INT-8.02/s3": "You moved left, so the number got smaller: −3."
+          "INT-8.02/s3": "You moved left, so the number got smaller: −3.",
+          "INT-8.02/s4": "You wrote the one number the question asked for: −3."
         },
         "templateId": "INT-8.02/t-easy-left",
         "numbers": [
@@ -2704,7 +2764,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You picked −2, the number furthest left on the line."
+          "INT-8.02/s1": "You drew the line from −2 to 6 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 2 numbers right of 0.",
+          "INT-8.02/s3": "You picked −2, the number furthest left on the line.",
+          "INT-8.02/s4": "The question asked for one number, the smallest, so you wrote −2."
         },
         "templateId": "INT-8.02/t-easy-smallest",
         "numbers": [
@@ -2755,7 +2818,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You knew −3 was greater, because it is further right on the line."
+          "INT-8.02/s1": "You drew the line with 0 and the numbers to its left: −6 and −3.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and none on the right.",
+          "INT-8.02/s3": "You knew −3 was greater, because it is further right on the line.",
+          "INT-8.02/s4": "The question asked for one number, the greater, so you wrote −3."
         },
         "templateId": "INT-8.02/t-easy-greater",
         "numbers": [
@@ -3006,6 +3072,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −6 to 1 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 1 number right of 0.",
           "INT-8.02/s3": "You knew −6 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −6 first and 1 last, the way the question asked."
         },
@@ -3057,8 +3125,10 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −5 to 3 with 0 in the middle.",
           "INT-8.02/s2": "You started at 3 and counted 8 steps.",
-          "INT-8.02/s3": "You moved left, so the number got smaller: −5."
+          "INT-8.02/s3": "You moved left, so the number got smaller: −5.",
+          "INT-8.02/s4": "You wrote the one number the question asked for: −5."
         },
         "templateId": "INT-8.02/t-easy-left",
         "numbers": [
@@ -3309,6 +3379,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −6 to 2 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 1 number right of 0.",
           "INT-8.02/s3": "You knew −6 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −6 first and 2 last, the way the question asked."
         },
@@ -3352,7 +3424,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You knew −4 was greater, because it is further right on the line."
+          "INT-8.02/s1": "You drew the line with 0 and the numbers to its left: −9 and −4.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and none on the right.",
+          "INT-8.02/s3": "You knew −4 was greater, because it is further right on the line.",
+          "INT-8.02/s4": "The question asked for one number, the greater, so you wrote −4."
         },
         "templateId": "INT-8.02/t-easy-greater",
         "numbers": [
@@ -3393,8 +3468,10 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −5 to 1 with 0 in the middle.",
           "INT-8.02/s2": "You started at 1 and counted 6 steps.",
-          "INT-8.02/s3": "You moved left, so the number got smaller: −5."
+          "INT-8.02/s3": "You moved left, so the number got smaller: −5.",
+          "INT-8.02/s4": "You wrote the one number the question asked for: −5."
         },
         "templateId": "INT-8.02/t-easy-left",
         "numbers": [
@@ -3645,6 +3722,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −4 to 5 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 1 number right of 0.",
           "INT-8.02/s3": "You knew −4 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −4 first and 5 last, the way the question asked."
         },
@@ -3898,6 +3977,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −6 to 5 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 1 number right of 0.",
           "INT-8.02/s3": "You knew −6 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −6 first and 5 last, the way the question asked."
         },
@@ -3949,7 +4030,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You knew −6 was greater, because it is further right on the line."
+          "INT-8.02/s1": "You drew the line with 0 and the numbers to its left: −8 and −6.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and none on the right.",
+          "INT-8.02/s3": "You knew −6 was greater, because it is further right on the line.",
+          "INT-8.02/s4": "The question asked for one number, the greater, so you wrote −6."
         },
         "templateId": "INT-8.02/t-easy-greater",
         "numbers": [
@@ -3990,7 +4074,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You knew −8 was greater, because it is further right on the line."
+          "INT-8.02/s1": "You drew the line with 0 and the numbers to its left: −9 and −8.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and none on the right.",
+          "INT-8.02/s3": "You knew −8 was greater, because it is further right on the line.",
+          "INT-8.02/s4": "The question asked for one number, the greater, so you wrote −8."
         },
         "templateId": "INT-8.02/t-easy-greater",
         "numbers": [
@@ -4031,7 +4118,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You knew −4 was greater, because it is further right on the line."
+          "INT-8.02/s1": "You drew the line with 0 and the numbers to its left: −5 and −4.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and none on the right.",
+          "INT-8.02/s3": "You knew −4 was greater, because it is further right on the line.",
+          "INT-8.02/s4": "The question asked for one number, the greater, so you wrote −4."
         },
         "templateId": "INT-8.02/t-easy-greater",
         "numbers": [
@@ -4072,7 +4162,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You picked −8, the number furthest left on the line."
+          "INT-8.02/s1": "You drew the line from −8 to 2 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 3 numbers left of 0 and 1 number right of 0.",
+          "INT-8.02/s3": "You picked −8, the number furthest left on the line.",
+          "INT-8.02/s4": "The question asked for one number, the smallest, so you wrote −8."
         },
         "templateId": "INT-8.02/t-easy-smallest",
         "numbers": [
@@ -4123,7 +4216,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You knew −3 was greater, because it is further right on the line."
+          "INT-8.02/s1": "You drew the line with 0 and the numbers to its left: −9 and −3.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and none on the right.",
+          "INT-8.02/s3": "You knew −3 was greater, because it is further right on the line.",
+          "INT-8.02/s4": "The question asked for one number, the greater, so you wrote −3."
         },
         "templateId": "INT-8.02/t-easy-greater",
         "numbers": [
@@ -4164,8 +4260,10 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −1 to 4 with 0 in the middle.",
           "INT-8.02/s2": "You started at 4 and counted 5 steps.",
-          "INT-8.02/s3": "You moved left, so the number got smaller: −1."
+          "INT-8.02/s3": "You moved left, so the number got smaller: −1.",
+          "INT-8.02/s4": "You wrote the one number the question asked for: −1."
         },
         "templateId": "INT-8.02/t-easy-left",
         "numbers": [
@@ -4416,6 +4514,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −6 to 1 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 1 number right of 0.",
           "INT-8.02/s3": "You knew −6 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −6 first and 1 last, the way the question asked."
         },
@@ -4459,8 +4559,10 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −4 to 2 with 0 in the middle.",
           "INT-8.02/s2": "You started at 2 and counted 6 steps.",
-          "INT-8.02/s3": "You moved left, so the number got smaller: −4."
+          "INT-8.02/s3": "You moved left, so the number got smaller: −4.",
+          "INT-8.02/s4": "You wrote the one number the question asked for: −4."
         },
         "templateId": "INT-8.02/t-easy-left",
         "numbers": [
@@ -4711,6 +4813,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −6 to 6 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 1 number right of 0.",
           "INT-8.02/s3": "You knew −6 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −6 first and 6 last, the way the question asked."
         },
@@ -4964,6 +5068,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −5 to 5 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 1 number right of 0.",
           "INT-8.02/s3": "You knew −5 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −5 first and 5 last, the way the question asked."
         },
@@ -5217,6 +5323,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −4 to 3 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 1 number right of 0.",
           "INT-8.02/s3": "You knew −4 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −4 first and 3 last, the way the question asked."
         },
@@ -5478,6 +5586,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −4 to 2 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 1 number right of 0.",
           "INT-8.02/s3": "You knew −4 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −4 first and 2 last, the way the question asked."
         },
@@ -5529,7 +5639,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You picked −6, the number furthest left on the line."
+          "INT-8.02/s1": "You drew the line from −6 to 6 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 2 numbers right of 0.",
+          "INT-8.02/s3": "You picked −6, the number furthest left on the line.",
+          "INT-8.02/s4": "The question asked for one number, the smallest, so you wrote −6."
         },
         "templateId": "INT-8.02/t-easy-smallest",
         "numbers": [
@@ -5572,7 +5685,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You picked −6, the number furthest left on the line."
+          "INT-8.02/s1": "You drew the line from −6 to 6 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 1 number right of 0, with 0 in the middle.",
+          "INT-8.02/s3": "You picked −6, the number furthest left on the line.",
+          "INT-8.02/s4": "The question asked for one number, the smallest, so you wrote −6."
         },
         "templateId": "INT-8.02/t-easy-smallest",
         "numbers": [
@@ -5623,7 +5739,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You picked −7, the number furthest left on the line."
+          "INT-8.02/s1": "You drew the line from −7 to 9 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 2 numbers right of 0.",
+          "INT-8.02/s3": "You picked −7, the number furthest left on the line.",
+          "INT-8.02/s4": "The question asked for one number, the smallest, so you wrote −7."
         },
         "templateId": "INT-8.02/t-easy-smallest",
         "numbers": [
@@ -5674,7 +5793,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You knew −3 was greater, because it is further right on the line."
+          "INT-8.02/s1": "You drew the line with 0 and the numbers to its left: −7 and −3.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and none on the right.",
+          "INT-8.02/s3": "You knew −3 was greater, because it is further right on the line.",
+          "INT-8.02/s4": "The question asked for one number, the greater, so you wrote −3."
         },
         "templateId": "INT-8.02/t-easy-greater",
         "numbers": [
@@ -5715,7 +5837,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You picked −9, the number furthest left on the line."
+          "INT-8.02/s1": "You drew the line from −9 to 8 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 2 numbers right of 0.",
+          "INT-8.02/s3": "You picked −9, the number furthest left on the line.",
+          "INT-8.02/s4": "The question asked for one number, the smallest, so you wrote −9."
         },
         "templateId": "INT-8.02/t-easy-smallest",
         "numbers": [
@@ -5766,8 +5891,10 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −3 to 1 with 0 in the middle.",
           "INT-8.02/s2": "You started at 1 and counted 4 steps.",
-          "INT-8.02/s3": "You moved left, so the number got smaller: −3."
+          "INT-8.02/s3": "You moved left, so the number got smaller: −3.",
+          "INT-8.02/s4": "You wrote the one number the question asked for: −3."
         },
         "templateId": "INT-8.02/t-easy-left",
         "numbers": [
@@ -5808,7 +5935,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You picked −7, the number furthest left on the line."
+          "INT-8.02/s1": "You drew the line from −7 to 9 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 1 number right of 0, with 0 in the middle.",
+          "INT-8.02/s3": "You picked −7, the number furthest left on the line.",
+          "INT-8.02/s4": "The question asked for one number, the smallest, so you wrote −7."
         },
         "templateId": "INT-8.02/t-easy-smallest",
         "numbers": [
@@ -5859,7 +5989,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You knew −3 was greater, because it is further right on the line."
+          "INT-8.02/s1": "You drew the line with 0 and the numbers to its left: −8 and −3.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and none on the right.",
+          "INT-8.02/s3": "You knew −3 was greater, because it is further right on the line.",
+          "INT-8.02/s4": "The question asked for one number, the greater, so you wrote −3."
         },
         "templateId": "INT-8.02/t-easy-greater",
         "numbers": [
@@ -5900,7 +6033,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You knew −4 was greater, because it is further right on the line."
+          "INT-8.02/s1": "You drew the line with 0 and the numbers to its left: −8 and −4.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and none on the right.",
+          "INT-8.02/s3": "You knew −4 was greater, because it is further right on the line.",
+          "INT-8.02/s4": "The question asked for one number, the greater, so you wrote −4."
         },
         "templateId": "INT-8.02/t-easy-greater",
         "numbers": [
@@ -6151,6 +6287,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −4 to 2 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 1 number right of 0.",
           "INT-8.02/s3": "You knew −4 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −4 first and 2 last, the way the question asked."
         },
@@ -6412,6 +6550,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −4 to 4 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 1 number right of 0.",
           "INT-8.02/s3": "You knew −4 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −4 first and 4 last, the way the question asked."
         },
@@ -6455,7 +6595,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You picked −8, the number furthest left on the line."
+          "INT-8.02/s1": "You drew the line from −8 to 1 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 3 numbers left of 0 and 1 number right of 0.",
+          "INT-8.02/s3": "You picked −8, the number furthest left on the line.",
+          "INT-8.02/s4": "The question asked for one number, the smallest, so you wrote −8."
         },
         "templateId": "INT-8.02/t-easy-smallest",
         "numbers": [
@@ -6716,6 +6859,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −4 to 2 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 1 number right of 0.",
           "INT-8.02/s3": "You knew −4 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −4 first and 2 last, the way the question asked."
         },
@@ -6759,7 +6904,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You picked −8, the number furthest left on the line."
+          "INT-8.02/s1": "You drew the line from −8 to 9 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 2 numbers right of 0.",
+          "INT-8.02/s3": "You picked −8, the number furthest left on the line.",
+          "INT-8.02/s4": "The question asked for one number, the smallest, so you wrote −8."
         },
         "templateId": "INT-8.02/t-easy-smallest",
         "numbers": [
@@ -6810,8 +6958,10 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −4 to 1 with 0 in the middle.",
           "INT-8.02/s2": "You started at 1 and counted 5 steps.",
-          "INT-8.02/s3": "You moved left, so the number got smaller: −4."
+          "INT-8.02/s3": "You moved left, so the number got smaller: −4.",
+          "INT-8.02/s4": "You wrote the one number the question asked for: −4."
         },
         "templateId": "INT-8.02/t-easy-left",
         "numbers": [
@@ -6854,7 +7004,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You picked −5, the number furthest left on the line."
+          "INT-8.02/s1": "You drew the line from −5 to 5 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 3 numbers right of 0.",
+          "INT-8.02/s3": "You picked −5, the number furthest left on the line.",
+          "INT-8.02/s4": "The question asked for one number, the smallest, so you wrote −5."
         },
         "templateId": "INT-8.02/t-std-hotel",
         "numbers": [
@@ -6997,6 +7150,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −8 to 5 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 1 number right of 0, with 0 in the middle.",
           "INT-8.02/s3": "You knew 5 was greatest, because it is furthest right on the line.",
           "INT-8.02/s4": "You put 5 first and −8 last, the way the question asked."
         },
@@ -7047,7 +7202,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −9 up to 3: 12."
+          "INT-8.02/s1": "You drew the line from −9 to 3 with 0 in the middle.",
+          "INT-8.02/s2": "You placed −9 left of 0 and 3 right of 0, so the steps add.",
+          "INT-8.02/s3": "You counted the steps from −9 up to 3: 12.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 12."
         },
         "templateId": "INT-8.02/t-std-steps",
         "numbers": [
@@ -7096,7 +7254,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You picked −6, the number furthest left on the line."
+          "INT-8.02/s1": "You drew the line from −6 to 4 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 3 numbers left of 0 and 2 numbers right of 0.",
+          "INT-8.02/s3": "You picked −6, the number furthest left on the line.",
+          "INT-8.02/s4": "The question asked for one number, the smallest, so you wrote −6."
         },
         "templateId": "INT-8.02/t-std-hotel",
         "numbers": [
@@ -7147,7 +7308,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −6 up to 5: 11."
+          "INT-8.02/s1": "You drew the line from −6 to 5 with 0 in the middle.",
+          "INT-8.02/s2": "You placed −6 left of 0 and 5 right of 0, so the steps add.",
+          "INT-8.02/s3": "You counted the steps from −6 up to 5: 11.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 11."
         },
         "templateId": "INT-8.02/t-std-steps",
         "numbers": [
@@ -7196,8 +7360,10 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line with 0 and the numbers to its left: −7 and −4.",
           "INT-8.02/s2": "You started at −7 and counted 3 steps.",
-          "INT-8.02/s3": "You moved right, so the number got bigger: −4."
+          "INT-8.02/s3": "You moved right, so the number got bigger: −4.",
+          "INT-8.02/s4": "You wrote the one number the question asked for: −4."
         },
         "templateId": "INT-8.02/t-std-right",
         "numbers": [
@@ -7236,8 +7402,10 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −2 to 8 with 0 in the middle.",
           "INT-8.02/s2": "You started at −2 and counted 10 steps.",
-          "INT-8.02/s3": "You moved right, so the number got bigger: 8."
+          "INT-8.02/s3": "You moved right, so the number got bigger: 8.",
+          "INT-8.02/s4": "You wrote the one number the question asked for: 8."
         },
         "templateId": "INT-8.02/t-std-right",
         "numbers": [
@@ -7276,7 +7444,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −6 up to 9: 15."
+          "INT-8.02/s1": "You drew the line from −6 to 9 with 0 in the middle.",
+          "INT-8.02/s2": "You placed −6 left of 0 and 9 right of 0, so the steps add.",
+          "INT-8.02/s3": "You counted the steps from −6 up to 9: 15.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 15."
         },
         "templateId": "INT-8.02/t-std-steps",
         "numbers": [
@@ -7325,7 +7496,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You picked −5, the number furthest left on the line."
+          "INT-8.02/s1": "You drew the line from −5 to 7 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 3 numbers right of 0.",
+          "INT-8.02/s3": "You picked −5, the number furthest left on the line.",
+          "INT-8.02/s4": "The question asked for one number, the smallest, so you wrote −5."
         },
         "templateId": "INT-8.02/t-std-hotel",
         "numbers": [
@@ -7378,7 +7552,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You picked −5, the number furthest left on the line."
+          "INT-8.02/s1": "You drew the line from −5 to 7 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 3 numbers left of 0 and 2 numbers right of 0.",
+          "INT-8.02/s3": "You picked −5, the number furthest left on the line.",
+          "INT-8.02/s4": "The question asked for one number, the smallest, so you wrote −5."
         },
         "templateId": "INT-8.02/t-std-hotel",
         "numbers": [
@@ -7617,6 +7794,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −9 to 3 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 4 numbers left of 0 and 1 number right of 0.",
           "INT-8.02/s3": "You knew −9 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −9 first and 3 last, the way the question asked."
         },
@@ -7668,7 +7847,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −8 up to −4: 4."
+          "INT-8.02/s1": "You drew the line with 0 and the numbers to its left: −8 and −4.",
+          "INT-8.02/s2": "You placed −8 and −4 on the same side of 0, so the steps subtract.",
+          "INT-8.02/s3": "You counted the steps from −8 up to −4: 4.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 4."
         },
         "templateId": "INT-8.02/t-std-steps",
         "numbers": [
@@ -7709,8 +7891,10 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line with 0 and the numbers to its left: −3 and −2.",
           "INT-8.02/s2": "You started at −3 and counted 1 step.",
-          "INT-8.02/s3": "You moved right, so the number got bigger: −2."
+          "INT-8.02/s3": "You moved right, so the number got bigger: −2.",
+          "INT-8.02/s4": "You wrote the one number the question asked for: −2."
         },
         "templateId": "INT-8.02/t-std-right",
         "numbers": [
@@ -7841,6 +8025,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −10 to 9 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 2 numbers right of 0.",
           "INT-8.02/s3": "You knew 9 was greatest, because it is furthest right on the line.",
           "INT-8.02/s4": "You put 9 first and −10 last, the way the question asked."
         },
@@ -7893,7 +8079,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You picked −2, the number furthest left on the line."
+          "INT-8.02/s1": "You drew the line from −2 to 7 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 3 numbers right of 0.",
+          "INT-8.02/s3": "You picked −2, the number furthest left on the line.",
+          "INT-8.02/s4": "The question asked for one number, the smallest, so you wrote −2."
         },
         "templateId": "INT-8.02/t-std-hotel",
         "numbers": [
@@ -8132,6 +8321,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −7 to 9 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 3 numbers right of 0.",
           "INT-8.02/s3": "You knew −7 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −7 first and 9 last, the way the question asked."
         },
@@ -8371,6 +8562,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −7 to 9 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 3 numbers right of 0.",
           "INT-8.02/s3": "You knew −7 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −7 first and 9 last, the way the question asked."
         },
@@ -8514,6 +8707,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −6 to 4 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 2 numbers right of 0.",
           "INT-8.02/s3": "You knew 4 was greatest, because it is furthest right on the line.",
           "INT-8.02/s4": "You put 4 first and −6 last, the way the question asked."
         },
@@ -8656,6 +8851,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −6 to 3 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 3 numbers left of 0 and 1 number right of 0.",
           "INT-8.02/s3": "You knew 3 was greatest, because it is furthest right on the line.",
           "INT-8.02/s4": "You put 3 first and −6 last, the way the question asked."
         },
@@ -8706,7 +8903,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −7 up to 9: 16."
+          "INT-8.02/s1": "You drew the line from −7 to 9 with 0 in the middle.",
+          "INT-8.02/s2": "You placed −7 left of 0 and 9 right of 0, so the steps add.",
+          "INT-8.02/s3": "You counted the steps from −7 up to 9: 16.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 16."
         },
         "templateId": "INT-8.02/t-std-steps",
         "numbers": [
@@ -8941,6 +9141,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −9 to 9 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 4 numbers left of 0 and 1 number right of 0.",
           "INT-8.02/s3": "You knew −9 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −9 first and 9 last, the way the question asked."
         },
@@ -8984,8 +9186,10 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −6 to 5 with 0 in the middle.",
           "INT-8.02/s2": "You started at −6 and counted 11 steps.",
-          "INT-8.02/s3": "You moved right, so the number got bigger: 5."
+          "INT-8.02/s3": "You moved right, so the number got bigger: 5.",
+          "INT-8.02/s4": "You wrote the one number the question asked for: 5."
         },
         "templateId": "INT-8.02/t-std-right",
         "numbers": [
@@ -9024,8 +9228,10 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −3 to 3 with 0 in the middle.",
           "INT-8.02/s2": "You started at −3 and counted 6 steps.",
-          "INT-8.02/s3": "You moved right, so the number got bigger: 3."
+          "INT-8.02/s3": "You moved right, so the number got bigger: 3.",
+          "INT-8.02/s4": "You wrote the one number the question asked for: 3."
         },
         "templateId": "INT-8.02/t-std-right",
         "numbers": [
@@ -9066,8 +9272,10 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line with 0 and the numbers to its left: −5 and −4.",
           "INT-8.02/s2": "You started at −5 and counted 1 step.",
-          "INT-8.02/s3": "You moved right, so the number got bigger: −4."
+          "INT-8.02/s3": "You moved right, so the number got bigger: −4.",
+          "INT-8.02/s4": "You wrote the one number the question asked for: −4."
         },
         "templateId": "INT-8.02/t-std-right",
         "numbers": [
@@ -9198,6 +9406,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −3 to 9 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 1 number right of 0, with 0 in the middle.",
           "INT-8.02/s3": "You knew 9 was greatest, because it is furthest right on the line.",
           "INT-8.02/s4": "You put 9 first and −3 last, the way the question asked."
         },
@@ -9436,6 +9646,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −9 to 8 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 2 numbers right of 0, with 0 in the middle.",
           "INT-8.02/s3": "You knew −9 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −9 first and 8 last, the way the question asked."
         },
@@ -9579,6 +9791,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −5 to 6 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 3 numbers left of 0 and 1 number right of 0.",
           "INT-8.02/s3": "You knew 6 was greatest, because it is furthest right on the line.",
           "INT-8.02/s4": "You put 6 first and −5 last, the way the question asked."
         },
@@ -9623,7 +9837,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You picked −5, the number furthest left on the line."
+          "INT-8.02/s1": "You drew the line from −5 to 3 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 3 numbers right of 0.",
+          "INT-8.02/s3": "You picked −5, the number furthest left on the line.",
+          "INT-8.02/s4": "The question asked for one number, the smallest, so you wrote −5."
         },
         "templateId": "INT-8.02/t-std-hotel",
         "numbers": [
@@ -9676,8 +9893,10 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line with 0 and the numbers to its left: −5 and −2.",
           "INT-8.02/s2": "You started at −5 and counted 3 steps.",
-          "INT-8.02/s3": "You moved right, so the number got bigger: −2."
+          "INT-8.02/s3": "You moved right, so the number got bigger: −2.",
+          "INT-8.02/s4": "You wrote the one number the question asked for: −2."
         },
         "templateId": "INT-8.02/t-std-right",
         "numbers": [
@@ -9718,7 +9937,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You picked −6, the number furthest left on the line."
+          "INT-8.02/s1": "You drew the line from −6 to 6 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 3 numbers right of 0.",
+          "INT-8.02/s3": "You picked −6, the number furthest left on the line.",
+          "INT-8.02/s4": "The question asked for one number, the smallest, so you wrote −6."
         },
         "templateId": "INT-8.02/t-std-hotel",
         "numbers": [
@@ -9763,7 +9985,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You picked −3, the number furthest left on the line."
+          "INT-8.02/s1": "You drew the line from −3 to 8 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 3 numbers right of 0.",
+          "INT-8.02/s3": "You picked −3, the number furthest left on the line.",
+          "INT-8.02/s4": "The question asked for one number, the smallest, so you wrote −3."
         },
         "templateId": "INT-8.02/t-std-hotel",
         "numbers": [
@@ -9814,7 +10039,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −8 up to −6: 2."
+          "INT-8.02/s1": "You drew the line with 0 and the numbers to its left: −8 and −6.",
+          "INT-8.02/s2": "You placed −8 and −6 on the same side of 0, so the steps subtract.",
+          "INT-8.02/s3": "You counted the steps from −8 up to −6: 2.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 2."
         },
         "templateId": "INT-8.02/t-std-steps",
         "numbers": [
@@ -9861,7 +10089,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −8 up to −3: 5."
+          "INT-8.02/s1": "You drew the line with 0 and the numbers to its left: −8 and −3.",
+          "INT-8.02/s2": "You placed −8 and −3 on the same side of 0, so the steps subtract.",
+          "INT-8.02/s3": "You counted the steps from −8 up to −3: 5.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 5."
         },
         "templateId": "INT-8.02/t-std-steps",
         "numbers": [
@@ -10096,6 +10327,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −7 to 9 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 3 numbers right of 0.",
           "INT-8.02/s3": "You knew −7 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −7 first and 9 last, the way the question asked."
         },
@@ -10149,8 +10382,10 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line with 0 and the numbers to its left: −7 and −1.",
           "INT-8.02/s2": "You started at −7 and counted 6 steps.",
-          "INT-8.02/s3": "You moved right, so the number got bigger: −1."
+          "INT-8.02/s3": "You moved right, so the number got bigger: −1.",
+          "INT-8.02/s4": "You wrote the one number the question asked for: −1."
         },
         "templateId": "INT-8.02/t-std-right",
         "numbers": [
@@ -10281,6 +10516,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −8 to 8 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 2 numbers right of 0.",
           "INT-8.02/s3": "You knew 8 was greatest, because it is furthest right on the line.",
           "INT-8.02/s4": "You put 8 first and −8 last, the way the question asked."
         },
@@ -10331,8 +10568,10 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −2 to 7 with 0 in the middle.",
           "INT-8.02/s2": "You started at −2 and counted 9 steps.",
-          "INT-8.02/s3": "You moved right, so the number got bigger: 7."
+          "INT-8.02/s3": "You moved right, so the number got bigger: 7.",
+          "INT-8.02/s4": "You wrote the one number the question asked for: 7."
         },
         "templateId": "INT-8.02/t-std-right",
         "numbers": [
@@ -10463,6 +10702,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −8 to 6 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 1 number right of 0, with 0 in the middle.",
           "INT-8.02/s3": "You knew 6 was greatest, because it is furthest right on the line.",
           "INT-8.02/s4": "You put 6 first and −8 last, the way the question asked."
         },
@@ -10701,6 +10942,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −7 to 9 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 3 numbers right of 0.",
           "INT-8.02/s3": "You knew −7 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −7 first and 9 last, the way the question asked."
         },
@@ -10752,7 +10995,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −6 up to 7: 13."
+          "INT-8.02/s1": "You drew the line from −6 to 7 with 0 in the middle.",
+          "INT-8.02/s2": "You placed −6 left of 0 and 7 right of 0, so the steps add.",
+          "INT-8.02/s3": "You counted the steps from −6 up to 7: 13.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 13."
         },
         "templateId": "INT-8.02/t-std-steps",
         "numbers": [
@@ -10891,6 +11137,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −10 to 7 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 2 numbers right of 0.",
           "INT-8.02/s3": "You knew 7 was greatest, because it is furthest right on the line.",
           "INT-8.02/s4": "You put 7 first and −10 last, the way the question asked."
         },
@@ -10943,8 +11191,10 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line with 0 and the numbers to its left: −8 and −3.",
           "INT-8.02/s2": "You started at −8 and counted 5 steps.",
-          "INT-8.02/s3": "You moved right, so the number got bigger: −3."
+          "INT-8.02/s3": "You moved right, so the number got bigger: −3.",
+          "INT-8.02/s4": "You wrote the one number the question asked for: −3."
         },
         "templateId": "INT-8.02/t-std-right",
         "numbers": [
@@ -11171,6 +11421,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −6 to 7 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 3 numbers right of 0.",
           "INT-8.02/s3": "You knew −6 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −6 first and 7 last, the way the question asked."
         },
@@ -11222,7 +11474,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −8 up to −2: 6."
+          "INT-8.02/s1": "You drew the line with 0 and the numbers to its left: −8 and −2.",
+          "INT-8.02/s2": "You placed −8 and −2 on the same side of 0, so the steps subtract.",
+          "INT-8.02/s3": "You counted the steps from −8 up to −2: 6.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 6."
         },
         "templateId": "INT-8.02/t-std-steps",
         "numbers": [
@@ -11271,7 +11526,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You picked −5, the number furthest left on the line."
+          "INT-8.02/s1": "You drew the line from −5 to 8 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 3 numbers right of 0.",
+          "INT-8.02/s3": "You picked −5, the number furthest left on the line.",
+          "INT-8.02/s4": "The question asked for one number, the smallest, so you wrote −5."
         },
         "templateId": "INT-8.02/t-std-hotel",
         "numbers": [
@@ -11510,6 +11768,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −10 to 1 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 4 numbers left of 0 and 1 number right of 0.",
           "INT-8.02/s3": "You knew −10 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −10 first and 1 last, the way the question asked."
         },
@@ -11555,7 +11815,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You picked −2, the number furthest left on the line."
+          "INT-8.02/s1": "You drew the line from −2 to 7 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 3 numbers right of 0.",
+          "INT-8.02/s3": "You picked −2, the number furthest left on the line.",
+          "INT-8.02/s4": "The question asked for one number, the smallest, so you wrote −2."
         },
         "templateId": "INT-8.02/t-std-hotel",
         "numbers": [
@@ -11608,7 +11871,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You picked −6, the number furthest left on the line."
+          "INT-8.02/s1": "You drew the line from −6 to 8 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 3 numbers right of 0.",
+          "INT-8.02/s3": "You picked −6, the number furthest left on the line.",
+          "INT-8.02/s4": "The question asked for one number, the smallest, so you wrote −6."
         },
         "templateId": "INT-8.02/t-std-hotel",
         "numbers": [
@@ -11751,6 +12017,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −9 to 7 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 2 numbers right of 0.",
           "INT-8.02/s3": "You knew 7 was greatest, because it is furthest right on the line.",
           "INT-8.02/s4": "You put 7 first and −9 last, the way the question asked."
         },
@@ -11893,6 +12161,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −8 to 4 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 3 numbers left of 0 and 1 number right of 0.",
           "INT-8.02/s3": "You knew 4 was greatest, because it is furthest right on the line.",
           "INT-8.02/s4": "You put 4 first and −8 last, the way the question asked."
         },
@@ -12027,6 +12297,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −9 to 3 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 2 numbers right of 0.",
           "INT-8.02/s3": "You knew 3 was greatest, because it is furthest right on the line.",
           "INT-8.02/s4": "You put 3 first and −9 last, the way the question asked."
         },
@@ -12077,8 +12349,10 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −2 to 5 with 0 in the middle.",
           "INT-8.02/s2": "You started at −2 and counted 7 steps.",
-          "INT-8.02/s3": "You moved right, so the number got bigger: 5."
+          "INT-8.02/s3": "You moved right, so the number got bigger: 5.",
+          "INT-8.02/s4": "You wrote the one number the question asked for: 5."
         },
         "templateId": "INT-8.02/t-std-right",
         "numbers": [
@@ -12119,8 +12393,10 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line with 0 and the numbers to its left: −9 and −4.",
           "INT-8.02/s2": "You started at −9 and counted 5 steps.",
-          "INT-8.02/s3": "You moved right, so the number got bigger: −4."
+          "INT-8.02/s3": "You moved right, so the number got bigger: −4.",
+          "INT-8.02/s4": "You wrote the one number the question asked for: −4."
         },
         "templateId": "INT-8.02/t-std-right",
         "numbers": [
@@ -12159,8 +12435,10 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −6 to 3 with 0 in the middle.",
           "INT-8.02/s2": "You started at −6 and counted 9 steps.",
-          "INT-8.02/s3": "You moved right, so the number got bigger: 3."
+          "INT-8.02/s3": "You moved right, so the number got bigger: 3.",
+          "INT-8.02/s4": "You wrote the one number the question asked for: 3."
         },
         "templateId": "INT-8.02/t-std-right",
         "numbers": [
@@ -12199,8 +12477,10 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −4 to 6 with 0 in the middle.",
           "INT-8.02/s2": "You started at −4 and counted 10 steps.",
-          "INT-8.02/s3": "You moved right, so the number got bigger: 6."
+          "INT-8.02/s3": "You moved right, so the number got bigger: 6.",
+          "INT-8.02/s4": "You wrote the one number the question asked for: 6."
         },
         "templateId": "INT-8.02/t-std-right",
         "numbers": [
@@ -12331,6 +12611,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −6 to 9 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 2 numbers right of 0.",
           "INT-8.02/s3": "You knew 9 was greatest, because it is furthest right on the line.",
           "INT-8.02/s4": "You put 9 first and −6 last, the way the question asked."
         },
@@ -12569,6 +12851,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −8 to 9 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 3 numbers left of 0 and 2 numbers right of 0.",
           "INT-8.02/s3": "You knew −8 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −8 first and 9 last, the way the question asked."
         },
@@ -12620,8 +12904,10 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −8 to 3 with 0 in the middle.",
           "INT-8.02/s2": "You started at −8 and counted 11 steps.",
-          "INT-8.02/s3": "You moved right, so the number got bigger: 3."
+          "INT-8.02/s3": "You moved right, so the number got bigger: 3.",
+          "INT-8.02/s4": "You wrote the one number the question asked for: 3."
         },
         "templateId": "INT-8.02/t-std-right",
         "numbers": [
@@ -12660,8 +12946,10 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −4 to 1 with 0 in the middle.",
           "INT-8.02/s2": "You started at −4 and counted 5 steps.",
-          "INT-8.02/s3": "You moved right, so the number got bigger: 1."
+          "INT-8.02/s3": "You moved right, so the number got bigger: 1.",
+          "INT-8.02/s4": "You wrote the one number the question asked for: 1."
         },
         "templateId": "INT-8.02/t-std-right",
         "numbers": [
@@ -12888,6 +13176,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −2 to 7 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 2 numbers right of 0, with 0 in the middle.",
           "INT-8.02/s3": "You knew −2 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −2 first and 7 last, the way the question asked."
         },
@@ -13037,6 +13327,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −11 to 12 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 1 number right of 0, with 0 in the middle.",
           "INT-8.02/s3": "You knew 12 was greatest, because it is furthest right on the line.",
           "INT-8.02/s4": "You put 12 first and −11 last, the way the question asked."
         },
@@ -13107,7 +13399,10 @@
           ]
         },
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −11 up to 12: 23."
+          "INT-8.02/s1": "You drew the line from −11 to 12 with 0 in the middle.",
+          "INT-8.02/s2": "You placed −11 left of 0 and 12 right of 0, so the steps add.",
+          "INT-8.02/s3": "You counted the steps from −11 up to 12: 23.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 23."
         },
         "templateId": "INT-8.02/t-exam-sea",
         "numbers": [
@@ -13257,6 +13552,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −9 to 6 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 1 number right of 0, with 0 in the middle.",
           "INT-8.02/s3": "You knew 6 was greatest, because it is furthest right on the line.",
           "INT-8.02/s4": "You put 6 first and −9 last, the way the question asked."
         },
@@ -13327,7 +13624,10 @@
           ]
         },
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −9 up to 6: 15."
+          "INT-8.02/s1": "You drew the line from −9 to 6 with 0 in the middle.",
+          "INT-8.02/s2": "You placed −9 left of 0 and 6 right of 0, so the steps add.",
+          "INT-8.02/s3": "You counted the steps from −9 up to 6: 15.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 15."
         },
         "templateId": "INT-8.02/t-exam-sea",
         "numbers": [
@@ -13477,6 +13777,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −11 to 25 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 2 numbers right of 0.",
           "INT-8.02/s3": "You knew −11 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −11 first and 25 last, the way the question asked."
         },
@@ -13538,7 +13840,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −11 up to −5: 6."
+          "INT-8.02/s1": "You drew the line with 0 and the numbers to its left: −11 and −5.",
+          "INT-8.02/s2": "You placed −11 and −5 on the same side of 0, so the steps subtract.",
+          "INT-8.02/s3": "You counted the steps from −11 up to −5: 6.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 6."
         },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
@@ -13606,7 +13911,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −11 up to 25: 36."
+          "INT-8.02/s1": "You drew the line from −11 to 25 with 0 in the middle.",
+          "INT-8.02/s2": "You placed −11 left of 0 and 25 right of 0, so the steps add.",
+          "INT-8.02/s3": "You counted the steps from −11 up to 25: 36.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 36."
         },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
@@ -13757,6 +14065,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −12 to 12 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 1 number right of 0, with 0 in the middle.",
           "INT-8.02/s3": "You knew 12 was greatest, because it is furthest right on the line.",
           "INT-8.02/s4": "You put 12 first and −12 last, the way the question asked."
         },
@@ -13827,7 +14137,10 @@
           ]
         },
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −12 up to 12: 24."
+          "INT-8.02/s1": "You drew the line from −12 to 12 with 0 in the middle.",
+          "INT-8.02/s2": "You placed −12 left of 0 and 12 right of 0, so the steps add.",
+          "INT-8.02/s3": "You counted the steps from −12 up to 12: 24.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 24."
         },
         "templateId": "INT-8.02/t-exam-sea",
         "numbers": [
@@ -13969,6 +14282,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −10 to 23 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 2 numbers right of 0.",
           "INT-8.02/s3": "You knew −10 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −10 first and 23 last, the way the question asked."
         },
@@ -14030,7 +14345,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −10 up to −3: 7."
+          "INT-8.02/s1": "You drew the line with 0 and the numbers to its left: −10 and −3.",
+          "INT-8.02/s2": "You placed −10 and −3 on the same side of 0, so the steps subtract.",
+          "INT-8.02/s3": "You counted the steps from −10 up to −3: 7.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 7."
         },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
@@ -14098,7 +14416,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −10 up to 23: 33."
+          "INT-8.02/s1": "You drew the line from −10 to 23 with 0 in the middle.",
+          "INT-8.02/s2": "You placed −10 left of 0 and 23 right of 0, so the steps add.",
+          "INT-8.02/s3": "You counted the steps from −10 up to 23: 33.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 33."
         },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
@@ -14249,6 +14570,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −9 to 20 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 2 numbers right of 0.",
           "INT-8.02/s3": "You knew −9 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −9 first and 20 last, the way the question asked."
         },
@@ -14310,7 +14633,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −9 up to −4: 5."
+          "INT-8.02/s1": "You drew the line with 0 and the numbers to its left: −9 and −4.",
+          "INT-8.02/s2": "You placed −9 and −4 on the same side of 0, so the steps subtract.",
+          "INT-8.02/s3": "You counted the steps from −9 up to −4: 5.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 5."
         },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
@@ -14378,7 +14704,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −9 up to 20: 29."
+          "INT-8.02/s1": "You drew the line from −9 to 20 with 0 in the middle.",
+          "INT-8.02/s2": "You placed −9 left of 0 and 20 right of 0, so the steps add.",
+          "INT-8.02/s3": "You counted the steps from −9 up to 20: 29.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 29."
         },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
@@ -14649,6 +14978,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −50 to 50 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 1 number right of 0.",
           "INT-8.02/s3": "You knew −50 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −50 first and 50 last, the way the question asked."
         },
@@ -14709,7 +15040,10 @@
           ]
         },
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −50 up to 50: 100."
+          "INT-8.02/s1": "You drew the line from −50 to 50 with 0 in the middle.",
+          "INT-8.02/s2": "You placed −50 left of 0 and 50 right of 0, so the steps add.",
+          "INT-8.02/s3": "You counted the steps from −50 up to 50: 100.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 100."
         },
         "templateId": "INT-8.02/t-exam-shopkeepers",
         "numbers": [
@@ -14848,6 +15182,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −10 to 19 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 2 numbers right of 0.",
           "INT-8.02/s3": "You knew −10 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −10 first and 19 last, the way the question asked."
         },
@@ -14909,7 +15245,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −10 up to −1: 9."
+          "INT-8.02/s1": "You drew the line with 0 and the numbers to its left: −10 and −1.",
+          "INT-8.02/s2": "You placed −10 and −1 on the same side of 0, so the steps subtract.",
+          "INT-8.02/s3": "You counted the steps from −10 up to −1: 9.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 9."
         },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
@@ -14977,7 +15316,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −10 up to 19: 29."
+          "INT-8.02/s1": "You drew the line from −10 to 19 with 0 in the middle.",
+          "INT-8.02/s2": "You placed −10 left of 0 and 19 right of 0, so the steps add.",
+          "INT-8.02/s3": "You counted the steps from −10 up to 19: 29.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 29."
         },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
@@ -15128,6 +15470,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −15 to 11 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 1 number right of 0, with 0 in the middle.",
           "INT-8.02/s3": "You knew 11 was greatest, because it is furthest right on the line.",
           "INT-8.02/s4": "You put 11 first and −15 last, the way the question asked."
         },
@@ -15198,7 +15542,10 @@
           ]
         },
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −15 up to 11: 26."
+          "INT-8.02/s1": "You drew the line from −15 to 11 with 0 in the middle.",
+          "INT-8.02/s2": "You placed −15 left of 0 and 11 right of 0, so the steps add.",
+          "INT-8.02/s3": "You counted the steps from −15 up to 11: 26.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 26."
         },
         "templateId": "INT-8.02/t-exam-sea",
         "numbers": [
@@ -15348,6 +15695,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −8 to 18 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 2 numbers right of 0.",
           "INT-8.02/s3": "You knew −8 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −8 first and 18 last, the way the question asked."
         },
@@ -15409,7 +15758,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −8 up to −3: 5."
+          "INT-8.02/s1": "You drew the line with 0 and the numbers to its left: −8 and −3.",
+          "INT-8.02/s2": "You placed −8 and −3 on the same side of 0, so the steps subtract.",
+          "INT-8.02/s3": "You counted the steps from −8 up to −3: 5.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 5."
         },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
@@ -15477,7 +15829,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −8 up to 18: 26."
+          "INT-8.02/s1": "You drew the line from −8 to 18 with 0 in the middle.",
+          "INT-8.02/s2": "You placed −8 left of 0 and 18 right of 0, so the steps add.",
+          "INT-8.02/s3": "You counted the steps from −8 up to 18: 26.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 26."
         },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
@@ -15748,6 +16103,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −70 to 20 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 1 number right of 0.",
           "INT-8.02/s3": "You knew −70 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −70 first and 20 last, the way the question asked."
         },
@@ -15816,7 +16173,10 @@
           ]
         },
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −70 up to 20: 90."
+          "INT-8.02/s1": "You drew the line from −70 to 20 with 0 in the middle.",
+          "INT-8.02/s2": "You placed −70 left of 0 and 20 right of 0, so the steps add.",
+          "INT-8.02/s3": "You counted the steps from −70 up to 20: 90.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 90."
         },
         "templateId": "INT-8.02/t-exam-shopkeepers",
         "numbers": [
@@ -15963,6 +16323,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −12 to 23 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 2 numbers right of 0.",
           "INT-8.02/s3": "You knew −12 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −12 first and 23 last, the way the question asked."
         },
@@ -16024,7 +16386,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −12 up to −3: 9."
+          "INT-8.02/s1": "You drew the line with 0 and the numbers to its left: −12 and −3.",
+          "INT-8.02/s2": "You placed −12 and −3 on the same side of 0, so the steps subtract.",
+          "INT-8.02/s3": "You counted the steps from −12 up to −3: 9.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 9."
         },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
@@ -16092,7 +16457,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −12 up to 23: 35."
+          "INT-8.02/s1": "You drew the line from −12 to 23 with 0 in the middle.",
+          "INT-8.02/s2": "You placed −12 left of 0 and 23 right of 0, so the steps add.",
+          "INT-8.02/s3": "You counted the steps from −12 up to 23: 35.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 35."
         },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
@@ -16243,6 +16611,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −6 to 24 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 2 numbers right of 0.",
           "INT-8.02/s3": "You knew −6 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −6 first and 24 last, the way the question asked."
         },
@@ -16304,7 +16674,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −6 up to −3: 3."
+          "INT-8.02/s1": "You drew the line with 0 and the numbers to its left: −6 and −3.",
+          "INT-8.02/s2": "You placed −6 and −3 on the same side of 0, so the steps subtract.",
+          "INT-8.02/s3": "You counted the steps from −6 up to −3: 3.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 3."
         },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
@@ -16364,7 +16737,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −6 up to 24: 30."
+          "INT-8.02/s1": "You drew the line from −6 to 24 with 0 in the middle.",
+          "INT-8.02/s2": "You placed −6 left of 0 and 24 right of 0, so the steps add.",
+          "INT-8.02/s3": "You counted the steps from −6 up to 24: 30.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 30."
         },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
@@ -16635,6 +17011,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −80 to 20 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 1 number right of 0.",
           "INT-8.02/s3": "You knew −80 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −80 first and 20 last, the way the question asked."
         },
@@ -16695,7 +17073,10 @@
           ]
         },
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −80 up to 20: 100."
+          "INT-8.02/s1": "You drew the line from −80 to 20 with 0 in the middle.",
+          "INT-8.02/s2": "You placed −80 left of 0 and 20 right of 0, so the steps add.",
+          "INT-8.02/s3": "You counted the steps from −80 up to 20: 100.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 100."
         },
         "templateId": "INT-8.02/t-exam-shopkeepers",
         "numbers": [
@@ -16842,6 +17223,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −6 to 23 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 2 numbers right of 0.",
           "INT-8.02/s3": "You knew −6 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −6 first and 23 last, the way the question asked."
         },
@@ -16903,7 +17286,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −6 up to −3: 3."
+          "INT-8.02/s1": "You drew the line with 0 and the numbers to its left: −6 and −3.",
+          "INT-8.02/s2": "You placed −6 and −3 on the same side of 0, so the steps subtract.",
+          "INT-8.02/s3": "You counted the steps from −6 up to −3: 3.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 3."
         },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
@@ -16963,7 +17349,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −6 up to 23: 29."
+          "INT-8.02/s1": "You drew the line from −6 to 23 with 0 in the middle.",
+          "INT-8.02/s2": "You placed −6 left of 0 and 23 right of 0, so the steps add.",
+          "INT-8.02/s3": "You counted the steps from −6 up to 23: 29.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 29."
         },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
@@ -17114,6 +17503,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −9 to 22 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 2 numbers right of 0.",
           "INT-8.02/s3": "You knew −9 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −9 first and 22 last, the way the question asked."
         },
@@ -17175,7 +17566,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −9 up to −2: 7."
+          "INT-8.02/s1": "You drew the line with 0 and the numbers to its left: −9 and −2.",
+          "INT-8.02/s2": "You placed −9 and −2 on the same side of 0, so the steps subtract.",
+          "INT-8.02/s3": "You counted the steps from −9 up to −2: 7.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 7."
         },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
@@ -17243,7 +17637,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −9 up to 22: 31."
+          "INT-8.02/s1": "You drew the line from −9 to 22 with 0 in the middle.",
+          "INT-8.02/s2": "You placed −9 left of 0 and 22 right of 0, so the steps add.",
+          "INT-8.02/s3": "You counted the steps from −9 up to 22: 31.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 31."
         },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
@@ -17394,6 +17791,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −10 to 11 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 1 number right of 0, with 0 in the middle.",
           "INT-8.02/s3": "You knew 11 was greatest, because it is furthest right on the line.",
           "INT-8.02/s4": "You put 11 first and −10 last, the way the question asked."
         },
@@ -17464,7 +17863,10 @@
           ]
         },
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −10 up to 11: 21."
+          "INT-8.02/s1": "You drew the line from −10 to 11 with 0 in the middle.",
+          "INT-8.02/s2": "You placed −10 left of 0 and 11 right of 0, so the steps add.",
+          "INT-8.02/s3": "You counted the steps from −10 up to 11: 21.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 21."
         },
         "templateId": "INT-8.02/t-exam-sea",
         "numbers": [
@@ -17901,6 +18303,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −9 to 4 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 3 numbers left of 0 and 2 numbers right of 0, with 0 in the middle.",
           "INT-8.02/s3": "You knew −9 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −9 first and 4 last, the way the question asked."
         },
@@ -17964,8 +18368,10 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line with 0 and the numbers to its left: −9 and −6.",
           "INT-8.02/s2": "You started at the smallest number, −9, and counted 3 steps.",
-          "INT-8.02/s3": "You moved right from −9, so the number got bigger: −6."
+          "INT-8.02/s3": "You moved right from −9, so the number got bigger: −6.",
+          "INT-8.02/s4": "You wrote the one number the question asked for: −6."
         },
         "templateId": "INT-8.02/t-exam-six",
         "numbers": [
@@ -18105,6 +18511,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −11 to 7 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 1 number right of 0, with 0 in the middle.",
           "INT-8.02/s3": "You knew 7 was greatest, because it is furthest right on the line.",
           "INT-8.02/s4": "You put 7 first and −11 last, the way the question asked."
         },
@@ -18175,7 +18583,10 @@
           ]
         },
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −11 up to 7: 18."
+          "INT-8.02/s1": "You drew the line from −11 to 7 with 0 in the middle.",
+          "INT-8.02/s2": "You placed −11 left of 0 and 7 right of 0, so the steps add.",
+          "INT-8.02/s3": "You counted the steps from −11 up to 7: 18.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 18."
         },
         "templateId": "INT-8.02/t-exam-sea",
         "numbers": [
@@ -18612,6 +19023,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −8 to 3 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 3 numbers left of 0 and 2 numbers right of 0, with 0 in the middle.",
           "INT-8.02/s3": "You knew −8 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −8 first and 3 last, the way the question asked."
         },
@@ -18675,8 +19088,10 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line with 0 and the numbers to its left: −8 and −5.",
           "INT-8.02/s2": "You started at the smallest number, −8, and counted 3 steps.",
-          "INT-8.02/s3": "You moved right from −8, so the number got bigger: −5."
+          "INT-8.02/s3": "You moved right from −8, so the number got bigger: −5.",
+          "INT-8.02/s4": "You wrote the one number the question asked for: −5."
         },
         "templateId": "INT-8.02/t-exam-six",
         "numbers": [
@@ -18816,6 +19231,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −12 to 18 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 2 numbers right of 0.",
           "INT-8.02/s3": "You knew −12 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −12 first and 18 last, the way the question asked."
         },
@@ -18877,7 +19294,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −12 up to −1: 11."
+          "INT-8.02/s1": "You drew the line with 0 and the numbers to its left: −12 and −1.",
+          "INT-8.02/s2": "You placed −12 and −1 on the same side of 0, so the steps subtract.",
+          "INT-8.02/s3": "You counted the steps from −12 up to −1: 11.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 11."
         },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
@@ -18945,7 +19365,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −12 up to 18: 30."
+          "INT-8.02/s1": "You drew the line from −12 to 18 with 0 in the middle.",
+          "INT-8.02/s2": "You placed −12 left of 0 and 18 right of 0, so the steps add.",
+          "INT-8.02/s3": "You counted the steps from −12 up to 18: 30.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 30."
         },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
@@ -19096,6 +19519,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −8 to 18 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 2 numbers right of 0.",
           "INT-8.02/s3": "You knew −8 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −8 first and 18 last, the way the question asked."
         },
@@ -19157,7 +19582,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −8 up to −2: 6."
+          "INT-8.02/s1": "You drew the line with 0 and the numbers to its left: −8 and −2.",
+          "INT-8.02/s2": "You placed −8 and −2 on the same side of 0, so the steps subtract.",
+          "INT-8.02/s3": "You counted the steps from −8 up to −2: 6.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 6."
         },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
@@ -19225,7 +19653,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −8 up to 18: 26."
+          "INT-8.02/s1": "You drew the line from −8 to 18 with 0 in the middle.",
+          "INT-8.02/s2": "You placed −8 left of 0 and 18 right of 0, so the steps add.",
+          "INT-8.02/s3": "You counted the steps from −8 up to 18: 26.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 26."
         },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
@@ -19376,6 +19807,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −7 to 21 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 2 numbers right of 0.",
           "INT-8.02/s3": "You knew −7 was smallest, because it is furthest left on the line.",
           "INT-8.02/s4": "You put −7 first and 21 last, the way the question asked."
         },
@@ -19437,7 +19870,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −7 up to −1: 6."
+          "INT-8.02/s1": "You drew the line with 0 and the numbers to its left: −7 and −1.",
+          "INT-8.02/s2": "You placed −7 and −1 on the same side of 0, so the steps subtract.",
+          "INT-8.02/s3": "You counted the steps from −7 up to −1: 6.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 6."
         },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
@@ -19505,7 +19941,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −7 up to 21: 28."
+          "INT-8.02/s1": "You drew the line from −7 to 21 with 0 in the middle.",
+          "INT-8.02/s2": "You placed −7 left of 0 and 21 right of 0, so the steps add.",
+          "INT-8.02/s3": "You counted the steps from −7 up to 21: 28.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 28."
         },
         "templateId": "INT-8.02/t-exam-temperatures",
         "numbers": [
@@ -19656,6 +20095,8 @@
         ],
         "form": null,
         "whys": {
+          "INT-8.02/s1": "You drew the line from −9 to 5 with 0 in the middle.",
+          "INT-8.02/s2": "You placed 2 numbers left of 0 and 1 number right of 0, with 0 in the middle.",
           "INT-8.02/s3": "You knew 5 was greatest, because it is furthest right on the line.",
           "INT-8.02/s4": "You put 5 first and −9 last, the way the question asked."
         },
@@ -19726,7 +20167,10 @@
           ]
         },
         "whys": {
-          "INT-8.02/s3": "You counted the steps from −9 up to 5: 14."
+          "INT-8.02/s1": "You drew the line from −9 to 5 with 0 in the middle.",
+          "INT-8.02/s2": "You placed −9 left of 0 and 5 right of 0, so the steps add.",
+          "INT-8.02/s3": "You counted the steps from −9 up to 5: 14.",
+          "INT-8.02/s4": "You wrote the number of steps on its own: 14."
         },
         "templateId": "INT-8.02/t-exam-sea",
         "numbers": [

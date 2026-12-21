@@ -575,6 +575,11 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 20 − 12 = 8.",
+          "WHL-7.05/s2": "You checked the next pair too: 28 − 20 = 8, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 8."
+        },
         "templateId": "WHL-7.05/t-easy-rule",
         "numbers": [
           "12",
@@ -621,6 +626,11 @@
           "9.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 18 − 9 = 9.",
+          "WHL-7.05/s2": "You checked the next pair too: 27 − 18 = 9, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 9."
+        },
         "templateId": "WHL-7.05/t-easy-rule",
         "numbers": [
           "9",
@@ -659,6 +669,11 @@
           "9.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 20 − 11 = 9.",
+          "WHL-7.05/s2": "You checked the next pair too: 29 − 20 = 9, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 9."
+        },
         "templateId": "WHL-7.05/t-easy-rule",
         "numbers": [
           "11",
@@ -705,6 +720,11 @@
           "7.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 17 − 10 = 7.",
+          "WHL-7.05/s2": "You checked the next pair too: 24 − 17 = 7, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 7."
+        },
         "templateId": "WHL-7.05/t-easy-rule",
         "numbers": [
           "10",
@@ -795,6 +815,12 @@
           "26.00 30.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 14 − 10 = 4.",
+          "WHL-7.05/s2": "You checked the next pair too: 18 − 14 = 4, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 4.",
+          "WHL-7.05/s4": "You used the rule twice: 22 + 4 = 26, then 26 + 4 = 30."
+        },
         "templateId": "WHL-7.05/t-easy-next-two",
         "numbers": [
           "10",
@@ -841,6 +867,11 @@
           "5.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 16 − 11 = 5.",
+          "WHL-7.05/s2": "You checked the next pair too: 21 − 16 = 5, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 5."
+        },
         "templateId": "WHL-7.05/t-easy-rule",
         "numbers": [
           "11",
@@ -887,6 +918,12 @@
           "34.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 13 − 6 = 7.",
+          "WHL-7.05/s2": "You checked the next pair too: 20 − 13 = 7, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 7.",
+          "WHL-7.05/s4": "You used the rule once more: 27 + 7 = 34."
+        },
         "templateId": "WHL-7.05/t-easy-next",
         "numbers": [
           "6",
@@ -933,6 +970,12 @@
           "31.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 13 − 7 = 6.",
+          "WHL-7.05/s2": "You checked the next pair too: 19 − 13 = 6, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 6.",
+          "WHL-7.05/s4": "You used the rule once more: 25 + 6 = 31."
+        },
         "templateId": "WHL-7.05/t-easy-next",
         "numbers": [
           "7",
@@ -987,6 +1030,12 @@
             "hours",
             "litres"
           ]
+        },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 110 − 60 = 50.",
+          "WHL-7.05/s2": "You checked the next pair too: 160 − 110 = 50, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 50.",
+          "WHL-7.05/s4": "You used the rule once more: 160 + 50 = 210."
         },
         "templateId": "WHL-7.05/t-easy-savings",
         "numbers": [
@@ -1081,6 +1130,12 @@
           "24.00 27.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 15 − 12 = 3.",
+          "WHL-7.05/s2": "You checked the next pair too: 18 − 15 = 3, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 3.",
+          "WHL-7.05/s4": "You used the rule twice: 21 + 3 = 24, then 24 + 3 = 27."
+        },
         "templateId": "WHL-7.05/t-easy-next-two",
         "numbers": [
           "12",
@@ -1171,6 +1226,12 @@
           "28.00 34.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 10 − 4 = 6.",
+          "WHL-7.05/s2": "You checked the next pair too: 16 − 10 = 6, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 6.",
+          "WHL-7.05/s4": "You used the rule twice: 22 + 6 = 28, then 28 + 6 = 34."
+        },
         "templateId": "WHL-7.05/t-easy-next-two",
         "numbers": [
           "4",
@@ -1217,6 +1278,11 @@
           "4.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 6 − 2 = 4.",
+          "WHL-7.05/s2": "You checked the next pair too: 10 − 6 = 4, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 4."
+        },
         "templateId": "WHL-7.05/t-easy-rule",
         "numbers": [
           "2",
@@ -1272,6 +1338,12 @@
             "litres"
           ]
         },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 140 − 100 = 40.",
+          "WHL-7.05/s2": "You checked the next pair too: 180 − 140 = 40, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 40.",
+          "WHL-7.05/s4": "You used the rule once more: 180 + 40 = 220."
+        },
         "templateId": "WHL-7.05/t-easy-savings",
         "numbers": [
           "100",
@@ -1321,6 +1393,12 @@
           "11.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 5 − 3 = 2.",
+          "WHL-7.05/s2": "You checked the next pair too: 7 − 5 = 2, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 2.",
+          "WHL-7.05/s4": "You used the rule once more: 9 + 2 = 11."
+        },
         "templateId": "WHL-7.05/t-easy-next",
         "numbers": [
           "3",
@@ -1367,6 +1445,11 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 13 − 5 = 8.",
+          "WHL-7.05/s2": "You checked the next pair too: 21 − 13 = 8, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 8."
+        },
         "templateId": "WHL-7.05/t-easy-rule",
         "numbers": [
           "5",
@@ -1413,6 +1496,12 @@
           "43.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 16 − 7 = 9.",
+          "WHL-7.05/s2": "You checked the next pair too: 25 − 16 = 9, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 9.",
+          "WHL-7.05/s4": "You used the rule once more: 34 + 9 = 43."
+        },
         "templateId": "WHL-7.05/t-easy-next",
         "numbers": [
           "7",
@@ -1459,6 +1548,12 @@
           "36.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 12 − 4 = 8.",
+          "WHL-7.05/s2": "You checked the next pair too: 20 − 12 = 8, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 8.",
+          "WHL-7.05/s4": "You used the rule once more: 28 + 8 = 36."
+        },
         "templateId": "WHL-7.05/t-easy-next",
         "numbers": [
           "4",
@@ -1549,6 +1644,12 @@
           "16.00 19.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 7 − 4 = 3.",
+          "WHL-7.05/s2": "You checked the next pair too: 10 − 7 = 3, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 3.",
+          "WHL-7.05/s4": "You used the rule twice: 13 + 3 = 16, then 16 + 3 = 19."
+        },
         "templateId": "WHL-7.05/t-easy-next-two",
         "numbers": [
           "4",
@@ -1595,6 +1696,11 @@
           "7.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 13 − 6 = 7.",
+          "WHL-7.05/s2": "You checked the next pair too: 20 − 13 = 7, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 7."
+        },
         "templateId": "WHL-7.05/t-easy-rule",
         "numbers": [
           "6",
@@ -1685,6 +1791,12 @@
           "18.00 21.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 9 − 6 = 3.",
+          "WHL-7.05/s2": "You checked the next pair too: 12 − 9 = 3, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 3.",
+          "WHL-7.05/s4": "You used the rule twice: 15 + 3 = 18, then 18 + 3 = 21."
+        },
         "templateId": "WHL-7.05/t-easy-next-two",
         "numbers": [
           "6",
@@ -1740,6 +1852,12 @@
             "litres"
           ]
         },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 160 − 120 = 40.",
+          "WHL-7.05/s2": "You checked the next pair too: 200 − 160 = 40, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 40.",
+          "WHL-7.05/s4": "You used the rule once more: 200 + 40 = 240."
+        },
         "templateId": "WHL-7.05/t-easy-savings",
         "numbers": [
           "120",
@@ -1789,6 +1907,11 @@
           "5.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 12 − 7 = 5.",
+          "WHL-7.05/s2": "You checked the next pair too: 17 − 12 = 5, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 5."
+        },
         "templateId": "WHL-7.05/t-easy-rule",
         "numbers": [
           "7",
@@ -1835,6 +1958,12 @@
           "44.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 17 − 8 = 9.",
+          "WHL-7.05/s2": "You checked the next pair too: 26 − 17 = 9, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 9.",
+          "WHL-7.05/s4": "You used the rule once more: 35 + 9 = 44."
+        },
         "templateId": "WHL-7.05/t-easy-next",
         "numbers": [
           "8",
@@ -1890,6 +2019,12 @@
             "litres"
           ]
         },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 80 − 50 = 30.",
+          "WHL-7.05/s2": "You checked the next pair too: 110 − 80 = 30, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 30.",
+          "WHL-7.05/s4": "You used the rule once more: 110 + 30 = 140."
+        },
         "templateId": "WHL-7.05/t-easy-savings",
         "numbers": [
           "50",
@@ -1939,6 +2074,11 @@
           "7.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 18 − 11 = 7.",
+          "WHL-7.05/s2": "You checked the next pair too: 25 − 18 = 7, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 7."
+        },
         "templateId": "WHL-7.05/t-easy-rule",
         "numbers": [
           "11",
@@ -1993,6 +2133,12 @@
             "hours",
             "litres"
           ]
+        },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 150 − 100 = 50.",
+          "WHL-7.05/s2": "You checked the next pair too: 200 − 150 = 50, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 50.",
+          "WHL-7.05/s4": "You used the rule once more: 200 + 50 = 250."
         },
         "templateId": "WHL-7.05/t-easy-savings",
         "numbers": [
@@ -2087,6 +2233,12 @@
           "27.00 31.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 15 − 11 = 4.",
+          "WHL-7.05/s2": "You checked the next pair too: 19 − 15 = 4, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 4.",
+          "WHL-7.05/s4": "You used the rule twice: 23 + 4 = 27, then 27 + 4 = 31."
+        },
         "templateId": "WHL-7.05/t-easy-next-two",
         "numbers": [
           "11",
@@ -2133,6 +2285,12 @@
           "26.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 8 − 2 = 6.",
+          "WHL-7.05/s2": "You checked the next pair too: 14 − 8 = 6, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 6.",
+          "WHL-7.05/s4": "You used the rule once more: 20 + 6 = 26."
+        },
         "templateId": "WHL-7.05/t-easy-next",
         "numbers": [
           "2",
@@ -2223,6 +2381,12 @@
           "43.00 51.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 19 − 11 = 8.",
+          "WHL-7.05/s2": "You checked the next pair too: 27 − 19 = 8, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 8.",
+          "WHL-7.05/s4": "You used the rule twice: 35 + 8 = 43, then 43 + 8 = 51."
+        },
         "templateId": "WHL-7.05/t-easy-next-two",
         "numbers": [
           "11",
@@ -2278,6 +2442,12 @@
             "litres"
           ]
         },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 170 − 120 = 50.",
+          "WHL-7.05/s2": "You checked the next pair too: 220 − 170 = 50, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 50.",
+          "WHL-7.05/s4": "You used the rule once more: 220 + 50 = 270."
+        },
         "templateId": "WHL-7.05/t-easy-savings",
         "numbers": [
           "120",
@@ -2327,6 +2497,12 @@
           "27.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 9 − 3 = 6.",
+          "WHL-7.05/s2": "You checked the next pair too: 15 − 9 = 6, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 6.",
+          "WHL-7.05/s4": "You used the rule once more: 21 + 6 = 27."
+        },
         "templateId": "WHL-7.05/t-easy-next",
         "numbers": [
           "3",
@@ -2373,6 +2549,11 @@
           "7.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 9 − 2 = 7.",
+          "WHL-7.05/s2": "You checked the next pair too: 16 − 9 = 7, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 7."
+        },
         "templateId": "WHL-7.05/t-easy-rule",
         "numbers": [
           "2",
@@ -2463,6 +2644,12 @@
           "44.00 52.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 20 − 12 = 8.",
+          "WHL-7.05/s2": "You checked the next pair too: 28 − 20 = 8, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 8.",
+          "WHL-7.05/s4": "You used the rule twice: 36 + 8 = 44, then 44 + 8 = 52."
+        },
         "templateId": "WHL-7.05/t-easy-next-two",
         "numbers": [
           "12",
@@ -2509,6 +2696,11 @@
           "7.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 12 − 5 = 7.",
+          "WHL-7.05/s2": "You checked the next pair too: 19 − 12 = 7, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 7."
+        },
         "templateId": "WHL-7.05/t-easy-rule",
         "numbers": [
           "5",
@@ -2555,6 +2747,12 @@
           "14.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 8 − 6 = 2.",
+          "WHL-7.05/s2": "You checked the next pair too: 10 − 8 = 2, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 2.",
+          "WHL-7.05/s4": "You used the rule once more: 12 + 2 = 14."
+        },
         "templateId": "WHL-7.05/t-easy-next",
         "numbers": [
           "6",
@@ -2601,6 +2799,11 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 16 − 8 = 8.",
+          "WHL-7.05/s2": "You checked the next pair too: 24 − 16 = 8, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 8."
+        },
         "templateId": "WHL-7.05/t-easy-rule",
         "numbers": [
           "8",
@@ -2639,6 +2842,11 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 12 − 9 = 3.",
+          "WHL-7.05/s2": "You checked the next pair too: 15 − 12 = 3, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 3."
+        },
         "templateId": "WHL-7.05/t-easy-rule",
         "numbers": [
           "9",
@@ -2729,6 +2937,12 @@
           "39.00 47.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 15 − 7 = 8.",
+          "WHL-7.05/s2": "You checked the next pair too: 23 − 15 = 8, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 8.",
+          "WHL-7.05/s4": "You used the rule twice: 31 + 8 = 39, then 39 + 8 = 47."
+        },
         "templateId": "WHL-7.05/t-easy-next-two",
         "numbers": [
           "7",
@@ -2775,6 +2989,11 @@
           "9.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 15 − 6 = 9.",
+          "WHL-7.05/s2": "You checked the next pair too: 24 − 15 = 9, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 9."
+        },
         "templateId": "WHL-7.05/t-easy-rule",
         "numbers": [
           "6",
@@ -2865,6 +3084,12 @@
           "36.00 43.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 15 − 8 = 7.",
+          "WHL-7.05/s2": "You checked the next pair too: 22 − 15 = 7, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 7.",
+          "WHL-7.05/s4": "You used the rule twice: 29 + 7 = 36, then 36 + 7 = 43."
+        },
         "templateId": "WHL-7.05/t-easy-next-two",
         "numbers": [
           "8",
@@ -2911,6 +3136,12 @@
           "25.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 13 − 9 = 4.",
+          "WHL-7.05/s2": "You checked the next pair too: 17 − 13 = 4, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 4.",
+          "WHL-7.05/s4": "You used the rule once more: 21 + 4 = 25."
+        },
         "templateId": "WHL-7.05/t-easy-next",
         "numbers": [
           "9",
@@ -2966,6 +3197,12 @@
             "litres"
           ]
         },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 80 − 60 = 20.",
+          "WHL-7.05/s2": "You checked the next pair too: 100 − 80 = 20, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 20.",
+          "WHL-7.05/s4": "You used the rule once more: 100 + 20 = 120."
+        },
         "templateId": "WHL-7.05/t-easy-savings",
         "numbers": [
           "60",
@@ -3015,6 +3252,12 @@
           "37.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 13 − 5 = 8.",
+          "WHL-7.05/s2": "You checked the next pair too: 21 − 13 = 8, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 8.",
+          "WHL-7.05/s4": "You used the rule once more: 29 + 8 = 37."
+        },
         "templateId": "WHL-7.05/t-easy-next",
         "numbers": [
           "5",
@@ -3061,6 +3304,11 @@
           "8.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 18 − 10 = 8.",
+          "WHL-7.05/s2": "You checked the next pair too: 26 − 18 = 8, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 8."
+        },
         "templateId": "WHL-7.05/t-easy-rule",
         "numbers": [
           "10",
@@ -3116,6 +3364,12 @@
             "litres"
           ]
         },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 120 − 100 = 20.",
+          "WHL-7.05/s2": "You checked the next pair too: 140 − 120 = 20, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 20.",
+          "WHL-7.05/s4": "You used the rule once more: 140 + 20 = 160."
+        },
         "templateId": "WHL-7.05/t-easy-savings",
         "numbers": [
           "100",
@@ -3165,6 +3419,11 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 5 − 2 = 3.",
+          "WHL-7.05/s2": "You checked the next pair too: 8 − 5 = 3, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 3."
+        },
         "templateId": "WHL-7.05/t-easy-rule",
         "numbers": [
           "2",
@@ -3211,6 +3470,11 @@
           "3.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 8 − 5 = 3.",
+          "WHL-7.05/s2": "You checked the next pair too: 11 − 8 = 3, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 3."
+        },
         "templateId": "WHL-7.05/t-easy-rule",
         "numbers": [
           "5",
@@ -3301,6 +3565,12 @@
           "24.00 29.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 9 − 4 = 5.",
+          "WHL-7.05/s2": "You checked the next pair too: 14 − 9 = 5, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 5.",
+          "WHL-7.05/s4": "You used the rule twice: 19 + 5 = 24, then 24 + 5 = 29."
+        },
         "templateId": "WHL-7.05/t-easy-next-two",
         "numbers": [
           "4",
@@ -3355,6 +3625,12 @@
             "hours",
             "litres"
           ]
+        },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 70 − 50 = 20.",
+          "WHL-7.05/s2": "You checked the next pair too: 90 − 70 = 20, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 20.",
+          "WHL-7.05/s4": "You used the rule once more: 90 + 20 = 110."
         },
         "templateId": "WHL-7.05/t-easy-savings",
         "numbers": [
@@ -3449,6 +3725,12 @@
           "32.00 38.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 14 − 8 = 6.",
+          "WHL-7.05/s2": "You checked the next pair too: 20 − 14 = 6, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 6.",
+          "WHL-7.05/s4": "You used the rule twice: 26 + 6 = 32, then 32 + 6 = 38."
+        },
         "templateId": "WHL-7.05/t-easy-next-two",
         "numbers": [
           "8",
@@ -3495,6 +3777,12 @@
           "16.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 7 − 4 = 3.",
+          "WHL-7.05/s2": "You checked the next pair too: 10 − 7 = 3, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 3.",
+          "WHL-7.05/s4": "You used the rule once more: 13 + 3 = 16."
+        },
         "templateId": "WHL-7.05/t-easy-next",
         "numbers": [
           "4",
@@ -3585,6 +3873,12 @@
           "41.00 50.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 14 − 5 = 9.",
+          "WHL-7.05/s2": "You checked the next pair too: 23 − 14 = 9, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 9.",
+          "WHL-7.05/s4": "You used the rule twice: 32 + 9 = 41, then 41 + 9 = 50."
+        },
         "templateId": "WHL-7.05/t-easy-next-two",
         "numbers": [
           "5",
@@ -3639,6 +3933,12 @@
             "hours",
             "litres"
           ]
+        },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 130 − 100 = 30.",
+          "WHL-7.05/s2": "You checked the next pair too: 160 − 130 = 30, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 30.",
+          "WHL-7.05/s4": "You used the rule once more: 160 + 30 = 190."
         },
         "templateId": "WHL-7.05/t-easy-savings",
         "numbers": [
@@ -3733,6 +4033,12 @@
           "44.00 53.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 17 − 8 = 9.",
+          "WHL-7.05/s2": "You checked the next pair too: 26 − 17 = 9, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 9.",
+          "WHL-7.05/s4": "You used the rule twice: 35 + 9 = 44, then 44 + 9 = 53."
+        },
         "templateId": "WHL-7.05/t-easy-next-two",
         "numbers": [
           "8",
@@ -3788,6 +4094,12 @@
             "litres"
           ]
         },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 100 − 50 = 50.",
+          "WHL-7.05/s2": "You checked the next pair too: 150 − 100 = 50, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 50.",
+          "WHL-7.05/s4": "You used the rule once more: 150 + 50 = 200."
+        },
         "templateId": "WHL-7.05/t-easy-savings",
         "numbers": [
           "50",
@@ -3837,6 +4149,12 @@
           "31.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 10 − 3 = 7.",
+          "WHL-7.05/s2": "You checked the next pair too: 17 − 10 = 7, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 7.",
+          "WHL-7.05/s4": "You used the rule once more: 24 + 7 = 31."
+        },
         "templateId": "WHL-7.05/t-easy-next",
         "numbers": [
           "3",
@@ -3927,6 +4245,12 @@
           "39.00 46.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 18 − 11 = 7.",
+          "WHL-7.05/s2": "You checked the next pair too: 25 − 18 = 7, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 7.",
+          "WHL-7.05/s4": "You used the rule twice: 32 + 7 = 39, then 39 + 7 = 46."
+        },
         "templateId": "WHL-7.05/t-easy-next-two",
         "numbers": [
           "11",
@@ -3973,6 +4297,12 @@
           "20.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 8 − 4 = 4.",
+          "WHL-7.05/s2": "You checked the next pair too: 12 − 8 = 4, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 4.",
+          "WHL-7.05/s4": "You used the rule once more: 16 + 4 = 20."
+        },
         "templateId": "WHL-7.05/t-easy-next",
         "numbers": [
           "4",
@@ -4019,6 +4349,11 @@
           "6.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 14 − 8 = 6.",
+          "WHL-7.05/s2": "You checked the next pair too: 20 − 14 = 6, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 6."
+        },
         "templateId": "WHL-7.05/t-easy-rule",
         "numbers": [
           "8",
@@ -4109,6 +4444,12 @@
           "31.00 36.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 16 − 11 = 5.",
+          "WHL-7.05/s2": "You checked the next pair too: 21 − 16 = 5, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 5.",
+          "WHL-7.05/s4": "You used the rule twice: 26 + 5 = 31, then 31 + 5 = 36."
+        },
         "templateId": "WHL-7.05/t-easy-next-two",
         "numbers": [
           "11",
@@ -4157,6 +4498,12 @@
           "34.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 25 − 16 = 9.",
+          "WHL-7.05/s2": "You checked the far pair too: 52 − 43 = 9, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 9.",
+          "WHL-7.05/s4": "You used the rule from 25: 25 + 9 = 34."
+        },
         "templateId": "WHL-7.05/t-std-missing",
         "numbers": [
           "16",
@@ -4203,6 +4550,12 @@
           "162.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: the gaps are 4, 12 and 36, not the same.",
+          "WHL-7.05/s2": "You divided instead: 6 ÷ 2 = 3, and every pair gives 3.",
+          "WHL-7.05/s3": "You said the rule in words: multiply by 3.",
+          "WHL-7.05/s4": "You used the rule once more: 54 × 3 = 162."
+        },
         "templateId": "WHL-7.05/t-std-geometric",
         "numbers": [
           "2",
@@ -4249,6 +4602,12 @@
           "405.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: the gaps are 10, 30 and 90, not the same.",
+          "WHL-7.05/s2": "You divided instead: 15 ÷ 5 = 3, and every pair gives 3.",
+          "WHL-7.05/s3": "You said the rule in words: multiply by 3.",
+          "WHL-7.05/s4": "You used the rule once more: 135 × 3 = 405."
+        },
         "templateId": "WHL-7.05/t-std-geometric",
         "numbers": [
           "5",
@@ -4304,6 +4663,12 @@
             "km"
           ]
         },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 13 − 9 = 4.",
+          "WHL-7.05/s2": "You checked the next pair too: 17 − 13 = 4, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 4.",
+          "WHL-7.05/s4": "You used the rule 6 times from the first term 9: 9 + 24 = 33."
+        },
         "templateId": "WHL-7.05/t-std-rover",
         "numbers": [
           "9",
@@ -4353,6 +4718,12 @@
           "17.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 11 − 5 = 6.",
+          "WHL-7.05/s2": "You checked the far pair too: 29 − 23 = 6, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 6.",
+          "WHL-7.05/s4": "You used the rule from 11: 11 + 6 = 17."
+        },
         "templateId": "WHL-7.05/t-std-missing",
         "numbers": [
           "5",
@@ -4408,6 +4779,12 @@
             "km"
           ]
         },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 17 − 11 = 6.",
+          "WHL-7.05/s2": "You checked the next pair too: 23 − 17 = 6, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 6.",
+          "WHL-7.05/s4": "You used the rule 8 times from the first term 11: 11 + 48 = 59."
+        },
         "templateId": "WHL-7.05/t-std-rover",
         "numbers": [
           "11",
@@ -4457,6 +4834,12 @@
           "77.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 13 − 5 = 8.",
+          "WHL-7.05/s2": "You checked the next pair too: 21 − 13 = 8, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 8.",
+          "WHL-7.05/s4": "You used the rule 9 times from the first term 5: 5 + 72 = 77."
+        },
         "templateId": "WHL-7.05/t-std-nth",
         "numbers": [
           "5",
@@ -4504,6 +4887,12 @@
           "24.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 18 − 12 = 6.",
+          "WHL-7.05/s2": "You checked the far pair too: 36 − 30 = 6, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 6.",
+          "WHL-7.05/s4": "You used the rule from 18: 18 + 6 = 24."
+        },
         "templateId": "WHL-7.05/t-std-missing",
         "numbers": [
           "12",
@@ -4550,6 +4939,12 @@
           "50.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 62 − 59 = 3.",
+          "WHL-7.05/s2": "You checked the next pair too: 59 − 56 = 3, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: subtract 3.",
+          "WHL-7.05/s4": "You used the rule once more: 53 − 3 = 50."
+        },
         "templateId": "WHL-7.05/t-std-down",
         "numbers": [
           "62",
@@ -4596,6 +4991,12 @@
           "21.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 17 − 13 = 4.",
+          "WHL-7.05/s2": "You checked the far pair too: 29 − 25 = 4, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 4.",
+          "WHL-7.05/s4": "You used the rule from 17: 17 + 4 = 21."
+        },
         "templateId": "WHL-7.05/t-std-missing",
         "numbers": [
           "13",
@@ -4642,6 +5043,12 @@
           "27.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 22 − 17 = 5.",
+          "WHL-7.05/s2": "You checked the far pair too: 37 − 32 = 5, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 5.",
+          "WHL-7.05/s4": "You used the rule from 22: 22 + 5 = 27."
+        },
         "templateId": "WHL-7.05/t-std-missing",
         "numbers": [
           "17",
@@ -4697,6 +5104,12 @@
             "km"
           ]
         },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 19 − 13 = 6.",
+          "WHL-7.05/s2": "You checked the next pair too: 25 − 19 = 6, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 6.",
+          "WHL-7.05/s4": "You used the rule 9 times from the first term 13: 13 + 54 = 67."
+        },
         "templateId": "WHL-7.05/t-std-rover",
         "numbers": [
           "13",
@@ -4746,6 +5159,12 @@
           "324.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: the gaps are 8, 24 and 72, not the same.",
+          "WHL-7.05/s2": "You divided instead: 12 ÷ 4 = 3, and every pair gives 3.",
+          "WHL-7.05/s3": "You said the rule in words: multiply by 3.",
+          "WHL-7.05/s4": "You used the rule once more: 108 × 3 = 324."
+        },
         "templateId": "WHL-7.05/t-std-geometric",
         "numbers": [
           "4",
@@ -4792,6 +5211,12 @@
           "30.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 24 − 18 = 6.",
+          "WHL-7.05/s2": "You checked the far pair too: 42 − 36 = 6, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 6.",
+          "WHL-7.05/s4": "You used the rule from 24: 24 + 6 = 30."
+        },
         "templateId": "WHL-7.05/t-std-missing",
         "numbers": [
           "18",
@@ -4838,6 +5263,12 @@
           "243.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: the gaps are 6, 18 and 54, not the same.",
+          "WHL-7.05/s2": "You divided instead: 9 ÷ 3 = 3, and every pair gives 3.",
+          "WHL-7.05/s3": "You said the rule in words: multiply by 3.",
+          "WHL-7.05/s4": "You used the rule once more: 81 × 3 = 243."
+        },
         "templateId": "WHL-7.05/t-std-geometric",
         "numbers": [
           "3",
@@ -4884,6 +5315,12 @@
           "92.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 120 − 113 = 7.",
+          "WHL-7.05/s2": "You checked the next pair too: 113 − 106 = 7, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: subtract 7.",
+          "WHL-7.05/s4": "You used the rule once more: 99 − 7 = 92."
+        },
         "templateId": "WHL-7.05/t-std-down",
         "numbers": [
           "120",
@@ -4930,6 +5367,12 @@
           "93.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 105 − 102 = 3.",
+          "WHL-7.05/s2": "You checked the next pair too: 102 − 99 = 3, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: subtract 3.",
+          "WHL-7.05/s4": "You used the rule once more: 96 − 3 = 93."
+        },
         "templateId": "WHL-7.05/t-std-down",
         "numbers": [
           "105",
@@ -4985,6 +5428,12 @@
             "km"
           ]
         },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 20 − 11 = 9.",
+          "WHL-7.05/s2": "You checked the next pair too: 29 − 20 = 9, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 9.",
+          "WHL-7.05/s4": "You used the rule 9 times from the first term 11: 11 + 81 = 92."
+        },
         "templateId": "WHL-7.05/t-std-rover",
         "numbers": [
           "11",
@@ -5034,6 +5483,12 @@
           "46.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 16 − 11 = 5.",
+          "WHL-7.05/s2": "You checked the next pair too: 21 − 16 = 5, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 5.",
+          "WHL-7.05/s4": "You used the rule 7 times from the first term 11: 11 + 35 = 46."
+        },
         "templateId": "WHL-7.05/t-std-nth",
         "numbers": [
           "11",
@@ -5090,6 +5545,12 @@
             "km"
           ]
         },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 24 − 15 = 9.",
+          "WHL-7.05/s2": "You checked the next pair too: 33 − 24 = 9, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 9.",
+          "WHL-7.05/s4": "You used the rule 9 times from the first term 15: 15 + 81 = 96."
+        },
         "templateId": "WHL-7.05/t-std-rover",
         "numbers": [
           "15",
@@ -5139,6 +5600,12 @@
           "117.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 18 − 9 = 9.",
+          "WHL-7.05/s2": "You checked the next pair too: 27 − 18 = 9, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 9.",
+          "WHL-7.05/s4": "You used the rule 12 times from the first term 9: 9 + 108 = 117."
+        },
         "templateId": "WHL-7.05/t-std-nth",
         "numbers": [
           "9",
@@ -5186,6 +5653,12 @@
           "17.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 12 − 7 = 5.",
+          "WHL-7.05/s2": "You checked the far pair too: 27 − 22 = 5, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 5.",
+          "WHL-7.05/s4": "You used the rule from 12: 12 + 5 = 17."
+        },
         "templateId": "WHL-7.05/t-std-missing",
         "numbers": [
           "7",
@@ -5232,6 +5705,12 @@
           "18.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 14 − 10 = 4.",
+          "WHL-7.05/s2": "You checked the far pair too: 26 − 22 = 4, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 4.",
+          "WHL-7.05/s4": "You used the rule from 14: 14 + 4 = 18."
+        },
         "templateId": "WHL-7.05/t-std-missing",
         "numbers": [
           "10",
@@ -5278,6 +5757,12 @@
           "43.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 15 − 11 = 4.",
+          "WHL-7.05/s2": "You checked the next pair too: 19 − 15 = 4, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 4.",
+          "WHL-7.05/s4": "You used the rule 8 times from the first term 11: 11 + 32 = 43."
+        },
         "templateId": "WHL-7.05/t-std-nth",
         "numbers": [
           "11",
@@ -5325,6 +5810,12 @@
           "80.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: the gaps are 5, 10 and 20, not the same.",
+          "WHL-7.05/s2": "You divided instead: 10 ÷ 5 = 2, and every pair gives 2.",
+          "WHL-7.05/s3": "You said the rule in words: multiply by 2.",
+          "WHL-7.05/s4": "You used the rule once more: 40 × 2 = 80."
+        },
         "templateId": "WHL-7.05/t-std-geometric",
         "numbers": [
           "5",
@@ -5371,6 +5862,12 @@
           "48.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: the gaps are 3, 6 and 12, not the same.",
+          "WHL-7.05/s2": "You divided instead: 6 ÷ 3 = 2, and every pair gives 2.",
+          "WHL-7.05/s3": "You said the rule in words: multiply by 2.",
+          "WHL-7.05/s4": "You used the rule once more: 24 × 2 = 48."
+        },
         "templateId": "WHL-7.05/t-std-geometric",
         "numbers": [
           "3",
@@ -5417,6 +5914,12 @@
           "104.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 116 − 113 = 3.",
+          "WHL-7.05/s2": "You checked the next pair too: 113 − 110 = 3, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: subtract 3.",
+          "WHL-7.05/s4": "You used the rule once more: 107 − 3 = 104."
+        },
         "templateId": "WHL-7.05/t-std-down",
         "numbers": [
           "116",
@@ -5472,6 +5975,12 @@
             "km"
           ]
         },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 18 − 10 = 8.",
+          "WHL-7.05/s2": "You checked the next pair too: 26 − 18 = 8, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 8.",
+          "WHL-7.05/s4": "You used the rule 10 times from the first term 10: 10 + 80 = 90."
+        },
         "templateId": "WHL-7.05/t-std-rover",
         "numbers": [
           "10",
@@ -5521,6 +6030,12 @@
           "67.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 11 − 4 = 7.",
+          "WHL-7.05/s2": "You checked the next pair too: 18 − 11 = 7, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 7.",
+          "WHL-7.05/s4": "You used the rule 9 times from the first term 4: 4 + 63 = 67."
+        },
         "templateId": "WHL-7.05/t-std-nth",
         "numbers": [
           "4",
@@ -5568,6 +6083,12 @@
           "86.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 106 − 101 = 5.",
+          "WHL-7.05/s2": "You checked the next pair too: 101 − 96 = 5, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: subtract 5.",
+          "WHL-7.05/s4": "You used the rule once more: 91 − 5 = 86."
+        },
         "templateId": "WHL-7.05/t-std-down",
         "numbers": [
           "106",
@@ -5614,6 +6135,12 @@
           "96.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 116 − 111 = 5.",
+          "WHL-7.05/s2": "You checked the next pair too: 111 − 106 = 5, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: subtract 5.",
+          "WHL-7.05/s4": "You used the rule once more: 101 − 5 = 96."
+        },
         "templateId": "WHL-7.05/t-std-down",
         "numbers": [
           "116",
@@ -5660,6 +6187,12 @@
           "81.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 113 − 105 = 8.",
+          "WHL-7.05/s2": "You checked the next pair too: 105 − 97 = 8, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: subtract 8.",
+          "WHL-7.05/s4": "You used the rule once more: 89 − 8 = 81."
+        },
         "templateId": "WHL-7.05/t-std-down",
         "numbers": [
           "113",
@@ -5706,6 +6239,12 @@
           "68.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 96 − 89 = 7.",
+          "WHL-7.05/s2": "You checked the next pair too: 89 − 82 = 7, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: subtract 7.",
+          "WHL-7.05/s4": "You used the rule once more: 75 − 7 = 68."
+        },
         "templateId": "WHL-7.05/t-std-down",
         "numbers": [
           "96",
@@ -5752,6 +6291,12 @@
           "64.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: the gaps are 4, 8 and 16, not the same.",
+          "WHL-7.05/s2": "You divided instead: 8 ÷ 4 = 2, and every pair gives 2.",
+          "WHL-7.05/s3": "You said the rule in words: multiply by 2.",
+          "WHL-7.05/s4": "You used the rule once more: 32 × 2 = 64."
+        },
         "templateId": "WHL-7.05/t-std-geometric",
         "numbers": [
           "4",
@@ -5798,6 +6343,12 @@
           "98.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 14 − 7 = 7.",
+          "WHL-7.05/s2": "You checked the next pair too: 21 − 14 = 7, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 7.",
+          "WHL-7.05/s4": "You used the rule 13 times from the first term 7: 7 + 91 = 98."
+        },
         "templateId": "WHL-7.05/t-std-nth",
         "numbers": [
           "7",
@@ -5845,6 +6396,12 @@
           "54.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 78 − 72 = 6.",
+          "WHL-7.05/s2": "You checked the next pair too: 72 − 66 = 6, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: subtract 6.",
+          "WHL-7.05/s4": "You used the rule once more: 60 − 6 = 54."
+        },
         "templateId": "WHL-7.05/t-std-down",
         "numbers": [
           "78",
@@ -5900,6 +6457,12 @@
             "km"
           ]
         },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 24 − 15 = 9.",
+          "WHL-7.05/s2": "You checked the next pair too: 33 − 24 = 9, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 9.",
+          "WHL-7.05/s4": "You used the rule 7 times from the first term 15: 15 + 63 = 78."
+        },
         "templateId": "WHL-7.05/t-std-rover",
         "numbers": [
           "15",
@@ -5949,6 +6512,12 @@
           "67.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 91 − 85 = 6.",
+          "WHL-7.05/s2": "You checked the next pair too: 85 − 79 = 6, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: subtract 6.",
+          "WHL-7.05/s4": "You used the rule once more: 73 − 6 = 67."
+        },
         "templateId": "WHL-7.05/t-std-down",
         "numbers": [
           "91",
@@ -5995,6 +6564,12 @@
           "76.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 11 − 6 = 5.",
+          "WHL-7.05/s2": "You checked the next pair too: 16 − 11 = 5, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 5.",
+          "WHL-7.05/s4": "You used the rule 14 times from the first term 6: 6 + 70 = 76."
+        },
         "templateId": "WHL-7.05/t-std-nth",
         "numbers": [
           "6",
@@ -6042,6 +6617,12 @@
           "112.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 21 − 14 = 7.",
+          "WHL-7.05/s2": "You checked the next pair too: 28 − 21 = 7, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 7.",
+          "WHL-7.05/s4": "You used the rule 14 times from the first term 14: 14 + 98 = 112."
+        },
         "templateId": "WHL-7.05/t-std-nth",
         "numbers": [
           "14",
@@ -6089,6 +6670,12 @@
           "49.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 77 − 70 = 7.",
+          "WHL-7.05/s2": "You checked the next pair too: 70 − 63 = 7, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: subtract 7.",
+          "WHL-7.05/s4": "You used the rule once more: 56 − 7 = 49."
+        },
         "templateId": "WHL-7.05/t-std-down",
         "numbers": [
           "77",
@@ -6144,6 +6731,12 @@
             "km"
           ]
         },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 19 − 14 = 5.",
+          "WHL-7.05/s2": "You checked the next pair too: 24 − 19 = 5, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 5.",
+          "WHL-7.05/s4": "You used the rule 9 times from the first term 14: 14 + 45 = 59."
+        },
         "templateId": "WHL-7.05/t-std-rover",
         "numbers": [
           "14",
@@ -6193,6 +6786,12 @@
           "61.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 9 − 5 = 4.",
+          "WHL-7.05/s2": "You checked the next pair too: 13 − 9 = 4, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 4.",
+          "WHL-7.05/s4": "You used the rule 14 times from the first term 5: 5 + 56 = 61."
+        },
         "templateId": "WHL-7.05/t-std-nth",
         "numbers": [
           "5",
@@ -6240,6 +6839,12 @@
           "21.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 16 − 11 = 5.",
+          "WHL-7.05/s2": "You checked the far pair too: 31 − 26 = 5, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 5.",
+          "WHL-7.05/s4": "You used the rule from 16: 16 + 5 = 21."
+        },
         "templateId": "WHL-7.05/t-std-missing",
         "numbers": [
           "11",
@@ -6286,6 +6891,12 @@
           "114.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 18 − 10 = 8.",
+          "WHL-7.05/s2": "You checked the next pair too: 26 − 18 = 8, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 8.",
+          "WHL-7.05/s4": "You used the rule 13 times from the first term 10: 10 + 104 = 114."
+        },
         "templateId": "WHL-7.05/t-std-nth",
         "numbers": [
           "10",
@@ -6333,6 +6944,12 @@
           "30.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 22 − 14 = 8.",
+          "WHL-7.05/s2": "You checked the far pair too: 46 − 38 = 8, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 8.",
+          "WHL-7.05/s4": "You used the rule from 22: 22 + 8 = 30."
+        },
         "templateId": "WHL-7.05/t-std-missing",
         "numbers": [
           "14",
@@ -6379,6 +6996,12 @@
           "90.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 18 − 10 = 8.",
+          "WHL-7.05/s2": "You checked the next pair too: 26 − 18 = 8, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 8.",
+          "WHL-7.05/s4": "You used the rule 10 times from the first term 10: 10 + 80 = 90."
+        },
         "templateId": "WHL-7.05/t-std-nth",
         "numbers": [
           "10",
@@ -6426,6 +7049,12 @@
           "23.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 16 − 9 = 7.",
+          "WHL-7.05/s2": "You checked the far pair too: 37 − 30 = 7, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 7.",
+          "WHL-7.05/s4": "You used the rule from 16: 16 + 7 = 23."
+        },
         "templateId": "WHL-7.05/t-std-missing",
         "numbers": [
           "9",
@@ -6481,6 +7110,12 @@
             "km"
           ]
         },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 15 − 9 = 6.",
+          "WHL-7.05/s2": "You checked the next pair too: 21 − 15 = 6, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 6.",
+          "WHL-7.05/s4": "You used the rule 6 times from the first term 9: 9 + 36 = 45."
+        },
         "templateId": "WHL-7.05/t-std-rover",
         "numbers": [
           "9",
@@ -6530,6 +7165,12 @@
           "31.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 7 − 3 = 4.",
+          "WHL-7.05/s2": "You checked the next pair too: 11 − 7 = 4, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 4.",
+          "WHL-7.05/s4": "You used the rule 7 times from the first term 3: 3 + 28 = 31."
+        },
         "templateId": "WHL-7.05/t-std-nth",
         "numbers": [
           "3",
@@ -6577,6 +7218,12 @@
           "70.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 82 − 79 = 3.",
+          "WHL-7.05/s2": "You checked the next pair too: 79 − 76 = 3, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: subtract 3.",
+          "WHL-7.05/s4": "You used the rule once more: 73 − 3 = 70."
+        },
         "templateId": "WHL-7.05/t-std-down",
         "numbers": [
           "82",
@@ -6623,6 +7270,12 @@
           "35.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 7 − 3 = 4.",
+          "WHL-7.05/s2": "You checked the next pair too: 11 − 7 = 4, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 4.",
+          "WHL-7.05/s4": "You used the rule 8 times from the first term 3: 3 + 32 = 35."
+        },
         "templateId": "WHL-7.05/t-std-nth",
         "numbers": [
           "3",
@@ -6678,6 +7331,12 @@
             "m",
             "km"
           ]
+        },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 10 − 6 = 4.",
+          "WHL-7.05/s2": "You checked the next pair too: 14 − 10 = 4, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 4.",
+          "WHL-7.05/s4": "You used the rule 9 times from the first term 6: 6 + 36 = 42."
         },
         "templateId": "WHL-7.05/t-std-rover",
         "numbers": [
@@ -6737,6 +7396,12 @@
             "km"
           ]
         },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 17 − 9 = 8.",
+          "WHL-7.05/s2": "You checked the next pair too: 25 − 17 = 8, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 8.",
+          "WHL-7.05/s4": "You used the rule 10 times from the first term 9: 9 + 80 = 89."
+        },
         "templateId": "WHL-7.05/t-std-rover",
         "numbers": [
           "9",
@@ -6786,6 +7451,12 @@
           "64.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 10 − 4 = 6.",
+          "WHL-7.05/s2": "You checked the next pair too: 16 − 10 = 6, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 6.",
+          "WHL-7.05/s4": "You used the rule 10 times from the first term 4: 4 + 60 = 64."
+        },
         "templateId": "WHL-7.05/t-std-nth",
         "numbers": [
           "4",
@@ -6833,6 +7504,12 @@
           "22.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 17 − 12 = 5.",
+          "WHL-7.05/s2": "You checked the far pair too: 32 − 27 = 5, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 5.",
+          "WHL-7.05/s4": "You used the rule from 17: 17 + 5 = 22."
+        },
         "templateId": "WHL-7.05/t-std-missing",
         "numbers": [
           "12",
@@ -6888,6 +7565,12 @@
             "km"
           ]
         },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 20 − 11 = 9.",
+          "WHL-7.05/s2": "You checked the next pair too: 29 − 20 = 9, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 9.",
+          "WHL-7.05/s4": "You used the rule 10 times from the first term 11: 11 + 90 = 101."
+        },
         "templateId": "WHL-7.05/t-std-rover",
         "numbers": [
           "11",
@@ -6937,6 +7620,12 @@
           "18.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 12 − 6 = 6.",
+          "WHL-7.05/s2": "You checked the far pair too: 30 − 24 = 6, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 6.",
+          "WHL-7.05/s4": "You used the rule from 12: 12 + 6 = 18."
+        },
         "templateId": "WHL-7.05/t-std-missing",
         "numbers": [
           "6",
@@ -6983,6 +7672,12 @@
             "m",
             "km"
           ]
+        },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 18 − 10 = 8.",
+          "WHL-7.05/s2": "You checked the next pair too: 26 − 18 = 8, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 8.",
+          "WHL-7.05/s4": "You used the rule 8 times from the first term 10: 10 + 64 = 74."
         },
         "templateId": "WHL-7.05/t-std-rover",
         "numbers": [
@@ -7033,6 +7728,12 @@
           "32.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: the gaps are 2, 4 and 8, not the same.",
+          "WHL-7.05/s2": "You divided instead: 4 ÷ 2 = 2, and every pair gives 2.",
+          "WHL-7.05/s3": "You said the rule in words: multiply by 2.",
+          "WHL-7.05/s4": "You used the rule once more: 16 × 2 = 32."
+        },
         "templateId": "WHL-7.05/t-std-geometric",
         "numbers": [
           "2",
@@ -7093,6 +7794,12 @@
             "kg",
             "KSh"
           ]
+        },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 22 − 17 = 5.",
+          "WHL-7.05/s2": "You checked the next pair too: 27 − 22 = 5, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 5.",
+          "WHL-7.05/s4": "You used the rule once more: 27 + 5 = 32."
         },
         "templateId": "WHL-7.05/t-exam-seats",
         "numbers": [
@@ -7162,6 +7869,12 @@
             "hours"
           ]
         },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 22 − 17 = 5.",
+          "WHL-7.05/s2": "You checked the next pair too: 27 − 22 = 5, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 5.",
+          "WHL-7.05/s4": "You used the rule 11 times from the first term 17: 17 + 55 = 72."
+        },
         "templateId": "WHL-7.05/t-exam-seats",
         "numbers": [
           "1",
@@ -7226,6 +7939,12 @@
           "18.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 22 − 17 = 5.",
+          "WHL-7.05/s2": "You checked the next pair too: 27 − 22 = 5, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 5.",
+          "WHL-7.05/s4": "You counted 17 steps of 5 from 17 to reach 102, so it is term 18."
+        },
         "templateId": "WHL-7.05/t-exam-seats",
         "numbers": [
           "1",
@@ -7325,6 +8044,12 @@
           "62.00 55.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 90 − 83 = 7.",
+          "WHL-7.05/s2": "You checked the next pair too: 83 − 76 = 7, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: subtract 7.",
+          "WHL-7.05/s4": "You used the rule twice: 69 − 7 = 62, then 62 − 7 = 55."
+        },
         "templateId": "WHL-7.05/t-exam-battery",
         "numbers": [
           "90",
@@ -7389,6 +8114,12 @@
             "cm",
             "KSh"
           ]
+        },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 90 − 83 = 7.",
+          "WHL-7.05/s2": "You checked the next pair too: 83 − 76 = 7, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: subtract 7.",
+          "WHL-7.05/s4": "You used the rule 9 times from the first term 90: 90 − 63 = 27."
         },
         "templateId": "WHL-7.05/t-exam-battery",
         "numbers": [
@@ -7487,6 +8218,12 @@
           "71.00 64.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 99 − 92 = 7.",
+          "WHL-7.05/s2": "You checked the next pair too: 92 − 85 = 7, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: subtract 7.",
+          "WHL-7.05/s4": "You used the rule twice: 78 − 7 = 71, then 71 − 7 = 64."
+        },
         "templateId": "WHL-7.05/t-exam-battery",
         "numbers": [
           "99",
@@ -7552,6 +8289,12 @@
             "KSh"
           ]
         },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 99 − 92 = 7.",
+          "WHL-7.05/s2": "You checked the next pair too: 92 − 85 = 7, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: subtract 7.",
+          "WHL-7.05/s4": "You used the rule 8 times from the first term 99: 99 − 56 = 43."
+        },
         "templateId": "WHL-7.05/t-exam-battery",
         "numbers": [
           "99",
@@ -7605,6 +8348,12 @@
           "13.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 5 − 3 = 2.",
+          "WHL-7.05/s2": "You checked the next pair too: 7 − 5 = 2, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 2.",
+          "WHL-7.05/s4": "You used the rule 5 times from the first term 3: 3 + 10 = 13."
+        },
         "templateId": "WHL-7.05/t-exam-houses",
         "numbers": [
           "3",
@@ -7662,6 +8411,12 @@
           "37.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 5 − 3 = 2.",
+          "WHL-7.05/s2": "You checked the next pair too: 7 − 5 = 2, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 2.",
+          "WHL-7.05/s4": "You used the rule 17 times from the first term 3: 3 + 34 = 37."
+        },
         "templateId": "WHL-7.05/t-exam-houses",
         "numbers": [
           "3",
@@ -7722,6 +8477,12 @@
             "kg",
             "KSh"
           ]
+        },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 13 − 10 = 3.",
+          "WHL-7.05/s2": "You checked the next pair too: 16 − 13 = 3, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 3.",
+          "WHL-7.05/s4": "You used the rule once more: 16 + 3 = 19."
         },
         "templateId": "WHL-7.05/t-exam-seats",
         "numbers": [
@@ -7791,6 +8552,12 @@
             "hours"
           ]
         },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 13 − 10 = 3.",
+          "WHL-7.05/s2": "You checked the next pair too: 16 − 13 = 3, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 3.",
+          "WHL-7.05/s4": "You used the rule 11 times from the first term 10: 10 + 33 = 43."
+        },
         "templateId": "WHL-7.05/t-exam-seats",
         "numbers": [
           "1",
@@ -7855,6 +8622,12 @@
           "18.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 13 − 10 = 3.",
+          "WHL-7.05/s2": "You checked the next pair too: 16 − 13 = 3, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 3.",
+          "WHL-7.05/s4": "You counted 17 steps of 3 from 10 to reach 61, so it is term 18."
+        },
         "templateId": "WHL-7.05/t-exam-seats",
         "numbers": [
           "1",
@@ -7910,6 +8683,12 @@
           "15.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 7 − 5 = 2.",
+          "WHL-7.05/s2": "You checked the next pair too: 9 − 7 = 2, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 2.",
+          "WHL-7.05/s4": "You used the rule 5 times from the first term 5: 5 + 10 = 15."
+        },
         "templateId": "WHL-7.05/t-exam-houses",
         "numbers": [
           "5",
@@ -7967,6 +8746,12 @@
           "51.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 7 − 5 = 2.",
+          "WHL-7.05/s2": "You checked the next pair too: 9 − 7 = 2, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 2.",
+          "WHL-7.05/s4": "You used the rule 23 times from the first term 5: 5 + 46 = 51."
+        },
         "templateId": "WHL-7.05/t-exam-houses",
         "numbers": [
           "5",
@@ -8019,6 +8804,12 @@
           "21.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 5 − 1 = 4.",
+          "WHL-7.05/s2": "You checked the next pair too: 9 − 5 = 4, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 4.",
+          "WHL-7.05/s4": "You used the rule 5 times from the first term 1: 1 + 20 = 21."
+        },
         "templateId": "WHL-7.05/t-exam-houses",
         "numbers": [
           "1",
@@ -8076,6 +8867,12 @@
           "85.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 5 − 1 = 4.",
+          "WHL-7.05/s2": "You checked the next pair too: 9 − 5 = 4, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 4.",
+          "WHL-7.05/s4": "You used the rule 21 times from the first term 1: 1 + 84 = 85."
+        },
         "templateId": "WHL-7.05/t-exam-houses",
         "numbers": [
           "1",
@@ -8136,6 +8933,12 @@
             "kg",
             "KSh"
           ]
+        },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 18 − 15 = 3.",
+          "WHL-7.05/s2": "You checked the next pair too: 21 − 18 = 3, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 3.",
+          "WHL-7.05/s4": "You used the rule once more: 21 + 3 = 24."
         },
         "templateId": "WHL-7.05/t-exam-seats",
         "numbers": [
@@ -8205,6 +9008,12 @@
             "hours"
           ]
         },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 18 − 15 = 3.",
+          "WHL-7.05/s2": "You checked the next pair too: 21 − 18 = 3, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 3.",
+          "WHL-7.05/s4": "You used the rule 11 times from the first term 15: 15 + 33 = 48."
+        },
         "templateId": "WHL-7.05/t-exam-seats",
         "numbers": [
           "1",
@@ -8269,6 +9078,12 @@
           "24.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 18 − 15 = 3.",
+          "WHL-7.05/s2": "You checked the next pair too: 21 − 18 = 3, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 3.",
+          "WHL-7.05/s4": "You counted 23 steps of 3 from 15 to reach 84, so it is term 24."
+        },
         "templateId": "WHL-7.05/t-exam-seats",
         "numbers": [
           "1",
@@ -8368,6 +9183,12 @@
           "19.00 23.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 7 − 3 = 4.",
+          "WHL-7.05/s2": "You checked the next pair too: 11 − 7 = 4, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 4.",
+          "WHL-7.05/s4": "You used the rule twice: 15 + 4 = 19, then 19 + 4 = 23."
+        },
         "templateId": "WHL-7.05/t-exam-terms",
         "numbers": [
           "3",
@@ -8424,6 +9245,12 @@
           "39.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 7 − 3 = 4.",
+          "WHL-7.05/s2": "You checked the next pair too: 11 − 7 = 4, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 4.",
+          "WHL-7.05/s4": "You used the rule 9 times from the first term 3: 3 + 36 = 39."
+        },
         "templateId": "WHL-7.05/t-exam-terms",
         "numbers": [
           "3",
@@ -8487,6 +9314,12 @@
           "20.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 7 − 3 = 4.",
+          "WHL-7.05/s2": "You checked the next pair too: 11 − 7 = 4, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 4.",
+          "WHL-7.05/s4": "You counted 19 steps of 4 from 3 to reach 79, so it is term 20."
+        },
         "templateId": "WHL-7.05/t-exam-terms",
         "numbers": [
           "3",
@@ -8549,6 +9382,12 @@
             "kg",
             "KSh"
           ]
+        },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 17 − 15 = 2.",
+          "WHL-7.05/s2": "You checked the next pair too: 19 − 17 = 2, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 2.",
+          "WHL-7.05/s4": "You used the rule once more: 19 + 2 = 21."
         },
         "templateId": "WHL-7.05/t-exam-seats",
         "numbers": [
@@ -8618,6 +9457,12 @@
             "hours"
           ]
         },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 17 − 15 = 2.",
+          "WHL-7.05/s2": "You checked the next pair too: 19 − 17 = 2, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 2.",
+          "WHL-7.05/s4": "You used the rule 11 times from the first term 15: 15 + 22 = 37."
+        },
         "templateId": "WHL-7.05/t-exam-seats",
         "numbers": [
           "1",
@@ -8682,6 +9527,12 @@
           "22.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 17 − 15 = 2.",
+          "WHL-7.05/s2": "You checked the next pair too: 19 − 17 = 2, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 2.",
+          "WHL-7.05/s4": "You counted 21 steps of 2 from 15 to reach 57, so it is term 22."
+        },
         "templateId": "WHL-7.05/t-exam-seats",
         "numbers": [
           "1",
@@ -8745,6 +9596,12 @@
             "kg",
             "KSh"
           ]
+        },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 20 − 18 = 2.",
+          "WHL-7.05/s2": "You checked the next pair too: 22 − 20 = 2, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 2.",
+          "WHL-7.05/s4": "You used the rule once more: 22 + 2 = 24."
         },
         "templateId": "WHL-7.05/t-exam-seats",
         "numbers": [
@@ -8814,6 +9671,12 @@
             "hours"
           ]
         },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 20 − 18 = 2.",
+          "WHL-7.05/s2": "You checked the next pair too: 22 − 20 = 2, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 2.",
+          "WHL-7.05/s4": "You used the rule 11 times from the first term 18: 18 + 22 = 40."
+        },
         "templateId": "WHL-7.05/t-exam-seats",
         "numbers": [
           "1",
@@ -8878,6 +9741,12 @@
           "17.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 20 − 18 = 2.",
+          "WHL-7.05/s2": "You checked the next pair too: 22 − 20 = 2, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 2.",
+          "WHL-7.05/s4": "You counted 16 steps of 2 from 18 to reach 50, so it is term 17."
+        },
         "templateId": "WHL-7.05/t-exam-seats",
         "numbers": [
           "1",
@@ -8933,6 +9802,12 @@
           "17.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 9 − 7 = 2.",
+          "WHL-7.05/s2": "You checked the next pair too: 11 − 9 = 2, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 2.",
+          "WHL-7.05/s4": "You used the rule 5 times from the first term 7: 7 + 10 = 17."
+        },
         "templateId": "WHL-7.05/t-exam-houses",
         "numbers": [
           "7",
@@ -8990,6 +9865,12 @@
           "57.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 9 − 7 = 2.",
+          "WHL-7.05/s2": "You checked the next pair too: 11 − 9 = 2, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 2.",
+          "WHL-7.05/s4": "You used the rule 25 times from the first term 7: 7 + 50 = 57."
+        },
         "templateId": "WHL-7.05/t-exam-houses",
         "numbers": [
           "7",
@@ -9086,6 +9967,12 @@
           "67.00 60.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 95 − 88 = 7.",
+          "WHL-7.05/s2": "You checked the next pair too: 88 − 81 = 7, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: subtract 7.",
+          "WHL-7.05/s4": "You used the rule twice: 74 − 7 = 67, then 67 − 7 = 60."
+        },
         "templateId": "WHL-7.05/t-exam-battery",
         "numbers": [
           "95",
@@ -9150,6 +10037,12 @@
             "cm",
             "KSh"
           ]
+        },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 95 − 88 = 7.",
+          "WHL-7.05/s2": "You checked the next pair too: 88 − 81 = 7, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: subtract 7.",
+          "WHL-7.05/s4": "You used the rule 7 times from the first term 95: 95 − 49 = 46."
         },
         "templateId": "WHL-7.05/t-exam-battery",
         "numbers": [
@@ -9248,6 +10141,12 @@
           "35.00 41.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 17 − 11 = 6.",
+          "WHL-7.05/s2": "You checked the next pair too: 23 − 17 = 6, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 6.",
+          "WHL-7.05/s4": "You used the rule twice: 29 + 6 = 35, then 35 + 6 = 41."
+        },
         "templateId": "WHL-7.05/t-exam-terms",
         "numbers": [
           "11",
@@ -9304,6 +10203,12 @@
           "65.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 17 − 11 = 6.",
+          "WHL-7.05/s2": "You checked the next pair too: 23 − 17 = 6, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 6.",
+          "WHL-7.05/s4": "You used the rule 9 times from the first term 11: 11 + 54 = 65."
+        },
         "templateId": "WHL-7.05/t-exam-terms",
         "numbers": [
           "11",
@@ -9367,6 +10272,12 @@
           "15.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 17 − 11 = 6.",
+          "WHL-7.05/s2": "You checked the next pair too: 23 − 17 = 6, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 6.",
+          "WHL-7.05/s4": "You counted 14 steps of 6 from 11 to reach 95, so it is term 15."
+        },
         "templateId": "WHL-7.05/t-exam-terms",
         "numbers": [
           "11",
@@ -9465,6 +10376,12 @@
           "65.00 58.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 93 − 86 = 7.",
+          "WHL-7.05/s2": "You checked the next pair too: 86 − 79 = 7, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: subtract 7.",
+          "WHL-7.05/s4": "You used the rule twice: 72 − 7 = 65, then 65 − 7 = 58."
+        },
         "templateId": "WHL-7.05/t-exam-battery",
         "numbers": [
           "93",
@@ -9529,6 +10446,12 @@
             "cm",
             "KSh"
           ]
+        },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 93 − 86 = 7.",
+          "WHL-7.05/s2": "You checked the next pair too: 86 − 79 = 7, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: subtract 7.",
+          "WHL-7.05/s4": "You used the rule 9 times from the first term 93: 93 − 63 = 30."
         },
         "templateId": "WHL-7.05/t-exam-battery",
         "numbers": [
@@ -9627,6 +10550,12 @@
           "40.00 47.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 19 − 12 = 7.",
+          "WHL-7.05/s2": "You checked the next pair too: 26 − 19 = 7, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 7.",
+          "WHL-7.05/s4": "You used the rule twice: 33 + 7 = 40, then 40 + 7 = 47."
+        },
         "templateId": "WHL-7.05/t-exam-terms",
         "numbers": [
           "12",
@@ -9683,6 +10612,12 @@
           "75.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 19 − 12 = 7.",
+          "WHL-7.05/s2": "You checked the next pair too: 26 − 19 = 7, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 7.",
+          "WHL-7.05/s4": "You used the rule 9 times from the first term 12: 12 + 63 = 75."
+        },
         "templateId": "WHL-7.05/t-exam-terms",
         "numbers": [
           "12",
@@ -9746,6 +10681,12 @@
           "13.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 19 − 12 = 7.",
+          "WHL-7.05/s2": "You checked the next pair too: 26 − 19 = 7, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 7.",
+          "WHL-7.05/s4": "You counted 12 steps of 7 from 12 to reach 96, so it is term 13."
+        },
         "templateId": "WHL-7.05/t-exam-terms",
         "numbers": [
           "12",
@@ -9844,6 +10785,12 @@
           "26.00 30.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 14 − 10 = 4.",
+          "WHL-7.05/s2": "You checked the next pair too: 18 − 14 = 4, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 4.",
+          "WHL-7.05/s4": "You used the rule twice: 22 + 4 = 26, then 26 + 4 = 30."
+        },
         "templateId": "WHL-7.05/t-exam-terms",
         "numbers": [
           "10",
@@ -9900,6 +10847,12 @@
           "46.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 14 − 10 = 4.",
+          "WHL-7.05/s2": "You checked the next pair too: 18 − 14 = 4, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 4.",
+          "WHL-7.05/s4": "You used the rule 9 times from the first term 10: 10 + 36 = 46."
+        },
         "templateId": "WHL-7.05/t-exam-terms",
         "numbers": [
           "10",
@@ -9963,6 +10916,12 @@
           "17.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 14 − 10 = 4.",
+          "WHL-7.05/s2": "You checked the next pair too: 18 − 14 = 4, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 4.",
+          "WHL-7.05/s4": "You counted 16 steps of 4 from 10 to reach 74, so it is term 17."
+        },
         "templateId": "WHL-7.05/t-exam-terms",
         "numbers": [
           "10",
@@ -10017,6 +10976,12 @@
           "25.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 9 − 5 = 4.",
+          "WHL-7.05/s2": "You checked the next pair too: 13 − 9 = 4, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 4.",
+          "WHL-7.05/s4": "You used the rule 5 times from the first term 5: 5 + 20 = 25."
+        },
         "templateId": "WHL-7.05/t-exam-houses",
         "numbers": [
           "5",
@@ -10074,6 +11039,12 @@
           "101.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 9 − 5 = 4.",
+          "WHL-7.05/s2": "You checked the next pair too: 13 − 9 = 4, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 4.",
+          "WHL-7.05/s4": "You used the rule 24 times from the first term 5: 5 + 96 = 101."
+        },
         "templateId": "WHL-7.05/t-exam-houses",
         "numbers": [
           "5",
@@ -10132,6 +11103,12 @@
           "39.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 7 − 5 = 2.",
+          "WHL-7.05/s2": "You checked the next pair too: 9 − 7 = 2, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 2.",
+          "WHL-7.05/s4": "You used the rule 17 times from the first term 5: 5 + 34 = 39."
+        },
         "templateId": "WHL-7.05/t-exam-houses",
         "numbers": [
           "5",
@@ -10228,6 +11205,12 @@
           "68.00 60.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 100 − 92 = 8.",
+          "WHL-7.05/s2": "You checked the next pair too: 92 − 84 = 8, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: subtract 8.",
+          "WHL-7.05/s4": "You used the rule twice: 76 − 8 = 68, then 68 − 8 = 60."
+        },
         "templateId": "WHL-7.05/t-exam-battery",
         "numbers": [
           "100",
@@ -10293,6 +11276,12 @@
             "KSh"
           ]
         },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 100 − 92 = 8.",
+          "WHL-7.05/s2": "You checked the next pair too: 92 − 84 = 8, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: subtract 8.",
+          "WHL-7.05/s4": "You used the rule 8 times from the first term 100: 100 − 64 = 36."
+        },
         "templateId": "WHL-7.05/t-exam-battery",
         "numbers": [
           "100",
@@ -10354,6 +11343,12 @@
             "kg",
             "KSh"
           ]
+        },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 20 − 15 = 5.",
+          "WHL-7.05/s2": "You checked the next pair too: 25 − 20 = 5, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 5.",
+          "WHL-7.05/s4": "You used the rule once more: 25 + 5 = 30."
         },
         "templateId": "WHL-7.05/t-exam-seats",
         "numbers": [
@@ -10423,6 +11418,12 @@
             "hours"
           ]
         },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 20 − 15 = 5.",
+          "WHL-7.05/s2": "You checked the next pair too: 25 − 20 = 5, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 5.",
+          "WHL-7.05/s4": "You used the rule 11 times from the first term 15: 15 + 55 = 70."
+        },
         "templateId": "WHL-7.05/t-exam-seats",
         "numbers": [
           "1",
@@ -10487,6 +11488,12 @@
           "21.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 20 − 15 = 5.",
+          "WHL-7.05/s2": "You checked the next pair too: 25 − 20 = 5, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 5.",
+          "WHL-7.05/s4": "You counted 20 steps of 5 from 15 to reach 115, so it is term 21."
+        },
         "templateId": "WHL-7.05/t-exam-seats",
         "numbers": [
           "1",
@@ -10550,6 +11557,12 @@
             "kg",
             "KSh"
           ]
+        },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 13 − 11 = 2.",
+          "WHL-7.05/s2": "You checked the next pair too: 15 − 13 = 2, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 2.",
+          "WHL-7.05/s4": "You used the rule once more: 15 + 2 = 17."
         },
         "templateId": "WHL-7.05/t-exam-seats",
         "numbers": [
@@ -10619,6 +11632,12 @@
             "hours"
           ]
         },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 13 − 11 = 2.",
+          "WHL-7.05/s2": "You checked the next pair too: 15 − 13 = 2, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 2.",
+          "WHL-7.05/s4": "You used the rule 11 times from the first term 11: 11 + 22 = 33."
+        },
         "templateId": "WHL-7.05/t-exam-seats",
         "numbers": [
           "1",
@@ -10683,6 +11702,12 @@
           "18.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 13 − 11 = 2.",
+          "WHL-7.05/s2": "You checked the next pair too: 15 − 13 = 2, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 2.",
+          "WHL-7.05/s4": "You counted 17 steps of 2 from 11 to reach 45, so it is term 18."
+        },
         "templateId": "WHL-7.05/t-exam-seats",
         "numbers": [
           "1",
@@ -10782,6 +11807,12 @@
           "22.00 26.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 10 − 6 = 4.",
+          "WHL-7.05/s2": "You checked the next pair too: 14 − 10 = 4, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 4.",
+          "WHL-7.05/s4": "You used the rule twice: 18 + 4 = 22, then 22 + 4 = 26."
+        },
         "templateId": "WHL-7.05/t-exam-terms",
         "numbers": [
           "6",
@@ -10838,6 +11869,12 @@
           "42.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 10 − 6 = 4.",
+          "WHL-7.05/s2": "You checked the next pair too: 14 − 10 = 4, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 4.",
+          "WHL-7.05/s4": "You used the rule 9 times from the first term 6: 6 + 36 = 42."
+        },
         "templateId": "WHL-7.05/t-exam-terms",
         "numbers": [
           "6",
@@ -10901,6 +11938,12 @@
           "16.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 10 − 6 = 4.",
+          "WHL-7.05/s2": "You checked the next pair too: 14 − 10 = 4, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 4.",
+          "WHL-7.05/s4": "You counted 15 steps of 4 from 6 to reach 66, so it is term 16."
+        },
         "templateId": "WHL-7.05/t-exam-terms",
         "numbers": [
           "6",
@@ -10963,6 +12006,12 @@
             "kg",
             "KSh"
           ]
+        },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 20 − 17 = 3.",
+          "WHL-7.05/s2": "You checked the next pair too: 23 − 20 = 3, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 3.",
+          "WHL-7.05/s4": "You used the rule once more: 23 + 3 = 26."
         },
         "templateId": "WHL-7.05/t-exam-seats",
         "numbers": [
@@ -11032,6 +12081,12 @@
             "hours"
           ]
         },
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 20 − 17 = 3.",
+          "WHL-7.05/s2": "You checked the next pair too: 23 − 20 = 3, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 3.",
+          "WHL-7.05/s4": "You used the rule 11 times from the first term 17: 17 + 33 = 50."
+        },
         "templateId": "WHL-7.05/t-exam-seats",
         "numbers": [
           "1",
@@ -11096,6 +12151,12 @@
           "16.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 20 − 17 = 3.",
+          "WHL-7.05/s2": "You checked the next pair too: 23 − 20 = 3, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 3.",
+          "WHL-7.05/s4": "You counted 15 steps of 3 from 17 to reach 62, so it is term 16."
+        },
         "templateId": "WHL-7.05/t-exam-seats",
         "numbers": [
           "1",
@@ -11157,6 +12218,12 @@
           "15.00"
         ],
         "form": null,
+        "whys": {
+          "WHL-7.05/s1": "You subtracted the neighbours: 7 − 5 = 2.",
+          "WHL-7.05/s2": "You checked the next pair too: 9 − 7 = 2, the same gap.",
+          "WHL-7.05/s3": "You said the rule in words: add 2.",
+          "WHL-7.05/s4": "You used the rule 5 times from the first term 5: 5 + 10 = 15."
+        },
         "templateId": "WHL-7.05/t-exam-houses",
         "numbers": [
           "5",

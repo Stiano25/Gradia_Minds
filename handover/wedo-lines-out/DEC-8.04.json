@@ -1,0 +1,92 @@
+{
+  "nodeId": "DEC-8.04",
+  "items": [
+    {
+      "item": 1,
+      "prompt": "Round 47.86 to the nearest 10. Type the number.",
+      "rightAnswer": "50",
+      "wrong": [
+        {
+          "answer": "40",
+          "mistakeId": "DEC-8.04/m1",
+          "failingStep": "s3",
+          "line": "The tens digit is 4, and the decider 7 rounds it up."
+        },
+        {
+          "answer": "47.9",
+          "mistakeId": "DEC-8.04/m2",
+          "failingStep": "s1",
+          "line": "That is rounding to 1 d.p. This question asks for the nearest 10."
+        },
+        {
+          "answer": "48",
+          "mistakeId": "DEC-8.04/m5",
+          "failingStep": "s1",
+          "line": "48 is the nearest whole number. Nearest 10 keeps the tens place only."
+        }
+      ],
+      "fallback": "Mark the tens place first, then look at the next digit."
+    },
+    {
+      "item": 2,
+      "prompt": "Round 0.0996 to 2 decimal places. Type the answer.",
+      "rightAnswer": "0.10",
+      "wrong": [
+        {
+          "answer": "0.09",
+          "mistakeId": "DEC-8.04/m1",
+          "failingStep": "s3",
+          "line": "The decider is 9, so the 9 in hundredths rounds up."
+        },
+        {
+          "answer": "0.1",
+          "mistakeId": "DEC-8.04/m2",
+          "failingStep": "s4",
+          "line": "0.1 shows one place. Two decimal places needs two digits after the point."
+        },
+        {
+          "answer": "0.00",
+          "mistakeId": "DEC-8.04/m3",
+          "failingStep": "s3",
+          "line": "9 + 1 = 10: write 0 and carry 1 to the tenths digit."
+        },
+        {
+          "answer": "0.100",
+          "mistakeId": "DEC-8.04/m4",
+          "failingStep": "s1",
+          "line": "Three places is one too many. The second place is hundredths."
+        }
+      ],
+      "fallback": "Count two places after the point. The next digit decides whether to round up."
+    },
+    {
+      "item": 3,
+      "prompt": "Round 3.9996 to 3 decimal places. Type the answer.",
+      "rightAnswer": "4.000",
+      "wrong": [
+        {
+          "answer": "3.999",
+          "mistakeId": "DEC-8.04/m1",
+          "failingStep": "s3",
+          "line": "The decider is 6, so the last 9 rounds up and carries."
+        },
+        {
+          "answer": "4",
+          "mistakeId": "DEC-8.04/m2",
+          "failingStep": "s4",
+          "line": "Dropping zeros hides how many places were asked for."
+        },
+        {
+          "answer": "3.990",
+          "mistakeId": "DEC-8.04/m3",
+          "failingStep": "s3",
+          "line": "9 + 1 = 10 writes 0, and the 1 carries to the next 9."
+        }
+      ],
+      "fallback": "Mark three places, then read the next digit. Carry when a 9 rounds up."
+    }
+  ],
+  "problems": [
+    "DEC-8.04 item 1: the lesson .md states this We do item in two parts, 47.86 to the nearest 10 and to 1 d.p. (answers 50 and 47.9), while the screen prompt asks only the nearest 10. The lines are written for the screen item, right answer 50; 47.9 is listed as a likely wrong answer for that prompt."
+  ]
+}

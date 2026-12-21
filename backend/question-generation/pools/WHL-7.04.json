@@ -78,7 +78,9 @@
           "label": null,
           "prompt": "A hall has 5,000 seats and every seat is used in each of 18 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
           "why": {
-            "WHL-7.04/s1": "You underlined 5,000 and 18 and multiplied."
+            "WHL-7.04/s1": "You underlined 5,000 and 18 and multiplied.",
+            "WHL-7.04/s2": "You multiplied first to get the total: 5,000 × 18 = 90,000.",
+            "WHL-7.04/s4": "You checked the size: 5,000 × 18 = 90,000, the same as the answer."
           },
           "unit": {
             "want": "seats",
@@ -167,7 +169,8 @@
           "prompt": "KSh 216,000 is shared equally among 9 groups. How much does each group get? (Leave out the commas and units when you type.)",
           "why": {
             "WHL-7.04/s1": "You underlined 216,000 and 9 and divided.",
-            "WHL-7.04/s3": "You shared 216,000 into 9 groups: 24,000 in each."
+            "WHL-7.04/s3": "You shared 216,000 into 9 groups: 24,000 in each.",
+            "WHL-7.04/s4": "You checked the size: 20,000 × 9 = 180,000 fits inside 216,000, so 24,000 is the right size."
           },
           "unit": {
             "want": "KSh",
@@ -255,7 +258,9 @@
           "label": null,
           "prompt": "Multiply 2,350 by 12.",
           "why": {
-            "WHL-7.04/s1": "You underlined 2,350 and 12 and multiplied."
+            "WHL-7.04/s1": "You underlined 2,350 and 12 and multiplied.",
+            "WHL-7.04/s2": "You multiplied first to get the total: 2,350 × 12 = 28,200.",
+            "WHL-7.04/s4": "You checked the size: 2,000 × 12 = 24,000, so 28,200 is about the size you expect."
           },
           "answer": {
             "value": {
@@ -335,7 +340,8 @@
           "prompt": "Divide 1,500 by 15.",
           "why": {
             "WHL-7.04/s1": "You underlined 1,500 and 15 and divided.",
-            "WHL-7.04/s3": "You shared 1,500 into 15 groups: 100 in each."
+            "WHL-7.04/s3": "You shared 1,500 into 15 groups: 100 in each.",
+            "WHL-7.04/s4": "You checked the size: 100 × 15 = 1,500, back to the total."
           },
           "answer": {
             "value": {
@@ -416,7 +422,9 @@
           "prompt": "A cooperative collects 3,600 kg of maize each day for 13 days. It then packs all of it into bags of 60 kg. How many bags does it fill? (Leave out the commas and units when you type.)",
           "why": {
             "WHL-7.04/s1": "You used all three numbers: 3,600, 13 and 60.",
-            "WHL-7.04/s3": "You multiplied 3,600 by 13 and divided by 60: 780."
+            "WHL-7.04/s2": "You multiplied first to get the total: 3,600 × 13 = 46,800.",
+            "WHL-7.04/s3": "You multiplied 3,600 by 13 and divided by 60: 780.",
+            "WHL-7.04/s4": "You checked the size: 700 × 60 = 42,000 fits inside 46,800, so 780 is the right size."
           },
           "unit": {
             "want": "bags",
@@ -506,7 +514,9 @@
           "prompt": "A matatu earns KSh 18,000 a day for 28 days and then spends KSh 120,000 on fuel and repairs. How much is left? (Leave out the commas and units when you type.)",
           "why": {
             "WHL-7.04/s1": "You multiplied 18,000 by 28, then took away 120,000.",
-            "WHL-7.04/s3": "You did not stop at 504,000: the 120,000 for fuel and repairs came off."
+            "WHL-7.04/s2": "You multiplied first to get the total: 18,000 × 28 = 504,000.",
+            "WHL-7.04/s3": "You did not stop at 504,000: the 120,000 for fuel and repairs came off.",
+            "WHL-7.04/s4": "You checked the size: 10,000 × 28 − 120,000 = 160,000, so 384,000 is about the size you expect."
           },
           "unit": {
             "want": "KSh",
@@ -596,7 +606,8 @@
           "prompt": "16,000 litres of water is shared equally among 8 villages. Each village fills tanks of 500 litres. How many tanks does one village fill? (Leave out the commas and units when you type.)",
           "why": {
             "WHL-7.04/s1": "You used all three numbers: 16,000, 8 and 500.",
-            "WHL-7.04/s3": "You shared 16,000 litres among 8 villages, then by 500: 4 tanks."
+            "WHL-7.04/s3": "You shared 16,000 litres among 8 villages, then by 500: 4 tanks.",
+            "WHL-7.04/s4": "You checked the size: 4 × (8 × 500) = 16,000, back to the total."
           },
           "unit": {
             "want": "tanks",
@@ -686,7 +697,9 @@
           "prompt": "Calculate (1,050 × 38) ÷ 30.",
           "why": {
             "WHL-7.04/s1": "You used all three numbers: 1,050, 38 and 30.",
-            "WHL-7.04/s3": "You multiplied 1,050 by 38 and divided by 30: 1,330."
+            "WHL-7.04/s2": "You multiplied first to get the total: 1,050 × 38 = 39,900.",
+            "WHL-7.04/s3": "You multiplied 1,050 by 38 and divided by 30: 1,330.",
+            "WHL-7.04/s4": "You checked the size: 1,000 × 30 = 30,000 fits inside 39,900, so 1,330 is the right size."
           },
           "answer": {
             "value": {
@@ -768,7 +781,9 @@
           "prompt": "A school has 1,600 learners and each needs 8 exercise books. The store already has 10,300 books. The rest come in cartons of 100. How many cartons must be ordered?",
           "why": {
             "WHL-7.04/s1": "You used the 1,600 learners, 8 books each and 10,300 in the store.",
-            "WHL-7.04/s3": "You took 10,300 from 12,800 and divided by 100: 25 cartons."
+            "WHL-7.04/s2": "You multiplied first to get the total: 1,600 × 8 = 12,800.",
+            "WHL-7.04/s3": "You took 10,300 from 12,800 and divided by 100: 25 cartons.",
+            "WHL-7.04/s4": "You checked the size: 20 × 100 = 2,000 fits inside 2,500, so 25 is the right size."
           },
           "unit": {
             "want": "cartons",
@@ -859,7 +874,9 @@
           "prompt": "How many seedlings are there altogether? (Leave out the commas and units when you type.)",
           "marks": 1,
           "why": {
-            "WHL-7.04/s1": "You underlined 1,500 and 23 and multiplied."
+            "WHL-7.04/s1": "You underlined 1,500 and 23 and multiplied.",
+            "WHL-7.04/s2": "You multiplied first to get the total: 1,500 × 23 = 34,500.",
+            "WHL-7.04/s4": "You checked the size: 1,000 × 23 = 23,000, so 34,500 is about the size you expect."
           },
           "unit": {
             "want": "seedlings",
@@ -933,7 +950,9 @@
           "marks": 1,
           "why": {
             "WHL-7.04/s1": "You took 16,300 away from 34,500: 18,200.",
-            "WHL-7.04/s3": "You did not stop at 34,500: you took away the 16,300 that died."
+            "WHL-7.04/s2": "You multiplied first to get the total: 1,500 × 23 = 34,500.",
+            "WHL-7.04/s3": "You did not stop at 34,500: you took away the 16,300 that died.",
+            "WHL-7.04/s4": "You checked the size: 30,000 − 16,300 = 13,700, so 18,200 is about the size you expect."
           },
           "answer": {
             "value": {
@@ -998,7 +1017,9 @@
           "marks": 2,
           "why": {
             "WHL-7.04/s1": "You underlined 18,200 and rows of 40 and divided.",
-            "WHL-7.04/s3": "You shared 18,200 into rows of 40: 455 rows."
+            "WHL-7.04/s2": "You multiplied first to get the total: 1,500 × 23 = 34,500, less the 16,300 = 18,200.",
+            "WHL-7.04/s3": "You shared 18,200 into rows of 40: 455 rows.",
+            "WHL-7.04/s4": "You checked the size: 400 × 40 = 16,000 fits inside 18,200, so 455 is the right size."
           },
           "unit": {
             "want": "rows",
@@ -1090,7 +1111,9 @@
           "prompt": "How many passengers does it carry in 24 days?",
           "marks": 1,
           "why": {
-            "WHL-7.04/s1": "You underlined 3,100 and 24 and multiplied."
+            "WHL-7.04/s1": "You underlined 3,100 and 24 and multiplied.",
+            "WHL-7.04/s2": "You multiplied first to get the total: 3,100 × 24 = 74,400.",
+            "WHL-7.04/s4": "You checked the size: 3,000 × 24 = 72,000, so 74,400 is about the size you expect."
           },
           "unit": {
             "want": "passengers",
@@ -1164,7 +1187,9 @@
           "marks": 1,
           "why": {
             "WHL-7.04/s1": "You multiplied 74,400 passengers by KSh 100: KSh 7,440,000.",
-            "WHL-7.04/s3": "You did not stop at one day's money: you multiplied by all 24 days."
+            "WHL-7.04/s2": "You multiplied first to get the total: 74,400 × 100 = 7,440,000.",
+            "WHL-7.04/s3": "You did not stop at one day's money: you multiplied by all 24 days.",
+            "WHL-7.04/s4": "You checked the size: 70,000 × 100 = 7,000,000, so 7,440,000 is about the size you expect."
           },
           "unit": {
             "want": "KSh",
@@ -1238,7 +1263,9 @@
           "marks": 2,
           "why": {
             "WHL-7.04/s1": "You underlined KSh 7,440,000 and the 6 buses and divided.",
-            "WHL-7.04/s3": "You shared KSh 7,440,000 among 6 buses: KSh 1,240,000 each."
+            "WHL-7.04/s2": "You multiplied first to get the total: 74,400 × 100 = 7,440,000.",
+            "WHL-7.04/s3": "You shared KSh 7,440,000 among 6 buses: KSh 1,240,000 each.",
+            "WHL-7.04/s4": "You checked the size: 1,000,000 × 6 = 6,000,000 fits inside 7,440,000, so 1,240,000 is the right size."
           },
           "unit": {
             "want": "KSh",
@@ -1331,7 +1358,9 @@
           "marks": 2,
           "why": {
             "WHL-7.04/s1": "You took 200 from 3,000 and multiplied by 24: 67,200.",
-            "WHL-7.04/s3": "You did not stop at 72,000 kWh: you took away the village's 200 each day."
+            "WHL-7.04/s2": "You multiplied first to get the total: 3,000 × 24 = 72,000.",
+            "WHL-7.04/s3": "You did not stop at 72,000 kWh: you took away the village's 200 each day.",
+            "WHL-7.04/s4": "You checked the size: 2,000 × 24 = 48,000, so 67,200 is about the size you expect."
           },
           "unit": {
             "want": "kWh",
@@ -1405,7 +1434,9 @@
           "marks": 2,
           "why": {
             "WHL-7.04/s1": "You underlined 67,200 kWh and 150 kWh batteries and divided.",
-            "WHL-7.04/s3": "You divided 67,200 kWh by 150: 448 batteries."
+            "WHL-7.04/s2": "You multiplied first to get the total: 2,800 × 24 = 67,200 kWh.",
+            "WHL-7.04/s3": "You divided 67,200 kWh by 150: 448 batteries.",
+            "WHL-7.04/s4": "You checked the size: 400 × 150 = 60,000 fits inside 67,200, so 448 is the right size."
           },
           "unit": {
             "want": "batteries",
@@ -1496,7 +1527,9 @@
           "prompt": "How many containers arrive altogether?",
           "marks": 1,
           "why": {
-            "WHL-7.04/s1": "You underlined 150 and 18 and multiplied."
+            "WHL-7.04/s1": "You underlined 150 and 18 and multiplied.",
+            "WHL-7.04/s2": "You multiplied first to get the total: 150 × 18 = 2,700.",
+            "WHL-7.04/s4": "You checked the size: 100 × 18 = 1,800, so 2,700 is about the size you expect."
           },
           "unit": {
             "want": "containers",
@@ -1570,7 +1603,9 @@
           "marks": 2,
           "why": {
             "WHL-7.04/s1": "You underlined 2,700 containers and 4 per truck and divided.",
-            "WHL-7.04/s3": "You divided 2,700 containers by 4: 675 trucks."
+            "WHL-7.04/s2": "You multiplied first to get the total: 150 × 18 = 2,700.",
+            "WHL-7.04/s3": "You divided 2,700 containers by 4: 675 trucks.",
+            "WHL-7.04/s4": "You checked the size: 600 × 4 = 2,400 fits inside 2,700, so 675 is the right size."
           },
           "answer": {
             "value": {

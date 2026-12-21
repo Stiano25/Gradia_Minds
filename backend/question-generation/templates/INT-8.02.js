@@ -12,6 +12,29 @@ const mn = (x) => (x < 0 ? `−${-x}` : `${x}`); // display with a real minus si
 const asList = (xs) => xs.map(mn).join(', ');
 const key = (v) => JSON.stringify(v);
 
+// ---- why-line helpers: every number here is read off the question's own numbers ----
+// s1: the line itself, drawn to cover the numbers used (0 sits between numbers of both signs).
+const spanWhy = (...vals) => {
+  const lo = Math.min(...vals), hi = Math.max(...vals);
+  if (hi < 0) return `You drew the line with 0 and the numbers to its left: ${mn(lo)} and ${mn(hi)}.`;
+  if (lo > 0) return `You drew the line with 0 and the numbers to its right: ${mn(lo)} and ${mn(hi)}.`;
+  return `You drew the line from ${mn(lo)} to ${mn(hi)} with 0 in the middle.`;
+};
+// s2: how many numbers went on each side of zero.
+const sideWhy = (xs) => {
+  const neg = xs.filter((x) => x < 0).length, pos = xs.filter((x) => x > 0).length, z = xs.filter((x) => x === 0).length;
+  const how = (k, side) => `${k} number${k === 1 ? '' : 's'} ${side} of 0`;
+  if (neg && pos) return `You placed ${how(neg, 'left')} and ${how(pos, 'right')}${z ? ', with 0 in the middle' : ''}.`;
+  if (neg) return `You placed ${how(neg, 'left')} and none on the right.`;
+  return `You placed ${how(pos, 'right')} and none on the left.`;
+};
+// s2 for a gap: two numbers on the same side of 0 mean the sizes are subtracted.
+const gapSideWhy = (a, b) => {
+  if (a < 0 && b > 0) return `You placed ${mn(a)} left of 0 and ${mn(b)} right of 0, so the steps add.`;
+  if ((a < 0 && b < 0) || (a > 0 && b > 0)) return `You placed ${mn(a)} and ${mn(b)} on the same side of 0, so the steps subtract.`;
+  return `You placed ${mn(a)} and ${mn(b)} on the line and counted between them.`;
+};
+
 // n different numbers in lo..hi with at least `negs` negatives
 function numbers(rng, n, lo, hi, negs, zero = 'maybe') {
   for (let t = 0; t < 500; t++) {
@@ -63,6 +86,8 @@ const orderPart = (xs, dir, prompt, order, extra = {}) => {
     distractors: wrongLists(xs, dir, order),
     // Number-filled why lines: the number furthest left is always the smallest.
     why: {
+      [S(1)]: spanWhy(...xs),
+      [S(2)]: sideWhy(xs),
       [S(3)]: dir === 'asc'
         ? `You knew ${mn(asc[0])} was smallest, because it is furthest left on the line.`
         : `You knew ${mn(asc[asc.length - 1])} was greatest, because it is furthest right on the line.`,
@@ -96,8 +121,13 @@ const smallestPart = (xs, prompt, order, extra = {}) => {
   const ans = Math.min(...xs);
   return {
     ...extra, prompt, answer: rat(ans), check: rat(xs.find((x) => xs.every((y) => y >= x))), distractors: wrongSmallest(xs, order),
-    // Number-filled why line: the smallest number sits furthest left.
-    why: { [S(3)]: `You picked ${mn(ans)}, the number furthest left on the line.` },
+    // Number-filled why lines: the smallest number sits furthest left.
+    why: {
+      [S(1)]: spanWhy(...xs),
+      [S(2)]: sideWhy(xs),
+      [S(3)]: `You picked ${mn(ans)}, the number furthest left on the line.`,
+      [S(4)]: `The question asked for one number, the smallest, so you wrote ${mn(ans)}.`,
+    },
   };
 };
 
@@ -115,8 +145,10 @@ function stepPart(s, k, dir, prompt, extra = {}) {
     ...extra, prompt, answer: rat(ans), check: rat(p), distractors: out,
     // Number-filled why lines: steps are counted from the starting number, not from 0.
     why: {
+      [S(1)]: spanWhy(s, ans),
       [S(2)]: `You started at ${mn(s)} and counted ${k} step${k === 1 ? '' : 's'}.`,
       [S(3)]: `You moved ${dir}, so the number got ${dir === 'left' ? 'smaller' : 'bigger'}: ${mn(ans)}.`,
+      [S(4)]: `You wrote the one number the question asked for: ${mn(ans)}.`,
     },
   };
 }
@@ -131,8 +163,13 @@ function gapPart(a, b, prompt, extra = {}) {
   if (out.length < 2) throw new Error('too few distractors');
   return {
     ...extra, prompt, answer: rat(b - a), check: rat(c), distractors: out.slice(0, 3),
-    // Number-filled why line: count the gaps between the two numbers, not from 0.
-    why: { [S(3)]: `You counted the steps from ${mn(a)} up to ${mn(b)}: ${b - a}.` },
+    // Number-filled why lines: count the gaps between the two numbers, not from 0.
+    why: {
+      [S(1)]: spanWhy(a, b),
+      [S(2)]: gapSideWhy(a, b),
+      [S(3)]: `You counted the steps from ${mn(a)} up to ${mn(b)}: ${b - a}.`,
+      [S(4)]: `You wrote the number of steps on its own: ${b - a}.`,
+    },
   };
 }
 
@@ -158,7 +195,12 @@ export default {
           parts: [{
             prompt: `Which is greater, ${mn(a)} or ${mn(b)}?`,
             answer: rat(ans), check: rat([a, b].sort((x, y) => y - x)[0]),
-            why: { [S(3)]: `You knew ${mn(ans)} was greater, because it is further right on the line.` },
+            why: {
+              [S(1)]: spanWhy(a, b),
+              [S(2)]: sideWhy([a, b]),
+              [S(3)]: `You knew ${mn(ans)} was greater, because it is further right on the line.`,
+              [S(4)]: `The question asked for one number, the greater, so you wrote ${mn(ans)}.`,
+            },
             distractors: [{ value: rat(other), mistake: M(1) }, { value: rat(abs(ans)), mistake: M(4) }],
           }],
         };
@@ -316,8 +358,10 @@ export default {
             { label: '(b)', marks: 1, prompt: 'Write the number that is 3 steps to the right of the smallest number in your list.', answer: rat(ans), check: rat(p), distractors: out,
               // Number-filled why lines: the steps are counted from the smallest number, and right means bigger.
               why: {
+                [S(1)]: spanWhy(lowest, ans),
                 [S(2)]: `You started at the smallest number, ${mn(lowest)}, and counted 3 steps.`,
                 [S(3)]: `You moved right from ${mn(lowest)}, so the number got bigger: ${mn(ans)}.`,
+                [S(4)]: `You wrote the one number the question asked for: ${mn(ans)}.`,
               },
             },
           ],

@@ -1,0 +1,98 @@
+{
+  "nodeId": "DEC-8.06",
+  "items": [
+    {
+      "item": 1,
+      "prompt": "Write 6400 in standard form. Use x 10^ notation.",
+      "rightAnswer": "6.4 x 10^3",
+      "wrong": [
+        {
+          "answer": "6.4 x 10^-3",
+          "mistakeId": "DEC-8.06/m1",
+          "failingStep": "s3",
+          "line": "6.4 x 10^-3 makes a small number. 6400 is big, so the power is positive."
+        },
+        {
+          "answer": "6.4 x 10^2",
+          "mistakeId": "DEC-8.06/m2",
+          "failingStep": "s2",
+          "line": "6.4 x 10^2 is 640, ten times too small. Count the places moved."
+        },
+        {
+          "answer": "6.4 x 10^4",
+          "mistakeId": "DEC-8.06/m3",
+          "failingStep": "s2",
+          "line": "6.4 x 10^4 is 64000, ten times too big. Count the places the point moves."
+        },
+        {
+          "answer": "64 x 10^2",
+          "mistakeId": "DEC-8.06/m4",
+          "failingStep": "s1",
+          "line": "64 is bigger than 10. The first number sits from 1 up to 10."
+        }
+      ],
+      "fallback": "The point goes after the first digit not zero. Count how far it moves."
+    },
+    {
+      "item": 2,
+      "prompt": "Write 0.0306 in standard form. Use x 10^ notation.",
+      "rightAnswer": "3.06 x 10^-2",
+      "wrong": [
+        {
+          "answer": "3.06 x 10^2",
+          "mistakeId": "DEC-8.06/m1",
+          "failingStep": "s3",
+          "line": "3.06 x 10^2 is 306. 0.0306 is below 1, so the power is negative."
+        },
+        {
+          "answer": "3.06 x 10^-1",
+          "mistakeId": "DEC-8.06/m2",
+          "failingStep": "s2",
+          "line": "The point moves two places to reach 3.06, not one."
+        },
+        {
+          "answer": "3.06 x 10^-4",
+          "mistakeId": "DEC-8.06/m3",
+          "failingStep": "s2",
+          "line": "Digits after the point are 0, 3, 0 and 6. Only two places are moved."
+        },
+        {
+          "answer": "30.6 x 10^-3",
+          "mistakeId": "DEC-8.06/m4",
+          "failingStep": "s1",
+          "line": "30.6 is bigger than 10. The first number stays under 10."
+        }
+      ],
+      "fallback": "Start at the first digit not zero. Then check the count and the sign."
+    },
+    {
+      "item": 3,
+      "prompt": "Rewrite 72 x 10^5 in standard form.",
+      "rightAnswer": "7.2 x 10^6",
+      "wrong": [
+        {
+          "answer": "72 x 10^5",
+          "mistakeId": "DEC-8.06/m4",
+          "failingStep": "s1",
+          "line": "72 is bigger than 10. Move the point one more place, after the 7."
+        },
+        {
+          "answer": "0.72 x 10^7",
+          "mistakeId": "DEC-8.06/m5",
+          "failingStep": "s1",
+          "line": "0.72 is below 1. The first number sits from 1 up to 10."
+        },
+        {
+          "answer": "7.2 x 10^-6",
+          "mistakeId": "DEC-8.06/m1",
+          "failingStep": "s3",
+          "line": "7.2 x 10^-6 is tiny. 72 x 10^5 is big, so the power is positive."
+        }
+      ],
+      "fallback": "The first number stays from 1 up to 10. Then check the power again."
+    }
+  ],
+  "problems": [
+    "DEC-8.06 item 3: the likely slip 7.2 x 10^5 (point moved but the power left at 5) has no matching row in the Mistake map, so it is not listed as a wrong answer; the fallback covers the power check."
+  ]
+}

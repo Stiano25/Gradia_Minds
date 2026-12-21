@@ -44,7 +44,10 @@ function whichPart(s, extra = {}) {
   return {
     prompt: extra.prompt || `Which of these numbers is prime: ${whichList(s.order)}?`,
     answer: rat(p), check: rat(primeByTrial(p)),
+    // s4 is left out: the four numbers are tested as they stand, there is no n to step up from
     why: {
+      // every number offered here is odd, so the even rule rules nothing out
+      [S(1)]: `You saw all four numbers were odd, so the even rule ruled out none of them.`,
       [S(2)]: `You tested ${fmt(p)} with the small primes and none of them divided it.`,
       [S(3)]: `Nothing but 1 and ${fmt(p)} divides ${fmt(p)}, so it is prime.`,
     },
@@ -57,7 +60,13 @@ function nextPart(n, extra = {}) {
   return {
     prompt: extra.prompt || `Write down the smallest prime number bigger than ${fmt(n)}.`,
     answer: rat(A), check: rat(nextPrime(n)),
-    why: { [S(4)]: `You climbed from ${fmt(n)} up to ${fmt(A)}, the first prime.`, ...trialWhy(A) },
+    why: {
+      // n is even, so the walk from n + 1 meets even numbers that fall at once
+      [S(1)]: `You ruled out the even numbers on the way up from ${fmt(n)}: an even number bigger than 2 is composite.`,
+      [S(4)]: `You climbed from ${fmt(n)} up to ${fmt(A)}, the first prime.`,
+      ...trialWhy(A),
+      [S(3)]: `No prime divided ${fmt(A)}, so it is prime: the first prime above ${fmt(n)}.`,
+    },
     distractors: take(rat(A), [dB(4, prevPrime(n)), dB(2, n + 1), dB(3, endsInFiveAbove(n)), dB(1, looksPrimeAbove(n))]),
     ...extra,
   };
@@ -67,7 +76,12 @@ function prevPart(n, extra = {}) {
   return {
     prompt: extra.prompt || `Write down the largest prime number smaller than ${fmt(n)}.`,
     answer: rat(A), check: rat(prevPrime(n)),
-    why: { [S(4)]: `You stepped down from ${fmt(n)} to ${fmt(A)}, the first prime below it.`, ...trialWhy(A) },
+    why: {
+      [S(1)]: `You ruled out the even numbers on the way down from ${fmt(n)}: an even number bigger than 2 is composite.`,
+      [S(4)]: `You stepped down from ${fmt(n)} to ${fmt(A)}, the first prime below it.`,
+      ...trialWhy(A),
+      [S(3)]: `No prime divided ${fmt(A)}, so it is prime: the first prime below ${fmt(n)}.`,
+    },
     distractors: take(rat(A), [dB(4, nextPrime(n)), dB(2, n - 1), dB(3, endsInFiveBelow(n)), dB(1, looksPrimeBelow(n))]),
     ...extra,
   };
@@ -85,7 +99,9 @@ function listPart(lo, hi, extra = {}) {
   const ans = primesUpTo(hi).filter((p) => p >= lo);
   const A = list(...ans.map((p) => rat(p)));
   const odds = ints(lo, hi).filter((n) => n % 2 === 1);
+  const evens = ints(lo, hi).filter((n) => n % 2 === 0).length;
   const mult5 = ints(lo, hi).find((n) => n % 10 === 5);
+  const listed = ans.length > 1 ? `${ans.slice(0, -1).join(', ')} and ${ans[ans.length - 1]}` : `${ans[0]}`;
   const look = inRange(LOOKS, lo, hi);
   const wrong = [
     dL(2, odds),
@@ -96,8 +112,11 @@ function listPart(lo, hi, extra = {}) {
     prompt: extra.prompt || `Write down, in order, all the prime numbers between ${lo} and ${hi}.`,
     answer: A, check: list(...ints(lo, hi).filter(isPrime).map((p) => rat(p))),
     why: {
+      [S(1)]: `You ruled out the ${evens} even numbers from ${lo} to ${hi}: an even number bigger than 2 is composite.`,
       [S(3)]: `You kept ${ans.length} numbers, from ${ans[0]} up to ${ans[ans.length - 1]}.`,
       [S(2)]: `You tested each number with 2, 3, 5 and 7.`,
+      // a list does not stop at the first prime, unlike a "smallest prime above n" question
+      [S(4)]: `You moved up one number at a time from ${lo} and kept every prime: ${listed}.`,
     },
     distractors: take(A, wrong),
     ...extra,
@@ -193,13 +212,19 @@ export default {
       build({ lo, hi }) {
         const ans = primesUpTo(hi).filter((p) => p >= lo);
         const A = ans.reduce((s, p) => s + p, 0);
+        const evens = ints(lo, hi).filter((n) => n % 2 === 0).length;
         const trap = (xs) => inRange(xs, lo, hi);
         return {
           wording: 'Add a run of prime numbers',
           parts: [{
             prompt: `Find the sum of all the prime numbers between ${lo} and ${hi}.`,
             answer: rat(A), check: rat(ints(lo, hi).filter(isPrime).reduce((s, p) => s + p, 0)),
-            why: { [S(3)]: `The ${ans.length} primes between ${lo} and ${hi} add up to ${fmt(A)}.` },
+            why: {
+              [S(1)]: `You ruled out the ${evens} even numbers from ${lo} to ${hi}: an even number bigger than 2 is composite.`,
+              [S(2)]: `You tested each number from ${lo} to ${hi} with 2, 3, 5 and 7 and kept the ${ans.length} primes.`,
+              [S(3)]: `The ${ans.length} primes between ${lo} and ${hi} add up to ${fmt(A)}.`,
+              [S(4)]: `You moved up one number at a time from ${lo} to ${hi}, testing every one before adding.`,
+            },
             distractors: take(rat(A), [dB(1, A + trap(LOOKS)), dB(2, A + trap(ODD_MULT3)), dB(3, A + trap(MULT5))]),
           }],
         };
@@ -236,7 +261,12 @@ export default {
               label: '(b)', marks: 1,
               prompt: 'Hence find the sum of the prime numbers on your list.',
               answer: rat(A), check: rat(ints(lo, hi).filter(isPrime).reduce((s, p) => s + p, 0)),
-              why: { [S(3)]: `Your ${ans.length} primes add up to ${fmt(A)}.` },
+              why: {
+                [S(1)]: `You added only the primes: the even numbers from ${lo} to ${hi} were ruled out straight away.`,
+                [S(2)]: `Your list came from testing each number from ${lo} to ${hi} with 2, 3, 5 and 7.`,
+                [S(3)]: `Your ${ans.length} primes add up to ${fmt(A)}.`,
+                [S(4)]: `You added every prime from ${lo} to ${hi}, not only the first one.`,
+              },
               distractors: take(rat(A), [dB(1, A + trap(LOOKS)), dB(2, A + trap(ODD_MULT3)), dB(3, A + trap(MULT5))]),
             },
           ],
@@ -261,7 +291,12 @@ export default {
               label: '(c)', marks: 2,
               prompt: 'Find the sum of your two answers.',
               answer: rat(A1 + A2), check: rat(nextPrime(n1) + nextPrime(n2)),
-              why: { [S(4)]: `Your two primes are ${fmt(A1)} and ${fmt(A2)}, so the sum is ${fmt(A1 + A2)}.` },
+              // s1 is left out: this part only adds the two primes found in (a) and (b), nothing is ruled out
+              why: {
+                [S(2)]: `Both ${fmt(A1)} and ${fmt(A2)} were tested with 2, 3, 5 and 7 and neither divided.`,
+                [S(3)]: `Neither ${fmt(A1)} nor ${fmt(A2)} is divisible by 2, 3, 5 or 7, so both are prime.`,
+                [S(4)]: `Your two primes are ${fmt(A1)} and ${fmt(A2)}, so the sum is ${fmt(A1 + A2)}.`,
+              },
               distractors: take(rat(A1 + A2), [
                 dB(1, looksPrimeAbove(n1) + A2), dB(2, n1 + 1 + A2), dB(3, endsInFiveAbove(n2) + A1),
               ]),
@@ -284,7 +319,12 @@ export default {
               label: '(c)', marks: 2,
               prompt: 'Find the difference between your two answers (the bigger minus the smaller).',
               answer: rat(B - A), check: rat(nextPrime(n) - prevPrime(n)),
-              why: { [S(4)]: `${fmt(B)} take away ${fmt(A)} leaves ${fmt(B - A)}.` },
+              // s1 is left out: this part only subtracts the two primes found in (a) and (b), nothing is ruled out
+              why: {
+                [S(2)]: `Both ${fmt(A)} and ${fmt(B)} were tested with 2, 3, 5 and 7 and neither divided.`,
+                [S(3)]: `Neither ${fmt(A)} nor ${fmt(B)} is divisible by 2, 3, 5 or 7, so both are prime.`,
+                [S(4)]: `${fmt(B)} take away ${fmt(A)} leaves ${fmt(B - A)}.`,
+              },
               distractors: take(rat(B - A), [
                 dB(1, B - looksPrimeBelow(n)), dB(2, n + 1 - A), dB(3, endsInFiveAbove(n) - A),
               ]),

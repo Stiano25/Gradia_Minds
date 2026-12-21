@@ -1,0 +1,87 @@
+{
+  "nodeId": "DEC-7.01",
+  "items": [
+    {
+      "item": 1,
+      "prompt": "Total value of 9 in 0.093. Type the decimal.",
+      "rightAnswer": "0.09",
+      "wrong": [
+        {
+          "answer": "0.9",
+          "mistakeId": "DEC-7.01/m1",
+          "failingStep": "s2",
+          "line": "The 0 holds the tenths place. Count it before the 9."
+        },
+        {
+          "answer": "9",
+          "mistakeId": "DEC-7.01/m3",
+          "failingStep": "s3",
+          "line": "9 is only the digit. The column it sits in decides its value."
+        },
+        {
+          "answer": "900",
+          "mistakeId": "DEC-7.01/m4",
+          "failingStep": "s1",
+          "line": "Hundredths are small parts of 1, not lots of 100."
+        }
+      ],
+      "fallback": "Count the places from the point, zeros included, then multiply the digit."
+    },
+    {
+      "item": 2,
+      "prompt": "Total value of 8 in 15.678. Type the decimal.",
+      "rightAnswer": "0.008",
+      "wrong": [
+        {
+          "answer": "0.8",
+          "mistakeId": "DEC-7.01/m2",
+          "failingStep": "s2",
+          "line": "Counting starts at the point, not at the last digit. The 8 is third along."
+        },
+        {
+          "answer": "8",
+          "mistakeId": "DEC-7.01/m3",
+          "failingStep": "s3",
+          "line": "The 8 is the digit, not its value. Ask what thousandths are worth."
+        },
+        {
+          "answer": "8000",
+          "mistakeId": "DEC-7.01/m4",
+          "failingStep": "s1",
+          "line": "Thousandths are small parts of 1, not thousands. The 8 is after the point."
+        }
+      ],
+      "fallback": "Start counting at the point. Third place after it is thousandths."
+    },
+    {
+      "item": 3,
+      "prompt": "Write 2.35 as a sum: 2 + 0.3 + ... Type the last value.",
+      "rightAnswer": "0.05",
+      "wrong": [
+        {
+          "answer": "0.5",
+          "mistakeId": "DEC-7.01/m2",
+          "failingStep": "s2",
+          "line": "Counting starts at the point, not the right end. The 5 is second after it."
+        },
+        {
+          "answer": "5",
+          "mistakeId": "DEC-7.01/m3",
+          "failingStep": "s3",
+          "line": "5 is one hundredth, so 5 × 0.01 gives its value."
+        },
+        {
+          "answer": "500",
+          "mistakeId": "DEC-7.01/m4",
+          "failingStep": "s1",
+          "line": "Hundredths are parts of 1, not lots of 100."
+        }
+      ],
+      "fallback": "The last part is the hundredths column. Multiply its digit by 0.01."
+    }
+  ],
+  "problems": [
+    "DEC-7.01 item 1: mistake DEC-7.01/m2 (counting from the right end) would give 0.09 for 0.093, the same as the right answer, so m2 is not listed for that item.",
+    "DEC-7.01 item 3: the screen prompt asks only the last value of the sum, so the right answer typed is 0.05, taken from 2 + 0.3 + 0.05 = 2.35 in the .md."
+  ]
+}

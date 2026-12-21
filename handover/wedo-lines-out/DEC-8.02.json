@@ -1,0 +1,96 @@
+{
+  "nodeId": "DEC-8.02",
+  "items": [
+    {
+      "item": 1,
+      "prompt": "Write 4/9 as a recurring decimal. Use a bracket.",
+      "rightAnswer": "0.(4)",
+      "wrong": [
+        {
+          "answer": "0.4",
+          "mistakeId": "DEC-8.02/m1",
+          "failingStep": "s3",
+          "line": "0.4 × 9 = 3.6, not 4. The repeating digit needs a bracket."
+        },
+        {
+          "answer": "2.25",
+          "mistakeId": "DEC-8.02/m5",
+          "failingStep": "s1",
+          "line": "9 ÷ 4 divides bottom by top. 4/9 is less than 1."
+        },
+        {
+          "answer": "0.49",
+          "mistakeId": "DEC-8.02/m6",
+          "failingStep": "s1",
+          "line": "The point does not put top and bottom side by side. Divide 4 by 9."
+        }
+      ],
+      "fallback": "Start with top ÷ bottom. The repeated remainder tells you which digits repeat."
+    },
+    {
+      "item": 2,
+      "prompt": "Write 1/6 as a recurring decimal. Use a bracket.",
+      "rightAnswer": "0.1(6)",
+      "wrong": [
+        {
+          "answer": "0.16",
+          "mistakeId": "DEC-8.02/m1",
+          "failingStep": "s3",
+          "line": "0.16 × 6 = 0.96, not 1. The 6 repeats, so add a bracket."
+        },
+        {
+          "answer": "0.(16)",
+          "mistakeId": "DEC-8.02/m2",
+          "failingStep": "s2",
+          "line": "40 ÷ 6 = 6 remainder 4 again. Only the last digit repeats."
+        },
+        {
+          "answer": "0.(6)",
+          "mistakeId": "DEC-8.02/m3",
+          "failingStep": "s3",
+          "line": "0.(6) is 2/3, much bigger than 1/6. The 1 before the bracket counts."
+        },
+        {
+          "answer": "0.(1)",
+          "mistakeId": "DEC-8.02/m4",
+          "failingStep": "s2",
+          "line": "Check the remainders: 4 returns after the 1 and again after the 6."
+        }
+      ],
+      "fallback": "Divide 1 by 6 and watch the remainders. The repeated one marks the repeat."
+    },
+    {
+      "item": 3,
+      "prompt": "Write 3/11 as a recurring decimal. Use a bracket.",
+      "rightAnswer": "0.(27)",
+      "wrong": [
+        {
+          "answer": "0.27",
+          "mistakeId": "DEC-8.02/m1",
+          "failingStep": "s3",
+          "line": "0.27 × 11 = 2.97, not 3. Two digits repeat, so they need a bracket."
+        },
+        {
+          "answer": "0.(2)",
+          "mistakeId": "DEC-8.02/m4",
+          "failingStep": "s2",
+          "line": "80 ÷ 11 gives 7 remainder 3. Both 2 and 7 repeat."
+        },
+        {
+          "answer": "3.(6)",
+          "mistakeId": "DEC-8.02/m5",
+          "failingStep": "s1",
+          "line": "11 ÷ 3 divides bottom by top. 3/11 is less than 1."
+        },
+        {
+          "answer": "0.311",
+          "mistakeId": "DEC-8.02/m6",
+          "failingStep": "s1",
+          "line": "The point does not join top and bottom. Divide 3 by 11."
+        }
+      ],
+      "fallback": "Divide top by bottom and note each remainder. The repeat starts when one returns."
+    }
+  ],
+  "problems": []
+}

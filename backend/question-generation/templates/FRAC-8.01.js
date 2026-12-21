@@ -41,16 +41,21 @@ const recipWhy = (op) => {
   const up = rat(op.d, topOf(op)); // the reciprocal itself (op.d / topOf(op))
   const asMixed = up.n > up.d ? `, which is ${mixedTxt(up)}` : '';
   return {
-    ...(isMixed(op) ? { [S(1)]: `You changed ${show(op)} into ${topOf(op)}/${op.d} before flipping it.` } : {}),
+    ...(isMixed(op)
+      ? { [S(1)]: `You changed ${show(op)} into ${topOf(op)}/${op.d} before flipping it.` }
+      : { [S(1)]: op.w ? `You wrote ${show(op)} as one fraction: ${topOf(op)}/${op.d}.` : `You kept it as one fraction: ${op.n} on top of ${op.d}.` }),
     [S(2)]: isMixed(op)
       ? `${show(op)} = ${topOf(op)}/${op.d}. Flip it the right way up: ${flipped(op)}${asMixed}.`
       : `You flipped ${topOf(op)}/${op.d} the right way up: ${flipped(op)}${asMixed}.`,
+    [S(3)]: `Check: ${isMixed(op) ? `${topOf(op)}/${op.d}` : show(op)} × ${flipped(op)} = 1.`,
   };
 };
 // A number written as an improper fraction: whole × bottom, then add the top (s1).
+// s2, s3 and s4 are left out here: the part only asks for the improper fraction, so nothing
+// is flipped, no product with 1 is checked, and nothing is divided by the number.
 const improperWhy = (op) => (op.w
   ? { [S(1)]: `You counted the pieces in ${show(op)}: ${op.w} × ${op.d} = ${op.w * op.d}, then added ${op.n} to get ${topOf(op)}/${op.d}.` }
-  : {});
+  : { [S(1)]: `You kept it as one fraction: ${op.n} on top of ${op.d}.` });
 function fracOp(rng, ds, minTop = 1, w = 0) {
   for (let i = 0; i < 300; i++) {
     const d = rng.pick(ds);
@@ -61,7 +66,8 @@ function fracOp(rng, ds, minTop = 1, w = 0) {
 }
 
 // reciprocal of an operand, with its wrong answers
-function recipPart(op, prompt, extra = {}) {
+// divide: true when the question really divides one by the number, so the last step applies.
+function recipPart(op, prompt, extra = {}, { divide = false } = {}) {
   const ans = rat(op.d, topOf(op));
   const v = addR(rat(op.w), rat(op.n, op.d));
   const check = divR(rat(1), v);
@@ -81,7 +87,10 @@ function recipPart(op, prompt, extra = {}) {
       { value: rat(-topOf(op), op.d), mistake: M(5) },
     ];
   }
-  return { ...extra, prompt, answer: ans, check, why: recipWhy(op), distractors: take(ans, cands) };
+  const why = recipWhy(op);
+  // s4 only applies when the question really divides: a plain "write the reciprocal" divides nothing
+  if (divide) why[S(4)] = `Dividing 1 by ${show(op)} is multiplying by its reciprocal, ${flipped(op)}.`;
+  return { ...extra, prompt, answer: ans, check, why, distractors: take(ans, cands) };
 }
 
 // first ÷ second, worked as first × reciprocal of second, with its wrong answers
@@ -95,7 +104,11 @@ function divPart(first, second, prompt, extra = {}) {
   ];
   if (isMixed(second)) cands.push({ value: mulR(f, rat(second.d, second.n)), mistake: M(1) });
   const why = {
-    ...(isMixed(second) ? { [S(1)]: `You turned ${show(second)} into ${topOf(second)}/${second.d} before flipping it.` } : {}),
+    ...(isMixed(second)
+      ? { [S(1)]: `You turned ${show(second)} into ${topOf(second)}/${second.d} before flipping it.` }
+      : { [S(1)]: `You kept ${show(second)} as one fraction: ${topOf(second)}/${second.d}.` }),
+    [S(2)]: `You flipped ${topOf(second)}/${second.d} upside down to ${flipped(second)}.`,
+    [S(3)]: `Check the flip: ${topOf(second)}/${second.d} × ${flipped(second)} = 1.`,
     [S(4)]: `You flipped only ${show(second)} and multiplied: ${show(first)} × ${flipped(second)} = ${pair(ans)}.`,
   };
   return { ...extra, prompt, answer: ans, check, why, distractors: take(ans, cands) };
@@ -188,7 +201,7 @@ export default {
       id: `${N}/t-std-one-divided`, band: 'standard', kind: 'plain', wording: 'Find 1 divided by',
       sample: (rng) => ({ x: fracOp(rng, [3, 4, 5, 6, 7, 8, 9], 1, rng.int(1, 3)) }),
       build({ x }) {
-        return { wording: 'Find 1 divided by', parts: [recipPart(x, `Find 1 divided by ${show(x)}.`)] };
+        return { wording: 'Find 1 divided by', parts: [recipPart(x, `Find 1 divided by ${show(x)}.`, {}, { divide: true })] };
       },
     },
     {
@@ -241,7 +254,7 @@ export default {
           context: 'printer',
           stem: `${name}'s printer prints ${show(x)} pages every second. (Leave out the units when you type.)`,
           parts: [
-            recipPart(x, 'How many seconds does it take to print 1 page?', { label: '(a)', marks: 2 }),
+            recipPart(x, 'How many seconds does it take to print 1 page?', { label: '(a)', marks: 2 }, { divide: true }),
             divPart(whole(k), x, `Use your answer to (a) to find how many seconds it takes to print ${k} pages.`, { label: '(b)', marks: 2 }),
           ],
         };

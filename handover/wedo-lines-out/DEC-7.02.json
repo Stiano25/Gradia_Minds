@@ -1,0 +1,98 @@
+{
+  "nodeId": "DEC-7.02",
+  "items": [
+    {
+      "item": 1,
+      "prompt": "Work out 0.7 × 5. Type the decimal.",
+      "rightAnswer": "3.5",
+      "wrong": [
+        {
+          "answer": "0.7",
+          "mistakeId": "DEC-7.02/m1",
+          "failingStep": "s1",
+          "line": "The 7 tenths is multiplied too: five lots is more than 0.7."
+        },
+        {
+          "answer": "0.35",
+          "mistakeId": "DEC-7.02/m3",
+          "failingStep": "s2",
+          "line": "0.35 is ten times too small. 0.7 has only one decimal place."
+        },
+        {
+          "answer": "35",
+          "mistakeId": "DEC-7.02/m2",
+          "failingStep": "s3",
+          "line": "35 leaves out the point. 0.7 has one decimal place, so the answer has one."
+        }
+      ],
+      "fallback": "Multiply the digits as whole numbers first. One decimal place goes back in."
+    },
+    {
+      "item": 2,
+      "prompt": "Work out 12.6 × 4. Type the decimal.",
+      "rightAnswer": "50.4",
+      "wrong": [
+        {
+          "answer": "48.6",
+          "mistakeId": "DEC-7.02/m1",
+          "failingStep": "s1",
+          "line": "Only the 12 was multiplied. Four lots of 0.6 is 2.4 more."
+        },
+        {
+          "answer": "48.4",
+          "mistakeId": "DEC-7.02/m4",
+          "failingStep": "s1",
+          "line": "Carrying matters: 6 × 4 = 24 puts 2 into the tens."
+        },
+        {
+          "answer": "5.04",
+          "mistakeId": "DEC-7.02/m3",
+          "failingStep": "s2",
+          "line": "5.04 is ten times too small. 12.6 has only one decimal place."
+        },
+        {
+          "answer": "504",
+          "mistakeId": "DEC-7.02/m2",
+          "failingStep": "s3",
+          "line": "504 leaves out the point. 12.6 has one decimal place, so the answer has one."
+        }
+      ],
+      "fallback": "Multiply 126 by 4 as whole numbers, then count one decimal place."
+    },
+    {
+      "item": 3,
+      "prompt": "Work out 0.35 × 12. Type the decimal.",
+      "rightAnswer": "4.2",
+      "wrong": [
+        {
+          "answer": "0.35",
+          "mistakeId": "DEC-7.02/m1",
+          "failingStep": "s1",
+          "line": "Only the whole part was multiplied. Twelve lots of 0.35 is far more than 0.35."
+        },
+        {
+          "answer": "4.1",
+          "mistakeId": "DEC-7.02/m4",
+          "failingStep": "s1",
+          "line": "Carrying matters in 35 × 12: 5 × 2 = 10 carries 1."
+        },
+        {
+          "answer": "0.42",
+          "mistakeId": "DEC-7.02/m3",
+          "failingStep": "s2",
+          "line": "0.42 is ten times too small. 0.35 has two decimal places, not three."
+        },
+        {
+          "answer": "420",
+          "mistakeId": "DEC-7.02/m2",
+          "failingStep": "s3",
+          "line": "420 leaves out the point. 0.35 has two decimal places, so two go back."
+        }
+      ],
+      "fallback": "Multiply 35 by 12 first, then place two decimal places back."
+    }
+  ],
+  "problems": [
+    "DEC-7.02 item 1: mistake DEC-7.02/m4 (a dropped carry in 7 × 5 = 35) would give 0.5 here, which is a stretch for one digit, so it is not listed; m1, m2 and m3 are."
+  ]
+}

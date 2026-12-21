@@ -68,8 +68,10 @@
           "label": null,
           "prompt": "Write down the smallest prime number bigger than 74.",
           "why": {
+            "WHL-7.07/s1": "You ruled out the even numbers on the way up from 74: an even number bigger than 2 is composite.",
             "WHL-7.07/s4": "You climbed from 74 up to 79, the first prime.",
-            "WHL-7.07/s2": "Only 1 and 79 divide 79, so it is prime."
+            "WHL-7.07/s2": "Only 1 and 79 divide 79, so it is prime.",
+            "WHL-7.07/s3": "No prime divided 79, so it is prime: the first prime above 74."
           },
           "answer": {
             "value": {
@@ -156,6 +158,7 @@
           "label": null,
           "prompt": "Which of these numbers is prime: 183, 29, 121 or 115?",
           "why": {
+            "WHL-7.07/s1": "You saw all four numbers were odd, so the even rule ruled out none of them.",
             "WHL-7.07/s2": "You tested 29 with the small primes and none of them divided it.",
             "WHL-7.07/s3": "Nothing but 1 and 29 divides 29, so it is prime."
           },
@@ -235,8 +238,10 @@
           "label": null,
           "prompt": "Write down the largest prime number smaller than 78.",
           "why": {
+            "WHL-7.07/s1": "You ruled out the even numbers on the way down from 78: an even number bigger than 2 is composite.",
             "WHL-7.07/s4": "You stepped down from 78 to 73, the first prime below it.",
-            "WHL-7.07/s2": "Only 1 and 73 divide 73, so it is prime."
+            "WHL-7.07/s2": "Only 1 and 73 divide 73, so it is prime.",
+            "WHL-7.07/s3": "No prime divided 73, so it is prime: the first prime below 78."
           },
           "answer": {
             "value": {
@@ -315,8 +320,10 @@
           "label": null,
           "prompt": "Write down, in order, all the prime numbers between 52 and 72.",
           "why": {
+            "WHL-7.07/s1": "You ruled out the 11 even numbers from 52 to 72: an even number bigger than 2 is composite.",
             "WHL-7.07/s3": "You kept 5 numbers, from 53 up to 71.",
-            "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7."
+            "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+            "WHL-7.07/s4": "You moved up one number at a time from 52 and kept every prime: 53, 59, 61, 67 and 71."
           },
           "answer": {
             "value": {
@@ -522,6 +529,7 @@
           "label": null,
           "prompt": "James writes 143, 23, 147 or 135 on the board. Only one of them is a prime number. Which one?",
           "why": {
+            "WHL-7.07/s1": "You saw all four numbers were odd, so the even rule ruled out none of them.",
             "WHL-7.07/s2": "You tested 23 with the small primes and none of them divided it.",
             "WHL-7.07/s3": "Nothing but 1 and 23 divides 23, so it is prime."
           },
@@ -602,8 +610,10 @@
           "label": null,
           "prompt": "John climbs the number ladder from 62 and stops at the first prime number. Which number does John stop at?",
           "why": {
+            "WHL-7.07/s1": "You ruled out the even numbers on the way up from 62: an even number bigger than 2 is composite.",
             "WHL-7.07/s4": "You climbed from 62 up to 67, the first prime.",
-            "WHL-7.07/s2": "Only 1 and 67 divide 67, so it is prime."
+            "WHL-7.07/s2": "Only 1 and 67 divide 67, so it is prime.",
+            "WHL-7.07/s3": "No prime divided 67, so it is prime: the first prime above 62."
           },
           "answer": {
             "value": {
@@ -682,8 +692,10 @@
           "label": null,
           "prompt": "Esther counts down from 74. What is the first prime number Esther meets?",
           "why": {
+            "WHL-7.07/s1": "You ruled out the even numbers on the way down from 74: an even number bigger than 2 is composite.",
             "WHL-7.07/s4": "You stepped down from 74 to 73, the first prime below it.",
-            "WHL-7.07/s2": "Only 1 and 73 divide 73, so it is prime."
+            "WHL-7.07/s2": "Only 1 and 73 divide 73, so it is prime.",
+            "WHL-7.07/s3": "No prime divided 73, so it is prime: the first prime below 74."
           },
           "answer": {
             "value": {
@@ -763,8 +775,10 @@
           "label": null,
           "prompt": "Grace writes down every prime number between 60 and 84. Which numbers does Grace write?",
           "why": {
+            "WHL-7.07/s1": "You ruled out the 13 even numbers from 60 to 84: an even number bigger than 2 is composite.",
             "WHL-7.07/s3": "You kept 6 numbers, from 61 up to 83.",
-            "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7."
+            "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+            "WHL-7.07/s4": "You moved up one number at a time from 60 and kept every prime: 61, 67, 71, 73, 79 and 83."
           },
           "answer": {
             "value": {
@@ -1035,7 +1049,10 @@
           "label": null,
           "prompt": "Find the sum of all the prime numbers between 46 and 62.",
           "why": {
-            "WHL-7.07/s3": "The 4 primes between 46 and 62 add up to 220."
+            "WHL-7.07/s1": "You ruled out the 9 even numbers from 46 to 62: an even number bigger than 2 is composite.",
+            "WHL-7.07/s2": "You tested each number from 46 to 62 with 2, 3, 5 and 7 and kept the 4 primes.",
+            "WHL-7.07/s3": "The 4 primes between 46 and 62 add up to 220.",
+            "WHL-7.07/s4": "You moved up one number at a time from 46 to 62, testing every one before adding."
           },
           "answer": {
             "value": {
@@ -1123,6 +1140,7 @@
           "prompt": "Which of these numbers is prime?",
           "marks": 1,
           "why": {
+            "WHL-7.07/s1": "You saw all four numbers were odd, so the even rule ruled out none of them.",
             "WHL-7.07/s2": "You tested 47 with the small primes and none of them divided it.",
             "WHL-7.07/s3": "Nothing but 1 and 47 divides 47, so it is prime."
           },
@@ -1188,8 +1206,10 @@
           "prompt": "Hence write down the smallest prime number bigger than your answer to (a).",
           "marks": 2,
           "why": {
+            "WHL-7.07/s1": "You ruled out the even numbers on the way up from 47: an even number bigger than 2 is composite.",
             "WHL-7.07/s4": "You climbed from 47 up to 53, the first prime.",
-            "WHL-7.07/s2": "Only 1 and 53 divide 53, so it is prime."
+            "WHL-7.07/s2": "Only 1 and 53 divide 53, so it is prime.",
+            "WHL-7.07/s3": "No prime divided 53, so it is prime: the first prime above 47."
           },
           "answer": {
             "value": {
@@ -1270,8 +1290,10 @@
           "prompt": "Write down, in order, all the prime numbers between 48 and 62.",
           "marks": 2,
           "why": {
+            "WHL-7.07/s1": "You ruled out the 8 even numbers from 48 to 62: an even number bigger than 2 is composite.",
             "WHL-7.07/s3": "You kept 3 numbers, from 53 up to 61.",
-            "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7."
+            "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+            "WHL-7.07/s4": "You moved up one number at a time from 48 and kept every prime: 53, 59 and 61."
           },
           "answer": {
             "value": {
@@ -1439,7 +1461,10 @@
           "prompt": "Hence find the sum of the prime numbers on your list.",
           "marks": 1,
           "why": {
-            "WHL-7.07/s3": "Your 3 primes add up to 173."
+            "WHL-7.07/s1": "You added only the primes: the even numbers from 48 to 62 were ruled out straight away.",
+            "WHL-7.07/s2": "Your list came from testing each number from 48 to 62 with 2, 3, 5 and 7.",
+            "WHL-7.07/s3": "Your 3 primes add up to 173.",
+            "WHL-7.07/s4": "You added every prime from 48 to 62, not only the first one."
           },
           "answer": {
             "value": {
@@ -1520,8 +1545,10 @@
           "prompt": "Write down the smallest prime number bigger than 28.",
           "marks": 1,
           "why": {
+            "WHL-7.07/s1": "You ruled out the even numbers on the way up from 28: an even number bigger than 2 is composite.",
             "WHL-7.07/s4": "You climbed from 28 up to 29, the first prime.",
-            "WHL-7.07/s2": "Only 1 and 29 divide 29, so it is prime."
+            "WHL-7.07/s2": "Only 1 and 29 divide 29, so it is prime.",
+            "WHL-7.07/s3": "No prime divided 29, so it is prime: the first prime above 28."
           },
           "answer": {
             "value": {
@@ -1585,8 +1612,10 @@
           "prompt": "Write down the smallest prime number bigger than 58.",
           "marks": 1,
           "why": {
+            "WHL-7.07/s1": "You ruled out the even numbers on the way up from 58: an even number bigger than 2 is composite.",
             "WHL-7.07/s4": "You climbed from 58 up to 59, the first prime.",
-            "WHL-7.07/s2": "Only 1 and 59 divide 59, so it is prime."
+            "WHL-7.07/s2": "Only 1 and 59 divide 59, so it is prime.",
+            "WHL-7.07/s3": "No prime divided 59, so it is prime: the first prime above 58."
           },
           "answer": {
             "value": {
@@ -1650,6 +1679,8 @@
           "prompt": "Find the sum of your two answers.",
           "marks": 2,
           "why": {
+            "WHL-7.07/s2": "Both 29 and 59 were tested with 2, 3, 5 and 7 and neither divided.",
+            "WHL-7.07/s3": "Neither 29 nor 59 is divisible by 2, 3, 5 or 7, so both are prime.",
             "WHL-7.07/s4": "Your two primes are 29 and 59, so the sum is 88."
           },
           "answer": {
@@ -1717,8 +1748,10 @@
           "prompt": "Write down the largest prime number smaller than 40.",
           "marks": 2,
           "why": {
+            "WHL-7.07/s1": "You ruled out the even numbers on the way down from 40: an even number bigger than 2 is composite.",
             "WHL-7.07/s4": "You stepped down from 40 to 37, the first prime below it.",
-            "WHL-7.07/s2": "Only 1 and 37 divide 37, so it is prime."
+            "WHL-7.07/s2": "Only 1 and 37 divide 37, so it is prime.",
+            "WHL-7.07/s3": "No prime divided 37, so it is prime: the first prime below 40."
           },
           "answer": {
             "value": {
@@ -1782,8 +1815,10 @@
           "prompt": "Write down the smallest prime number bigger than 40.",
           "marks": 1,
           "why": {
+            "WHL-7.07/s1": "You ruled out the even numbers on the way up from 40: an even number bigger than 2 is composite.",
             "WHL-7.07/s4": "You climbed from 40 up to 41, the first prime.",
-            "WHL-7.07/s2": "Only 1 and 41 divide 41, so it is prime."
+            "WHL-7.07/s2": "Only 1 and 41 divide 41, so it is prime.",
+            "WHL-7.07/s3": "No prime divided 41, so it is prime: the first prime above 40."
           },
           "answer": {
             "value": {
@@ -1847,6 +1882,8 @@
           "prompt": "Find the difference between your two answers (the bigger minus the smaller).",
           "marks": 2,
           "why": {
+            "WHL-7.07/s2": "Both 37 and 41 were tested with 2, 3, 5 and 7 and neither divided.",
+            "WHL-7.07/s3": "Neither 37 nor 41 is divisible by 2, 3, 5 or 7, so both are prime.",
             "WHL-7.07/s4": "41 take away 37 leaves 4."
           },
           "answer": {

@@ -80,7 +80,8 @@
           "why": {
             "POW-9.08/s1": "The minus index belongs to the 2.",
             "POW-9.08/s2": "A negative index means flip: 2^-2 = 1/2^2.",
-            "POW-9.08/s3": "2^2 = 4, so the answer is 1/4."
+            "POW-9.08/s3": "2^2 = 4, so the answer is 1/4.",
+            "POW-9.08/s4": "There was no number in front to multiply, so the answer is 1/4."
           },
           "answer": {
             "value": {
@@ -159,7 +160,8 @@
           "why": {
             "POW-9.08/s1": "The minus index belongs to the 8.",
             "POW-9.08/s2": "Flip it: 8^-1 = 1/8^1 = 1/8.",
-            "POW-9.08/s3": "There is only one copy of 8 on the bottom, so the answer is 1/8."
+            "POW-9.08/s3": "There is only one copy of 8 on the bottom, so the answer is 1/8.",
+            "POW-9.08/s4": "There was no number in front to multiply, so the answer is 1/8."
           },
           "answer": {
             "value": {
@@ -238,6 +240,7 @@
           "label": null,
           "prompt": "Work out 2 × 4^-2.",
           "why": {
+            "POW-9.08/s1": "The minus index belongs to the 4 only, not to the 2 in front.",
             "POW-9.08/s2": "First flip: 4^-2 = 1/4^2 = 1/16.",
             "POW-9.08/s3": "4^2 = 16.",
             "POW-9.08/s4": "Then multiply: 2 × 1/16 = 1/8."
@@ -320,7 +323,8 @@
           "why": {
             "POW-9.08/s1": "The minus index belongs to the first 7.",
             "POW-9.08/s2": "7^-3 = 1/7^3, and multiplying by 7^3 gives 1.",
-            "POW-9.08/s3": "7^-3 × 7^3 = 7^0 = 1."
+            "POW-9.08/s3": "7^-3 × 7^3 = 7^0 = 1.",
+            "POW-9.08/s4": "There was no number in front to multiply, so the answer is 1."
           },
           "answer": {
             "value": {
@@ -388,7 +392,8 @@
           "why": {
             "POW-9.08/s1": "The base is the fraction 1/2, and the minus index belongs to it.",
             "POW-9.08/s2": "Flipping 1/2 gives 2, so (1/2)^-3 = 2^3.",
-            "POW-9.08/s3": "2^3 = 8."
+            "POW-9.08/s3": "2^3 = 8.",
+            "POW-9.08/s4": "There was no number in front to multiply, so the answer is 8."
           },
           "answer": {
             "value": {
@@ -469,7 +474,8 @@
           "why": {
             "POW-9.08/s1": "The bases are the same, so subtract the indices.",
             "POW-9.08/s2": "2 − 5 = −3, so the answer is 5^-3 = 1/5^3.",
-            "POW-9.08/s3": "5^3 = 125, so the value is 1/125."
+            "POW-9.08/s3": "5^3 = 125, so the value is 1/125.",
+            "POW-9.08/s4": "There was no number in front to multiply, so the answer is 1/125."
           },
           "answer": {
             "value": {
@@ -548,6 +554,7 @@
           "label": null,
           "prompt": "Work out 6 × 4^-2 and simplify your answer.",
           "why": {
+            "POW-9.08/s1": "The minus index belongs to the 4 only, not to the 6 in front.",
             "POW-9.08/s2": "Flip the power: 4^-2 = 1/4^2 = 1/16.",
             "POW-9.08/s3": "4^2 = 16.",
             "POW-9.08/s4": "6 × 1/16 = 3/8 in its simplest form."
@@ -631,7 +638,8 @@
           "why": {
             "POW-9.08/s1": "Both powers have the base x, so the indices are added.",
             "POW-9.08/s2": "The minus index still counts as a power: 2 + (−4) = -2.",
-            "POW-9.08/s3": "Keep the base: x^-2."
+            "POW-9.08/s3": "Keep the base: x^-2.",
+            "POW-9.08/s4": "There was no number in front to multiply: the answer is x^-2."
           },
           "answer": {
             "value": {
@@ -714,7 +722,8 @@
           "why": {
             "POW-9.08/s1": "The minus index belongs to the 10.",
             "POW-9.08/s2": "Flip it: 10^-2 = 1/10^2.",
-            "POW-9.08/s3": "10^2 = 100, so the length is 1/100 m."
+            "POW-9.08/s3": "10^2 = 100, so the length is 1/100 m.",
+            "POW-9.08/s4": "There was no number in front to multiply, so the answer is 1/100."
           },
           "unit": {
             "want": "m",
@@ -804,7 +813,8 @@
           "why": {
             "POW-9.08/s1": "The minus index belongs to the 10.",
             "POW-9.08/s2": "Flip it: 10^-3 = 1/10^3.",
-            "POW-9.08/s3": "10^3 = 1000, so the fraction is 1/1000."
+            "POW-9.08/s3": "10^3 = 1000, so the fraction is 1/1000.",
+            "POW-9.08/s4": "There was no number in front to multiply, so the answer is 1/1000."
           },
           "answer": {
             "value": {
@@ -867,6 +877,7 @@
           "prompt": "Use your answer to (a) to work out 4500 × 10^-3.",
           "marks": 1,
           "why": {
+            "POW-9.08/s1": "The minus index belongs to the 10, not to the 4500 in front.",
             "POW-9.08/s2": "10^-3 = 1/1000.",
             "POW-9.08/s3": "So the sum is 4500 × 1/1000.",
             "POW-9.08/s4": "4500 ÷ 1000 = 9/2."
@@ -933,8 +944,10 @@
           "prompt": "Work out 10^-3 × 10^3.",
           "marks": 1,
           "why": {
+            "POW-9.08/s1": "The minus index belongs to the 10 directly before it, not to the 10^3 after it.",
             "POW-9.08/s2": "10^-3 = 1/1000.",
-            "POW-9.08/s3": "Multiplying by 10^3 = 1000 gives 1."
+            "POW-9.08/s3": "Multiplying by 10^3 = 1000 gives 1.",
+            "POW-9.08/s4": "There was no number in front to multiply, so the answer is 1."
           },
           "answer": {
             "value": {
@@ -1006,7 +1019,8 @@
           "why": {
             "POW-9.08/s1": "Both powers have the base x, so the indices are added.",
             "POW-9.08/s2": "5 + (−3) = 2.",
-            "POW-9.08/s3": "Keep the base: x^2."
+            "POW-9.08/s3": "Keep the base: x^2.",
+            "POW-9.08/s4": "There was no number in front to multiply: the answer is x^2."
           },
           "answer": {
             "value": {
@@ -1075,7 +1089,8 @@
           "why": {
             "POW-9.08/s1": "Both powers have the base x, so the indices are added.",
             "POW-9.08/s2": "−3 + (−3) = −6.",
-            "POW-9.08/s3": "Keep the base: x^-6. Both flips together make a smaller share, so the index stays negative."
+            "POW-9.08/s3": "Keep the base: x^-6. Both flips together make a smaller share, so the index stays negative.",
+            "POW-9.08/s4": "There was no number in front to multiply: the answer is x^-6."
           },
           "answer": {
             "value": {
@@ -1162,7 +1177,8 @@
           "why": {
             "POW-9.08/s1": "The minus index belongs to the 4.",
             "POW-9.08/s2": "Flip it: 4^-3 = 1/4^3.",
-            "POW-9.08/s3": "4^3 = 64, so the fraction is 1/64."
+            "POW-9.08/s3": "4^3 = 64, so the fraction is 1/64.",
+            "POW-9.08/s4": "There was no number in front to multiply, so the answer is 1/64."
           },
           "answer": {
             "value": {
@@ -1225,6 +1241,7 @@
           "prompt": "Work out 3 × 4^-3 and simplify your answer.",
           "marks": 2,
           "why": {
+            "POW-9.08/s1": "The minus index belongs to the 4 only, not to the 3 in front.",
             "POW-9.08/s2": "4^-3 = 1/64.",
             "POW-9.08/s3": "4^3 = 64.",
             "POW-9.08/s4": "3 × 1/64 = 3/64."
@@ -1290,8 +1307,10 @@
           "prompt": "Work out 4^-3 × 4^3.",
           "marks": 1,
           "why": {
+            "POW-9.08/s1": "The minus index belongs to the 4 directly before it, not to the 4^3 after it.",
             "POW-9.08/s2": "4^-3 = 1/4^3.",
-            "POW-9.08/s3": "Multiplying by 4^3 = 64 gives 1, which is 4^0."
+            "POW-9.08/s3": "Multiplying by 4^3 = 64 gives 1, which is 4^0.",
+            "POW-9.08/s4": "There was no number in front to multiply, so the answer is 1."
           },
           "answer": {
             "value": {
@@ -1361,7 +1380,8 @@
           "why": {
             "POW-9.08/s1": "The minus index belongs to the 10.",
             "POW-9.08/s2": "Flip it: 10^-2 = 1/10^2.",
-            "POW-9.08/s3": "10^2 = 100, so one grain is 1/100 g."
+            "POW-9.08/s3": "10^2 = 100, so one grain is 1/100 g.",
+            "POW-9.08/s4": "There was no number in front to multiply, so the answer is 1/100."
           },
           "unit": {
             "want": "g",
@@ -1433,6 +1453,7 @@
           "prompt": "Find the mass of 500 grains of rice, in g.",
           "marks": 1,
           "why": {
+            "POW-9.08/s1": "The minus index belongs to the 10 in 10^-2, the mass of one grain.",
             "POW-9.08/s2": "Each grain is 1/100 g.",
             "POW-9.08/s3": "Multiply: 500 × 1/100.",
             "POW-9.08/s4": "500 ÷ 100 = 5 g."

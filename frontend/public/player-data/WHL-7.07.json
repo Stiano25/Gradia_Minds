@@ -555,8 +555,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way down from 70: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You stepped down from 70 to 67, the first prime below it.",
-          "WHL-7.07/s2": "Only 1 and 67 divide 67, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 67 divide 67, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 67, so it is prime: the first prime below 70."
         },
         "templateId": "WHL-7.07/t-easy-prev",
         "numbers": [
@@ -602,6 +604,7 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You saw all four numbers were odd, so the even rule ruled out none of them.",
           "WHL-7.07/s2": "You tested 83 with the small primes and none of them divided it.",
           "WHL-7.07/s3": "Nothing but 1 and 83 divides 83, so it is prime."
         },
@@ -696,8 +699,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the 10 even numbers from 44 to 62: an even number bigger than 2 is composite.",
           "WHL-7.07/s3": "You kept 4 numbers, from 47 up to 61.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7."
+          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s4": "You moved up one number at a time from 44 and kept every prime: 47, 53, 59 and 61."
         },
         "templateId": "WHL-7.07/t-easy-list",
         "numbers": [
@@ -744,6 +749,7 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You saw all four numbers were odd, so the even rule ruled out none of them.",
           "WHL-7.07/s2": "You tested 71 with the small primes and none of them divided it.",
           "WHL-7.07/s3": "Nothing but 1 and 71 divides 71, so it is prime."
         },
@@ -794,6 +800,7 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You saw all four numbers were odd, so the even rule ruled out none of them.",
           "WHL-7.07/s2": "You tested 67 with the small primes and none of them divided it.",
           "WHL-7.07/s3": "Nothing but 1 and 67 divides 67, so it is prime."
         },
@@ -844,6 +851,7 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You saw all four numbers were odd, so the even rule ruled out none of them.",
           "WHL-7.07/s2": "You tested 43 with the small primes and none of them divided it.",
           "WHL-7.07/s3": "Nothing but 1 and 43 divides 43, so it is prime."
         },
@@ -894,8 +902,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way down from 54: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You stepped down from 54 to 53, the first prime below it.",
-          "WHL-7.07/s2": "Only 1 and 53 divide 53, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 53 divide 53, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 53, so it is prime: the first prime below 54."
         },
         "templateId": "WHL-7.07/t-easy-prev",
         "numbers": [
@@ -941,8 +951,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 36: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 36 up to 37, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 37 divide 37, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 37 divide 37, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 37, so it is prime: the first prime above 36."
         },
         "templateId": "WHL-7.07/t-easy-next",
         "numbers": [
@@ -1008,8 +1020,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the 8 even numbers from 14 to 28: an even number bigger than 2 is composite.",
           "WHL-7.07/s3": "You kept 3 numbers, from 17 up to 23.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7."
+          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s4": "You moved up one number at a time from 14 and kept every prime: 17, 19 and 23."
         },
         "templateId": "WHL-7.07/t-easy-list",
         "numbers": [
@@ -1048,8 +1062,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way down from 58: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You stepped down from 58 to 53, the first prime below it.",
-          "WHL-7.07/s2": "Only 1 and 53 divide 53, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 53 divide 53, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 53, so it is prime: the first prime below 58."
         },
         "templateId": "WHL-7.07/t-easy-prev",
         "numbers": [
@@ -1095,8 +1111,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 92: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 92 up to 97, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 97 divide 97, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 97 divide 97, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 97, so it is prime: the first prime above 92."
         },
         "templateId": "WHL-7.07/t-easy-next",
         "numbers": [
@@ -1330,8 +1348,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the 14 even numbers from 54 to 80: an even number bigger than 2 is composite.",
           "WHL-7.07/s3": "You kept 6 numbers, from 59 up to 79.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7."
+          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s4": "You moved up one number at a time from 54 and kept every prime: 59, 61, 67, 71, 73 and 79."
         },
         "templateId": "WHL-7.07/t-easy-list",
         "numbers": [
@@ -1398,8 +1418,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the 9 even numbers from 82 to 98: an even number bigger than 2 is composite.",
           "WHL-7.07/s3": "You kept 3 numbers, from 83 up to 97.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7."
+          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s4": "You moved up one number at a time from 82 and kept every prime: 83, 89 and 97."
         },
         "templateId": "WHL-7.07/t-easy-list",
         "numbers": [
@@ -1446,8 +1468,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way down from 42: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You stepped down from 42 to 41, the first prime below it.",
-          "WHL-7.07/s2": "Only 1 and 41 divide 41, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 41 divide 41, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 41, so it is prime: the first prime below 42."
         },
         "templateId": "WHL-7.07/t-easy-prev",
         "numbers": [
@@ -1485,8 +1509,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way down from 112: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You stepped down from 112 to 109, the first prime below it.",
-          "WHL-7.07/s2": "Only 1 and 109 divide 109, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 109 divide 109, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 109, so it is prime: the first prime below 112."
         },
         "templateId": "WHL-7.07/t-easy-prev",
         "numbers": [
@@ -1624,8 +1650,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the 12 even numbers from 38 to 60: an even number bigger than 2 is composite.",
           "WHL-7.07/s3": "You kept 5 numbers, from 41 up to 59.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7."
+          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s4": "You moved up one number at a time from 38 and kept every prime: 41, 43, 47, 53 and 59."
         },
         "templateId": "WHL-7.07/t-easy-list",
         "numbers": [
@@ -1672,8 +1700,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way down from 50: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You stepped down from 50 to 47, the first prime below it.",
-          "WHL-7.07/s2": "Only 1 and 47 divide 47, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 47 divide 47, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 47, so it is prime: the first prime below 50."
         },
         "templateId": "WHL-7.07/t-easy-prev",
         "numbers": [
@@ -1719,8 +1749,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way down from 114: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You stepped down from 114 to 113, the first prime below it.",
-          "WHL-7.07/s2": "Only 1 and 113 divide 113, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 113 divide 113, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 113, so it is prime: the first prime below 114."
         },
         "templateId": "WHL-7.07/t-easy-prev",
         "numbers": [
@@ -1766,8 +1798,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way down from 98: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You stepped down from 98 to 97, the first prime below it.",
-          "WHL-7.07/s2": "Only 1 and 97 divide 97, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 97 divide 97, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 97, so it is prime: the first prime below 98."
         },
         "templateId": "WHL-7.07/t-easy-prev",
         "numbers": [
@@ -1813,8 +1847,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 70: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 70 up to 71, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 71 divide 71, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 71 divide 71, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 71, so it is prime: the first prime above 70."
         },
         "templateId": "WHL-7.07/t-easy-next",
         "numbers": [
@@ -1860,6 +1896,7 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You saw all four numbers were odd, so the even rule ruled out none of them.",
           "WHL-7.07/s2": "You tested 97 with the small primes and none of them divided it.",
           "WHL-7.07/s3": "Nothing but 1 and 97 divides 97, so it is prime."
         },
@@ -1910,6 +1947,7 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You saw all four numbers were odd, so the even rule ruled out none of them.",
           "WHL-7.07/s2": "You tested 67 with the small primes and none of them divided it.",
           "WHL-7.07/s3": "Nothing but 1 and 67 divides 67, so it is prime."
         },
@@ -2004,8 +2042,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the 13 even numbers from 76 to 100: an even number bigger than 2 is composite.",
           "WHL-7.07/s3": "You kept 4 numbers, from 79 up to 97.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7."
+          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s4": "You moved up one number at a time from 76 and kept every prime: 79, 83, 89 and 97."
         },
         "templateId": "WHL-7.07/t-easy-list",
         "numbers": [
@@ -2052,6 +2092,7 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You saw all four numbers were odd, so the even rule ruled out none of them.",
           "WHL-7.07/s2": "You tested 53 with the small primes and none of them divided it.",
           "WHL-7.07/s3": "Nothing but 1 and 53 divides 53, so it is prime."
         },
@@ -2102,8 +2143,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way down from 62: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You stepped down from 62 to 61, the first prime below it.",
-          "WHL-7.07/s2": "Only 1 and 61 divide 61, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 61 divide 61, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 61, so it is prime: the first prime below 62."
         },
         "templateId": "WHL-7.07/t-easy-prev",
         "numbers": [
@@ -2241,8 +2284,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the 10 even numbers from 30 to 48: an even number bigger than 2 is composite.",
           "WHL-7.07/s3": "You kept 5 numbers, from 31 up to 47.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7."
+          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s4": "You moved up one number at a time from 30 and kept every prime: 31, 37, 41, 43 and 47."
         },
         "templateId": "WHL-7.07/t-easy-list",
         "numbers": [
@@ -2325,8 +2370,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the 9 even numbers from 32 to 48: an even number bigger than 2 is composite.",
           "WHL-7.07/s3": "You kept 4 numbers, from 37 up to 47.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7."
+          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s4": "You moved up one number at a time from 32 and kept every prime: 37, 41, 43 and 47."
         },
         "templateId": "WHL-7.07/t-easy-list",
         "numbers": [
@@ -2365,6 +2412,7 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You saw all four numbers were odd, so the even rule ruled out none of them.",
           "WHL-7.07/s2": "You tested 37 with the small primes and none of them divided it.",
           "WHL-7.07/s3": "Nothing but 1 and 37 divides 37, so it is prime."
         },
@@ -2459,8 +2507,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the 11 even numbers from 32 to 52: an even number bigger than 2 is composite.",
           "WHL-7.07/s3": "You kept 4 numbers, from 37 up to 47.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7."
+          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s4": "You moved up one number at a time from 32 and kept every prime: 37, 41, 43 and 47."
         },
         "templateId": "WHL-7.07/t-easy-list",
         "numbers": [
@@ -2507,8 +2557,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 66: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 66 up to 67, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 67 divide 67, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 67 divide 67, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 67, so it is prime: the first prime above 66."
         },
         "templateId": "WHL-7.07/t-easy-next",
         "numbers": [
@@ -2554,8 +2606,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 46: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 46 up to 47, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 47 divide 47, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 47 divide 47, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 47, so it is prime: the first prime above 46."
         },
         "templateId": "WHL-7.07/t-easy-next",
         "numbers": [
@@ -2601,6 +2655,7 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You saw all four numbers were odd, so the even rule ruled out none of them.",
           "WHL-7.07/s2": "You tested 41 with the small primes and none of them divided it.",
           "WHL-7.07/s3": "Nothing but 1 and 41 divides 41, so it is prime."
         },
@@ -2651,6 +2706,7 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You saw all four numbers were odd, so the even rule ruled out none of them.",
           "WHL-7.07/s2": "You tested 61 with the small primes and none of them divided it.",
           "WHL-7.07/s3": "Nothing but 1 and 61 divides 61, so it is prime."
         },
@@ -2701,8 +2757,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way down from 66: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You stepped down from 66 to 61, the first prime below it.",
-          "WHL-7.07/s2": "Only 1 and 61 divide 61, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 61 divide 61, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 61, so it is prime: the first prime below 66."
         },
         "templateId": "WHL-7.07/t-easy-prev",
         "numbers": [
@@ -2748,6 +2806,7 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You saw all four numbers were odd, so the even rule ruled out none of them.",
           "WHL-7.07/s2": "You tested 89 with the small primes and none of them divided it.",
           "WHL-7.07/s3": "Nothing but 1 and 89 divides 89, so it is prime."
         },
@@ -2798,8 +2857,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way down from 82: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You stepped down from 82 to 79, the first prime below it.",
-          "WHL-7.07/s2": "Only 1 and 79 divide 79, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 79 divide 79, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 79, so it is prime: the first prime below 82."
         },
         "templateId": "WHL-7.07/t-easy-prev",
         "numbers": [
@@ -2845,8 +2906,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 76: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 76 up to 79, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 79 divide 79, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 79 divide 79, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 79, so it is prime: the first prime above 76."
         },
         "templateId": "WHL-7.07/t-easy-next",
         "numbers": [
@@ -2984,8 +3047,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the 10 even numbers from 14 to 32: an even number bigger than 2 is composite.",
           "WHL-7.07/s3": "You kept 5 numbers, from 17 up to 31.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7."
+          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s4": "You moved up one number at a time from 14 and kept every prime: 17, 19, 23, 29 and 31."
         },
         "templateId": "WHL-7.07/t-easy-list",
         "numbers": [
@@ -3212,8 +3277,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the 12 even numbers from 52 to 74: an even number bigger than 2 is composite.",
           "WHL-7.07/s3": "You kept 6 numbers, from 53 up to 73.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7."
+          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s4": "You moved up one number at a time from 52 and kept every prime: 53, 59, 61, 67, 71 and 73."
         },
         "templateId": "WHL-7.07/t-easy-list",
         "numbers": [
@@ -3252,8 +3319,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way down from 104: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You stepped down from 104 to 103, the first prime below it.",
-          "WHL-7.07/s2": "Only 1 and 103 divide 103, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 103 divide 103, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 103, so it is prime: the first prime below 104."
         },
         "templateId": "WHL-7.07/t-easy-prev",
         "numbers": [
@@ -3391,8 +3460,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the 11 even numbers from 24 to 44: an even number bigger than 2 is composite.",
           "WHL-7.07/s3": "You kept 5 numbers, from 29 up to 43.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7."
+          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s4": "You moved up one number at a time from 24 and kept every prime: 29, 31, 37, 41 and 43."
         },
         "templateId": "WHL-7.07/t-easy-list",
         "numbers": [
@@ -3431,8 +3502,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 28: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 28 up to 29, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 29 divide 29, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 29 divide 29, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 29, so it is prime: the first prime above 28."
         },
         "templateId": "WHL-7.07/t-easy-next",
         "numbers": [
@@ -3478,8 +3551,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 82: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 82 up to 83, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 83 divide 83, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 83 divide 83, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 83, so it is prime: the first prime above 82."
         },
         "templateId": "WHL-7.07/t-easy-next",
         "numbers": [
@@ -3525,6 +3600,7 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You saw all four numbers were odd, so the even rule ruled out none of them.",
           "WHL-7.07/s2": "You tested 19 with the small primes and none of them divided it.",
           "WHL-7.07/s3": "Nothing but 1 and 19 divides 19, so it is prime."
         },
@@ -3575,8 +3651,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 84: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 84 up to 89, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 89 divide 89, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 89 divide 89, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 89, so it is prime: the first prime above 84."
         },
         "templateId": "WHL-7.07/t-easy-next",
         "numbers": [
@@ -3714,8 +3792,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the 13 even numbers from 48 to 72: an even number bigger than 2 is composite.",
           "WHL-7.07/s3": "You kept 5 numbers, from 53 up to 71.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7."
+          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s4": "You moved up one number at a time from 48 and kept every prime: 53, 59, 61, 67 and 71."
         },
         "templateId": "WHL-7.07/t-easy-list",
         "numbers": [
@@ -3762,6 +3842,7 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You saw all four numbers were odd, so the even rule ruled out none of them.",
           "WHL-7.07/s2": "You tested 37 with the small primes and none of them divided it.",
           "WHL-7.07/s3": "Nothing but 1 and 37 divides 37, so it is prime."
         },
@@ -3812,8 +3893,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 52: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 52 up to 53, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 53 divide 53, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 53 divide 53, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 53, so it is prime: the first prime above 52."
         },
         "templateId": "WHL-7.07/t-easy-next",
         "numbers": [
@@ -3903,8 +3986,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the 9 even numbers from 60 to 76: an even number bigger than 2 is composite.",
           "WHL-7.07/s3": "You kept 4 numbers, from 61 up to 73.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7."
+          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s4": "You moved up one number at a time from 60 and kept every prime: 61, 67, 71 and 73."
         },
         "templateId": "WHL-7.07/t-easy-list",
         "numbers": [
@@ -3943,6 +4028,7 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You saw all four numbers were odd, so the even rule ruled out none of them.",
           "WHL-7.07/s2": "You tested 61 with the small primes and none of them divided it.",
           "WHL-7.07/s3": "Nothing but 1 and 61 divides 61, so it is prime."
         },
@@ -3993,6 +4079,7 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You saw all four numbers were odd, so the even rule ruled out none of them.",
           "WHL-7.07/s2": "You tested 53 with the small primes and none of them divided it.",
           "WHL-7.07/s3": "Nothing but 1 and 53 divides 53, so it is prime."
         },
@@ -4043,6 +4130,7 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You saw all four numbers were odd, so the even rule ruled out none of them.",
           "WHL-7.07/s2": "You tested 71 with the small primes and none of them divided it.",
           "WHL-7.07/s3": "Nothing but 1 and 71 divides 71, so it is prime."
         },
@@ -4093,6 +4181,7 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You saw all four numbers were odd, so the even rule ruled out none of them.",
           "WHL-7.07/s2": "You tested 97 with the small primes and none of them divided it.",
           "WHL-7.07/s3": "Nothing but 1 and 97 divides 97, so it is prime."
         },
@@ -4143,8 +4232,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way down from 64: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You stepped down from 64 to 61, the first prime below it.",
-          "WHL-7.07/s2": "Only 1 and 61 divide 61, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 61 divide 61, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 61, so it is prime: the first prime below 64."
         },
         "templateId": "WHL-7.07/t-easy-prev",
         "numbers": [
@@ -4190,8 +4281,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 80: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 80 up to 83, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 83 divide 83, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 83 divide 83, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 83, so it is prime: the first prime above 80."
         },
         "templateId": "WHL-7.07/t-easy-next",
         "numbers": [
@@ -4257,8 +4350,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the 11 even numbers from 80 to 100: an even number bigger than 2 is composite.",
           "WHL-7.07/s3": "You kept 3 numbers, from 83 up to 97.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7."
+          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s4": "You moved up one number at a time from 80 and kept every prime: 83, 89 and 97."
         },
         "templateId": "WHL-7.07/t-easy-list",
         "numbers": [
@@ -4305,8 +4400,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 86: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 86 up to 89, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 89 divide 89, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 89 divide 89, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 89, so it is prime: the first prime above 86."
         },
         "templateId": "WHL-7.07/t-easy-next",
         "numbers": [
@@ -4540,8 +4637,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the 14 even numbers from 34 to 60: an even number bigger than 2 is composite.",
           "WHL-7.07/s3": "You kept 6 numbers, from 37 up to 59.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7."
+          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s4": "You moved up one number at a time from 34 and kept every prime: 37, 41, 43, 47, 53 and 59."
         },
         "templateId": "WHL-7.07/t-easy-list",
         "numbers": [
@@ -4680,8 +4779,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the 12 even numbers from 36 to 58: an even number bigger than 2 is composite.",
           "WHL-7.07/s3": "You kept 5 numbers, from 37 up to 53.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7."
+          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s4": "You moved up one number at a time from 36 and kept every prime: 37, 41, 43, 47 and 53."
         },
         "templateId": "WHL-7.07/t-easy-list",
         "numbers": [
@@ -4820,8 +4921,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the 11 even numbers from 52 to 72: an even number bigger than 2 is composite.",
           "WHL-7.07/s3": "You kept 5 numbers, from 53 up to 71.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7."
+          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s4": "You moved up one number at a time from 52 and kept every prime: 53, 59, 61, 67 and 71."
         },
         "templateId": "WHL-7.07/t-easy-list",
         "numbers": [
@@ -4862,8 +4965,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 34: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 34 up to 37, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 37 divide 37, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 37 divide 37, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 37, so it is prime: the first prime above 34."
         },
         "templateId": "WHL-7.07/t-std-next-word",
         "numbers": [
@@ -4909,6 +5014,7 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You saw all four numbers were odd, so the even rule ruled out none of them.",
           "WHL-7.07/s2": "You tested 41 with the small primes and none of them divided it.",
           "WHL-7.07/s3": "Nothing but 1 and 41 divides 41, so it is prime."
         },
@@ -4959,8 +5065,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way down from 90: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You stepped down from 90 to 89, the first prime below it.",
-          "WHL-7.07/s2": "Only 1 and 89 divide 89, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 89 divide 89, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 89, so it is prime: the first prime below 90."
         },
         "templateId": "WHL-7.07/t-std-prev-word",
         "numbers": [
@@ -5006,6 +5114,7 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You saw all four numbers were odd, so the even rule ruled out none of them.",
           "WHL-7.07/s2": "You tested 83 with the small primes and none of them divided it.",
           "WHL-7.07/s3": "Nothing but 1 and 83 divides 83, so it is prime."
         },
@@ -5056,8 +5165,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way down from 74: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You stepped down from 74 to 73, the first prime below it.",
-          "WHL-7.07/s2": "Only 1 and 73 divide 73, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 73 divide 73, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 73, so it is prime: the first prime below 74."
         },
         "templateId": "WHL-7.07/t-std-prev-word",
         "numbers": [
@@ -5103,8 +5214,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way down from 48: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You stepped down from 48 to 47, the first prime below it.",
-          "WHL-7.07/s2": "Only 1 and 47 divide 47, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 47 divide 47, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 47, so it is prime: the first prime below 48."
         },
         "templateId": "WHL-7.07/t-std-prev-word",
         "numbers": [
@@ -5142,7 +5255,10 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.07/s3": "The 3 primes between 50 and 62 add up to 173."
+          "WHL-7.07/s1": "You ruled out the 7 even numbers from 50 to 62: an even number bigger than 2 is composite.",
+          "WHL-7.07/s2": "You tested each number from 50 to 62 with 2, 3, 5 and 7 and kept the 3 primes.",
+          "WHL-7.07/s3": "The 3 primes between 50 and 62 add up to 173.",
+          "WHL-7.07/s4": "You moved up one number at a time from 50 to 62, testing every one before adding."
         },
         "templateId": "WHL-7.07/t-std-sum",
         "numbers": [
@@ -5181,8 +5297,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way down from 86: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You stepped down from 86 to 83, the first prime below it.",
-          "WHL-7.07/s2": "Only 1 and 83 divide 83, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 83 divide 83, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 83, so it is prime: the first prime below 86."
         },
         "templateId": "WHL-7.07/t-std-prev-word",
         "numbers": [
@@ -5228,6 +5346,7 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You saw all four numbers were odd, so the even rule ruled out none of them.",
           "WHL-7.07/s2": "You tested 79 with the small primes and none of them divided it.",
           "WHL-7.07/s3": "Nothing but 1 and 79 divides 79, so it is prime."
         },
@@ -5278,7 +5397,10 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.07/s3": "The 4 primes between 74 and 98 add up to 348."
+          "WHL-7.07/s1": "You ruled out the 13 even numbers from 74 to 98: an even number bigger than 2 is composite.",
+          "WHL-7.07/s2": "You tested each number from 74 to 98 with 2, 3, 5 and 7 and kept the 4 primes.",
+          "WHL-7.07/s3": "The 4 primes between 74 and 98 add up to 348.",
+          "WHL-7.07/s4": "You moved up one number at a time from 74 to 98, testing every one before adding."
         },
         "templateId": "WHL-7.07/t-std-sum",
         "numbers": [
@@ -5325,8 +5447,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 84: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 84 up to 89, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 89 divide 89, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 89 divide 89, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 89, so it is prime: the first prime above 84."
         },
         "templateId": "WHL-7.07/t-std-next-word",
         "numbers": [
@@ -5464,8 +5588,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the 11 even numbers from 34 to 54: an even number bigger than 2 is composite.",
           "WHL-7.07/s3": "You kept 5 numbers, from 37 up to 53.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7."
+          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s4": "You moved up one number at a time from 34 and kept every prime: 37, 41, 43, 47 and 53."
         },
         "templateId": "WHL-7.07/t-std-list-word",
         "numbers": [
@@ -5512,6 +5638,7 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You saw all four numbers were odd, so the even rule ruled out none of them.",
           "WHL-7.07/s2": "You tested 11 with the small primes and none of them divided it.",
           "WHL-7.07/s3": "Nothing but 1 and 11 divides 11, so it is prime."
         },
@@ -5562,7 +5689,10 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.07/s3": "The 3 primes between 58 and 70 add up to 187."
+          "WHL-7.07/s1": "You ruled out the 7 even numbers from 58 to 70: an even number bigger than 2 is composite.",
+          "WHL-7.07/s2": "You tested each number from 58 to 70 with 2, 3, 5 and 7 and kept the 3 primes.",
+          "WHL-7.07/s3": "The 3 primes between 58 and 70 add up to 187.",
+          "WHL-7.07/s4": "You moved up one number at a time from 58 to 70, testing every one before adding."
         },
         "templateId": "WHL-7.07/t-std-sum",
         "numbers": [
@@ -5601,8 +5731,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 36: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 36 up to 37, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 37 divide 37, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 37 divide 37, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 37, so it is prime: the first prime above 36."
         },
         "templateId": "WHL-7.07/t-std-next-word",
         "numbers": [
@@ -5648,8 +5780,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way down from 34: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You stepped down from 34 to 31, the first prime below it.",
-          "WHL-7.07/s2": "Only 1 and 31 divide 31, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 31 divide 31, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 31, so it is prime: the first prime below 34."
         },
         "templateId": "WHL-7.07/t-std-prev-word",
         "numbers": [
@@ -5695,7 +5829,10 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.07/s3": "The 5 primes between 68 and 94 add up to 395."
+          "WHL-7.07/s1": "You ruled out the 14 even numbers from 68 to 94: an even number bigger than 2 is composite.",
+          "WHL-7.07/s2": "You tested each number from 68 to 94 with 2, 3, 5 and 7 and kept the 5 primes.",
+          "WHL-7.07/s3": "The 5 primes between 68 and 94 add up to 395.",
+          "WHL-7.07/s4": "You moved up one number at a time from 68 to 94, testing every one before adding."
         },
         "templateId": "WHL-7.07/t-std-sum",
         "numbers": [
@@ -5742,6 +5879,7 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You saw all four numbers were odd, so the even rule ruled out none of them.",
           "WHL-7.07/s2": "You tested 59 with the small primes and none of them divided it.",
           "WHL-7.07/s3": "Nothing but 1 and 59 divides 59, so it is prime."
         },
@@ -5792,8 +5930,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 60: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 60 up to 61, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 61 divide 61, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 61 divide 61, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 61, so it is prime: the first prime above 60."
         },
         "templateId": "WHL-7.07/t-std-next-word",
         "numbers": [
@@ -5839,8 +5979,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 48: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 48 up to 53, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 53 divide 53, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 53 divide 53, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 53, so it is prime: the first prime above 48."
         },
         "templateId": "WHL-7.07/t-std-next-word",
         "numbers": [
@@ -5886,8 +6028,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 96: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 96 up to 97, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 97 divide 97, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 97 divide 97, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 97, so it is prime: the first prime above 96."
         },
         "templateId": "WHL-7.07/t-std-next-word",
         "numbers": [
@@ -5933,8 +6077,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 62: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 62 up to 67, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 67 divide 67, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 67 divide 67, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 67, so it is prime: the first prime above 62."
         },
         "templateId": "WHL-7.07/t-std-next-word",
         "numbers": [
@@ -5980,6 +6126,7 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You saw all four numbers were odd, so the even rule ruled out none of them.",
           "WHL-7.07/s2": "You tested 29 with the small primes and none of them divided it.",
           "WHL-7.07/s3": "Nothing but 1 and 29 divides 29, so it is prime."
         },
@@ -6030,8 +6177,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way down from 62: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You stepped down from 62 to 61, the first prime below it.",
-          "WHL-7.07/s2": "Only 1 and 61 divide 61, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 61 divide 61, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 61, so it is prime: the first prime below 62."
         },
         "templateId": "WHL-7.07/t-std-prev-word",
         "numbers": [
@@ -6077,7 +6226,10 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.07/s3": "The 6 primes between 56 and 82 add up to 410."
+          "WHL-7.07/s1": "You ruled out the 14 even numbers from 56 to 82: an even number bigger than 2 is composite.",
+          "WHL-7.07/s2": "You tested each number from 56 to 82 with 2, 3, 5 and 7 and kept the 6 primes.",
+          "WHL-7.07/s3": "The 6 primes between 56 and 82 add up to 410.",
+          "WHL-7.07/s4": "You moved up one number at a time from 56 to 82, testing every one before adding."
         },
         "templateId": "WHL-7.07/t-std-sum",
         "numbers": [
@@ -6124,7 +6276,10 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.07/s3": "The 4 primes between 32 and 50 add up to 168."
+          "WHL-7.07/s1": "You ruled out the 10 even numbers from 32 to 50: an even number bigger than 2 is composite.",
+          "WHL-7.07/s2": "You tested each number from 32 to 50 with 2, 3, 5 and 7 and kept the 4 primes.",
+          "WHL-7.07/s3": "The 4 primes between 32 and 50 add up to 168.",
+          "WHL-7.07/s4": "You moved up one number at a time from 32 to 50, testing every one before adding."
         },
         "templateId": "WHL-7.07/t-std-sum",
         "numbers": [
@@ -6183,8 +6338,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the 7 even numbers from 18 to 30: an even number bigger than 2 is composite.",
           "WHL-7.07/s3": "You kept 3 numbers, from 19 up to 29.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7."
+          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s4": "You moved up one number at a time from 18 and kept every prime: 19, 23 and 29."
         },
         "templateId": "WHL-7.07/t-std-list-word",
         "numbers": [
@@ -6223,6 +6380,7 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You saw all four numbers were odd, so the even rule ruled out none of them.",
           "WHL-7.07/s2": "You tested 97 with the small primes and none of them divided it.",
           "WHL-7.07/s3": "Nothing but 1 and 97 divides 97, so it is prime."
         },
@@ -6365,8 +6523,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the 12 even numbers from 24 to 46: an even number bigger than 2 is composite.",
           "WHL-7.07/s3": "You kept 5 numbers, from 29 up to 43.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7."
+          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s4": "You moved up one number at a time from 24 and kept every prime: 29, 31, 37, 41 and 43."
         },
         "templateId": "WHL-7.07/t-std-list-word",
         "numbers": [
@@ -6405,6 +6565,7 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You saw all four numbers were odd, so the even rule ruled out none of them.",
           "WHL-7.07/s2": "You tested 19 with the small primes and none of them divided it.",
           "WHL-7.07/s3": "Nothing but 1 and 19 divides 19, so it is prime."
         },
@@ -6455,7 +6616,10 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.07/s3": "The 4 primes between 40 and 54 add up to 184."
+          "WHL-7.07/s1": "You ruled out the 8 even numbers from 40 to 54: an even number bigger than 2 is composite.",
+          "WHL-7.07/s2": "You tested each number from 40 to 54 with 2, 3, 5 and 7 and kept the 4 primes.",
+          "WHL-7.07/s3": "The 4 primes between 40 and 54 add up to 184.",
+          "WHL-7.07/s4": "You moved up one number at a time from 40 to 54, testing every one before adding."
         },
         "templateId": "WHL-7.07/t-std-sum",
         "numbers": [
@@ -6502,7 +6666,10 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.07/s3": "The 4 primes between 60 and 74 add up to 272."
+          "WHL-7.07/s1": "You ruled out the 8 even numbers from 60 to 74: an even number bigger than 2 is composite.",
+          "WHL-7.07/s2": "You tested each number from 60 to 74 with 2, 3, 5 and 7 and kept the 4 primes.",
+          "WHL-7.07/s3": "The 4 primes between 60 and 74 add up to 272.",
+          "WHL-7.07/s4": "You moved up one number at a time from 60 to 74, testing every one before adding."
         },
         "templateId": "WHL-7.07/t-std-sum",
         "numbers": [
@@ -6541,8 +6708,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way down from 50: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You stepped down from 50 to 47, the first prime below it.",
-          "WHL-7.07/s2": "Only 1 and 47 divide 47, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 47 divide 47, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 47, so it is prime: the first prime below 50."
         },
         "templateId": "WHL-7.07/t-std-prev-word",
         "numbers": [
@@ -6588,7 +6757,10 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.07/s3": "The 6 primes between 36 and 60 add up to 280."
+          "WHL-7.07/s1": "You ruled out the 13 even numbers from 36 to 60: an even number bigger than 2 is composite.",
+          "WHL-7.07/s2": "You tested each number from 36 to 60 with 2, 3, 5 and 7 and kept the 6 primes.",
+          "WHL-7.07/s3": "The 6 primes between 36 and 60 add up to 280.",
+          "WHL-7.07/s4": "You moved up one number at a time from 36 to 60, testing every one before adding."
         },
         "templateId": "WHL-7.07/t-std-sum",
         "numbers": [
@@ -6635,8 +6807,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 86: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 86 up to 89, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 89 divide 89, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 89 divide 89, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 89, so it is prime: the first prime above 86."
         },
         "templateId": "WHL-7.07/t-std-next-word",
         "numbers": [
@@ -6682,8 +6856,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 58: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 58 up to 59, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 59 divide 59, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 59 divide 59, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 59, so it is prime: the first prime above 58."
         },
         "templateId": "WHL-7.07/t-std-next-word",
         "numbers": [
@@ -6729,8 +6905,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 32: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 32 up to 37, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 37 divide 37, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 37 divide 37, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 37, so it is prime: the first prime above 32."
         },
         "templateId": "WHL-7.07/t-std-next-word",
         "numbers": [
@@ -6776,8 +6954,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way down from 56: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You stepped down from 56 to 53, the first prime below it.",
-          "WHL-7.07/s2": "Only 1 and 53 divide 53, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 53 divide 53, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 53, so it is prime: the first prime below 56."
         },
         "templateId": "WHL-7.07/t-std-prev-word",
         "numbers": [
@@ -6823,8 +7003,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way down from 54: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You stepped down from 54 to 53, the first prime below it.",
-          "WHL-7.07/s2": "Only 1 and 53 divide 53, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 53 divide 53, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 53, so it is prime: the first prime below 54."
         },
         "templateId": "WHL-7.07/t-std-prev-word",
         "numbers": [
@@ -6890,8 +7072,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the 7 even numbers from 16 to 28: an even number bigger than 2 is composite.",
           "WHL-7.07/s3": "You kept 3 numbers, from 17 up to 23.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7."
+          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s4": "You moved up one number at a time from 16 and kept every prime: 17, 19 and 23."
         },
         "templateId": "WHL-7.07/t-std-list-word",
         "numbers": [
@@ -6930,7 +7114,10 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.07/s3": "The 3 primes between 82 and 98 add up to 269."
+          "WHL-7.07/s1": "You ruled out the 9 even numbers from 82 to 98: an even number bigger than 2 is composite.",
+          "WHL-7.07/s2": "You tested each number from 82 to 98 with 2, 3, 5 and 7 and kept the 3 primes.",
+          "WHL-7.07/s3": "The 3 primes between 82 and 98 add up to 269.",
+          "WHL-7.07/s4": "You moved up one number at a time from 82 to 98, testing every one before adding."
         },
         "templateId": "WHL-7.07/t-std-sum",
         "numbers": [
@@ -6977,7 +7164,10 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.07/s3": "The 6 primes between 28 and 50 add up to 228."
+          "WHL-7.07/s1": "You ruled out the 12 even numbers from 28 to 50: an even number bigger than 2 is composite.",
+          "WHL-7.07/s2": "You tested each number from 28 to 50 with 2, 3, 5 and 7 and kept the 6 primes.",
+          "WHL-7.07/s3": "The 6 primes between 28 and 50 add up to 228.",
+          "WHL-7.07/s4": "You moved up one number at a time from 28 to 50, testing every one before adding."
         },
         "templateId": "WHL-7.07/t-std-sum",
         "numbers": [
@@ -7060,8 +7250,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the 11 even numbers from 44 to 64: an even number bigger than 2 is composite.",
           "WHL-7.07/s3": "You kept 4 numbers, from 47 up to 61.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7."
+          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s4": "You moved up one number at a time from 44 and kept every prime: 47, 53, 59 and 61."
         },
         "templateId": "WHL-7.07/t-std-list-word",
         "numbers": [
@@ -7108,7 +7300,10 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.07/s3": "The 5 primes between 44 and 70 add up to 287."
+          "WHL-7.07/s1": "You ruled out the 14 even numbers from 44 to 70: an even number bigger than 2 is composite.",
+          "WHL-7.07/s2": "You tested each number from 44 to 70 with 2, 3, 5 and 7 and kept the 5 primes.",
+          "WHL-7.07/s3": "The 5 primes between 44 and 70 add up to 287.",
+          "WHL-7.07/s4": "You moved up one number at a time from 44 to 70, testing every one before adding."
         },
         "templateId": "WHL-7.07/t-std-sum",
         "numbers": [
@@ -7175,8 +7370,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the 10 even numbers from 76 to 94: an even number bigger than 2 is composite.",
           "WHL-7.07/s3": "You kept 3 numbers, from 79 up to 89.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7."
+          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s4": "You moved up one number at a time from 76 and kept every prime: 79, 83 and 89."
         },
         "templateId": "WHL-7.07/t-std-list-word",
         "numbers": [
@@ -7223,7 +7420,10 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.07/s3": "The 3 primes between 60 and 72 add up to 199."
+          "WHL-7.07/s1": "You ruled out the 7 even numbers from 60 to 72: an even number bigger than 2 is composite.",
+          "WHL-7.07/s2": "You tested each number from 60 to 72 with 2, 3, 5 and 7 and kept the 3 primes.",
+          "WHL-7.07/s3": "The 3 primes between 60 and 72 add up to 199.",
+          "WHL-7.07/s4": "You moved up one number at a time from 60 to 72, testing every one before adding."
         },
         "templateId": "WHL-7.07/t-std-sum",
         "numbers": [
@@ -7262,8 +7462,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 82: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 82 up to 83, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 83 divide 83, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 83 divide 83, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 83, so it is prime: the first prime above 82."
         },
         "templateId": "WHL-7.07/t-std-next-word",
         "numbers": [
@@ -7309,6 +7511,7 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You saw all four numbers were odd, so the even rule ruled out none of them.",
           "WHL-7.07/s2": "You tested 13 with the small primes and none of them divided it.",
           "WHL-7.07/s3": "Nothing but 1 and 13 divides 13, so it is prime."
         },
@@ -7359,7 +7562,10 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.07/s3": "The 6 primes between 48 and 74 add up to 384."
+          "WHL-7.07/s1": "You ruled out the 14 even numbers from 48 to 74: an even number bigger than 2 is composite.",
+          "WHL-7.07/s2": "You tested each number from 48 to 74 with 2, 3, 5 and 7 and kept the 6 primes.",
+          "WHL-7.07/s3": "The 6 primes between 48 and 74 add up to 384.",
+          "WHL-7.07/s4": "You moved up one number at a time from 48 to 74, testing every one before adding."
         },
         "templateId": "WHL-7.07/t-std-sum",
         "numbers": [
@@ -7426,8 +7632,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the 9 even numbers from 24 to 40: an even number bigger than 2 is composite.",
           "WHL-7.07/s3": "You kept 3 numbers, from 29 up to 37.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7."
+          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s4": "You moved up one number at a time from 24 and kept every prime: 29, 31 and 37."
         },
         "templateId": "WHL-7.07/t-std-list-word",
         "numbers": [
@@ -7466,6 +7674,7 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You saw all four numbers were odd, so the even rule ruled out none of them.",
           "WHL-7.07/s2": "You tested 11 with the small primes and none of them divided it.",
           "WHL-7.07/s3": "Nothing but 1 and 11 divides 11, so it is prime."
         },
@@ -7516,7 +7725,10 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.07/s3": "The 4 primes between 76 and 98 add up to 348."
+          "WHL-7.07/s1": "You ruled out the 12 even numbers from 76 to 98: an even number bigger than 2 is composite.",
+          "WHL-7.07/s2": "You tested each number from 76 to 98 with 2, 3, 5 and 7 and kept the 4 primes.",
+          "WHL-7.07/s3": "The 4 primes between 76 and 98 add up to 348.",
+          "WHL-7.07/s4": "You moved up one number at a time from 76 to 98, testing every one before adding."
         },
         "templateId": "WHL-7.07/t-std-sum",
         "numbers": [
@@ -7583,8 +7795,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the 9 even numbers from 62 to 78: an even number bigger than 2 is composite.",
           "WHL-7.07/s3": "You kept 3 numbers, from 67 up to 73.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7."
+          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s4": "You moved up one number at a time from 62 and kept every prime: 67, 71 and 73."
         },
         "templateId": "WHL-7.07/t-std-list-word",
         "numbers": [
@@ -7631,6 +7845,7 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You saw all four numbers were odd, so the even rule ruled out none of them.",
           "WHL-7.07/s2": "You tested 47 with the small primes and none of them divided it.",
           "WHL-7.07/s3": "Nothing but 1 and 47 divides 47, so it is prime."
         },
@@ -7681,7 +7896,10 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.07/s3": "The 5 primes between 56 and 78 add up to 331."
+          "WHL-7.07/s1": "You ruled out the 12 even numbers from 56 to 78: an even number bigger than 2 is composite.",
+          "WHL-7.07/s2": "You tested each number from 56 to 78 with 2, 3, 5 and 7 and kept the 5 primes.",
+          "WHL-7.07/s3": "The 5 primes between 56 and 78 add up to 331.",
+          "WHL-7.07/s4": "You moved up one number at a time from 56 to 78, testing every one before adding."
         },
         "templateId": "WHL-7.07/t-std-sum",
         "numbers": [
@@ -7728,8 +7946,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 70: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 70 up to 71, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 71 divide 71, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 71 divide 71, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 71, so it is prime: the first prime above 70."
         },
         "templateId": "WHL-7.07/t-std-next-word",
         "numbers": [
@@ -7775,7 +7995,10 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.07/s3": "The 5 primes between 42 and 64 add up to 263."
+          "WHL-7.07/s1": "You ruled out the 12 even numbers from 42 to 64: an even number bigger than 2 is composite.",
+          "WHL-7.07/s2": "You tested each number from 42 to 64 with 2, 3, 5 and 7 and kept the 5 primes.",
+          "WHL-7.07/s3": "The 5 primes between 42 and 64 add up to 263.",
+          "WHL-7.07/s4": "You moved up one number at a time from 42 to 64, testing every one before adding."
         },
         "templateId": "WHL-7.07/t-std-sum",
         "numbers": [
@@ -7822,7 +8045,10 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.07/s3": "The 3 primes between 48 and 64 add up to 173."
+          "WHL-7.07/s1": "You ruled out the 9 even numbers from 48 to 64: an even number bigger than 2 is composite.",
+          "WHL-7.07/s2": "You tested each number from 48 to 64 with 2, 3, 5 and 7 and kept the 3 primes.",
+          "WHL-7.07/s3": "The 3 primes between 48 and 64 add up to 173.",
+          "WHL-7.07/s4": "You moved up one number at a time from 48 to 64, testing every one before adding."
         },
         "templateId": "WHL-7.07/t-std-sum",
         "numbers": [
@@ -7869,6 +8095,7 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You saw all four numbers were odd, so the even rule ruled out none of them.",
           "WHL-7.07/s2": "You tested 73 with the small primes and none of them divided it.",
           "WHL-7.07/s3": "Nothing but 1 and 73 divides 73, so it is prime."
         },
@@ -7919,6 +8146,7 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You saw all four numbers were odd, so the even rule ruled out none of them.",
           "WHL-7.07/s2": "You tested 31 with the small primes and none of them divided it.",
           "WHL-7.07/s3": "Nothing but 1 and 31 divides 31, so it is prime."
         },
@@ -7974,8 +8202,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way down from 40: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You stepped down from 40 to 37, the first prime below it.",
-          "WHL-7.07/s2": "Only 1 and 37 divide 37, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 37 divide 37, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 37, so it is prime: the first prime below 40."
         },
         "templateId": "WHL-7.07/t-exam-prev-next",
         "numbers": [
@@ -8030,8 +8260,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 40: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 40 up to 41, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 41 divide 41, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 41 divide 41, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 41, so it is prime: the first prime above 40."
         },
         "templateId": "WHL-7.07/t-exam-prev-next",
         "numbers": [
@@ -8091,6 +8323,8 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s2": "Both 37 and 41 were tested with 2, 3, 5 and 7 and neither divided.",
+          "WHL-7.07/s3": "Neither 37 nor 41 is divisible by 2, 3, 5 or 7, so both are prime.",
           "WHL-7.07/s4": "41 take away 37 leaves 4."
         },
         "templateId": "WHL-7.07/t-exam-prev-next",
@@ -8177,8 +8411,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the 13 even numbers from 76 to 100: an even number bigger than 2 is composite.",
           "WHL-7.07/s3": "You kept 4 numbers, from 79 up to 97.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7."
+          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s4": "You moved up one number at a time from 76 and kept every prime: 79, 83, 89 and 97."
         },
         "templateId": "WHL-7.07/t-exam-list-sum",
         "numbers": [
@@ -8234,7 +8470,10 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.07/s3": "Your 4 primes add up to 348."
+          "WHL-7.07/s1": "You added only the primes: the even numbers from 76 to 100 were ruled out straight away.",
+          "WHL-7.07/s2": "Your list came from testing each number from 76 to 100 with 2, 3, 5 and 7.",
+          "WHL-7.07/s3": "Your 4 primes add up to 348.",
+          "WHL-7.07/s4": "You added every prime from 76 to 100, not only the first one."
         },
         "templateId": "WHL-7.07/t-exam-list-sum",
         "numbers": [
@@ -8306,8 +8545,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the 7 even numbers from 62 to 74: an even number bigger than 2 is composite.",
           "WHL-7.07/s3": "You kept 3 numbers, from 67 up to 73.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7."
+          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s4": "You moved up one number at a time from 62 and kept every prime: 67, 71 and 73."
         },
         "templateId": "WHL-7.07/t-exam-list-sum",
         "numbers": [
@@ -8355,7 +8596,10 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.07/s3": "Your 3 primes add up to 211."
+          "WHL-7.07/s1": "You added only the primes: the even numbers from 62 to 74 were ruled out straight away.",
+          "WHL-7.07/s2": "Your list came from testing each number from 62 to 74 with 2, 3, 5 and 7.",
+          "WHL-7.07/s3": "Your 3 primes add up to 211.",
+          "WHL-7.07/s4": "You added every prime from 62 to 74, not only the first one."
         },
         "templateId": "WHL-7.07/t-exam-list-sum",
         "numbers": [
@@ -8398,8 +8642,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way down from 48: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You stepped down from 48 to 47, the first prime below it.",
-          "WHL-7.07/s2": "Only 1 and 47 divide 47, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 47 divide 47, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 47, so it is prime: the first prime below 48."
         },
         "templateId": "WHL-7.07/t-exam-prev-next",
         "numbers": [
@@ -8446,8 +8692,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 48: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 48 up to 53, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 53 divide 53, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 53 divide 53, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 53, so it is prime: the first prime above 48."
         },
         "templateId": "WHL-7.07/t-exam-prev-next",
         "numbers": [
@@ -8507,6 +8755,8 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s2": "Both 47 and 53 were tested with 2, 3, 5 and 7 and neither divided.",
+          "WHL-7.07/s3": "Neither 47 nor 53 is divisible by 2, 3, 5 or 7, so both are prime.",
           "WHL-7.07/s4": "53 take away 47 leaves 6."
         },
         "templateId": "WHL-7.07/t-exam-prev-next",
@@ -8557,8 +8807,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way down from 46: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You stepped down from 46 to 43, the first prime below it.",
-          "WHL-7.07/s2": "Only 1 and 43 divide 43, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 43 divide 43, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 43, so it is prime: the first prime below 46."
         },
         "templateId": "WHL-7.07/t-exam-prev-next",
         "numbers": [
@@ -8605,8 +8857,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 46: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 46 up to 47, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 47 divide 47, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 47 divide 47, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 47, so it is prime: the first prime above 46."
         },
         "templateId": "WHL-7.07/t-exam-prev-next",
         "numbers": [
@@ -8666,6 +8920,8 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s2": "Both 43 and 47 were tested with 2, 3, 5 and 7 and neither divided.",
+          "WHL-7.07/s3": "Neither 43 nor 47 is divisible by 2, 3, 5 or 7, so both are prime.",
           "WHL-7.07/s4": "47 take away 43 leaves 4."
         },
         "templateId": "WHL-7.07/t-exam-prev-next",
@@ -8896,8 +9152,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the 14 even numbers from 46 to 72: an even number bigger than 2 is composite.",
           "WHL-7.07/s3": "You kept 6 numbers, from 47 up to 71.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7."
+          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s4": "You moved up one number at a time from 46 and kept every prime: 47, 53, 59, 61, 67 and 71."
         },
         "templateId": "WHL-7.07/t-exam-list-sum",
         "numbers": [
@@ -8953,7 +9211,10 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.07/s3": "Your 6 primes add up to 358."
+          "WHL-7.07/s1": "You added only the primes: the even numbers from 46 to 72 were ruled out straight away.",
+          "WHL-7.07/s2": "Your list came from testing each number from 46 to 72 with 2, 3, 5 and 7.",
+          "WHL-7.07/s3": "Your 6 primes add up to 358.",
+          "WHL-7.07/s4": "You added every prime from 46 to 72, not only the first one."
         },
         "templateId": "WHL-7.07/t-exam-list-sum",
         "numbers": [
@@ -9007,8 +9268,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 32: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 32 up to 37, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 37 divide 37, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 37 divide 37, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 37, so it is prime: the first prime above 32."
         },
         "templateId": "WHL-7.07/t-exam-two-next",
         "numbers": [
@@ -9063,8 +9326,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 28: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 28 up to 29, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 29 divide 29, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 29 divide 29, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 29, so it is prime: the first prime above 28."
         },
         "templateId": "WHL-7.07/t-exam-two-next",
         "numbers": [
@@ -9124,6 +9389,8 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s2": "Both 37 and 29 were tested with 2, 3, 5 and 7 and neither divided.",
+          "WHL-7.07/s3": "Neither 37 nor 29 is divisible by 2, 3, 5 or 7, so both are prime.",
           "WHL-7.07/s4": "Your two primes are 37 and 29, so the sum is 66."
         },
         "templateId": "WHL-7.07/t-exam-two-next",
@@ -9174,8 +9441,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 48: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 48 up to 53, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 53 divide 53, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 53 divide 53, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 53, so it is prime: the first prime above 48."
         },
         "templateId": "WHL-7.07/t-exam-two-next",
         "numbers": [
@@ -9230,8 +9499,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 40: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 40 up to 41, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 41 divide 41, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 41 divide 41, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 41, so it is prime: the first prime above 40."
         },
         "templateId": "WHL-7.07/t-exam-two-next",
         "numbers": [
@@ -9291,6 +9562,8 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s2": "Both 53 and 41 were tested with 2, 3, 5 and 7 and neither divided.",
+          "WHL-7.07/s3": "Neither 53 nor 41 is divisible by 2, 3, 5 or 7, so both are prime.",
           "WHL-7.07/s4": "Your two primes are 53 and 41, so the sum is 94."
         },
         "templateId": "WHL-7.07/t-exam-two-next",
@@ -9334,6 +9607,7 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You saw all four numbers were odd, so the even rule ruled out none of them.",
           "WHL-7.07/s2": "You tested 41 with the small primes and none of them divided it.",
           "WHL-7.07/s3": "Nothing but 1 and 41 divides 41, so it is prime."
         },
@@ -9394,8 +9668,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 41: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 41 up to 43, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 43 divide 43, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 43 divide 43, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 43, so it is prime: the first prime above 41."
         },
         "templateId": "WHL-7.07/t-exam-which-next",
         "numbers": [
@@ -9448,8 +9724,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 34: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 34 up to 37, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 37 divide 37, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 37 divide 37, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 37, so it is prime: the first prime above 34."
         },
         "templateId": "WHL-7.07/t-exam-two-next",
         "numbers": [
@@ -9504,8 +9782,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 50: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 50 up to 53, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 53 divide 53, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 53 divide 53, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 53, so it is prime: the first prime above 50."
         },
         "templateId": "WHL-7.07/t-exam-two-next",
         "numbers": [
@@ -9565,6 +9845,8 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s2": "Both 37 and 53 were tested with 2, 3, 5 and 7 and neither divided.",
+          "WHL-7.07/s3": "Neither 37 nor 53 is divisible by 2, 3, 5 or 7, so both are prime.",
           "WHL-7.07/s4": "Your two primes are 37 and 53, so the sum is 90."
         },
         "templateId": "WHL-7.07/t-exam-two-next",
@@ -9803,8 +10085,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the 13 even numbers from 36 to 60: an even number bigger than 2 is composite.",
           "WHL-7.07/s3": "You kept 6 numbers, from 37 up to 59.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7."
+          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s4": "You moved up one number at a time from 36 and kept every prime: 37, 41, 43, 47, 53 and 59."
         },
         "templateId": "WHL-7.07/t-exam-list-sum",
         "numbers": [
@@ -9860,7 +10144,10 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.07/s3": "Your 6 primes add up to 280."
+          "WHL-7.07/s1": "You added only the primes: the even numbers from 36 to 60 were ruled out straight away.",
+          "WHL-7.07/s2": "Your list came from testing each number from 36 to 60 with 2, 3, 5 and 7.",
+          "WHL-7.07/s3": "Your 6 primes add up to 280.",
+          "WHL-7.07/s4": "You added every prime from 36 to 60, not only the first one."
         },
         "templateId": "WHL-7.07/t-exam-list-sum",
         "numbers": [
@@ -9914,8 +10201,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way down from 74: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You stepped down from 74 to 73, the first prime below it.",
-          "WHL-7.07/s2": "Only 1 and 73 divide 73, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 73 divide 73, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 73, so it is prime: the first prime below 74."
         },
         "templateId": "WHL-7.07/t-exam-prev-next",
         "numbers": [
@@ -9970,8 +10259,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 74: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 74 up to 79, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 79 divide 79, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 79 divide 79, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 79, so it is prime: the first prime above 74."
         },
         "templateId": "WHL-7.07/t-exam-prev-next",
         "numbers": [
@@ -10031,6 +10322,8 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s2": "Both 73 and 79 were tested with 2, 3, 5 and 7 and neither divided.",
+          "WHL-7.07/s3": "Neither 73 nor 79 is divisible by 2, 3, 5 or 7, so both are prime.",
           "WHL-7.07/s4": "79 take away 73 leaves 6."
         },
         "templateId": "WHL-7.07/t-exam-prev-next",
@@ -10073,8 +10366,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way down from 96: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You stepped down from 96 to 89, the first prime below it.",
-          "WHL-7.07/s2": "Only 1 and 89 divide 89, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 89 divide 89, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 89, so it is prime: the first prime below 96."
         },
         "templateId": "WHL-7.07/t-exam-prev-next",
         "numbers": [
@@ -10129,8 +10424,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 96: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 96 up to 97, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 97 divide 97, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 97 divide 97, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 97, so it is prime: the first prime above 96."
         },
         "templateId": "WHL-7.07/t-exam-prev-next",
         "numbers": [
@@ -10190,6 +10487,8 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s2": "Both 89 and 97 were tested with 2, 3, 5 and 7 and neither divided.",
+          "WHL-7.07/s3": "Neither 89 nor 97 is divisible by 2, 3, 5 or 7, so both are prime.",
           "WHL-7.07/s4": "97 take away 89 leaves 8."
         },
         "templateId": "WHL-7.07/t-exam-prev-next",
@@ -10233,6 +10532,7 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You saw all four numbers were odd, so the even rule ruled out none of them.",
           "WHL-7.07/s2": "You tested 61 with the small primes and none of them divided it.",
           "WHL-7.07/s3": "Nothing but 1 and 61 divides 61, so it is prime."
         },
@@ -10293,8 +10593,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 61: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 61 up to 67, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 67 divide 67, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 67 divide 67, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 67, so it is prime: the first prime above 61."
         },
         "templateId": "WHL-7.07/t-exam-which-next",
         "numbers": [
@@ -10439,8 +10741,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the 10 even numbers from 58 to 76: an even number bigger than 2 is composite.",
           "WHL-7.07/s3": "You kept 5 numbers, from 59 up to 73.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7."
+          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s4": "You moved up one number at a time from 58 and kept every prime: 59, 61, 67, 71 and 73."
         },
         "templateId": "WHL-7.07/t-exam-list-sum",
         "numbers": [
@@ -10488,7 +10792,10 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.07/s3": "Your 5 primes add up to 331."
+          "WHL-7.07/s1": "You added only the primes: the even numbers from 58 to 76 were ruled out straight away.",
+          "WHL-7.07/s2": "Your list came from testing each number from 58 to 76 with 2, 3, 5 and 7.",
+          "WHL-7.07/s3": "Your 5 primes add up to 331.",
+          "WHL-7.07/s4": "You added every prime from 58 to 76, not only the first one."
         },
         "templateId": "WHL-7.07/t-exam-list-sum",
         "numbers": [
@@ -10533,8 +10840,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way down from 76: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You stepped down from 76 to 73, the first prime below it.",
-          "WHL-7.07/s2": "Only 1 and 73 divide 73, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 73 divide 73, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 73, so it is prime: the first prime below 76."
         },
         "templateId": "WHL-7.07/t-exam-prev-next",
         "numbers": [
@@ -10589,8 +10898,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 76: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 76 up to 79, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 79 divide 79, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 79 divide 79, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 79, so it is prime: the first prime above 76."
         },
         "templateId": "WHL-7.07/t-exam-prev-next",
         "numbers": [
@@ -10640,8 +10951,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 76: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 76 up to 79, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 79 divide 79, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 79 divide 79, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 79, so it is prime: the first prime above 76."
         },
         "templateId": "WHL-7.07/t-exam-two-next",
         "numbers": [
@@ -10696,8 +11009,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 56: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 56 up to 59, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 59 divide 59, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 59 divide 59, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 59, so it is prime: the first prime above 56."
         },
         "templateId": "WHL-7.07/t-exam-two-next",
         "numbers": [
@@ -10757,6 +11072,8 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s2": "Both 79 and 59 were tested with 2, 3, 5 and 7 and neither divided.",
+          "WHL-7.07/s3": "Neither 79 nor 59 is divisible by 2, 3, 5 or 7, so both are prime.",
           "WHL-7.07/s4": "Your two primes are 79 and 59, so the sum is 138."
         },
         "templateId": "WHL-7.07/t-exam-two-next",
@@ -10800,6 +11117,7 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You saw all four numbers were odd, so the even rule ruled out none of them.",
           "WHL-7.07/s2": "You tested 61 with the small primes and none of them divided it.",
           "WHL-7.07/s3": "Nothing but 1 and 61 divides 61, so it is prime."
         },
@@ -10860,8 +11178,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 61: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 61 up to 67, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 67 divide 67, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 67 divide 67, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 67, so it is prime: the first prime above 61."
         },
         "templateId": "WHL-7.07/t-exam-which-next",
         "numbers": [
@@ -10915,6 +11235,7 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You saw all four numbers were odd, so the even rule ruled out none of them.",
           "WHL-7.07/s2": "You tested 43 with the small primes and none of them divided it.",
           "WHL-7.07/s3": "Nothing but 1 and 43 divides 43, so it is prime."
         },
@@ -10975,8 +11296,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 43: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 43 up to 47, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 47 divide 47, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 47 divide 47, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 47, so it is prime: the first prime above 43."
         },
         "templateId": "WHL-7.07/t-exam-which-next",
         "numbers": [
@@ -11049,8 +11372,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the 7 even numbers from 66 to 78: an even number bigger than 2 is composite.",
           "WHL-7.07/s3": "You kept 3 numbers, from 67 up to 73.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7."
+          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s4": "You moved up one number at a time from 66 and kept every prime: 67, 71 and 73."
         },
         "templateId": "WHL-7.07/t-exam-list-sum",
         "numbers": [
@@ -11288,8 +11613,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the 13 even numbers from 38 to 62: an even number bigger than 2 is composite.",
           "WHL-7.07/s3": "You kept 6 numbers, from 41 up to 61.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7."
+          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s4": "You moved up one number at a time from 38 and kept every prime: 41, 43, 47, 53, 59 and 61."
         },
         "templateId": "WHL-7.07/t-exam-list-sum",
         "numbers": [
@@ -11345,7 +11672,10 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.07/s3": "Your 6 primes add up to 304."
+          "WHL-7.07/s1": "You added only the primes: the even numbers from 38 to 62 were ruled out straight away.",
+          "WHL-7.07/s2": "Your list came from testing each number from 38 to 62 with 2, 3, 5 and 7.",
+          "WHL-7.07/s3": "Your 6 primes add up to 304.",
+          "WHL-7.07/s4": "You added every prime from 38 to 62, not only the first one."
         },
         "templateId": "WHL-7.07/t-exam-list-sum",
         "numbers": [
@@ -11443,8 +11773,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the 13 even numbers from 74 to 98: an even number bigger than 2 is composite.",
           "WHL-7.07/s3": "You kept 4 numbers, from 79 up to 97.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7."
+          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s4": "You moved up one number at a time from 74 and kept every prime: 79, 83, 89 and 97."
         },
         "templateId": "WHL-7.07/t-exam-list-sum",
         "numbers": [
@@ -11494,8 +11826,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way down from 72: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You stepped down from 72 to 71, the first prime below it.",
-          "WHL-7.07/s2": "Only 1 and 71 divide 71, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 71 divide 71, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 71, so it is prime: the first prime below 72."
         },
         "templateId": "WHL-7.07/t-exam-prev-next",
         "numbers": [
@@ -11550,8 +11884,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the even numbers on the way up from 72: an even number bigger than 2 is composite.",
           "WHL-7.07/s4": "You climbed from 72 up to 73, the first prime.",
-          "WHL-7.07/s2": "Only 1 and 73 divide 73, so it is prime."
+          "WHL-7.07/s2": "Only 1 and 73 divide 73, so it is prime.",
+          "WHL-7.07/s3": "No prime divided 73, so it is prime: the first prime above 72."
         },
         "templateId": "WHL-7.07/t-exam-prev-next",
         "numbers": [
@@ -11611,6 +11947,8 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s2": "Both 71 and 73 were tested with 2, 3, 5 and 7 and neither divided.",
+          "WHL-7.07/s3": "Neither 71 nor 73 is divisible by 2, 3, 5 or 7, so both are prime.",
           "WHL-7.07/s4": "73 take away 71 leaves 2."
         },
         "templateId": "WHL-7.07/t-exam-prev-next",
@@ -11673,8 +12011,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the 7 even numbers from 52 to 64: an even number bigger than 2 is composite.",
           "WHL-7.07/s3": "You kept 3 numbers, from 53 up to 61.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7."
+          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s4": "You moved up one number at a time from 52 and kept every prime: 53, 59 and 61."
         },
         "templateId": "WHL-7.07/t-exam-list-sum",
         "numbers": [
@@ -11722,7 +12062,10 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.07/s3": "Your 3 primes add up to 173."
+          "WHL-7.07/s1": "You added only the primes: the even numbers from 52 to 64 were ruled out straight away.",
+          "WHL-7.07/s2": "Your list came from testing each number from 52 to 64 with 2, 3, 5 and 7.",
+          "WHL-7.07/s3": "Your 3 primes add up to 173.",
+          "WHL-7.07/s4": "You added every prime from 52 to 64, not only the first one."
         },
         "templateId": "WHL-7.07/t-exam-list-sum",
         "numbers": [
@@ -11857,8 +12200,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the 10 even numbers from 36 to 54: an even number bigger than 2 is composite.",
           "WHL-7.07/s3": "You kept 5 numbers, from 37 up to 53.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7."
+          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s4": "You moved up one number at a time from 36 and kept every prime: 37, 41, 43, 47 and 53."
         },
         "templateId": "WHL-7.07/t-exam-list-sum",
         "numbers": [
@@ -11914,7 +12259,10 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.07/s3": "Your 5 primes add up to 221."
+          "WHL-7.07/s1": "You added only the primes: the even numbers from 36 to 54 were ruled out straight away.",
+          "WHL-7.07/s2": "Your list came from testing each number from 36 to 54 with 2, 3, 5 and 7.",
+          "WHL-7.07/s3": "Your 5 primes add up to 221.",
+          "WHL-7.07/s4": "You added every prime from 36 to 54, not only the first one."
         },
         "templateId": "WHL-7.07/t-exam-list-sum",
         "numbers": [
@@ -12155,8 +12503,10 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s1": "You ruled out the 14 even numbers from 54 to 80: an even number bigger than 2 is composite.",
           "WHL-7.07/s3": "You kept 6 numbers, from 59 up to 79.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7."
+          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s4": "You moved up one number at a time from 54 and kept every prime: 59, 61, 67, 71, 73 and 79."
         },
         "templateId": "WHL-7.07/t-exam-list-sum",
         "numbers": [
@@ -12212,7 +12562,10 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.07/s3": "Your 6 primes add up to 410."
+          "WHL-7.07/s1": "You added only the primes: the even numbers from 54 to 80 were ruled out straight away.",
+          "WHL-7.07/s2": "Your list came from testing each number from 54 to 80 with 2, 3, 5 and 7.",
+          "WHL-7.07/s3": "Your 6 primes add up to 410.",
+          "WHL-7.07/s4": "You added every prime from 54 to 80, not only the first one."
         },
         "templateId": "WHL-7.07/t-exam-list-sum",
         "numbers": [
@@ -12282,6 +12635,8 @@
         ],
         "form": null,
         "whys": {
+          "WHL-7.07/s2": "Both 73 and 79 were tested with 2, 3, 5 and 7 and neither divided.",
+          "WHL-7.07/s3": "Neither 73 nor 79 is divisible by 2, 3, 5 or 7, so both are prime.",
           "WHL-7.07/s4": "79 take away 73 leaves 6."
         },
         "templateId": "WHL-7.07/t-exam-prev-next",
@@ -12338,7 +12693,10 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.07/s3": "Your 3 primes add up to 211."
+          "WHL-7.07/s1": "You added only the primes: the even numbers from 66 to 78 were ruled out straight away.",
+          "WHL-7.07/s2": "Your list came from testing each number from 66 to 78 with 2, 3, 5 and 7.",
+          "WHL-7.07/s3": "Your 3 primes add up to 211.",
+          "WHL-7.07/s4": "You added every prime from 66 to 78, not only the first one."
         },
         "templateId": "WHL-7.07/t-exam-list-sum",
         "numbers": [
@@ -12395,7 +12753,10 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.07/s3": "Your 4 primes add up to 348."
+          "WHL-7.07/s1": "You added only the primes: the even numbers from 74 to 98 were ruled out straight away.",
+          "WHL-7.07/s2": "Your list came from testing each number from 74 to 98 with 2, 3, 5 and 7.",
+          "WHL-7.07/s3": "Your 4 primes add up to 348.",
+          "WHL-7.07/s4": "You added every prime from 74 to 98, not only the first one."
         },
         "templateId": "WHL-7.07/t-exam-list-sum",
         "numbers": [

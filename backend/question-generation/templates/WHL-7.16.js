@@ -31,6 +31,7 @@ function gcdStory(xs, extra = {}) {
     prompt: extra.prompt || `Write the highest common factor (GCD) of ${pickList(xs)}.`,
     answer: rat(g), check: rat(gcdByList(xs)),
     why: {
+      [S(1)]: `You circled the quantity the story asks for and underlined the two amounts, ${fmt(xs[0])} and ${fmt(xs[1])}.`,
       [S(2)]: 'Equal groups with nothing left over means the GCD, not the LCM.',
       [S(3)]: `${factorTxt(xs)}. Shared primes ${timesTxt(shared)}, lowest powers ${indexTxt(lowPowers(xs))}.`,
       [S(4)]: `${indexTxt(lowPowers(xs))} = ${fmt(g)}, so there are ${fmt(g)} groups: ${fmt(xs[0])} ÷ ${fmt(g)} = ${fmt(xs[0] / g)} and ${fmt(xs[1])} ÷ ${fmt(g)} = ${fmt(xs[1] / g)}. ✓`,
@@ -52,6 +53,7 @@ function lcmStory(xs, extra = {}) {
     prompt: extra.prompt || `Write the least common multiple (LCM) of ${pickList(xs)}.`,
     answer: rat(l), check: rat(lcmPlain(xs)),
     why: {
+      [S(1)]: `You circled the time the story asks for and underlined the two gaps, ${fmt(xs[0])} and ${fmt(xs[1])}.`,
       [S(2)]: '"Together again" needs a time that both gaps fit into: the LCM, not the GCD.',
       [S(3)]: `${factorTxt(xs)}. Highest powers ${indexTxt(highAll(xs))}.`,
       [S(4)]: `${indexTxt(highAll(xs))} = ${fmt(l)}; ${fmt(l)} ÷ ${fmt(xs[0])} = ${fmt(l / xs[0])} and ${fmt(l)} ÷ ${fmt(xs[1])} = ${fmt(l / xs[1])}, both exact, and nothing smaller works. ✓`,
@@ -73,6 +75,8 @@ function eachPart(xs, extra = {}) {
     prompt: extra.prompt || `Write how many of the ${fmt(xs[0])} go into each group.`,
     answer: rat(A), check: rat(xs[0] / gcdByList(xs)),
     why: {
+      [S(1)]: `You circled what is asked: how many of the ${fmt(xs[0])} go into each group, not how many groups.`,
+      [S(2)]: `Equal groups with nothing left over means the GCD, then share the ${fmt(xs[0])} into ${fmt(g)} groups.`,
       [S(3)]: `The biggest number that divides ${fmt(xs[0])} and ${fmt(xs[1])} is ${fmt(g)}, so make ${fmt(g)} groups.`,
       [S(4)]: `The biggest number that divides both is ${fmt(g)}. ${fmt(xs[0])} ÷ ${fmt(g)} = ${fmt(A)} in each group. ✓`,
     },
@@ -88,6 +92,8 @@ function sharePart(xs, extra = {}) {
     prompt: extra.prompt || `Write how many times ${fmt(xs[0])} fits into the LCM.`,
     answer: rat(A), check: rat(lcmPlain(xs) / xs[0]),
     why: {
+      [S(1)]: `You circled what is asked: how many of the ${fmt(xs[0])} fit into the time, not the time itself.`,
+      [S(2)]: `"Together again" needs a time both gaps fit into: the LCM, ${fmt(l)}.`,
       [S(3)]: `The LCM of ${pickList(xs)} is ${fmt(l)}.`,
       [S(4)]: `The LCM of ${pickList(xs)} is ${fmt(l)}, and ${fmt(l)} ÷ ${fmt(xs[0])} = ${fmt(A)}. ✓`,
     },
@@ -103,6 +109,8 @@ function piecesPart(xs, extra = {}) {
     prompt: extra.prompt || `Write how many pieces of ${fmt(g)} come out of ${pickList(xs)}.`,
     answer: rat(A), check: rat((xs[0] + xs[1]) / gcdByList(xs)),
     why: {
+      [S(1)]: `You circled what is asked: the total number of pieces, not the length of each piece.`,
+      [S(2)]: `Cutting both lengths into equal pieces, none left over, is a GCD: ${fmt(g)} m pieces.`,
       [S(3)]: `The longest piece that fits both lengths exactly is ${fmt(g)}, their GCD.`,
       [S(4)]: `${fmt(xs[0])} ÷ ${fmt(g)} = ${fmt(xs[0] / g)} pieces and ${fmt(xs[1])} ÷ ${fmt(g)} = ${fmt(xs[1] / g)} pieces, so ${A} pieces altogether. ✓`,
     },
@@ -120,6 +128,8 @@ function primeFormPart(n, extra = {}) {
     prompt: extra.prompt || `Write ${fmt(n)} as a product of prime factors, in index form.`,
     answer: primes(f), check: primes(factoriseSieve(n)),
     why: {
+      [S(1)]: `You circled what is asked: a product of prime factors for ${fmt(n)}, in index form.`,
+      [S(2)]: `This part is prime-factor work, not a GCD or LCM: only the primes of ${fmt(n)} matter.`,
       [S(3)]: `Try the primes in turn: ${fmt(n)} divides by ${ps.join(', ')}.`,
       [S(4)]: `${indexTxt(f)} = ${fmt(n)}, so ${indexTxt(f)} is the factorisation. ✓`,
     },

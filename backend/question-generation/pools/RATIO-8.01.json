@@ -77,7 +77,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Simplify the ratio 154 : 98. Type the two numbers in order, with a comma between them.",
+          "prompt": "Simplify the ratio 154 : 98. Type the two numbers in order, with and between them.",
           "why": {
             "RATIO-8.01/s2": "The biggest number that divides 154 and 98 is 14.",
             "RATIO-8.01/s3": "You divided both numbers by 14: 154 ÷ 14 = 11 and 98 ÷ 14 = 7.",
@@ -210,7 +210,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Write the ratio 24 : 36 : 42 in its simplest form. Type the three numbers in order, with a comma between them.",
+          "prompt": "Write the ratio 24 : 36 : 42 in its simplest form. Type the three numbers in order, with and between them.",
           "why": {
             "RATIO-8.01/s2": "The biggest number that divides 24, 36, 42 is 6.",
             "RATIO-8.01/s3": "Divide 24, 36, 42 by 6: you get 4, 6, 7.",
@@ -366,7 +366,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Write the mass of rice to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+          "prompt": "Write the mass of rice to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with and between them.",
           "why": {
             "RATIO-8.01/s1": "You wrote 2 kg as 2000 g before dividing.",
             "RATIO-8.01/s2": "You wrote 2 kg as 2000 g before dividing. The biggest number that divides 1500 and 2000 is 500.",
@@ -497,7 +497,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Write the time on homework to the time on the project as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+          "prompt": "Write the time on homework to the time on the project as a ratio in its simplest form. Type the two numbers in order, with and between them.",
           "why": {
             "RATIO-8.01/s1": "You wrote 4 hours as 240 minutes before dividing.",
             "RATIO-8.01/s2": "You wrote 4 hours as 240 minutes before dividing. The biggest number that divides 50 and 240 is 10.",
@@ -628,7 +628,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Reduce the ratio 264 : 384 to its lowest terms. Type the two numbers in order, with a comma between them.",
+          "prompt": "Reduce the ratio 264 : 384 to its lowest terms. Type the two numbers in order, with and between them.",
           "why": {
             "RATIO-8.01/s2": "The biggest number that divides 264 and 384 is 24.",
             "RATIO-8.01/s3": "You divided both numbers by 24: 264 ÷ 24 = 11 and 384 ÷ 24 = 16.",
@@ -758,7 +758,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Write the length to the width as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+          "prompt": "Write the length to the width as a ratio in its simplest form. Type the two numbers in order, with and between them.",
           "why": {
             "RATIO-8.01/s1": "You wrote 4 m as 400 cm before dividing.",
             "RATIO-8.01/s2": "You wrote 4 m as 400 cm before dividing. The biggest number that divides 150 and 400 is 50.",
@@ -889,7 +889,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Write the height to the width as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+          "prompt": "Write the height to the width as a ratio in its simplest form. Type the two numbers in order, with and between them.",
           "why": {
             "RATIO-8.01/s1": "You wrote 7 cm as 70 mm before dividing.",
             "RATIO-8.01/s2": "You wrote 7 cm as 70 mm before dividing. The biggest number that divides 160 and 70 is 10.",
@@ -1023,7 +1023,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Write 72 : 96 : 192 as a ratio in its simplest form. Type the three numbers in order, with a comma between them.",
+          "prompt": "Write 72 : 96 : 192 as a ratio in its simplest form. Type the three numbers in order, with and between them.",
           "why": {
             "RATIO-8.01/s2": "The biggest number that divides 72, 96, 192 is 24.",
             "RATIO-8.01/s3": "Divide 72, 96, 192 by 24: you get 3, 4, 8.",
@@ -1182,7 +1182,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Write the squash to the water as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+          "prompt": "Write the squash to the water as a ratio in its simplest form. Type the two numbers in order, with and between them.",
           "why": {
             "RATIO-8.01/s1": "You wrote 5 litres as 5000 ml before dividing.",
             "RATIO-8.01/s2": "You wrote 5 litres as 5000 ml before dividing. The biggest number that divides 1200 and 5000 is 200.",
@@ -1313,7 +1313,7 @@
       "parts": [
         {
           "label": "(a)",
-          "prompt": "Write juice : water in its simplest form. Type the two numbers in order, with a comma between them.",
+          "prompt": "Write juice : water in its simplest form. Type the two numbers in order, with and between them.",
           "marks": 2,
           "why": {
             "RATIO-8.01/s1": "You wrote 3 litres as 3000 ml first, so it was 3000 : 250.",
@@ -1428,7 +1428,7 @@
         },
         {
           "label": "(b)",
-          "prompt": "Write water : juice in its simplest form. Type the two numbers in order, with a comma between them.",
+          "prompt": "Write water : juice in its simplest form. Type the two numbers in order, with and between them.",
           "marks": 2,
           "why": {
             "RATIO-8.01/s1": "You kept water first, so it was 250 : 3000.",
@@ -1564,7 +1564,7 @@
       "parts": [
         {
           "label": "(a)",
-          "prompt": "Write the mass of maize to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+          "prompt": "Write the mass of maize to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with and between them.",
           "marks": 2,
           "why": {
             "RATIO-8.01/s1": "You wrote 3 kg as 3000 g before dividing.",
@@ -1679,7 +1679,7 @@
         },
         {
           "label": "(b)",
-          "prompt": "Now write the mass of beans to the mass of maize in its simplest form. Type the two numbers in order, with a comma between them.",
+          "prompt": "Now write the mass of beans to the mass of maize in its simplest form. Type the two numbers in order, with and between them.",
           "marks": 2,
           "why": {
             "RATIO-8.01/s1": "You put the beans first this time: 3000 g to 750 g.",
@@ -1812,7 +1812,7 @@
       "parts": [
         {
           "label": "(a)",
-          "prompt": "Write the cleaning time to the window time as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+          "prompt": "Write the cleaning time to the window time as a ratio in its simplest form. Type the two numbers in order, with and between them.",
           "marks": 2,
           "why": {
             "RATIO-8.01/s1": "You wrote 5 hours as 300 minutes before dividing.",
@@ -1927,7 +1927,7 @@
         },
         {
           "label": "(b)",
-          "prompt": "Now write the window time to the cleaning time in its simplest form. Type the two numbers in order, with a comma between them.",
+          "prompt": "Now write the window time to the cleaning time in its simplest form. Type the two numbers in order, with and between them.",
           "marks": 2,
           "why": {
             "RATIO-8.01/s1": "You put the window time first this time: 300 minutes to 30 minutes.",
@@ -2064,7 +2064,7 @@
       "parts": [
         {
           "label": "(a)",
-          "prompt": "Write juice : water : lemon in its simplest form. Type the three numbers in order, with a comma between them.",
+          "prompt": "Write juice : water : lemon in its simplest form. Type the three numbers in order, with and between them.",
           "marks": 2,
           "why": {
             "RATIO-8.01/s2": "The biggest number that divides 2000, 250, 250 is 250.",
@@ -2204,7 +2204,7 @@
         },
         {
           "label": "(b)",
-          "prompt": "Now write lemon : water : juice in its simplest form. Type the three numbers in order, with a comma between them.",
+          "prompt": "Now write lemon : water : juice in its simplest form. Type the three numbers in order, with and between them.",
           "marks": 2,
           "why": {
             "RATIO-8.01/s2": "The biggest number that divides 250, 250, 2000 is 250.",

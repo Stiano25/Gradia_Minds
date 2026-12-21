@@ -30,47 +30,74 @@ const termWalk = (a, d, n) => { let t = a; for (let i = 1; i < n; i++) t += d; r
 const shown = (a, d, k) => Array.from({ length: k }, (_, i) => a + i * d);
 const showSeq = (xs) => `${xs.join(', ')}, ...`;
 
+// ---- why lines: the gaps, the rule and the step that reaches the answer, all built from a and d ----
+const gapLines = (a, d) => {
+  const g = Math.abs(d), op = d < 0 ? '−' : '+', word = d < 0 ? 'subtract' : 'add';
+  const hi = (x) => Math.max(x, x + d), lo = (x) => Math.min(x, x + d);
+  return {
+    g, op, word,
+    s1: `You subtracted the neighbours: ${hi(a)} − ${lo(a)} = ${g}.`,
+    s2: `You checked the next pair too: ${hi(a + d)} − ${lo(a + d)} = ${g}, the same gap.`,
+    s3: `You said the rule in words: ${word} ${g}.`,
+    once: (x) => `You used the rule once more: ${x} ${op} ${g} = ${x + d}.`,
+    twice: (x) => `You used the rule twice: ${x} ${op} ${g} = ${x + d}, then ${x + d} ${op} ${g} = ${x + 2 * d}.`,
+  };
+};
+
 const dd = (id, v) => (Number.isInteger(v) && v >= 0 ? { value: rat(v), mistake: M(id) } : null);
 const dl = (id, x, y) => (Number.isInteger(x) && Number.isInteger(y) && x >= 0 && y >= 0 ? { value: list(rat(x), rat(y)), mistake: M(id) } : null);
 const sgn = (d) => (d < 0 ? -1 : 1);
 
 // the next term after k shown terms
 function nextPart(a, d, k, prompt, extra = {}) {
-  const L = termFormula(a, d, k), s = sgn(d);
+  const L = termFormula(a, d, k), s = sgn(d), w = gapLines(a, d);
   return {
     ...extra, prompt,
     answer: rat(L + d), check: rat(termWalk(a, d, k + 1)),
     distractors: take(rat(L + d), [dd(1, L + a), dd(2, 2 * L), dd(3, L + d + s), dd(4, L + 2 * d)]),
+    why: { [S(1)]: w.s1, [S(2)]: w.s2, [S(3)]: w.s3, [S(4)]: w.once(L) },
   };
 }
 // the next two terms after k shown terms
 function nextTwoPart(a, d, k, prompt, extra = {}) {
-  const L = termFormula(a, d, k), s = sgn(d);
+  const L = termFormula(a, d, k), s = sgn(d), w = gapLines(a, d);
   const ans = list(rat(L + d), rat(L + 2 * d));
   return {
     ...extra, prompt,
     answer: ans, check: list(rat(termWalk(a, d, k + 1)), rat(termWalk(a, d, k + 2))),
     distractors: take(ans, [dl(1, L + a, L + 2 * a), dl(2, 2 * L, 4 * L), dl(3, L + d + s, L + 2 * d + 3 * s), dl(4, L + 2 * d, L + 3 * d)]),
+    why: { [S(1)]: w.s1, [S(2)]: w.s2, [S(3)]: w.s3, [S(4)]: w.twice(L) },
   };
 }
 // the n-th term
 function nthPart(a, d, n, prompt, extra = {}) {
-  const A = termFormula(a, d, n), s = sgn(d);
+  const A = termFormula(a, d, n), s = sgn(d), w = gapLines(a, d);
   const grow = a + (n - 1) * d + s * ((n - 1) * (n - 2)) / 2;
   return {
     ...extra, prompt,
     answer: rat(A), check: rat(termWalk(a, d, n)),
     distractors: take(rat(A), [dd(4, a + n * d), dd(4, a + (n - 2) * d), dd(1, n * a), dd(3, grow)]),
+    why: {
+      [S(1)]: w.s1, [S(2)]: w.s2, [S(3)]: w.s3,
+      // term 1 is the start, so the n-th term is n - 1 steps of the gap away from a
+      [S(4)]: `You used the rule ${n - 1} times from the first term ${a}: ${a} ${w.op} ${(n - 1) * w.g} = ${A}.`,
+    },
   };
 }
 // which term number is X
 function whichPart(a, d, m, prompt, extra = {}) {
   const X = a + (m - 1) * d;
   let n = 1, t = a; while (t < X) { t += d; n++; }
+  const w = gapLines(a, d);
   return {
     ...extra, prompt,
     answer: rat(m), check: rat(n),
     distractors: take(rat(m), [dd(4, m - 1), dd(4, m + 1), dd(1, Math.round(X / a)), dd(4, (X - a) / d + 2)]),
+    why: {
+      [S(1)]: w.s1, [S(2)]: w.s2, [S(3)]: w.s3,
+      // counting up from the first term: m - 1 steps of the gap lands on X
+      [S(4)]: `You counted ${m - 1} steps of ${w.g} from ${a} to reach ${X}, so it is term ${m}.`,
+    },
   };
 }
 
@@ -114,12 +141,15 @@ export default {
       id: `${N}/t-easy-rule`, band: 'easy', kind: 'plain', wording: 'State the rule',
       sample: (rng) => ({ a: rng.int(2, 12), d: rng.int(3, 9) }),
       build({ a, d }) {
+        const w = gapLines(a, d);
         return {
           wording: 'State the rule',
           parts: [{
             prompt: `Each term of ${showSeq(shown(a, d, 4))} is found by adding the same number to the term before it. State the number that is added.`,
             answer: rat(d), check: rat(shown(a, d, 4)[3] - shown(a, d, 4)[2]),
             distractors: take(rat(d), [dd(1, a), dd(3, d + 1), dd(4, 2 * d)]),
+            // s4 is left out here: this question asks for the number added (the rule itself), so no term is worked out.
+            why: { [S(1)]: w.s1, [S(2)]: w.s2, [S(3)]: w.s3 },
           }],
         };
       },
@@ -139,12 +169,20 @@ export default {
         const t = shown(a, d, 5);
         const prev = t[1];
         const ans = rat(t[2]);
+        const w = gapLines(a, d);
         return {
           wording: 'Find the missing term',
           parts: [{
             prompt: `Find the missing term in ${t[0]}, ${t[1]}, __, ${t[3]}, ${t[4]}`,
             answer: ans, check: rat(t[3] - d),
             distractors: take(ans, [dd(1, prev + a), dd(2, 2 * prev), dd(3, prev + d + 1), dd(4, prev + 2 * d)]),
+            // the pair either side of the blank cannot be checked yet, so s2 uses the far pair t[3], t[4]
+            why: {
+              [S(1)]: w.s1,
+              [S(2)]: `You checked the far pair too: ${t[4]} − ${t[3]} = ${d}, the same gap.`,
+              [S(3)]: w.s3,
+              [S(4)]: `You used the rule from ${t[1]}: ${t[1]} + ${d} = ${t[2]}.`,
+            },
           }],
         };
       },
@@ -181,6 +219,13 @@ export default {
             prompt: `Find the next term of ${showSeq(t)}`,
             answer: rat(A), check: rat(walk),
             distractors: take(rat(A), [dd(2, L + gap), dd(2, 2 * L), dd(1, L + a), dd(4, L * r * r)]),
+            // the gaps differ, so s1 reports them and s2 is the dividing check the rule needs
+            why: {
+              [S(1)]: `You subtracted the neighbours: the gaps are ${t[1] - t[0]}, ${t[2] - t[1]} and ${t[3] - t[2]}, not the same.`,
+              [S(2)]: `You divided instead: ${t[1]} ÷ ${t[0]} = ${r}, and every pair gives ${r}.`,
+              [S(3)]: `You said the rule in words: multiply by ${r}.`,
+              [S(4)]: `You used the rule once more: ${L} × ${r} = ${A}.`,
+            },
           }],
         };
       },

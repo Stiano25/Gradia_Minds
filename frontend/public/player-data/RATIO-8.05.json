@@ -460,7 +460,7 @@
         "failingStep": "RATIO-8.05/s1"
       }
     ],
-    "instruction": "Share the amount. Type your answers with a comma between them."
+    "instruction": "Share the amount. Type your answers with and between them."
   },
   "weDo": [
     {
@@ -517,7 +517,7 @@
         "60.00 +30",
         "60.00 30.00"
       ],
-      "instruction": "Share the amount. Type your answers with a comma between them."
+      "instruction": "Share the amount. Type your answers with and between them."
     },
     {
       "prompt": "Share KES 1,200 in the ratio 1 : 2 : 5",
@@ -550,7 +550,7 @@
         "150.0 300.0 750",
         "150.0 300.0 750.0"
       ],
-      "instruction": "Share the amount. Type your answers with a comma between them."
+      "instruction": "Share the amount. Type your answers with and between them."
     },
     {
       "prompt": "Grace and David share a profit of KES 4,500 in the ratio 5 : 4. How much more does Grace get?",
@@ -616,7 +616,7 @@
     "easy": [
       {
         "id": "RATIO-8.05/f1-01",
-        "prompt": "Share 52 in the ratio 1 : 3. Type the two shares in order, with a comma between them.",
+        "prompt": "Share 52 in the ratio 1 : 3. Type the two shares in order, with and between them.",
         "context": null,
         "answer": "13 and 39",
         "accepted": [
@@ -710,7 +710,7 @@
       },
       {
         "id": "RATIO-8.05/f2-01",
-        "prompt": "Divide 70 in the ratio 1 to 6. Type the two shares in order, with a comma between them.",
+        "prompt": "Divide 70 in the ratio 1 to 6. Type the two shares in order, with and between them.",
         "context": null,
         "answer": "10 and 60",
         "accepted": [
@@ -1275,7 +1275,7 @@
       },
       {
         "id": "RATIO-8.05/f8-01",
-        "prompt": "Share 108 in the ratio 5 : 4. Type the two shares in order, with a comma between them.",
+        "prompt": "Share 108 in the ratio 5 : 4. Type the two shares in order, with and between them.",
         "context": null,
         "answer": "60 and 48",
         "accepted": [
@@ -1557,7 +1557,7 @@
       },
       {
         "id": "RATIO-8.05/f11-01",
-        "prompt": "Divide 65 in the ratio 4 to 1. Type the two shares in order, with a comma between them.",
+        "prompt": "Divide 65 in the ratio 4 to 1. Type the two shares in order, with and between them.",
         "context": null,
         "answer": "52 and 13",
         "accepted": [
@@ -1839,7 +1839,7 @@
       },
       {
         "id": "RATIO-8.05/f14-01",
-        "prompt": "Divide 60 in the ratio 4 to 1. Type the two shares in order, with a comma between them.",
+        "prompt": "Divide 60 in the ratio 4 to 1. Type the two shares in order, with and between them.",
         "context": null,
         "answer": "48 and 12",
         "accepted": [
@@ -1933,7 +1933,7 @@
       },
       {
         "id": "RATIO-8.05/f15-01",
-        "prompt": "Share 40 in the ratio 4 : 1. Type the two shares in order, with a comma between them.",
+        "prompt": "Share 40 in the ratio 4 : 1. Type the two shares in order, with and between them.",
         "context": null,
         "answer": "32 and 8",
         "accepted": [
@@ -2121,7 +2121,7 @@
       },
       {
         "id": "RATIO-8.05/f17-01",
-        "prompt": "Share 88 in the ratio 3 : 5. Type the two shares in order, with a comma between them.",
+        "prompt": "Share 88 in the ratio 3 : 5. Type the two shares in order, with and between them.",
         "context": null,
         "answer": "33 and 55",
         "accepted": [
@@ -2499,7 +2499,7 @@
       },
       {
         "id": "RATIO-8.05/f21-01",
-        "prompt": "Divide 77 in the ratio 1 to 6. Type the two shares in order, with a comma between them.",
+        "prompt": "Divide 77 in the ratio 1 to 6. Type the two shares in order, with and between them.",
         "context": null,
         "answer": "11 and 66",
         "accepted": [
@@ -2593,7 +2593,7 @@
       },
       {
         "id": "RATIO-8.05/f22-01",
-        "prompt": "Share 18 in the ratio 2 : 1. Type the two shares in order, with a comma between them.",
+        "prompt": "Share 18 in the ratio 2 : 1. Type the two shares in order, with and between them.",
         "context": null,
         "answer": "12 and 6",
         "accepted": [
@@ -2687,7 +2687,7 @@
       },
       {
         "id": "RATIO-8.05/f23-01",
-        "prompt": "Share 44 in the ratio 1 : 3. Type the two shares in order, with a comma between them.",
+        "prompt": "Share 44 in the ratio 1 : 3. Type the two shares in order, with and between them.",
         "context": null,
         "answer": "11 and 33",
         "accepted": [
@@ -2781,7 +2781,7 @@
       },
       {
         "id": "RATIO-8.05/f24-01",
-        "prompt": "Divide 20 in the ratio 3 to 1. Type the two shares in order, with a comma between them.",
+        "prompt": "Divide 20 in the ratio 3 to 1. Type the two shares in order, with and between them.",
         "context": null,
         "answer": "15 and 5",
         "accepted": [
@@ -2875,7 +2875,7 @@
       },
       {
         "id": "RATIO-8.05/f25-01",
-        "prompt": "Share 180 in the ratio 4 : 5. Type the two shares in order, with a comma between them.",
+        "prompt": "Share 180 in the ratio 4 : 5. Type the two shares in order, with and between them.",
         "context": null,
         "answer": "80 and 100",
         "accepted": [
@@ -3064,7 +3064,7 @@
       },
       {
         "id": "RATIO-8.05/f27-01",
-        "prompt": "Divide 18 in the ratio 2 to 1. Type the two shares in order, with a comma between them.",
+        "prompt": "Divide 18 in the ratio 2 to 1. Type the two shares in order, with and between them.",
         "context": null,
         "answer": "12 and 6",
         "accepted": [
@@ -3158,7 +3158,7 @@
       },
       {
         "id": "RATIO-8.05/f28-01",
-        "prompt": "Share 28 in the ratio 3 : 4. Type the two shares in order, with a comma between them.",
+        "prompt": "Share 28 in the ratio 3 : 4. Type the two shares in order, with and between them.",
         "context": null,
         "answer": "12 and 16",
         "accepted": [
@@ -3252,7 +3252,7 @@
       },
       {
         "id": "RATIO-8.05/f29-01",
-        "prompt": "Share 42 in the ratio 3 : 4. Type the two shares in order, with a comma between them.",
+        "prompt": "Share 42 in the ratio 3 : 4. Type the two shares in order, with and between them.",
         "context": null,
         "answer": "18 and 24",
         "accepted": [
@@ -3534,7 +3534,7 @@
       },
       {
         "id": "RATIO-8.05/f32-01",
-        "prompt": "Divide 32 in the ratio 1 to 3. Type the two shares in order, with a comma between them.",
+        "prompt": "Divide 32 in the ratio 1 to 3. Type the two shares in order, with and between them.",
         "context": null,
         "answer": "8 and 24",
         "accepted": [
@@ -3723,7 +3723,7 @@
       },
       {
         "id": "RATIO-8.05/f34-01",
-        "prompt": "Divide 84 in the ratio 3 to 4. Type the two shares in order, with a comma between them.",
+        "prompt": "Divide 84 in the ratio 3 to 4. Type the two shares in order, with and between them.",
         "context": null,
         "answer": "36 and 48",
         "accepted": [
@@ -3817,7 +3817,7 @@
       },
       {
         "id": "RATIO-8.05/f35-01",
-        "prompt": "Divide 78 in the ratio 5 to 1. Type the two shares in order, with a comma between them.",
+        "prompt": "Divide 78 in the ratio 5 to 1. Type the two shares in order, with and between them.",
         "context": null,
         "answer": "65 and 13",
         "accepted": [
@@ -4005,7 +4005,7 @@
       },
       {
         "id": "RATIO-8.05/f37-01",
-        "prompt": "Share 32 in the ratio 3 : 5. Type the two shares in order, with a comma between them.",
+        "prompt": "Share 32 in the ratio 3 : 5. Type the two shares in order, with and between them.",
         "context": null,
         "answer": "12 and 20",
         "accepted": [
@@ -4099,7 +4099,7 @@
       },
       {
         "id": "RATIO-8.05/f38-01",
-        "prompt": "Divide 40 in the ratio 1 to 4. Type the two shares in order, with a comma between them.",
+        "prompt": "Divide 40 in the ratio 1 to 4. Type the two shares in order, with and between them.",
         "context": null,
         "answer": "8 and 32",
         "accepted": [
@@ -4193,7 +4193,7 @@
       },
       {
         "id": "RATIO-8.05/f40-01",
-        "prompt": "Divide 25 in the ratio 1 to 4. Type the two shares in order, with a comma between them.",
+        "prompt": "Divide 25 in the ratio 1 to 4. Type the two shares in order, with and between them.",
         "context": null,
         "answer": "5 and 20",
         "accepted": [
@@ -4381,7 +4381,7 @@
       },
       {
         "id": "RATIO-8.05/f42-01",
-        "prompt": "Divide 56 in the ratio 3 to 1. Type the two shares in order, with a comma between them.",
+        "prompt": "Divide 56 in the ratio 3 to 1. Type the two shares in order, with and between them.",
         "context": null,
         "answer": "42 and 14",
         "accepted": [
@@ -4475,7 +4475,7 @@
       },
       {
         "id": "RATIO-8.05/f45-01",
-        "prompt": "Share 66 in the ratio 5 : 1. Type the two shares in order, with a comma between them.",
+        "prompt": "Share 66 in the ratio 5 : 1. Type the two shares in order, with and between them.",
         "context": null,
         "answer": "55 and 11",
         "accepted": [
@@ -4569,7 +4569,7 @@
       },
       {
         "id": "RATIO-8.05/f46-01",
-        "prompt": "Divide 56 in the ratio 2 to 5. Type the two shares in order, with a comma between them.",
+        "prompt": "Divide 56 in the ratio 2 to 5. Type the two shares in order, with and between them.",
         "context": null,
         "answer": "16 and 40",
         "accepted": [
@@ -4757,7 +4757,7 @@
       },
       {
         "id": "RATIO-8.05/f48-01",
-        "prompt": "Divide 80 in the ratio 5 to 3. Type the two shares in order, with a comma between them.",
+        "prompt": "Divide 80 in the ratio 5 to 3. Type the two shares in order, with and between them.",
         "context": null,
         "answer": "50 and 30",
         "accepted": [
@@ -4945,7 +4945,7 @@
       },
       {
         "id": "RATIO-8.05/f50-01",
-        "prompt": "Share 80 in the ratio 1 : 4. Type the two shares in order, with a comma between them.",
+        "prompt": "Share 80 in the ratio 1 : 4. Type the two shares in order, with and between them.",
         "context": null,
         "answer": "16 and 64",
         "accepted": [
@@ -5039,7 +5039,7 @@
       },
       {
         "id": "RATIO-8.05/f51-01",
-        "prompt": "Divide 105 in the ratio 6 to 1. Type the two shares in order, with a comma between them.",
+        "prompt": "Divide 105 in the ratio 6 to 1. Type the two shares in order, with and between them.",
         "context": null,
         "answer": "90 and 15",
         "accepted": [
@@ -5227,7 +5227,7 @@
       },
       {
         "id": "RATIO-8.05/f54-01",
-        "prompt": "Share 48 in the ratio 5 : 3. Type the two shares in order, with a comma between them.",
+        "prompt": "Share 48 in the ratio 5 : 3. Type the two shares in order, with and between them.",
         "context": null,
         "answer": "30 and 18",
         "accepted": [
@@ -5603,7 +5603,7 @@
       },
       {
         "id": "RATIO-8.05/f59-01",
-        "prompt": "Share 78 in the ratio 1 : 5. Type the two shares in order, with a comma between them.",
+        "prompt": "Share 78 in the ratio 1 : 5. Type the two shares in order, with and between them.",
         "context": null,
         "answer": "13 and 65",
         "accepted": [
@@ -5697,7 +5697,7 @@
       },
       {
         "id": "RATIO-8.05/f60-01",
-        "prompt": "Share 60 in the ratio 1 : 2. Type the two shares in order, with a comma between them.",
+        "prompt": "Share 60 in the ratio 1 : 2. Type the two shares in order, with and between them.",
         "context": null,
         "answer": "20 and 40",
         "accepted": [
@@ -5885,7 +5885,7 @@
       },
       {
         "id": "RATIO-8.05/f63-01",
-        "prompt": "Share 80 in the ratio 2 : 3. Type the two shares in order, with a comma between them.",
+        "prompt": "Share 80 in the ratio 2 : 3. Type the two shares in order, with and between them.",
         "context": null,
         "answer": "32 and 48",
         "accepted": [
@@ -6073,7 +6073,7 @@
       },
       {
         "id": "RATIO-8.05/f66-01",
-        "prompt": "Share 114 in the ratio 1 : 5. Type the two shares in order, with a comma between them.",
+        "prompt": "Share 114 in the ratio 1 : 5. Type the two shares in order, with and between them.",
         "context": null,
         "answer": "19 and 95",
         "accepted": [
@@ -6696,7 +6696,7 @@
       },
       {
         "id": "RATIO-8.05/f8-01",
-        "prompt": "Share 180 in the ratio 4 : 1 : 5. Type the three shares in order, with a comma between them.",
+        "prompt": "Share 180 in the ratio 4 : 1 : 5. Type the three shares in order, with and between them.",
         "context": null,
         "answer": "72 and 18 and 90",
         "accepted": [
@@ -6767,7 +6767,7 @@
       },
       {
         "id": "RATIO-8.05/f9-01",
-        "prompt": "Share 330 in the ratio 3 : 6 : 2. Type the three shares in order, with a comma between them.",
+        "prompt": "Share 330 in the ratio 3 : 6 : 2. Type the three shares in order, with and between them.",
         "context": null,
         "answer": "90 and 180 and 60",
         "accepted": [
@@ -7014,7 +7014,7 @@
       },
       {
         "id": "RATIO-8.05/f13-01",
-        "prompt": "Share 78 in the ratio 1 : 3 : 2. Type the three shares in order, with a comma between them.",
+        "prompt": "Share 78 in the ratio 1 : 3 : 2. Type the three shares in order, with and between them.",
         "context": null,
         "answer": "13 and 39 and 26",
         "accepted": [
@@ -8109,7 +8109,7 @@
       },
       {
         "id": "RATIO-8.05/f31-01",
-        "prompt": "Share 126 in the ratio 5 : 3 : 1. Type the three shares in order, with a comma between them.",
+        "prompt": "Share 126 in the ratio 5 : 3 : 1. Type the three shares in order, with and between them.",
         "context": null,
         "answer": "70 and 42 and 14",
         "accepted": [
@@ -8357,7 +8357,7 @@
       },
       {
         "id": "RATIO-8.05/f36-01",
-        "prompt": "Share 209 in the ratio 1 : 6 : 4. Type the three shares in order, with a comma between them.",
+        "prompt": "Share 209 in the ratio 1 : 6 : 4. Type the three shares in order, with and between them.",
         "context": null,
         "answer": "19 and 114 and 76",
         "accepted": [
@@ -8629,7 +8629,7 @@
       },
       {
         "id": "RATIO-8.05/f40-01",
-        "prompt": "Share 210 in the ratio 1 : 2 : 3. Type the three shares in order, with a comma between them.",
+        "prompt": "Share 210 in the ratio 1 : 2 : 3. Type the three shares in order, with and between them.",
         "context": null,
         "answer": "35 and 70 and 105",
         "accepted": [
@@ -8900,7 +8900,7 @@
       },
       {
         "id": "RATIO-8.05/f44-01",
-        "prompt": "Share 190 in the ratio 5 : 3 : 2. Type the three shares in order, with a comma between them.",
+        "prompt": "Share 190 in the ratio 5 : 3 : 2. Type the three shares in order, with and between them.",
         "context": null,
         "answer": "95 and 57 and 38",
         "accepted": [
@@ -9456,7 +9456,7 @@
       },
       {
         "id": "RATIO-8.05/f54-01",
-        "prompt": "Share 176 in the ratio 2 : 6 : 3. Type the three shares in order, with a comma between them.",
+        "prompt": "Share 176 in the ratio 2 : 6 : 3. Type the three shares in order, with and between them.",
         "context": null,
         "answer": "32 and 96 and 48",
         "accepted": [
@@ -9819,7 +9819,7 @@
       },
       {
         "id": "RATIO-8.05/f61-01",
-        "prompt": "Share 242 in the ratio 6 : 3 : 2. Type the three shares in order, with a comma between them.",
+        "prompt": "Share 242 in the ratio 6 : 3 : 2. Type the three shares in order, with and between them.",
         "context": null,
         "answer": "132 and 66 and 44",
         "accepted": [
@@ -9890,7 +9890,7 @@
       },
       {
         "id": "RATIO-8.05/f62-01",
-        "prompt": "Share 143 in the ratio 4 : 1 : 6. Type the three shares in order, with a comma between them.",
+        "prompt": "Share 143 in the ratio 4 : 1 : 6. Type the three shares in order, with and between them.",
         "context": null,
         "answer": "52 and 13 and 78",
         "accepted": [
@@ -10355,7 +10355,7 @@
       },
       {
         "id": "RATIO-8.05/f3-01",
-        "prompt": "KSh 450 is shared among A, B and C in the ratio 1 : 2 : 6.\nFind the share of each person. Type the shares for A, B and C in order, with a comma between them. Leave out the units when you type.",
+        "prompt": "KSh 450 is shared among A, B and C in the ratio 1 : 2 : 6.\nFind the share of each person. Type the shares for A, B and C in order, with and between them. Leave out the units when you type.",
         "context": "abc-share",
         "answer": "50 and 100 and 300",
         "accepted": [
@@ -11238,7 +11238,7 @@
       },
       {
         "id": "RATIO-8.05/f10-01",
-        "prompt": "KSh 550 is shared among A, B and C in the ratio 6 : 2 : 3.\nFind the share of each person. Type the shares for A, B and C in order, with a comma between them. Leave out the units when you type.",
+        "prompt": "KSh 550 is shared among A, B and C in the ratio 6 : 2 : 3.\nFind the share of each person. Type the shares for A, B and C in order, with and between them. Leave out the units when you type.",
         "context": "abc-share",
         "answer": "300 and 100 and 150",
         "accepted": [
@@ -11420,7 +11420,7 @@
       },
       {
         "id": "RATIO-8.05/f12-01",
-        "prompt": "KSh 1,600 is shared among A, B and C in the ratio 2 : 1 : 5.\nFind the share of each person. Type the shares for A, B and C in order, with a comma between them. Leave out the units when you type.",
+        "prompt": "KSh 1,600 is shared among A, B and C in the ratio 2 : 1 : 5.\nFind the share of each person. Type the shares for A, B and C in order, with and between them. Leave out the units when you type.",
         "context": "abc-share",
         "answer": "400 and 200 and 1000",
         "accepted": [
@@ -11492,7 +11492,7 @@
       },
       {
         "id": "RATIO-8.05/f13-01",
-        "prompt": "KSh 1,400 is shared among A, B and C in the ratio 3 : 5 : 6.\nFind the share of each person. Type the shares for A, B and C in order, with a comma between them. Leave out the units when you type.",
+        "prompt": "KSh 1,400 is shared among A, B and C in the ratio 3 : 5 : 6.\nFind the share of each person. Type the shares for A, B and C in order, with and between them. Leave out the units when you type.",
         "context": "abc-share",
         "answer": "300 and 500 and 600",
         "accepted": [
@@ -11564,7 +11564,7 @@
       },
       {
         "id": "RATIO-8.05/f14-01",
-        "prompt": "KSh 2,200 is shared among A, B and C in the ratio 6 : 2 : 3.\nFind the share of each person. Type the shares for A, B and C in order, with a comma between them. Leave out the units when you type.",
+        "prompt": "KSh 2,200 is shared among A, B and C in the ratio 6 : 2 : 3.\nFind the share of each person. Type the shares for A, B and C in order, with and between them. Leave out the units when you type.",
         "context": "abc-share",
         "answer": "1200 and 400 and 600",
         "accepted": [
@@ -11636,7 +11636,7 @@
       },
       {
         "id": "RATIO-8.05/f15-01",
-        "prompt": "KSh 810 is shared among A, B and C in the ratio 2 : 4 : 3.\nFind the share of each person. Type the shares for A, B and C in order, with a comma between them. Leave out the units when you type.",
+        "prompt": "KSh 810 is shared among A, B and C in the ratio 2 : 4 : 3.\nFind the share of each person. Type the shares for A, B and C in order, with and between them. Leave out the units when you type.",
         "context": "abc-share",
         "answer": "180 and 360 and 270",
         "accepted": [
@@ -11871,7 +11871,7 @@
       },
       {
         "id": "RATIO-8.05/f17-01",
-        "prompt": "KSh 1,210 is shared among A, B and C in the ratio 3 : 6 : 2.\nFind the share of each person. Type the shares for A, B and C in order, with a comma between them. Leave out the units when you type.",
+        "prompt": "KSh 1,210 is shared among A, B and C in the ratio 3 : 6 : 2.\nFind the share of each person. Type the shares for A, B and C in order, with and between them. Leave out the units when you type.",
         "context": "abc-share",
         "answer": "330 and 660 and 220",
         "accepted": [
@@ -12501,7 +12501,7 @@
       },
       {
         "id": "RATIO-8.05/f22-01",
-        "prompt": "KSh 1,400 is shared among A, B and C in the ratio 1 : 6 : 3.\nFind the share of each person. Type the shares for A, B and C in order, with a comma between them. Leave out the units when you type.",
+        "prompt": "KSh 1,400 is shared among A, B and C in the ratio 1 : 6 : 3.\nFind the share of each person. Type the shares for A, B and C in order, with and between them. Leave out the units when you type.",
         "context": "abc-share",
         "answer": "140 and 840 and 420",
         "accepted": [
@@ -13102,7 +13102,7 @@
       },
       {
         "id": "RATIO-8.05/f27-01",
-        "prompt": "KSh 1,800 is shared among A, B and C in the ratio 1 : 3 : 6.\nFind the share of each person. Type the shares for A, B and C in order, with a comma between them. Leave out the units when you type.",
+        "prompt": "KSh 1,800 is shared among A, B and C in the ratio 1 : 3 : 6.\nFind the share of each person. Type the shares for A, B and C in order, with and between them. Leave out the units when you type.",
         "context": "abc-share",
         "answer": "180 and 540 and 1080",
         "accepted": [
@@ -13605,7 +13605,7 @@
       },
       {
         "id": "RATIO-8.05/f31-01",
-        "prompt": "KSh 1,320 is shared among A, B and C in the ratio 6 : 4 : 1.\nFind the share of each person. Type the shares for A, B and C in order, with a comma between them. Leave out the units when you type.",
+        "prompt": "KSh 1,320 is shared among A, B and C in the ratio 6 : 4 : 1.\nFind the share of each person. Type the shares for A, B and C in order, with and between them. Leave out the units when you type.",
         "context": "abc-share",
         "answer": "720 and 480 and 120",
         "accepted": [
@@ -13677,7 +13677,7 @@
       },
       {
         "id": "RATIO-8.05/f32-01",
-        "prompt": "KSh 3,000 is shared among A, B and C in the ratio 6 : 5 : 4.\nFind the share of each person. Type the shares for A, B and C in order, with a comma between them. Leave out the units when you type.",
+        "prompt": "KSh 3,000 is shared among A, B and C in the ratio 6 : 5 : 4.\nFind the share of each person. Type the shares for A, B and C in order, with and between them. Leave out the units when you type.",
         "context": "abc-share",
         "answer": "1200 and 1000 and 800",
         "accepted": [
@@ -14040,7 +14040,7 @@
       },
       {
         "id": "RATIO-8.05/f35-01",
-        "prompt": "KSh 1,950 is shared among A, B and C in the ratio 5 : 6 : 2.\nFind the share of each person. Type the shares for A, B and C in order, with a comma between them. Leave out the units when you type.",
+        "prompt": "KSh 1,950 is shared among A, B and C in the ratio 5 : 6 : 2.\nFind the share of each person. Type the shares for A, B and C in order, with and between them. Leave out the units when you type.",
         "context": "abc-share",
         "answer": "750 and 900 and 300",
         "accepted": [
@@ -14112,7 +14112,7 @@
       },
       {
         "id": "RATIO-8.05/f36-01",
-        "prompt": "KSh 1,820 is shared among A, B and C in the ratio 5 : 6 : 2.\nFind the share of each person. Type the shares for A, B and C in order, with a comma between them. Leave out the units when you type.",
+        "prompt": "KSh 1,820 is shared among A, B and C in the ratio 5 : 6 : 2.\nFind the share of each person. Type the shares for A, B and C in order, with and between them. Leave out the units when you type.",
         "context": "abc-share",
         "answer": "700 and 840 and 280",
         "accepted": [
@@ -14184,7 +14184,7 @@
       },
       {
         "id": "RATIO-8.05/f37-01",
-        "prompt": "KSh 480 is shared among A, B and C in the ratio 1 : 4 : 3.\nFind the share of each person. Type the shares for A, B and C in order, with a comma between them. Leave out the units when you type.",
+        "prompt": "KSh 480 is shared among A, B and C in the ratio 1 : 4 : 3.\nFind the share of each person. Type the shares for A, B and C in order, with and between them. Leave out the units when you type.",
         "context": "abc-share",
         "answer": "60 and 240 and 180",
         "accepted": [

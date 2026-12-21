@@ -568,7 +568,7 @@
     }
   ],
   "youDoCheck": {
-    "prompt": "Write 600 g : 2 kg as a ratio in simplest form. Type the two numbers in order, with a comma between them.",
+    "prompt": "Write 600 g : 2 kg as a ratio in simplest form. Type the two numbers in order, with and between them.",
     "answer": "3 and 10",
     "accepted": [
       "3 and 10",
@@ -838,7 +838,7 @@
     "easy": [
       {
         "id": "RATIO-8.01/f1-01",
-        "prompt": "Sarah spends 15 minutes on homework and 4 hours on a project.\nWrite the time on homework to the time on the project as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Sarah spends 15 minutes on homework and 4 hours on a project.\nWrite the time on homework to the time on the project as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "homework-and-project",
         "answer": "1 and 16",
         "accepted": [
@@ -932,7 +932,7 @@
       },
       {
         "id": "RATIO-8.01/f2-01",
-        "prompt": "Simplify the ratio 160 : 260. Type the two numbers in order, with a comma between them.",
+        "prompt": "Simplify the ratio 160 : 260. Type the two numbers in order, with and between them.",
         "context": null,
         "answer": "8 and 13",
         "accepted": [
@@ -1025,7 +1025,7 @@
       },
       {
         "id": "RATIO-8.01/f3-01",
-        "prompt": "Simplify the ratio 56 : 126. Type the two numbers in order, with a comma between them.",
+        "prompt": "Simplify the ratio 56 : 126. Type the two numbers in order, with and between them.",
         "context": null,
         "answer": "4 and 9",
         "accepted": [
@@ -1118,7 +1118,7 @@
       },
       {
         "id": "RATIO-8.01/f4-01",
-        "prompt": "Simplify the ratio 120 : 110. Type the two numbers in order, with a comma between them.",
+        "prompt": "Simplify the ratio 120 : 110. Type the two numbers in order, with and between them.",
         "context": null,
         "answer": "12 and 11",
         "accepted": [
@@ -1211,7 +1211,7 @@
       },
       {
         "id": "RATIO-8.01/f5-01",
-        "prompt": "Simplify the ratio 72 : 396. Type the two numbers in order, with a comma between them.",
+        "prompt": "Simplify the ratio 72 : 396. Type the two numbers in order, with and between them.",
         "context": null,
         "answer": "2 and 11",
         "accepted": [
@@ -1304,7 +1304,7 @@
       },
       {
         "id": "RATIO-8.01/f6-01",
-        "prompt": "Daniel spends 40 minutes on homework and 4 hours on a project.\nWrite the time on homework to the time on the project as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Daniel spends 40 minutes on homework and 4 hours on a project.\nWrite the time on homework to the time on the project as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "homework-and-project",
         "answer": "1 and 6",
         "accepted": [
@@ -1398,7 +1398,7 @@
       },
       {
         "id": "RATIO-8.01/f7-01",
-        "prompt": "Anna spends 40 minutes on homework and 3 hours on a project.\nWrite the time on homework to the time on the project as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Anna spends 40 minutes on homework and 3 hours on a project.\nWrite the time on homework to the time on the project as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "homework-and-project",
         "answer": "2 and 9",
         "accepted": [
@@ -1492,7 +1492,7 @@
       },
       {
         "id": "RATIO-8.01/f8-01",
-        "prompt": "Simplify the ratio 36 : 504. Type the two numbers in order, with a comma between them.",
+        "prompt": "Simplify the ratio 36 : 504. Type the two numbers in order, with and between them.",
         "context": null,
         "answer": "1 and 14",
         "accepted": [
@@ -1585,7 +1585,7 @@
       },
       {
         "id": "RATIO-8.01/f9-01",
-        "prompt": "Imagine James buys 400 g of rice and 2 kg of beans.\nWrite the mass of rice to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine James buys 400 g of rice and 2 kg of beans.\nWrite the mass of rice to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "rice-and-beans",
         "answer": "1 and 5",
         "accepted": [
@@ -1679,7 +1679,7 @@
       },
       {
         "id": "RATIO-8.01/f10-01",
-        "prompt": "James spends 30 minutes on homework and 3 hours on a project.\nWrite the time on homework to the time on the project as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "James spends 30 minutes on homework and 3 hours on a project.\nWrite the time on homework to the time on the project as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "homework-and-project",
         "answer": "1 and 6",
         "accepted": [
@@ -1773,7 +1773,7 @@
       },
       {
         "id": "RATIO-8.01/f11-01",
-        "prompt": "Write the ratio 24 : 36 : 84 in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Write the ratio 24 : 36 : 84 in its simplest form. Type the three numbers in order, with and between them.",
         "context": null,
         "answer": "2 and 3 and 7",
         "accepted": [
@@ -1843,7 +1843,7 @@
       },
       {
         "id": "RATIO-8.01/f12-01",
-        "prompt": "Simplify the ratio 120 : 288. Type the two numbers in order, with a comma between them.",
+        "prompt": "Simplify the ratio 120 : 288. Type the two numbers in order, with and between them.",
         "context": null,
         "answer": "5 and 12",
         "accepted": [
@@ -1936,7 +1936,7 @@
       },
       {
         "id": "RATIO-8.01/f13-01",
-        "prompt": "Write the ratio 18 : 30 : 42 in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Write the ratio 18 : 30 : 42 in its simplest form. Type the three numbers in order, with and between them.",
         "context": null,
         "answer": "3 and 5 and 7",
         "accepted": [
@@ -2006,7 +2006,7 @@
       },
       {
         "id": "RATIO-8.01/f14-01",
-        "prompt": "Simplify the ratio 75 : 210. Type the two numbers in order, with a comma between them.",
+        "prompt": "Simplify the ratio 75 : 210. Type the two numbers in order, with and between them.",
         "context": null,
         "answer": "5 and 14",
         "accepted": [
@@ -2099,7 +2099,7 @@
       },
       {
         "id": "RATIO-8.01/f15-01",
-        "prompt": "Write the ratio 24 : 48 : 56 in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Write the ratio 24 : 48 : 56 in its simplest form. Type the three numbers in order, with and between them.",
         "context": null,
         "answer": "3 and 6 and 7",
         "accepted": [
@@ -2169,7 +2169,7 @@
       },
       {
         "id": "RATIO-8.01/f16-01",
-        "prompt": "Faith spends 45 minutes on homework and 6 hours on a project.\nWrite the time on homework to the time on the project as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Faith spends 45 minutes on homework and 6 hours on a project.\nWrite the time on homework to the time on the project as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "homework-and-project",
         "answer": "1 and 8",
         "accepted": [
@@ -2263,7 +2263,7 @@
       },
       {
         "id": "RATIO-8.01/f17-01",
-        "prompt": "Imagine Daniel buys 1200 g of rice and 3 kg of beans.\nWrite the mass of rice to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Daniel buys 1200 g of rice and 3 kg of beans.\nWrite the mass of rice to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "rice-and-beans",
         "answer": "2 and 5",
         "accepted": [
@@ -2357,7 +2357,7 @@
       },
       {
         "id": "RATIO-8.01/f18-01",
-        "prompt": "Write the ratio 6 : 12 : 36 in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Write the ratio 6 : 12 : 36 in its simplest form. Type the three numbers in order, with and between them.",
         "context": null,
         "answer": "1 and 2 and 6",
         "accepted": [
@@ -2427,7 +2427,7 @@
       },
       {
         "id": "RATIO-8.01/f19-01",
-        "prompt": "Write the ratio 30 : 36 : 42 in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Write the ratio 30 : 36 : 42 in its simplest form. Type the three numbers in order, with and between them.",
         "context": null,
         "answer": "5 and 6 and 7",
         "accepted": [
@@ -2497,7 +2497,7 @@
       },
       {
         "id": "RATIO-8.01/f20-01",
-        "prompt": "Write the ratio 12 : 36 : 84 in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Write the ratio 12 : 36 : 84 in its simplest form. Type the three numbers in order, with and between them.",
         "context": null,
         "answer": "1 and 3 and 7",
         "accepted": [
@@ -2567,7 +2567,7 @@
       },
       {
         "id": "RATIO-8.01/f21-01",
-        "prompt": "Simplify the ratio 100 : 110. Type the two numbers in order, with a comma between them.",
+        "prompt": "Simplify the ratio 100 : 110. Type the two numbers in order, with and between them.",
         "context": null,
         "answer": "10 and 11",
         "accepted": [
@@ -2660,7 +2660,7 @@
       },
       {
         "id": "RATIO-8.01/f22-01",
-        "prompt": "Write the ratio 6 : 30 : 42 in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Write the ratio 6 : 30 : 42 in its simplest form. Type the three numbers in order, with and between them.",
         "context": null,
         "answer": "1 and 5 and 7",
         "accepted": [
@@ -2730,7 +2730,7 @@
       },
       {
         "id": "RATIO-8.01/f23-01",
-        "prompt": "David spends 15 minutes on homework and 2 hours on a project.\nWrite the time on homework to the time on the project as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "David spends 15 minutes on homework and 2 hours on a project.\nWrite the time on homework to the time on the project as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "homework-and-project",
         "answer": "1 and 8",
         "accepted": [
@@ -2824,7 +2824,7 @@
       },
       {
         "id": "RATIO-8.01/f24-01",
-        "prompt": "Simplify the ratio 60 : 270. Type the two numbers in order, with a comma between them.",
+        "prompt": "Simplify the ratio 60 : 270. Type the two numbers in order, with and between them.",
         "context": null,
         "answer": "2 and 9",
         "accepted": [
@@ -2917,7 +2917,7 @@
       },
       {
         "id": "RATIO-8.01/f25-01",
-        "prompt": "Write the ratio 20 : 40 : 50 in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Write the ratio 20 : 40 : 50 in its simplest form. Type the three numbers in order, with and between them.",
         "context": null,
         "answer": "2 and 4 and 5",
         "accepted": [
@@ -2987,7 +2987,7 @@
       },
       {
         "id": "RATIO-8.01/f26-01",
-        "prompt": "Simplify the ratio 120 : 260. Type the two numbers in order, with a comma between them.",
+        "prompt": "Simplify the ratio 120 : 260. Type the two numbers in order, with and between them.",
         "context": null,
         "answer": "6 and 13",
         "accepted": [
@@ -3080,7 +3080,7 @@
       },
       {
         "id": "RATIO-8.01/f27-01",
-        "prompt": "Write the ratio 24 : 72 : 84 in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Write the ratio 24 : 72 : 84 in its simplest form. Type the three numbers in order, with and between them.",
         "context": null,
         "answer": "2 and 6 and 7",
         "accepted": [
@@ -3150,7 +3150,7 @@
       },
       {
         "id": "RATIO-8.01/f28-01",
-        "prompt": "Simplify the ratio 110 : 150. Type the two numbers in order, with a comma between them.",
+        "prompt": "Simplify the ratio 110 : 150. Type the two numbers in order, with and between them.",
         "context": null,
         "answer": "11 and 15",
         "accepted": [
@@ -3243,7 +3243,7 @@
       },
       {
         "id": "RATIO-8.01/f29-01",
-        "prompt": "Simplify the ratio 18 : 234. Type the two numbers in order, with a comma between them.",
+        "prompt": "Simplify the ratio 18 : 234. Type the two numbers in order, with and between them.",
         "context": null,
         "answer": "1 and 13",
         "accepted": [
@@ -3336,7 +3336,7 @@
       },
       {
         "id": "RATIO-8.01/f30-01",
-        "prompt": "Imagine Anna buys 1200 g of rice and 4 kg of beans.\nWrite the mass of rice to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Anna buys 1200 g of rice and 4 kg of beans.\nWrite the mass of rice to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "rice-and-beans",
         "answer": "3 and 10",
         "accepted": [
@@ -3430,7 +3430,7 @@
       },
       {
         "id": "RATIO-8.01/f31-01",
-        "prompt": "Mary spends 50 minutes on homework and 4 hours on a project.\nWrite the time on homework to the time on the project as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Mary spends 50 minutes on homework and 4 hours on a project.\nWrite the time on homework to the time on the project as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "homework-and-project",
         "answer": "5 and 24",
         "accepted": [
@@ -3524,7 +3524,7 @@
       },
       {
         "id": "RATIO-8.01/f33-01",
-        "prompt": "John spends 40 minutes on homework and 5 hours on a project.\nWrite the time on homework to the time on the project as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "John spends 40 minutes on homework and 5 hours on a project.\nWrite the time on homework to the time on the project as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "homework-and-project",
         "answer": "2 and 15",
         "accepted": [
@@ -3618,7 +3618,7 @@
       },
       {
         "id": "RATIO-8.01/f34-01",
-        "prompt": "Simplify the ratio 144 : 160. Type the two numbers in order, with a comma between them.",
+        "prompt": "Simplify the ratio 144 : 160. Type the two numbers in order, with and between them.",
         "context": null,
         "answer": "9 and 10",
         "accepted": [
@@ -3711,7 +3711,7 @@
       },
       {
         "id": "RATIO-8.01/f35-01",
-        "prompt": "Sarah spends 45 minutes on homework and 2 hours on a project.\nWrite the time on homework to the time on the project as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Sarah spends 45 minutes on homework and 2 hours on a project.\nWrite the time on homework to the time on the project as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "homework-and-project",
         "answer": "3 and 8",
         "accepted": [
@@ -3805,7 +3805,7 @@
       },
       {
         "id": "RATIO-8.01/f36-01",
-        "prompt": "Simplify the ratio 200 : 220. Type the two numbers in order, with a comma between them.",
+        "prompt": "Simplify the ratio 200 : 220. Type the two numbers in order, with and between them.",
         "context": null,
         "answer": "10 and 11",
         "accepted": [
@@ -3898,7 +3898,7 @@
       },
       {
         "id": "RATIO-8.01/f37-01",
-        "prompt": "Imagine David buys 1500 g of rice and 2 kg of beans.\nWrite the mass of rice to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine David buys 1500 g of rice and 2 kg of beans.\nWrite the mass of rice to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "rice-and-beans",
         "answer": "3 and 4",
         "accepted": [
@@ -3992,7 +3992,7 @@
       },
       {
         "id": "RATIO-8.01/f38-01",
-        "prompt": "Write the ratio 24 : 48 : 60 in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Write the ratio 24 : 48 : 60 in its simplest form. Type the three numbers in order, with and between them.",
         "context": null,
         "answer": "2 and 4 and 5",
         "accepted": [
@@ -4062,7 +4062,7 @@
       },
       {
         "id": "RATIO-8.01/f39-01",
-        "prompt": "Samuel spends 20 minutes on homework and 3 hours on a project.\nWrite the time on homework to the time on the project as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Samuel spends 20 minutes on homework and 3 hours on a project.\nWrite the time on homework to the time on the project as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "homework-and-project",
         "answer": "1 and 9",
         "accepted": [
@@ -4156,7 +4156,7 @@
       },
       {
         "id": "RATIO-8.01/f40-01",
-        "prompt": "Simplify the ratio 192 : 208. Type the two numbers in order, with a comma between them.",
+        "prompt": "Simplify the ratio 192 : 208. Type the two numbers in order, with and between them.",
         "context": null,
         "answer": "12 and 13",
         "accepted": [
@@ -4249,7 +4249,7 @@
       },
       {
         "id": "RATIO-8.01/f41-01",
-        "prompt": "Simplify the ratio 98 : 210. Type the two numbers in order, with a comma between them.",
+        "prompt": "Simplify the ratio 98 : 210. Type the two numbers in order, with and between them.",
         "context": null,
         "answer": "7 and 15",
         "accepted": [
@@ -4342,7 +4342,7 @@
       },
       {
         "id": "RATIO-8.01/f43-01",
-        "prompt": "Simplify the ratio 270 : 240. Type the two numbers in order, with a comma between them.",
+        "prompt": "Simplify the ratio 270 : 240. Type the two numbers in order, with and between them.",
         "context": null,
         "answer": "9 and 8",
         "accepted": [
@@ -4435,7 +4435,7 @@
       },
       {
         "id": "RATIO-8.01/f44-01",
-        "prompt": "Imagine Sarah buys 300 g of rice and 2 kg of beans.\nWrite the mass of rice to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Sarah buys 300 g of rice and 2 kg of beans.\nWrite the mass of rice to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "rice-and-beans",
         "answer": "3 and 20",
         "accepted": [
@@ -4529,7 +4529,7 @@
       },
       {
         "id": "RATIO-8.01/f45-01",
-        "prompt": "Simplify the ratio 144 : 168. Type the two numbers in order, with a comma between them.",
+        "prompt": "Simplify the ratio 144 : 168. Type the two numbers in order, with and between them.",
         "context": null,
         "answer": "6 and 7",
         "accepted": [
@@ -4622,7 +4622,7 @@
       },
       {
         "id": "RATIO-8.01/f47-01",
-        "prompt": "Imagine Faith buys 300 g of rice and 4 kg of beans.\nWrite the mass of rice to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Faith buys 300 g of rice and 4 kg of beans.\nWrite the mass of rice to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "rice-and-beans",
         "answer": "3 and 40",
         "accepted": [
@@ -4716,7 +4716,7 @@
       },
       {
         "id": "RATIO-8.01/f48-01",
-        "prompt": "Write the ratio 8 : 40 : 56 in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Write the ratio 8 : 40 : 56 in its simplest form. Type the three numbers in order, with and between them.",
         "context": null,
         "answer": "1 and 5 and 7",
         "accepted": [
@@ -4786,7 +4786,7 @@
       },
       {
         "id": "RATIO-8.01/f49-01",
-        "prompt": "Mary spends 20 minutes on homework and 4 hours on a project.\nWrite the time on homework to the time on the project as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Mary spends 20 minutes on homework and 4 hours on a project.\nWrite the time on homework to the time on the project as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "homework-and-project",
         "answer": "1 and 12",
         "accepted": [
@@ -4880,7 +4880,7 @@
       },
       {
         "id": "RATIO-8.01/f51-01",
-        "prompt": "Write the ratio 18 : 24 : 42 in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Write the ratio 18 : 24 : 42 in its simplest form. Type the three numbers in order, with and between them.",
         "context": null,
         "answer": "3 and 4 and 7",
         "accepted": [
@@ -4950,7 +4950,7 @@
       },
       {
         "id": "RATIO-8.01/f52-01",
-        "prompt": "Imagine Joseph buys 1500 g of rice and 5 kg of beans.\nWrite the mass of rice to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Joseph buys 1500 g of rice and 5 kg of beans.\nWrite the mass of rice to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "rice-and-beans",
         "answer": "3 and 10",
         "accepted": [
@@ -5044,7 +5044,7 @@
       },
       {
         "id": "RATIO-8.01/f53-01",
-        "prompt": "Write the ratio 6 : 24 : 30 in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Write the ratio 6 : 24 : 30 in its simplest form. Type the three numbers in order, with and between them.",
         "context": null,
         "answer": "1 and 4 and 5",
         "accepted": [
@@ -5114,7 +5114,7 @@
       },
       {
         "id": "RATIO-8.01/f54-01",
-        "prompt": "Ruth spends 20 minutes on homework and 2 hours on a project.\nWrite the time on homework to the time on the project as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Ruth spends 20 minutes on homework and 2 hours on a project.\nWrite the time on homework to the time on the project as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "homework-and-project",
         "answer": "1 and 6",
         "accepted": [
@@ -5208,7 +5208,7 @@
       },
       {
         "id": "RATIO-8.01/f56-01",
-        "prompt": "Write the ratio 12 : 30 : 36 in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Write the ratio 12 : 30 : 36 in its simplest form. Type the three numbers in order, with and between them.",
         "context": null,
         "answer": "2 and 5 and 6",
         "accepted": [
@@ -5278,7 +5278,7 @@
       },
       {
         "id": "RATIO-8.01/f57-01",
-        "prompt": "Simplify the ratio 176 : 208. Type the two numbers in order, with a comma between them.",
+        "prompt": "Simplify the ratio 176 : 208. Type the two numbers in order, with and between them.",
         "context": null,
         "answer": "11 and 13",
         "accepted": [
@@ -5371,7 +5371,7 @@
       },
       {
         "id": "RATIO-8.01/f58-01",
-        "prompt": "Peter spends 90 minutes on homework and 3 hours on a project.\nWrite the time on homework to the time on the project as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Peter spends 90 minutes on homework and 3 hours on a project.\nWrite the time on homework to the time on the project as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "homework-and-project",
         "answer": "1 and 2",
         "accepted": [
@@ -5465,7 +5465,7 @@
       },
       {
         "id": "RATIO-8.01/f59-01",
-        "prompt": "Write the ratio 20 : 30 : 50 in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Write the ratio 20 : 30 : 50 in its simplest form. Type the three numbers in order, with and between them.",
         "context": null,
         "answer": "2 and 3 and 5",
         "accepted": [
@@ -5535,7 +5535,7 @@
       },
       {
         "id": "RATIO-8.01/f60-01",
-        "prompt": "Faith spends 90 minutes on homework and 2 hours on a project.\nWrite the time on homework to the time on the project as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Faith spends 90 minutes on homework and 2 hours on a project.\nWrite the time on homework to the time on the project as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "homework-and-project",
         "answer": "3 and 4",
         "accepted": [
@@ -5629,7 +5629,7 @@
       },
       {
         "id": "RATIO-8.01/f61-01",
-        "prompt": "Write the ratio 30 : 50 : 70 in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Write the ratio 30 : 50 : 70 in its simplest form. Type the three numbers in order, with and between them.",
         "context": null,
         "answer": "3 and 5 and 7",
         "accepted": [
@@ -5699,7 +5699,7 @@
       },
       {
         "id": "RATIO-8.01/f62-01",
-        "prompt": "Imagine Faith buys 1200 g of rice and 5 kg of beans.\nWrite the mass of rice to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Faith buys 1200 g of rice and 5 kg of beans.\nWrite the mass of rice to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "rice-and-beans",
         "answer": "6 and 25",
         "accepted": [
@@ -5793,7 +5793,7 @@
       },
       {
         "id": "RATIO-8.01/f63-01",
-        "prompt": "Imagine Peter buys 900 g of rice and 4 kg of beans.\nWrite the mass of rice to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Peter buys 900 g of rice and 4 kg of beans.\nWrite the mass of rice to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "rice-and-beans",
         "answer": "9 and 40",
         "accepted": [
@@ -5887,7 +5887,7 @@
       },
       {
         "id": "RATIO-8.01/f64-01",
-        "prompt": "Write the ratio 24 : 32 : 56 in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Write the ratio 24 : 32 : 56 in its simplest form. Type the three numbers in order, with and between them.",
         "context": null,
         "answer": "3 and 4 and 7",
         "accepted": [
@@ -5957,7 +5957,7 @@
       },
       {
         "id": "RATIO-8.01/f65-01",
-        "prompt": "Simplify the ratio 132 : 120. Type the two numbers in order, with a comma between them.",
+        "prompt": "Simplify the ratio 132 : 120. Type the two numbers in order, with and between them.",
         "context": null,
         "answer": "11 and 10",
         "accepted": [
@@ -6052,7 +6052,7 @@
     "standard": [
       {
         "id": "RATIO-8.01/f1-01",
-        "prompt": "Imagine Samuel mixes 750 ml of squash with 6 litres of water for Peter.\nWrite the squash to the water as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Samuel mixes 750 ml of squash with 6 litres of water for Peter.\nWrite the squash to the water as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "squash-and-water",
         "answer": "1 and 8",
         "accepted": [
@@ -6146,7 +6146,7 @@
       },
       {
         "id": "RATIO-8.01/f2-01",
-        "prompt": "Write 12 : 36 : 48 as a ratio in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Write 12 : 36 : 48 as a ratio in its simplest form. Type the three numbers in order, with and between them.",
         "context": null,
         "answer": "1 and 3 and 4",
         "accepted": [
@@ -6216,7 +6216,7 @@
       },
       {
         "id": "RATIO-8.01/f3-01",
-        "prompt": "Write 40 : 60 : 90 as a ratio in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Write 40 : 60 : 90 as a ratio in its simplest form. Type the three numbers in order, with and between them.",
         "context": null,
         "answer": "4 and 6 and 9",
         "accepted": [
@@ -6286,7 +6286,7 @@
       },
       {
         "id": "RATIO-8.01/f4-01",
-        "prompt": "Imagine Ruth has a photo that is 200 mm tall and 4 cm wide.\nWrite the height to the width as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Ruth has a photo that is 200 mm tall and 4 cm wide.\nWrite the height to the width as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "photo-frame",
         "answer": "5 and 1",
         "accepted": [
@@ -6380,7 +6380,7 @@
       },
       {
         "id": "RATIO-8.01/f5-01",
-        "prompt": "Imagine Anna measures a table top: it is 180 cm long and 3 m wide.\nWrite the length to the width as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Anna measures a table top: it is 180 cm long and 3 m wide.\nWrite the length to the width as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "table-top",
         "answer": "3 and 5",
         "accepted": [
@@ -6474,7 +6474,7 @@
       },
       {
         "id": "RATIO-8.01/f6-01",
-        "prompt": "Reduce the ratio 60 : 840 to its lowest terms. Type the two numbers in order, with a comma between them.",
+        "prompt": "Reduce the ratio 60 : 840 to its lowest terms. Type the two numbers in order, with and between them.",
         "context": null,
         "answer": "1 and 14",
         "accepted": [
@@ -6567,7 +6567,7 @@
       },
       {
         "id": "RATIO-8.01/f7-01",
-        "prompt": "Imagine Anna has a photo that is 600 mm tall and 4 cm wide.\nWrite the height to the width as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Anna has a photo that is 600 mm tall and 4 cm wide.\nWrite the height to the width as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "photo-frame",
         "answer": "15 and 1",
         "accepted": [
@@ -6661,7 +6661,7 @@
       },
       {
         "id": "RATIO-8.01/f8-01",
-        "prompt": "Imagine Daniel has a photo that is 600 mm tall and 3 cm wide.\nWrite the height to the width as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Daniel has a photo that is 600 mm tall and 3 cm wide.\nWrite the height to the width as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "photo-frame",
         "answer": "20 and 1",
         "accepted": [
@@ -6755,7 +6755,7 @@
       },
       {
         "id": "RATIO-8.01/f9-01",
-        "prompt": "Reduce the ratio 1320 : 240 to its lowest terms. Type the two numbers in order, with a comma between them.",
+        "prompt": "Reduce the ratio 1320 : 240 to its lowest terms. Type the two numbers in order, with and between them.",
         "context": null,
         "answer": "11 and 2",
         "accepted": [
@@ -6848,7 +6848,7 @@
       },
       {
         "id": "RATIO-8.01/f10-01",
-        "prompt": "Imagine Sarah measures a table top: it is 350 cm long and 2 m wide.\nWrite the length to the width as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Sarah measures a table top: it is 350 cm long and 2 m wide.\nWrite the length to the width as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "table-top",
         "answer": "7 and 4",
         "accepted": [
@@ -6942,7 +6942,7 @@
       },
       {
         "id": "RATIO-8.01/f11-01",
-        "prompt": "Write 30 : 180 : 270 as a ratio in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Write 30 : 180 : 270 as a ratio in its simplest form. Type the three numbers in order, with and between them.",
         "context": null,
         "answer": "1 and 6 and 9",
         "accepted": [
@@ -7012,7 +7012,7 @@
       },
       {
         "id": "RATIO-8.01/f12-01",
-        "prompt": "Imagine Mary mixes 250 ml of squash with 4 litres of water for John.\nWrite the squash to the water as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Mary mixes 250 ml of squash with 4 litres of water for John.\nWrite the squash to the water as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "squash-and-water",
         "answer": "1 and 16",
         "accepted": [
@@ -7106,7 +7106,7 @@
       },
       {
         "id": "RATIO-8.01/f13-01",
-        "prompt": "Imagine James has a photo that is 600 mm tall and 5 cm wide.\nWrite the height to the width as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine James has a photo that is 600 mm tall and 5 cm wide.\nWrite the height to the width as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "photo-frame",
         "answer": "12 and 1",
         "accepted": [
@@ -7200,7 +7200,7 @@
       },
       {
         "id": "RATIO-8.01/f14-01",
-        "prompt": "Reduce the ratio 750 : 400 to its lowest terms. Type the two numbers in order, with a comma between them.",
+        "prompt": "Reduce the ratio 750 : 400 to its lowest terms. Type the two numbers in order, with and between them.",
         "context": null,
         "answer": "15 and 8",
         "accepted": [
@@ -7293,7 +7293,7 @@
       },
       {
         "id": "RATIO-8.01/f15-01",
-        "prompt": "Write 10 : 20 : 90 as a ratio in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Write 10 : 20 : 90 as a ratio in its simplest form. Type the three numbers in order, with and between them.",
         "context": null,
         "answer": "1 and 2 and 9",
         "accepted": [
@@ -7363,7 +7363,7 @@
       },
       {
         "id": "RATIO-8.01/f16-01",
-        "prompt": "Reduce the ratio 936 : 360 to its lowest terms. Type the two numbers in order, with a comma between them.",
+        "prompt": "Reduce the ratio 936 : 360 to its lowest terms. Type the two numbers in order, with and between them.",
         "context": null,
         "answer": "13 and 5",
         "accepted": [
@@ -7456,7 +7456,7 @@
       },
       {
         "id": "RATIO-8.01/f17-01",
-        "prompt": "Reduce the ratio 45 : 810 to its lowest terms. Type the two numbers in order, with a comma between them.",
+        "prompt": "Reduce the ratio 45 : 810 to its lowest terms. Type the two numbers in order, with and between them.",
         "context": null,
         "answer": "1 and 18",
         "accepted": [
@@ -7549,7 +7549,7 @@
       },
       {
         "id": "RATIO-8.01/f18-01",
-        "prompt": "Imagine Mary measures a table top: it is 150 cm long and 4 m wide.\nWrite the length to the width as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Mary measures a table top: it is 150 cm long and 4 m wide.\nWrite the length to the width as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "table-top",
         "answer": "3 and 8",
         "accepted": [
@@ -7643,7 +7643,7 @@
       },
       {
         "id": "RATIO-8.01/f19-01",
-        "prompt": "Write 100 : 160 : 180 as a ratio in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Write 100 : 160 : 180 as a ratio in its simplest form. Type the three numbers in order, with and between them.",
         "context": null,
         "answer": "5 and 8 and 9",
         "accepted": [
@@ -7713,7 +7713,7 @@
       },
       {
         "id": "RATIO-8.01/f20-01",
-        "prompt": "Imagine Daniel measures a table top: it is 240 cm long and 2 m wide.\nWrite the length to the width as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Daniel measures a table top: it is 240 cm long and 2 m wide.\nWrite the length to the width as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "table-top",
         "answer": "6 and 5",
         "accepted": [
@@ -7807,7 +7807,7 @@
       },
       {
         "id": "RATIO-8.01/f22-01",
-        "prompt": "Imagine Daniel has a photo that is 450 mm tall and 7 cm wide.\nWrite the height to the width as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Daniel has a photo that is 450 mm tall and 7 cm wide.\nWrite the height to the width as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "photo-frame",
         "answer": "45 and 7",
         "accepted": [
@@ -7901,7 +7901,7 @@
       },
       {
         "id": "RATIO-8.01/f23-01",
-        "prompt": "Write 12 : 60 : 96 as a ratio in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Write 12 : 60 : 96 as a ratio in its simplest form. Type the three numbers in order, with and between them.",
         "context": null,
         "answer": "1 and 5 and 8",
         "accepted": [
@@ -7971,7 +7971,7 @@
       },
       {
         "id": "RATIO-8.01/f24-01",
-        "prompt": "Imagine Daniel measures a table top: it is 180 cm long and 2 m wide.\nWrite the length to the width as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Daniel measures a table top: it is 180 cm long and 2 m wide.\nWrite the length to the width as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "table-top",
         "answer": "9 and 10",
         "accepted": [
@@ -8065,7 +8065,7 @@
       },
       {
         "id": "RATIO-8.01/f25-01",
-        "prompt": "Reduce the ratio 180 : 210 to its lowest terms. Type the two numbers in order, with a comma between them.",
+        "prompt": "Reduce the ratio 180 : 210 to its lowest terms. Type the two numbers in order, with and between them.",
         "context": null,
         "answer": "6 and 7",
         "accepted": [
@@ -8158,7 +8158,7 @@
       },
       {
         "id": "RATIO-8.01/f26-01",
-        "prompt": "Write 120 : 144 : 216 as a ratio in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Write 120 : 144 : 216 as a ratio in its simplest form. Type the three numbers in order, with and between them.",
         "context": null,
         "answer": "5 and 6 and 9",
         "accepted": [
@@ -8228,7 +8228,7 @@
       },
       {
         "id": "RATIO-8.01/f27-01",
-        "prompt": "Imagine James measures a table top: it is 240 cm long and 3 m wide.\nWrite the length to the width as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine James measures a table top: it is 240 cm long and 3 m wide.\nWrite the length to the width as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "table-top",
         "answer": "4 and 5",
         "accepted": [
@@ -8322,7 +8322,7 @@
       },
       {
         "id": "RATIO-8.01/f28-01",
-        "prompt": "Reduce the ratio 108 : 612 to its lowest terms. Type the two numbers in order, with a comma between them.",
+        "prompt": "Reduce the ratio 108 : 612 to its lowest terms. Type the two numbers in order, with and between them.",
         "context": null,
         "answer": "3 and 17",
         "accepted": [
@@ -8415,7 +8415,7 @@
       },
       {
         "id": "RATIO-8.01/f29-01",
-        "prompt": "Write 30 : 70 : 90 as a ratio in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Write 30 : 70 : 90 as a ratio in its simplest form. Type the three numbers in order, with and between them.",
         "context": null,
         "answer": "3 and 7 and 9",
         "accepted": [
@@ -8485,7 +8485,7 @@
       },
       {
         "id": "RATIO-8.01/f30-01",
-        "prompt": "Reduce the ratio 648 : 504 to its lowest terms. Type the two numbers in order, with a comma between them.",
+        "prompt": "Reduce the ratio 648 : 504 to its lowest terms. Type the two numbers in order, with and between them.",
         "context": null,
         "answer": "9 and 7",
         "accepted": [
@@ -8578,7 +8578,7 @@
       },
       {
         "id": "RATIO-8.01/f31-01",
-        "prompt": "Imagine Joseph mixes 1200 ml of squash with 6 litres of water for Peter.\nWrite the squash to the water as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Joseph mixes 1200 ml of squash with 6 litres of water for Peter.\nWrite the squash to the water as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "squash-and-water",
         "answer": "1 and 5",
         "accepted": [
@@ -8672,7 +8672,7 @@
       },
       {
         "id": "RATIO-8.01/f32-01",
-        "prompt": "Imagine Grace measures a table top: it is 350 cm long and 3 m wide.\nWrite the length to the width as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Grace measures a table top: it is 350 cm long and 3 m wide.\nWrite the length to the width as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "table-top",
         "answer": "7 and 6",
         "accepted": [
@@ -8766,7 +8766,7 @@
       },
       {
         "id": "RATIO-8.01/f33-01",
-        "prompt": "Imagine David mixes 1500 ml of squash with 4 litres of water for Ruth.\nWrite the squash to the water as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine David mixes 1500 ml of squash with 4 litres of water for Ruth.\nWrite the squash to the water as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "squash-and-water",
         "answer": "3 and 8",
         "accepted": [
@@ -8860,7 +8860,7 @@
       },
       {
         "id": "RATIO-8.01/f34-01",
-        "prompt": "Imagine Ruth has a photo that is 450 mm tall and 5 cm wide.\nWrite the height to the width as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Ruth has a photo that is 450 mm tall and 5 cm wide.\nWrite the height to the width as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "photo-frame",
         "answer": "9 and 1",
         "accepted": [
@@ -8954,7 +8954,7 @@
       },
       {
         "id": "RATIO-8.01/f35-01",
-        "prompt": "Imagine David measures a table top: it is 350 cm long and 5 m wide.\nWrite the length to the width as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine David measures a table top: it is 350 cm long and 5 m wide.\nWrite the length to the width as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "table-top",
         "answer": "7 and 10",
         "accepted": [
@@ -9048,7 +9048,7 @@
       },
       {
         "id": "RATIO-8.01/f36-01",
-        "prompt": "Write 36 : 84 : 108 as a ratio in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Write 36 : 84 : 108 as a ratio in its simplest form. Type the three numbers in order, with and between them.",
         "context": null,
         "answer": "3 and 7 and 9",
         "accepted": [
@@ -9118,7 +9118,7 @@
       },
       {
         "id": "RATIO-8.01/f37-01",
-        "prompt": "Imagine Daniel has a photo that is 600 mm tall and 8 cm wide.\nWrite the height to the width as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Daniel has a photo that is 600 mm tall and 8 cm wide.\nWrite the height to the width as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "photo-frame",
         "answer": "15 and 2",
         "accepted": [
@@ -9212,7 +9212,7 @@
       },
       {
         "id": "RATIO-8.01/f38-01",
-        "prompt": "Reduce the ratio 1320 : 2160 to its lowest terms. Type the two numbers in order, with a comma between them.",
+        "prompt": "Reduce the ratio 1320 : 2160 to its lowest terms. Type the two numbers in order, with and between them.",
         "context": null,
         "answer": "11 and 18",
         "accepted": [
@@ -9305,7 +9305,7 @@
       },
       {
         "id": "RATIO-8.01/f39-01",
-        "prompt": "Reduce the ratio 450 : 630 to its lowest terms. Type the two numbers in order, with a comma between them.",
+        "prompt": "Reduce the ratio 450 : 630 to its lowest terms. Type the two numbers in order, with and between them.",
         "context": null,
         "answer": "5 and 7",
         "accepted": [
@@ -9398,7 +9398,7 @@
       },
       {
         "id": "RATIO-8.01/f40-01",
-        "prompt": "Imagine Samuel mixes 1500 ml of squash with 6 litres of water for Daniel.\nWrite the squash to the water as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Samuel mixes 1500 ml of squash with 6 litres of water for Daniel.\nWrite the squash to the water as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "squash-and-water",
         "answer": "1 and 4",
         "accepted": [
@@ -9492,7 +9492,7 @@
       },
       {
         "id": "RATIO-8.01/f41-01",
-        "prompt": "Imagine Joseph has a photo that is 200 mm tall and 7 cm wide.\nWrite the height to the width as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Joseph has a photo that is 200 mm tall and 7 cm wide.\nWrite the height to the width as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "photo-frame",
         "answer": "20 and 7",
         "accepted": [
@@ -9586,7 +9586,7 @@
       },
       {
         "id": "RATIO-8.01/f42-01",
-        "prompt": "Write 15 : 75 : 135 as a ratio in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Write 15 : 75 : 135 as a ratio in its simplest form. Type the three numbers in order, with and between them.",
         "context": null,
         "answer": "1 and 5 and 9",
         "accepted": [
@@ -9656,7 +9656,7 @@
       },
       {
         "id": "RATIO-8.01/f43-01",
-        "prompt": "Reduce the ratio 504 : 864 to its lowest terms. Type the two numbers in order, with a comma between them.",
+        "prompt": "Reduce the ratio 504 : 864 to its lowest terms. Type the two numbers in order, with and between them.",
         "context": null,
         "answer": "7 and 12",
         "accepted": [
@@ -9749,7 +9749,7 @@
       },
       {
         "id": "RATIO-8.01/f44-01",
-        "prompt": "Imagine John mixes 250 ml of squash with 5 litres of water for David.\nWrite the squash to the water as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine John mixes 250 ml of squash with 5 litres of water for David.\nWrite the squash to the water as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "squash-and-water",
         "answer": "1 and 20",
         "accepted": [
@@ -9843,7 +9843,7 @@
       },
       {
         "id": "RATIO-8.01/f46-01",
-        "prompt": "Imagine Mary mixes 1500 ml of squash with 5 litres of water for Sarah.\nWrite the squash to the water as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Mary mixes 1500 ml of squash with 5 litres of water for Sarah.\nWrite the squash to the water as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "squash-and-water",
         "answer": "3 and 10",
         "accepted": [
@@ -9937,7 +9937,7 @@
       },
       {
         "id": "RATIO-8.01/f47-01",
-        "prompt": "Reduce the ratio 675 : 315 to its lowest terms. Type the two numbers in order, with a comma between them.",
+        "prompt": "Reduce the ratio 675 : 315 to its lowest terms. Type the two numbers in order, with and between them.",
         "context": null,
         "answer": "15 and 7",
         "accepted": [
@@ -10030,7 +10030,7 @@
       },
       {
         "id": "RATIO-8.01/f49-01",
-        "prompt": "Imagine Samuel measures a table top: it is 240 cm long and 4 m wide.\nWrite the length to the width as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Samuel measures a table top: it is 240 cm long and 4 m wide.\nWrite the length to the width as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "table-top",
         "answer": "3 and 5",
         "accepted": [
@@ -10124,7 +10124,7 @@
       },
       {
         "id": "RATIO-8.01/f50-01",
-        "prompt": "Reduce the ratio 450 : 800 to its lowest terms. Type the two numbers in order, with a comma between them.",
+        "prompt": "Reduce the ratio 450 : 800 to its lowest terms. Type the two numbers in order, with and between them.",
         "context": null,
         "answer": "9 and 16",
         "accepted": [
@@ -10217,7 +10217,7 @@
       },
       {
         "id": "RATIO-8.01/f51-01",
-        "prompt": "Imagine Anna mixes 1200 ml of squash with 3 litres of water for Sarah.\nWrite the squash to the water as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Anna mixes 1200 ml of squash with 3 litres of water for Sarah.\nWrite the squash to the water as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "squash-and-water",
         "answer": "2 and 5",
         "accepted": [
@@ -10311,7 +10311,7 @@
       },
       {
         "id": "RATIO-8.01/f52-01",
-        "prompt": "Imagine Esther has a photo that is 240 mm tall and 3 cm wide.\nWrite the height to the width as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Esther has a photo that is 240 mm tall and 3 cm wide.\nWrite the height to the width as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "photo-frame",
         "answer": "8 and 1",
         "accepted": [
@@ -10405,7 +10405,7 @@
       },
       {
         "id": "RATIO-8.01/f53-01",
-        "prompt": "Imagine John has a photo that is 240 mm tall and 7 cm wide.\nWrite the height to the width as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine John has a photo that is 240 mm tall and 7 cm wide.\nWrite the height to the width as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "photo-frame",
         "answer": "24 and 7",
         "accepted": [
@@ -10499,7 +10499,7 @@
       },
       {
         "id": "RATIO-8.01/f54-01",
-        "prompt": "Imagine Peter has a photo that is 240 mm tall and 2 cm wide.\nWrite the height to the width as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Peter has a photo that is 240 mm tall and 2 cm wide.\nWrite the height to the width as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "photo-frame",
         "answer": "12 and 1",
         "accepted": [
@@ -10593,7 +10593,7 @@
       },
       {
         "id": "RATIO-8.01/f55-01",
-        "prompt": "Imagine Ruth measures a table top: it is 120 cm long and 3 m wide.\nWrite the length to the width as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Ruth measures a table top: it is 120 cm long and 3 m wide.\nWrite the length to the width as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "table-top",
         "answer": "2 and 5",
         "accepted": [
@@ -10687,7 +10687,7 @@
       },
       {
         "id": "RATIO-8.01/f56-01",
-        "prompt": "Imagine David measures a table top: it is 120 cm long and 2 m wide.\nWrite the length to the width as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine David measures a table top: it is 120 cm long and 2 m wide.\nWrite the length to the width as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "table-top",
         "answer": "3 and 5",
         "accepted": [
@@ -10781,7 +10781,7 @@
       },
       {
         "id": "RATIO-8.01/f57-01",
-        "prompt": "Imagine Mary measures a table top: it is 250 cm long and 4 m wide.\nWrite the length to the width as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Mary measures a table top: it is 250 cm long and 4 m wide.\nWrite the length to the width as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "table-top",
         "answer": "5 and 8",
         "accepted": [
@@ -10875,7 +10875,7 @@
       },
       {
         "id": "RATIO-8.01/f58-01",
-        "prompt": "Reduce the ratio 90 : 1080 to its lowest terms. Type the two numbers in order, with a comma between them.",
+        "prompt": "Reduce the ratio 90 : 1080 to its lowest terms. Type the two numbers in order, with and between them.",
         "context": null,
         "answer": "1 and 12",
         "accepted": [
@@ -10968,7 +10968,7 @@
       },
       {
         "id": "RATIO-8.01/f59-01",
-        "prompt": "Imagine Faith mixes 1200 ml of squash with 2 litres of water for Ruth.\nWrite the squash to the water as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Faith mixes 1200 ml of squash with 2 litres of water for Ruth.\nWrite the squash to the water as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "squash-and-water",
         "answer": "3 and 5",
         "accepted": [
@@ -11062,7 +11062,7 @@
       },
       {
         "id": "RATIO-8.01/f60-01",
-        "prompt": "Reduce the ratio 440 : 320 to its lowest terms. Type the two numbers in order, with a comma between them.",
+        "prompt": "Reduce the ratio 440 : 320 to its lowest terms. Type the two numbers in order, with and between them.",
         "context": null,
         "answer": "11 and 8",
         "accepted": [
@@ -11155,7 +11155,7 @@
       },
       {
         "id": "RATIO-8.01/f61-01",
-        "prompt": "Reduce the ratio 450 : 420 to its lowest terms. Type the two numbers in order, with a comma between them.",
+        "prompt": "Reduce the ratio 450 : 420 to its lowest terms. Type the two numbers in order, with and between them.",
         "context": null,
         "answer": "15 and 14",
         "accepted": [
@@ -11248,7 +11248,7 @@
       },
       {
         "id": "RATIO-8.01/f64-01",
-        "prompt": "Reduce the ratio 450 : 405 to its lowest terms. Type the two numbers in order, with a comma between them.",
+        "prompt": "Reduce the ratio 450 : 405 to its lowest terms. Type the two numbers in order, with and between them.",
         "context": null,
         "answer": "10 and 9",
         "accepted": [
@@ -11341,7 +11341,7 @@
       },
       {
         "id": "RATIO-8.01/f65-01",
-        "prompt": "Imagine Joseph mixes 500 ml of squash with 5 litres of water for John.\nWrite the squash to the water as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Joseph mixes 500 ml of squash with 5 litres of water for John.\nWrite the squash to the water as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "squash-and-water",
         "answer": "1 and 10",
         "accepted": [
@@ -11437,7 +11437,7 @@
     "exam": [
       {
         "id": "RATIO-8.01/f1-01.1",
-        "prompt": "Imagine Daniel mixes 2 litres of juice, 200 ml of water and 500 ml of lemon for Grace.\n(a) Write juice : water : lemon in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Imagine Daniel mixes 2 litres of juice, 200 ml of water and 500 ml of lemon for Grace.\n(a) Write juice : water : lemon in its simplest form. Type the three numbers in order, with and between them.",
         "group": "RATIO-8.01/f1-01",
         "part": 1,
         "parts": 2,
@@ -11511,7 +11511,7 @@
       },
       {
         "id": "RATIO-8.01/f1-01.2",
-        "prompt": "Imagine Daniel mixes 2 litres of juice, 200 ml of water and 500 ml of lemon for Grace.\n(b) Now write lemon : water : juice in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Imagine Daniel mixes 2 litres of juice, 200 ml of water and 500 ml of lemon for Grace.\n(b) Now write lemon : water : juice in its simplest form. Type the three numbers in order, with and between them.",
         "group": "RATIO-8.01/f1-01",
         "part": 2,
         "parts": 2,
@@ -11594,7 +11594,7 @@
       },
       {
         "id": "RATIO-8.01/f2-01.1",
-        "prompt": "Imagine Esther mixes 3 litres of juice, 250 ml of water and 100 ml of lemon for James.\n(a) Write juice : water : lemon in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Imagine Esther mixes 3 litres of juice, 250 ml of water and 100 ml of lemon for James.\n(a) Write juice : water : lemon in its simplest form. Type the three numbers in order, with and between them.",
         "group": "RATIO-8.01/f2-01",
         "part": 1,
         "parts": 2,
@@ -11668,7 +11668,7 @@
       },
       {
         "id": "RATIO-8.01/f2-01.2",
-        "prompt": "Imagine Esther mixes 3 litres of juice, 250 ml of water and 100 ml of lemon for James.\n(b) Now write lemon : water : juice in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Imagine Esther mixes 3 litres of juice, 250 ml of water and 100 ml of lemon for James.\n(b) Now write lemon : water : juice in its simplest form. Type the three numbers in order, with and between them.",
         "group": "RATIO-8.01/f2-01",
         "part": 2,
         "parts": 2,
@@ -11751,7 +11751,7 @@
       },
       {
         "id": "RATIO-8.01/f3-01.1",
-        "prompt": "Joseph cleans one room in 50 minutes and washes the windows in 5 hours.\n(a) Write the cleaning time to the window time as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Joseph cleans one room in 50 minutes and washes the windows in 5 hours.\n(a) Write the cleaning time to the window time as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f3-01",
         "part": 1,
         "parts": 2,
@@ -11849,7 +11849,7 @@
       },
       {
         "id": "RATIO-8.01/f3-01.2",
-        "prompt": "Joseph cleans one room in 50 minutes and washes the windows in 5 hours.\n(b) Now write the window time to the cleaning time in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Joseph cleans one room in 50 minutes and washes the windows in 5 hours.\n(b) Now write the window time to the cleaning time in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f3-01",
         "part": 2,
         "parts": 2,
@@ -11955,7 +11955,7 @@
       },
       {
         "id": "RATIO-8.01/f4-01.1",
-        "prompt": "Imagine Anna stores 900 g of maize and 4 kg of beans for Daniel.\n(a) Write the mass of maize to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Anna stores 900 g of maize and 4 kg of beans for Daniel.\n(a) Write the mass of maize to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f4-01",
         "part": 1,
         "parts": 2,
@@ -12053,7 +12053,7 @@
       },
       {
         "id": "RATIO-8.01/f4-01.2",
-        "prompt": "Imagine Anna stores 900 g of maize and 4 kg of beans for Daniel.\n(b) Now write the mass of beans to the mass of maize in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Anna stores 900 g of maize and 4 kg of beans for Daniel.\n(b) Now write the mass of beans to the mass of maize in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f4-01",
         "part": 2,
         "parts": 2,
@@ -12159,7 +12159,7 @@
       },
       {
         "id": "RATIO-8.01/f5-01.1",
-        "prompt": "David cleans one room in 45 minutes and washes the windows in 5 hours.\n(a) Write the cleaning time to the window time as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "David cleans one room in 45 minutes and washes the windows in 5 hours.\n(a) Write the cleaning time to the window time as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f5-01",
         "part": 1,
         "parts": 2,
@@ -12257,7 +12257,7 @@
       },
       {
         "id": "RATIO-8.01/f5-01.2",
-        "prompt": "David cleans one room in 45 minutes and washes the windows in 5 hours.\n(b) Now write the window time to the cleaning time in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "David cleans one room in 45 minutes and washes the windows in 5 hours.\n(b) Now write the window time to the cleaning time in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f5-01",
         "part": 2,
         "parts": 2,
@@ -12363,7 +12363,7 @@
       },
       {
         "id": "RATIO-8.01/f6-01.1",
-        "prompt": "Faith cleans one room in 90 minutes and washes the windows in 5 hours.\n(a) Write the cleaning time to the window time as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Faith cleans one room in 90 minutes and washes the windows in 5 hours.\n(a) Write the cleaning time to the window time as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f6-01",
         "part": 1,
         "parts": 2,
@@ -12461,7 +12461,7 @@
       },
       {
         "id": "RATIO-8.01/f6-01.2",
-        "prompt": "Faith cleans one room in 90 minutes and washes the windows in 5 hours.\n(b) Now write the window time to the cleaning time in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Faith cleans one room in 90 minutes and washes the windows in 5 hours.\n(b) Now write the window time to the cleaning time in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f6-01",
         "part": 2,
         "parts": 2,
@@ -12567,7 +12567,7 @@
       },
       {
         "id": "RATIO-8.01/f8-01.1",
-        "prompt": "Imagine Sarah stores 600 g of maize and 4 kg of beans for Peter.\n(a) Write the mass of maize to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Sarah stores 600 g of maize and 4 kg of beans for Peter.\n(a) Write the mass of maize to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f8-01",
         "part": 1,
         "parts": 2,
@@ -12665,7 +12665,7 @@
       },
       {
         "id": "RATIO-8.01/f8-01.2",
-        "prompt": "Imagine Sarah stores 600 g of maize and 4 kg of beans for Peter.\n(b) Now write the mass of beans to the mass of maize in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Sarah stores 600 g of maize and 4 kg of beans for Peter.\n(b) Now write the mass of beans to the mass of maize in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f8-01",
         "part": 2,
         "parts": 2,
@@ -12771,7 +12771,7 @@
       },
       {
         "id": "RATIO-8.01/f9-01.1",
-        "prompt": "Imagine Anna mixes 5 litres of juice with 500 ml of water in a jug.\n(a) Write juice : water in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Anna mixes 5 litres of juice with 500 ml of water in a jug.\n(a) Write juice : water in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f9-01",
         "part": 1,
         "parts": 2,
@@ -12869,7 +12869,7 @@
       },
       {
         "id": "RATIO-8.01/f9-01.2",
-        "prompt": "Imagine Anna mixes 5 litres of juice with 500 ml of water in a jug.\n(b) Write water : juice in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Anna mixes 5 litres of juice with 500 ml of water in a jug.\n(b) Write water : juice in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f9-01",
         "part": 2,
         "parts": 2,
@@ -12975,7 +12975,7 @@
       },
       {
         "id": "RATIO-8.01/f10-01.1",
-        "prompt": "Imagine Faith stores 600 g of maize and 3 kg of beans for David.\n(a) Write the mass of maize to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Faith stores 600 g of maize and 3 kg of beans for David.\n(a) Write the mass of maize to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f10-01",
         "part": 1,
         "parts": 2,
@@ -13073,7 +13073,7 @@
       },
       {
         "id": "RATIO-8.01/f10-01.2",
-        "prompt": "Imagine Faith stores 600 g of maize and 3 kg of beans for David.\n(b) Now write the mass of beans to the mass of maize in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Faith stores 600 g of maize and 3 kg of beans for David.\n(b) Now write the mass of beans to the mass of maize in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f10-01",
         "part": 2,
         "parts": 2,
@@ -13179,7 +13179,7 @@
       },
       {
         "id": "RATIO-8.01/f11-01.1",
-        "prompt": "Samuel cleans one room in 20 minutes and washes the windows in 3 hours.\n(a) Write the cleaning time to the window time as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Samuel cleans one room in 20 minutes and washes the windows in 3 hours.\n(a) Write the cleaning time to the window time as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f11-01",
         "part": 1,
         "parts": 2,
@@ -13277,7 +13277,7 @@
       },
       {
         "id": "RATIO-8.01/f11-01.2",
-        "prompt": "Samuel cleans one room in 20 minutes and washes the windows in 3 hours.\n(b) Now write the window time to the cleaning time in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Samuel cleans one room in 20 minutes and washes the windows in 3 hours.\n(b) Now write the window time to the cleaning time in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f11-01",
         "part": 2,
         "parts": 2,
@@ -13383,7 +13383,7 @@
       },
       {
         "id": "RATIO-8.01/f12-01.1",
-        "prompt": "Imagine Joseph mixes 2 litres of juice, 750 ml of water and 100 ml of lemon for David.\n(a) Write juice : water : lemon in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Imagine Joseph mixes 2 litres of juice, 750 ml of water and 100 ml of lemon for David.\n(a) Write juice : water : lemon in its simplest form. Type the three numbers in order, with and between them.",
         "group": "RATIO-8.01/f12-01",
         "part": 1,
         "parts": 2,
@@ -13457,7 +13457,7 @@
       },
       {
         "id": "RATIO-8.01/f12-01.2",
-        "prompt": "Imagine Joseph mixes 2 litres of juice, 750 ml of water and 100 ml of lemon for David.\n(b) Now write lemon : water : juice in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Imagine Joseph mixes 2 litres of juice, 750 ml of water and 100 ml of lemon for David.\n(b) Now write lemon : water : juice in its simplest form. Type the three numbers in order, with and between them.",
         "group": "RATIO-8.01/f12-01",
         "part": 2,
         "parts": 2,
@@ -13540,7 +13540,7 @@
       },
       {
         "id": "RATIO-8.01/f13-01.1",
-        "prompt": "Imagine John stores 500 g of maize and 5 kg of beans for Ruth.\n(a) Write the mass of maize to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine John stores 500 g of maize and 5 kg of beans for Ruth.\n(a) Write the mass of maize to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f13-01",
         "part": 1,
         "parts": 2,
@@ -13638,7 +13638,7 @@
       },
       {
         "id": "RATIO-8.01/f13-01.2",
-        "prompt": "Imagine John stores 500 g of maize and 5 kg of beans for Ruth.\n(b) Now write the mass of beans to the mass of maize in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine John stores 500 g of maize and 5 kg of beans for Ruth.\n(b) Now write the mass of beans to the mass of maize in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f13-01",
         "part": 2,
         "parts": 2,
@@ -13744,7 +13744,7 @@
       },
       {
         "id": "RATIO-8.01/f14-01.1",
-        "prompt": "Imagine James mixes 2 litres of juice with 1500 ml of water in a jug.\n(a) Write juice : water in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine James mixes 2 litres of juice with 1500 ml of water in a jug.\n(a) Write juice : water in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f14-01",
         "part": 1,
         "parts": 2,
@@ -13842,7 +13842,7 @@
       },
       {
         "id": "RATIO-8.01/f14-01.2",
-        "prompt": "Imagine James mixes 2 litres of juice with 1500 ml of water in a jug.\n(b) Write water : juice in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine James mixes 2 litres of juice with 1500 ml of water in a jug.\n(b) Write water : juice in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f14-01",
         "part": 2,
         "parts": 2,
@@ -13948,7 +13948,7 @@
       },
       {
         "id": "RATIO-8.01/f15-01.1",
-        "prompt": "James cleans one room in 20 minutes and washes the windows in 4 hours.\n(a) Write the cleaning time to the window time as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "James cleans one room in 20 minutes and washes the windows in 4 hours.\n(a) Write the cleaning time to the window time as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f15-01",
         "part": 1,
         "parts": 2,
@@ -14046,7 +14046,7 @@
       },
       {
         "id": "RATIO-8.01/f15-01.2",
-        "prompt": "James cleans one room in 20 minutes and washes the windows in 4 hours.\n(b) Now write the window time to the cleaning time in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "James cleans one room in 20 minutes and washes the windows in 4 hours.\n(b) Now write the window time to the cleaning time in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f15-01",
         "part": 2,
         "parts": 2,
@@ -14152,7 +14152,7 @@
       },
       {
         "id": "RATIO-8.01/f16-01.1",
-        "prompt": "Imagine Ruth stores 750 g of maize and 3 kg of beans for Esther.\n(a) Write the mass of maize to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Ruth stores 750 g of maize and 3 kg of beans for Esther.\n(a) Write the mass of maize to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f16-01",
         "part": 1,
         "parts": 2,
@@ -14250,7 +14250,7 @@
       },
       {
         "id": "RATIO-8.01/f16-01.2",
-        "prompt": "Imagine Ruth stores 750 g of maize and 3 kg of beans for Esther.\n(b) Now write the mass of beans to the mass of maize in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Ruth stores 750 g of maize and 3 kg of beans for Esther.\n(b) Now write the mass of beans to the mass of maize in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f16-01",
         "part": 2,
         "parts": 2,
@@ -14356,7 +14356,7 @@
       },
       {
         "id": "RATIO-8.01/f17-01.1",
-        "prompt": "Faith cleans one room in 45 minutes and washes the windows in 4 hours.\n(a) Write the cleaning time to the window time as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Faith cleans one room in 45 minutes and washes the windows in 4 hours.\n(a) Write the cleaning time to the window time as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f17-01",
         "part": 1,
         "parts": 2,
@@ -14454,7 +14454,7 @@
       },
       {
         "id": "RATIO-8.01/f17-01.2",
-        "prompt": "Faith cleans one room in 45 minutes and washes the windows in 4 hours.\n(b) Now write the window time to the cleaning time in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Faith cleans one room in 45 minutes and washes the windows in 4 hours.\n(b) Now write the window time to the cleaning time in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f17-01",
         "part": 2,
         "parts": 2,
@@ -14560,7 +14560,7 @@
       },
       {
         "id": "RATIO-8.01/f18-01.1",
-        "prompt": "Imagine Samuel mixes 4 litres of juice with 250 ml of water in a jug.\n(a) Write juice : water in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Samuel mixes 4 litres of juice with 250 ml of water in a jug.\n(a) Write juice : water in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f18-01",
         "part": 1,
         "parts": 2,
@@ -14658,7 +14658,7 @@
       },
       {
         "id": "RATIO-8.01/f18-01.2",
-        "prompt": "Imagine Samuel mixes 4 litres of juice with 250 ml of water in a jug.\n(b) Write water : juice in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Samuel mixes 4 litres of juice with 250 ml of water in a jug.\n(b) Write water : juice in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f18-01",
         "part": 2,
         "parts": 2,
@@ -14764,7 +14764,7 @@
       },
       {
         "id": "RATIO-8.01/f19-01.1",
-        "prompt": "Esther cleans one room in 20 minutes and washes the windows in 5 hours.\n(a) Write the cleaning time to the window time as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Esther cleans one room in 20 minutes and washes the windows in 5 hours.\n(a) Write the cleaning time to the window time as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f19-01",
         "part": 1,
         "parts": 2,
@@ -14862,7 +14862,7 @@
       },
       {
         "id": "RATIO-8.01/f19-01.2",
-        "prompt": "Esther cleans one room in 20 minutes and washes the windows in 5 hours.\n(b) Now write the window time to the cleaning time in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Esther cleans one room in 20 minutes and washes the windows in 5 hours.\n(b) Now write the window time to the cleaning time in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f19-01",
         "part": 2,
         "parts": 2,
@@ -14968,7 +14968,7 @@
       },
       {
         "id": "RATIO-8.01/f21-01.1",
-        "prompt": "Imagine Grace stores 900 g of maize and 2 kg of beans for David.\n(a) Write the mass of maize to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Grace stores 900 g of maize and 2 kg of beans for David.\n(a) Write the mass of maize to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f21-01",
         "part": 1,
         "parts": 2,
@@ -15066,7 +15066,7 @@
       },
       {
         "id": "RATIO-8.01/f21-01.2",
-        "prompt": "Imagine Grace stores 900 g of maize and 2 kg of beans for David.\n(b) Now write the mass of beans to the mass of maize in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Grace stores 900 g of maize and 2 kg of beans for David.\n(b) Now write the mass of beans to the mass of maize in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f21-01",
         "part": 2,
         "parts": 2,
@@ -15172,7 +15172,7 @@
       },
       {
         "id": "RATIO-8.01/f22-01.1",
-        "prompt": "Imagine Daniel mixes 3 litres of juice, 200 ml of water and 500 ml of lemon for Sarah.\n(a) Write juice : water : lemon in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Imagine Daniel mixes 3 litres of juice, 200 ml of water and 500 ml of lemon for Sarah.\n(a) Write juice : water : lemon in its simplest form. Type the three numbers in order, with and between them.",
         "group": "RATIO-8.01/f22-01",
         "part": 1,
         "parts": 2,
@@ -15246,7 +15246,7 @@
       },
       {
         "id": "RATIO-8.01/f22-01.2",
-        "prompt": "Imagine Daniel mixes 3 litres of juice, 200 ml of water and 500 ml of lemon for Sarah.\n(b) Now write lemon : water : juice in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Imagine Daniel mixes 3 litres of juice, 200 ml of water and 500 ml of lemon for Sarah.\n(b) Now write lemon : water : juice in its simplest form. Type the three numbers in order, with and between them.",
         "group": "RATIO-8.01/f22-01",
         "part": 2,
         "parts": 2,
@@ -15329,7 +15329,7 @@
       },
       {
         "id": "RATIO-8.01/f23-01.1",
-        "prompt": "Imagine Faith mixes 6 litres of juice with 1250 ml of water in a jug.\n(a) Write juice : water in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Faith mixes 6 litres of juice with 1250 ml of water in a jug.\n(a) Write juice : water in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f23-01",
         "part": 1,
         "parts": 2,
@@ -15427,7 +15427,7 @@
       },
       {
         "id": "RATIO-8.01/f23-01.2",
-        "prompt": "Imagine Faith mixes 6 litres of juice with 1250 ml of water in a jug.\n(b) Write water : juice in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Faith mixes 6 litres of juice with 1250 ml of water in a jug.\n(b) Write water : juice in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f23-01",
         "part": 2,
         "parts": 2,
@@ -15533,7 +15533,7 @@
       },
       {
         "id": "RATIO-8.01/f24-01.1",
-        "prompt": "Imagine Joseph mixes 2 litres of juice, 250 ml of water and 250 ml of lemon for Mary.\n(a) Write juice : water : lemon in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Imagine Joseph mixes 2 litres of juice, 250 ml of water and 250 ml of lemon for Mary.\n(a) Write juice : water : lemon in its simplest form. Type the three numbers in order, with and between them.",
         "group": "RATIO-8.01/f24-01",
         "part": 1,
         "parts": 2,
@@ -15607,7 +15607,7 @@
       },
       {
         "id": "RATIO-8.01/f24-01.2",
-        "prompt": "Imagine Joseph mixes 2 litres of juice, 250 ml of water and 250 ml of lemon for Mary.\n(b) Now write lemon : water : juice in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Imagine Joseph mixes 2 litres of juice, 250 ml of water and 250 ml of lemon for Mary.\n(b) Now write lemon : water : juice in its simplest form. Type the three numbers in order, with and between them.",
         "group": "RATIO-8.01/f24-01",
         "part": 2,
         "parts": 2,
@@ -15690,7 +15690,7 @@
       },
       {
         "id": "RATIO-8.01/f25-01.1",
-        "prompt": "Daniel cleans one room in 50 minutes and washes the windows in 4 hours.\n(a) Write the cleaning time to the window time as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Daniel cleans one room in 50 minutes and washes the windows in 4 hours.\n(a) Write the cleaning time to the window time as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f25-01",
         "part": 1,
         "parts": 2,
@@ -15788,7 +15788,7 @@
       },
       {
         "id": "RATIO-8.01/f25-01.2",
-        "prompt": "Daniel cleans one room in 50 minutes and washes the windows in 4 hours.\n(b) Now write the window time to the cleaning time in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Daniel cleans one room in 50 minutes and washes the windows in 4 hours.\n(b) Now write the window time to the cleaning time in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f25-01",
         "part": 2,
         "parts": 2,
@@ -15894,7 +15894,7 @@
       },
       {
         "id": "RATIO-8.01/f26-01.1",
-        "prompt": "Imagine Anna stores 900 g of maize and 3 kg of beans for Ruth.\n(a) Write the mass of maize to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Anna stores 900 g of maize and 3 kg of beans for Ruth.\n(a) Write the mass of maize to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f26-01",
         "part": 1,
         "parts": 2,
@@ -15992,7 +15992,7 @@
       },
       {
         "id": "RATIO-8.01/f26-01.2",
-        "prompt": "Imagine Anna stores 900 g of maize and 3 kg of beans for Ruth.\n(b) Now write the mass of beans to the mass of maize in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Anna stores 900 g of maize and 3 kg of beans for Ruth.\n(b) Now write the mass of beans to the mass of maize in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f26-01",
         "part": 2,
         "parts": 2,
@@ -16098,7 +16098,7 @@
       },
       {
         "id": "RATIO-8.01/f27-01.1",
-        "prompt": "Imagine Faith mixes 6 litres of juice with 500 ml of water in a jug.\n(a) Write juice : water in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Faith mixes 6 litres of juice with 500 ml of water in a jug.\n(a) Write juice : water in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f27-01",
         "part": 1,
         "parts": 2,
@@ -16196,7 +16196,7 @@
       },
       {
         "id": "RATIO-8.01/f27-01.2",
-        "prompt": "Imagine Faith mixes 6 litres of juice with 500 ml of water in a jug.\n(b) Write water : juice in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Faith mixes 6 litres of juice with 500 ml of water in a jug.\n(b) Write water : juice in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f27-01",
         "part": 2,
         "parts": 2,
@@ -16302,7 +16302,7 @@
       },
       {
         "id": "RATIO-8.01/f28-01.1",
-        "prompt": "Imagine Peter mixes 4 litres of juice with 750 ml of water in a jug.\n(a) Write juice : water in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Peter mixes 4 litres of juice with 750 ml of water in a jug.\n(a) Write juice : water in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f28-01",
         "part": 1,
         "parts": 2,
@@ -16400,7 +16400,7 @@
       },
       {
         "id": "RATIO-8.01/f28-01.2",
-        "prompt": "Imagine Peter mixes 4 litres of juice with 750 ml of water in a jug.\n(b) Write water : juice in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Peter mixes 4 litres of juice with 750 ml of water in a jug.\n(b) Write water : juice in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f28-01",
         "part": 2,
         "parts": 2,
@@ -16506,7 +16506,7 @@
       },
       {
         "id": "RATIO-8.01/f29-01.1",
-        "prompt": "Imagine Sarah mixes 3 litres of juice, 500 ml of water and 125 ml of lemon for James.\n(a) Write juice : water : lemon in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Imagine Sarah mixes 3 litres of juice, 500 ml of water and 125 ml of lemon for James.\n(a) Write juice : water : lemon in its simplest form. Type the three numbers in order, with and between them.",
         "group": "RATIO-8.01/f29-01",
         "part": 1,
         "parts": 2,
@@ -16580,7 +16580,7 @@
       },
       {
         "id": "RATIO-8.01/f29-01.2",
-        "prompt": "Imagine Sarah mixes 3 litres of juice, 500 ml of water and 125 ml of lemon for James.\n(b) Now write lemon : water : juice in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Imagine Sarah mixes 3 litres of juice, 500 ml of water and 125 ml of lemon for James.\n(b) Now write lemon : water : juice in its simplest form. Type the three numbers in order, with and between them.",
         "group": "RATIO-8.01/f29-01",
         "part": 2,
         "parts": 2,
@@ -16663,7 +16663,7 @@
       },
       {
         "id": "RATIO-8.01/f30-01.1",
-        "prompt": "Imagine David mixes 2 litres of juice with 250 ml of water in a jug.\n(a) Write juice : water in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine David mixes 2 litres of juice with 250 ml of water in a jug.\n(a) Write juice : water in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f30-01",
         "part": 1,
         "parts": 2,
@@ -16761,7 +16761,7 @@
       },
       {
         "id": "RATIO-8.01/f30-01.2",
-        "prompt": "Imagine David mixes 2 litres of juice with 250 ml of water in a jug.\n(b) Write water : juice in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine David mixes 2 litres of juice with 250 ml of water in a jug.\n(b) Write water : juice in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f30-01",
         "part": 2,
         "parts": 2,
@@ -16867,7 +16867,7 @@
       },
       {
         "id": "RATIO-8.01/f31-01.1",
-        "prompt": "Imagine Samuel stores 1200 g of maize and 4 kg of beans for Daniel.\n(a) Write the mass of maize to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Samuel stores 1200 g of maize and 4 kg of beans for Daniel.\n(a) Write the mass of maize to the mass of beans as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f31-01",
         "part": 1,
         "parts": 2,
@@ -16965,7 +16965,7 @@
       },
       {
         "id": "RATIO-8.01/f31-01.2",
-        "prompt": "Imagine Samuel stores 1200 g of maize and 4 kg of beans for Daniel.\n(b) Now write the mass of beans to the mass of maize in its simplest form. Type the two numbers in order, with a comma between them.",
+        "prompt": "Imagine Samuel stores 1200 g of maize and 4 kg of beans for Daniel.\n(b) Now write the mass of beans to the mass of maize in its simplest form. Type the two numbers in order, with and between them.",
         "group": "RATIO-8.01/f31-01",
         "part": 2,
         "parts": 2,
@@ -17071,7 +17071,7 @@
       },
       {
         "id": "RATIO-8.01/f32-01.1",
-        "prompt": "Imagine Samuel mixes 3 litres of juice, 200 ml of water and 100 ml of lemon for Grace.\n(a) Write juice : water : lemon in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Imagine Samuel mixes 3 litres of juice, 200 ml of water and 100 ml of lemon for Grace.\n(a) Write juice : water : lemon in its simplest form. Type the three numbers in order, with and between them.",
         "group": "RATIO-8.01/f32-01",
         "part": 1,
         "parts": 2,
@@ -17145,7 +17145,7 @@
       },
       {
         "id": "RATIO-8.01/f32-01.2",
-        "prompt": "Imagine Samuel mixes 3 litres of juice, 200 ml of water and 100 ml of lemon for Grace.\n(b) Now write lemon : water : juice in its simplest form. Type the three numbers in order, with a comma between them.",
+        "prompt": "Imagine Samuel mixes 3 litres of juice, 200 ml of water and 100 ml of lemon for Grace.\n(b) Now write lemon : water : juice in its simplest form. Type the three numbers in order, with and between them.",
         "group": "RATIO-8.01/f32-01",
         "part": 2,
         "parts": 2,

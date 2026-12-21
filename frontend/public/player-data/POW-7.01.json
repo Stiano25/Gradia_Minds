@@ -740,6 +740,7 @@
         },
         "whys": {
           "POW-7.01/s1": "10 rows of 10 is 10 × 10, not 10 + 10.",
+          "POW-7.01/s2": "The repeated number is 10, written twice with × between: 10 × 10.",
           "POW-7.01/s3": "10 × 10 = 100."
         },
         "templateId": "POW-7.01/t-easy-dots-word",
@@ -788,6 +789,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 9: 9 × 9, not 9 × 2.",
+          "POW-7.01/s2": "You wrote the 9 twice with × between: 9 × 9.",
           "POW-7.01/s3": "9 × 9 = 81."
         },
         "templateId": "POW-7.01/t-easy-square-of",
@@ -844,6 +846,7 @@
         },
         "whys": {
           "POW-7.01/s1": "9 rows of 9 is 9 × 9, not 9 + 9.",
+          "POW-7.01/s2": "The repeated number is 9, written twice with × between: 9 × 9.",
           "POW-7.01/s3": "9 × 9 = 81."
         },
         "templateId": "POW-7.01/t-easy-dots-word",
@@ -892,6 +895,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 2: 2 × 2, not 2 × 2.",
+          "POW-7.01/s2": "You wrote the 2 twice with × between: 2 × 2.",
           "POW-7.01/s3": "2 × 2 = 4."
         },
         "templateId": "POW-7.01/t-easy-square-of",
@@ -931,6 +935,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 5: 5 × 5, not 5 × 2.",
+          "POW-7.01/s2": "You wrote the 5 twice with × between: 5 × 5.",
           "POW-7.01/s3": "5 × 5 = 25."
         },
         "templateId": "POW-7.01/t-easy-work-out",
@@ -988,6 +993,7 @@
         },
         "whys": {
           "POW-7.01/s1": "12 rows of 12 is 12 × 12, not 12 + 12.",
+          "POW-7.01/s2": "The repeated number is 12, written twice with × between: 12 × 12.",
           "POW-7.01/s3": "12 × 12 = 144."
         },
         "templateId": "POW-7.01/t-easy-dots-word",
@@ -1036,6 +1042,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 4: 4 × 4, not 4 × 2.",
+          "POW-7.01/s2": "You wrote the 4 twice with × between: 4 × 4.",
           "POW-7.01/s3": "4 × 4 = 16."
         },
         "templateId": "POW-7.01/t-easy-work-out",
@@ -1093,6 +1100,7 @@
         },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 4 × 4.",
+          "POW-7.01/s2": "The side length appears twice, written with × between: 4 × 4.",
           "POW-7.01/s3": "4 × 4 = 16."
         },
         "templateId": "POW-7.01/t-easy-area-word",
@@ -1141,6 +1149,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 5: 5 × 5, not 5 × 2.",
+          "POW-7.01/s2": "You wrote the 5 twice with × between: 5 × 5.",
           "POW-7.01/s3": "5 × 5 = 25."
         },
         "templateId": "POW-7.01/t-easy-square-of",
@@ -1188,6 +1197,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 7: 7 × 7, not 7 × 2.",
+          "POW-7.01/s2": "You wrote the 7 twice with × between: 7 × 7.",
           "POW-7.01/s3": "7 × 7 = 49."
         },
         "templateId": "POW-7.01/t-easy-square-of",
@@ -1244,6 +1254,7 @@
         },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 3 × 3.",
+          "POW-7.01/s2": "The side length appears twice, written with × between: 3 × 3.",
           "POW-7.01/s3": "3 × 3 = 9."
         },
         "templateId": "POW-7.01/t-easy-area-word",
@@ -1301,6 +1312,7 @@
         },
         "whys": {
           "POW-7.01/s1": "8 rows of 8 is 8 × 8, not 8 + 8.",
+          "POW-7.01/s2": "The repeated number is 8, written twice with × between: 8 × 8.",
           "POW-7.01/s3": "8 × 8 = 64."
         },
         "templateId": "POW-7.01/t-easy-dots-word",
@@ -1358,6 +1370,7 @@
         },
         "whys": {
           "POW-7.01/s1": "5 rows of 5 is 5 × 5, not 5 + 5.",
+          "POW-7.01/s2": "The repeated number is 5, written twice with × between: 5 × 5.",
           "POW-7.01/s3": "5 × 5 = 25."
         },
         "templateId": "POW-7.01/t-easy-dots-word",
@@ -1406,6 +1419,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 7: 7 × 7, not 7 × 2.",
+          "POW-7.01/s2": "You wrote the 7 twice with × between: 7 × 7.",
           "POW-7.01/s3": "7 × 7 = 49."
         },
         "templateId": "POW-7.01/t-easy-work-out",
@@ -1454,6 +1468,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 11: 11 × 11, not 11 × 2.",
+          "POW-7.01/s2": "You wrote the 11 twice with × between: 11 × 11.",
           "POW-7.01/s3": "11 × 11 = 121."
         },
         "templateId": "POW-7.01/t-easy-work-out",
@@ -1511,6 +1526,7 @@
         },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 6 × 6.",
+          "POW-7.01/s2": "The side length appears twice, written with × between: 6 × 6.",
           "POW-7.01/s3": "6 × 6 = 36."
         },
         "templateId": "POW-7.01/t-easy-area-word",
@@ -1559,6 +1575,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 4: 4 × 4, not 4 × 2.",
+          "POW-7.01/s2": "You wrote the 4 twice with × between: 4 × 4.",
           "POW-7.01/s3": "4 × 4 = 16."
         },
         "templateId": "POW-7.01/t-easy-square-of",
@@ -1615,6 +1632,7 @@
         },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 11 × 11.",
+          "POW-7.01/s2": "The side length appears twice, written with × between: 11 × 11.",
           "POW-7.01/s3": "11 × 11 = 121."
         },
         "templateId": "POW-7.01/t-easy-area-word",
@@ -1672,6 +1690,7 @@
         },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 10 × 10.",
+          "POW-7.01/s2": "The side length appears twice, written with × between: 10 × 10.",
           "POW-7.01/s3": "10 × 10 = 100."
         },
         "templateId": "POW-7.01/t-easy-area-word",
@@ -1729,6 +1748,7 @@
         },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 5 × 5.",
+          "POW-7.01/s2": "The side length appears twice, written with × between: 5 × 5.",
           "POW-7.01/s3": "5 × 5 = 25."
         },
         "templateId": "POW-7.01/t-easy-area-word",
@@ -1777,6 +1797,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 9: 9 × 9, not 9 × 2.",
+          "POW-7.01/s2": "You wrote the 9 twice with × between: 9 × 9.",
           "POW-7.01/s3": "9 × 9 = 81."
         },
         "templateId": "POW-7.01/t-easy-work-out",
@@ -1834,6 +1855,7 @@
         },
         "whys": {
           "POW-7.01/s1": "7 rows of 7 is 7 × 7, not 7 + 7.",
+          "POW-7.01/s2": "The repeated number is 7, written twice with × between: 7 × 7.",
           "POW-7.01/s3": "7 × 7 = 49."
         },
         "templateId": "POW-7.01/t-easy-dots-word",
@@ -1882,6 +1904,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 11: 11 × 11, not 11 × 2.",
+          "POW-7.01/s2": "You wrote the 11 twice with × between: 11 × 11.",
           "POW-7.01/s3": "11 × 11 = 121."
         },
         "templateId": "POW-7.01/t-easy-square-of",
@@ -1929,6 +1952,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 12: 12 × 12, not 12 × 2.",
+          "POW-7.01/s2": "You wrote the 12 twice with × between: 12 × 12.",
           "POW-7.01/s3": "12 × 12 = 144."
         },
         "templateId": "POW-7.01/t-easy-square-of",
@@ -1976,6 +2000,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 10: 10 × 10, not 10 × 2.",
+          "POW-7.01/s2": "You wrote the 10 twice with × between: 10 × 10.",
           "POW-7.01/s3": "10 × 10 = 100."
         },
         "templateId": "POW-7.01/t-easy-square-of",
@@ -2032,6 +2057,7 @@
         },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 7 × 7.",
+          "POW-7.01/s2": "The side length appears twice, written with × between: 7 × 7.",
           "POW-7.01/s3": "7 × 7 = 49."
         },
         "templateId": "POW-7.01/t-easy-area-word",
@@ -2089,6 +2115,7 @@
         },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 2 × 2.",
+          "POW-7.01/s2": "The side length appears twice, written with × between: 2 × 2.",
           "POW-7.01/s3": "2 × 2 = 4."
         },
         "templateId": "POW-7.01/t-easy-area-word",
@@ -2138,6 +2165,7 @@
         },
         "whys": {
           "POW-7.01/s1": "3 rows of 3 is 3 × 3, not 3 + 3.",
+          "POW-7.01/s2": "The repeated number is 3, written twice with × between: 3 × 3.",
           "POW-7.01/s3": "3 × 3 = 9."
         },
         "templateId": "POW-7.01/t-easy-dots-word",
@@ -2186,6 +2214,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 10: 10 × 10, not 10 × 2.",
+          "POW-7.01/s2": "You wrote the 10 twice with × between: 10 × 10.",
           "POW-7.01/s3": "10 × 10 = 100."
         },
         "templateId": "POW-7.01/t-easy-work-out",
@@ -2243,6 +2272,7 @@
         },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 9 × 9.",
+          "POW-7.01/s2": "The side length appears twice, written with × between: 9 × 9.",
           "POW-7.01/s3": "9 × 9 = 81."
         },
         "templateId": "POW-7.01/t-easy-area-word",
@@ -2300,6 +2330,7 @@
         },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 12 × 12.",
+          "POW-7.01/s2": "The side length appears twice, written with × between: 12 × 12.",
           "POW-7.01/s3": "12 × 12 = 144."
         },
         "templateId": "POW-7.01/t-easy-area-word",
@@ -2357,6 +2388,7 @@
         },
         "whys": {
           "POW-7.01/s1": "2 rows of 2 is 2 × 2, not 2 + 2.",
+          "POW-7.01/s2": "The repeated number is 2, written twice with × between: 2 × 2.",
           "POW-7.01/s3": "2 × 2 = 4."
         },
         "templateId": "POW-7.01/t-easy-dots-word",
@@ -2397,6 +2429,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 8: 8 × 8, not 8 × 2.",
+          "POW-7.01/s2": "You wrote the 8 twice with × between: 8 × 8.",
           "POW-7.01/s3": "8 × 8 = 64."
         },
         "templateId": "POW-7.01/t-easy-square-of",
@@ -2453,6 +2486,7 @@
         },
         "whys": {
           "POW-7.01/s1": "11 rows of 11 is 11 × 11, not 11 + 11.",
+          "POW-7.01/s2": "The repeated number is 11, written twice with × between: 11 × 11.",
           "POW-7.01/s3": "11 × 11 = 121."
         },
         "templateId": "POW-7.01/t-easy-dots-word",
@@ -2501,6 +2535,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 2: 2 × 2, not 2 × 2.",
+          "POW-7.01/s2": "You wrote the 2 twice with × between: 2 × 2.",
           "POW-7.01/s3": "2 × 2 = 4."
         },
         "templateId": "POW-7.01/t-easy-work-out",
@@ -2541,6 +2576,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 3: 3 × 3, not 3 × 2.",
+          "POW-7.01/s2": "You wrote the 3 twice with × between: 3 × 3.",
           "POW-7.01/s3": "3 × 3 = 9."
         },
         "templateId": "POW-7.01/t-easy-square-of",
@@ -2588,6 +2624,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 3: 3 × 3, not 3 × 2.",
+          "POW-7.01/s2": "You wrote the 3 twice with × between: 3 × 3.",
           "POW-7.01/s3": "3 × 3 = 9."
         },
         "templateId": "POW-7.01/t-easy-work-out",
@@ -2645,6 +2682,7 @@
         },
         "whys": {
           "POW-7.01/s1": "6 rows of 6 is 6 × 6, not 6 + 6.",
+          "POW-7.01/s2": "The repeated number is 6, written twice with × between: 6 × 6.",
           "POW-7.01/s3": "6 × 6 = 36."
         },
         "templateId": "POW-7.01/t-easy-dots-word",
@@ -2702,6 +2740,7 @@
         },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 8 × 8.",
+          "POW-7.01/s2": "The side length appears twice, written with × between: 8 × 8.",
           "POW-7.01/s3": "8 × 8 = 64."
         },
         "templateId": "POW-7.01/t-easy-area-word",
@@ -2750,6 +2789,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 12: 12 × 12, not 12 × 2.",
+          "POW-7.01/s2": "You wrote the 12 twice with × between: 12 × 12.",
           "POW-7.01/s3": "12 × 12 = 144."
         },
         "templateId": "POW-7.01/t-easy-work-out",
@@ -2807,6 +2847,7 @@
         },
         "whys": {
           "POW-7.01/s1": "4 rows of 4 is 4 × 4, not 4 + 4.",
+          "POW-7.01/s2": "The repeated number is 4, written twice with × between: 4 × 4.",
           "POW-7.01/s3": "4 × 4 = 16."
         },
         "templateId": "POW-7.01/t-easy-dots-word",
@@ -2855,6 +2896,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 8: 8 × 8, not 8 × 2.",
+          "POW-7.01/s2": "You wrote the 8 twice with × between: 8 × 8.",
           "POW-7.01/s3": "8 × 8 = 64."
         },
         "templateId": "POW-7.01/t-easy-work-out",
@@ -2903,6 +2945,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 6: 6 × 6, not 6 × 2.",
+          "POW-7.01/s2": "You wrote the 6 twice with × between: 6 × 6.",
           "POW-7.01/s3": "6 × 6 = 36."
         },
         "templateId": "POW-7.01/t-easy-work-out",
@@ -2951,6 +2994,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 6: 6 × 6, not 6 × 2.",
+          "POW-7.01/s2": "You wrote the 6 twice with × between: 6 × 6.",
           "POW-7.01/s3": "6 × 6 = 36."
         },
         "templateId": "POW-7.01/t-easy-square-of",
@@ -3000,6 +3044,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 90: 90 × 90, not 90 × 2.",
+          "POW-7.01/s2": "You wrote the 90 twice with × between: 90 × 90.",
           "POW-7.01/s3": "90 × 90 = 8100."
         },
         "templateId": "POW-7.01/t-std-tens",
@@ -3047,6 +3092,7 @@
         ],
         "form": null,
         "whys": {
+          "POW-7.01/s1": "Each small 2 means two copies: 9 × 9 and 11 × 11.",
           "POW-7.01/s2": "You squared 9 on its own and 11 on its own: 81 + 121.",
           "POW-7.01/s3": "9 × 9 = 81 and 11 × 11 = 121, so the total is 202."
         },
@@ -3098,6 +3144,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 14: 14 × 14, not 14 × 2.",
+          "POW-7.01/s2": "You wrote the 14 twice with × between: 14 × 14.",
           "POW-7.01/s3": "14 × 14 = 196."
         },
         "templateId": "POW-7.01/t-std-power-form",
@@ -3145,6 +3192,7 @@
         ],
         "form": null,
         "whys": {
+          "POW-7.01/s1": "Each small 2 means two copies: 3 × 3 and 4 × 4.",
           "POW-7.01/s2": "You squared 3 on its own and 4 on its own: 9 + 16.",
           "POW-7.01/s3": "3 × 3 = 9 and 4 × 4 = 16, so the total is 25."
         },
@@ -3196,6 +3244,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 25: 25 × 25, not 25 × 2.",
+          "POW-7.01/s2": "You wrote the 25 twice with × between: 25 × 25.",
           "POW-7.01/s3": "25 × 25 = 625."
         },
         "templateId": "POW-7.01/t-std-two-digit",
@@ -3244,6 +3293,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 13: 13 × 13, not 13 × 2.",
+          "POW-7.01/s2": "You wrote the 13 twice with × between: 13 × 13.",
           "POW-7.01/s3": "13 × 13 = 169."
         },
         "templateId": "POW-7.01/t-std-power-form",
@@ -3292,6 +3342,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 20: 20 × 20, not 20 × 2.",
+          "POW-7.01/s2": "You wrote the 20 twice with × between: 20 × 20.",
           "POW-7.01/s3": "20 × 20 = 400."
         },
         "templateId": "POW-7.01/t-std-tens",
@@ -3349,6 +3400,7 @@
         },
         "whys": {
           "POW-7.01/s1": "15 rows of 15 is 15 × 15, not 15 + 15.",
+          "POW-7.01/s2": "The repeated number is 15, written twice with × between: 15 × 15.",
           "POW-7.01/s3": "15 × 15 = 225."
         },
         "templateId": "POW-7.01/t-std-panel-word",
@@ -3397,6 +3449,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 7: 7 × 7, not 7 × 2.",
+          "POW-7.01/s2": "You wrote the 7 twice with × between: 7 × 7.",
           "POW-7.01/s3": "7 × 7 = 49."
         },
         "templateId": "POW-7.01/t-std-power-form",
@@ -3454,6 +3507,7 @@
         },
         "whys": {
           "POW-7.01/s1": "26 rows of 26 is 26 × 26, not 26 + 26.",
+          "POW-7.01/s2": "The repeated number is 26, written twice with × between: 26 × 26.",
           "POW-7.01/s3": "26 × 26 = 676."
         },
         "templateId": "POW-7.01/t-std-panel-word",
@@ -3502,6 +3556,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 50: 50 × 50, not 50 × 2.",
+          "POW-7.01/s2": "You wrote the 50 twice with × between: 50 × 50.",
           "POW-7.01/s3": "50 × 50 = 2500."
         },
         "templateId": "POW-7.01/t-std-tens",
@@ -3550,6 +3605,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 14: 14 × 14, not 14 × 2.",
+          "POW-7.01/s2": "You wrote the 14 twice with × between: 14 × 14.",
           "POW-7.01/s3": "14 × 14 = 196."
         },
         "templateId": "POW-7.01/t-std-two-digit",
@@ -3598,6 +3654,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 24: 24 × 24, not 24 × 2.",
+          "POW-7.01/s2": "You wrote the 24 twice with × between: 24 × 24.",
           "POW-7.01/s3": "24 × 24 = 576."
         },
         "templateId": "POW-7.01/t-std-two-digit",
@@ -3646,6 +3703,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 22: 22 × 22, not 22 × 2.",
+          "POW-7.01/s2": "You wrote the 22 twice with × between: 22 × 22.",
           "POW-7.01/s3": "22 × 22 = 484."
         },
         "templateId": "POW-7.01/t-std-two-digit",
@@ -3693,6 +3751,7 @@
         ],
         "form": null,
         "whys": {
+          "POW-7.01/s1": "Each small 2 means two copies: 10 × 10 and 11 × 11.",
           "POW-7.01/s2": "You squared 10 on its own and 11 on its own: 100 + 121.",
           "POW-7.01/s3": "10 × 10 = 100 and 11 × 11 = 121, so the total is 221."
         },
@@ -3753,6 +3812,7 @@
         },
         "whys": {
           "POW-7.01/s1": "25 rows of 25 is 25 × 25, not 25 + 25.",
+          "POW-7.01/s2": "The repeated number is 25, written twice with × between: 25 × 25.",
           "POW-7.01/s3": "25 × 25 = 625."
         },
         "templateId": "POW-7.01/t-std-panel-word",
@@ -3801,6 +3861,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 12: 12 × 12, not 12 × 2.",
+          "POW-7.01/s2": "You wrote the 12 twice with × between: 12 × 12.",
           "POW-7.01/s3": "12 × 12 = 144."
         },
         "templateId": "POW-7.01/t-std-power-form",
@@ -3848,6 +3909,7 @@
         ],
         "form": null,
         "whys": {
+          "POW-7.01/s1": "Each small 2 means two copies: 8 × 8 and 11 × 11.",
           "POW-7.01/s2": "You squared 8 on its own and 11 on its own: 64 + 121.",
           "POW-7.01/s3": "8 × 8 = 64 and 11 × 11 = 121, so the total is 185."
         },
@@ -3898,6 +3960,7 @@
         ],
         "form": null,
         "whys": {
+          "POW-7.01/s1": "Each small 2 means two copies: 3 × 3 and 5 × 5.",
           "POW-7.01/s2": "You squared 3 on its own and 5 on its own: 9 + 25.",
           "POW-7.01/s3": "3 × 3 = 9 and 5 × 5 = 25, so the total is 34."
         },
@@ -3948,6 +4011,7 @@
         ],
         "form": null,
         "whys": {
+          "POW-7.01/s1": "Each small 2 means two copies: 5 × 5 and 8 × 8.",
           "POW-7.01/s2": "You squared 5 on its own and 8 on its own: 25 + 64.",
           "POW-7.01/s3": "5 × 5 = 25 and 8 × 8 = 64, so the total is 89."
         },
@@ -4008,6 +4072,7 @@
         },
         "whys": {
           "POW-7.01/s1": "20 rows of 20 is 20 × 20, not 20 + 20.",
+          "POW-7.01/s2": "The repeated number is 20, written twice with × between: 20 × 20.",
           "POW-7.01/s3": "20 × 20 = 400."
         },
         "templateId": "POW-7.01/t-std-panel-word",
@@ -4056,6 +4121,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 30: 30 × 30, not 30 × 2.",
+          "POW-7.01/s2": "You wrote the 30 twice with × between: 30 × 30.",
           "POW-7.01/s3": "30 × 30 = 900."
         },
         "templateId": "POW-7.01/t-std-tens",
@@ -4104,6 +4170,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 80: 80 × 80, not 80 × 2.",
+          "POW-7.01/s2": "You wrote the 80 twice with × between: 80 × 80.",
           "POW-7.01/s3": "80 × 80 = 6400."
         },
         "templateId": "POW-7.01/t-std-tens",
@@ -4152,6 +4219,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 9: 9 × 9, not 9 × 2.",
+          "POW-7.01/s2": "You wrote the 9 twice with × between: 9 × 9.",
           "POW-7.01/s3": "9 × 9 = 81."
         },
         "templateId": "POW-7.01/t-std-power-form",
@@ -4200,6 +4268,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 70: 70 × 70, not 70 × 2.",
+          "POW-7.01/s2": "You wrote the 70 twice with × between: 70 × 70.",
           "POW-7.01/s3": "70 × 70 = 4900."
         },
         "templateId": "POW-7.01/t-std-tens",
@@ -4248,6 +4317,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 15: 15 × 15, not 15 × 2.",
+          "POW-7.01/s2": "You wrote the 15 twice with × between: 15 × 15.",
           "POW-7.01/s3": "15 × 15 = 225."
         },
         "templateId": "POW-7.01/t-std-two-digit",
@@ -4296,6 +4366,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 23: 23 × 23, not 23 × 2.",
+          "POW-7.01/s2": "You wrote the 23 twice with × between: 23 × 23.",
           "POW-7.01/s3": "23 × 23 = 529."
         },
         "templateId": "POW-7.01/t-std-two-digit",
@@ -4343,6 +4414,7 @@
         ],
         "form": null,
         "whys": {
+          "POW-7.01/s1": "Each small 2 means two copies: 6 × 6 and 10 × 10.",
           "POW-7.01/s2": "You squared 6 on its own and 10 on its own: 36 + 100.",
           "POW-7.01/s3": "6 × 6 = 36 and 10 × 10 = 100, so the total is 136."
         },
@@ -4403,6 +4475,7 @@
         },
         "whys": {
           "POW-7.01/s1": "24 rows of 24 is 24 × 24, not 24 + 24.",
+          "POW-7.01/s2": "The repeated number is 24, written twice with × between: 24 × 24.",
           "POW-7.01/s3": "24 × 24 = 576."
         },
         "templateId": "POW-7.01/t-std-panel-word",
@@ -4451,6 +4524,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 19: 19 × 19, not 19 × 2.",
+          "POW-7.01/s2": "You wrote the 19 twice with × between: 19 × 19.",
           "POW-7.01/s3": "19 × 19 = 361."
         },
         "templateId": "POW-7.01/t-std-two-digit",
@@ -4499,6 +4573,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 8: 8 × 8, not 8 × 2.",
+          "POW-7.01/s2": "You wrote the 8 twice with × between: 8 × 8.",
           "POW-7.01/s3": "8 × 8 = 64."
         },
         "templateId": "POW-7.01/t-std-power-form",
@@ -4547,6 +4622,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 60: 60 × 60, not 60 × 2.",
+          "POW-7.01/s2": "You wrote the 60 twice with × between: 60 × 60.",
           "POW-7.01/s3": "60 × 60 = 3600."
         },
         "templateId": "POW-7.01/t-std-tens",
@@ -4595,6 +4671,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 21: 21 × 21, not 21 × 2.",
+          "POW-7.01/s2": "You wrote the 21 twice with × between: 21 × 21.",
           "POW-7.01/s3": "21 × 21 = 441."
         },
         "templateId": "POW-7.01/t-std-two-digit",
@@ -4643,6 +4720,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 17: 17 × 17, not 17 × 2.",
+          "POW-7.01/s2": "You wrote the 17 twice with × between: 17 × 17.",
           "POW-7.01/s3": "17 × 17 = 289."
         },
         "templateId": "POW-7.01/t-std-two-digit",
@@ -4691,6 +4769,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 40: 40 × 40, not 40 × 2.",
+          "POW-7.01/s2": "You wrote the 40 twice with × between: 40 × 40.",
           "POW-7.01/s3": "40 × 40 = 1600."
         },
         "templateId": "POW-7.01/t-std-tens",
@@ -4748,6 +4827,7 @@
         },
         "whys": {
           "POW-7.01/s1": "21 rows of 21 is 21 × 21, not 21 + 21.",
+          "POW-7.01/s2": "The repeated number is 21, written twice with × between: 21 × 21.",
           "POW-7.01/s3": "21 × 21 = 441."
         },
         "templateId": "POW-7.01/t-std-panel-word",
@@ -4795,6 +4875,7 @@
         ],
         "form": null,
         "whys": {
+          "POW-7.01/s1": "Each small 2 means two copies: 6 × 6 and 9 × 9.",
           "POW-7.01/s2": "You squared 6 on its own and 9 on its own: 36 + 81.",
           "POW-7.01/s3": "6 × 6 = 36 and 9 × 9 = 81, so the total is 117."
         },
@@ -4847,6 +4928,7 @@
         },
         "whys": {
           "POW-7.01/s1": "23 rows of 23 is 23 × 23, not 23 + 23.",
+          "POW-7.01/s2": "The repeated number is 23, written twice with × between: 23 × 23.",
           "POW-7.01/s3": "23 × 23 = 529."
         },
         "templateId": "POW-7.01/t-std-panel-word",
@@ -4894,6 +4976,7 @@
         ],
         "form": null,
         "whys": {
+          "POW-7.01/s1": "Each small 2 means two copies: 4 × 4 and 6 × 6.",
           "POW-7.01/s2": "You squared 4 on its own and 6 on its own: 16 + 36.",
           "POW-7.01/s3": "4 × 4 = 16 and 6 × 6 = 36, so the total is 52."
         },
@@ -4944,6 +5027,7 @@
         ],
         "form": null,
         "whys": {
+          "POW-7.01/s1": "Each small 2 means two copies: 9 × 9 and 12 × 12.",
           "POW-7.01/s2": "You squared 9 on its own and 12 on its own: 81 + 144.",
           "POW-7.01/s3": "9 × 9 = 81 and 12 × 12 = 144, so the total is 225."
         },
@@ -5004,6 +5088,7 @@
         },
         "whys": {
           "POW-7.01/s1": "14 rows of 14 is 14 × 14, not 14 + 14.",
+          "POW-7.01/s2": "The repeated number is 14, written twice with × between: 14 × 14.",
           "POW-7.01/s3": "14 × 14 = 196."
         },
         "templateId": "POW-7.01/t-std-panel-word",
@@ -5061,6 +5146,7 @@
         },
         "whys": {
           "POW-7.01/s1": "27 rows of 27 is 27 × 27, not 27 + 27.",
+          "POW-7.01/s2": "The repeated number is 27, written twice with × between: 27 × 27.",
           "POW-7.01/s3": "27 × 27 = 729."
         },
         "templateId": "POW-7.01/t-std-panel-word",
@@ -5108,6 +5194,7 @@
         ],
         "form": null,
         "whys": {
+          "POW-7.01/s1": "Each small 2 means two copies: 8 × 8 and 10 × 10.",
           "POW-7.01/s2": "You squared 8 on its own and 10 on its own: 64 + 100.",
           "POW-7.01/s3": "8 × 8 = 64 and 10 × 10 = 100, so the total is 164."
         },
@@ -5159,6 +5246,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 13: 13 × 13, not 13 × 2.",
+          "POW-7.01/s2": "You wrote the 13 twice with × between: 13 × 13.",
           "POW-7.01/s3": "13 × 13 = 169."
         },
         "templateId": "POW-7.01/t-std-two-digit",
@@ -5206,6 +5294,7 @@
         ],
         "form": null,
         "whys": {
+          "POW-7.01/s1": "Each small 2 means two copies: 7 × 7 and 8 × 8.",
           "POW-7.01/s2": "You squared 7 on its own and 8 on its own: 49 + 64.",
           "POW-7.01/s3": "7 × 7 = 49 and 8 × 8 = 64, so the total is 113."
         },
@@ -5257,6 +5346,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 11: 11 × 11, not 11 × 2.",
+          "POW-7.01/s2": "You wrote the 11 twice with × between: 11 × 11.",
           "POW-7.01/s3": "11 × 11 = 121."
         },
         "templateId": "POW-7.01/t-std-power-form",
@@ -5305,6 +5395,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 16: 16 × 16, not 16 × 2.",
+          "POW-7.01/s2": "You wrote the 16 twice with × between: 16 × 16.",
           "POW-7.01/s3": "16 × 16 = 256."
         },
         "templateId": "POW-7.01/t-std-two-digit",
@@ -5352,6 +5443,7 @@
         ],
         "form": null,
         "whys": {
+          "POW-7.01/s1": "Each small 2 means two copies: 10 × 10 and 14 × 14.",
           "POW-7.01/s2": "You squared 10 on its own and 14 on its own: 100 + 196.",
           "POW-7.01/s3": "10 × 10 = 100 and 14 × 14 = 196, so the total is 296."
         },
@@ -5412,6 +5504,7 @@
         },
         "whys": {
           "POW-7.01/s1": "18 rows of 18 is 18 × 18, not 18 + 18.",
+          "POW-7.01/s2": "The repeated number is 18, written twice with × between: 18 × 18.",
           "POW-7.01/s3": "18 × 18 = 324."
         },
         "templateId": "POW-7.01/t-std-panel-word",
@@ -5469,6 +5562,7 @@
         },
         "whys": {
           "POW-7.01/s1": "28 rows of 28 is 28 × 28, not 28 + 28.",
+          "POW-7.01/s2": "The repeated number is 28, written twice with × between: 28 × 28.",
           "POW-7.01/s3": "28 × 28 = 784."
         },
         "templateId": "POW-7.01/t-std-panel-word",
@@ -5517,6 +5611,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 6: 6 × 6, not 6 × 2.",
+          "POW-7.01/s2": "You wrote the 6 twice with × between: 6 × 6.",
           "POW-7.01/s3": "6 × 6 = 36."
         },
         "templateId": "POW-7.01/t-std-power-form",
@@ -5564,6 +5659,7 @@
         ],
         "form": null,
         "whys": {
+          "POW-7.01/s1": "Each small 2 means two copies: 6 × 6 and 7 × 7.",
           "POW-7.01/s2": "You squared 6 on its own and 7 on its own: 36 + 49.",
           "POW-7.01/s3": "6 × 6 = 36 and 7 × 7 = 49, so the total is 85."
         },
@@ -5614,6 +5710,7 @@
         ],
         "form": null,
         "whys": {
+          "POW-7.01/s1": "Each small 2 means two copies: 5 × 5 and 7 × 7.",
           "POW-7.01/s2": "You squared 5 on its own and 7 on its own: 25 + 49.",
           "POW-7.01/s3": "5 × 5 = 25 and 7 × 7 = 49, so the total is 74."
         },
@@ -5665,6 +5762,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 15: 15 × 15, not 15 × 2.",
+          "POW-7.01/s2": "You wrote the 15 twice with × between: 15 × 15.",
           "POW-7.01/s3": "15 × 15 = 225."
         },
         "templateId": "POW-7.01/t-std-power-form",
@@ -5712,6 +5810,7 @@
         ],
         "form": null,
         "whys": {
+          "POW-7.01/s1": "Each small 2 means two copies: 5 × 5 and 9 × 9.",
           "POW-7.01/s2": "You squared 5 on its own and 9 on its own: 25 + 81.",
           "POW-7.01/s3": "5 × 5 = 25 and 9 × 9 = 81, so the total is 106."
         },
@@ -5762,6 +5861,7 @@
         ],
         "form": null,
         "whys": {
+          "POW-7.01/s1": "Each small 2 means two copies: 4 × 4 and 7 × 7.",
           "POW-7.01/s2": "You squared 4 on its own and 7 on its own: 16 + 49.",
           "POW-7.01/s3": "4 × 4 = 16 and 7 × 7 = 49, so the total is 65."
         },
@@ -5812,6 +5912,7 @@
         ],
         "form": null,
         "whys": {
+          "POW-7.01/s1": "Each small 2 means two copies: 9 × 9 and 13 × 13.",
           "POW-7.01/s2": "You squared 9 on its own and 13 on its own: 81 + 169.",
           "POW-7.01/s3": "9 × 9 = 81 and 13 × 13 = 169, so the total is 250."
         },
@@ -5863,6 +5964,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 10: 10 × 10, not 10 × 2.",
+          "POW-7.01/s2": "You wrote the 10 twice with × between: 10 × 10.",
           "POW-7.01/s3": "10 × 10 = 100."
         },
         "templateId": "POW-7.01/t-std-power-form",
@@ -5910,6 +6012,7 @@
         ],
         "form": null,
         "whys": {
+          "POW-7.01/s1": "Each small 2 means two copies: 4 × 4 and 5 × 5.",
           "POW-7.01/s2": "You squared 4 on its own and 5 on its own: 16 + 25.",
           "POW-7.01/s3": "4 × 4 = 16 and 5 × 5 = 25, so the total is 41."
         },
@@ -5970,6 +6073,7 @@
         },
         "whys": {
           "POW-7.01/s1": "17 rows of 17 is 17 × 17, not 17 + 17.",
+          "POW-7.01/s2": "The repeated number is 17, written twice with × between: 17 × 17.",
           "POW-7.01/s3": "17 × 17 = 289."
         },
         "templateId": "POW-7.01/t-std-panel-word",
@@ -6033,6 +6137,7 @@
         },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 14 × 14.",
+          "POW-7.01/s2": "The side length appears twice, written with × between: 14 × 14.",
           "POW-7.01/s3": "14 × 14 = 196."
         },
         "templateId": "POW-7.01/t-exam-two-boards",
@@ -6103,6 +6208,7 @@
         },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 28 × 28.",
+          "POW-7.01/s2": "The side length appears twice, written with × between: 28 × 28.",
           "POW-7.01/s3": "28 × 28 = 784."
         },
         "templateId": "POW-7.01/t-exam-two-boards",
@@ -6168,6 +6274,8 @@
         ],
         "form": null,
         "whys": {
+          "POW-7.01/s1": "The big board is 28 by 28 and the small one 14 by 14, so each side is used twice.",
+          "POW-7.01/s2": "You wrote both sides twice with × between: 28 × 28 and 14 × 14.",
           "POW-7.01/s3": "784 ÷ 196 = 4."
         },
         "templateId": "POW-7.01/t-exam-two-boards",
@@ -6233,6 +6341,7 @@
         },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 13 × 13.",
+          "POW-7.01/s2": "The side length appears twice, written with × between: 13 × 13.",
           "POW-7.01/s3": "13 × 13 = 169."
         },
         "templateId": "POW-7.01/t-exam-two-boards",
@@ -6303,6 +6412,7 @@
         },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 26 × 26.",
+          "POW-7.01/s2": "The side length appears twice, written with × between: 26 × 26.",
           "POW-7.01/s3": "26 × 26 = 676."
         },
         "templateId": "POW-7.01/t-exam-two-boards",
@@ -6368,6 +6478,8 @@
         ],
         "form": null,
         "whys": {
+          "POW-7.01/s1": "The big board is 26 by 26 and the small one 13 by 13, so each side is used twice.",
+          "POW-7.01/s2": "You wrote both sides twice with × between: 26 × 26 and 13 × 13.",
           "POW-7.01/s3": "676 ÷ 169 = 4."
         },
         "templateId": "POW-7.01/t-exam-two-boards",
@@ -6424,6 +6536,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 16: 16 × 16, not 16 × 2.",
+          "POW-7.01/s2": "You wrote the 16 twice with × between: 16 × 16.",
           "POW-7.01/s3": "16 × 16 = 256."
         },
         "templateId": "POW-7.01/t-exam-floor-cost",
@@ -6491,6 +6604,8 @@
           ]
         },
         "whys": {
+          "POW-7.01/s1": "A square floor has equal sides, so the area uses two copies of 16.",
+          "POW-7.01/s2": "You wrote the side twice with × between: 16 × 16.",
           "POW-7.01/s3": "The floor is a square, so the area is 16 × 16 = 256."
         },
         "templateId": "POW-7.01/t-exam-floor-cost",
@@ -6562,6 +6677,8 @@
           ]
         },
         "whys": {
+          "POW-7.01/s1": "The area came from the square: 16 × 16 = 256 square metres.",
+          "POW-7.01/s2": "You wrote the side twice with × between: 16 × 16.",
           "POW-7.01/s3": "Every square metre costs KSh 25, so 256 × 25 = 6400."
         },
         "templateId": "POW-7.01/t-exam-floor-cost",
@@ -6625,6 +6742,7 @@
         },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 6 × 6.",
+          "POW-7.01/s2": "The side length appears twice, written with × between: 6 × 6.",
           "POW-7.01/s3": "6 × 6 = 36."
         },
         "templateId": "POW-7.01/t-exam-two-boards",
@@ -6695,6 +6813,7 @@
         },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 12 × 12.",
+          "POW-7.01/s2": "The side length appears twice, written with × between: 12 × 12.",
           "POW-7.01/s3": "12 × 12 = 144."
         },
         "templateId": "POW-7.01/t-exam-two-boards",
@@ -6760,6 +6879,8 @@
         ],
         "form": null,
         "whys": {
+          "POW-7.01/s1": "The big board is 12 by 12 and the small one 6 by 6, so each side is used twice.",
+          "POW-7.01/s2": "You wrote both sides twice with × between: 12 × 12 and 6 × 6.",
           "POW-7.01/s3": "144 ÷ 36 = 4."
         },
         "templateId": "POW-7.01/t-exam-two-boards",
@@ -6834,6 +6955,8 @@
           ]
         },
         "whys": {
+          "POW-7.01/s1": "The area came from the square: 16 × 16 = 256 square metres.",
+          "POW-7.01/s2": "You wrote the side twice with × between: 16 × 16.",
           "POW-7.01/s3": "Every square metre costs KSh 20, so 256 × 20 = 5120."
         },
         "templateId": "POW-7.01/t-exam-floor-cost",
@@ -6887,6 +7010,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 10: 10 × 10, not 10 × 2.",
+          "POW-7.01/s2": "You wrote the 10 twice with × between: 10 × 10.",
           "POW-7.01/s3": "10 × 10 = 100."
         },
         "templateId": "POW-7.01/t-exam-compare",
@@ -6944,6 +7068,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 12: 12 × 12, not 12 × 2.",
+          "POW-7.01/s2": "You wrote the 12 twice with × between: 12 × 12.",
           "POW-7.01/s3": "12 × 12 = 144."
         },
         "templateId": "POW-7.01/t-exam-compare",
@@ -7005,6 +7130,8 @@
         ],
         "form": null,
         "whys": {
+          "POW-7.01/s1": "The small 2 on the 12 and the small 2 on the 10 each mean two copies.",
+          "POW-7.01/s2": "You wrote both numbers twice with × between: 12 × 12 and 10 × 10.",
           "POW-7.01/s3": "144 − 100 = 44."
         },
         "templateId": "POW-7.01/t-exam-compare",
@@ -7070,6 +7197,7 @@
         },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 7 × 7.",
+          "POW-7.01/s2": "The side length appears twice, written with × between: 7 × 7.",
           "POW-7.01/s3": "7 × 7 = 49."
         },
         "templateId": "POW-7.01/t-exam-two-boards",
@@ -7140,6 +7268,7 @@
         },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 14 × 14.",
+          "POW-7.01/s2": "The side length appears twice, written with × between: 14 × 14.",
           "POW-7.01/s3": "14 × 14 = 196."
         },
         "templateId": "POW-7.01/t-exam-two-boards",
@@ -7205,6 +7334,8 @@
         ],
         "form": null,
         "whys": {
+          "POW-7.01/s1": "The big board is 14 by 14 and the small one 7 by 7, so each side is used twice.",
+          "POW-7.01/s2": "You wrote both sides twice with × between: 14 × 14 and 7 × 7.",
           "POW-7.01/s3": "196 ÷ 49 = 4."
         },
         "templateId": "POW-7.01/t-exam-two-boards",
@@ -7270,6 +7401,7 @@
         },
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 30: 30 × 30, not 30 × 2.",
+          "POW-7.01/s2": "You wrote the 30 twice with × between: 30 × 30.",
           "POW-7.01/s3": "30 × 30 = 900."
         },
         "templateId": "POW-7.01/t-exam-estimate-area",
@@ -7341,6 +7473,7 @@
         },
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 25: 25 × 25, not 25 × 2.",
+          "POW-7.01/s2": "You wrote the 25 twice with × between: 25 × 25.",
           "POW-7.01/s3": "25 × 25 = 625."
         },
         "templateId": "POW-7.01/t-exam-estimate-area",
@@ -7414,6 +7547,8 @@
           ]
         },
         "whys": {
+          "POW-7.01/s1": "Each area is a side used twice: the 25 and the 30 each squared.",
+          "POW-7.01/s2": "You wrote both lengths twice with × between: 25 × 25 and 30 × 30.",
           "POW-7.01/s3": "625 − 900 = -275."
         },
         "templateId": "POW-7.01/t-exam-estimate-area",
@@ -7466,6 +7601,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 5: 5 × 5, not 5 × 2.",
+          "POW-7.01/s2": "You wrote the 5 twice with × between: 5 × 5.",
           "POW-7.01/s3": "5 × 5 = 25."
         },
         "templateId": "POW-7.01/t-exam-compare",
@@ -7523,6 +7659,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 10: 10 × 10, not 10 × 2.",
+          "POW-7.01/s2": "You wrote the 10 twice with × between: 10 × 10.",
           "POW-7.01/s3": "10 × 10 = 100."
         },
         "templateId": "POW-7.01/t-exam-compare",
@@ -7584,6 +7721,8 @@
         ],
         "form": null,
         "whys": {
+          "POW-7.01/s1": "The small 2 on the 10 and the small 2 on the 5 each mean two copies.",
+          "POW-7.01/s2": "You wrote both numbers twice with × between: 10 × 10 and 5 × 5.",
           "POW-7.01/s3": "100 − 25 = 75."
         },
         "templateId": "POW-7.01/t-exam-compare",
@@ -7645,6 +7784,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 15: 15 × 15, not 15 × 2.",
+          "POW-7.01/s2": "You wrote the 15 twice with × between: 15 × 15.",
           "POW-7.01/s3": "15 × 15 = 225."
         },
         "templateId": "POW-7.01/t-exam-compare",
@@ -7706,6 +7846,8 @@
         ],
         "form": null,
         "whys": {
+          "POW-7.01/s1": "The small 2 on the 15 and the small 2 on the 10 each mean two copies.",
+          "POW-7.01/s2": "You wrote both numbers twice with × between: 15 × 15 and 10 × 10.",
           "POW-7.01/s3": "225 − 100 = 125."
         },
         "templateId": "POW-7.01/t-exam-compare",
@@ -7771,6 +7913,7 @@
         },
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 40: 40 × 40, not 40 × 2.",
+          "POW-7.01/s2": "You wrote the 40 twice with × between: 40 × 40.",
           "POW-7.01/s3": "40 × 40 = 1600."
         },
         "templateId": "POW-7.01/t-exam-estimate-area",
@@ -7842,6 +7985,7 @@
         },
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 36: 36 × 36, not 36 × 2.",
+          "POW-7.01/s2": "You wrote the 36 twice with × between: 36 × 36.",
           "POW-7.01/s3": "36 × 36 = 1296."
         },
         "templateId": "POW-7.01/t-exam-estimate-area",
@@ -7915,6 +8059,8 @@
           ]
         },
         "whys": {
+          "POW-7.01/s1": "Each area is a side used twice: the 36 and the 40 each squared.",
+          "POW-7.01/s2": "You wrote both lengths twice with × between: 36 × 36 and 40 × 40.",
           "POW-7.01/s3": "1296 − 1600 = -304."
         },
         "templateId": "POW-7.01/t-exam-estimate-area",
@@ -7968,6 +8114,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 11: 11 × 11, not 11 × 2.",
+          "POW-7.01/s2": "You wrote the 11 twice with × between: 11 × 11.",
           "POW-7.01/s3": "11 × 11 = 121."
         },
         "templateId": "POW-7.01/t-exam-floor-cost",
@@ -8035,6 +8182,8 @@
           ]
         },
         "whys": {
+          "POW-7.01/s1": "A square floor has equal sides, so the area uses two copies of 11.",
+          "POW-7.01/s2": "You wrote the side twice with × between: 11 × 11.",
           "POW-7.01/s3": "The floor is a square, so the area is 11 × 11 = 121."
         },
         "templateId": "POW-7.01/t-exam-floor-cost",
@@ -8106,6 +8255,8 @@
           ]
         },
         "whys": {
+          "POW-7.01/s1": "The area came from the square: 11 × 11 = 121 square metres.",
+          "POW-7.01/s2": "You wrote the side twice with × between: 11 × 11.",
           "POW-7.01/s3": "Every square metre costs KSh 10, so 121 × 10 = 1210."
         },
         "templateId": "POW-7.01/t-exam-floor-cost",
@@ -8178,6 +8329,8 @@
           ]
         },
         "whys": {
+          "POW-7.01/s1": "The area came from the square: 16 × 16 = 256 square metres.",
+          "POW-7.01/s2": "You wrote the side twice with × between: 16 × 16.",
           "POW-7.01/s3": "Every square metre costs KSh 5, so 256 × 5 = 1280."
         },
         "templateId": "POW-7.01/t-exam-floor-cost",
@@ -8232,6 +8385,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 15: 15 × 15, not 15 × 2.",
+          "POW-7.01/s2": "You wrote the 15 twice with × between: 15 × 15.",
           "POW-7.01/s3": "15 × 15 = 225."
         },
         "templateId": "POW-7.01/t-exam-floor-cost",
@@ -8299,6 +8453,8 @@
           ]
         },
         "whys": {
+          "POW-7.01/s1": "A square floor has equal sides, so the area uses two copies of 15.",
+          "POW-7.01/s2": "You wrote the side twice with × between: 15 × 15.",
           "POW-7.01/s3": "The floor is a square, so the area is 15 × 15 = 225."
         },
         "templateId": "POW-7.01/t-exam-floor-cost",
@@ -8370,6 +8526,8 @@
           ]
         },
         "whys": {
+          "POW-7.01/s1": "The area came from the square: 15 × 15 = 225 square metres.",
+          "POW-7.01/s2": "You wrote the side twice with × between: 15 × 15.",
           "POW-7.01/s3": "Every square metre costs KSh 10, so 225 × 10 = 2250."
         },
         "templateId": "POW-7.01/t-exam-floor-cost",
@@ -8442,6 +8600,8 @@
           ]
         },
         "whys": {
+          "POW-7.01/s1": "The area came from the square: 11 × 11 = 121 square metres.",
+          "POW-7.01/s2": "You wrote the side twice with × between: 11 × 11.",
           "POW-7.01/s3": "Every square metre costs KSh 5, so 121 × 5 = 605."
         },
         "templateId": "POW-7.01/t-exam-floor-cost",
@@ -8505,6 +8665,7 @@
         },
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 40: 40 × 40, not 40 × 2.",
+          "POW-7.01/s2": "You wrote the 40 twice with × between: 40 × 40.",
           "POW-7.01/s3": "40 × 40 = 1600."
         },
         "templateId": "POW-7.01/t-exam-estimate-area",
@@ -8576,6 +8737,7 @@
         },
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 35: 35 × 35, not 35 × 2.",
+          "POW-7.01/s2": "You wrote the 35 twice with × between: 35 × 35.",
           "POW-7.01/s3": "35 × 35 = 1225."
         },
         "templateId": "POW-7.01/t-exam-estimate-area",
@@ -8649,6 +8811,8 @@
           ]
         },
         "whys": {
+          "POW-7.01/s1": "Each area is a side used twice: the 35 and the 40 each squared.",
+          "POW-7.01/s2": "You wrote both lengths twice with × between: 35 × 35 and 40 × 40.",
           "POW-7.01/s3": "1225 − 1600 = -375."
         },
         "templateId": "POW-7.01/t-exam-estimate-area",
@@ -8702,6 +8866,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 14: 14 × 14, not 14 × 2.",
+          "POW-7.01/s2": "You wrote the 14 twice with × between: 14 × 14.",
           "POW-7.01/s3": "14 × 14 = 196."
         },
         "templateId": "POW-7.01/t-exam-floor-cost",
@@ -8769,6 +8934,8 @@
           ]
         },
         "whys": {
+          "POW-7.01/s1": "A square floor has equal sides, so the area uses two copies of 14.",
+          "POW-7.01/s2": "You wrote the side twice with × between: 14 × 14.",
           "POW-7.01/s3": "The floor is a square, so the area is 14 × 14 = 196."
         },
         "templateId": "POW-7.01/t-exam-floor-cost",
@@ -8840,6 +9007,8 @@
           ]
         },
         "whys": {
+          "POW-7.01/s1": "The area came from the square: 14 × 14 = 196 square metres.",
+          "POW-7.01/s2": "You wrote the side twice with × between: 14 × 14.",
           "POW-7.01/s3": "Every square metre costs KSh 20, so 196 × 20 = 3920."
         },
         "templateId": "POW-7.01/t-exam-floor-cost",
@@ -8893,6 +9062,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 9: 9 × 9, not 9 × 2.",
+          "POW-7.01/s2": "You wrote the 9 twice with × between: 9 × 9.",
           "POW-7.01/s3": "9 × 9 = 81."
         },
         "templateId": "POW-7.01/t-exam-compare",
@@ -8950,6 +9120,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 13: 13 × 13, not 13 × 2.",
+          "POW-7.01/s2": "You wrote the 13 twice with × between: 13 × 13.",
           "POW-7.01/s3": "13 × 13 = 169."
         },
         "templateId": "POW-7.01/t-exam-compare",
@@ -9011,6 +9182,8 @@
         ],
         "form": null,
         "whys": {
+          "POW-7.01/s1": "The small 2 on the 13 and the small 2 on the 9 each mean two copies.",
+          "POW-7.01/s2": "You wrote both numbers twice with × between: 13 × 13 and 9 × 9.",
           "POW-7.01/s3": "169 − 81 = 88."
         },
         "templateId": "POW-7.01/t-exam-compare",
@@ -9076,6 +9249,7 @@
         },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 12 × 12.",
+          "POW-7.01/s2": "The side length appears twice, written with × between: 12 × 12.",
           "POW-7.01/s3": "12 × 12 = 144."
         },
         "templateId": "POW-7.01/t-exam-two-boards",
@@ -9146,6 +9320,7 @@
         },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 24 × 24.",
+          "POW-7.01/s2": "The side length appears twice, written with × between: 24 × 24.",
           "POW-7.01/s3": "24 × 24 = 576."
         },
         "templateId": "POW-7.01/t-exam-two-boards",
@@ -9211,6 +9386,8 @@
         ],
         "form": null,
         "whys": {
+          "POW-7.01/s1": "The big board is 24 by 24 and the small one 12 by 12, so each side is used twice.",
+          "POW-7.01/s2": "You wrote both sides twice with × between: 24 × 24 and 12 × 12.",
           "POW-7.01/s3": "576 ÷ 144 = 4."
         },
         "templateId": "POW-7.01/t-exam-two-boards",
@@ -9276,6 +9453,7 @@
         },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 8 × 8.",
+          "POW-7.01/s2": "The side length appears twice, written with × between: 8 × 8.",
           "POW-7.01/s3": "8 × 8 = 64."
         },
         "templateId": "POW-7.01/t-exam-two-boards",
@@ -9346,6 +9524,7 @@
         },
         "whys": {
           "POW-7.01/s1": "A square has the same length and width, so the area is 16 × 16.",
+          "POW-7.01/s2": "The side length appears twice, written with × between: 16 × 16.",
           "POW-7.01/s3": "16 × 16 = 256."
         },
         "templateId": "POW-7.01/t-exam-two-boards",
@@ -9411,6 +9590,8 @@
         ],
         "form": null,
         "whys": {
+          "POW-7.01/s1": "The big board is 16 by 16 and the small one 8 by 8, so each side is used twice.",
+          "POW-7.01/s2": "You wrote both sides twice with × between: 16 × 16 and 8 × 8.",
           "POW-7.01/s3": "256 ÷ 64 = 4."
         },
         "templateId": "POW-7.01/t-exam-two-boards",
@@ -9485,6 +9666,8 @@
           ]
         },
         "whys": {
+          "POW-7.01/s1": "The area came from the square: 14 × 14 = 196 square metres.",
+          "POW-7.01/s2": "You wrote the side twice with × between: 14 × 14.",
           "POW-7.01/s3": "Every square metre costs KSh 25, so 196 × 25 = 4900."
         },
         "templateId": "POW-7.01/t-exam-floor-cost",
@@ -9538,6 +9721,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 7: 7 × 7, not 7 × 2.",
+          "POW-7.01/s2": "You wrote the 7 twice with × between: 7 × 7.",
           "POW-7.01/s3": "7 × 7 = 49."
         },
         "templateId": "POW-7.01/t-exam-compare",
@@ -9595,6 +9779,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 12: 12 × 12, not 12 × 2.",
+          "POW-7.01/s2": "You wrote the 12 twice with × between: 12 × 12.",
           "POW-7.01/s3": "12 × 12 = 144."
         },
         "templateId": "POW-7.01/t-exam-compare",
@@ -9656,6 +9841,8 @@
         ],
         "form": null,
         "whys": {
+          "POW-7.01/s1": "The small 2 on the 12 and the small 2 on the 7 each mean two copies.",
+          "POW-7.01/s2": "You wrote both numbers twice with × between: 12 × 12 and 7 × 7.",
           "POW-7.01/s3": "144 − 49 = 95."
         },
         "templateId": "POW-7.01/t-exam-compare",
@@ -9730,6 +9917,8 @@
           ]
         },
         "whys": {
+          "POW-7.01/s1": "The area came from the square: 15 × 15 = 225 square metres.",
+          "POW-7.01/s2": "You wrote the side twice with × between: 15 × 15.",
           "POW-7.01/s3": "Every square metre costs KSh 25, so 225 × 25 = 5625."
         },
         "templateId": "POW-7.01/t-exam-floor-cost",
@@ -9793,6 +9982,7 @@
         },
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 30: 30 × 30, not 30 × 2.",
+          "POW-7.01/s2": "You wrote the 30 twice with × between: 30 × 30.",
           "POW-7.01/s3": "30 × 30 = 900."
         },
         "templateId": "POW-7.01/t-exam-estimate-area",
@@ -9864,6 +10054,7 @@
         },
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 34: 34 × 34, not 34 × 2.",
+          "POW-7.01/s2": "You wrote the 34 twice with × between: 34 × 34.",
           "POW-7.01/s3": "34 × 34 = 1156."
         },
         "templateId": "POW-7.01/t-exam-estimate-area",
@@ -9923,6 +10114,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 16: 16 × 16, not 16 × 2.",
+          "POW-7.01/s2": "You wrote the 16 twice with × between: 16 × 16.",
           "POW-7.01/s3": "16 × 16 = 256."
         },
         "templateId": "POW-7.01/t-exam-floor-cost",
@@ -9990,6 +10182,8 @@
           ]
         },
         "whys": {
+          "POW-7.01/s1": "A square floor has equal sides, so the area uses two copies of 16.",
+          "POW-7.01/s2": "You wrote the side twice with × between: 16 × 16.",
           "POW-7.01/s3": "The floor is a square, so the area is 16 × 16 = 256."
         },
         "templateId": "POW-7.01/t-exam-floor-cost",
@@ -10042,6 +10236,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 10: 10 × 10, not 10 × 2.",
+          "POW-7.01/s2": "You wrote the 10 twice with × between: 10 × 10.",
           "POW-7.01/s3": "10 × 10 = 100."
         },
         "templateId": "POW-7.01/t-exam-compare",
@@ -10094,6 +10289,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 16: 16 × 16, not 16 × 2.",
+          "POW-7.01/s2": "You wrote the 16 twice with × between: 16 × 16.",
           "POW-7.01/s3": "16 × 16 = 256."
         },
         "templateId": "POW-7.01/t-exam-floor-cost",
@@ -10161,6 +10357,8 @@
           ]
         },
         "whys": {
+          "POW-7.01/s1": "A square floor has equal sides, so the area uses two copies of 16.",
+          "POW-7.01/s2": "You wrote the side twice with × between: 16 × 16.",
           "POW-7.01/s3": "The floor is a square, so the area is 16 × 16 = 256."
         },
         "templateId": "POW-7.01/t-exam-floor-cost",
@@ -10214,6 +10412,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 11: 11 × 11, not 11 × 2.",
+          "POW-7.01/s2": "You wrote the 11 twice with × between: 11 × 11.",
           "POW-7.01/s3": "11 × 11 = 121."
         },
         "templateId": "POW-7.01/t-exam-floor-cost",
@@ -10281,6 +10480,8 @@
           ]
         },
         "whys": {
+          "POW-7.01/s1": "A square floor has equal sides, so the area uses two copies of 11.",
+          "POW-7.01/s2": "You wrote the side twice with × between: 11 × 11.",
           "POW-7.01/s3": "The floor is a square, so the area is 11 × 11 = 121."
         },
         "templateId": "POW-7.01/t-exam-floor-cost",
@@ -10334,6 +10535,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 14: 14 × 14, not 14 × 2.",
+          "POW-7.01/s2": "You wrote the 14 twice with × between: 14 × 14.",
           "POW-7.01/s3": "14 × 14 = 196."
         },
         "templateId": "POW-7.01/t-exam-floor-cost",
@@ -10401,6 +10603,8 @@
           ]
         },
         "whys": {
+          "POW-7.01/s1": "A square floor has equal sides, so the area uses two copies of 14.",
+          "POW-7.01/s2": "You wrote the side twice with × between: 14 × 14.",
           "POW-7.01/s3": "The floor is a square, so the area is 14 × 14 = 196."
         },
         "templateId": "POW-7.01/t-exam-floor-cost",
@@ -10454,6 +10658,7 @@
         "form": null,
         "whys": {
           "POW-7.01/s1": "The small 2 means two copies of 15: 15 × 15, not 15 × 2.",
+          "POW-7.01/s2": "You wrote the 15 twice with × between: 15 × 15.",
           "POW-7.01/s3": "15 × 15 = 225."
         },
         "templateId": "POW-7.01/t-exam-floor-cost",
@@ -10521,6 +10726,8 @@
           ]
         },
         "whys": {
+          "POW-7.01/s1": "A square floor has equal sides, so the area uses two copies of 15.",
+          "POW-7.01/s2": "You wrote the side twice with × between: 15 × 15.",
           "POW-7.01/s3": "The floor is a square, so the area is 15 × 15 = 225."
         },
         "templateId": "POW-7.01/t-exam-floor-cost",
@@ -10592,6 +10799,8 @@
           ]
         },
         "whys": {
+          "POW-7.01/s1": "Each area is a side used twice: the 34 and the 30 each squared.",
+          "POW-7.01/s2": "You wrote both lengths twice with × between: 34 × 34 and 30 × 30.",
           "POW-7.01/s3": "1156 − 900 = 256."
         },
         "templateId": "POW-7.01/t-exam-estimate-area",

@@ -1,0 +1,104 @@
+{
+  "nodeId": "DEC-8.01",
+  "items": [
+    {
+      "item": 1,
+      "prompt": "Write 7/20 as a decimal. Type the decimal.",
+      "rightAnswer": "0.35",
+      "wrong": [
+        {
+          "answer": "0.720",
+          "mistakeId": "DEC-8.01/m1",
+          "failingStep": "s1",
+          "line": "0.720 is 7 and 20 side by side. 7/20 is less than a half."
+        },
+        {
+          "answer": "2.86",
+          "mistakeId": "DEC-8.01/m2",
+          "failingStep": "s1",
+          "line": "2.86 is more than 1. 7/20 is less than a half, so top ÷ bottom."
+        },
+        {
+          "answer": "0.05",
+          "mistakeId": "DEC-8.01/m3",
+          "failingStep": "s2",
+          "line": "0.05 is 1 ÷ 20, and the top is 7, so seven of them."
+        },
+        {
+          "answer": "3.5",
+          "mistakeId": "DEC-8.01/m4",
+          "failingStep": "s2",
+          "line": "3.5 is ten times too big. 7/20 is less than a half."
+        }
+      ],
+      "fallback": "A fraction is top ÷ bottom. Put the point straight up from 7.00."
+    },
+    {
+      "item": 2,
+      "prompt": "Write 9/16 as a decimal. Type the decimal.",
+      "rightAnswer": "0.5625",
+      "wrong": [
+        {
+          "answer": "0.916",
+          "mistakeId": "DEC-8.01/m1",
+          "failingStep": "s1",
+          "line": "0.916 is 9 and 16 side by side. 9/16 is more than a half."
+        },
+        {
+          "answer": "1.78",
+          "mistakeId": "DEC-8.01/m2",
+          "failingStep": "s1",
+          "line": "1.78 is more than 1. 9/16 is under 1, so top ÷ bottom."
+        },
+        {
+          "answer": "0.0625",
+          "mistakeId": "DEC-8.01/m3",
+          "failingStep": "s2",
+          "line": "0.0625 is 1 ÷ 16. The top is 9, so nine of those."
+        },
+        {
+          "answer": "0.5",
+          "mistakeId": "DEC-8.01/m6",
+          "failingStep": "s3",
+          "line": "0.5 stopped while remainder 10 was left. A zero makes 100 ÷ 16."
+        }
+      ],
+      "fallback": "A fraction is top ÷ bottom. Keep adding zeros until the remainder is 0."
+    },
+    {
+      "item": 3,
+      "prompt": "Write 1 3/25 as a decimal. Type the decimal.",
+      "rightAnswer": "1.12",
+      "wrong": [
+        {
+          "answer": "1.325",
+          "mistakeId": "DEC-8.01/m1",
+          "failingStep": "s1",
+          "line": "1.325 is 3 and 25 side by side. 3/25 is far less than a half."
+        },
+        {
+          "answer": "1.04",
+          "mistakeId": "DEC-8.01/m3",
+          "failingStep": "s2",
+          "line": "1.04 is 1 ÷ 25 added on. The top is 3, so three of those."
+        },
+        {
+          "answer": "11.2",
+          "mistakeId": "DEC-8.01/m4",
+          "failingStep": "s2",
+          "line": "11.2 is ten times too big. 3/25 is less than 1, so the 1 stays whole."
+        },
+        {
+          "answer": "1.1",
+          "mistakeId": "DEC-8.01/m6",
+          "failingStep": "s3",
+          "line": "1.1 stopped with remainder 5 left. A zero gives 50 ÷ 25."
+        }
+      ],
+      "fallback": "The whole number 1 stays. Divide the top 3 by the bottom 25."
+    }
+  ],
+  "problems": [
+    "DEC-8.01 item 3: DEC-8.01/m2 (dividing 25 ÷ 3 the wrong way round) reads two ways on a mixed number (8.33 or 9.33), so it is not listed; m1, m3, m4 and m6 are."
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "nodeId": "DEC-8.03",
+  "items": [
+    {
+      "item": 1,
+      "prompt": "Write 0.(4) as a fraction. Type the fraction.",
+      "rightAnswer": "4/9",
+      "wrong": [
+        {
+          "answer": "2/5",
+          "mistakeId": "DEC-8.03/m1",
+          "failingStep": "s2",
+          "line": "2/5 = 0.4 exactly and stops. 0.(4) is bigger than 0.4."
+        },
+        {
+          "answer": "4/999",
+          "mistakeId": "DEC-8.03/m3",
+          "failingStep": "s3",
+          "line": "One digit repeats, so ×10 and 10x − x leaves 9x, not 999x."
+        },
+        {
+          "answer": "9/4",
+          "mistakeId": "DEC-8.03/m5",
+          "failingStep": "s4",
+          "line": "9/4 is more than 2, but 0.(4) is under 1. Solve 9x = 4 for x."
+        }
+      ],
+      "fallback": "Let x be 0.(4) and multiply by 10. Then subtract the tail."
+    },
+    {
+      "item": 2,
+      "prompt": "Write 0.(63) as a fraction in simplest form.",
+      "rightAnswer": "7/11",
+      "wrong": [
+        {
+          "answer": "63/100",
+          "mistakeId": "DEC-8.03/m1",
+          "failingStep": "s2",
+          "line": "63/100 = 0.63 and stops. 0.(63) keeps going, so ×100 then subtract."
+        },
+        {
+          "answer": "7",
+          "mistakeId": "DEC-8.03/m2",
+          "failingStep": "s2",
+          "line": "7 is bigger than 1, but 0.(63) is under 1. Two digits repeat, so ×100."
+        },
+        {
+          "answer": "7/111",
+          "mistakeId": "DEC-8.03/m3",
+          "failingStep": "s3",
+          "line": "100x − x leaves 99x, not 999x. Two digits need two nines."
+        },
+        {
+          "answer": "63/99",
+          "mistakeId": "DEC-8.03/m4",
+          "failingStep": "s4",
+          "line": "63/99 still simplifies: 9 divides 63 and 99."
+        }
+      ],
+      "fallback": "Check the block length first, then subtract. Simplify the fraction at the end."
+    },
+    {
+      "item": 3,
+      "prompt": "Write 0.8(3) as a fraction. Type the fraction.",
+      "rightAnswer": "5/6",
+      "wrong": [
+        {
+          "answer": "83/100",
+          "mistakeId": "DEC-8.03/m1",
+          "failingStep": "s2",
+          "line": "0.8(3) goes past 0.83. Only the 3 repeats, so 100x − 10x."
+        },
+        {
+          "answer": "75/90",
+          "mistakeId": "DEC-8.03/m4",
+          "failingStep": "s4",
+          "line": "75/90 still simplifies: 15 divides 75 and 90."
+        },
+        {
+          "answer": "6/5",
+          "mistakeId": "DEC-8.03/m5",
+          "failingStep": "s4",
+          "line": "6/5 is bigger than 1, but 0.8(3) is under 1. Solve 90x = 75."
+        }
+      ],
+      "fallback": "Start by counting the digits that repeat. Then multiply so the tails line up."
+    }
+  ],
+  "problems": []
+}

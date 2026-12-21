@@ -1,0 +1,99 @@
+{
+  "nodeId": "DEC-8.05",
+  "items": [
+    {
+      "item": 1,
+      "prompt": "Round 0.07382 to 2 significant figures. Type the answer.",
+      "rightAnswer": "0.074",
+      "wrong": [
+        {
+          "answer": "0.07",
+          "mistakeId": "DEC-8.05/m1",
+          "failingStep": "s1",
+          "line": "0.07 is two decimal places. Significant figures start at the first non-zero digit."
+        },
+        {
+          "answer": "0.073",
+          "mistakeId": "DEC-8.05/m2",
+          "failingStep": "s3",
+          "line": "Look at the next digit, 8. It decides that the 3 goes up."
+        },
+        {
+          "answer": "0.0738",
+          "mistakeId": "DEC-8.05/m3",
+          "failingStep": "s2",
+          "line": "Count from the 7 and keep two figures, 7 and 3 only."
+        },
+        {
+          "answer": "0.74",
+          "mistakeId": "DEC-8.05/m4",
+          "failingStep": "s4",
+          "line": "0.74 is ten times too big. Count the zeros after the point again."
+        }
+      ],
+      "fallback": "Find the first digit that is not zero, then count two figures from there."
+    },
+    {
+      "item": 2,
+      "prompt": "Write 5.0472 correct to 3 significant figures.",
+      "rightAnswer": "5.05",
+      "wrong": [
+        {
+          "answer": "5.047",
+          "mistakeId": "DEC-8.05/m1",
+          "failingStep": "s1",
+          "line": "5.047 is three decimal places. Significant figures count from the first digit, 5."
+        },
+        {
+          "answer": "5.04",
+          "mistakeId": "DEC-8.05/m2",
+          "failingStep": "s3",
+          "line": "Look at the next digit, 7. It decides that the 4 goes up."
+        },
+        {
+          "answer": "5",
+          "mistakeId": "DEC-8.05/m5",
+          "failingStep": "s2",
+          "line": "5 has one figure. Count 5, 0 and 4 as the three figures."
+        }
+      ],
+      "fallback": "Start at the first digit that is not zero, and count the zero too."
+    },
+    {
+      "item": 3,
+      "prompt": "Round 2394 to 2 significant figures. Type the answer.",
+      "rightAnswer": "2400",
+      "wrong": [
+        {
+          "answer": "2394",
+          "mistakeId": "DEC-8.05/m1",
+          "failingStep": "s1",
+          "line": "2394 is the number itself. Remove the figures past the first two."
+        },
+        {
+          "answer": "2300",
+          "mistakeId": "DEC-8.05/m2",
+          "failingStep": "s3",
+          "line": "Look at the next digit, 9. It decides that the 3 goes up."
+        },
+        {
+          "answer": "2390",
+          "mistakeId": "DEC-8.05/m3",
+          "failingStep": "s2",
+          "line": "2390 has three figures. Two figures means 2 and 3 only."
+        },
+        {
+          "answer": "240",
+          "mistakeId": "DEC-8.05/m4",
+          "failingStep": "s4",
+          "line": "240 is ten times too small. A whole number keeps zeros to hold its size."
+        }
+      ],
+      "fallback": "Start at the first digit not zero. Fill the dropped places with zeros."
+    }
+  ],
+  "problems": [
+    "DEC-8.05 item 1: mistake DEC-8.05/m1 (two decimal places) and DEC-8.05/m5 (one figure kept) both lead to 0.07 for 0.07382, so 0.07 is listed once, under m1.",
+    "DEC-8.05 item 2: the expected slip of not counting the zero in the middle (reading 5.0472 as 5, 4 and 7) has no matching row in the Mistake map, so no line is listed for it; the fallback covers the counting step."
+  ]
+}

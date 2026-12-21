@@ -26,6 +26,12 @@ function power(base, e) { let t = 1; for (let i = 0; i < e; i++) t *= base; retu
 const flip = (base, e) => rat(1, power(base, e));
 // A letter on its own is written without ^1.
 const pw = (v, e) => (e === 1 ? v : `${v}^${e}`);
+// The answer when it is a power of a letter (a zero index is just 1).
+const monoAns = (v, k) => (k === 0 ? '1' : pw(v, k));
+// A rational as it is typed.
+const rtxt = (r) => (r.d === 1 ? `${r.n}` : `${r.n}/${r.d}`);
+// The last step (multiply any number in front, then simplify) when nothing sits in front.
+const noFront = (r) => `There was no number in front to multiply, so the answer is ${rtxt(r)}.`;
 
 const node = {
   nodeId: N,
@@ -60,6 +66,7 @@ const node = {
               [S(1)]: `The minus index belongs to the ${b}.`,
               [S(2)]: `A negative index means flip: ${b}^-${n} = 1/${b}^${n}.`,
               [S(3)]: `${b}^${n} = ${power(b, n)}, so the answer is 1/${power(b, n)}.`,
+              [S(4)]: noFront(ans),
             },
             distractors: take(ans, [
               D(rat(power(b, n)), M(1)),
@@ -85,6 +92,7 @@ const node = {
               [S(1)]: `The minus index belongs to the ${b}.`,
               [S(2)]: `Flip it: ${b}^-1 = 1/${b}^1 = 1/${b}.`,
               [S(3)]: `There is only one copy of ${b} on the bottom, so the answer is 1/${b}.`,
+              [S(4)]: noFront(ans),
             },
             distractors: take(ans, [
               D(rat(b), M(1)),
@@ -108,6 +116,7 @@ const node = {
             prompt: `Work out ${c} × ${b}^-${n}.`,
             answer: ans, check: acc,
             why: {
+              [S(1)]: `The minus index belongs to the ${b} only, not to the ${c} in front.`,
               [S(2)]: `First flip: ${b}^-${n} = 1/${b}^${n} = 1/${power(b, n)}.`,
               [S(3)]: `${b}^${n} = ${power(b, n)}.`,
               [S(4)]: `Then multiply: ${c} × 1/${power(b, n)} = ${ans.d === 1 ? ans.n : `${ans.n}/${ans.d}`}.`,
@@ -135,6 +144,7 @@ const node = {
               [S(1)]: `The minus index belongs to the first ${b}.`,
               [S(2)]: `${b}^-${n} = 1/${b}^${n}, and multiplying by ${b}^${n} gives 1.`,
               [S(3)]: `${b}^-${n} × ${b}^${n} = ${b}^0 = 1.`,
+              [S(4)]: noFront(ans),
             },
             distractors: take(ans, [
               D(rat(power(b, 2 * n)), M(1)),
@@ -161,6 +171,7 @@ const node = {
               [S(1)]: `The base is the fraction 1/${b}, and the minus index belongs to it.`,
               [S(2)]: `Flipping 1/${b} gives ${b}, so (1/${b})^-${n} = ${b}^${n}.`,
               [S(3)]: `${b}^${n} = ${power(b, n)}.`,
+              [S(4)]: noFront(ans),
             },
             distractors: take(ans, [
               D(rat(1, power(b, n)), M(1)),
@@ -187,6 +198,7 @@ const node = {
               [S(1)]: `The bases are the same, so subtract the indices.`,
               [S(2)]: `2 − ${2 + n} = −${n}, so the answer is ${b}^-${n} = 1/${b}^${n}.`,
               [S(3)]: `${b}^${n} = ${power(b, n)}, so the value is 1/${power(b, n)}.`,
+              [S(4)]: noFront(ans),
             },
             distractors: take(ans, [
               D(rat(power(b, n)), M(1)),
@@ -210,6 +222,7 @@ const node = {
             prompt: `Work out ${c} × ${b}^-${n} and simplify your answer.`,
             answer: ans, check: acc,
             why: {
+              [S(1)]: `The minus index belongs to the ${b} only, not to the ${c} in front.`,
               [S(2)]: `Flip the power: ${b}^-${n} = 1/${b}^${n} = 1/${power(b, n)}.`,
               [S(3)]: `${b}^${n} = ${power(b, n)}.`,
               [S(4)]: `${c} × 1/${power(b, n)} = ${ans.d === 1 ? ans.n : `${ans.n}/${ans.d}`}${ans.d === 1 ? '' : ' in its simplest form'}.`,
@@ -238,6 +251,7 @@ const node = {
               [S(1)]: `Both powers have the base ${v}, so the indices are added.`,
               [S(2)]: `The minus index still counts as a power: ${m} + (−${n}) = ${k}.`,
               [S(3)]: `Keep the base: ${pw(v, k)}${k === 0 ? ' (which is 1)' : ''}.`,
+              [S(4)]: `There was no number in front to multiply: the answer is ${monoAns(v, k)}.`,
             },
             distractors: take(ans, [
               D(mono(1, { [v]: m + n }), M(1)),
@@ -264,6 +278,7 @@ const node = {
               [S(1)]: `The minus index belongs to the 10.`,
               [S(2)]: `Flip it: 10^-${n} = 1/10^${n}.`,
               [S(3)]: `10^${n} = ${power(10, n)}, so the length is 1/${power(10, n)} m.`,
+              [S(4)]: noFront(ans),
             },
             distractors: take(ans, [
               D(rat(power(10, n)), M(1)),
@@ -296,6 +311,7 @@ const node = {
                 [S(1)]: 'The minus index belongs to the 10.',
                 [S(2)]: `Flip it: 10^-${n} = 1/10^${n}.`,
                 [S(3)]: `10^${n} = ${power(10, n)}, so the fraction is 1/${power(10, n)}.`,
+                [S(4)]: noFront(frac),
               },
               distractors: take(frac, [
                 D(rat(power(10, n)), M(1)),
@@ -308,6 +324,7 @@ const node = {
               prompt: `Use your answer to (a) to work out ${c} × 10^-${n}.`,
               answer: times, check: shared,
               why: {
+                [S(1)]: `The minus index belongs to the 10, not to the ${c} in front.`,
                 [S(2)]: `10^-${n} = 1/${power(10, n)}.`,
                 [S(3)]: `So the sum is ${c} × 1/${power(10, n)}.`,
                 [S(4)]: `${c} ÷ ${power(10, n)} = ${times.d === 1 ? times.n : `${times.n}/${times.d}`}.`,
@@ -323,8 +340,10 @@ const node = {
               prompt: `Work out 10^-${n} × 10^${n}.`,
               answer: rat(1), check: rat(power(10, n) / power(10, n)),
               why: {
+                [S(1)]: `The minus index belongs to the 10 directly before it, not to the 10^${n} after it.`,
                 [S(2)]: `10^-${n} = 1/${power(10, n)}.`,
                 [S(3)]: `Multiplying by 10^${n} = ${power(10, n)} gives 1.`,
+                [S(4)]: noFront(rat(1)),
               },
               distractors: take(rat(1), [
                 D(rat(power(10, 2 * n)), M(1)),
@@ -352,6 +371,7 @@ const node = {
                 [S(1)]: `Both powers have the base ${v}, so the indices are added.`,
                 [S(2)]: `${m} + (−${n}) = ${m - n}.`,
                 [S(3)]: `Keep the base: ${pw(v, m - n)}.`,
+                [S(4)]: `There was no number in front to multiply: the answer is ${monoAns(v, m - n)}.`,
               },
               distractors: take(ansA, [
                 D(mono(1, { [v]: m + n }), M(1)),
@@ -366,6 +386,7 @@ const node = {
                 [S(1)]: `Both powers have the base ${v}, so the indices are added.`,
                 [S(2)]: `−${n} + (−${k}) = −${n + k}.`,
                 [S(3)]: `Keep the base: ${v}^-${n + k}. Both flips together make a smaller share, so the index stays negative.`,
+                [S(4)]: `There was no number in front to multiply: the answer is ${monoAns(v, -(n + k))}.`,
               },
               distractors: take(ansB, [
                 D(mono(1, { [v]: n + k }), M(1)),
@@ -397,6 +418,7 @@ const node = {
                 [S(1)]: `The minus index belongs to the ${b}.`,
                 [S(2)]: `Flip it: ${b}^-${n} = 1/${b}^${n}.`,
                 [S(3)]: `${b}^${n} = ${power(b, n)}, so the fraction is 1/${power(b, n)}.`,
+                [S(4)]: noFront(one),
               },
               distractors: take(one, [
                 D(rat(power(b, n)), M(1)),
@@ -409,6 +431,7 @@ const node = {
               prompt: `Work out ${c} × ${b}^-${n} and simplify your answer.`,
               answer: withC, check: sharedC,
               why: {
+                [S(1)]: `The minus index belongs to the ${b} only, not to the ${c} in front.`,
                 [S(2)]: `${b}^-${n} = 1/${power(b, n)}.`,
                 [S(3)]: `${b}^${n} = ${power(b, n)}.`,
                 [S(4)]: `${c} × 1/${power(b, n)} = ${withC.d === 1 ? withC.n : `${withC.n}/${withC.d}`}.`,
@@ -424,8 +447,10 @@ const node = {
               prompt: `Work out ${b}^-${n} × ${b}^${n}.`,
               answer: rat(1), check: rat(power(b, n) / power(b, n)),
               why: {
+                [S(1)]: `The minus index belongs to the ${b} directly before it, not to the ${b}^${n} after it.`,
                 [S(2)]: `${b}^-${n} = 1/${b}^${n}.`,
                 [S(3)]: `Multiplying by ${b}^${n} = ${power(b, n)} gives 1, which is ${b}^0.`,
+                [S(4)]: noFront(rat(1)),
               },
               distractors: take(rat(1), [
                 D(rat(power(b, 2 * n)), M(1)),
@@ -459,6 +484,7 @@ const node = {
                 [S(1)]: 'The minus index belongs to the 10.',
                 [S(2)]: `Flip it: 10^-${n} = 1/10^${n}.`,
                 [S(3)]: `10^${n} = ${power(10, n)}, so one grain is 1/${power(10, n)} g.`,
+                [S(4)]: noFront(one),
               },
               distractors: take(one, [
                 D(rat(power(10, n)), M(1)),
@@ -471,6 +497,7 @@ const node = {
               prompt: `Find the mass of ${count} grains of rice, in g.`,
               answer: total, check: shared,
               why: {
+                [S(1)]: `The minus index belongs to the 10 in 10^-${n}, the mass of one grain.`,
                 [S(2)]: `Each grain is 1/${power(10, n)} g.`,
                 [S(3)]: `Multiply: ${count} × 1/${power(10, n)}.`,
                 [S(4)]: `${count} ÷ ${power(10, n)} = ${total.d === 1 ? total.n : `${total.n}/${total.d}`} g.`,

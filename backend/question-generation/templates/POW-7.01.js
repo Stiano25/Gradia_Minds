@@ -14,6 +14,7 @@ const S = (n) => `${N}/s${n}`;
 // Number-filled why lines for a part that works out n^2 (the read-the-2 step and the multiplying step).
 const squareWhy = (n) => ({
   [S(1)]: `The small 2 means two copies of ${n}: ${n} × ${n}, not ${n} × 2.`,
+  [S(2)]: `You wrote the ${n} twice with × between: ${n} × ${n}.`,
   [S(3)]: `${n} × ${n} = ${n * n}.`,
 });
 // The four wrong answers the lesson names, built from the question's own number.
@@ -28,10 +29,12 @@ const squares = (n) => take(rat(n * n), wrongSquares(n));
 // The same lines for a word question, where there is no "small 2" to read.
 const rowsWhy = (n) => ({
   [S(1)]: `${n} rows of ${n} is ${n} × ${n}, not ${n} + ${n}.`,
+  [S(2)]: `The repeated number is ${n}, written twice with × between: ${n} × ${n}.`,
   [S(3)]: `${n} × ${n} = ${n * n}.`,
 });
 const sideWhy = (n) => ({
   [S(1)]: `A square has the same length and width, so the area is ${n} × ${n}.`,
+  [S(2)]: `The side length appears twice, written with × between: ${n} × ${n}.`,
   [S(3)]: `${n} × ${n} = ${n * n}.`,
 });
 
@@ -191,6 +194,7 @@ const node = {
             prompt: `Work out ${a}^2 + ${b}^2.`,
             answer, check: rat(times(a, 2) + times(b, 2)),
             why: {
+              [S(1)]: `Each small 2 means two copies: ${a} × ${a} and ${b} × ${b}.`,
               [S(2)]: `You squared ${a} on its own and ${b} on its own: ${a * a} + ${b * b}.`,
               [S(3)]: `${a} × ${a} = ${a * a} and ${b} × ${b} = ${b * b}, so the total is ${a * a + b * b}.`,
             },
@@ -224,14 +228,22 @@ const node = {
               label: '(b)', marks: 1,
               prompt: 'Find the area of the floor in m^2. (Leave out the units when you type.)',
               answer: rat(n * n), check: rat(times(n, 2)),
-              why: { [S(3)]: `The floor is a square, so the area is ${n} × ${n} = ${n * n}.` },
+              why: {
+                [S(1)]: `A square floor has equal sides, so the area uses two copies of ${n}.`,
+                [S(2)]: `You wrote the side twice with × between: ${n} × ${n}.`,
+                [S(3)]: `The floor is a square, so the area is ${n} × ${n} = ${n * n}.`,
+              },
               distractors: squares(n),
             },
             {
               label: '(c)', marks: 1,
               prompt: `Floor polish costs KSh ${c} for each square metre. Find the cost of polishing the whole floor.`,
               answer: rat(n * n * c), check: rat(times(n, 2) * c),
-              why: { [S(3)]: `Every square metre costs KSh ${c}, so ${n * n} × ${c} = ${n * n * c}.` },
+              why: {
+                [S(1)]: `The area came from the square: ${n} × ${n} = ${n * n} square metres.`,
+                [S(2)]: `You wrote the side twice with × between: ${n} × ${n}.`,
+                [S(3)]: `Every square metre costs KSh ${c}, so ${n * n} × ${c} = ${n * n * c}.`,
+              },
               distractors: take(rat(n * n * c), [
                 { value: rat(2 * n * c), mistake: M(1) },
                 { value: rat(n * (n - 1) * c), mistake: M(4) },
@@ -267,7 +279,11 @@ const node = {
               label: '(c)', marks: 1,
               prompt: `How many more is ${b}^2 than ${a}^2?`,
               answer: rat(b * b - a * a), check: rat(times(b, 2) - times(a, 2)),
-              why: { [S(3)]: `${b * b} − ${a * a} = ${b * b - a * a}.` },
+              why: {
+                [S(1)]: `The small 2 on the ${b} and the small 2 on the ${a} each mean two copies.`,
+                [S(2)]: `You wrote both numbers twice with × between: ${b} × ${b} and ${a} × ${a}.`,
+                [S(3)]: `${b * b} − ${a * a} = ${b * b - a * a}.`,
+              },
               distractors: take(rat(b * b - a * a), [
                 { value: rat(b * b + a * a), mistake: M(6) },
                 { value: rat((b - a) ** 2), mistake: M(9) },
@@ -305,7 +321,11 @@ const node = {
               label: '(c)', marks: 1,
               prompt: 'How much bigger is the exact area than your estimate?',
               answer: rat(n * n - r * r), check: rat(times(n, 2) - times(r, 2)),
-              why: { [S(3)]: `${n * n} − ${r * r} = ${n * n - r * r}.` },
+              why: {
+                [S(1)]: `Each area is a side used twice: the ${n} and the ${r} each squared.`,
+                [S(2)]: `You wrote both lengths twice with × between: ${n} × ${n} and ${r} × ${r}.`,
+                [S(3)]: `${n * n} − ${r * r} = ${n * n - r * r}.`,
+              },
               distractors: take(rat(n * n - r * r), [
                 { value: rat(n * n + r * r), mistake: M(6) },
                 { value: rat((n - r) ** 2), mistake: M(9) },
@@ -343,7 +363,11 @@ const node = {
               label: '(c)', marks: 1,
               prompt: 'How many small boards of this size fit on the big board?',
               answer: rat(4), check: rat((k / n) * (k / n)),
-              why: { [S(3)]: `${k * k} ÷ ${n * n} = 4.` },
+              why: {
+                [S(1)]: `The big board is ${k} by ${k} and the small one ${n} by ${n}, so each side is used twice.`,
+                [S(2)]: `You wrote both sides twice with × between: ${k} × ${k} and ${n} × ${n}.`,
+                [S(3)]: `${k * k} ÷ ${n * n} = 4.`,
+              },
               distractors: take(rat(4), [
                 { value: rat(k * k - n * n), mistake: M(11) },
                 { value: rat(2), mistake: M(12) },

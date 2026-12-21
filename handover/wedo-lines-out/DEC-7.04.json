@@ -1,0 +1,81 @@
+{
+  "nodeId": "DEC-7.04",
+  "items": [
+    {
+      "item": 1,
+      "prompt": "Work out 6.4 ÷ 2. Type the decimal.",
+      "rightAnswer": "3.2",
+      "wrong": [
+        {
+          "answer": "32",
+          "mistakeId": "DEC-7.04/m1",
+          "failingStep": "s1",
+          "line": "32 is ten times too big. 6.4 ÷ 2 is near 3, not near 32."
+        },
+        {
+          "answer": "0.32",
+          "mistakeId": "DEC-7.04/m3",
+          "failingStep": "s1",
+          "line": "0.32 is ten times too small. 2 × 0.32 = 0.64, not 6.4."
+        }
+      ],
+      "fallback": "Put the point straight above the point in 6.4, then divide digit by digit."
+    },
+    {
+      "item": 2,
+      "prompt": "Work out 0.72 ÷ 8. Type the decimal.",
+      "rightAnswer": "0.09",
+      "wrong": [
+        {
+          "answer": "9",
+          "mistakeId": "DEC-7.04/m1",
+          "failingStep": "s1",
+          "line": "9 is a hundred times too big. 0.72 ÷ 8 is near 0.1, not near 9."
+        },
+        {
+          "answer": "0.9",
+          "mistakeId": "DEC-7.04/m4",
+          "failingStep": "s2",
+          "line": "0.9 leaves out the zero in the tenths place. Dividing 0.72 by 8 goes under 0.1."
+        },
+        {
+          "answer": "0.009",
+          "mistakeId": "DEC-7.04/m3",
+          "failingStep": "s1",
+          "line": "0.009 is ten times too small. 8 × 0.009 = 0.072, not 0.72."
+        }
+      ],
+      "fallback": "Put the point straight above the point in 0.72. The zero takes a place."
+    },
+    {
+      "item": 3,
+      "prompt": "Work out 7.5 ÷ 6. Type the decimal.",
+      "rightAnswer": "1.25",
+      "wrong": [
+        {
+          "answer": "12.5",
+          "mistakeId": "DEC-7.04/m1",
+          "failingStep": "s1",
+          "line": "12.5 is ten times too big. 7.5 ÷ 6 is near 1, not near 13."
+        },
+        {
+          "answer": "1.0",
+          "mistakeId": "DEC-7.04/m4",
+          "failingStep": "s2",
+          "line": "1.0 drops the leftover 1. A zero after the 5 gives 15 ÷ 6 = 2."
+        },
+        {
+          "answer": "0.125",
+          "mistakeId": "DEC-7.04/m3",
+          "failingStep": "s1",
+          "line": "0.125 is ten times too small. 6 × 0.125 = 0.75, not 7.5."
+        }
+      ],
+      "fallback": "A leftover remainder takes a zero. Check by multiplying by 6."
+    }
+  ],
+  "problems": [
+    "DEC-7.04 item 1: for 6.4 ÷ 2 the two decimal-point slips DEC-7.04/m1 (point left off) and DEC-7.04/m2 (point one place too far right) both give 32, so it is listed once, under m1.",
+    "DEC-7.04 item 1: DEC-7.04/m4 (dividing the whole and decimal parts apart) gives 6 ÷ 2 and 4 ÷ 2, which is 3.2, the right answer, so m4 is not listed for that item."
+  ]
+}

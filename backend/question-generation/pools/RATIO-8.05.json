@@ -79,7 +79,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Share 40 in the ratio 3 : 5. Type the two shares in order, with a comma between them.",
+          "prompt": "Share 40 in the ratio 3 : 5. Type the two shares in order, with and between them.",
           "why": {
             "RATIO-8.05/s1": "You added the ratio numbers: 3 + 5 = 8 parts.",
             "RATIO-8.05/s2": "3 + 5 = 8 parts, so one part is 40 ÷ 8 = 5.",
@@ -211,7 +211,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Divide 63 in the ratio 5 to 2. Type the two shares in order, with a comma between them.",
+          "prompt": "Divide 63 in the ratio 5 to 2. Type the two shares in order, with and between them.",
           "why": {
             "RATIO-8.05/s1": "You added the ratio numbers: 5 + 2 = 7 parts.",
             "RATIO-8.05/s2": "5 + 2 = 7 parts, so one part is 63 ÷ 7 = 9.",
@@ -610,7 +610,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Share 285 in the ratio 5 : 4 : 6. Type the three shares in order, with a comma between them.",
+          "prompt": "Share 285 in the ratio 5 : 4 : 6. Type the three shares in order, with and between them.",
           "why": {
             "RATIO-8.05/s1": "You added the ratio numbers: 5 + 4 + 6 = 15 parts.",
             "RATIO-8.05/s2": "5 + 4 + 6 = 15 parts, so one part is 285 ÷ 15 = 19.",
@@ -1208,7 +1208,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Find the share of each person. Type the shares for A, B and C in order, with a comma between them. Leave out the units when you type.",
+          "prompt": "Find the share of each person. Type the shares for A, B and C in order, with and between them. Leave out the units when you type.",
           "marks": 3,
           "why": {
             "RATIO-8.05/s1": "You added the ratio numbers: 3 + 5 + 2 = 10 parts.",
