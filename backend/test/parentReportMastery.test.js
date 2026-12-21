@@ -321,6 +321,17 @@ test('getNodeParentReport returns the empty shape on a database error', async ()
       throw new Error('table does not exist');
     }
   });
-  assert.deepEqual(report, { hasData: false, practiceDays: 0, families: [], lessons: [], focus: null });
+  assert.deepEqual(report, { hasData: false, practiceDays: 0, roundsThisWeek: 0, families: [], lessons: [], focus: null });
 });
 
+
+test('roundsThisWeek counts each lesson round once, however many answers it has', () => {
+  const rows = [
+    { ...nodeRow('WHL-7.15', { session: 'r1', q: 'a', result: 'right', day: 0, hour: 1 }), round_number: 1 },
+    { ...nodeRow('WHL-7.15', { session: 'r1', q: 'b', result: 'right', day: 0, hour: 1 }), round_number: 1 },
+    { ...nodeRow('WHL-7.15', { session: 'r2', q: 'c', result: 'right', day: 0, hour: 2 }), round_number: 2 },
+    { ...nodeRow('WHL-7.15', { session: 'r3', q: 'd', result: 'right', day: 0, hour: 3 }), round_number: null }
+  ];
+  const report = buildNodeParentReport(rows, { now: now(1), weekStart });
+  assert.equal(report.roundsThisWeek, 2);
+});
