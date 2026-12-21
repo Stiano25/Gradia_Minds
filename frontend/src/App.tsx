@@ -84,9 +84,6 @@ const LearnerRecommendations = lazy(() =>
     default: m.LearnerRecommendations,
   }))
 )
-const LearnerCards = lazy(() =>
-  import('@/pages/learner/Cards').then((m) => ({ default: m.LearnerCards }))
-)
 const LearnerBadges = lazy(() =>
   import('@/pages/learner/Badges').then((m) => ({ default: m.LearnerBadges }))
 )
@@ -195,10 +192,10 @@ const ProtectedRoute = ({
   )
 }
 
-// Learners' badges are now cards: send them to the Cards tab. Parents keep the badges page as before.
-const BadgesOrCards = () => {
+// Learners no longer have a badges page: send them home. Parents keep the badges page as before.
+const BadgesOrHome = () => {
   const role = useAuthStore((s) => s.user?.role)
-  if (role === 'learner') return <Navigate to="/learner/cards" replace />
+  if (role === 'learner') return <Navigate to="/learner" replace />
   return <LearnerBadges />
 }
 
@@ -459,18 +456,10 @@ function App() {
           }
         />
         <Route
-          path="/learner/cards"
-          element={
-            <ProtectedRoute requiredRole="learner">
-              <LearnerCards />
-            </ProtectedRoute>
-          }
-        />
-        <Route
           path="/learner/badges"
           element={
             <ProtectedRoute allowedRoles={['learner', 'parent']}>
-              <BadgesOrCards />
+              <BadgesOrHome />
             </ProtectedRoute>
           }
         />

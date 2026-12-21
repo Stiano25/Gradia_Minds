@@ -15,12 +15,11 @@ import '@/styles/learner-home.css'
 
 /**
  * The learner frame (every /learner/* page): a dark ink stage with the child's picture and first name
- * at the top left, the card count at the top right, and a bottom bar with Home, Lessons and Cards.
+ * at the top left, the card count at the top right, and a bottom bar with Home and Lessons.
  * Pages that are not redesigned yet keep their white sheet (LearnerPage) sliding over the stage.
  */
 
 const isLessonsPath = (p: string) => p.startsWith('/learner/learn') || p.startsWith('/learner/lessons') || p.startsWith('/learner/player')
-const isCardsPath = (p: string) => p.startsWith('/learner/cards') || p.startsWith('/learner/badges')
 
 const I_HOME = (
   <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden>
@@ -34,13 +33,6 @@ const I_LESSONS = (
     <path d="M3.5 18h9" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
   </svg>
 )
-const I_CARDS = (
-  <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden>
-    <rect x="6.5" y="3.5" width="11" height="15" rx="2.5" stroke="currentColor" strokeWidth="1.8" />
-    <path d="M4 6.5v10a3 3 0 0 0 3 3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-  </svg>
-)
-
 export const LearnerFrame = ({ children }: { children: ReactNode }) => {
   const { user, logout, notMe, hasAccountSession } = useAuthStore()
   const { loaded, load } = useRewardsStore()
@@ -76,7 +68,7 @@ export const LearnerFrame = ({ children }: { children: ReactNode }) => {
     if (isGrade1to3(user?.grade)) prefetchEngine()
   }, [user?.grade, user?.id])
 
-  // The card count: lessons learned in the Grade 7-9 catalog (the home page and Cards tab refresh it).
+  // The card count: lessons learned in the Grade 7-9 catalog (the home page refreshes it).
   useEffect(() => {
     if (nodeGrade) useCatalogStore.getState().load().catch(() => {})
   }, [nodeGrade, user?.id])
@@ -131,13 +123,12 @@ export const LearnerFrame = ({ children }: { children: ReactNode }) => {
   const name = (user?.name ?? '').trim()
   const firstName = name.split(/\s+/)[0] || ''
   const count = nodeGrade ? countEarned(catalog) : null
-  const col = pathname === '/learner' ? 'narrow' : pathname.startsWith('/learner/cards') ? 'cards' : undefined
+  const col = pathname === '/learner' ? 'narrow' : undefined
 
   const home = pathname === '/learner'
   const nav = [
     { label: 'Home', to: '/learner', icon: I_HOME, on: home },
     { label: 'Lessons', to: nodeGrade ? '/learner/lessons' : '/learner/learn', icon: I_LESSONS, on: isLessonsPath(pathname) },
-    { label: 'Cards', to: '/learner/cards', icon: I_CARDS, on: isCardsPath(pathname) },
   ]
 
   return (
@@ -154,10 +145,10 @@ export const LearnerFrame = ({ children }: { children: ReactNode }) => {
             <span className="lh-name">{firstName || 'Learner'}</span>
           </div>
           {count !== null ? (
-            <Link to="/learner/cards" className="lh-cc" aria-label={`${count} ${count === 1 ? 'card' : 'cards'}`}>
+            <div className="lh-cc" role="img" aria-label={`${count} ${count === 1 ? 'card' : 'cards'}`}>
               <span className="lh-cc-ico" aria-hidden />
               <span>{count}</span>
-            </Link>
+            </div>
           ) : null}
         </div>
       </header>

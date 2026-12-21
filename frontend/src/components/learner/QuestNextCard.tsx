@@ -3,6 +3,8 @@ import { Link, useNavigate } from 'react-router-dom'
 import { LearnerCard } from '@/components/learner/cards/LearnerCard'
 import type { CardInfo } from '@/components/learner/cards/cardData'
 import type { HomeLesson, HomeView } from '@/components/learner/home/homeData'
+import { useAuthStore } from '@/store/useAuthStore'
+import { isGrade7to9 } from '@/lib/complexityBands'
 import { clearResume } from '@/pages/learner/player/resumeStore'
 
 export type { NextTaskPayload, NextTaskResponse, NextNodeTask } from '@/components/learner/home/homeData'
@@ -93,6 +95,7 @@ const fanStyle = (i: number, n: number): CSSProperties => {
 }
 
 const NoneBody = ({ cards, count }: { cards: CardInfo[]; count: number | null }) => {
+  const grade = useAuthStore((s) => s.user?.grade)
   const fan = cards.slice(-4)
   return (
     <>
@@ -108,8 +111,8 @@ const NoneBody = ({ cards, count }: { cards: CardInfo[]; count: number | null })
       ) : null}
       <Note tone="yellow">{count !== null && count > 0 ? `${count} ${count === 1 ? 'card' : 'cards'} so far. New lessons are on the way.` : 'New lessons are on the way.'}</Note>
       <div className="lh-act">
-        <Link to="/learner/cards" className="lh-go lh-go-fw">
-          <span>See your cards</span>
+        <Link to={isGrade7to9(grade) ? '/learner/lessons' : '/learner/learn'} className="lh-go lh-go-fw">
+          <span>See your lessons</span>
           <ArrowChip />
         </Link>
       </div>
