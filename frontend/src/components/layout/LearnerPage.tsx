@@ -12,15 +12,14 @@ type LearnerPageProps = {
 /**
  * The single page frame for every learner screen.
  *
- * It lives inside the learner frame (see LearnerFrame): a white content area with
- * rounded top corners that slides over the bottom edge of the green band. On the
- * home page (`home`) it is see-through and the cards overlap the band instead.
+ * It lives inside the learner frame (see LearnerFrame): the dark ink stage with light text.
+ * Panels inside a page may keep their own white background.
  */
 export const LearnerPage = ({ children, className = '', home = false }: LearnerPageProps) =>
   home ? (
     <div className={`lh-page lh-page-home text-ev-ink ${className}`.trim()}>{children}</div>
   ) : (
-    <div className="lh-page lh-page-sub text-ev-ink">
+    <div className="lh-page lh-page-sub">
       <div className={`w-full px-3 py-3 sm:px-6 sm:py-6 lg:px-10 print:p-0 ${className}`.trim()}>{children}</div>
     </div>
   )

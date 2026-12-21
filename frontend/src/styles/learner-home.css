@@ -48,9 +48,14 @@
 
 .lh-main { position: relative; z-index: 2; padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
 
-/* inner pages that are not redesigned yet keep their white sheet, sliding over the stage */
+/* inner pages sit straight on the dark stage: no white sheet, light text by default */
+.lh-main { color: #F3F2F7; }
 .lh-page { position: relative; }
-.lh-page-sub { z-index: 3; background: #fff; color: var(--ink); border-radius: 24px 24px 0 0; margin-top: 8px; padding-top: 18px; min-height: calc(100dvh - 70px); }
+.lh-page-sub { z-index: 3; background: transparent; color: #F3F2F7; margin-top: 8px; padding-top: 18px; min-height: calc(100dvh - 70px); }
+/* the lesson list headings and notes were written for white: light text on the stage (white lesson rows keep their own dark text) */
+.lh-page-sub .lp-sum, .lh-page-sub .lp-eyebrow, .lh-page-sub .lp-prog { color: var(--soft); }
+.lh-page-sub .lp-famh h2 { color: #fff; }
+.lh-page-sub .lp-bar { background: rgba(255, 255, 255, .16); }
 .lh-page-home { max-width: var(--col); margin: 0 auto; padding: 0 20px; }
 
 /* ---------- bottom bar: Home, Lessons, Cards ---------- */
@@ -147,7 +152,6 @@
   .lh-page-home { padding: 0 32px; }
   .lh-bar { left: 50%; right: auto; width: min(560px, 100%); transform: translateX(-50%); padding-left: 24px; padding-right: 24px;
     border: 1px solid rgba(255, 255, 255, .08); border-bottom: 0; border-radius: 20px 20px 0 0; }
-  .lh-page-sub { border-radius: 28px 28px 0 0; }
   .lc-large { width: 260px; }
   .lc-large.lc-ghost { height: 340px; }
   .lh-skel-pic { height: 200px; }
