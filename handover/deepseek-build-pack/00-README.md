@@ -30,6 +30,9 @@ Already decided, so not asked: parent login is email and password; child sets ow
 | `08-step-final-sweep.md` | render every screen at four widths and report |
 | `99-review-checklist.md` | what Stiano and Claude check on Thursday |
 
+## Easiest way
+Attach `00-MASTER-PROMPT.md` and it runs every step below in order and saves a report after each.
+
 ## Order to run
 1. Set up once (below).
 2. Step 03, then 04, then 05 (onboarding needs the new player), then 06, then 07, then 08. One step per DeepSeek session; do not start the next before the report of the previous one is saved.
