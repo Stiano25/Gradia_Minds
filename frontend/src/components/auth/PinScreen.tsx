@@ -15,13 +15,13 @@ interface PinScreenProps {
   onBack?: () => void
   /** Optional thin progress bar (0 to 1) for multi-step flows. */
   progress?: number
-  /** Dark stage look (child first login). */
+  /** Dark stage look. On by default for every PIN screen. */
   dark?: boolean
   children: ReactNode
 }
 
 /** Full-page chrome for every PIN screen: back, avatar, heading, then the dots and keypad. */
-export const PinScreen = ({ title, lead, avatarId, name, showInitial, backLabel = 'Back', onBack, progress, dark, children }: PinScreenProps) => (
+export const PinScreen = ({ title, lead, avatarId, name, showInitial, backLabel = 'Back', onBack, progress, dark = true, children }: PinScreenProps) => (
   <div className={`lg-root${dark ? ' lg-dark' : ''}`}>
     <main className="lg-ph">
       {typeof progress === 'number' && (

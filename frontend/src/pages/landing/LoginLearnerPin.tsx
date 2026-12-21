@@ -37,6 +37,7 @@ export const LoginLearnerPin = () => {
 
   return (
     <AuthFrame
+      forceDark
       title={`Hi ${displayName}`}
       back={{ label: `Not ${displayName}?`, onClick: () => navigate('/login/learner') }}
       side={{

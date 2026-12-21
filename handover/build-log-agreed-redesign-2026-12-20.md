@@ -114,3 +114,10 @@ Risks and open points
 
 ## Branch
 Work is on `feat/agreed-app-redesign` (renamed from the platform-assigned working branch name per the no-"claude"-in-branch-names rule). Open the PR from this branch.
+
+## PIN screens all dark (2026-12-21)
+- `PinScreen` and `PinCreate` now default `dark` to true, so ProfilePicker (learner, parent, admin, create parent PIN, add-child check) is on the dark stage.
+- `AuthFrame` has a new `forceDark` prop (ignores system theme). Passed from `LoginLearnerPin`, `LoginLearnerId` and both frames in `LearnerWizard` (PIN step and all steps).
+- `styles/login-flow.css`: the dark variables and keypad, dots, message, ghost, field and progress rules now also apply to `.gs-stage` (ParentSettings keypads, which had no PIN colours at all) and `.st-sheet.lg-root` (shared-phone "Type your PIN" sheet).
+- Still light by design (not PIN screens): `LgPhone` (unused), SharedPhoneGuard Done button/idle overlay, Login, Signup and LoginParent (follow system theme).
+- Build passes. Not checked in a browser.

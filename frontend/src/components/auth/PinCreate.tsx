@@ -16,7 +16,7 @@ interface PinCreateProps {
   onDone?: () => void
   /** For multi-step flows: progress to show while the first / second PIN entry is on screen. */
   progress?: [number, number]
-  /** Dark stage look. */
+  /** Dark stage look. On by default. */
   dark?: boolean
 }
 
@@ -32,7 +32,7 @@ export const PinCreate = ({
   onSave,
   onDone,
   progress,
-  dark,
+  dark = true,
 }: PinCreateProps) => {
   const [step, setStep] = useState<1 | 2>(1)
   const first = useRef('')

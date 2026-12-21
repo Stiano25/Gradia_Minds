@@ -22,12 +22,15 @@ export interface AuthFrameProps {
   className?: string
   /** Replaces the default heading block (used by the PIN screen). */
   heading?: ReactNode
+  /** Always use the dark stage (PIN screens), whatever the system theme. */
+  forceDark?: boolean
   children: ReactNode
 }
 
 /** One shared frame: brand panel + form column on laptops, a single centred column on phones and tablets. */
-export function AuthFrame({ title, lead, side, back, overlay, className, heading, children }: AuthFrameProps) {
-  const dark = useDark()
+export function AuthFrame({ title, lead, side, back, overlay, className, heading, forceDark, children }: AuthFrameProps) {
+  const systemDark = useDark()
+  const dark = forceDark || systemDark
   return (
     <div className={`gm-auth${dark ? ' dark' : ''}${overlay ? ' ax-overlay' : ''}${className ? ` ${className}` : ''}`}>
       <aside className="ax-side" aria-hidden={false}>

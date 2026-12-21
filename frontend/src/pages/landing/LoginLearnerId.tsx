@@ -50,6 +50,7 @@ export const LoginLearnerId = () => {
 
   return (
     <AuthFrame
+      forceDark
       title="Your Gradia ID"
       lead="Your parent chose it when they added you."
       back={{ label: 'Back', onClick: () => navigate('/login') }}
