@@ -1,0 +1,11 @@
+const { chromium } = require('playwright')
+;(async () => {
+  const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }); const p = await ctx.newPage()
+  await p.addInitScript(() => { sessionStorage.setItem('user', JSON.stringify({ id: 'u1', name: 'A', role: 'learner' })); sessionStorage.setItem('profileToken', 'x'); sessionStorage.setItem('token', 'x') })
+  await p.route('**/api/**', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ access: { allowed: true }, data: [], success: true }) }))
+  await p.goto('http://localhost:5199/learner/player/RATIO-8.01', { waitUntil: 'networkidle' })
+  await p.getByRole('button', { name: 'Start' }).click(); await p.waitForTimeout(500)
+  await p.getByRole('button', { name: 'Next' }).click(); await p.waitForTimeout(800)
+  console.log(await p.evaluate(() => { const e = document.querySelector('.tl-stage .tl-eq'); const s = document.querySelector('.tl-stage'); const cs = getComputedStyle(e); return JSON.stringify({ cw: e.clientWidth, sw: e.scrollWidth, fs: cs.fontSize, stage: s.clientWidth, disp: cs.display, w: cs.width, par: e.parentElement.className, ow: cs.overflow, jc: cs.justifyContent, fam: cs.fontFamily }) }))
+  await b.close()
+})()
