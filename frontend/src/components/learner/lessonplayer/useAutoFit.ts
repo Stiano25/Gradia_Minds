@@ -25,7 +25,7 @@ export function useAutoFit(rootRef: RefObject<HTMLDivElement | null>, topRef: Re
     }
     // Question text stays full size unless the screen would not fit. 20px at the smallest zoom is still 16px on screen.
     const PROMPT_MIN = 20
-    const overflows = () => root.scrollHeight > root.clientHeight + 1
+    const overflows = () => root.scrollHeight > root.clientHeight
     const fit = () => {
       const prompts = [...top.querySelectorAll<HTMLElement>('.tl-prompt')]
       prompts.forEach((el) => el.style.removeProperty('font-size'))
