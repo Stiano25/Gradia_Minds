@@ -73,6 +73,10 @@
       ]
     },
     {
+      "steps": [
+        "s1",
+        "s2"
+      ],
       "instruction": "Find the place. Press the buttons.",
       "reveal": [
         {
@@ -101,6 +105,9 @@
       ]
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Check. Which digit decides?",
       "check": {
         "question": "Which digit decides whether to round up or down?",
@@ -122,6 +129,9 @@
       }
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "5 or more rounds up.",
       "check": {
         "question": "The next digit is 5. What do you do?",
@@ -143,6 +153,10 @@
       }
     },
     {
+      "steps": [
+        "s3",
+        "s4"
+      ],
       "instruction": "Finish the rounding. Press the buttons.",
       "reveal": [
         {
@@ -203,6 +217,9 @@
       }
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "The rule can also round down.",
       "check": {
         "question": "Round 7,349 to the nearest hundred. The next digit is 4. What do you do?",
@@ -224,6 +241,9 @@
       }
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "A carry when a 9 rounds up. Press the buttons.",
       "big": [
         [

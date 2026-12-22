@@ -7,14 +7,14 @@
    ]
   },
   {
-   "instruction": "Find the place. Press the buttons.",
+   "steps": ["s1", "s2"], "instruction": "Find the place. Press the buttons.",
    "reveal": [
     { "button": "Underline the hundreds", "rows": [ [ { "t": "4,350 → the 3" } ] ] },
     { "button": "Look to the right", "rows": [ [ { "t": "the 5" } ] ], "lines": [ "The digit to the right decides." ] }
    ]
   },
   {
-   "instruction": "Check. Which digit decides?",
+   "steps": ["s2"], "instruction": "Check. Which digit decides?",
    "check": {
     "question": "Which digit decides whether to round up or down?",
     "choices": [
@@ -25,7 +25,7 @@
    }
   },
   {
-   "instruction": "5 or more rounds up.",
+   "steps": ["s3"], "instruction": "5 or more rounds up.",
    "check": {
     "question": "The next digit is 5. What do you do?",
     "choices": [
@@ -36,7 +36,7 @@
    }
   },
   {
-   "instruction": "Finish the rounding. Press the buttons.",
+   "steps": ["s3", "s4"], "instruction": "Finish the rounding. Press the buttons.",
    "reveal": [
     { "button": "Add 1 to the 3", "rows": [ [ { "t": "3 goes up to 4" } ] ] },
     { "button": "Zeros after", "rows": [ [ { "t": "4,400" } ] ] }
@@ -61,7 +61,7 @@
    }
   },
   {
-   "instruction": "The rule can also round down.",
+   "steps": ["s3"], "instruction": "The rule can also round down.",
    "check": {
     "question": "Round 7,349 to the nearest hundred. The next digit is 4. What do you do?",
     "choices": [
@@ -72,7 +72,7 @@
    }
   },
   {
-   "instruction": "A carry when a 9 rounds up. Press the buttons.",
+   "steps": ["s3"], "instruction": "A carry when a 9 rounds up. Press the buttons.",
    "big": [
     [ { "t": "Round 36,950 to the nearest hundred." } ]
    ],

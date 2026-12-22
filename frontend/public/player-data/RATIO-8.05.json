@@ -142,6 +142,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Picture the pot cut into equal parts. Press the button.",
       "reveal": [
         {
@@ -160,6 +163,9 @@
       ]
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "How many equal parts are there altogether?",
@@ -181,6 +187,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Now share the money over the parts.",
       "check": {
         "question": "500 shillings is shared into 5 equal parts. How much is one part?",
@@ -202,6 +211,10 @@
       }
     },
     {
+      "steps": [
+        "s3",
+        "s4"
+      ],
       "instruction": "Now give each person their parts. Press the buttons.",
       "reveal": [
         {
@@ -293,6 +306,9 @@
       ]
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Share 360 m² in the ratio 1 : 2 : 3.",
       "check": {
         "question": "How many equal parts are there?",
