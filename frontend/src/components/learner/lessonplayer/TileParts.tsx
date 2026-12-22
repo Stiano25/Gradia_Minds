@@ -79,6 +79,8 @@ function EqRow({ className, children }: { className: string; children: ReactNode
     const el = ref.current
     if (!el) return
     const fit = () => {
+      // Reduced motion gives everything a near-zero transition, which would leave the widths one step stale here.
+      el.style.transition = 'none'
       el.style.fontSize = ''
       el.style.justifyContent = 'flex-start'
       const full = parseFloat(getComputedStyle(el).fontSize)

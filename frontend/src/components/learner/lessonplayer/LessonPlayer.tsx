@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useAutoFit } from './useAutoFit'
+import { useKeyboard } from './useKeyboard'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { createPortal } from 'react-dom'
 import { CircleAlert, CircleHelp, ListOrdered, Pencil, PenLine, Play, Star, X } from 'lucide-react'
@@ -168,7 +169,7 @@ const answerForms = (q: { answer: string | null; accepted?: string[]; distractor
   [q.answer ?? '', ...(q.accepted ?? []), ...(q.distractors ?? []).map((d) => d.value)]
 
 /** "Let's fix it": the lesson steps one at a time in handwriting, the slipped step highlighted, the answer only on the last screen. */
-function FixWalk({ fix }: { fix: Fix }) {
+function FixWalk({ fix, lessonSteps }: { fix: Fix; lessonSteps: PlayerStep[] }) {
   const total = fix.steps.length
   const shown = Math.min(fix.idx, total)
   const done = fix.idx > total
@@ -190,7 +191,7 @@ function FixWalk({ fix }: { fix: Fix }) {
               <div className="flex flex-wrap items-center gap-2">
                 <span className="tl-step-pill">
                   <ListOrdered size={18} strokeWidth={2.6} aria-hidden />
-                  Step {i + 1}
+                  Step {Math.max(lessonSteps.findIndex((x) => x.id === st.id), -1) + 1 || i + 1}
                 </span>
                 <p className="tl-note min-w-0" style={{ textAlign: 'left', transform: 'none' }}>
                   <MathText text={st.label} />
@@ -399,13 +400,17 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
     return () => ro.disconnect()
   }, [dockEl])
   useAutoFit(rootRef, topRef)
+  const askLeave = p.phase === 'intro' || p.phase === 'summary' || leaving ? null : () => setLeaving(true)
+  useKeyboard(rootRef, askLeave)
   useEffect(() => {
     topRef.current?.scrollIntoView?.({ block: 'start' })
   }, [p.phase, p.round?.idx])
 
   const prereqEntry = (id: string | null) => (id ? index.find((e) => e.nodeId === id) : undefined)
   const failedSteps = p.round?.failedSteps ?? []
-  const showSteps = p.phase !== 'intro' && p.phase !== 'iDo'
+  // A walk through worked steps numbers its own steps, so the lesson's step line above it would disagree.
+  const walk = p.weFix ?? (p.phase === 'round' && p.round?.status === 'revealed' ? p.fix : null)
+  const showSteps = p.phase !== 'intro' && p.phase !== 'iDo' && !walk?.steps[0]?.id.startsWith('w')
 
   const weItem = p.phase === 'practice' ? p.practice?.[p.practiceIdx] : node.weDo[p.weIdx]
   const weTotal = p.phase === 'practice' ? (p.practice?.length ?? 0) : node.weDo.length
@@ -505,7 +510,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
       ref={rootRef}
       className="tl-root tl-dark fixed inset-0 z-[110] overflow-y-auto"
     >
-    <div ref={topRef} className={`tl-col mx-auto flex min-h-full w-full flex-col font-sans ${p.phase === 'summary' ? 'max-w-xl px-4 pt-3 md:pb-10' : 'max-w-[480px]'}`}>
+    <div ref={topRef} className={`tl-col mx-auto flex min-h-full w-full flex-col font-sans ${p.phase === 'summary' ? 'max-w-xl px-4 pt-3 md:pb-10' : `tl-play max-w-[480px]${p.phase === 'intro' ? ' tl-at-intro' : ''}`}`}>
     {strip && <PlayerStrip kind={strip} flush={intro} />}
     <div className="tl-main flex flex-1 flex-col">
       <header className="tl-hdr">
@@ -723,7 +728,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
           ) : (
             <>
               {p.weFix ? (
-                <FixWalk fix={p.weFix} />
+                <FixWalk fix={p.weFix} lessonSteps={node.steps} />
               ) : (
               <AnswerInput
                 saving={savingAnswer}
@@ -770,7 +775,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
         <section>
           <QuestionPaper icon={CircleHelp} tagText={`Question ${p.round.idx + 1} of ${p.roundSize}`} prompt={composePrompt(curQ, p.round.given)} />
           {fixing ? (
-            <FixWalk fix={p.fix as Fix} />
+            <FixWalk fix={p.fix as Fix} lessonSteps={node.steps} />
           ) : (
             <AnswerInput
               saving={savingAnswer}

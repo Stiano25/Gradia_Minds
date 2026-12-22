@@ -42,13 +42,13 @@ const isIdx = (p: ScreenPart) => p.role === 'index' || p.t.startsWith('^')
 
 /** The handwritten rule: green Caveat with an underline that draws itself. */
 export function Rule({ text }: { text: string }) {
-  const lines = text.split('\n')
+  // A break in the middle of a sentence (the next line carries on in lower case) is rejoined; each sentence starts its own line.
+  const lines = text.replace(/(?<=[a-z,])\n(?=[a-z])/g, ' ').split(/\n|(?<=\w{2}\.) (?=[A-Z])/)
   return (
     <div className="tl-rule">
       <span className="txt">
         {lines.map((l, i) => (
-          <span key={i}>
-            {i > 0 && <br />}
+          <span key={i} className="ln">
             <Hand text={pp(l)} />
           </span>
         ))}
@@ -59,6 +59,10 @@ export function Rule({ text }: { text: string }) {
     </div>
   )
 }
+
+/** Keeps a sum such as 12 − 6 : 18 − 6 on one line: it may only break before the equals sign. */
+const keepSums = (t: string) =>
+  t.replace(/(?<=\d) (?=[−+×÷:] \d)/g, '\u00a0').replace(/(?<=\d[ \u00a0][−+×÷:]|=) (?=\d)/g, '\u00a0')
 
 let seq = 0
 let visits = 0
@@ -252,7 +256,7 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
           ;(r.highlight ?? r.targets).forEach((t) => { n[t] = hlTone })
           return n
         })
-        addNote({ text: r.text, targets: r.targets, side: r.side ?? 'above', tone: r.tone, tilt: r.tilt ?? -3, dist: 44 })
+        addNote({ text: r.text, targets: r.targets, side: r.side ?? 'above', tone: r.tone, tilt: r.tilt ?? -3, dist: 32 })
         await wait(k === recap.length - 1 ? 900 : 1700)
       }
       if (live) setStageDone(true)
@@ -349,7 +353,7 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
           </button>
         </div>
       )}
-      <div ref={stageRef} className={`tl-stage ${reread ? 'tl-blur' : ''} ${screen.check && !screen.notes?.length && !screen.tap && !screen.build && !screen.join && !screen.counters ? 'tl-stage-plain' : ''}`}>
+      <div ref={stageRef} className={`tl-stage ${reread ? 'tl-blur' : ''} ${screen.check && ruleShown && screen.rule ? 'tl-has-rule' : ''} ${screen.mistake && checkOk ? 'tl-has-mistake' : ''} ${screen.check && !screen.notes?.length && !screen.tap && !screen.build && !screen.join && !screen.counters ? 'tl-stage-plain' : ''}`}>
         <span className="tl-stage-tag" data-avoid>{screen.check ? 'Quick check' : `I do · ${pos} of ${total}`}</span>
         {!lookLines &&
           screen.lines?.map((l, i) => (
@@ -389,7 +393,7 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
         {showCheck && screen.check?.question && (
           <div ref={checkRef} style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
             <div className="tl-qrow">
-              <p className="tl-eq xs tl-qbig" style={{ textAlign: 'center', whiteSpace: 'normal', flexWrap: 'wrap' }}><Fx text={pp(screen.check.question)} /></p>
+              <p className="tl-eq xs tl-qbig" style={{ textAlign: 'center', whiteSpace: 'normal', flexWrap: 'wrap' }}><Fx text={keepSums(pp(screen.check.question))} /></p>
               <HearButton text={screen.check.question} onUse={() => log({ hear: (rec.current?.row.hear ?? 0) + 1 })} label="Hear the question" />
             </div>
           </div>
@@ -400,7 +404,7 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
         {screen.mistake && (!screen.check || checkOk) && (
           <div className="tl-mistake">
             <div className="tl-label">A common mistake</div>
-            <div className="wrongtxt"><MathText text={screen.mistake.wrong} /></div>
+            <div className="wrongtxt"><MathText text={keepSums(screen.mistake.wrong)} /></div>
             <div className="why"><MathText text={screen.mistake.note} /></div>
           </div>
         )}

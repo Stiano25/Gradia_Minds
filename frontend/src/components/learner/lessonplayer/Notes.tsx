@@ -193,8 +193,10 @@ function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec): Placed 
     const arrows: Arrow[] = rs.map((r, k) => {
       const spread = rs.length > 2 ? 0 : rs.length > 1 ? (k / (rs.length - 1) - 0.5) * Math.min(w * 0.7, (U.r - U.l) * 0.8) : 0
       let sx: number, sy: number, ex: number, ey: number
-      if (side === 'above') { sx = px + w / 2 + spread; sy = py + h - 2; ex = r.cx; ey = r.t - gap }
-      else if (side === 'below') { sx = px + w / 2 + spread; sy = py + 4; ex = r.cx; ey = r.b + gap }
+      // One target: the arrow leaves the note just beside the target, so it runs down (or up) to it and not back across the words.
+      const from = rs.length > 1 ? px + w / 2 + spread : Math.max(px + 12, Math.min(px + w - 12, r.cx + (px + w / 2 > r.cx ? 16 : -16)))
+      if (side === 'above') { sx = from; sy = py + h + 1; ex = r.cx; ey = r.t - gap }
+      else if (side === 'below') { sx = from; sy = py + 1; ex = r.cx; ey = r.b + gap }
       else if (side === 'right') { sx = px - 2; sy = py + h * 0.65; ex = r.r + gap; ey = r.t + (r.b - r.t) * 0.3 }
       else { sx = px + w + 2; sy = py + h * 0.65; ex = r.l - gap; ey = r.t + (r.b - r.t) * 0.3 }
       const dx = ex - sx, dy = ey - sy, len = Math.hypot(dx, dy) || 1
