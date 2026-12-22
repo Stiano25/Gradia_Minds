@@ -124,7 +124,22 @@ const MainButton = ({ children, onClick, disabled }: { children: string; onClick
   </button>
 )
 
+/** Wide landscape screens: decks on the left, the chosen deck open on the right. Same query in lesson-decks.css and the frame. */
+const WIDE = '(min-width: 900px) and (min-height: 500px) and (orientation: landscape)'
+
+const useWide = () => {
+  const [wide, setWide] = useState(() => window.matchMedia(WIDE).matches)
+  useEffect(() => {
+    const query = window.matchMedia(WIDE)
+    const update = () => setWide(query.matches)
+    query.addEventListener('change', update)
+    return () => query.removeEventListener('change', update)
+  }, [])
+  return wide
+}
+
 export const LessonCatalog = () => {
+  const wide = useWide()
   const user = useAuthStore((state) => state.user)
   const navigate = useNavigate()
   const location = useLocation()
@@ -197,7 +212,10 @@ export const LessonCatalog = () => {
   const landKey = landed?.justLearned
     ? groups.find((group) => group.lessons.some((lesson) => lesson.id === String(landed.justLearned)))?.key
     : null
-  const openGroup = openKey ? groups.find((group) => group.key === openKey) || null : null
+  // On wide screens a deck is always open: the chosen one, else the highlighted one, else the first.
+  const openGroup = groups.find((group) => group.key === openKey)
+    || (wide ? groups.find((group) => group.key === highlightKey) || groups[0] : null)
+    || null
 
   useEffect(() => {
     if (location.state) navigate(location.pathname, { replace: true, state: null })
@@ -236,6 +254,33 @@ export const LessonCatalog = () => {
     setFreshId(null)
   }
 
+  // Keyboard on the open deck: 1-4 picks a lesson, Enter is the green button, Esc goes back to the decks.
+  useEffect(() => {
+    if (!openGroup || pendingLesson) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return
+      const modal = document.querySelector('[aria-modal="true"]')
+      if (modal && !modal.classList.contains('lp-sheet')) return
+      const deck = document.getElementById('deck-title')?.parentElement
+      if (!deck) return
+      const rows = [...deck.querySelectorAll<HTMLButtonElement>('.ld-row')]
+      const at = document.activeElement as HTMLElement | null
+      if (/^[1-4]$/.test(e.key)) {
+        const row = rows[Number(e.key) - 1]
+        if (!row) return
+        row.click()
+        row.focus()
+      } else if (e.key === 'Enter' && (at === document.body || at?.matches('.ld-row.on'))) {
+        e.preventDefault()
+        deck.querySelector<HTMLButtonElement>('.ld-main')?.click()
+      } else if (e.key === 'Escape' && wide && deck.contains(at)) {
+        document.querySelector<HTMLButtonElement>(`.ld-deck[data-key="${openGroup.key}"]`)?.focus()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [openGroup, pendingLesson, wide])
+
   const openLesson = async (lesson: CatalogLesson, decision: 'open' | 'start_anyway' | 'do_first', destinationId?: string) => {
     try {
       setBusy(true)
@@ -256,7 +301,7 @@ export const LessonCatalog = () => {
         })
       }
       setPendingLesson(null)
-      setOpenKey(null)
+      if (!wide) setOpenKey(null)
       const target = destinationId || lesson.id
       navigate(isGrade7to9 ? `/learner/player/${encodeURIComponent(target)}` : `/learner/lessons/${encodeURIComponent(target)}`)
     } catch (openError) {
@@ -317,7 +362,8 @@ export const LessonCatalog = () => {
   }
 
   return (
-    <div className="lp ld">
+    <div className={`lp ld${wide && openGroup ? ' ld-split' : ''}`}>
+      <div className="ld-list">
       <h1 className="ld-h">Lessons</h1>
       <section aria-label="Choose grade" className="ld-pills">
         {grades.map((item) => (
@@ -350,7 +396,20 @@ export const LessonCatalog = () => {
           const learnedCount = familyLessons.filter((lesson) => lesson.learned).length
           const next = nextLesson(familyLessons)
           return (
-            <button key={key} type="button" className="ld-deck" onClick={() => { setOpenKey(key); setPickedId(next.id); setFreshId(null) }}>
+            <button
+              key={key}
+              type="button"
+              className="ld-deck"
+              data-key={key}
+              aria-current={wide && key === openGroup?.key ? 'true' : undefined}
+              onClick={(e) => {
+                setOpenKey(key)
+                setPickedId(next.id)
+                setFreshId(null)
+                // opened from the keyboard: go to its lessons
+                if (wide && e.detail === 0) requestAnimationFrame(() => document.querySelector<HTMLButtonElement>('.ld-panel .ld-row.on')?.focus())
+              }}
+            >
               <span className="ld-stack">
                 {Array.from({ length: Math.min(3, familyLessons.length - 1) }, (_, j) => (
                   <i key={j} className={`ld-under u${j}`} aria-hidden />
@@ -372,8 +431,9 @@ export const LessonCatalog = () => {
           )
         })}
       </div>
+      </div>
 
-      {openGroup && !pendingLesson && (() => {
+      {openGroup && (wide || !pendingLesson) && (() => {
         const familyLessons = openGroup.lessons
         const family = familyLessons[0]
         const learnedCount = familyLessons.filter((lesson) => lesson.learned).length
@@ -383,8 +443,8 @@ export const LessonCatalog = () => {
         const nextUp = familyLessons.slice(familyLessons.findIndex((lesson) => lesson.id === freshId) + 1).find((lesson) => !lesson.learned)
           || familyLessons.find((lesson) => !lesson.learned)
         const picked = familyLessons.find((lesson) => lesson.id === pickedId) || nextLesson(familyLessons)
-        return (
-          <Sheet dark labelledBy="deck-title" onClose={closeDeck}>
+        const body = (
+          <>
             <h2 id="deck-title" className="ld-sh">{family.familyName}</h2>
             <p className="ld-ss">{learnedCount} of {familyLessons.length} learned{familyLearned ? ' · deck complete' : ''}</p>
             <ol className="ld-rows">
@@ -393,7 +453,7 @@ export const LessonCatalog = () => {
                 const status = lesson.learned ? 'Learned' : lesson.inProgress ? 'Continue' : null
                 return (
                   <li key={lesson.id} ref={lesson.id === freshId ? showRow : undefined}>
-                    <button type="button" className={`ld-row${on ? ' on' : ''}${lesson.learned || lesson.inProgress ? ' got' : ''}${lesson.id === freshId ? ' new' : ''}`} aria-pressed={on} onClick={() => setPickedId(lesson.id)}>
+                    <button type="button" className={`ld-row${on ? ' on' : ''}${lesson.learned || lesson.inProgress ? ' got' : ''}${lesson.id === freshId ? ' new' : ''}`} aria-pressed={on} onClick={() => { setOpenKey(openGroup.key); setPickedId(lesson.id) }}>
                       <span className={`ld-thumb${on ? ' ring' : ''}`}>
                         <Thumb familyId={lesson.familyId} state={lesson.learned ? 'earned' : lesson.inProgress ? 'ink' : 'sketch'} />
                       </span>
@@ -419,7 +479,12 @@ export const LessonCatalog = () => {
                 {fresh && picked.id === nextUp?.id ? 'Start the next lesson' : `Start ${picked.title}`}
               </MainButton>
             )}
-          </Sheet>
+          </>
+        )
+        return wide ? (
+          <section className="ld-panel" aria-labelledby="deck-title">{body}</section>
+        ) : (
+          <Sheet dark labelledBy="deck-title" onClose={closeDeck}>{body}</Sheet>
         )
       })()}
 
