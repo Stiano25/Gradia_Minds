@@ -5,6 +5,8 @@ import { api, type FamilyAccessSummary, type PaymentPlan, type SubscriptionStatu
 import { useAuthStore } from '@/store/useAuthStore'
 import { BackLink, Dock, Stage } from './home/parentParts'
 import '@/styles/parent-settings.css'
+import { GhostButton } from '@/components/ui/MainButton'
+import { MainButton } from '@/components/ui/MainButton'
 
 type PaymentState = 'selecting' | 'waiting' | 'success' | 'failed'
 
@@ -201,7 +203,7 @@ export const Plans = () => {
         </div>
         <div className="ph-dock">
           <div className="ph-dock-in">
-            <button type="button" onClick={retryPayment} className="ph-ghost">Back to plan selection</button>
+            <GhostButton onClick={retryPayment} className="ph-ghost">Back to plan selection</GhostButton>
           </div>
         </div>
       </Stage>
@@ -216,7 +218,7 @@ export const Plans = () => {
           <h1 className="ph-h">{failure === 'cancelled' ? 'Payment cancelled' : failure === 'timeout' ? 'Payment timed out' : 'Payment not completed'}</h1>
           <p className={`pl-msg ${failure === 'failed' ? 'pl-err' : 'pl-warn'}`}>{pollMessage}</p>
         </div>
-        <Dock label="Try again" onClick={retryPayment} />
+        <Dock label="Try again" onClick={retryPayment} arrow={false} />
       </Stage>
     )
   }
@@ -401,8 +403,9 @@ export const Plans = () => {
                 ? 'Your family already has an active subscription.'
                 : 'Try Gradia for a day. You can use it once. It is separate from pilot access.'}
           </p>
-          <button
-            type="button"
+          <MainButton
+            tone="outline"
+            arrow={false}
             onClick={() => void activateTrial()}
             disabled={activatingTrial || Boolean(access?.hasUsedTrial) || Boolean(access?.allowed && !access?.isPilot)}
           >
@@ -413,7 +416,7 @@ export const Plans = () => {
                 : activatingTrial
                   ? 'Activating…'
                   : 'Activate free trial'}
-          </button>
+          </MainButton>
         </section>
       </div>
     </Stage>

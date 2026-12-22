@@ -1,7 +1,7 @@
 import { useEffect, useRef, type FormEvent, type ReactNode } from 'react'
-import { ArrowRight, ChevronLeft } from 'lucide-react'
 import { Logo } from '@/components/brand/Logo'
 import './onboarding.css'
+import { BackButton, GhostButton, MainButton } from '@/components/ui/MainButton'
 
 interface Props {
   /** 0 to 1; leave out to hide the bar. */
@@ -45,9 +45,7 @@ export function OnbFrame({ progress, onBack, onSubmit, pic, picAfter, button, di
     <div className="ob">
       <header className="ob-top">
         {onBack ? (
-          <button type="button" className="ob-back" onClick={onBack} aria-label="Back">
-            <ChevronLeft size={28} aria-hidden />
-          </button>
+          <BackButton className="ob-back" onClick={onBack} />
         ) : (
           <span />
         )}
@@ -63,18 +61,13 @@ export function OnbFrame({ progress, onBack, onSubmit, pic, picAfter, button, di
           <div className="ob-q">{children}</div>
           {picAfter && picture}
           <div className="ob-foot">
-            <button type="submit" className={`ob-btn${disabled ? ' off' : ''}`} disabled={disabled}>
-              <span>{button}</span>
-              {!disabled && (
-                <i aria-hidden="true">
-                  <ArrowRight size={20} strokeWidth={2.6} />
-                </i>
-              )}
-            </button>
+            <MainButton type="submit" className="ob-btn" disabled={disabled}>
+              {button}
+            </MainButton>
             {ghost && (
-              <button type="button" className="ob-ghost" onClick={ghost.onClick}>
+              <GhostButton className="ob-ghost" onClick={ghost.onClick}>
                 {ghost.label}
-              </button>
+              </GhostButton>
             )}
           </div>
         </form>
