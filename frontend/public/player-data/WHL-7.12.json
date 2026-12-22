@@ -165,7 +165,7 @@
       "check": {
         "choices": [
           {
-            "t": "17 is the test for 3 and 9",
+            "t": "The digit sum is the test for 3 and 9",
             "ok": true,
             "why": "Yes. For 11 the digits take turns."
           },
@@ -301,7 +301,7 @@
       "check": {
         "choices": [
           {
-            "t": "no: 12 is not 0 or 22",
+            "t": "no: 12 is not 0, 11 or 22",
             "ok": true,
             "why": "Yes. Only 0 or multiples of 11 pass."
           },

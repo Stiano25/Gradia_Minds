@@ -123,11 +123,11 @@
     {
       "instruction": "@point [[Think]]: when is every quantity direct?",
       "check": {
-        "question": "Which job has MORE of both quantities and gets more of the answer?",
+        "question": "Which answer goes up when each of its numbers goes up?",
         "choices": [
-          { "t": "80 chairs: 4 workers in 5 days to 6 workers in 10 days", "ok": true, "why": "More workers and more days both push the chairs up. Both direct." },
-          { "t": "120 boxes: 6 workers in 4 days to 9 workers packing 360 boxes", "why": "More workers shorten the days. That quantity is indirect." },
-          { "t": "A tank: 8 taps to 12 taps", "why": "More taps shorten the time. That quantity is indirect." }
+          { "t": "Chairs made: workers 4 to 6, days 5 to 10", "ok": true, "why": "More workers and more days both push the chairs up. Both direct." },
+          { "t": "Days needed: workers 6 to 9, boxes 120 to 360", "why": "More workers shorten the days. That quantity is indirect." },
+          { "t": "Hours to fill a tank: taps 8 to 12", "why": "More taps shorten the time. That quantity is indirect." }
         ]
       }
     },

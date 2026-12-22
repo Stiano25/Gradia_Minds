@@ -90,11 +90,7 @@
       ],
       "tap": {
         "role": "amt",
-        "done": "Equal bracelets, none left: this is a GCD story.",
-        "notes": [
-          "equal groups: GCD"
-        ],
-        "say": "Equal groups and no leftovers means GCD.",
+        "done": "Equal bracelets, none left.",
         "wrong": "Tap 72 and 108."
       }
     },
@@ -377,7 +373,24 @@
       }
     },
     {
-      "instruction": "Careful. Mary 40 s a lap, Ali 50 s. How many laps?",
+      "instruction": "Next meeting at the start: how many laps has Mary run?",
+      "big": [
+        [
+          {
+            "t": "They start together."
+          }
+        ],
+        [
+          {
+            "t": "Mary: 40 s a lap"
+          }
+        ],
+        [
+          {
+            "t": "Ali: 50 s a lap"
+          }
+        ]
+      ],
       "check": {
         "choices": [
           {

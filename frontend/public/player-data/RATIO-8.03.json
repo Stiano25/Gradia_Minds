@@ -457,23 +457,23 @@
       "instruction": "Quick check.",
       "check": {
         "question": "What is the order of 3 : 4, 5 : 6 and 4 : 7, smallest first?",
-        "say": "4, 7, 3, 4, 5, 6 is smallest first.",
+        "say": "Smallest first: 4 : 7, 3 : 4, 5 : 6.",
         "choices": [
           {
-            "t": "4, 7, 3, 4, 5, 6",
+            "t": "4 : 7, 3 : 4, 5 : 6",
             "ok": true,
             "why": "4/7 = 48/84, 3/4 = 63/84, 5/6 = 70/84."
           },
           {
-            "t": "3, 4, 5, 6, 4, 7",
+            "t": "3 : 4, 5 : 6, 4 : 7",
             "why": "That lists by the first number, not by size."
           },
           {
-            "t": "3, 4, 4, 7, 5, 6",
+            "t": "3 : 4, 4 : 7, 5 : 6",
             "why": "That orders the original ratios, not the fractions."
           },
           {
-            "t": "4, 7, 5, 6, 3, 4",
+            "t": "4 : 7, 5 : 6, 3 : 4",
             "why": "That writes 3 : 4 upside down as 4/3."
           }
         ]

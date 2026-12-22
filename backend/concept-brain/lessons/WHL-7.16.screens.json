@@ -3,7 +3,7 @@
     {
       "instruction": "Don't solve it yet. [[Tap]] the two amounts.",
       "big": [[{"t":"72","role":"amt","id":"a1"},{"t":" red, "},{"t":"108","role":"amt","id":"a2"},{"t":" blue"}]],
-      "tap": {"role":"amt","done":"Equal bracelets, none left: this is a GCD story.","notes":["equal groups: GCD"],"say":"Equal groups and no leftovers means GCD.","wrong":"Tap 72 and 108."}
+      "tap": {"role":"amt","done":"Equal bracelets, none left.","wrong":"Tap 72 and 108."}
     },
     {
       "instruction": "Identical bracelets, as many as possible. GCD or LCM?",
@@ -93,7 +93,8 @@
       "mistake": {"wrong":"72 red and 108 blue: 12 bracelets","note":"Both divide by 3 twice: GCD = 2² × 3² = 36."}
     },
     {
-      "instruction": "Careful. Mary 40 s a lap, Ali 50 s. How many laps?",
+      "instruction": "Next meeting at the start: how many laps has Mary run?",
+      "big": [[{"t":"They start together."}], [{"t":"Mary: 40 s a lap"}], [{"t":"Ali: 50 s a lap"}]],
       "check": {"choices": [
         {"t":"5 laps: 200 seconds","ok":true,"why":"Yes. 200 ÷ 40 = 5 laps."},
         {"t":"9 laps","why":"40 + 50 = 90 seconds is not a meeting time."},
