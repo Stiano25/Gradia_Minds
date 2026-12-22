@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import type { ReactNode } from 'react'
 import { useAutoFit } from './useAutoFit'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { createPortal } from 'react-dom'
@@ -39,6 +40,8 @@ interface Props {
   index: PlayerIndexEntry[]
   /** How long the lesson file took to load (ms). Slow loads make the review log ignore timings. */
   loadMs?: number | null
+  /** A parent trying the lesson during sign-up: no server calls, nothing saved; onFinish replaces the end-of-round screens. */
+  sample?: { onFinish: () => void; onExit: () => void; chip: ReactNode }
 }
 
 // Same place as the Learn tab in the learner bar.
@@ -363,34 +366,43 @@ export function roundMomentData({
   return { lessonTitle, round, visitRound, score, total, marks: m, questions, steps: rows, focusStepNo: focus >= 0 ? focus + 1 : null }
 }
 
-export function LessonPlayer({ node, index, loadMs = null }: Props) {
-  const p = useLessonPlayer(node, index)
-  const lm = useLearnedMoment({ nodeId: node.nodeId, title: pp(node.title), steps: node.steps.map((x) => pp(x.label)), roundDone: p.phase === 'summary' })
+export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
+  const p = useLessonPlayer(node, index, !!sample)
+  const lm = useLearnedMoment({ nodeId: node.nodeId, title: pp(node.title), steps: node.steps.map((x) => pp(x.label)), roundDone: p.phase === 'summary', off: !!sample })
+  const sampleDone = !!sample && p.phase === 'summary'
+  useEffect(() => {
+    if (sampleDone) sample?.onFinish()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sampleDone])
   const topRef = useRef<HTMLDivElement>(null)
   // Reading-first pilot: lessons with lure screens show the helper note and log per screen (browser only).
   const pilot = !!node.iDoScreens?.some((sc) => sc.lure || sc.twinOf)
   const [helping, setHelpingState] = useState(isHelping)
   const sessionStarted = useRef(false)
   useEffect(() => {
-    if (sessionStarted.current) return
+    if (sessionStarted.current || sample) return
     sessionStarted.current = true
     startSession(node.nodeId, loadMs)
   }, [node.nodeId, loadMs])
   useEffect(() => {
+    if (sample) return
     const stopAnswers = startAnswerQueue()
     const stopCheckins = startCheckinQueue()
     return () => {
       stopAnswers()
       stopCheckins()
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   const [dockEl, setDockEl] = useState<HTMLDivElement | null>(null)
   const [leaving, setLeaving] = useState(false)
-  const strip = usePlayerStrip()
-  const savingAnswer = useAnswerSaving()
+  const queueStrip = usePlayerStrip()
+  const strip = sample ? null : queueStrip
+  const queueSaving = useAnswerSaving()
+  const savingAnswer = !sample && queueSaving
   const navigateOut = useNavigate()
   // Started on another phone: the server knows, but the exact place is saved only on that phone.
-  const startedElsewhere = new URLSearchParams(useLocation().search).get('other') === '1' && !peekResume(node.nodeId)
+  const startedElsewhere = new URLSearchParams(useLocation().search).get('other') === '1' && !sample && !peekResume(node.nodeId)
   const rootRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (!dockEl || typeof ResizeObserver === 'undefined') return
@@ -509,7 +521,11 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
     {strip && <PlayerStrip kind={strip} flush={intro} />}
     <div className="tl-main flex flex-1 flex-col">
       <header className="tl-hdr">
-        {intro ? (
+        {sample ? (
+          <button type="button" className="tl-exit" aria-label="Back to the lessons" title="Back to the lessons" onClick={sample.onExit}>
+            <X size={22} strokeWidth={2.6} aria-hidden="true" />
+          </button>
+        ) : intro ? (
           <Link to={learnTabPath()} className="tl-exit" aria-label="Exit lesson" title="Exit">
             <X size={22} strokeWidth={2.6} aria-hidden="true" />
           </Link>
@@ -518,7 +534,8 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
             <X size={22} strokeWidth={2.6} aria-hidden="true" />
           </button>
         )}
-        {!intro && (
+        {sample && sample.chip}
+        {!sample && !intro && (
           <p className="tl-hdr-title">
             {powerParts(pp(node.title)).map((q, i) => (q.sup ? <sup key={i}>{q.text}</sup> : <span key={i}>{splitDigits(q.text, 'tl-pn')}</span>))}
           </p>
@@ -554,7 +571,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
                 </li>
               ))}
             </ol>
-            {pilot && (
+            {pilot && !sample && (
               <div className="tl-helper">
                 <b>For a parent or helper</b>
                 <p>Before your child answers, ask what the top line wants them to do.</p>
@@ -850,7 +867,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
         </section>
       )}
 
-      {p.phase === 'summary' && p.round?.stepBackAtEnd && (
+      {!sample && p.phase === 'summary' && p.round?.stepBackAtEnd && (
         <RoundStopStage
           data={roundMomentData({
             score: p.round.score,
@@ -873,7 +890,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
         />
       )}
 
-      {p.phase === 'summary' && !p.round?.stepBackAtEnd && (
+      {!sample && p.phase === 'summary' && !p.round?.stepBackAtEnd && (
         <SummaryView
           score={p.round ? p.round.score : 0}
           total={p.round ? p.round.total : p.roundSize}

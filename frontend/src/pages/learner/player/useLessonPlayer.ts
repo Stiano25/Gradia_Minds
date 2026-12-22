@@ -386,9 +386,10 @@ const randomCursors = (n: PlayerNode): Cursors => {
   return { easy: off('easy'), standard: off('standard'), exam: off('exam') }
 }
 
-export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []) {
+/** sample: a parent trying a lesson during sign-up. Nothing is sent, and nothing is read from or written to this device. */
+export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = [], sample = false) {
   const [s, setS] = useState<S>(() => {
-    const saved = loadSaved(node.nodeId)
+    const saved = sample ? null : loadSaved(node.nodeId)
     const off = (b: Band) => {
       const n = node.bands[b]?.length ?? 0
       return n ? Math.floor(Math.random() * n) : 0
@@ -424,17 +425,18 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       pendingYouDo: null,
       roundCheckinAsked: false,
     }
-    const restored = readResume(node)
+    const restored = sample ? null : readResume(node)
     return restored ? { ...base, ...restored } : base
   })
 
   // Save progress on this device so a refresh resumes where the learner was.
   useEffect(() => {
-    writeResume(node, s)
+    if (!sample) writeResume(node, s)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [s])
 
   useEffect(() => {
+    if (sample) return
     save(node.nodeId, {
       phase: s.phase === 'stepDown' || s.phase === 'practice' ? 'round' : s.phase,
       roundCount: s.roundCount,
@@ -448,6 +450,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
 
   // ---- practised lessons (browser, per learner; phones are shared) ----
   const practisedKey = () => {
+    if (sample) return ''
     let uid = ''
     try {
       const id = useAuthStore.getState().user?.id
@@ -507,6 +510,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
   // old "reviewed longest ago" rule is used. Refreshed when a round finishes.
   const reviewPicksRef = useRef<ReviewPick[]>([])
   const fetchReviewPicks = () => {
+    if (sample) return
     import('@/lib/api')
       .then(({ api }) => api.learner.getReviewPicks())
       .then((list) => {
@@ -698,6 +702,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     confidenceStars?: number | null
     tappedLine?: string | null
   }) => {
+    if (sample) return
     const key = questionKeyFor(s)
     const qr = questionShownAtRef.current
     if (qr.key !== key) {
@@ -779,6 +784,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     attemptNumber: number
     timeMs: number
   }) => {
+    if (sample) return
     void recordAnswer({
       session_id: sessionId,
       lesson_node_id: node.nodeId,
@@ -1143,6 +1149,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
   }
   const submitRoundCheckin = (rating: 'too_easy' | 'just_right' | 'too_hard') => {
     set({ roundCheckinAsked: true })
+    if (sample) return
     void recordRoundCheckin({ session_id: sessionId, lesson_node_id: node.nodeId, round_number: s.roundCount, rating })
   }
 

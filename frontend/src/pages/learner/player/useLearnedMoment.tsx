@@ -23,8 +23,8 @@ const wait = (ms: number) => new Promise((r) => window.setTimeout(r, ms))
  * in the background once a round is done. Shows the moment only when the round has just made this lesson Learned,
  * and only when the learner leaves the round-done screen. Any failure leaves the player exactly as it was.
  */
-export function useLearnedMoment(opts: { nodeId: string; title: string; steps: string[]; roundDone: boolean }) {
-  const { nodeId, title, steps, roundDone } = opts
+export function useLearnedMoment(opts: { nodeId: string; title: string; steps: string[]; roundDone: boolean; off?: boolean }) {
+  const { nodeId, title, steps, roundDone, off } = opts
   const navigate = useNavigate()
   const before = useRef<Promise<LearnerNodeCatalog | null> | null>(null)
   const shown = useRef(false)
@@ -32,7 +32,7 @@ export function useLearnedMoment(opts: { nodeId: string; title: string; steps: s
   const [stage, setStage] = useState<'card' | 'deck' | null>(null)
 
   useEffect(() => {
-    before.current = fetchCatalog()
+    before.current = off ? Promise.resolve(null) : fetchCatalog()
     shown.current = false
     setAfter(null)
     setStage(null)
