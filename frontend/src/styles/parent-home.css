@@ -315,6 +315,7 @@ a.ph-pace:active { opacity: 0.85; }
 .ph-year.is-slow { background: linear-gradient(#FFD84D, #E6A800); }
 .ph-year.is-fit { background: linear-gradient(#14D466, #04AE4D); }
 .ph-year[data-part] { background: linear-gradient(90deg, #E6A800 var(--fill), rgba(255, 255, 255, 0.08) var(--fill)); border: 1px solid rgba(255, 255, 255, 0.14); }
+.ph-year.is-fit[data-part] { background: linear-gradient(90deg, #04AE4D var(--fill), rgba(255, 255, 255, 0.08) var(--fill)); }
 .ph-pace-note { margin-top: 28px; }
 .ph-pace-note b { color: var(--ph-text); font-weight: 600; }
 .ph-pace-small { text-align: center; color: var(--ph-muted); margin-top: 16px; }

@@ -202,6 +202,9 @@ export const PACE_SUBJECT = 'Maths'
 export const roundsByToday = (pace: Pace) => (pace.target * pace.dayOfWeek) / 7
 export const isBehind = (pace: Pace) => pace.rounds < roundsByToday(pace) - 0.5
 
+/** Planned Maths lessons for a grade, from the content record. Grades without a count show no number. */
+export const PLANNED_MATHS_LESSONS: Record<string, number> = { '7': 134, '8': 94, '9': 105 }
+
 const gradeLabel = (grade?: string | null) => {
   const g = (grade || '').trim()
   if (!g) return null
