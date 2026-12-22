@@ -4,7 +4,9 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { createPortal } from 'react-dom'
 import { CircleAlert, CircleHelp, ListOrdered, Pencil, PenLine, Play, Star, X } from 'lucide-react'
 import { RoundMomentStage } from '@/components/learner/celebrations/RoundMoments'
-import type { StepBackInfo } from '@/components/learner/celebrations/RoundMoments'
+import type { RoundCardMeta, RoundItem, StepBackInfo } from '@/components/learner/celebrations/RoundMoments'
+import { questionName } from '@/components/learner/celebrations/questionName'
+import type { RoundLogEntry } from '@/pages/learner/player/useLessonPlayer'
 import { AnswerInput } from './AnswerInput'
 import { CloseSheet, CorrectSheet, SheetNext, answerStatus } from './FeedbackSheet'
 import { QuestionPaper } from './QuestionPaper'
@@ -279,6 +281,8 @@ export function SummaryView({
   visitRound = 1,
   asked = [],
   gate,
+  log,
+  card,
 }: {
   score: number
   total: number
@@ -300,10 +304,12 @@ export function SummaryView({
   asked?: string[]
   /** Wraps the exit actions so the Learned moment can come first. */
   gate?: (run: () => void) => () => void
+  log?: RoundLogEntry[]
+  card?: RoundCardMeta
 }) {
   const navigate = useNavigate()
   const g = gate ?? ((run: () => void) => run)
-  const data = roundMomentData({ score, total, steps, missCounts, failedSteps, marks, lessonTitle, round, visitRound, asked })
+  const data = roundMomentData({ score, total, steps, missCounts, failedSteps, marks, lessonTitle, round, visitRound, asked, log, card })
   return (
     <RoundMomentStage
       data={data}
@@ -329,6 +335,8 @@ export function roundMomentData({
   round,
   visitRound,
   asked,
+  log,
+  card,
 }: {
   score: number
   total: number
@@ -340,6 +348,8 @@ export function roundMomentData({
   round: number
   visitRound: number
   asked: string[]
+  log?: RoundLogEntry[]
+  card?: RoundCardMeta
 }) {
   const wrong = Math.max(0, total - score)
   const m: ('right' | 'wrong' | 'close')[] = marks && marks.length === total ? marks : [...Array(Math.min(score, total)).fill('right'), ...Array(wrong).fill('wrong')]
@@ -360,7 +370,12 @@ export function roundMomentData({
     }
   })
   if (focus < 0) focus = failedSteps.map((id) => steps.findIndex((x) => x.id === id)).find((i) => i >= 0) ?? -1
-  return { lessonTitle, round, visitRound, score, total, marks: m, questions, steps: rows, focusStepNo: focus >= 0 ? focus + 1 : null }
+  const items: RoundItem[] = (log?.length === m.length ? log : []).map((e) => {
+    const stepNo = steps.findIndex((x) => x.id === e.stepId) + 1
+    const name = questionName(e.prompt)
+    return { name: name ? pp(name) : null, answer: pp(e.answer), wrong: e.wrong ? pp(e.wrong) : null, did: e.did, stepNo: stepNo || null, band: e.band, part: e.part ? 'abcde'[e.part - 1] : null }
+  })
+  return { lessonTitle, round, visitRound, score, total, marks: m, questions, items, card, steps: rows, focusStepNo: focus >= 0 ? focus + 1 : null }
 }
 
 export function LessonPlayer({ node, index, loadMs = null }: Props) {
@@ -863,6 +878,8 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
             round: p.roundCount,
             visitRound: p.visitRoundCount,
             asked: p.round.asked,
+            log: p.round.log,
+            card: lm.card,
           })}
           stepBack={stepBackInfo}
           askCheckin={p.visitRoundCount === 1 && !p.roundCheckinAsked}
@@ -890,6 +907,8 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
           round={p.roundCount}
           visitRound={p.visitRoundCount}
           asked={p.round?.asked ?? []}
+          log={p.round?.log}
+          card={lm.card}
         />
       )}
     </div>

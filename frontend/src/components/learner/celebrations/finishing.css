@@ -120,7 +120,8 @@
 @keyframes fm-litY { from { color: rgba(255, 255, 255, .3); } to { color: #FFC81E; } }
 .fm-sr span { flex: 1; }
 .fm-sr b { font-weight: 600; font-size: 14px; color: #9d9aae; white-space: nowrap; margin-top: 3px; }
-.fm-sr em { display: block; font-style: normal; font-size: 15px; color: #FFC81E; margin-top: 4px; }
+.fm-sr em { display: flex; align-items: flex-end; gap: 6px; font: 500 16px/1.3 'Shantell Sans', Caveat, cursive; color: #FFC81E; margin-top: 4px; padding-left: 4px; }
+.fm-sr em svg { flex: none; margin-bottom: 4px; }
 .fm-f3 { background: radial-gradient(70% 40% at 50% 30%, #fff 0, rgba(255, 255, 255, 0) 70%), #E7F9EE; color: #14111F; justify-content: center; gap: 12px; }
 .fm-f3 .h { font: 600 36px/1.08 'Encode Sans', Lexend, sans-serif; margin-top: 8px; }
 .fm-f3 .ssub2 { font-size: 17px; color: #4b4759; }
@@ -277,3 +278,134 @@
 .fm-card.sk .fm-card-art { gap: 6px; }
 .fm-card.sk .fm-card-t { font-size: 14px; padding-top: 8px; }
 .fm-card.sk .fm-card-l > span:first-child { white-space: nowrap; }
+
+/* close X, chat chrome, and the avatar giving way as the chat grows */
+.fm-x { width: 48px; height: 48px; margin: 0 -8px 0 -12px; flex: none; display: grid; place-items: center; background: none; border: 0; border-radius: 50%; color: #fff; cursor: pointer; }
+.fm-x:focus-visible, .fm-tapL:focus-visible, .fm-tapR:focus-visible { outline: 3px solid #FFC81E; outline-offset: -3px; }
+.fm-gtx { color: #5BEA9A; font-weight: 600; }
+.fm-ytx { color: #FFC81E; font-weight: 600; }
+.fm-msgs > * { flex-shrink: 0; }
+.fm-msgs > .fm-hero { margin-bottom: auto; }
+.fm-hero + .fm-sys { margin-bottom: 8px; }
+.fm-avs > * { display: block; }
+.fm-msgs.sm .fm-avs > *, .fm-msgs.xs .fm-avs > * { width: 100px !important; height: 100px !important; }
+.fm-msgs.sm .fm-hero > span.fm-mute { display: none; }
+.fm-msgs.sm .fm-hero { padding-top: 10px; }
+.fm-msgs.sm .fm-hero b { margin-top: 2px; font-size: 16px; }
+.fm-msgs.xs .fm-avs > * { width: 64px !important; height: 64px !important; }
+.fm-msgs.xs .fm-hero { padding-top: 8px; }
+.fm-msgs.xs .fm-hero b, .fm-msgs.xs .fm-hero > span.fm-mute, .fm-msgs.none .fm-hero { display: none; }
+.fm-msgs.xs .fm-avs { border-radius: 22px; }
+.fm-side { display: none; }
+.fm-lift > :not(.fm-side) { animation: fm-lift .34s cubic-bezier(.5, 0, .75, 0) forwards; }
+@keyframes fm-lift { to { transform: translateY(-80px); opacity: 0; } }
+
+.fm-card.sk .fm-art { filter: grayscale(1); opacity: .45; }
+/* step-back: one extra choice, the other two side by side */
+.fm-chips.sb { flex-direction: row; flex-wrap: wrap; justify-content: flex-end; }
+.fm-chips.sb .fm-chip.pri { width: 100%; }
+.fm-chips.sb .fm-chip { white-space: nowrap; padding-left: 14px; padding-right: 14px; }
+
+/* voice note: header, waveform head, the tip over the wave */
+.fm-lh { display: flex; align-items: center; gap: 12px; padding: 14px 20px 0 22px; font-size: 14px; color: #b9b6c8; flex: none; }
+.fm-lh span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fm-vn { position: relative; }
+.fm-cl i { flex: none; }
+.fm-cl i.gap { margin-left: 5px; }
+.fm-head-line { position: absolute; top: 4px; bottom: 4px; width: 2px; border-radius: 2px; background: #fff; pointer-events: none; }
+.fm-vn .fm-tip { position: absolute; bottom: calc(100% - 8px); left: 0; right: 0; margin: 0 auto; width: max-content; max-width: 100%; text-align: left; line-height: 1.35; z-index: 9; box-shadow: 0 10px 20px -8px rgba(0, 0, 0, .6); }
+.fm-voice .fm-chips { padding-top: 8px; }
+
+/* story: the pencil card, its note, and the last frame */
+.fm-inked { display: flex; align-items: flex-start; justify-content: center; gap: 4px; margin: 0; font: 500 16px/1.3 'Shantell Sans', Caveat, cursive; color: #038A43; animation: fm-in .4s .5s both; }
+.fm-inked svg { flex: none; }
+.fm-f3 { padding-top: 76px; padding-bottom: calc(env(safe-area-inset-bottom) + 8px); gap: 8px; overflow-y: auto; }
+.fm-f3 > * { flex-shrink: 0; }
+.fm-f3 > .fm-card:first-child { margin-top: auto; animation: fm-in .6s cubic-bezier(.34, 1.56, .64, 1) both; }
+.fm-f3 > :last-child { margin-bottom: auto; }
+.fm-f3 .h { animation: fm-in .5s cubic-bezier(.34, 1.56, .64, 1) both; }
+.fm-f3 button { position: relative; z-index: 8; }
+.fm-f3 .fm-go.arrow { min-height: 62px; }
+.fm-links { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 20px; }
+.fm-f3 .fm-ask { align-self: center; text-align: center; position: relative; z-index: 8; }
+.fm-f3 .fm-ask .fm-rate { justify-content: center; }
+.fm-f3 .fm-rate button { color: #14111F; border-color: rgba(20, 17, 31, .35); }
+.fm-f3 .fm-ask p { color: #4b4759; }
+.fm-f2 { overflow-y: auto; }
+
+/* ---------------- tablet and laptop (wide-layouts/plan-v1.md). CSS only, so resizing never resets a moment. ---------------- */
+@media (min-width: 700px) {
+  .fm-b.big .h { font-size: 36px; }
+  /* round done: the avatar large on the left as the one speaking, the narrow chat beside it */
+  .fm-ph.fm-chat, .fm-ph.fm-voice { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px) minmax(0, 430px) minmax(0, 1fr); column-gap: 16px; }
+  .fm-side { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; grid-column: 2; min-height: 0; text-align: center; animation: fm-pop .5s cubic-bezier(.34, 1.56, .64, 1) both; }
+  .fm-bigav { line-height: 0; border-radius: 64px; overflow: hidden; width: min(240px, 100%); aspect-ratio: 1; box-shadow: 0 30px 50px -20px rgba(0, 0, 0, .85), 0 0 0 6px rgba(255, 255, 255, .06); }
+  .fm-bigav > * { width: 100% !important; height: 100% !important; }
+  .fm-side b { font: 600 24px/1.2 'Encode Sans', Lexend, sans-serif; margin-top: 12px; }
+  .fm-side .fm-mute { font-size: 15px; }
+  .fm-chat { grid-template-rows: auto minmax(0, 1fr) auto; }
+  .fm-chat .fm-head { grid-column: 1 / -1; grid-row: 1; }
+  .fm-chat .fm-side { grid-row: 2 / 4; }
+  .fm-chat .fm-msgs { grid-column: 3; grid-row: 2; justify-content: flex-start; }
+  .fm-chat .fm-msgs > .fm-hero { display: none; }
+  .fm-chat .fm-msgs > :first-child + * { margin-top: auto; }
+  .fm-chat .fm-chips { grid-column: 3; grid-row: 3; min-height: 92px; padding-top: 14px; flex-direction: row; flex-wrap: wrap; justify-content: flex-end; }
+  .fm-voice { grid-template-rows: auto minmax(0, 1fr) auto auto auto minmax(0, 1fr); }
+  .fm-voice .fm-lh { grid-column: 1 / -1; grid-row: 1; }
+  .fm-voice .fm-side { grid-row: 2 / -1; }
+  .fm-voice .fm-vtop, .fm-voice .fm-vname { display: none; }
+  .fm-voice .fm-vn { grid-column: 3; grid-row: 3; width: 100%; max-width: none; margin-top: 70px; }
+  .fm-voice .fm-cap { grid-column: 3; grid-row: 4; margin: 26px 0 0; width: 100%; max-height: 100%; }
+  .fm-voice .fm-chips { grid-column: 3; grid-row: 5; padding: 24px 0 12px; min-height: 0; }
+  .fm-chips.sb { flex-wrap: nowrap; }
+  .fm-chips.sb .fm-chip.pri { width: auto; }
+  .fm-chat .fm-ask { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+  .fm-chat .fm-ask p { margin: 0; }
+  .fm-chat .fm-rate { flex-wrap: nowrap; }
+  .fm-chat .fm-rate button { padding: 8px 10px; font-size: 14px; white-space: nowrap; }
+  .fm-voice.fm-talk .fm-bigav { animation: fm-breathe 1.3s ease-in-out infinite; }
+  /* story: a column that fills the height */
+  .fm-ph.fm-story { max-width: 600px; }
+  .fm-f1 .h { font-size: 56px; }
+  .fm-f1 .stk > * { width: clamp(230px, 34dvh, 340px) !important; height: clamp(230px, 34dvh, 340px) !important; }
+  .fm-f1 .stk { margin-bottom: 12px; }
+  .fm-sf.fm-f2 { justify-content: center; }
+  .fm-srs { max-width: 480px; }
+  .fm-f3 .fm-card { --w: clamp(150px, (100dvh - 390px) / 1.34, 300px) !important; }
+  .fm-f3 .h { font-size: 44px; }
+  /* learned: the same moment, larger */
+  .fm-ph.fm-earn, .fm-ph.fm-deck { max-width: none; }
+  .fm-earn .fm-card { --w: 290px !important; zoom: 1.2; }
+  .fm-earn h2 { font-size: 44px; }
+  .fm-btns { max-width: 460px; margin: 0 auto; }
+  .fm-go.arrow { max-width: 420px; }
+  /* deck complete: the whole deck spread out, no overlap */
+  .fm-deck h2 { font-size: 52px; }
+  .fm-fan { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 18px; width: 100%; max-width: 1200px; margin: 0 auto; padding: 16px 24px; overflow-y: auto; }
+  .fm-fan .fm-card { position: relative; left: auto; top: auto; transform: rotate(calc(var(--a) * .12)); animation-name: fm-fanwide; }
+  .fm-fan .fm-card.gold { animation-name: fm-fanwide, fm-gold; }
+  .fm-deck .fm-dav { align-self: center; margin-bottom: 4px; }
+}
+@media (min-width: 700px) and (min-height: 850px) {
+  .fm-ph.fm-chat { padding-bottom: 10dvh; }
+}
+@media (min-width: 700px) and (min-height: 750px) {
+  .fm-earn .fm-card { zoom: 1.4; }
+  .fm-fan .fm-card { zoom: 1.25; }
+}
+@media (min-width: 900px) and (min-height: 950px) {
+  .fm-earn .fm-card { zoom: 1.65; }
+  .fm-fan .fm-card { zoom: 1.5; }
+}
+/* landscape: card on the left, words and button on the right */
+@media (min-width: 900px) and (orientation: landscape) {
+  .fm-ph.fm-earn { display: grid; grid-template-columns: auto minmax(0, 420px); grid-template-rows: 1fr auto auto auto auto 1fr; justify-content: center; column-gap: 72px; }
+  .fm-earn .fm-body { display: contents; }
+  .fm-earn h2 { grid-column: 2; grid-row: 2; position: relative; text-align: center; }
+  .fm-earn .sub { grid-column: 2; grid-row: 3; justify-self: center; margin-top: 12px; position: relative; }
+  .fm-earn .fm-card { grid-column: 1; grid-row: 1 / -1; align-self: center; }
+  .fm-earn .fm-stk { grid-column: 2; grid-row: 4; justify-self: center; margin-top: 28px; position: relative; }
+  .fm-earn .fm-btns { grid-column: 2; grid-row: 5; margin-top: 24px; padding-bottom: 12px; }
+}
+@keyframes fm-fanwide { from { opacity: 0; transform: translateY(60px) scale(.7); } }
+@keyframes fm-breathe { 50% { transform: scale(1.05); } }

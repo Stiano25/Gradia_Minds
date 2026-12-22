@@ -1,9 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
-import type { CSSProperties, ReactPortal } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import type { CSSProperties, ReactNode, ReactPortal } from 'react'
 import { createPortal } from 'react-dom'
 import { Avatar } from '@/components/avatars'
+import { didPhraseForCheck as didPhrase } from '@/pages/learner/player/firstMissLead'
 import { useAuthStore } from '@/store/useAuthStore'
 import { LessonCard } from './CardMoments'
+import { useMomentKeys } from './useMomentKeys'
 import './celebrations.css'
 import './finishing.css'
 
@@ -11,12 +13,38 @@ import './finishing.css'
  * Round done, the approved finishing moments (handover handoff-finishing-moments-build-2026-12-19):
  *   1A the thread (a chat with the learner's own avatar), 1B the voice note, 1C the story.
  * Headings and sub lines come from round-done-lines-v1.md. Every line names the round's real work.
- * One variant per round, in turn (thread, voice note, story), so a lesson with many rounds does not repeat itself.
+ * One variant per round, in turn (thread, voice note, story) by round number. Wide screens: finishing.css.
  */
 
 export type Mark = 'right' | 'wrong' | 'close'
 
+/** One counted question of the round, as it really went. */
+export interface RoundItem {
+  /** Short name from the question's own words. Null when none can be read. */
+  name: string | null
+  answer: string
+  /** What the learner typed first, when it was not right. */
+  wrong: string | null
+  /** The mistake it matched, in the lesson's words ("stopped at one part"). */
+  did: string | null
+  /** 1-based lesson step the wrong answer slipped at, when it matched a listed mistake. */
+  stepNo: number | null
+  band: 'easy' | 'standard' | 'exam'
+  part: string | null
+}
+
+/** The card shown in pencil on the story's last frame. */
+export interface RoundCardMeta {
+  family?: string
+  familyId?: string
+  grade?: string
+}
+
 export interface RoundMomentData {
+  /** Same order as `marks`. Empty when unknown (for example a round restored from before). */
+  items?: RoundItem[]
+  card?: RoundCardMeta
+
   lessonTitle: string
   /** Rounds finished on this lesson, counting this one. */
   round: number
@@ -86,12 +114,32 @@ function momentOf(d: RoundMomentData): MomentId {
   return 'tough'
 }
 
+const plain = (t: string) => t.replace(/[.\s]+$/, '')
+/** A step's label without its aside, for a chat line. */
+const shortStep = (t: string) => plain(t.replace(/\s*\([^)]*\)/g, '').split(':')[0])
+const lowerFirst = (t: string) => t.replace(/^[A-Z](?=[a-z\s])/, (ch) => ch.toLowerCase())
+const upperFirst = (t: string) => t.charAt(0).toUpperCase() + t.slice(1)
+/** "450 and 750 and 300" reads as "450, 750 and 300". */
+const listed = (a: string) => {
+  const p = a.split(/\s+and\s+/)
+  return p.length > 2 ? `${p.slice(0, -1).join(', ')} and ${p[p.length - 1]}` : a
+}
+const itemName = (items: RoundItem[], i: number) => {
+  const it = items[i]
+  return `${it.name ?? `question ${i + 1}`}${it.part ? `, (${it.part})` : ''}`
+}
+
 export function roundLines(d: RoundMomentData) {
   const id = momentOf(d)
   const list = LINES[id]
   const head = list[(Math.max(1, d.round) - 1) % list.length]
-  const step = d.focusStepNo
   const right = d.marks.filter((m) => m === 'right').length
+  const items = d.items && d.items.length === d.marks.length ? d.items : []
+  const rightIdx = d.marks.map((m, i) => (m === 'right' ? i : -1)).filter((i) => i >= 0)
+  const wrongIdx = d.marks.map((m, i) => (m === 'right' ? -1 : i)).filter((i) => i >= 0)
+  const one = items.length > 0 && wrongIdx.length === 1 ? items[wrongIdx[0]] : null
+  // One slip: the line is about that question's own step. More: the step that slipped most.
+  const step = one?.stepNo ?? d.focusStepNo
   const sub =
     id === 'perfect' ? `${right} of ${d.total} right on the first try.`
     : id === 'close' ? `${right} right, and one was so close.`
@@ -101,22 +149,83 @@ export function roundLines(d: RoundMomentData) {
     : id === 'good' ? (step ? `Next round practises step ${step}.` : 'A few questions need one more go.')
     : id === 'ended' ? 'That last one was spot on.'
     : "Here's the idea once more."
-  const rightIdx = d.marks.map((m, i) => (m === 'right' ? i : -1)).filter((i) => i >= 0)
+
+  /* bubble 2: the real questions and amounts */
   const lastRight = rightIdx.length ? rightIdx[rightIdx.length - 1] : -1
-  const name = lastRight >= 0 ? d.questions[lastRight] : undefined
-  const stepName = step ? d.steps[step - 1]?.label : undefined
-  const b2 =
-    right === 0
-      ? "This idea takes a few goes for most people. Let's slow it down."
-      : name
-        ? `${right} right first try, including ${name}.`
-        : `${right} of ${d.total} right first try.`
+  const weight = { easy: 0, standard: 1, exam: 2 }
+  // The biggest right answer of the round, the latest one first.
+  const best = items.length ? [...rightIdx].sort((a, b) => weight[items[b].band] - weight[items[a].band] || b - a) : []
+  const hasNames = items.length > 0
+  let b2: ReactNode
+  let v2: string
+  if (right === 0) {
+    b2 = v2 = "This idea takes a few goes for most people. Let's slow it down."
+  } else if (!hasNames) {
+    const name = d.questions[lastRight]
+    b2 = v2 = name ? `${right} right first try, including ${name}.` : `${right} of ${d.total} right first try.`
+  } else if (id === 'perfect') {
+    const a = best[0]
+    const other = best.find((i) => i !== a && items[i].name !== items[a].name)
+    b2 = (
+      <>
+        {upperFirst(itemName(items, a))} came to <span className="fm-gtx">{listed(items[a].answer)}</span>.
+        {other !== undefined && ` Then ${itemName(items, other)}.`}
+      </>
+    )
+    v2 = `You worked out ${itemName(items, a)}.`
+  } else if (id === 'finish') {
+    const [x, y] = rightIdx.slice(-2)
+    b2 = `Last 3 right in a row, including ${itemName(items, x)} and ${itemName(items, y)}.`
+    v2 = `Last 3 right in a row, up to ${itemName(items, y)}.`
+  } else if (id === 'ended') {
+    b2 = v2 = `Your last answer was right: ${itemName(items, lastRight)}.`
+  } else if (right === 1) {
+    b2 = v2 = `You got question ${lastRight + 1}, ${itemName(items, lastRight)}. This idea takes a few goes for most people.`
+  } else {
+    const [a, b] = best
+    b2 = `${right} right first try, including ${itemName(items, a)}${b !== undefined && items[b].name !== items[a].name ? ` and ${itemName(items, b)}` : ''}.`
+    v2 = `${right} right first try, including ${itemName(items, a)}.`
+  }
+
+  /* bubble 3: where it slipped, and what is next */
   const next = d.round + 1
-  const b3 =
-    id === 'perfect' ? `Ready for round ${next}?`
-    : step && stepName ? `Step ${step}, ${stepName.replace(/[.\s]+$/, '').replace(/^[A-Z](?=[a-z\s])/, (ch) => ch.toLowerCase())}, is where it slipped. Next round practises it.`
-    : right <= 1 ? `I'll show you the idea once more, slowly.`
-    : `Ready for round ${next}?`
+  const stepName = step ? d.steps[step - 1]?.label : undefined
+  const at = step && stepName ? `step ${step}, ${lowerFirst(shortStep(stepName))}` : ''
+  const slipped = wrongIdx.filter((i) => items[i]?.stepNo === step)
+  const why = one && one.wrong ? (
+    <>
+      {' '}You wrote <span className="fm-ytx">{one.wrong}</span>
+      {one.did ? `: ${lowerFirst(plain(didPhrase(one.did)))}.` : '.'}
+    </>
+  ) : null
+  let b3: ReactNode
+  let v3: string
+  if (id === 'perfect') {
+    b3 = v3 = `Ready for round ${next}?`
+  } else if (!at) {
+    b3 = one ? <>Question {wrongIdx[0] + 1} was not yet.{why} Ready for round {next}?</> : right <= 1 ? "I'll show you the idea once more, slowly." : `Ready for round ${next}?`
+    v3 = right <= 1 ? "I'll show you the idea once more, slowly." : `Ready for round ${next}?`
+  } else if (one) {
+    b3 = (
+      <>
+        Question {wrongIdx[0] + 1} slipped at {at}.{why} Next round practises it.
+      </>
+    )
+    v3 = `Question ${wrongIdx[0] + 1} slipped at step ${step}.`
+  } else if (right >= 3) {
+    b3 = `${slipped.length > 1 ? `Questions ${slipped.map((i) => i + 1).join(' and ')} slipped. ` : ''}Next round practises ${at}. Want to see it first?`
+    v3 = `Next round practises step ${step}.`
+  } else if (right === 2) {
+    b3 = `${upperFirst(at)}, is where ${slipped.length > 1 ? `${slipped.length} questions` : slipped.length ? `question ${slipped[0] + 1}` : 'it'} slipped. Let's look at it.`
+    v3 = `Step ${step} is where it slipped.`
+  } else if (right === 1) {
+    b3 = `Want to see ${at}, once more?`
+    v3 = `Let's see step ${step} once more, slowly.`
+  } else {
+    b3 = `I'll show you ${at}. Then you try one.`
+    v3 = `Step ${step} first, then you try one.`
+  }
+
   const showMe = right <= 1 || !step ? 'Show me again' : `Show me step ${step}`
   const chips: { label: string; kind: 'next' | 'show' | 'back' }[] =
     id === 'perfect'
@@ -126,7 +235,7 @@ export function roundLines(d: RoundMomentData) {
         : !step
           ? [{ label: `Start round ${next}`, kind: 'next' }, { label: 'Back to lessons', kind: 'back' }]
           : [{ label: showMe, kind: 'show' }, { label: `Start round ${next}`, kind: 'next' }]
-  return { id, head, sub, b2, b3, chips, next }
+  return { id, head, sub, b2, b3, v2, v3, step, chips, next }
 }
 
 /* ---------------------------------------------------------------- shared pieces */
@@ -169,88 +278,151 @@ function stepBackText(sb: StepBackInfo) {
 function useActions(p: RoundMomentProps, c: ReturnType<typeof roundLines>) {
   const sb = p.stepBack
   const act = (k: 'next' | 'show' | 'back') => (k === 'next' ? p.onStartNext : k === 'show' ? p.onShowMe : p.onBack)
-  if (sb) {
-    // The step-back is one extra choice, and the lead one: open the earlier lesson when it exists, else keep practising here.
-    const rest = c.chips.filter((ch) => ch.kind === 'show' || (sb.onOpenEarlier && ch.kind === 'next') || ch.kind === 'back')
-    const out: { label: string; run: () => void }[] = [sb.onOpenEarlier ? { label: 'Open that lesson', run: sb.onOpenEarlier } : { label: 'Keep practising here', run: sb.onKeep }]
-    for (const ch of rest) out.push({ label: ch.label, run: act(ch.kind) })
-    if (!sb.onOpenEarlier && !rest.some((ch) => ch.kind === 'back')) out.push({ label: 'Back to lessons', run: p.onBack })
-    return out
+  const usual = c.chips.map((ch) => ({ label: ch.label, run: act(ch.kind), kind: ch.kind }))
+  if (!sb) return usual
+  // The step named in the chat is the last miss's: the replay chip must not name a different one.
+  usual.forEach((a) => { if (a.kind === 'show') a.label = 'Show me again' })
+  // The step-back is one extra choice, and the lead one: open the earlier lesson when it exists, else keep practising here.
+  // "Keep practising here" is the next round, so it takes that chip's place.
+  if (sb.onOpenEarlier) return [{ label: 'Open that lesson', run: sb.onOpenEarlier, kind: 'open' as const }, ...usual]
+  return [{ label: 'Keep practising here', run: sb.onKeep, kind: 'open' as const }, ...usual.filter((a) => a.kind !== 'next')]
+}
+
+const reduced = () => !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+
+/** "Start round N": the moment lifts away, then the next round's first question rises. */
+function useLift(run: () => void) {
+  const [lift, setLift] = useState(false)
+  const t = useRef(0)
+  useEffect(() => () => window.clearTimeout(t.current), [])
+  const go = () => {
+    if (lift) return
+    if (reduced()) return run()
+    setLift(true)
+    t.current = window.setTimeout(() => {
+      setLift(false)
+      run()
+    }, 340)
   }
-  return c.chips.map((ch) => ({ label: ch.label, run: act(ch.kind) }))
+  return { lift, go }
+}
+
+function Close({ onClick }: { onClick: () => void }) {
+  return (
+    <button type="button" className="fm-x" aria-label="Close" onClick={onClick}>
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 2.5l13 13M15.5 2.5l-13 13" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
+    </button>
+  )
+}
+
+/** The avatar, large, beside the chat on wide screens. Hidden on phones. */
+function Side({ me }: { me: ReturnType<typeof useMe> }) {
+  return (
+    <div className="fm-side" aria-hidden="true">
+      <span className="fm-bigav"><Avatar id={me.id} name={me.name} size={240} /></span>
+      <b>{me.label}</b>
+      <span className="fm-mute">Your avatar</span>
+    </div>
+  )
 }
 
 /* ---------------------------------------------------------------- 1A thread */
+
+/** When each part of the chat arrives (ms): the lesson chip, typing, bubble 1, typing, bubble 2, typing, bubble 3, the choices. */
+const CHAT_MS = [300, 650, 1200, 2100, 2800, 3250, 3850, 4050]
 
 function Thread(p: RoundMomentProps) {
   const me = useMe()
   const c = useMemo(() => roundLines(p.data), [p.data])
   const acts = useActions(p, c)
   const sb = p.stepBack
-  const [ready, setReady] = useState(false)
+  const [at, setAt] = useState(() => (reduced() ? CHAT_MS.length : 0))
   useEffect(() => {
-    const t = window.setTimeout(() => setReady(true), 2300)
-    return () => window.clearTimeout(t)
+    if (reduced()) return undefined
+    const ts = CHAT_MS.map((ms, i) => window.setTimeout(() => setAt(i + 1), ms))
+    return () => ts.forEach((t) => window.clearTimeout(t))
   }, [])
-  // Like any chat, stay on the newest message: the rating row would otherwise sit cut off below the fold.
+  const ready = at >= CHAT_MS.length
+  const root = useRef<HTMLDivElement>(null)
   const msgs = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const el = msgs.current
-    if (ready && el) el.scrollTop = el.scrollHeight
-  }, [ready])
+  // The big avatar gives way as the chat grows, so it is never left half hidden. Then stay on the newest message.
+  useLayoutEffect(() => {
+    const fit = () => {
+      const el = msgs.current
+      if (!el) return
+      el.classList.remove('sm', 'xs', 'none')
+      for (const step of ['sm', 'xs', 'none']) {
+        if (el.scrollHeight <= el.clientHeight + 1) break
+        el.classList.remove('sm', 'xs')
+        el.classList.add(step)
+      }
+      el.scrollTop = el.scrollHeight
+    }
+    fit()
+    window.addEventListener('resize', fit)
+    void document.fonts?.ready?.then(fit)
+    return () => window.removeEventListener('resize', fit)
+  }, [at])
+  const start = useLift(p.onStartNext)
+  const run = (a: (typeof acts)[number]) => (a.kind === 'next' || a.label === 'Keep practising here' ? start.go : a.run)
+  useMomentKeys(root, () => { if (ready) run(acts[0])() }, p.onBack)
   const yellow = c.id === 'tough' || c.id === 'good' || !!sb
   const stepLine = sb ? stepBackText(sb) : null
+  const typing = <div className="fm-typ" aria-hidden="true"><i /><i /><i /></div>
   return (
-    <div className="fm-ph fm-chat">
+    <div ref={root} className={`fm-in-root fm-ph fm-chat${start.lift ? ' fm-lift' : ''}`}>
       <div className="fm-head">
+        <Close onClick={p.onBack} />
         <Avatar id={me.id} name={me.name} size={42} />
         <div>
           <b>{me.label}</b>
           <span className="fm-mute">your avatar</span>
         </div>
       </div>
-      <div ref={msgs} className="fm-msgs">
+      <Side me={me} />
+      <div ref={msgs} className="fm-msgs" aria-live="polite">
         <div className="fm-hero">
-          <span className="fm-avs"><Avatar id={me.id} name={me.name} size={112} /></span>
+          <span className="fm-avs"><Avatar id={me.id} name={me.name} size={132} /></span>
           <b>{me.label}</b>
           <span className="fm-mute">Your avatar</span>
         </div>
-        <div className="fm-sys">{p.data.lessonTitle} · round {p.data.round} done</div>
-        <div className="fm-b big" style={{ animationDelay: '.55s' }}>
-          <span className="h">{c.head}</span>
-          <MarkBeads marks={p.data.marks} />
-        </div>
-        <div className="fm-b" style={{ animationDelay: '1.3s' }}>{c.b2}</div>
-        <div className={`fm-b${yellow ? ' yl' : ''}`} style={{ animationDelay: '1.9s' }}>
-          {sb ? (
-            <>
-              {sb.earlierTitle ? (
-                <>This one builds on <b>{sb.earlierTitle}</b>. A quick look there will help.</>
-              ) : (
-                c.b3
-              )}
-              {stepLine && <><br />{stepLine}</>}
-            </>
-          ) : (
-            c.b3
-          )}
-        </div>
+        {at >= 1 && <div className="fm-sys">{p.data.lessonTitle} · round {p.data.round} done</div>}
+        {at === 2 && typing}
+        {at >= 3 && (
+          <div className="fm-b big">
+            <span className="h">{c.head}</span>
+            <MarkBeads marks={p.data.marks} />
+          </div>
+        )}
+        {at === 4 && typing}
+        {at >= 5 && <div className="fm-b">{c.b2}</div>}
+        {at === 6 && typing}
+        {at >= 7 && (
+          <div className={`fm-b${yellow ? ' yl' : ''}`}>
+            {sb ? (
+              <>
+                {sb.earlierTitle ? (
+                  <>This one builds on <b>{sb.earlierTitle}</b>. A quick look there will help.</>
+                ) : (
+                  "Let's keep practising this one."
+                )}
+                {stepLine && <><br />{stepLine}</>}
+              </>
+            ) : (
+              c.b3
+            )}
+          </div>
+        )}
         {ready && p.askCheckin && <RateRow onRate={p.onRate} />}
       </div>
-      {ready && (
-        <div className="fm-chips" role="group" aria-label="What next">
-          {acts.map((a, i) => (
-            <button key={a.label} type="button" className={`fm-chip${i === 0 ? ' pri' : ''}`} style={{ animationDelay: `${i * 0.09}s` }} onClick={a.run}>
+      <div className={`fm-chips${sb ? ' sb' : ''}`} role="group" aria-label="What next">
+        {ready &&
+          acts.map((a, i) => (
+            <button key={a.label} type="button" className={`fm-chip${i === 0 ? ' pri' : ''}`} style={{ animationDelay: `${i * 0.09}s` }} onClick={run(a)}>
               {a.label}
             </button>
           ))}
-        </div>
-      )}
-      {!ready && (
-        <div className="fm-chips" aria-hidden="true">
-          <span className="fm-typ"><i /><i /><i /></span>
-        </div>
-      )}
+      </div>
     </div>
   )
 }
@@ -268,6 +440,11 @@ function Voice(p: RoundMomentProps) {
   const [done, setDone] = useState(false)
   const [tip, setTip] = useState<number | null>(null)
   const raf = useRef(0)
+  const root = useRef<HTMLDivElement>(null)
+  const start = useLift(p.onStartNext)
+  const run = (a: (typeof acts)[number]) => (a.kind === 'next' ? start.go : a.run)
+  useMomentKeys(root, () => { if (done) run(acts[0])() }, p.onBack)
+  const items = p.data.items && p.data.items.length === marks.length ? p.data.items : []
   const play = () => {
     cancelAnimationFrame(raf.current)
     const t0 = performance.now()
@@ -295,16 +472,26 @@ function Voice(p: RoundMomentProps) {
     }
     return undefined
   }, [])
-  const lines = [c.head, c.b2, c.b3].map((l) => l.split(' '))
+  const lines = [c.head, c.v2, c.v3].map((l) => l.split(' '))
   const totalWords = lines.reduce((n, l) => n + l.length, 0)
   const lit = Math.floor(prog * totalWords * 1.08)
-  const bars = marks.map((m, i) => Array.from({ length: 5 }, (_, j) => (m === 'right' ? 12 + ((i * 7 + j * 11) % 22) : 5 + ((i * 3 + j * 5) % 7))))
-  const nb = marks.length * 5
+  // One cluster per question: bigger for a harder one, split for a part of a multi-part question.
+  const size = { easy: [4, 0.62], standard: [5, 0.8], exam: [7, 1] } as const
+  const bars = marks.map((m, i) => {
+    const [n, amp] = size[items[i]?.band ?? 'standard']
+    return Array.from({ length: n }, (_, j) => (m === 'right' ? (14 + ((i * 7 + j * 11) % 27)) * amp + 6 : 5 + ((i * 3 + j * 5) % 7)))
+  })
+  const nb = bars.reduce((t, x) => t + x.length, 0)
+  let barAt = 0
   let wordAt = 0
   const sb = p.stepBack
   const stepLine = sb ? stepBackText(sb) : null
   return (
-    <div className={`fm-ph fm-voice${!done ? ' fm-talk' : ''}`}>
+    <div ref={root} className={`fm-in-root fm-ph fm-voice${!done ? ' fm-talk' : ''}${start.lift ? ' fm-lift' : ''}`}>
+      <div className="fm-lh">
+        <Close onClick={p.onBack} />
+        <span>{p.data.lessonTitle}</span>
+      </div>
       <div className="fm-vtop">
         <div className="fm-vring" />
         <div className="fm-vring r2" />
@@ -316,24 +503,31 @@ function Voice(p: RoundMomentProps) {
           <svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M2 2l14 8-14 8z" fill="#14111F" /></svg>
         </button>
         <div className="fm-wave">
-          {bars.map((hs, i) => (
-            <button key={i} type="button" className={`fm-cl ${marks[i] === 'right' ? 'r' : marks[i] === 'close' ? 'c' : 'w'}`} onClick={() => setTip(i)} aria-label={`Question ${i + 1}: ${TIP[marks[i]]}`}>
-              {hs.map((h, j) => (
-                <i key={j} className={(i * 5 + j) / nb < prog ? 'on' : ''} style={{ height: h }} />
-              ))}
-            </button>
-          ))}
+          {bars.map((hs, i) => {
+            const from = barAt
+            barAt += hs.length
+            return (
+              <button key={i} type="button" className={`fm-cl ${marks[i] === 'right' ? 'r' : marks[i] === 'close' ? 'c' : 'w'}`} onClick={() => setTip(tip === i ? null : i)} aria-label={`Question ${i + 1}: ${TIP[marks[i]]}`}>
+                {hs.map((h, j) => (
+                  <i key={j} className={`${(from + j) / nb < prog ? 'on' : ''}${items[i]?.part && j === Math.floor(hs.length / 2) ? ' gap' : ''}`} style={{ height: h }} />
+                ))}
+              </button>
+            )
+          })}
+          <b className="fm-head-line" style={{ left: `${prog * 100}%` }} />
         </div>
         <span className="fm-vt">0:0{Math.min(6, Math.floor(prog * 6.99))}</span>
+        {tip !== null && (
+          <div className="fm-tip" role="status">
+            <b className={marks[tip] === 'right' ? 'r' : 'w'}>Question {tip + 1}</b>
+            {items[tip]?.name ? ` · ${items[tip].name}${items[tip].part ? `, (${items[tip].part})` : ''}` : !items.length && p.data.questions[tip] ? ` · ${p.data.questions[tip]}` : ''}
+            <br />
+            {marks[tip] !== 'right' && items[tip]?.wrong
+              ? `${TIP[marks[tip]]}: ${items[tip].wrong}.${items[tip].stepNo ? ` Slipped at step ${items[tip].stepNo}.` : ''}`
+              : TIP[marks[tip]]}
+          </div>
+        )}
       </div>
-      {tip !== null && (
-        <div className="fm-tip" role="status">
-          <b className={marks[tip] === 'right' ? 'r' : 'w'}>Question {tip + 1}</b>
-          {p.data.questions[tip] ? ` · ${p.data.questions[tip]}` : ''}
-          <br />
-          {TIP[marks[tip]]}
-        </div>
-      )}
       <div className="fm-cap" aria-live="polite">
         {lines.map((ws, k) => {
           const start = wordAt
@@ -359,17 +553,27 @@ function Voice(p: RoundMomentProps) {
       {done && (
         <div className="fm-chips st" role="group" aria-label="What next">
           {acts.map((a, i) => (
-            <button key={a.label} type="button" className={`fm-chip${i === 0 ? ' pri' : ''}`} style={{ animationDelay: `${i * 0.09}s` }} onClick={a.run}>
+            <button key={a.label} type="button" className={`fm-chip${i === 0 ? ' pri' : ''}`} style={{ animationDelay: `${i * 0.09}s` }} onClick={run(a)}>
               {a.label}
             </button>
           ))}
         </div>
       )}
+      <Side me={me} />
     </div>
   )
 }
 
 /* ---------------------------------------------------------------- 1C story */
+
+/** One right or none: the story's last frame leads with the step, not the next round. */
+const right1 = (d: RoundMomentData) => d.marks.filter((m) => m === 'right').length <= 1
+
+const Arrow = () => (
+  <span className="ar" aria-hidden="true">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h15M13 5.5 19.5 12 13 18.5" /></svg>
+  </span>
+)
 
 const FRAME_MS = [3000, 3400, 4000]
 
@@ -390,11 +594,26 @@ function Story(p: RoundMomentProps) {
     setF(Math.max(0, Math.min(2, n)))
   }
   const low = momentOf(d) === 'tough' || momentOf(d) === 'ended'
-  const lead = acts[0]
-  const rest = acts.slice(1)
-  const sb = p.stepBack
+  // With three or more right the story's last frame leads with the next round.
+  const lead = (d.marks.filter((m) => m === 'right').length >= 3 ? acts.find((a) => a.kind === 'next') : undefined) ?? acts[0]
+  const rest = acts.filter((a) => a !== lead)
+  const root = useRef<HTMLDivElement>(null)
+  const start = useLift(p.onStartNext)
+  const run = (a: (typeof acts)[number]) => (a.kind === 'next' ? start.go : a.run)
+  useMomentKeys(root, () => (f < 2 ? go(f + 1) : run(lead)()), p.onBack)
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowRight') setF((x) => Math.min(2, x + 1))
+      else if (e.key === 'ArrowLeft') setF((x) => Math.max(0, x - 1))
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+  const items = d.items && d.items.length === d.marks.length ? d.items : []
+  const names = items.length ? items.map((_, i) => upperFirst(itemName(items, i))) : d.questions.length === d.marks.length ? d.questions : []
+  const note = c.step ? (c.id === 'perfect' ? 'Five new questions.' : low ? 'A slow look, then five new ones.' : `It practises step ${c.step}.`) : 'Five new questions.'
   return (
-    <div className={`fm-ph fm-story${(f === 0 && !low) || f === 2 ? ' fm-light' : ''}`}>
+    <div ref={root} className={`fm-in-root fm-ph fm-story${(f === 0 && !low) || f === 2 ? ' fm-light' : ''}${start.lift ? ' fm-lift' : ''}`}>
       <div className="fm-sbars" aria-hidden="true">
         {[0, 1, 2].map((i) => (
           <i key={`${i}-${f}`}>
@@ -416,15 +635,15 @@ function Story(p: RoundMomentProps) {
             ))}
           </div>
           <div className="ssub">{c.sub}</div>
-          <div className="stk"><Avatar id={me.id} name={me.name} size={230} /></div>
+          <div className="stk"><Avatar id={me.id} name={me.name} size={250} /></div>
         </div>
       )}
       {f === 1 && (
         <div className="fm-sf fm-f2">
           <div className="fm-lab">Round {d.round} · {d.total} questions</div>
-          {d.questions.length === d.marks.length && (
+          {names.length > 0 && (
             <div className="fm-f2q">
-              {d.questions.map((q, i) => (
+              {names.map((q, i) => (
                 <span key={i} className={d.marks[i] === 'right' ? 'r' : 'w'}>{q}</span>
               ))}
             </div>
@@ -436,8 +655,13 @@ function Story(p: RoundMomentProps) {
                 <div key={i} className={`fm-sr ${slip ? 'no' : 'ok'}`} style={{ '--d': `${0.35 + i * 0.48}s` } as CSSProperties}>
                   <i />
                   <span>
-                    {s.label.replace(/[.\s]+$/, '')}
-                    {d.focusStepNo === i + 1 && <em>next round practises this</em>}
+                    {shortStep(s.label)}
+                    {d.focusStepNo === i + 1 && (
+                      <em>
+                        <svg width="16" height="20" viewBox="0 0 22 26" aria-hidden="true"><path d="M14 24C9 18 7 12 8 3M3 8l5-6 5 6" stroke="currentColor" strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                        next round practises this
+                      </em>
+                    )}
                   </span>
                   <b>{s.right} of {d.total}</b>
                 </div>
@@ -448,13 +672,20 @@ function Story(p: RoundMomentProps) {
       )}
       {f === 2 && (
         <div className="fm-sf fm-f3">
-          <LessonCard title={d.lessonTitle} steps={d.steps.map((s) => s.label)} level={1} sketch width={220} />
-          <div className="h">{lead ? (acts[0].label.startsWith('Start round') ? `Round ${c.next} is ready` : sb ? 'Pick your next move' : 'Step first, then a new round') : ''}</div>
-          {sb && stepBackText(sb) && <div className="ssub2">{stepBackText(sb)}</div>}
-          {lead && <button type="button" className="fm-go" onClick={lead.run}>{lead.label}</button>}
-          {rest.map((a) => (
-            <button key={a.label} type="button" className="fm-link" onClick={a.run}>{a.label}</button>
-          ))}
+          <LessonCard title={d.lessonTitle} family={d.card?.family} familyId={d.card?.familyId} grade={d.card?.grade} steps={d.steps.map((s) => s.label)} level={1} sketch width="min(200px, (100dvh - 390px) / 1.34)" />
+          <p className="fm-inked">
+            <svg width="20" height="24" viewBox="0 0 22 26" aria-hidden="true"><path d="M14 24C9 18 7 12 8 3M3 8l5-6 5 6" stroke="currentColor" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            Inked in when the lesson is learned
+          </p>
+          <div className="h">{low || right1(d) ? (c.step ? `Step ${c.step} first` : 'One more look first') : `Round ${c.next} is ready`}</div>
+          <div className="ssub2">{note}</div>
+          <button type="button" className="fm-go arrow" onClick={run(lead)}>{lead.label}<Arrow /></button>
+          <div className="fm-links">
+            {rest.map((a) => (
+              <button key={a.label} type="button" className="fm-link" onClick={run(a)}>{a.label}</button>
+            ))}
+            {!rest.some((a) => a.kind === 'back') && <button type="button" className="fm-link" onClick={p.onBack}>Back to lessons</button>}
+          </div>
           {p.askCheckin && <RateRow onRate={p.onRate} />}
         </div>
       )}
@@ -467,8 +698,8 @@ function Story(p: RoundMomentProps) {
 /* ---------------------------------------------------------------- the stage */
 
 export function RoundMomentStage(p: RoundMomentProps): ReactPortal {
-  // The step-back and the first-round question are always on the thread, where there is room for the choices.
-  const variant = p.stepBack ? 0 : (Math.max(1, p.data.visitRound) - 1) % 3
+  // The step-back is always on the thread, where there is room for its choices.
+  const variant = p.stepBack ? 0 : (Math.max(1, p.data.round) - 1) % 3
   const label = 'Round done'
   return createPortal(
     <div className="fm" role="dialog" aria-modal="true" aria-label={label}>

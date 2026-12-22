@@ -30,12 +30,20 @@ export function useLearnedMoment(opts: { nodeId: string; title: string; steps: s
   const shown = useRef(false)
   const [after, setAfter] = useState<LearnerNodeCatalog | null>(null)
   const [stage, setStage] = useState<'card' | 'deck' | null>(null)
+  const [base, setBase] = useState<LearnerNodeCatalog | null>(null)
+  const [kind, setKind] = useState({ mastered: false, learnedBefore: false })
 
   useEffect(() => {
+    let dead = false
     before.current = fetchCatalog()
+    setBase(null)
+    void before.current.then((c) => { if (!dead) setBase(c) })
     shown.current = false
     setAfter(null)
     setStage(null)
+    return () => {
+      dead = true
+    }
   }, [nodeId])
 
   useEffect(() => {
@@ -47,7 +55,9 @@ export function useLearnedMoment(opts: { nodeId: string; title: string; steps: s
     void (async () => {
       const base = await before.current
       const was = base?.lessons?.find((l) => l.nodeId === nodeId)
-      if (!base || !was || isLearned(was)) return
+      if (!base || !was || was.mastered) return
+      // Already Learned: the only moment left is Mastered.
+      const learnedBefore = isLearned(was)
       try {
         await flush()
       } catch {
@@ -56,8 +66,11 @@ export function useLearnedMoment(opts: { nodeId: string; title: string; steps: s
       for (let i = 0; i < 3 && !dead; i++) {
         const cat = await fetchCatalog()
         const now = cat?.lessons.find((l) => l.nodeId === nodeId)
-        if (cat && now && isLearned(now)) {
-          if (!dead) setAfter(cat)
+        if (cat && now && (learnedBefore ? now.mastered : isLearned(now))) {
+          if (!dead) {
+            setAfter(cat)
+            setKind({ mastered: now.mastered, learnedBefore })
+          }
           return
         }
         if (i < 2) await wait(1500)
@@ -73,6 +86,11 @@ export function useLearnedMoment(opts: { nodeId: string; title: string; steps: s
   const deckDone = family.length > 0 && family.every(isLearned)
   const myIdx = family.findIndex((l) => l.nodeId === nodeId)
   const next = family.slice(myIdx + 1).find((l) => !isLearned(l)) ?? null
+
+  const own = base?.lessons?.find((l) => l.nodeId === nodeId)
+  /** This lesson's card: family and grade, for the pencil card on round done. */
+  const card = own ? { family: own.familyName, familyId: own.familyId, grade: own.grade } : undefined
+  const toLessons = () => navigate('/learner/lessons')
 
   /** Wrap an exit action of the round-done screen: show the moment first when it applies. */
   const gate = useCallback(
@@ -91,15 +109,18 @@ export function useLearnedMoment(opts: { nodeId: string; title: string; steps: s
   if (stage === 'card' && me) {
     node = (
       <EarnedCardStage
-        kind="learned"
+        kind={kind.mastered ? 'mastered' : 'learned'}
         title={title}
         family={me.familyName}
         familyId={me.familyId}
         grade={me.grade}
         steps={steps}
-        deck={family.length ? { n: family.filter(isLearned).length - 1, total: family.length } : undefined}
+        deck={family.length ? { n: family.filter(isLearned).length - (kind.learnedBefore ? 0 : 1), total: family.length } : undefined}
+        counted={kind.learnedBefore}
+        addLabel={kind.learnedBefore ? 'See my deck' : 'Add to my deck'}
+        onClose={toLessons}
         onAdd={() => {
-          if (deckDone) setStage('deck')
+          if (deckDone && !kind.learnedBefore) setStage('deck')
           else navigate('/learner/lessons', { state: { justLearned: nodeId } })
         }}
         secondaryLabel={next ? 'Start the next lesson' : undefined}
@@ -114,8 +135,9 @@ export function useLearnedMoment(opts: { nodeId: string; title: string; steps: s
         lessons={family.map((l) => ({ title: l.title, familyId: l.familyId }))}
         doneLabel="See my deck"
         onDone={() => navigate('/learner/lessons', { state: { justLearned: nodeId, deckComplete: true } })}
+        onClose={toLessons}
       />
     )
   }
-  return { gate, stage: node }
+  return { gate, stage: node, card }
 }

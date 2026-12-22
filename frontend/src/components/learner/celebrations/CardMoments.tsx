@@ -6,6 +6,7 @@ import { FamilyArt, tintFor } from '@/components/learner/cards/FamilyArt'
 import { useAuthStore } from '@/store/useAuthStore'
 import './celebrations.css'
 import './finishing.css'
+import { useMomentKeys } from './useMomentKeys'
 
 /*
  * The earned card and the deck (handover handoff-finishing-moments-build-2026-12-19):
@@ -73,7 +74,7 @@ export function LessonCard({ title, family, familyId, grade, steps = [], context
         {familyId ? (
           <div className={`fm-card-art tint-${tintFor(familyId)}`}>
             {play && <div className="fm-art grey"><FamilyArt familyId={familyId} state="earned" /></div>}
-            <div className="fm-art col"><FamilyArt familyId={familyId} state="earned" /></div>
+            <div className="fm-art col"><FamilyArt familyId={familyId} state={sketch ? 'sketch' : 'earned'} /></div>
             {play && <span className="fm-pen" aria-hidden="true" />}
           </div>
         ) : (
@@ -118,6 +119,8 @@ export interface EarnedCardProps {
   context?: string
   /** This family's deck: lessons learned before this card, and lessons in all. */
   deck?: { n: number; total: number }
+  /** The card is already in that count (Mastered after Learned). */
+  counted?: boolean
   /** Mastered: the line under the heading. */
   detail?: string
   /** After the card flies into the deck. */
@@ -126,9 +129,11 @@ export interface EarnedCardProps {
   /** A second choice under the main button, for example the next lesson. */
   secondaryLabel?: string
   onSecondary?: () => void
+  /** Esc: leave without the flight. */
+  onClose?: () => void
 }
 
-export function EarnedCardStage({ kind, title, family, familyId, grade, steps, context, deck, detail, onAdd, addLabel = 'Add to my deck', secondaryLabel, onSecondary }: EarnedCardProps) {
+export function EarnedCardStage({ kind, title, family, familyId, grade, steps, context, deck, counted, detail, onAdd, addLabel = 'Add to my deck', secondaryLabel, onSecondary, onClose }: EarnedCardProps) {
   const [flying, setFlying] = useState(false)
   const [landed, setLanded] = useState(false)
   const timer = useRef<number>(0)
@@ -144,8 +149,10 @@ export function EarnedCardStage({ kind, title, family, familyId, grade, steps, c
     landTimer.current = window.setTimeout(() => setLanded(true), reduce ? 0 : 450)
     timer.current = window.setTimeout(onAdd, reduce ? 0 : 650)
   }
+  const root = useRef<HTMLDivElement>(null)
+  useMomentKeys(root, add, onClose ?? onAdd)
   return createPortal(
-    <div className="fm" role="dialog" aria-modal="true" aria-label={head}>
+    <div ref={root} className="fm" role="dialog" aria-modal="true" aria-label={head}>
       <div className="fm-ph fm-earn">
         <div className="fm-body">
           <h2>{head}</h2>
@@ -154,7 +161,7 @@ export function EarnedCardStage({ kind, title, family, familyId, grade, steps, c
           {deck && (
             <div className="fm-stk">
               <span aria-hidden="true"><i /><i /><i /></span>
-              <p>{shortFamily(family ?? 'Maths')} deck <b>{deck.n + (landed ? 1 : 0)} of {deck.total}</b></p>
+              <p>{shortFamily(family ?? 'Maths')} deck <b>{deck.n + (landed && !counted ? 1 : 0)} of {deck.total}</b></p>
             </div>
           )}
         </div>
@@ -178,15 +185,18 @@ export interface DeckCompleteProps {
   lessons: { title: string; familyId?: string }[]
   onDone: () => void
   doneLabel?: string
+  onClose?: () => void
 }
 
-export function DeckCompleteStage({ family, grade, lessons, onDone, doneLabel = 'See my deck' }: DeckCompleteProps) {
+export function DeckCompleteStage({ family, grade, lessons, onDone, doneLabel = 'See my deck', onClose }: DeckCompleteProps) {
+  const root = useRef<HTMLDivElement>(null)
+  useMomentKeys(root, onDone, onClose ?? onDone)
   const user = useAuthStore((s) => s.user)
   const n = lessons.length
   const fam = shortFamily(family)
   const say = `All ${n}. That's the whole ${fam} deck${grade ? ` for Grade ${grade}` : ''}.`
   return createPortal(
-    <div className="fm" role="dialog" aria-modal="true" aria-label="Whole deck done">
+    <div ref={root} className="fm" role="dialog" aria-modal="true" aria-label="Whole deck done">
       <div className="fm-ph fm-deck">
         <div className="fm-conf" aria-hidden="true">
           {Array.from({ length: 30 }, (_, i) => (
