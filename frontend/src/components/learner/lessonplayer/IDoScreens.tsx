@@ -98,7 +98,6 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
     () => new Set((screen.recap ?? []).flatMap((r) => (r.show !== undefined ? [r.show] : [])))
   )
   const [fadeRows, setFadeRows] = useState<Set<number>>(new Set())
-  const [values, setValues] = useState<Record<string, string>>({})
   const lastRef = useRef<HTMLDivElement>(null)
   const checkRef = useRef<HTMLDivElement>(null)
   const instrRef = useRef<HTMLDivElement>(null)
@@ -193,7 +192,6 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
     say: setSay,
     toast: showToast,
     addNote: (n) => addNote(n),
-    setValue: (pid, v) => setValues((p) => ({ ...p, [pid]: v })),
     stageRoot: () => stageRef.current,
     done: () => setStageDone(true),
   }
@@ -211,9 +209,8 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
     setReread(false)
   }
 
-  // Screen start: build counter at zero, authored notes and highlights, the rule when there is nothing to find first.
+  // Screen start: authored notes and highlights, the rule when there is nothing to find first.
   useEffect(() => {
-    if (screen.build?.counter && idxPid) setValues({ [idxPid]: '0 tiles' })
     const h: Record<string, 'y' | 'r'> = {}
     screen.highlights?.forEach((x) => x.targets.forEach((t) => { h[t] = x.tone === 'red' ? 'r' : 'y' }))
     if (Object.keys(h).length) setHl(h)
@@ -364,7 +361,7 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
 
         {rows.length > 0 && resultStage < 2 && (
           <div className={screen.recap ? 'tl-recap' : undefined} style={screen.recap ? undefined : { display: 'contents' }}>
-          <Eq rows={rows} values={values} hiddenRows={hiddenRows} fadeRows={fadeRows} className={resultStage === 1 ? 'fade' : ''} {...eqProps} />
+          <Eq rows={rows} hiddenRows={hiddenRows} fadeRows={fadeRows} className={resultStage === 1 ? 'fade' : ''} {...eqProps} />
           </div>
         )}
         {resultRows && resultStage === 2 && <Eq rows={resultRows} values={resultVals} size={size} hl={hl} className="pop" />}

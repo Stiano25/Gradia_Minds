@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { useAutoFit } from './useAutoFit'
 import { useKeyboard } from './useKeyboard'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
@@ -56,6 +56,15 @@ interface Cta {
   onClick: () => void
   extra?: { label: string; onClick: () => void }
 }
+
+/** Wider than a phone (the same bounds as the tablet and laptop rules in player.css). */
+const WIDE = '(min-width: 700px) and (min-height: 500px)'
+const onWideChange = (cb: () => void) => {
+  const mq = window.matchMedia(WIDE)
+  mq.addEventListener('change', cb)
+  return () => mq.removeEventListener('change', cb)
+}
+const useWide = () => useSyncExternalStore(onWideChange, () => window.matchMedia(WIDE).matches)
 
 /** Put the cursor back in the answer box. */
 function reopenAnswer() {
@@ -402,6 +411,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
   useAutoFit(rootRef, topRef)
   const askLeave = p.phase === 'intro' || p.phase === 'summary' || leaving ? null : () => setLeaving(true)
   useKeyboard(rootRef, askLeave)
+  const wide = useWide()
   useEffect(() => {
     topRef.current?.scrollIntoView?.({ block: 'start' })
   }, [p.phase, p.round?.idx])
@@ -606,30 +616,37 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
       )}
 
       {p.phase === 'hardestLine' && (
-        <section className="tl-sec-plain">
+        <section className="tl-sec-plain tl-ask">
           <h2 className="font-heading text-2xl font-bold leading-snug">Tap the step that was hardest to follow.</h2>
-          <ol className="mt-4 space-y-3">
-            {node.steps.map((st, i) => (
-              <li key={st.id}>
-                <button
-                  type="button"
-                  className="tl-opt w-full"
-                  onClick={() => p.tapHardestLine(st.id)}
-                >
-                  Step {i + 1}: {pp(st.label)}
+          {wide ? (
+            <Dock el={dockEl}>
+              <div className="tl-opts tl-askopts" role="group" aria-label="Choices">
+                {node.steps.map((st, i) => (
+                  <button key={st.id} type="button" className="tl-chip" onClick={() => p.tapHardestLine(st.id)}>
+                    Step {i + 1}: {pp(st.label)}
+                  </button>
+                ))}
+                <button type="button" className="tl-chip" onClick={() => p.tapHardestLine(null)}>
+                  All clear
+                </button>
+              </div>
+            </Dock>
+          ) : (
+            <ol className="mt-4 space-y-3">
+              {node.steps.map((st, i) => (
+                <li key={st.id}>
+                  <button type="button" className="tl-opt w-full" onClick={() => p.tapHardestLine(st.id)}>
+                    Step {i + 1}: {pp(st.label)}
+                  </button>
+                </li>
+              ))}
+              <li>
+                <button type="button" className="tl-opt w-full" onClick={() => p.tapHardestLine(null)}>
+                  All clear
                 </button>
               </li>
-            ))}
-            <li>
-              <button
-                type="button"
-                className="tl-opt w-full"
-                onClick={() => p.tapHardestLine(null)}
-              >
-                All clear
-              </button>
-            </li>
-          </ol>
+            </ol>
+          )}
         </section>
       )}
 
@@ -673,11 +690,11 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
       )}
 
       {p.phase === 'youDo' && p.confidencePending && (
-        <section className="tl-sec-plain">
+        <section className="tl-sec-plain tl-ask">
           <h2 className="font-heading text-2xl font-bold leading-snug">How sure are you?</h2>
-          <div className="mt-4 flex flex-col gap-3">
-            {([['Not sure', 1], ['Quite sure', 2], ['Very sure', 3]] as const).map(([text, n]) => (
-              <button key={n} type="button" className="tl-opt" onClick={() => p.submitConfidence(n)}>
+          {(() => {
+            const choices = ([['Not sure', 1], ['Quite sure', 2], ['Very sure', 3]] as const).map(([text, n]) => (
+              <button key={n} type="button" className={wide ? 'tl-chip' : 'tl-opt'} onClick={() => p.submitConfidence(n)}>
                 <span className="inline-flex gap-0.5" aria-hidden="true">
                   {Array.from({ length: n }, (_, k) => (
                     <Star key={k} size={20} strokeWidth={2.4} fill="#FFC81E" />
@@ -685,8 +702,15 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
                 </span>
                 {text}
               </button>
-            ))}
-          </div>
+            ))
+            return wide ? (
+              <Dock el={dockEl}>
+                <div className="tl-opts tl-askopts" role="group" aria-label="Choices">{choices}</div>
+              </Dock>
+            ) : (
+              <div className="mt-4 flex flex-col gap-3">{choices}</div>
+            )
+          })()}
         </section>
       )}
 

@@ -121,7 +121,7 @@ function obstacles(stage: HTMLElement, sr: DOMRect, z: number, self: HTMLElement
  * Move a note until it clears every obstacle by CLEAR px. Tries right, left, above, then below, each time stepping
  * past whatever it still overlaps. Returns the first position with nothing overlapping, or null if every direction fails.
  */
-function nudge(x: number, y: number, w: number, h: number, obs: Box[], maxX: number): { x: number; y: number } | null {
+function nudge(x: number, y: number, w: number, h: number, obs: Box[], minX: number, maxX: number): { x: number; y: number } | null {
   const free = (cx: number, cy: number) => !obs.some((o) => hits({ l: cx, t: cy, r: cx + w, b: cy + h }, o, CLEAR))
   if (free(x, y)) return { x, y }
   for (const dir of ['right', 'left', 'above', 'below'] as const) {
@@ -134,7 +134,7 @@ function nudge(x: number, y: number, w: number, h: number, obs: Box[], maxX: num
       else if (dir === 'left') cx = hit.l - w - CLEAR - 1
       else if (dir === 'above') cy = hit.t - h - CLEAR - 1
       else cy = hit.b + CLEAR + 1
-      cx = Math.max(2, Math.min(maxX, cx))
+      cx = Math.max(minX, Math.min(maxX, cx))
       cy = Math.max(0, cy)
       if (cx === px && cy === py) break
     }
@@ -165,7 +165,9 @@ function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec): Placed 
   const dist = spec.dist ?? 44
   const gap = TIP_GAP
   const w = noteEl.offsetWidth, h = noteEl.offsetHeight
-  const maxX = Math.max(2, SW - w - 2)
+  // Recap notes keep a margin from the card edge (their rows are wide, so a note over an end would otherwise touch it).
+  const minX = stage.querySelector('.tl-recap') ? 12 : 2
+  const maxX = Math.max(minX, SW - w - minX)
   let x: number, y: number
   const want = spec.side ?? 'above'
   if (want === 'above') { x = U.cx - w / 2; y = U.t - dist - h }
@@ -173,10 +175,10 @@ function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec): Placed 
   else if (want === 'right') { x = U.r + dist; y = U.t - h * 0.6 }
   else { x = U.l - dist - w; y = U.t - h * 0.6 }
   // Keep the whole note inside the stage so nothing is cropped.
-  x = Math.max(2, Math.min(maxX, x))
+  x = Math.max(minX, Math.min(maxX, x))
   y = Math.max(0, y)
   const obs = obstacles(stage, sr, z, noteEl)
-  const moved = nudge(x, y, w, h, obs, maxX)
+  const moved = nudge(x, y, w, h, obs, minX, maxX)
   if (moved) { x = moved.x; y = moved.y }
   // Arrows other notes have already drawn: this note and its arrows keep clear of them.
   const others: Pt[][] = []
@@ -232,7 +234,7 @@ function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec): Placed 
     const top = Math.max(0, SH - h - 2)
     let best: { x: number; y: number } | null = null, bestD = Infinity
     for (let cy = 0; cy <= top; cy += 6) {
-      for (let cx = 2; cx <= maxX; cx += 6) {
+      for (let cx = minX; cx <= maxX; cx += 6) {
         const d = Math.hypot(cx - x, cy - y)
         if (d < bestD && ok(cx, cy)) { best = { x: cx, y: cy }; bestD = d }
       }
