@@ -173,7 +173,7 @@ export const loadChildHome = async (child: HomeChild, sample: boolean, force = f
 /** STUB: no parent endpoint returns the question, the child's working or the worked fix yet. Returns null outside the dev sample. */
 export const loadWalkthrough = async (childName: string, lessonTitle: string, sample: boolean): Promise<WalkthroughData | null> => {
   if (!sample) return null
-  return { ...SAMPLE_WALKTHROUGH, lessonTitle, ask: SAMPLE_WALKTHROUGH.ask.replace('{name}', childName) }
+  return { ...SAMPLE_WALKTHROUGH, lessonTitle, ask: SAMPLE_WALKTHROUGH.ask.replace('{name}', childName), needFor: SAMPLE_WALKTHROUGH.needFor?.replace('{name}', childName) }
 }
 
 /* ---------- The home message (parent-home-lines-v1.md) ---------- */

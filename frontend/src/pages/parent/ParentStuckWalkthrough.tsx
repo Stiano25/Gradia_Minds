@@ -2,22 +2,33 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { ArrowLeft, X } from 'lucide-react'
 import { Avatar } from '@/components/avatars'
-import { isSampleMode, loadWalkthrough, withSample, type WalkthroughData } from './home/parentHomeData'
-import { Dock, LoadError, Skeleton, Stage, useChildHome } from './home/parentParts'
+import { isSampleMode, loadWalkthrough, setSelectedChildId, withSample, type WalkthroughData } from './home/parentHomeData'
+import { Dock, LoadError, Maths, Skeleton, Stage, useChildHome } from './home/parentParts'
 
-/** Writes "2/3 + 1 1/2" with the fractions stacked, the way the lesson draws them. */
-const Maths = ({ text }: { text: string }) => {
-  const parts: ReactNode[] = []
-  const re = /(\d+)\/(\d+)/g
-  let last = 0
-  let match: RegExpExecArray | null
-  while ((match = re.exec(text))) {
-    if (match.index > last) parts.push(text.slice(last, match.index))
-    parts.push(<span key={match.index} className="ph-frac"><span>{match[1]}</span><span>{match[2]}</span></span>)
-    last = match.index + match[0].length
-  }
-  if (last < text.length) parts.push(text.slice(last))
-  return <>{parts}</>
+/** The child's line with the slipped sign circled, the note above it and the arrow pointing down at it. */
+const Marked = ({ text, note }: { text: string; note: string }) => {
+  const match = text.match(/^(.*?) ([+×÷−]) (.*)$/)
+  if (!match) return <><Maths text={text} /><span className="ph-note-hand is-after">{note}</span></>
+  return (
+    <>
+      <Maths text={match[1]} />
+      <span className="ph-mark">
+        {match[2]}
+        <span className="ph-note-hand">
+          <svg viewBox="0 0 26 34" aria-hidden="true"><path d="M24 7 C12 7 7 16 9 30 M9 30 l-5 -7 M9 30 l6 -6" fill="none" stroke="#946800" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          <span>{note}</span>
+        </span>
+      </span>
+      <Maths text={match[3]} />
+    </>
+  )
+}
+
+/** The question with the part to do first underlined. */
+const Underlined = ({ text, part }: { text: string; part?: string }) => {
+  const at = part ? text.indexOf(part) : -1
+  if (!part || at < 0) return <Maths text={text} />
+  return <><Maths text={text.slice(0, at).trim()} /><span className="ph-under"><Maths text={part} /></span><Maths text={text.slice(at + part.length).trim()} /></>
 }
 
 const LABELS = ['The question', 'What {name} does', 'Why', 'The right way', 'How you can help']
@@ -93,16 +104,39 @@ export const ParentStuckWalkthrough = () => {
   const next = () => { setPicked(null); setStep(step + 1) }
   const label = (i: number) => LABELS[i].replace('{name}', name)
 
+  // The approved ending: the next lesson that needs help, or the rest of the subject, then back to the child's home.
+  const backHome = <Link to={withSample('/parent', sample)} className="ph-ghost" onClick={() => setSelectedChildId(home.child.id)}>Back to {name}</Link>
+  const endDock = nextGap ? (
+    <Dock
+      label={`Next: ${nextGap}`}
+      sub="Needs help"
+      to={withSample(`/parent/child/${childId}/subject/${subjectKey}/stuck?lesson=${index + 1}`, sample)}
+      ghost={backHome}
+    />
+  ) : (
+    <Dock label={`See the rest of ${subject.name}`} to={subjectPath} ghost={backHome} />
+  )
+
+  const endHead = (onBack: () => void) => (
+    <div className="ph-top ph-top-title">
+      <button type="button" className="ph-back" onClick={onBack} aria-label="Back"><ArrowLeft size={24} aria-hidden="true" /></button>
+      <p className="ph-h ph-h-bar">{title}</p>
+      <span className="ph-top-space" aria-hidden="true" />
+    </div>
+  )
+
   // ---- Real parents: only what we can back up (no question or working yet) ----
   if (!data) {
     if (step >= 2) {
       return (
         <Stage>
+          {endHead(() => setStep(1))}
           <div className="ph-center ph-fade">
-            <h1 className="ph-h">Thank you. Tell {name} well done for trying.</h1>
+            <span className="ph-end-avatar"><Avatar id={home.child.avatar || undefined} name={name} size={72} /></span>
+            <h1 className="ph-h ph-h-step">Thank you. Tell {name} well done for trying.</h1>
             <p className="ph-sub">Gradia keeps {lessonTitle} in {name}&rsquo;s lessons until it clicks.</p>
           </div>
-          <Dock label={`Back to ${name}`} to={subjectPath} arrow={false} />
+          {endDock}
         </Stage>
       )
     }
@@ -118,7 +152,7 @@ export const ParentStuckWalkthrough = () => {
           ) : (
             <>
               <h2 className="ph-h ph-h-step">One thing you can do</h2>
-              <p className="ph-sub">Ask {name} to say out loud how they work out a {lessonTitle} question, one step at a time. Listen first. Don&rsquo;t correct yet.</p>
+              <p className="ph-sub">Ask {name} to say out loud how they work out a {lessonTitle} question. Listen first. Don&rsquo;t correct yet.</p>
             </>
           )}
         </div>
@@ -154,22 +188,13 @@ export const ParentStuckWalkthrough = () => {
   if (step >= 6) {
     return (
       <Stage>
-        <div className="ph-top"><button type="button" className="ph-back" onClick={() => setStep(5)} aria-label="Back"><ArrowLeft size={24} aria-hidden="true" /></button></div>
+        {endHead(() => setStep(5))}
         <div className="ph-center ph-fade">
           <span className="ph-end-avatar"><Avatar id={home.child.avatar || undefined} name={name} size={72} /></span>
           <h2 className="ph-h ph-h-step">{name} redoes it in the next lesson</h2>
           <p className="ph-sub">You&rsquo;ll see how it went here.</p>
         </div>
-        {nextGap ? (
-          <Dock
-            label={`Next: ${nextGap}`}
-            sub="Needs help"
-            to={withSample(`/parent/child/${childId}/subject/${subjectKey}/stuck?lesson=${index + 1}`, sample)}
-            ghost={<Link to={subjectPath} className="ph-ghost">Back to {name}</Link>}
-          />
-        ) : (
-          <Dock label={`Back to ${name}`} to={subjectPath} arrow={false} />
-        )}
+        {endDock}
       </Stage>
     )
   }
@@ -198,12 +223,11 @@ export const ParentStuckWalkthrough = () => {
         <p className="ph-math"><Maths text={data.question} /></p>
         <hr className="ph-rule" />
         {data.wrongLines.map((line, i) => (
-          <p key={line} className="ph-math ph-math-lines">
-            {i === data.wrongMark && <span className="ph-note-hand"><span>{data.wrongNote}</span><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M2 4 C16 2 18 12 16 24 M16 24 l-5 -6 M16 24 l5 -6" fill="none" stroke="#946800" strokeWidth="2" strokeLinecap="round" /></svg></span>}
-            <Maths text={line} />
+          <p key={line} className={`ph-math ph-math-lines ${i === data.wrongMark ? 'ph-math-noted' : ''}`}>
+            {i === data.wrongMark ? <Marked text={line} note={data.wrongNote} /> : <Maths text={line} />}
           </p>
         ))}
-        <p className="ph-foot">Worked back from {name}&rsquo;s answer, <Maths text={answerOf(data.wrongLines[data.wrongLines.length - 1])} /></p>
+        <p className="ph-foot">Worked back from {name}&rsquo;s answer, {answerOf(data.wrongLines[data.wrongLines.length - 1])}</p>
       </div>
     )
     foot = data.tries && <p className="ph-sub ph-num"><b>{data.tries.wrong} of {name}&rsquo;s {data.tries.total} tries</b> went this way.</p>
@@ -224,12 +248,13 @@ export const ParentStuckWalkthrough = () => {
         </p>
       </div>
     )
-    dock = <Dock label={solved ? 'Next' : 'Next'} onClick={next} disabled={!solved} />
+    // No button until the parent has tapped the right part.
+    dock = solved ? <Dock label="Next" onClick={next} /> : null
   } else if (step === 3) {
     heading = data.fixTitle || 'The right way'
     body = (
       <div className="ph-paper">
-        <p className="ph-math"><Maths text={data.question} /></p>
+        <p className="ph-math"><Underlined text={data.question} part={data.check.options.find((option) => option.correct)?.label} /></p>
         <hr className="ph-rule" />
         {data.fixLines.map((line, i) => (
           <p key={line} className={`ph-math ph-math-lines ${i === data.fixLines.length - 1 ? 'is-right' : ''}`}><Maths text={line} /></p>

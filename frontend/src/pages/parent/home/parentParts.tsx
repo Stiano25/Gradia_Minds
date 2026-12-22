@@ -20,6 +20,21 @@ export const Stage = ({ children, wide }: { children: ReactNode; wide?: boolean 
   )
 }
 
+/** Writes "2/3 + 1 1/2" with the fractions stacked, the way the lesson draws them. */
+export const Maths = ({ text }: { text: string }) => {
+  const parts: ReactNode[] = []
+  const re = /(\d+)\/(\d+)/g
+  let last = 0
+  let match: RegExpExecArray | null
+  while ((match = re.exec(text))) {
+    if (match.index > last) parts.push(text.slice(last, match.index))
+    parts.push(<span key={match.index} className="ph-frac"><span>{match[1]}</span><span>{match[2]}</span></span>)
+    last = match.index + match[0].length
+  }
+  if (last < text.length) parts.push(text.slice(last))
+  return <>{parts}</>
+}
+
 /** The one main button, fixed at the bottom. `to` makes it a link. */
 export const Dock = ({
   label, to, onClick, disabled, arrow = true, ghost, sub, submit, tone,

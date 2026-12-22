@@ -31,7 +31,7 @@ export interface WalkthroughData {
 
 export const SAMPLE_WALKTHROUGH: WalkthroughData = {
   lessonTitle: 'Combined operations on fractions with brackets',
-  needFor: 'Needed for the next lesson, brackets with fractions.',
+  needFor: '{name} needs this for the next lesson, brackets with fractions.',
   question: '2/3 + 1/2 × 3/4',
   tries: { wrong: 6, total: 9 },
   wrongLines: ['2/3 + 1/2 = 7/6', '7/6 × 3/4 = 7/8'],
