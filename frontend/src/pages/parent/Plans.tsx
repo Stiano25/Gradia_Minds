@@ -254,7 +254,7 @@ export const Plans = () => {
   const errorLine = error && <p role="alert" className="pl-msg pl-err">{error}</p>
 
   return (
-    <Stage>
+    <Stage className="ph-w-plans">
       <div className="pst">
         <div className="ph-top"><BackLink to="/parent/settings" label="Back to settings" /></div>
         <h1 className="ph-h">Choose a family plan</h1>
