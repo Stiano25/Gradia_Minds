@@ -304,6 +304,7 @@ export function IDoScreens({ screen, pos, total, lastLabel = 'Your turn', plain,
 
   const onTapPart = (pid: string) => {
     if (tapped.includes(pid)) return
+    setToast(null) // a right tap clears the "not that one" message
     const next = [...tapped, pid]
     setTapped(next)
     const k = next.length
