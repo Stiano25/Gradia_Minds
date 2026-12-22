@@ -77,7 +77,7 @@ function nearValues(q, blocked) {
   if (!q.round) {
     for (const [k, m] of [['one', 1], ['ten', 10]]) {
       if (blocked.has(k) || (k === 'ten' && size < 50)) continue;
-      for (const s of [1, -1]) out.push(+(a + s * m * u).toFixed(6));
+      for (const s of [1, -1]) out.push(Number((a + s * m * u).toFixed(dp(q.answer))));
     }
   }
   out.push(...swaps(a, q.answer));
