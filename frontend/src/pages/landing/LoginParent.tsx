@@ -54,11 +54,11 @@ export const LoginParent = () => {
   return (
     <div className="gs">
       <form onSubmit={handleSubmit} className="gs-main gs-form">
-        <div className="gs-bar">
+        <div className="gs-bar mid">
           <button type="button" className="gs-back" onClick={() => navigate('/login')}>
             &lsaquo; Back
           </button>
-          <Logo variant="mark" tone="dark" alt="Gradia Minds" />
+          <Logo variant="horizontal" tone="dark" alt="Gradia Minds" />
         </div>
         <div className="gs-body">
           <h1 className="gs-h">Welcome back</h1>
