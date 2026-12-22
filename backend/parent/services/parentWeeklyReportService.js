@@ -92,7 +92,7 @@ const parseRoundTime = (at) => {
   return new Date(at);
 };
 
-const linkedChild = async (parentId, childId) => {
+export const linkedChild = async (parentId, childId) => {
   const db = getDbClient();
   const { data: link, error: linkError } = await db.from('parent_child_links')
     .select('child_id')
