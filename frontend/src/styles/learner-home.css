@@ -164,6 +164,52 @@
   .lh-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 
+/* ---------- learner home: keyboard, then wide screens (plan-v1: today large on the left, what comes after to the right) ---------- */
+.lh-split, .lh-today, .lh-side { display: contents; }
+.lh-ahead { display: none; }
+.lh-home .lh-go { max-width: 420px; margin-left: auto; margin-right: auto; }
+@media (hover: hover) { .lh-home .lh-go:not(:disabled):hover { filter: brightness(1.06); } }
+
+/* tall phones have room for the wider gap above the button in h1 to h6 */
+@media (max-width: 767px) and (min-height: 800px) {
+  .lh-home .lh-note + .lh-act, .lh-home .lh-today + .lh-side .lh-act { margin-top: 44px; }
+}
+
+/* side by side on landscape tablets and laptops, including short ones; portrait tablets keep the stack */
+@media (min-width: 900px) and (orientation: landscape) {
+  .lh[data-col="narrow"] { --col: 1100px; }
+  .lh[data-col="narrow"] .lh-main { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+  .lh-home { --card: clamp(260px, calc((100dvh - 410px) * 1.24), 420px); padding-bottom: 8px; }
+  .lh-home .lh-h { max-width: none; margin-top: 8px; }
+  .lh-split { display: flex; justify-content: center; align-items: stretch; gap: 40px; margin-top: 16px; text-align: center; }
+  .lh-today { display: block; flex: none; width: var(--card); }
+  .lh-side { display: flex; flex-direction: column; justify-content: flex-end; flex: 0 1 520px; min-width: 0; padding-bottom: 8px; }
+  .lh-today .lh-cardwrap { margin-top: 0; }
+  .lh-today .lc-large { width: var(--card); }
+  .lh-today .lh-note { width: min(340px, 100%); margin-top: 16px; }
+  .lh-side .lh-act { margin-top: auto; }
+  .lh-side .lh-route { display: none; }
+  /* the line of next lessons sits level with the middle of today's card */
+  .lh-ahead { order: -1; display: flex; align-items: flex-start; justify-content: center; gap: 10px; list-style: none; margin: auto 0; padding: 0; }
+  .lh-aarrow { flex: none; margin-top: 40px; }
+  .lh-astop { display: flex; flex-direction: column; align-items: center; flex: 0 1 140px; min-width: 0; }
+  .lh-astop .lc-mini { width: 100%; max-width: 120px; padding: 5px; border-radius: 16px; }
+  .lh-alabel { margin-top: 10px; font-size: 14px; line-height: 1.3; color: #cfcdd9; text-wrap: balance; }
+  /* every lesson done: the cards on the left, the button at the foot of the right panel */
+  .lh-split[data-none] .lh-today { width: 420px; }
+  .lh-split[data-none] .lh-side { flex-basis: 420px; }
+  .lh-split[data-none] .lh-fan { margin-top: 48px; }
+  /* narrower than under a lesson card, so the arrow stays under the fan of cards */
+  .lh-split[data-none] .lh-note { width: 270px; }
+  /* loading and did-not-load stay centred */
+  .lh-home > .lh-cardwrap { margin-top: 16px; }
+  .lh-home > .lh-cardwrap .lc-large.lc-ghost { height: min(340px, calc(100dvh - 300px)); overflow: hidden; }
+  .lh-home > .lh-act-low { margin-top: 24px; }
+}
+@media (min-width: 1500px) and (min-height: 950px) {
+  .lh-home { --card: 460px; }
+}
+
 /* ---------- print + reduced motion ---------- */
 @media print { .lh-top, .lh-bar { display: none !important; } .lh-page-sub { margin-top: 0; } }
 @media (prefers-reduced-motion: reduce) {

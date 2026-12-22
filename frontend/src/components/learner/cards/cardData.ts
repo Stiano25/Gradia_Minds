@@ -14,8 +14,11 @@ export interface CardInfo {
 /** Drop a bracketed part of a lesson name for small labels. */
 export const cleanTitle = (t: string) => t.replace(/\s*\(.*?\)/g, '').trim()
 
+/** Learned or any later level. The catalog only flags "mastered" (top level) and "inProgress" (not yet Learned). */
+export const isLearnedLesson = (l: Pick<LearnerNodeChoice, 'mastered' | 'inProgress' | 'started'>): boolean => l.mastered || (!!l.started && !l.inProgress)
+
 export const stateOfLesson = (l: Pick<LearnerNodeChoice, 'mastered' | 'inProgress' | 'started'>): CardState =>
-  l.mastered ? 'earned' : l.inProgress || l.started ? 'ink' : 'sketch'
+  isLearnedLesson(l) ? 'earned' : l.inProgress || l.started ? 'ink' : 'sketch'
 
 const toCard = (l: LearnerNodeChoice): CardInfo => ({
   key: l.nodeId,
@@ -34,8 +37,8 @@ export interface CardGroups {
 
 export function groupCards(catalog: LearnerNodeCatalog): CardGroups {
   const lessons = catalog.lessons ?? []
-  const earned = lessons.filter((l) => l.mastered).map(toCard)
-  const progress = lessons.filter((l) => !l.mastered && (l.inProgress || l.started)).map(toCard)
+  const earned = lessons.filter(isLearnedLesson).map(toCard)
+  const progress = lessons.filter((l) => !isLearnedLesson(l) && (l.inProgress || l.started)).map(toCard)
   const open = lessons.filter((l) => !l.mastered && !l.inProgress && !l.started)
   const rec = open.findIndex((l) => l.nodeId === catalog.recommendedNodeId || l.isRecommended)
   const ordered = rec > 0 ? [open[rec], ...open.slice(0, rec), ...open.slice(rec + 1)] : open
@@ -43,4 +46,4 @@ export function groupCards(catalog: LearnerNodeCatalog): CardGroups {
 }
 
 /** The number on the card icon in the header: lessons learned. */
-export const countEarned = (catalog: LearnerNodeCatalog | null): number | null => (catalog ? (catalog.lessons ?? []).filter((l) => l.mastered).length : null)
+export const countEarned = (catalog: LearnerNodeCatalog | null): number | null => (catalog ? (catalog.lessons ?? []).filter(isLearnedLesson).length : null)
