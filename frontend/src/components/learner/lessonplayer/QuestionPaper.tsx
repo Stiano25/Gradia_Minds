@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react'
 import { prettyPowers as pp } from '@/pages/learner/player/prettyPowers'
 import { partLetters } from '@/pages/learner/player/prettyOps'
+import { oneLine } from '@/pages/learner/player/oneLine'
 import { isShortSum, splitQuestion } from '@/pages/learner/player/splitQuestion'
 import { GlossLine, HearButton, plainInstruction } from './ReadAid'
 import { splitDigits } from './handwritten'
@@ -32,15 +33,15 @@ export function QuestionPaper({ icon: Icon, instruction, tagText, meta, prompt }
         </span>
         {instruction !== undefined ? (
           <>
-            {split?.under ? <GlossLine text={split.under} /> : null}
+            {split?.under ? <GlossLine text={oneLine(split.under)} /> : null}
             <HearButton text={plainInstruction(instruction)} label="Hear the top line" />
           </>
         ) : (
           <p className="tl-tag-text">{tagText}</p>
         )}
       </div>
-      {split?.lead ? <p className="tl-lead">{split.lead}</p> : null}
-      <p className={`tl-prompt ${shown.length > 140 ? 'long' : ''}${split && isShortSum(shown) ? ' sum' : ''}`}>{splitDigits(shown, 'tl-pn')}</p>
+      {split?.lead ? <p className="tl-lead">{oneLine(split.lead)}</p> : null}
+      <p className={`tl-prompt ${shown.length > 140 ? 'long' : ''}${split && isShortSum(shown) ? ' sum' : ''}`}>{splitDigits(oneLine(shown), 'tl-pn')}</p>
     </div>
   )
 }

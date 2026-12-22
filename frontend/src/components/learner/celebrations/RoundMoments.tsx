@@ -8,6 +8,7 @@ import { LessonCard } from './CardMoments'
 import { useMomentKeys } from './useMomentKeys'
 import './celebrations.css'
 import './finishing.css'
+import { oneLine } from '@/pages/learner/player/oneLine'
 
 /*
  * Round done, the approved finishing moments (handover handoff-finishing-moments-build-2026-12-19):
@@ -57,6 +58,8 @@ export interface RoundMomentData {
   questions: string[]
   /** The lesson's steps, with how many of the round's questions got each one right. */
   steps: { label: string; right: number }[]
+  /** False when a missed question could not be tied to a step: the per-step counts are then not shown. */
+  stepCounts?: boolean
   /** 1-based number of the step that slipped most, when the round named one. */
   focusStepNo: number | null
   /** 1-based numbers of the steps the lesson can replay. Only these get a "Show me" button. */
@@ -228,11 +231,11 @@ export function roundLines(d: RoundMomentData) {
     v3 = `Next round practises step ${step}.`
   }
 
+  // "Show me" comes with "Start round" only (the X closes). Without it there is always "Back to lessons".
   const chips: { label: string; kind: 'next' | 'show' | 'back'; stepNo?: number }[] = [{ label: `Start round ${next}`, kind: 'next' }]
   const show = id !== 'perfect' && step && d.replaySteps?.includes(step) ? { label: `Show me step ${step}`, kind: 'show' as const, stepNo: step } : null
-  // With one right or none, the replay leads; otherwise it sits beside the next round.
   if (show) chips.unshift(show)
-  if (!show || right <= 1) chips.push({ label: 'Back to lessons', kind: 'back' })
+  else chips.push({ label: 'Back to lessons', kind: 'back' })
   return { id, head, sub, b2, b3, v2, v3, step, chips, next }
 }
 
@@ -283,6 +286,11 @@ function useActions(p: RoundMomentProps, c: ReturnType<typeof roundLines>) {
   if (at >= 0) usual.splice(at, 1)
   const missed = sb.stepNo
   if (missed && p.data.replaySteps?.includes(missed)) usual.unshift({ label: `Show me step ${missed}`, run: () => p.onShowMe(missed), kind: 'show' })
+  // The same rule as without a step-back: "Back to lessons" only when there is no "Show me".
+  const back = usual.findIndex((x) => x.kind === 'back')
+  if (usual.some((x) => x.kind === 'show')) {
+    if (back >= 0) usual.splice(back, 1)
+  } else if (back < 0) usual.push({ label: 'Back to lessons', run: p.onBack, kind: 'back' })
   // The step-back is one extra choice, and the lead one: open the earlier lesson when it exists, else keep practising here.
   // "Keep practising here" is the next round, so it takes that chip's place.
   if (sb.onOpenEarlier) return [{ label: 'Open that lesson', run: sb.onOpenEarlier, kind: 'open' as const }, ...usual]
@@ -650,9 +658,10 @@ function Story(p: RoundMomentProps) {
           )}
           <div className="fm-srs">
             {d.steps.map((s, i) => {
+              const counted = d.stepCounts !== false
               const slip = s.right < d.total
               return (
-                <div key={i} className={`fm-sr ${slip ? 'no' : 'ok'}`} style={{ '--d': `${0.35 + i * 0.48}s` } as CSSProperties}>
+                <div key={i} className={`fm-sr ${slip ? 'no' : counted ? 'ok' : 'na'}`} style={{ '--d': `${0.35 + i * 0.48}s` } as CSSProperties}>
                   <i />
                   <span>
                     {shortStep(s.label)}
@@ -663,7 +672,7 @@ function Story(p: RoundMomentProps) {
                       </em>
                     )}
                   </span>
-                  <b>{s.right} of {d.total}</b>
+                  {counted && <b>{s.right} of {d.total}</b>}
                 </div>
               )
             })}
@@ -697,11 +706,6 @@ function Story(p: RoundMomentProps) {
 
 /* ---------------------------------------------------------------- the stage */
 
-/** A ratio (a : b, a : b : c, "450 mm : 7 cm") in running text. A bare "step 1: 5" is not one. */
-const AMOUNT = String.raw`(?:KSh\s)?\d+(?:[,.]\d+)*(?:\s?(?:kg|g|km|cm|mm|m²|m³|m|ml|litres?|hours?|minutes?|seconds?|days?)(?![a-z]))?`
-const RATIO = new RegExp(`${AMOUNT}(?:(?:\\s+:\\s+|:)${AMOUNT})+`, 'g')
-/** Non-breaking spaces inside each ratio, so a line never splits one. */
-const oneLine = (t: string) => t.replace(RATIO, (r) => r.replace(/\s/g, '\u00a0'))
 const oneLineOrNull = (t: string | null) => (t === null ? null : oneLine(t))
 
 /** For display only: the same words, with ratios held together. */

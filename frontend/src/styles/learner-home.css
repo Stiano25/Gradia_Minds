@@ -224,7 +224,7 @@
   .lh-toplinks svg { display: block; width: 20px; height: 20px; }
   .lh-who { margin-left: auto; }
   .lh-bar { display: none; }
-  .lh-main { padding-bottom: 24px; }
+  .lh-main, .lh[data-col="narrow"] .lh-main { padding-bottom: 24px; }
 }
 
 /* ---------- print + reduced motion ---------- */

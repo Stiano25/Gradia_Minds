@@ -7,7 +7,7 @@ import { createPortal } from 'react-dom'
 import { CircleAlert, CircleHelp, ListOrdered, Pencil, PenLine, Play, Star, X } from 'lucide-react'
 import { RoundMomentStage } from '@/components/learner/celebrations/RoundMoments'
 import type { RoundCardMeta, RoundItem, StepBackInfo } from '@/components/learner/celebrations/RoundMoments'
-import { questionName } from '@/components/learner/celebrations/questionName'
+import { distinctNames } from '@/components/learner/celebrations/questionName'
 import type { RoundLogEntry } from '@/pages/learner/player/useLessonPlayer'
 import { AnswerInput } from './AnswerInput'
 import { ShowMeReplay } from './ShowMeReplay'
@@ -390,12 +390,16 @@ export function roundMomentData({
     }
   })
   if (focus < 0) focus = failedSteps.map((id) => steps.findIndex((x) => x.id === id)).find((i) => i >= 0) ?? -1
-  const items: RoundItem[] = (log?.length === m.length ? log : []).map((e) => {
+  // Only first tries are counted by step, so fewer counted misses than missed questions means one had no known step.
+  const stepCounts = Object.values(missCounts).reduce((t, n) => t + n, 0) >= m.filter((x) => x !== 'right').length
+  const logged = log?.length === m.length ? log : []
+  const names = distinctNames(logged)
+  const items: RoundItem[] = logged.map((e, i) => {
     const stepNo = steps.findIndex((x) => x.id === e.stepId) + 1
-    const name = questionName(e.prompt)
+    const name = names[i]
     return { name: name ? pp(name) : null, answer: pp(e.answer), wrong: e.wrong ? pp(e.wrong) : null, did: e.did, stepNo: stepNo || null, band: e.band, part: e.part ? 'abcde'[e.part - 1] : null }
   })
-  return { lessonTitle, round, visitRound, score, total, marks: m, questions, items, card, steps: rows, focusStepNo: focus >= 0 ? focus + 1 : null, replaySteps }
+  return { lessonTitle, round, visitRound, score, total, marks: m, questions, items, card, steps: rows, stepCounts, focusStepNo: focus >= 0 ? focus + 1 : null, replaySteps }
 }
 
 export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {

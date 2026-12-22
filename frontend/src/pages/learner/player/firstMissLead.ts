@@ -249,7 +249,7 @@ export function firstMissLead(i: LeadInput): Lead {
     } else {
       nudge = i.steps.length
         ? `Start with step 1: ${sentence(fillLabel(i.steps[0].label, i.prompt))} Then check each step in turn.`
-        : 'Try it again, one step at a time.'
+        : 'Work it out again and check each line.'
     }
   }
 
