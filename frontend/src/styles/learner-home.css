@@ -211,6 +211,22 @@
   .lh-home { --card: 460px; }
 }
 
+/* ---------- laptops and landscape tablets: Home and Lessons in the top bar, no bottom bar ---------- */
+.lh-logo, .lh-toplinks { display: none; }
+@media (min-width: 900px) and (min-height: 500px) and (orientation: landscape) {
+  .lh-top-in { max-width: 1200px; justify-content: flex-start; gap: 16px; }
+  .lh-top[data-guard] .lh-top-in { padding-right: max(32px, 140px - max(0px, (100vw - 1200px) / 2)); }
+  .lh-logo { display: block; width: 34px; height: 34px; }
+  .lh-toplinks { display: flex; gap: 6px; }
+  .lh-toplinks a { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 99px; font-size: 14px; color: var(--muted); }
+  .lh-toplinks a:hover { color: #fff; }
+  .lh-toplinks a[aria-current="page"] { color: #fff; background: rgba(255, 255, 255, .09); }
+  .lh-toplinks svg { display: block; width: 20px; height: 20px; }
+  .lh-who { margin-left: auto; }
+  .lh-bar { display: none; }
+  .lh-main { padding-bottom: 24px; }
+}
+
 /* ---------- print + reduced motion ---------- */
 @media print { .lh-top, .lh-bar { display: none !important; } .lh-page-sub { margin-top: 0; } }
 @media (prefers-reduced-motion: reduce) {

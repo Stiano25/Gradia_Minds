@@ -13,7 +13,6 @@ export interface StageApi {
   say: (t: string) => void
   toast: (t: string) => void
   addNote: (n: Omit<NoteSpec, 'key'>) => void
-  setValue: (pid: string, v: string) => void
   stageRoot: () => HTMLElement | null
   done: () => void
 }
@@ -49,7 +48,6 @@ export function Build({ cfg, idxPid, api, dockEl }: { cfg: NonNullable<IDoScreen
     from.current = srcRef.current?.getBoundingClientRect() ?? null
     const next = n + 1
     setN(next)
-    if (cfg.counter && idxPid) api.setValue(idxPid, String(next))
     if (cfg.slots && next === cfg.count) {
       setFinished(true)
       window.setTimeout(() => {
@@ -102,7 +100,14 @@ export function Build({ cfg, idxPid, api, dockEl }: { cfg: NonNullable<IDoScreen
             )}
           </div>
         )
-        return dockEl ? createPortal(row, dockEl) : row
+        // The count sits under the instruction. Beside the base it read as a power.
+        const all = (
+          <>
+            {cfg.counter && <p className="tl-tilecount">{n} of {cfg.count}</p>}
+            {row}
+          </>
+        )
+        return dockEl ? createPortal(all, dockEl) : all
       })()}
       <div className="tl-note" aria-live="polite">{hint}</div>
     </>

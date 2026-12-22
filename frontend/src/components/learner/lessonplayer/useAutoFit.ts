@@ -16,7 +16,9 @@ export function useAutoFit(rootRef: RefObject<HTMLDivElement | null>, topRef: Re
       if (f >= 1) {
         top.style.removeProperty('zoom')
         top.style.removeProperty('min-height')
+        top.style.removeProperty('--fit')
       } else {
+        top.style.setProperty('--fit', String(f))
         top.style.setProperty('zoom', String(f))
         top.style.setProperty('min-height', `calc(100dvh / ${f})`)
       }
