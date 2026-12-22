@@ -1,0 +1,126 @@
+/* Parent onboarding: one thing per screen on the dark stage. Phone first; on short wide screens the picture sits beside the question. */
+.ob{--ink:#14111F;--txt:#F3F2F7;--soft:#B9B6C6;--green:#05BE55;--yellow:#FFC81E;--red:#FF6B73;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;color:var(--txt);color-scheme:dark;background:radial-gradient(120% 70% at 20% 0%,#2A2540 0%,#18151F 55%,#100E16 100%);font:16px/1.5 Lexend,system-ui,sans-serif}
+:where(.ob) *{box-sizing:border-box;margin:0;min-width:0}
+:where(.ob) :is(ol,ul){list-style:none;padding:0}
+.ob-top{flex:none;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;justify-items:center;width:min(480px,100%);margin:0 auto;padding:6px 14px 0;min-height:56px}
+.ob-logo{height:28px;width:auto;display:block}
+.ob-back{width:44px;height:44px;display:grid;place-items:center;background:none;border:0;border-radius:12px;color:var(--txt);cursor:pointer}
+.ob-bar{flex:none;width:min(440px,calc(100% - 40px));height:3px;margin:4px auto 0;border-radius:2px;background:rgba(255,255,255,.08)}
+.ob-bar:empty{background:none}
+.ob-bar i{display:block;height:100%;border-radius:2px;background:var(--green);transition:width .3s}
+.ob-main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden}
+.ob-stage{display:flex;flex-direction:column;width:min(480px,100%);min-height:100%;margin:0 auto;padding:0 20px}
+.ob-pic{display:flex;flex-direction:column;align-items:center;padding-top:20px}
+.ob-q{display:flex;flex-direction:column;gap:14px;padding-top:24px;text-align:center}
+.ob-h{font:600 28px/1.15 'Encode Sans',Lexend,sans-serif;letter-spacing:-.02em;text-wrap:balance}
+.ob-lead{color:var(--soft);text-wrap:pretty}
+.ob-hint{color:var(--soft);font-size:14px;line-height:1.4}
+
+.ob-foot{position:sticky;bottom:0;margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 0 calc(18px + env(safe-area-inset-bottom));background:linear-gradient(rgba(16,14,22,0),#100E16 18px)}
+.ob-btn{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:420px;min-height:58px;padding:7px 8px 7px 24px;border:0;border-radius:999px;background:linear-gradient(#14D466,#04AE4D);box-shadow:0 3px 0 #038A43;color:var(--ink);font:600 17px/1.25 'Encode Sans',Lexend,sans-serif;text-align:left;cursor:pointer}
+.ob-btn i{flex:none;width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--green);display:grid;place-items:center}
+.ob-btn.off{justify-content:center;padding:7px 24px;background:#282633;box-shadow:none;color:#85819a;text-align:center;cursor:default}
+.ob-ghost{min-height:44px;padding:0 12px;border:0;border-radius:12px;background:none;color:var(--txt);font:500 16px Lexend,sans-serif;cursor:pointer}
+.ob-btn:focus-visible,.ob-ghost:focus-visible,.ob-back:focus-visible,.ob-show:focus-visible,.ob-rail:focus-visible,.ob a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* fields */
+.ob-field{display:flex;flex-direction:column;gap:6px;text-align:left}
+.ob-field>span{color:var(--soft);font-size:14px}
+.ob-in{width:100%;height:56px;flex:none;padding:0 18px;border:1.5px solid #4a4659;border-radius:16px;background:#221F2C;color:var(--txt);font:500 18px Lexend,sans-serif;outline:none;caret-color:var(--green)}
+.ob-in:focus{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+.ob-idbox{position:relative}
+.ob-in.id{font:600 24px 'Encode Sans',Lexend,sans-serif;padding-right:92px}
+.ob-idbox>span{position:absolute;right:16px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:4px;font:600 14px Lexend,sans-serif}
+.ob-idbox .free{color:var(--green)}.ob-idbox .taken{color:var(--red)}
+.ob-err{color:var(--red);font-size:14px;font-weight:500;line-height:1.4}
+.ob-show{align-self:center;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;border:0;border-radius:12px;background:none;color:var(--soft);font:400 14px Lexend,sans-serif;cursor:pointer}
+
+/* step 1 and 2: the name card and the grades */
+.ob-namecard{width:170px;height:226px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px;border:1px dashed #6a667c;border-radius:20px;text-align:center}
+.ob-namecard b{max-width:100%;overflow-wrap:anywhere;font:700 30px/1.15 'Shantell Sans',Caveat,cursive}
+.ob-namecard span{color:var(--yellow);font-size:14px}
+.ob-grades{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ob-grades label,.ob-subjects label{position:relative;cursor:pointer}
+.ob-grades input,.ob-subjects input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.ob-grades span{display:grid;place-items:center;height:64px;border:1.5px solid #343042;border-radius:16px;background:#221F2C;font:600 18px 'Encode Sans',Lexend,sans-serif}
+.ob-grades input:checked+span{border-color:var(--green);background:#1c2a22}
+.ob-grades input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
+
+/* step 3: subjects */
+.ob-subjects{display:flex;flex-direction:column;gap:10px;text-align:left}
+.ob-subjects label{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:70px;padding:10px 20px;border:1.5px solid var(--green);border-radius:16px;background:#1c2a22}
+.ob-subjects span{display:flex;flex-direction:column}
+.ob-subjects b{font:600 17px 'Encode Sans',Lexend,sans-serif}
+.ob-subjects small{color:var(--soft);font-size:14px}
+.ob-subjects i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:var(--ink)}
+.ob-subjects label:focus-within{outline:3px solid #fff;outline-offset:3px}
+.ob-subjects .later{border-color:#262232;background:#1a1723;cursor:default;opacity:.6}
+.ob-subjects .later input{cursor:default}
+.ob-subjects .later i{background:none;border:1.5px solid #4a4659}
+
+/* step 4: lesson cards */
+.ob-stage .ob-rail{position:relative;display:flex;align-items:flex-start;gap:24px;align-self:stretch;margin:0 -20px;padding:14px calc(50% - 107px) 30px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:20px}
+.ob-rail::-webkit-scrollbar{display:none}
+.ob-card{flex:0 0 214px;scroll-snap-align:center;cursor:pointer;opacity:.5;transform:scale(.93);transition:opacity .2s,transform .2s}
+.ob-card.on{opacity:1;transform:none}
+.ob-card .lc{--ink:#14111F;width:100%}
+.ob-card .lc-t{font-size:21px;text-align:left}
+.ob-dots{display:flex;justify-content:center;gap:10px}
+.ob-dots i{width:8px;height:8px;border-radius:4px;background:#3d394b}
+.ob-dots i.on{width:22px;background:#cfccd8}
+
+/* step 6: recap */
+.ob-recap{align-self:stretch;padding:4px 18px;border-radius:22px;background:linear-gradient(#fff,#F7F6F2);color:var(--ink);text-align:left}
+.ob-recap li{display:flex;gap:12px;padding:9px 0}
+.ob-recap li+li{border-top:1px solid #e6e4ec}
+.ob-recap svg{flex:none;margin-top:4px;color:var(--green)}
+.ob-recap small{display:block;color:#6A667E;font-size:14px;line-height:1.3}
+.ob-recap p{font-size:16px;line-height:1.35}
+.ob-note{display:flex;align-items:flex-start;gap:6px;margin-top:12px;padding:0 14px;text-align:left;color:var(--yellow)}
+.ob-note svg{flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ob-note p{margin-top:14px;font:600 18px/1.3 'Shantell Sans',Caveat,cursive;transform:rotate(-1.5deg)}
+.ob-note.plain{text-align:center}
+.ob-note.plain p{flex:1;margin-top:4px}
+
+/* Gradia ID facts, consent, handover */
+.ob-facts{display:flex;flex-direction:column;gap:18px;padding:0 14px;text-align:left}
+.ob-facts li{display:flex;gap:16px;align-items:flex-start}
+.ob-facts i{flex:none;width:44px;height:44px;border-radius:12px;background:#221F2C;display:grid;place-items:center}
+.ob-facts b{font:600 17px 'Encode Sans',Lexend,sans-serif}
+.ob-facts p{color:var(--soft);font-size:15px;line-height:1.45}
+.ob-tick{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;border:1.5px solid #343042;border-radius:16px;background:#221F2C;text-align:left;font-size:15px;line-height:1.45;cursor:pointer}
+.ob-tick input{flex:none;width:24px;height:24px;appearance:none;-webkit-appearance:none;border:2px solid #5a5669;border-radius:7px;cursor:pointer}
+.ob-tick input:checked{border-color:var(--green);background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314111F' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l4.5 4.5L19 7'/%3E%3C/svg%3E") center/16px no-repeat}
+.ob-tick input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ob-tick:has(input:checked){border-color:var(--green);background:#1c2a22}
+.ob-tick.plain,.ob-tick.plain:has(input:checked){padding:4px 2px;border:0;background:none;color:var(--soft);font-size:14px}
+.ob-tick a{color:var(--txt)}
+.ob-who{display:flex;flex-direction:column;align-items:center;gap:10px}
+.ob-who>span{padding:14px;border:1.5px solid #343042;border-radius:30px;background:#221F2C;line-height:0}
+.ob-who b{font:600 17px 'Encode Sans',Lexend,sans-serif}
+
+/* the chip in the sample lesson's header */
+.ob-chip{display:inline-flex;align-items:center;gap:8px;max-width:100%;margin:0 auto;padding:4px 14px 4px 6px;border-radius:999px;background:#FFC81E;color:#14111F;font:600 14px/1.3 Lexend,sans-serif}
+.ob-chip>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+@media (max-height:700px){
+ .ob-q{padding-top:12px;gap:10px}
+ .ob-pic{padding-top:10px}
+ .ob-subjects label{min-height:58px;padding:6px 18px}
+ .ob-foot{padding-bottom:12px}
+}
+
+/* short and wide (laptops, landscape tablets): picture beside the question */
+@media (min-width:900px) and (max-height:900px){
+ .ob-stage.has-pic{display:grid;width:min(960px,100%);grid-template-columns:minmax(0,1fr) minmax(0,440px);grid-template-rows:auto auto;grid-template-areas:"pic q" "pic foot";align-content:center;align-items:center;column-gap:48px}
+ .has-pic>.ob-pic{grid-area:pic;padding:12px 0}
+ .has-pic>.ob-q{grid-area:q;padding-top:0}
+ .has-pic>.ob-foot{grid-area:foot;margin:0;padding-top:24px;background:none}
+ .has-pic .ob-rail{margin:0;width:100%}
+}
+@media (max-width:374px){
+ .ob-recap{padding:2px 14px}
+ .ob-recap p{font-size:15px}
+ .ob-note p{font-size:17px}
+}
+.ob-card .lc-t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
