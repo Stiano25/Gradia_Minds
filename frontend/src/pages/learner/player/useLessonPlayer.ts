@@ -942,11 +942,12 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     return { kind: 'wrong', text: leadText(lead), wrote: input, lead }
   }
 
-  /** Walkthrough for a revealed question. Wrong step comes from the learner's wrong input (distractor/mistake match), else the first-miss step. Mistake text is only kept when it uses numbers already on screen. */
-  function buildFix(input: string, q: PQ, n: PlayerNode, fallbackStep: string | null): Fix {
+  /** Walkthrough for a revealed question. A step is blamed only when this wrong input matches a listed mistake (distractor/mistake match). Mistake text is only kept when it uses numbers already on screen. */
+  function buildFix(input: string, q: PQ, n: PlayerNode): Fix {
     const d = q.distractors.find((x) => sameValue(x.value, input, q.form))
     let m = d ? n.mistakes.find((x) => x.id === d.mistakeId) : undefined
-    const stepId = m?.stepId ?? d?.failingStep ?? fallbackStep
+    // Only this answer can blame a step: the first miss's step is not carried over.
+    const stepId = m?.stepId ?? d?.failingStep ?? null
     if (!m && stepId) m = n.mistakes.find((x) => x.stepId === stepId)
     const safe = (t?: string | null) => softenNote(t, q.prompt, input)
     const worked = verifiedWorkedSteps(q)
@@ -1415,7 +1416,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       return set({
         round: { ...r, status: 'revealed', given: settle(null) },
         feedback: null,
-        fix: buildFix(s.input, q, qNode, isExtra ? null : r.lastMissStep),
+        fix: buildFix(s.input, q, qNode),
         locked: true,
       })
     }
