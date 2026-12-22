@@ -4,6 +4,13 @@ import {
   processPendingWhatsAppMessages,
   queueAutomaticWhatsAppMessage
 } from './messageService.js';
+import {
+  TOGETHER_TABLE,
+  isMissingTogetherTable,
+  togetherRemindersEnabled,
+  rollOverSession,
+  TOGETHER_ASK_MS
+} from '../parent/services/togetherTimeService.js';
 
 const TIME_ZONE = 'Africa/Nairobi';
 const GRACE_PERIOD_MS = 60 * 60 * 1000;
@@ -199,4 +206,78 @@ export const prepareDailyWhatsAppNotifications = async (now = new Date()) => {
     processed: deliveries.length,
     failed: deliveries.filter((message) => message.status === 'failed').length
   };
+};
+
+const TOGETHER_AHEAD_MS = 15 * 60 * 1000;
+const TOGETHER_OVERDUE_MS = 60 * 60 * 1000;
+
+/**
+ * One WhatsApp reminder per chosen "together" time. Not called from anywhere yet: it needs a job that
+ * runs every 15 minutes. It only queues; that job must also send the pending messages.
+ */
+export const queueTogetherTimeReminders = async (now = new Date(), {
+  db = getDbClient(),
+  queue = queueAutomaticWhatsAppMessage
+} = {}) => {
+  if (!togetherRemindersEnabled()) return { queued: 0 };
+
+  // Sessions nobody answered are closed here too, so next week's reminder still goes out.
+  const { data: stale, error: staleError } = await db.from(TOGETHER_TABLE)
+    .select('id, parent_id, child_id, weekday, local_time, next_session_at')
+    .is('closed_at', null)
+    .lt('next_session_at', new Date(now.getTime() - TOGETHER_ASK_MS).toISOString());
+  if (staleError) {
+    if (isMissingTogetherTable(staleError)) return { queued: 0 };
+    throw staleError;
+  }
+  for (const row of stale || []) await rollOverSession(db, row, now);
+
+  const { data: rows, error } = await db.from(TOGETHER_TABLE)
+    .select('id, parent_id, child_id, next_session_at')
+    .is('reminded_at', null)
+    .is('closed_at', null)
+    .gte('next_session_at', new Date(now.getTime() - TOGETHER_OVERDUE_MS).toISOString())
+    .lte('next_session_at', new Date(now.getTime() + TOGETHER_AHEAD_MS).toISOString());
+  if (error) {
+    if (isMissingTogetherTable(error)) return { queued: 0 };
+    throw error;
+  }
+  if (!rows?.length) return { queued: 0 };
+
+  const frontendUrl = publicFrontendUrl();
+  let queued = 0;
+  for (const row of rows) {
+    const { data: parent, error: parentError } = await db.from('users')
+      .select('id, phone, whatsapp_reminders_enabled')
+      .eq('id', row.parent_id)
+      .eq('role', 'parent')
+      .maybeSingle();
+    if (parentError) throw parentError;
+    if (!parent?.phone || parent.whatsapp_reminders_enabled !== true) continue;
+
+    const { data: child, error: childError } = await db.from('users')
+      .select('name')
+      .eq('id', row.child_id)
+      .maybeSingle();
+    if (childError) throw childError;
+    const firstName = String(child?.name || '').trim().split(/\s+/)[0];
+    if (!firstName) continue;
+
+    const messageId = await queue({
+      recipient: parent,
+      text: `It's time to sit with ${firstName} for a few minutes. Open Gradia Minds: ${frontendUrl}/parent`,
+      messageType: 'together_time',
+      dedupeKey: `together:${row.id}:${new Date(row.next_session_at).getTime()}`
+    });
+    if (!messageId) continue;
+
+    const { error: markError } = await db.from(TOGETHER_TABLE)
+      .update({ reminded_at: now.toISOString() })
+      .eq('id', row.id)
+      .eq('next_session_at', row.next_session_at)
+      .is('reminded_at', null);
+    if (markError) throw markError;
+    queued += 1;
+  }
+  return { queued };
 };

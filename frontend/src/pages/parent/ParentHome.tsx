@@ -9,6 +9,8 @@ import {
 } from './home/parentHomeData'
 import { Dock, LoadError, PaceTrack, Skeleton, Split, Stage, SubjectRow, useWide } from './home/parentParts'
 import { HomeDetail } from './home/HomeDetail'
+import { TogetherAsk } from './home/TogetherAsk'
+import { formatSlot, togetherLink, useTogether } from './home/togetherApi'
 
 export const ParentHome = () => {
   const sample = isSampleMode(useLocation().search)
@@ -20,6 +22,7 @@ export const ParentHome = () => {
   const [homeLoading, setHomeLoading] = useState(false)
   const [tick, setTick] = useState(0)
   const wide = useWide()
+  const [together, setTogetherSlot] = useTogether(childId, sample)
   const retry = useCallback(() => setTick((value) => value + 1), [])
 
   useEffect(() => {
@@ -103,17 +106,29 @@ export const ParentHome = () => {
   const childPath = (subjectKey: string) => withSample(`/parent/child/${childId}/subject/${subjectKey}`, sample)
   const name = child?.name || ''
 
+  const slot = together?.slot && !together.slot.outcome ? together.slot : null
+  const upcoming = slot && Date.parse(slot.nextSessionAt) > Date.now() ? slot : null
+  const setLine = upcoming ? `Together time set: ${formatSlot(upcoming.weekday, upcoming.time)}` : null
+  const pickPath = togetherLink(`/parent/child/${childId}/together`, sample)
+
+  const setLink = setLine || (together && !together.slot) ? <Link to={pickPath} className="ph-tg-set">{setLine || 'Pick a time together'}</Link> : null
+
   let dock = null
   if (moment?.lesson && moment.subjectKey) {
-    dock = <Dock label={`Sit with ${name}`} sub={moment.lesson} to={withSample(`/parent/child/${childId}/subject/${moment.subjectKey}/stuck?lesson=0`, sample)} />
+    dock = <Dock label={`Sit with ${name}`} sub={moment.lesson} to={withSample(`/parent/child/${childId}/subject/${moment.subjectKey}/stuck?lesson=0`, sample)} above={setLink} />
   } else if (subjects[0]) {
     const label = moment?.kind === 'away' ? `Sit with ${name} for one lesson` : `Sit with ${name} this week`
-    dock = <Dock label={label} sub="See how to help" to={childPath(subjects[0].key)} />
+    dock = together
+      ? <Dock label={label} sub={setLine || 'Pick a time together'} to={pickPath} />
+      : <Dock label={label} sub="See how to help" to={childPath(subjects[0].key)} />
   }
 
   const left = (
     <>
       {row}
+      {moment && childId && slot && !upcoming && (
+        <TogetherAsk key={`ask-${childId}`} childId={childId} name={name} weekday={slot.weekday} sample={sample} onAnswered={setTogetherSlot} />
+      )}
       {homeLoading && !current ? (
         <Skeleton />
       ) : current?.reportFailed ? (

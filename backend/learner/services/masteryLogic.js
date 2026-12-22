@@ -353,16 +353,25 @@ function buildSummary(nodeId, state, probeCounts, config) {
 }
 
 /**
- * First-try right and total per node, over lesson and review answers (never probes
- * or the i_do taps). Same "first try of a showing" rule as mastery. For reports.
+ * The first-try row of every showing, over lesson and review answers (never probes
+ * or the i_do taps), in time order. A 'close' answer comes back as 'wrong'. Same
+ * "first try of a showing" rule as mastery. For reports.
  */
-export function firstTryScores(rows) {
+export function firstTryRows(rows) {
   const showings = new Map();
-  const scores = new Map();
+  const first = [];
   for (const stored of sortRows(rows || [])) {
     const row = stored.result === 'close' ? { ...stored, result: 'wrong' } : stored;
     if (row.slot === 'probe' || row.phase === 'i_do') continue;
-    if (classifyEvidence(showings, row) !== 'first-try') continue;
+    if (classifyEvidence(showings, row) === 'first-try') first.push(row);
+  }
+  return first;
+}
+
+/** First-try right and total per node (see firstTryRows). For reports. */
+export function firstTryScores(rows) {
+  const scores = new Map();
+  for (const row of firstTryRows(rows)) {
     const score = scores.get(row.node_id) || { correct: 0, total: 0 };
     score.total += 1;
     if (row.result === 'correct') score.correct += 1;

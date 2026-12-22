@@ -60,7 +60,7 @@ export const ParentSubject = () => {
   if (wide && goingWellOf(subject).length > 0) {
     return (
       <Stage className="ph-w">
-        <Split left={<>{issueView}{dock}</>} right={going} />
+        <Split className="ph-split-subject" left={<>{issueView}{dock}</>} right={going} />
       </Stage>
     )
   }
