@@ -16,3 +16,9 @@ Screen numbers count from 1 in each lesson's `.screens.json`.
 | WHL-7.11, 11 | "Ben thinks the last digit must be 6. What does he answer?" | Real. The question states the answer it asks for. (The mistake box stays hidden until the learner answers.) | "Ben says d must be 6, because it is in the 6 table. Is 746 divisible by 6?" with choices "No" and "Yes". |
 | WHL-7.16, 1 | After the taps: "this is a GCD story." | Real. Screen 2 then asks "GCD or LCM?". | "Equal bracelets, none left." and drop the GCD note and spoken line. |
 | WHL-7.16, 12 | "Mary 40 s a lap, Ali 50 s. How many laps?" | Real. It doesn't say whose laps or up to when. The answer assumes Mary, when they first meet at the start. | "They start together. Mary takes 40 s a lap, Ali 50 s. How many laps has Mary run when they next meet at the start?" |
+
+## Found while building the breakdowns (22 Dec), not changed
+| Where | Problem |
+|---|---|
+| INT-8.03 mistake m4, `did` text | "counted the starting dot as step 1, so moved only 2 steps" is only true when 3 is added. Round done shows it for every question (seen with + 10). Suggested: "counted the starting dot as step 1, so moved one step too few" |
+| RATIO-8.05 t-easy-for-every | "A garden where for every 3 maize plants there are 2 bean plants." is not a full sentence |

@@ -22,6 +22,8 @@
     "player:export": "node question-generation/export-player.js",
     "why:preview": "node question-generation/preview-why.js",
     "player:export-mistakes": "node question-generation/export-mistake-prereqs.js",
+    "breakdowns:build": "node question-generation/breakdowns-build.js",
+    "breakdowns:check": "node question-generation/breakdowns-check.js",
     "lessons:validate": "node concept-brain/lessons/validate.js",
     "lessons:modules": "node concept-brain/lessons/build-modules.js"
   },

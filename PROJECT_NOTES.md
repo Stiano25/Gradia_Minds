@@ -111,3 +111,7 @@ Open product decisions:
 ## ReaWap WhatsApp notifications (18 Dec 2026)
 - Parents can opt in at signup or in Parent Settings; WhatsApp messages default to off. Parents can also opt out in settings or reply `STOP`, and `START` re-enables provider opt-in. Consent changes are audit-logged.
 - The Vercel Cron endpoint runs daily at 08:00 Africa/Nairobi. It queues Monday parent learning reports and subscription notices 3 and 1 days before expiry and after the existing one-hour grace period. WhatsApp messages contain secure dashboard links rather than detailed child learning data.
+
+## Show me breakdowns (branch feat/show-me-breakdown)
+- After a round with a miss, "Show me question N / step k / again" takes a question apart tap by tap. Recipes in `backend/question-generation/breakdowns/`, checked output in `frontend/public/player-data/breakdowns/`. A question without a checked breakdown gets no button.
+- Built: RATIO-8.05, FRAC-8.03, INT-8.03. To do: the other 79 lessons, after Stiano has seen these three. Notes: `handover/show-me/`.
