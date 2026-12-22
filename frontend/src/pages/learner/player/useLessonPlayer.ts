@@ -1260,7 +1260,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       if (!item || item.answer === null) return
       const qid = weQuestionId(item)
       const phase = counts ? 'we_do' : 'practise'
-      const res = markAnswer(s.input, { answer: item.answer, accepted: item.accepted, round: item.round, exact: item.exact }, node.nudges)
+      const res = markAnswer(s.input, { answer: item.answer, accepted: item.accepted, round: item.round, exact: item.exact, prompt: item.prompt }, node.nudges)
       if (res.status === 'empty') return set({ feedback: { kind: 'nudge', text: 'Type an answer first.' } })
       if (res.status === 'nudge') {
         recordTyped({ questionId: qid, prompt: item.prompt, phase, slot: 'node', nodeId: node.nodeId, band: null, typedAnswer: s.input, result: 'wrong_form', unitPick: s.unitPick, mistakeId: null, failingStepId: item.stepId, roundNumber: null, positionInRound: null })

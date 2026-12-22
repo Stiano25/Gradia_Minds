@@ -3802,14 +3802,13 @@
         "context": null,
         "answer": "8.50",
         "accepted": [
-          "17/2",
-          "8 1/2",
           "8.5",
           "8.50"
         ],
         "form": null,
         "round": {
-          "nearest": 0.01
+          "nearest": 0.01,
+          "places": 2
         },
         "exact": "8.496",
         "whys": {
@@ -5396,14 +5395,13 @@
         "context": null,
         "answer": "3.60",
         "accepted": [
-          "18/5",
-          "3 3/5",
           "3.6",
           "3.60"
         ],
         "form": null,
         "round": {
-          "nearest": 0.01
+          "nearest": 0.01,
+          "places": 2
         },
         "exact": "3.604",
         "whys": {
