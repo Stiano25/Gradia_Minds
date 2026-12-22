@@ -22,6 +22,7 @@ export function ShowMeReplay({ screens, stepNo, stepLabel, nextRound, dockEl, on
   const done = at >= screens.length
   return (
     <>
+      <div className="tl-replay-head">
       <div className="tl-replay-bar" role="progressbar" aria-label="Replay progress" aria-valuemin={0} aria-valuemax={screens.length} aria-valuenow={at}>
         {screens.map((_, i) => (
           <span key={i} className={i < at ? 'done' : i === at ? 'cur' : ''} />
@@ -35,6 +36,7 @@ export function ShowMeReplay({ screens, stepNo, stepLabel, nextRound, dockEl, on
           <MathText text={stepLabel.replace(/[.\s]+$/, '')} />
         </span>
       </p>
+      </div>
       {done ? (
         <section className="tl-replay-end">
           <h2>That was step {stepNo}.</h2>

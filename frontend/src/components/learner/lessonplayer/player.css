@@ -970,4 +970,7 @@ button.tl-seg::before { content: ""; position: absolute; inset: -16px -1.5px; }
 .tl-root.tl-dark .tl-replay-tag b { font-weight: 700; }
 .tl-root.tl-dark .tl-replay-end { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; }
 .tl-root.tl-dark .tl-replay-end h2 { font: 600 28px/1.15 var(--head); letter-spacing: -0.02em; color: #F3F2F7; }
-.tl-root.tl-dark .tl-replay-ghost { width: 100%; min-height: 48px; border: 0; background: none; color: #B9B6C6; font: 600 16px/1 var(--body); cursor: pointer; }
+.tl-root.tl-dark .tl-replay-ghost { width: 100%; margin-top: auto; min-height: 48px; border: 0; background: none; color: #B9B6C6; font: 600 16px/1 var(--body); cursor: pointer; }
+@media (min-width: 768px) and (min-height: 500px) and (orientation: landscape) {
+  .tl-root.tl-dark .tl-play .tl-replay-head { grid-row: 3 / 5; grid-column: 1 / -1; }
+}
