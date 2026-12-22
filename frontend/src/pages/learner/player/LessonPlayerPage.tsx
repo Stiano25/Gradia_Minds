@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { api } from '@/lib/api'
-import { GreenStage } from '@/components/learner/progress/GreenStage'
+import { DarkStage } from '@/components/stage/DarkStage'
 import { LessonPlayer } from '@/components/learner/lessonplayer/LessonPlayer'
 import { ReadLogGate } from '@/components/learner/lessonplayer/ReadLogPanel'
 import { Arriving, Piece, ProblemPage } from '@/components/learner/states/States'
@@ -84,17 +84,26 @@ export function LessonPlayerPage() {
   }
   if (error) {
     return (
-      <GreenStage>
-        <span className="ls-stage-tag">404</span>
-        <h1>We can't find that page</h1>
-        <p>The link may have moved. Let us take you somewhere safe.</p>
-        <div className="ls-stage-acts">
-          <Link to="/learner" className="ls-yb">
-            Go to dashboard
-            <ArrowRight strokeWidth={2.25} aria-hidden />
-          </Link>
-        </div>
-      </GreenStage>
+      <DarkStage
+        framed
+        footer={
+          <>
+            <Link to="/learner" className="gs-btn">
+              Go to dashboard
+              <span className="gs-chip">
+                <ArrowRight strokeWidth={2.5} aria-hidden />
+              </span>
+            </Link>
+            <button type="button" onClick={() => navigate(-1)} className="gs-ghost">
+              Back
+            </button>
+          </>
+        }
+      >
+        <span className="gs-tag">404</span>
+        <h1 className="gs-h">We can't find that page</h1>
+        <p className="gs-p">The link may have moved. Let us take you somewhere safe.</p>
+      </DarkStage>
     )
   }
   if (!node)
