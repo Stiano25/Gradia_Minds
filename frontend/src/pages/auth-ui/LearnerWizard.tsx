@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Handover } from '../landing/onboarding/Handover'
-import { clearChildPrefill, hasConsented, markConsented, readChildPrefill, writeChildPrefill } from '../landing/onboarding/prefill'
+import { clearChildPrefill, hasConsented, markConsented, readChildPrefill } from '../landing/onboarding/prefill'
 import { PinKeypad } from '../../components/auth/PinKeypad'
 import { Link } from 'react-router-dom'
 import { api } from '@/lib/api'
@@ -33,7 +33,9 @@ interface Props {
   /** Same calls the old screens used: setupParentPin, enterProfile, createChild. Each throws on failure. */
   onSetPin: (pin: string) => Promise<void>
   onUnlock: (pin: string) => Promise<{ success: boolean; message?: string }>
-  onCreate: (data: NewLearner) => Promise<{ gradiaId?: string | null } | void>
+  onCreate: (data: NewLearner) => Promise<{ id?: string; gradiaId?: string | null } | void>
+  /** Changes a new learner's Gradia ID (the parent update-child call). Throws on failure. */
+  onRename: (childId: string, gradiaId: string) => Promise<void>
   /** Called with the new learner's profile name after the done screen, or on cancel. */
   onFinish: () => void
   onBack: () => void
@@ -43,17 +45,17 @@ interface Props {
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const YEARS = [2010, 2011, 2012, 2013, 2014, 2015]
 
-export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, onCreate, onFinish, onBack, backLabel }: Props) {
+export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, onCreate, onRename, onFinish, onBack, backLabel }: Props) {
   const [step, setStep] = useState<Step>(unlocked ? 'name' : 'pin')
   const [parentPin, setParentPin] = useState('')
   const [parentPin2, setParentPin2] = useState('')
   const [pinSaved, setPinSaved] = useState(!needsPin)
   const [confirming, setConfirming] = useState(false)
-  // Straight after sign-up: the child's name, Gradia ID, grade and consent were already given.
+  // Straight after sign-up: the child's name, birthday, grade and consent were already given.
   const parentId = useAuthStore((s) => s.accountUser?.id ?? '')
   const [prefill] = useState(() => (mode === 'onboard' && parentId ? readChildPrefill(parentId) : null))
   const [name, setName] = useState('')
-  const [gid, setGid] = useState(prefill?.gid ?? '')
+  const [gid, setGid] = useState('')
   const [grade, setGrade] = useState<number | null>(null)
   const [month, setMonth] = useState<number | ''>('')
   const [year, setYear] = useState<number | ''>('')
@@ -62,9 +64,9 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
   const [busy, setBusy] = useState(false)
   const [relock, setRelock] = useState(false)
   const [createdId, setCreatedId] = useState('')
-  // After sign-up only: ask for what is missing (the consent tick after a refresh, a free Gradia ID).
+  const [childId, setChildId] = useState('')
+  // After sign-up only: ask for what is missing (the consent tick after a refresh).
   const [needConsent, setNeedConsent] = useState(() => Boolean(prefill) && !hasConsented(parentId))
-  const [needGid, setNeedGid] = useState(() => Boolean(prefill) && !GID_VALID.test(prefill?.gid ?? ''))
   const [queued, setQueued] = useState(false)
   const creating = useRef(false)
 
@@ -85,7 +87,9 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
           text:
             step === 'pin'
               ? 'Your PIN stops learners changing settings or payments. You use it to add learners.'
-              : 'You choose the learner’s Gradia ID. They pick their own picture and PIN the first time they log in.',
+              : prefill
+                ? 'They pick their own picture and PIN the first time they log in.'
+                : 'You choose the learner’s Gradia ID. They pick their own picture and PIN the first time they log in.',
           steps: [
             { label: 'Create your account', state: 'done' },
             { label: needsPin ? 'Set your PIN' : 'Enter your PIN', state: step === 'pin' ? 'now' : 'done' },
@@ -135,7 +139,7 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
       if (!prefill) return go('name')
       go('auto')
       // Created from an effect, so that onCreate is the one from after the unlock.
-      if (!needConsent && !needGid) setQueued(true)
+      if (!needConsent) setQueued(true)
     } catch (err: any) {
       setError(err?.message || 'Failed to configure parent PIN')
     } finally {
@@ -215,30 +219,29 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
     creating.current = true
     setBusy(true)
     setError('')
-    const id = gid.trim().toLowerCase()
-    const confirmed = (gradiaId: string) => {
+    const confirmed = (gradiaId: string, id = '') => {
       setCreatedId(gradiaId)
+      setChildId(id)
       clearChildPrefill()
       go('done')
     }
     try {
       const data = await api.profiles.getProfiles()
       const children = data.children ?? data.profiles?.filter((p) => p.parentId === parentId) ?? []
-      if (children.some((c) => c.gradiaId?.toLowerCase() === id)) return confirmed(id)
+      const made = children.find((c) => c.name.trim().toLowerCase() === first.toLowerCase() && Number(c.grade) === prefill.grade)
+      if (made) return confirmed(made.gradiaId || '', made.id)
       const created = await onCreate({
         name: first,
         grade: prefill.grade,
+        ...(prefill.birthMonth ? { birthMonth: prefill.birthMonth } : {}),
+        ...(prefill.birthYear ? { birthYear: prefill.birthYear } : {}),
         consent: true,
         notice_version: NOTICE_VERSION,
-        gradiaId: id,
       })
-      confirmed((created && created.gradiaId) || id)
+      confirmed((created && created.gradiaId) || '', (created && created.id) || '')
     } catch (err: any) {
       if (err?.status === 401 || err?.status === 403) {
         askPinAgain()
-      } else if (err?.status === 409) {
-        setNeedGid(true)
-        setError(err.message)
       } else {
         setError(
           err?.status && err.status < 500 && err.message
@@ -261,15 +264,6 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
   const submitMissing = (e: React.FormEvent) => {
     e.preventDefault()
     setError('')
-    if (needGid) {
-      const id = gid.trim().toLowerCase()
-      if (!GID_VALID.test(id)) {
-        return setError('Gradia ID must be 3 to 20 characters. Start with a letter, then use only letters or numbers (no dots or spaces).')
-      }
-      // Kept with the other details until the child is added.
-      if (prefill) writeChildPrefill({ ...prefill, gid: id })
-      setNeedGid(false)
-    }
     if (needConsent) {
       if (!consent) return setError('Parental consent is required to create a profile')
       markConsented(parentId)
@@ -484,36 +478,15 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
   }
 
   if (step === 'auto') {
-    if (needConsent || needGid) {
+    if (needConsent) {
       return frame({
-        title: needGid ? 'Choose a Gradia ID' : 'Check and finish',
-        lead: needGid ? `You choose it. ${first} types it to log in on any phone.` : undefined,
+        title: 'Check and finish',
         children: (
           <form onSubmit={submitMissing} className="ax-form" noValidate>
-            {needGid && (
-              <>
-                <AxField
-                  id="cl-gid"
-                  label="Gradia ID"
-                  size="txt"
-                  value={gid}
-                  onChange={(e) => {
-                    setGid(e.target.value.replace(/\s/g, '').toLowerCase())
-                    setError('')
-                  }}
-                  placeholder="e.g. amani7"
-                  autoCapitalize="none"
-                  autoCorrect="off"
-                  spellCheck={false}
-                  autoFocus
-                />
-                <p className="ax-hint">3 to 20 characters. Start with a letter, then only letters or numbers. Lowercase, no spaces.</p>
-              </>
-            )}
-            {needConsent && consentTick}
+            {consentTick}
             <AxError message={error} />
             <div className="ax-btns">
-              <button type="submit" className="ax-btn" disabled={busy || (needConsent && !consent)}>
+              <button type="submit" className="ax-btn" disabled={busy || !consent}>
                 Add {first}
               </button>
             </div>
@@ -543,7 +516,7 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
     })
   }
 
-  if (prefill) return <Handover name={first} gradiaId={createdId} onLater={onFinish} />
+  if (prefill) return <Handover name={first} gradiaId={createdId} onRename={childId ? (id) => onRename(childId, id) : undefined} onLater={onFinish} />
 
   // done (onboard only)
   return (

@@ -43,8 +43,8 @@ interface Props {
   index: PlayerIndexEntry[]
   /** How long the lesson file took to load (ms). Slow loads make the review log ignore timings. */
   loadMs?: number | null
-  /** A parent trying the lesson during sign-up: no server calls, nothing saved; onFinish replaces the end-of-round screens. */
-  sample?: { onFinish: () => void; onExit: () => void; chip: ReactNode }
+  /** A parent trying a few screens during sign-up: no server calls, nothing saved; opens on the first screen and calls onFinish after the last. */
+  sample?: { onFinish: () => void; onExit: () => void; chip: ReactNode; lastLabel: string }
 }
 
 // Same place as the Learn tab in the learner bar.
@@ -398,11 +398,6 @@ export function roundMomentData({
 export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
   const p = useLessonPlayer(node, index, !!sample)
   const lm = useLearnedMoment({ nodeId: node.nodeId, title: pp(node.title), steps: node.steps.map((x) => pp(x.label)), roundDone: p.phase === 'summary', off: !!sample })
-  const sampleDone = !!sample && p.phase === 'summary'
-  useEffect(() => {
-    if (sampleDone) sample?.onFinish()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sampleDone])
   const topRef = useRef<HTMLDivElement>(null)
   // Reading-first pilot: lessons with lure screens show the helper note and log per screen (browser only).
   const pilot = !!node.iDoScreens?.some((sc) => sc.lure || sc.twinOf)
@@ -557,7 +552,7 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
     <div className="tl-main flex flex-1 flex-col">
       <header className="tl-hdr">
         {sample ? (
-          <button type="button" className="tl-exit" aria-label="Back to the lessons" title="Back to the lessons" onClick={sample.onExit}>
+          <button type="button" className="tl-exit" aria-label="Back" title="Back" onClick={sample.onExit}>
             <X size={22} strokeWidth={2.6} aria-hidden="true" />
           </button>
         ) : intro ? (
@@ -577,7 +572,13 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
         )}
         <span className="tl-hdr-sp" aria-hidden="true" />
       </header>
-      {!intro && routeLine}
+      {sample ? (
+        <div className="tl-prog tl-sprog" role="progressbar" aria-label="Lesson progress" aria-valuemin={0} aria-valuemax={nScreens} aria-valuenow={p.iDoShown}>
+          <i style={{ width: `${(p.iDoShown / Math.max(1, nScreens)) * 100}%` }} />
+        </div>
+      ) : (
+        !intro && routeLine
+      )}
 
       {showSteps && (
         <div className="tl-stepswrap">
@@ -645,8 +646,10 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
           screen={node.iDoScreens[p.iDoShown - 1]}
           pos={p.iDoShown}
           total={node.iDoScreens.length}
+          lastLabel={sample?.lastLabel}
+          plain={!!sample}
           dockEl={dockEl}
-          onNext={p.nextIDo}
+          onNext={sample && p.iDoShown >= nScreens ? sample.onFinish : p.nextIDo}
           onBack={p.prevIDo}
           onAnswer={p.recordIDoAnswer}
         />

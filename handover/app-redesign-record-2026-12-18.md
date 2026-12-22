@@ -352,3 +352,8 @@ These are already in the project instructions as rules 38 to 51:
 - No Cards tab; earned cards live on their decks.
 - The concept's per-lesson drawings and one-line card descriptions are not in the app; the family art is used instead.
 - Still differs from the approved frames: after "Add to my deck" the deck's top card drops into place; the full card does not fly in and the deck sheet does not open.
+
+## Dec 22, shorter parent onboarding (built)
+- Branch feat/shorter-parent-onboarding. Details: handoff-shorter-onboarding-2026-12-22.md.
+- Lesson try is a few screens per grade (squares, sharing KSh 500, cubes). Gradia ID is made automatically and can be changed on the hand-over screen.
+- Checked at 360, 390, 768, 1280 with a mocked server. Not yet run against the real backend. Waiting for Stiano's review.

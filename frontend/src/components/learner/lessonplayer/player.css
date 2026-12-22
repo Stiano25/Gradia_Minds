@@ -472,6 +472,8 @@ button.tl-seg::before { content: ""; position: absolute; inset: -16px -1.5px; }
 .tl-root.tl-dark .tl-seg.done { background: #05BE55; }
 .tl-root.tl-dark .tl-seg.cur, .tl-root.tl-dark .tl-pg.show .tl-seg.cur { background: #fff; box-shadow: none; }
 .tl-root.tl-dark button.tl-seg::before { inset: -20px -2px; }
+.tl-root.tl-dark .tl-sprog { height: 4px; border-radius: 2px; overflow: hidden; background: #2a2736; }
+.tl-sprog i { display: block; align-self: stretch; background: #05BE55; transition: width .35s ease; }
 .tl-root.tl-dark .tl-prog-lbls { gap: 10px; margin: 8px 18px 0; }
 .tl-root.tl-dark .tl-prog-lbls span { color: #9a97aa; font-size: 14px; }
 .tl-root.tl-dark .tl-schip { height: 24px; width: 48px; font-size: 14px; line-height: 20px; border-width: 0; box-shadow: none; }
