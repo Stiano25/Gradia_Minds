@@ -198,7 +198,7 @@ export function roundLines(d: RoundMomentData) {
   const why = one && one.wrong ? (
     <>
       {' '}You wrote <span className="fm-ytx">{one.wrong}</span>
-      {one.did ? `: ${lowerFirst(plain(didPhrase(one.did)))}.` : '.'}
+      {one.did ? `: ${oneLine(lowerFirst(plain(didPhrase(one.did))))}.` : '.'}
     </>
   ) : null
   let b3: ReactNode
@@ -701,7 +701,32 @@ function Story(p: RoundMomentProps) {
 
 /* ---------------------------------------------------------------- the stage */
 
-export function RoundMomentStage(p: RoundMomentProps): ReactPortal {
+/** A ratio (a : b, a : b : c, "450 mm : 7 cm") in running text. A bare "step 1: 5" is not one. */
+const AMOUNT = String.raw`(?:KSh\s)?\d+(?:[,.]\d+)*(?:\s?(?:kg|g|km|cm|mm|m²|m³|m|ml|litres?|hours?|minutes?|seconds?|days?)(?![a-z]))?`
+const RATIO = new RegExp(`${AMOUNT}(?:(?:\\s+:\\s+|:)${AMOUNT})+`, 'g')
+/** Non-breaking spaces inside each ratio, so a line never splits one. */
+const oneLine = (t: string) => t.replace(RATIO, (r) => r.replace(/\s/g, '\u00a0'))
+const oneLineOrNull = (t: string | null) => (t === null ? null : oneLine(t))
+
+/** For display only: the same words, with ratios held together. */
+function forDisplay(d: RoundMomentData): RoundMomentData {
+  return {
+    ...d,
+    lessonTitle: oneLine(d.lessonTitle),
+    questions: d.questions.map(oneLine),
+    steps: d.steps.map((s) => ({ ...s, label: oneLine(s.label) })),
+    items: d.items?.map((it) => ({ ...it, name: oneLineOrNull(it.name), answer: oneLine(it.answer), wrong: oneLineOrNull(it.wrong) })),
+  }
+}
+
+export function RoundMomentStage(props: RoundMomentProps): ReactPortal {
+  const data = useMemo(() => forDisplay(props.data), [props.data])
+  const sb = props.stepBack
+  const p: RoundMomentProps = {
+    ...props,
+    data,
+    stepBack: sb && { ...sb, earlierTitle: sb.earlierTitle && oneLine(sb.earlierTitle), stepLabel: sb.stepLabel && oneLine(sb.stepLabel) },
+  }
   // The step-back is always on the thread, where there is room for its choices.
   const variant = p.stepBack ? 0 : (Math.max(1, p.data.round) - 1) % 3
   const label = 'Round done'
