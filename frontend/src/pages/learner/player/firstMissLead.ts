@@ -31,7 +31,7 @@ export interface LeadInput {
   commonSlip?: string | null
 }
 
-export type LeadKind = 'sameValue' | 'mistake' | 'step'
+export type LeadKind = 'sameValue' | 'mistake' | 'step' | 'part'
 
 export interface Lead {
   kind: LeadKind

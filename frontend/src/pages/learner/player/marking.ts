@@ -8,7 +8,7 @@ export type SlipLine =
 
 /** A wrong answer that is one small slip away from right: the sign, or the rounding. Still counts as wrong. */
 export interface CloseSlip {
-  slip: 'sign' | 'rounding' | 'places' | 'point'
+  slip: 'sign' | 'rounding' | 'places' | 'point' | 'sum' | 'order'
   hint: string
   picture?: 'sign' | 'rounding'
   /** The numbers that picture shows. */
@@ -22,6 +22,8 @@ export interface MarkResult {
   text?: string
   /** Only with status 'wrong': the answer is close. */
   close?: CloseSlip
+  /** Only with status 'wrong': the answer is a result from part way through the working. */
+  part?: true
 }
 
 /** How the question asks to round, and the exact value before rounding. Both come from the question pool. */
@@ -38,6 +40,9 @@ export interface MarkTarget {
   exact?: string | null
   /** The question's wording, so a product is only reordered when no order is asked for. */
   prompt?: string
+  /** Wrong answers that are a small slip, and part-way results. Both are written by the player export. */
+  nearOk?: string[]
+  partials?: string[]
 }
 
 /** What the unit chips say about an answer: no chips, right chip, wrong chip, or none picked. */
@@ -205,7 +210,8 @@ export function markAnswer(
   if (!list && sameValueOtherShape(input, target.answer)) {
     return { status: 'nudge', text: 'That is the right value. Write it in the form the question asks for.' }
   }
-  const close = closeSlip(input, target)
+  if (oneOf(input, target.partials, target)) return { status: 'wrong', part: true }
+  const close = closeSlip(input, target) ?? nearSlip(input, target)
   return close ? { status: 'wrong', close } : { status: 'wrong' }
 }
 
@@ -230,6 +236,24 @@ function roundingLine(ex: number, lo: number, hi: number, step: number): SlipLin
     exact: minusSign(exact),
     at: Math.min(1, Math.max(0, (ex - lo) / (hi - lo))),
   }
+}
+
+/** The typed plain number is one of these values. */
+function oneOf(input: string, values: string[] | undefined, target: MarkTarget): boolean {
+  if (!/^-?\d+(\.\d+)?$/.test(key(input, target.form))) return false
+  const typed = plainNumber(input, target.form)
+  return typed !== null && (values ?? []).some((v) => near(typed, Number(v)))
+}
+
+/** A sum one or ten out in the last place, or two digits swapped. Which values count was decided at export. */
+function nearSlip(input: string, target: MarkTarget): CloseSlip | null {
+  if (!oneOf(input, target.nearOk, target)) return null
+  const unit = 10 ** -(target.answer.split('.')[1] ?? '').length
+  const out = Math.abs((plainNumber(input, target.form) as number) - (plainNumber(target.answer, target.form) as number))
+  // No range: circling one digit would give away how far off the answer is.
+  return near(out, unit) || near(out, 10 * unit)
+    ? { slip: 'sum', hint: 'Check your calculation, one sum at a time.' }
+    : { slip: 'order', hint: 'Check the order of your digits.' }
 }
 
 /**

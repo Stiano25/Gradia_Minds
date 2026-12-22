@@ -55,6 +55,8 @@ export interface Fix {
   slipIdx: number
   answer: string
   idx: number
+  /** After a sum or digit-order slip: ask the learner to compare their own lines, since no step can be named. */
+  compare?: boolean
 }
 
 export interface RoundState {
@@ -903,6 +905,12 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     return { kind: 'close', text: c.hint, hint: c.hint, picture: c.picture, line: c.line, wrote: input, slip: c.range }
   }
 
+  /** The answer is a result from part way through the working. */
+  function partFeedback(input: string): Feedback {
+    const lead: Lead = { kind: 'part', saw: 'That is right for one part.', stepNo: null, nudge: 'What is left to do?' }
+    return { kind: 'wrong', text: leadText(lead), wrote: input, lead }
+  }
+
   /** Second miss on a decimal-point slip: say only the decimal-place idea, no walkthrough. One extra try per question. */
   const pointRetryRef = useRef<{ key: string; n: number }>({ key: '', n: 0 })
   function pointRetry(c: CloseSlip | undefined, key: string, answer: string, input: string): Feedback | null {
@@ -1362,7 +1370,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       const placed = d || res.close ? null : placeWrong(s.input, q, qNode)
       const wrongMistakeId = d?.mistakeId ?? placed?.mistakeId ?? null
       const wrongStepId = d?.failingStep ?? placed?.failingStepId ?? null
-      const fb = res.close ? closeFeedback(res.close, s.input) : missFeedback(q, s.input, miss, miss?.stepId ?? null, qNode)
+      const fb = res.close ? closeFeedback(res.close, s.input) : res.part ? partFeedback(s.input) : missFeedback(q, s.input, miss, miss?.stepId ?? null, qNode)
       // A close answer is stored as its own result with the kind of slip; it still counts as a miss.
       const wrongResult = res.close ? 'close' : 'wrong'
       const wrongSlip = res.close?.slip ?? null
@@ -1416,7 +1424,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       return set({
         round: { ...r, status: 'revealed', given: settle(null) },
         feedback: null,
-        fix: buildFix(s.input, q, qNode),
+        fix: { ...buildFix(s.input, q, qNode), compare: res.close?.slip === 'sum' || res.close?.slip === 'order' },
         locked: true,
       })
     }

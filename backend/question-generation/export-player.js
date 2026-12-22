@@ -8,6 +8,7 @@ import { loadModules } from './build.js';
 import { freshQuestions } from './lib/engine.js';
 import { acceptedForms, formsAsked, parseRat, parseMono, parsePrimes } from './lib/answers.js';
 import { unitAnswerOk, unitErrors, unitFor } from './lib/units.js';
+import { addNearAnswers } from './lib/nearAnswers.js';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const BRAIN = path.join(DIR, '..', 'concept-brain');
@@ -658,6 +659,7 @@ function buildNode(mod, node, byId, edges, warnings, nodes) {
     throw new Error(`${mod.nodeId}: no <NODE>.screens.json. Write its understand-first screens.`);
   }
   const { bands, partners } = makeBands(mod, node);
+  addNearAnswers({ bands, partners });
   const bundle = {
     nodeId: mod.nodeId,
     title: title || byId.get(mod.nodeId).name,
