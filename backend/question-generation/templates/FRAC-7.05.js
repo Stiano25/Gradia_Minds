@@ -29,7 +29,7 @@ function mulFF(a, b, prompt, extra = {}) {
       g > 1
         ? `${show(a)} × ${show(b)} = ${tn}/${bt}. Cancel ${g} to get ${tn / g}/${bt / g}${ans.d === 1 ? `, which is the whole number ${mixedTxt(ans)}` : ''}.`
         : `${show(a)} × ${show(b)} = ${tn}/${bt}. Nothing cancels, so it is already simplest.`,
-    [S(4)]: `The answer ${pair(ans)} is smaller than both ${show(a)} and ${show(b)}, which is what a part of a part must be.`,
+    [S(4)]: `The answer ${pair(ans)} is smaller than ${show(a) === show(b) ? show(a) : `both ${show(a)} and ${show(b)}`}, which is what a part of a part must be.`,
   };
   const cands = [
     // added them (common bottom, then add the tops)
@@ -54,7 +54,7 @@ export default {
       did: 'found a common bottom and added instead of multiplying',
       step: S(1),
       reveals: ['FRAC-7.04'],
-      feedback: 'A part of a fraction must be smaller than the fraction you started with. Did you add or multiply? Times does not need a common bottom.',
+      feedback: 'Multiply two fractions below 1 and the answer is smaller than each. Did you add or multiply? Times needs no common bottom.',
     },
     [M(2)]: {
       id: M(2),

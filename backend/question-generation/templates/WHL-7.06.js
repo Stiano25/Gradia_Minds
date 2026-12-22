@@ -129,7 +129,7 @@ export default {
     [M(3)]: { id: M(3), did: 'thought only numbers ending in 0 are even', step: S(2), reveals: ['WHL-7.06', 'ROOT-skip-counting-in-2s'], feedback: 'Even numbers end in 0, 2, 4, 6 or 8. Is there an even number sooner than yours?' },
     [M(4)]: { id: M(4), did: 'halved the number instead of looking at the ones digit', step: S(1), reveals: ['WHL-7.06'], feedback: 'You only need the ones digit. Which digit is in the ones place?' },
     [M(5)]: { id: M(5), did: 'kept a number already given instead of finding a new one', step: S(1), reveals: ['WHL-7.06'], feedback: 'Your answer is a number you already had. Do the step the question asks for, then check the ones digit.' },
-    [M(6)]: { id: M(6), did: 'used a wrong sum rule, for example odd + odd = odd', step: S(3), reveals: ['WHL-7.06'], feedback: 'Two odd numbers make an even number: each has one left over, and the two left-overs pair up. Try two small odd numbers.' },
+    [M(6)]: { id: M(6), did: 'used a wrong odd and even rule', step: S(3), reveals: ['WHL-7.06'], feedback: 'Test the rule with two small odd numbers. Add them if the question is about sums. Multiply them if it is about products.' },
     [M(7)]: { id: M(7), did: 'mixed up the sum rules and the product rules', step: S(3), reveals: ['WHL-7.06'], feedback: 'A sum is odd only when exactly one number is odd. A product is odd only when both are odd. Test with small numbers.' },
   },
   templates: [

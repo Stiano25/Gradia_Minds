@@ -690,7 +690,7 @@
       "did": "stopped after finding the value of one unit",
       "stepId": "RATIO-8.08/s3",
       "prereqNodeId": null,
-      "feedback": "That is the value of ONE unit. The question asks for several units, so multiply it."
+      "feedback": "That is the value of ONE unit, so you are not finished. For the value of several units, multiply. For how many units, divide."
     },
     {
       "id": "RATIO-8.08/m3",

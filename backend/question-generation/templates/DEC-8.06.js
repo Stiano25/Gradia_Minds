@@ -141,9 +141,8 @@ function backPart(mant, e, prompt, order, extra = {}) {
 function millionsPart(n0, p0, prompt, order, extra = {}) {
   const { n, p } = fill(n0, p0);
   const answer = rat(n, pow10(p + 6));
+  // Only the point-placing mistakes fit a "millions" question; the others are about powers and zeros.
   const wrong = {
-    1: { value: rat(n, pow10(p)), mistake: M(3) },        // forgot to divide by a million at all
-    2: { value: rat(n, pow10(p + 4)), mistake: M(2) },    // counted the zeros wrong by two places
     4: { value: rat(n, pow10(p + 5)), mistake: M(4) },    // point one place too far right
     5: { value: rat(n, pow10(p + 7)), mistake: M(5) },    // point one place too far left
   };
@@ -153,7 +152,12 @@ function millionsPart(n0, p0, prompt, order, extra = {}) {
     prompt,
     answer,
     check: rat(Math.round(shown * 1e6), 1e6),
-    ...(/^\(/.test(prompt) ? {} : { why: { [S(2)]: 'A million is 10^6, so the point moves 6 places to the left.', [S(4)]: `You wrote the amount with the point ${6} places from the right: ${shown}.` } }),
+    why: {
+      [S(1)]: 'You need millions, not standard form. A million is 1 followed by 6 zeros.',
+      [S(2)]: 'A million is 10^6, so the point moves 6 places to the left.',
+      [S(3)]: 'You divided by a million, so the number of millions is smaller than the amount.',
+      [S(4)]: `You moved the point 6 places to the left: ${shown} million.`,
+    },
     distractors: take(answer, order.map((id) => wrong[id])),
   };
 }
@@ -184,8 +188,8 @@ export default {
     [M(1)]: { id: M(1), did: 'kept the first number but used the wrong sign on the power', step: S(3), reveals: [N], feedback: 'Check the sign of the power. Numbers below one need a negative power. Big numbers need a positive power.' },
     [M(2)]: { id: M(2), did: 'counted the zeros after the point instead of the places the point moves', step: S(2), reveals: ['DEC-R.01'], feedback: 'Count the places the point moves to get just after the first digit that is not zero, not the zeros.' },
     [M(3)]: { id: M(3), did: 'counted every digit after the point', step: S(2), reveals: ['DEC-R.01'], feedback: 'Count from the point to just after the first digit that is not zero. The digits after it do not count.' },
-    [M(4)]: { id: M(4), did: 'stopped the point too early, so the first number is 10 or more', step: S(1), reveals: [N], feedback: 'Check where the point goes. In standard form the first number is at least one and less than ten.' },
-    [M(5)]: { id: M(5), did: 'stopped the point before the first digit that is not zero', step: S(1), reveals: ['DEC-8.05'], feedback: 'Check where the point goes. In standard form the first number cannot be less than one.' },
+    [M(4)]: { id: M(4), did: 'put the point too far to the right', step: S(1), reveals: [N], feedback: 'Check where the point goes. In standard form the first number is at least 1 and less than 10. For millions, move 6 places.' },
+    [M(5)]: { id: M(5), did: 'put the point too far to the left', step: S(1), reveals: ['DEC-8.05'], feedback: 'Check where the point goes. In standard form the first number cannot be less than 1. For millions, move 6 places.' },
   },
   templates: [
     {

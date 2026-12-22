@@ -74,7 +74,7 @@ function digitPart(mask, extra = {}) {
   const p = plusS(n);
   const wrong = [
     dB(1, sumDigit <= 9 ? sumDigit : null), // made the plain digit sum a multiple of 11
-    dB(2, pairDigit(mask)), // paired 7 + d = 2 + 5
+    dB(2, ints(0, 9).includes(pairDigit(mask)) ? pairDigit(mask) : null), // paired 7 + d = 2 + 5
     dB(3, threeDigit), // used the test for 3
     dB(4, p <= 9 ? p : null), // wrote the plus total as the digit
   ];

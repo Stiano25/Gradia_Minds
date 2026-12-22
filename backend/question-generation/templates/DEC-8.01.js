@@ -77,8 +77,8 @@ function wrongDecimal(a, b, w = 0) {
     1: lenB === 1 ? { value: rat(Math.round((w + sideBySide) * 1e4), 1e4), mistake: M(1) } : null,
     2: { value: rat(Math.round((w + upsideDown) * 100), 100), mistake: M(2) },
     3: { value: rat(w * pow10(oneOver.p) + oneOver.n, pow10(oneOver.p)), mistake: M(3) },
-    4: { value: rat(d.n * 10, pow10(d.p)), mistake: M(4) },       // point one place too far right
-    5: { value: rat(d.n, pow10(d.p + 1)), mistake: M(5) },        // point one place too far left
+    4: { value: rat((d.n + w * pow10(d.p)) * 10, pow10(d.p)), mistake: M(4) },       // point one place too far right
+    5: { value: rat(d.n + w * pow10(d.p), pow10(d.p + 1)), mistake: M(5) },          // point one place too far left
     6: { value: rat(Math.round((w + stopped) * 100), 100), mistake: M(6) }, // 0.37, not 0.375
   };
 }

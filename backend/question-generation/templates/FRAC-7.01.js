@@ -43,7 +43,7 @@ function comparePart(x, y, pick, prompt, extra = {}) {
   const winRaw = pick === 'bigger' ? Math.max(nx, ny) : Math.min(nx, ny);
   const ansRaw = xIsBig === (pick === 'bigger') ? nx : ny;
   const gap = R.sub(X, Y);
-  const s4 = ansRaw === top(ans) && L === ans.d
+  const s4 = `${ansRaw}/${L}` === mixedTxt(ans)
     ? `You kept the answer as the original fraction, ${mixedTxt(ans)}; it was already on ${L}ths.`
     : `${ansRaw}/${L} is the same as ${mixedTxt(ans)}. Give it the way the question wrote it: ${mixedTxt(ans)}.`;
   const why = {

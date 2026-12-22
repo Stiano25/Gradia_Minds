@@ -62,12 +62,12 @@
     },
     {
       "id": "WHL-7.06/m6",
-      "did": "used a wrong sum rule, for example odd + odd = odd",
+      "did": "used a wrong odd and even rule",
       "step": "WHL-7.06/s3",
       "reveals": [
         "WHL-7.06"
       ],
-      "feedback": "Two odd numbers make an even number: each has one left over, and the two left-overs pair up. Try two small odd numbers."
+      "feedback": "Test the rule with two small odd numbers. Add them if the question is about sums. Multiply them if it is about products."
     },
     {
       "id": "WHL-7.06/m7",

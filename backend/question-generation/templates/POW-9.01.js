@@ -45,7 +45,7 @@ export default {
     [M(1)]: { id: M(1), did: 'multiplied the base by the index', step: `${N}/s1`, reveals: ['POW-7.01'], feedback: 'The index counts how many copies of the number to multiply together. Do not multiply the number by the index.' },
     [M(2)]: { id: M(2), did: 'stopped after the square', step: `${N}/s3`, reveals: ['POW-7.01'], feedback: 'That is only the square. A cube needs one more copy of the number. Multiply once more.' },
     [M(3)]: { id: M(3), did: 'multiplied the square by itself', step: `${N}/s3`, reveals: ['POW-7.01'], feedback: 'The square times the square uses too many copies. Multiply the square by the number just once more.' },
-    [M(4)]: { id: M(4), did: 'added the base and the index (7 + 3)', step: `${N}/s1`, reveals: ['POW-7.01'], feedback: 'Do not add. Count how many copies of the number you need, then multiply them.' },
+    [M(4)]: { id: M(4), did: 'added the base and the index', step: `${N}/s1`, reveals: ['POW-7.01'], feedback: 'Do not add. Count how many copies of the number you need, then multiply them.' },
     [M(5)]: { id: M(5), did: 'added the number of boxes instead of multiplying', step: `${N}/s3`, reveals: ['ROOT-multiplication-as-repeated-addition'], feedback: 'Several boxes of the same size means the volume is repeated. Multiply, do not add.' },
     [M(6)]: { id: M(6), did: 'multiplied the edge by the number of boxes before cubing', step: `${N}/s1`, reveals: [N], feedback: 'The edge of each box stays the same. Cube the edge once, then multiply by the number of boxes.' },
     [M(7)]: { id: M(7), did: 'cubed the number in front as well', step: `${N}/s1`, reveals: [N], feedback: 'Only the letter is cubed. Work out the cube first, then multiply by the number in front.' },

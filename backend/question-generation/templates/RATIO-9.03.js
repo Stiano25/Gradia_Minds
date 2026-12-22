@@ -235,7 +235,7 @@ export default {
       did: 'added the tops and the bottoms of the fractions and then flipped',
       step: S(2),
       reveals: ['FRAC-7.02'],
-      feedback: 'You need the same denominator before you add. What is the smallest number both denominators go into?',
+      feedback: 'You need the same denominator before you add or subtract. What is the smallest number both denominators go into?',
     },
     [M(3)]: {
       id: M(3),
@@ -249,7 +249,7 @@ export default {
       did: 'stopped at the common denominator',
       step: S(2),
       reveals: ['FRAC-7.02'],
-      feedback: 'The common denominator is a label on the fractions, not a time. Add the shares first.',
+      feedback: 'The common denominator is a label on the fractions, not a time. First add the shares that help and subtract any taken away.',
     },
     [M(5)]: {
       id: M(5),

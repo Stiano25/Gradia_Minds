@@ -697,7 +697,7 @@
       "did": "added the tops and the bottoms of the fractions and then flipped",
       "stepId": "RATIO-9.03/s2",
       "prereqNodeId": "FRAC-7.02",
-      "feedback": "You need the same denominator before you add. What is the smallest number both denominators go into?"
+      "feedback": "You need the same denominator before you add or subtract. What is the smallest number both denominators go into?"
     },
     {
       "id": "RATIO-9.03/m3",
@@ -711,7 +711,7 @@
       "did": "stopped at the common denominator",
       "stepId": "RATIO-9.03/s2",
       "prereqNodeId": "FRAC-7.02",
-      "feedback": "The common denominator is a label on the fractions, not a time. Add the shares first."
+      "feedback": "The common denominator is a label on the fractions, not a time. First add the shares that help and subtract any taken away."
     },
     {
       "id": "RATIO-9.03/m5",

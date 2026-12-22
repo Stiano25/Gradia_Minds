@@ -48,7 +48,10 @@ function productPart(a, b, prompt, order, extra = {}) {
     4: { value: rat(prod), mistake: M(4) },
     5: { value: rat(a.n * (b.n > 1 ? b.n - 1 : b.n + 1), pow10(P)), mistake: M(5) },
   };
-  return { ...extra, prompt, answer: ans, check, ...(/\bHence\b/.test(prompt) ? {} : { why: decWhy(a, b) }), distractors: take(ans, order.map((k) => all[k]).concat([1, 2, 3, 4, 5].map((k) => all[k]))) };
+  // A "Hence" part has its own line: the digits come from (a), only the places change.
+  const hence = `Same digits as in (a): ${a.n} × ${b.n} = ${prod}. Now use ${a.p} + ${b.p} = ${P} decimal places.`;
+  const why = /\bHence\b/.test(prompt) ? Object.fromEntries([1, 2, 3, 4].map((i) => [S(i), hence])) : decWhy(a, b);
+  return { ...extra, prompt, answer: ans, check, why, distractors: take(ans, order.map((k) => all[k]).concat([1, 2, 3, 4, 5].map((k) => all[k]))) };
 }
 
 export default {

@@ -316,12 +316,15 @@ export default {
       kind: 'word',
       wording: 'Rover battery',
       sample: (rng) => {
-        const p = proper(rng, [2, 3]);
-        const start = R.add(rat(rng.int(2, 3)), rat(p.n, p.d));
-        const step = proper(rng, [4, 6, 12]);
-        const jump = rat(step.n, step.d);
-        const v2 = R.sub(start, jump);
-        return { v1: start, v2, v3: R.sub(v2, jump) };
+        for (;;) {
+          const p = proper(rng, [2, 3]);
+          const start = R.add(rat(rng.int(2, 3)), rat(p.n, p.d));
+          const step = proper(rng, [4, 6, 12]);
+          const jump = rat(step.n, step.d);
+          const v2 = R.sub(start, jump);
+          const v3 = R.sub(v2, jump);
+          if (R.sub(v3, jump).n > 0) return { v1: start, v2, v3 }; // some charge is left after 4 hours
+        }
       },
       build({ v1, v2, v3 }) {
         return {

@@ -2433,39 +2433,36 @@
       },
       {
         "id": "FRAC-7.12/f2-01",
-        "prompt": "Imagine a rover's battery bank drops by the same amount every hour. After 1 hour it holds 3 2/3 units of charge, after 2 hours 2 11/12 and after 3 hours 2 1/6.\nHow many units of charge are left after 4 hours? Give your answer in simplest form.",
-        "context": "battery-11-3",
-        "answer": "1 5/12",
+        "prompt": "The terms of a sequence are 3/4, 1 3/20, 1 11/20, ... Work out the common difference, then type only the next term.",
+        "context": null,
+        "answer": "1 19/20",
         "accepted": [
-          "17/12",
-          "1 5/12"
+          "39/20",
+          "1 19/20",
+          "1.95",
+          "1.950"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.12/s1": "You found the jump by taking 3 2/3 from 2 11/12, which gave -3/4.",
-          "FRAC-7.12/s2": "You checked that 2 1/6 minus 2 11/12 gives the same jump of -3/4.",
-          "FRAC-7.12/s3": "The jump is 2 11/12 - 3 2/3 = -3/4. Add it to 2 1/6: 1 5/12.",
-          "FRAC-7.12/s4": "The term you want is 17/12, which is the mixed number 1 5/12."
+          "FRAC-7.12/s1": "You found the jump by taking 3/4 from 1 3/20, which gave 2/5.",
+          "FRAC-7.12/s2": "You checked that 1 11/20 minus 1 3/20 gives the same jump of 2/5.",
+          "FRAC-7.12/s3": "The jump is 1 3/20 - 3/4 = 2/5. Add it to 1 11/20: 1 19/20.",
+          "FRAC-7.12/s4": "The term you want is 39/20, which is the mixed number 1 19/20."
         },
-        "templateId": "FRAC-7.12/t-std-battery-word",
+        "templateId": "FRAC-7.12/t-std-jump-frac",
         "numbers": [
+          "3",
+          "4",
           "1",
           "3",
-          "2",
-          "3",
-          "2",
-          "2",
+          "20",
+          "1",
           "11",
-          "12",
-          "3",
-          "2",
-          "1",
-          "6",
-          "4"
+          "20"
         ],
         "distractors": [
           {
-            "value": "4 1/6",
+            "value": "2 11/20",
             "mistakeId": "FRAC-7.12/m5",
             "failingStep": "FRAC-7.12/s1",
             "reveals": [
@@ -2473,7 +2470,7 @@
             ]
           },
           {
-            "value": "2 11/12",
+            "value": "1 3/20",
             "mistakeId": "FRAC-7.12/m4",
             "failingStep": "FRAC-7.12/s3",
             "reveals": [
@@ -2481,7 +2478,7 @@
             ]
           },
           {
-            "value": "5 5/6",
+            "value": "2 3/10",
             "mistakeId": "FRAC-7.12/m2",
             "failingStep": "FRAC-7.12/s3",
             "reveals": [
@@ -2489,7 +2486,7 @@
             ]
           },
           {
-            "value": "1 191/264",
+            "value": "2 113/300",
             "mistakeId": "FRAC-7.12/m3",
             "failingStep": "FRAC-7.12/s1",
             "reveals": [
@@ -2500,36 +2497,36 @@
       },
       {
         "id": "FRAC-7.12/f3-01",
-        "prompt": "The first three terms of a sequence are 3/4, 19/20, 1 3/20, ... The terms increase by the same amount. Write down the 4th term.",
+        "prompt": "Find the next term of the sequence 3/4, 1 7/12, 2 5/12, ...",
         "context": null,
-        "answer": "1 7/20",
+        "answer": "3 1/4",
         "accepted": [
-          "27/20",
-          "1 7/20",
-          "1.35",
-          "1.350"
+          "13/4",
+          "3 1/4",
+          "3.25",
+          "3.250"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.12/s1": "You found the jump by taking 3/4 from 19/20, which gave 1/5.",
-          "FRAC-7.12/s2": "You checked that 1 3/20 minus 19/20 gives the same jump of 1/5.",
-          "FRAC-7.12/s3": "The jump is 19/20 - 3/4 = 1/5. Add it to 1 3/20: 1 7/20.",
-          "FRAC-7.12/s4": "The term you want is 27/20, which is the mixed number 1 7/20."
+          "FRAC-7.12/s1": "You found the jump by taking 3/4 from 1 7/12, which gave 5/6.",
+          "FRAC-7.12/s2": "You checked that 2 5/12 minus 1 7/12 gives the same jump of 5/6.",
+          "FRAC-7.12/s3": "The jump is 1 7/12 - 3/4 = 5/6. Add it to 2 5/12: 3 1/4.",
+          "FRAC-7.12/s4": "The term you want is 13/4, which is the mixed number 3 1/4."
         },
-        "templateId": "FRAC-7.12/t-std-4th-term",
+        "templateId": "FRAC-7.12/t-std-mixed-terms",
         "numbers": [
           "3",
           "4",
-          "19",
-          "20",
           "1",
-          "3",
-          "20",
-          "4"
+          "7",
+          "12",
+          "2",
+          "5",
+          "12"
         ],
         "distractors": [
           {
-            "value": "19/20",
+            "value": "1 7/12",
             "mistakeId": "FRAC-7.12/m4",
             "failingStep": "FRAC-7.12/s3",
             "reveals": [
@@ -2537,7 +2534,7 @@
             ]
           },
           {
-            "value": "1 9/10",
+            "value": "3 1/6",
             "mistakeId": "FRAC-7.12/m2",
             "failingStep": "FRAC-7.12/s3",
             "reveals": [
@@ -2545,7 +2542,7 @@
             ]
           },
           {
-            "value": "1 137/300",
+            "value": "5 11/108",
             "mistakeId": "FRAC-7.12/m3",
             "failingStep": "FRAC-7.12/s1",
             "reveals": [
@@ -2553,7 +2550,7 @@
             ]
           },
           {
-            "value": "2 3/20",
+            "value": "4 5/12",
             "mistakeId": "FRAC-7.12/m1",
             "failingStep": "FRAC-7.12/s1",
             "reveals": [
@@ -2564,34 +2561,35 @@
       },
       {
         "id": "FRAC-7.12/f4-01",
-        "prompt": "The terms of a sequence are 2/5, 1, 1 3/5, ... Work out the common difference, then type only the next term.",
+        "prompt": "The terms of a sequence are 3 1/2, 2 3/4, 2, ... They go down by the same amount each time. Write the next term.",
         "context": null,
-        "answer": "2 1/5",
+        "answer": "1 1/4",
         "accepted": [
-          "11/5",
-          "2 1/5",
-          "2.2",
-          "2.20"
+          "5/4",
+          "1 1/4",
+          "1.25",
+          "1.250"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.12/s1": "You found the jump by taking 2/5 from 1, which gave 3/5.",
-          "FRAC-7.12/s2": "You checked that 1 3/5 minus 1 gives the same jump of 3/5.",
-          "FRAC-7.12/s3": "The jump is 1 - 2/5 = 3/5. Add it to 1 3/5: 2 1/5.",
-          "FRAC-7.12/s4": "The term you want is 11/5, which is the mixed number 2 1/5."
+          "FRAC-7.12/s1": "You found the jump by taking 3 1/2 from 2 3/4, which gave -3/4.",
+          "FRAC-7.12/s2": "You checked that 2 minus 2 3/4 gives the same jump of -3/4.",
+          "FRAC-7.12/s3": "The jump is 2 3/4 - 3 1/2 = -3/4. Add it to 2: 1 1/4.",
+          "FRAC-7.12/s4": "The term you want is 5/4, which is the mixed number 1 1/4."
         },
-        "templateId": "FRAC-7.12/t-std-jump-frac",
+        "templateId": "FRAC-7.12/t-std-goes-down",
         "numbers": [
-          "2",
-          "5",
-          "1",
-          "1",
           "3",
-          "5"
+          "1",
+          "2",
+          "2",
+          "3",
+          "4",
+          "2"
         ],
         "distractors": [
           {
-            "value": "2",
+            "value": "5 1/2",
             "mistakeId": "FRAC-7.12/m2",
             "failingStep": "FRAC-7.12/s3",
             "reveals": [
@@ -2599,7 +2597,7 @@
             ]
           },
           {
-            "value": "4",
+            "value": "1 4/7",
             "mistakeId": "FRAC-7.12/m3",
             "failingStep": "FRAC-7.12/s1",
             "reveals": [
@@ -2607,7 +2605,7 @@
             ]
           },
           {
-            "value": "1 17/20",
+            "value": "4",
             "mistakeId": "FRAC-7.12/m1",
             "failingStep": "FRAC-7.12/s1",
             "reveals": [
@@ -2615,7 +2613,7 @@
             ]
           },
           {
-            "value": "3/5",
+            "value": "3",
             "mistakeId": "FRAC-7.12/m5",
             "failingStep": "FRAC-7.12/s1",
             "reveals": [
@@ -2689,35 +2687,43 @@
       },
       {
         "id": "FRAC-7.12/f6-01",
-        "prompt": "The terms of a sequence are 4/5, 29/30, 1 2/15, ... Work out the common difference, then type only the next term.",
+        "prompt": "Find the next term of the sequence 2 1/3, 2 1/2, 2 2/3, ...",
         "context": null,
-        "answer": "1 3/10",
+        "answer": "2 5/6",
         "accepted": [
-          "13/10",
-          "1 3/10",
-          "1.3",
-          "1.30"
+          "17/6",
+          "2 5/6"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.12/s1": "You found the jump by taking 4/5 from 29/30, which gave 1/6.",
-          "FRAC-7.12/s2": "You checked that 1 2/15 minus 29/30 gives the same jump of 1/6.",
-          "FRAC-7.12/s3": "The jump is 29/30 - 4/5 = 1/6. Add it to 1 2/15: 1 3/10.",
-          "FRAC-7.12/s4": "The term you want is 13/10, which is the mixed number 1 3/10."
+          "FRAC-7.12/s1": "You found the jump by taking 2 1/3 from 2 1/2, which gave 1/6.",
+          "FRAC-7.12/s2": "You checked that 2 2/3 minus 2 1/2 gives the same jump of 1/6.",
+          "FRAC-7.12/s3": "The jump is 2 1/2 - 2 1/3 = 1/6. Add it to 2 2/3: 2 5/6.",
+          "FRAC-7.12/s4": "The term you want is 17/6, which is the mixed number 2 5/6."
         },
-        "templateId": "FRAC-7.12/t-std-jump-frac",
+        "templateId": "FRAC-7.12/t-std-mixed-terms",
         "numbers": [
-          "4",
-          "5",
-          "29",
-          "30",
+          "2",
+          "1",
+          "3",
+          "2",
           "1",
           "2",
-          "15"
+          "2",
+          "2",
+          "3"
         ],
         "distractors": [
           {
-            "value": "1 14/15",
+            "value": "2 1/2",
+            "mistakeId": "FRAC-7.12/m4",
+            "failingStep": "FRAC-7.12/s3",
+            "reveals": [
+              "FRAC-7.12"
+            ]
+          },
+          {
+            "value": "5",
             "mistakeId": "FRAC-7.12/m2",
             "failingStep": "FRAC-7.12/s3",
             "reveals": [
@@ -2725,7 +2731,7 @@
             ]
           },
           {
-            "value": "1 133/360",
+            "value": "2 6/7",
             "mistakeId": "FRAC-7.12/m3",
             "failingStep": "FRAC-7.12/s1",
             "reveals": [
@@ -2733,16 +2739,8 @@
             ]
           },
           {
-            "value": "2 2/15",
+            "value": "4 2/3",
             "mistakeId": "FRAC-7.12/m1",
-            "failingStep": "FRAC-7.12/s1",
-            "reveals": [
-              "FRAC-7.03"
-            ]
-          },
-          {
-            "value": "1 29/30",
-            "mistakeId": "FRAC-7.12/m5",
             "failingStep": "FRAC-7.12/s1",
             "reveals": [
               "FRAC-7.03"
@@ -3264,37 +3262,52 @@
       },
       {
         "id": "FRAC-7.12/f15-01",
-        "prompt": "Find the next term of the sequence 2 1/4, 3 1/12, 3 11/12, ...",
+        "prompt": "The terms of a sequence are 2/5, 1 7/30, 2 1/15, ... Work out the common difference, then type only the next term.",
         "context": null,
-        "answer": "4 3/4",
+        "answer": "2 9/10",
         "accepted": [
-          "19/4",
-          "4 3/4",
-          "4.75",
-          "4.750"
+          "29/10",
+          "2 9/10",
+          "2.9",
+          "2.90"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.12/s1": "You found the jump by taking 2 1/4 from 3 1/12, which gave 5/6.",
-          "FRAC-7.12/s2": "You checked that 3 11/12 minus 3 1/12 gives the same jump of 5/6.",
-          "FRAC-7.12/s3": "The jump is 3 1/12 - 2 1/4 = 5/6. Add it to 3 11/12: 4 3/4.",
-          "FRAC-7.12/s4": "The term you want is 19/4, which is the mixed number 4 3/4."
+          "FRAC-7.12/s1": "You found the jump by taking 2/5 from 1 7/30, which gave 5/6.",
+          "FRAC-7.12/s2": "You checked that 2 1/15 minus 1 7/30 gives the same jump of 5/6.",
+          "FRAC-7.12/s3": "The jump is 1 7/30 - 2/5 = 5/6. Add it to 2 1/15: 2 9/10.",
+          "FRAC-7.12/s4": "The term you want is 29/10, which is the mixed number 2 9/10."
         },
-        "templateId": "FRAC-7.12/t-std-mixed-terms",
+        "templateId": "FRAC-7.12/t-std-jump-frac",
         "numbers": [
           "2",
+          "5",
           "1",
-          "4",
-          "3",
+          "7",
+          "30",
+          "2",
           "1",
-          "12",
-          "3",
-          "11",
-          "12"
+          "15"
         ],
         "distractors": [
           {
-            "value": "6 1/4",
+            "value": "6 67/180",
+            "mistakeId": "FRAC-7.12/m3",
+            "failingStep": "FRAC-7.12/s1",
+            "reveals": [
+              "FRAC-7.12"
+            ]
+          },
+          {
+            "value": "3 7/15",
+            "mistakeId": "FRAC-7.12/m1",
+            "failingStep": "FRAC-7.12/s1",
+            "reveals": [
+              "FRAC-7.03"
+            ]
+          },
+          {
+            "value": "3 7/30",
             "mistakeId": "FRAC-7.12/m5",
             "failingStep": "FRAC-7.12/s1",
             "reveals": [
@@ -3302,25 +3315,9 @@
             ]
           },
           {
-            "value": "3 1/12",
+            "value": "1 7/30",
             "mistakeId": "FRAC-7.12/m4",
             "failingStep": "FRAC-7.12/s3",
-            "reveals": [
-              "FRAC-7.12"
-            ]
-          },
-          {
-            "value": "6 1/6",
-            "mistakeId": "FRAC-7.12/m2",
-            "failingStep": "FRAC-7.12/s3",
-            "reveals": [
-              "FRAC-7.12"
-            ]
-          },
-          {
-            "value": "5 119/324",
-            "mistakeId": "FRAC-7.12/m3",
-            "failingStep": "FRAC-7.12/s1",
             "reveals": [
               "FRAC-7.12"
             ]
@@ -3392,55 +3389,34 @@
       },
       {
         "id": "FRAC-7.12/f17-01",
-        "prompt": "Imagine a rover's battery bank drops by the same amount every hour. After 1 hour it holds 2 2/3 units of charge, after 2 hours 2 1/2 and after 3 hours 2 1/3.\nHow many units of charge are left after 4 hours? Give your answer in simplest form.",
-        "context": "battery-8-3",
-        "answer": "2 1/6",
+        "prompt": "The first three terms of a sequence are 2/3, 13/15, 1 1/15, ... The terms increase by the same amount. Write down the 4th term.",
+        "context": null,
+        "answer": "1 4/15",
         "accepted": [
-          "13/6",
-          "2 1/6"
+          "19/15",
+          "1 4/15"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.12/s1": "You found the jump by taking 2 2/3 from 2 1/2, which gave -1/6.",
-          "FRAC-7.12/s2": "You checked that 2 1/3 minus 2 1/2 gives the same jump of -1/6.",
-          "FRAC-7.12/s3": "The jump is 2 1/2 - 2 2/3 = -1/6. Add it to 2 1/3: 2 1/6.",
-          "FRAC-7.12/s4": "The term you want is 13/6, which is the mixed number 2 1/6."
+          "FRAC-7.12/s1": "You found the jump by taking 2/3 from 13/15, which gave 1/5.",
+          "FRAC-7.12/s2": "You checked that 1 1/15 minus 13/15 gives the same jump of 1/5.",
+          "FRAC-7.12/s3": "The jump is 13/15 - 2/3 = 1/5. Add it to 1 1/15: 1 4/15.",
+          "FRAC-7.12/s4": "The term you want is 19/15, which is the mixed number 1 4/15."
         },
-        "templateId": "FRAC-7.12/t-std-battery-word",
+        "templateId": "FRAC-7.12/t-std-4th-term",
         "numbers": [
-          "1",
-          "2",
           "2",
           "3",
-          "2",
-          "2",
+          "13",
+          "15",
           "1",
-          "2",
-          "3",
-          "2",
           "1",
-          "3",
+          "15",
           "4"
         ],
         "distractors": [
           {
-            "value": "5",
-            "mistakeId": "FRAC-7.12/m2",
-            "failingStep": "FRAC-7.12/s3",
-            "reveals": [
-              "FRAC-7.12"
-            ]
-          },
-          {
-            "value": "2 3/16",
-            "mistakeId": "FRAC-7.12/m3",
-            "failingStep": "FRAC-7.12/s1",
-            "reveals": [
-              "FRAC-7.12"
-            ]
-          },
-          {
-            "value": "5 1/3",
+            "value": "1 59/60",
             "mistakeId": "FRAC-7.12/m1",
             "failingStep": "FRAC-7.12/s1",
             "reveals": [
@@ -3448,45 +3424,62 @@
             ]
           },
           {
-            "value": "5/6",
+            "value": "1 4/5",
             "mistakeId": "FRAC-7.12/m5",
             "failingStep": "FRAC-7.12/s1",
             "reveals": [
               "FRAC-7.03"
+            ]
+          },
+          {
+            "value": "13/15",
+            "mistakeId": "FRAC-7.12/m4",
+            "failingStep": "FRAC-7.12/s3",
+            "reveals": [
+              "FRAC-7.12"
+            ]
+          },
+          {
+            "value": "1 11/15",
+            "mistakeId": "FRAC-7.12/m2",
+            "failingStep": "FRAC-7.12/s3",
+            "reveals": [
+              "FRAC-7.12"
             ]
           }
         ]
       },
       {
         "id": "FRAC-7.12/f18-01",
-        "prompt": "The terms of a sequence are 1/2, 1 1/14, 1 9/14, ... Work out the common difference, then type only the next term.",
+        "prompt": "Find the next term of the sequence 1 1/3, 1 3/4, 2 1/6, ...",
         "context": null,
-        "answer": "2 3/14",
+        "answer": "2 7/12",
         "accepted": [
-          "31/14",
-          "2 3/14"
+          "31/12",
+          "2 7/12"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.12/s1": "You found the jump by taking 1/2 from 1 1/14, which gave 4/7.",
-          "FRAC-7.12/s2": "You checked that 1 9/14 minus 1 1/14 gives the same jump of 4/7.",
-          "FRAC-7.12/s3": "The jump is 1 1/14 - 1/2 = 4/7. Add it to 1 9/14: 2 3/14.",
-          "FRAC-7.12/s4": "The term you want is 31/14, which is the mixed number 2 3/14."
+          "FRAC-7.12/s1": "You found the jump by taking 1 1/3 from 1 3/4, which gave 5/12.",
+          "FRAC-7.12/s2": "You checked that 2 1/6 minus 1 3/4 gives the same jump of 5/12.",
+          "FRAC-7.12/s3": "The jump is 1 3/4 - 1 1/3 = 5/12. Add it to 2 1/6: 2 7/12.",
+          "FRAC-7.12/s4": "The term you want is 31/12, which is the mixed number 2 7/12."
         },
-        "templateId": "FRAC-7.12/t-std-jump-frac",
+        "templateId": "FRAC-7.12/t-std-mixed-terms",
         "numbers": [
           "1",
+          "1",
+          "3",
+          "1",
+          "3",
+          "4",
           "2",
           "1",
-          "1",
-          "14",
-          "1",
-          "9",
-          "14"
+          "6"
         ],
         "distractors": [
           {
-            "value": "2 9/14",
+            "value": "2 11/12",
             "mistakeId": "FRAC-7.12/m5",
             "failingStep": "FRAC-7.12/s1",
             "reveals": [
@@ -3494,7 +3487,7 @@
             ]
           },
           {
-            "value": "1 1/14",
+            "value": "1 3/4",
             "mistakeId": "FRAC-7.12/m4",
             "failingStep": "FRAC-7.12/s3",
             "reveals": [
@@ -3502,7 +3495,7 @@
             ]
           },
           {
-            "value": "2 1/7",
+            "value": "3 1/2",
             "mistakeId": "FRAC-7.12/m2",
             "failingStep": "FRAC-7.12/s3",
             "reveals": [
@@ -3510,76 +3503,11 @@
             ]
           },
           {
-            "value": "3 51/98",
+            "value": "2 27/32",
             "mistakeId": "FRAC-7.12/m3",
             "failingStep": "FRAC-7.12/s1",
             "reveals": [
               "FRAC-7.12"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.12/f20-01",
-        "prompt": "The first three terms of a sequence are 3/4, 1 7/12, 2 5/12, ... The terms increase by the same amount. Write down the 4th term.",
-        "context": null,
-        "answer": "3 1/4",
-        "accepted": [
-          "13/4",
-          "3 1/4",
-          "3.25",
-          "3.250"
-        ],
-        "form": null,
-        "whys": {
-          "FRAC-7.12/s1": "You found the jump by taking 3/4 from 1 7/12, which gave 5/6.",
-          "FRAC-7.12/s2": "You checked that 2 5/12 minus 1 7/12 gives the same jump of 5/6.",
-          "FRAC-7.12/s3": "The jump is 1 7/12 - 3/4 = 5/6. Add it to 2 5/12: 3 1/4.",
-          "FRAC-7.12/s4": "The term you want is 13/4, which is the mixed number 3 1/4."
-        },
-        "templateId": "FRAC-7.12/t-std-4th-term",
-        "numbers": [
-          "3",
-          "4",
-          "1",
-          "7",
-          "12",
-          "2",
-          "5",
-          "12",
-          "4"
-        ],
-        "distractors": [
-          {
-            "value": "1 7/12",
-            "mistakeId": "FRAC-7.12/m4",
-            "failingStep": "FRAC-7.12/s3",
-            "reveals": [
-              "FRAC-7.12"
-            ]
-          },
-          {
-            "value": "3 1/6",
-            "mistakeId": "FRAC-7.12/m2",
-            "failingStep": "FRAC-7.12/s3",
-            "reveals": [
-              "FRAC-7.12"
-            ]
-          },
-          {
-            "value": "5 11/108",
-            "mistakeId": "FRAC-7.12/m3",
-            "failingStep": "FRAC-7.12/s1",
-            "reveals": [
-              "FRAC-7.12"
-            ]
-          },
-          {
-            "value": "4 5/12",
-            "mistakeId": "FRAC-7.12/m1",
-            "failingStep": "FRAC-7.12/s1",
-            "reveals": [
-              "FRAC-7.03"
             ]
           }
         ]
@@ -3777,37 +3705,41 @@
       },
       {
         "id": "FRAC-7.12/f24-01",
-        "prompt": "The terms of a sequence are 4 1/2, 4 1/8, 3 3/4, ... They go down by the same amount each time. Write the next term.",
-        "context": null,
-        "answer": "3 3/8",
+        "prompt": "Imagine a rover's battery bank drops by the same amount every hour. After 1 hour it holds 3 1/2 units of charge, after 2 hours 2 11/12 and after 3 hours 2 1/3.\nHow many units of charge are left after 4 hours? Give your answer in simplest form.",
+        "context": "battery-7-2",
+        "answer": "1 3/4",
         "accepted": [
-          "27/8",
-          "3 3/8",
-          "3.375",
-          "3.3750"
+          "7/4",
+          "1 3/4",
+          "1.75",
+          "1.750"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.12/s1": "You found the jump by taking 4 1/2 from 4 1/8, which gave -3/8.",
-          "FRAC-7.12/s2": "You checked that 3 3/4 minus 4 1/8 gives the same jump of -3/8.",
-          "FRAC-7.12/s3": "The jump is 4 1/8 - 4 1/2 = -3/8. Add it to 3 3/4: 3 3/8.",
-          "FRAC-7.12/s4": "The term you want is 27/8, which is the mixed number 3 3/8."
+          "FRAC-7.12/s1": "You found the jump by taking 3 1/2 from 2 11/12, which gave -7/12.",
+          "FRAC-7.12/s2": "You checked that 2 1/3 minus 2 11/12 gives the same jump of -7/12.",
+          "FRAC-7.12/s3": "The jump is 2 11/12 - 3 1/2 = -7/12. Add it to 2 1/3: 1 3/4.",
+          "FRAC-7.12/s4": "The term you want is 7/4, which is the mixed number 1 3/4."
         },
-        "templateId": "FRAC-7.12/t-std-goes-down",
+        "templateId": "FRAC-7.12/t-std-battery-word",
         "numbers": [
-          "4",
+          "1",
+          "3",
           "1",
           "2",
-          "4",
-          "1",
-          "8",
+          "2",
+          "2",
+          "11",
+          "12",
           "3",
+          "2",
+          "1",
           "3",
           "4"
         ],
         "distractors": [
           {
-            "value": "4 1/8",
+            "value": "2 11/12",
             "mistakeId": "FRAC-7.12/m4",
             "failingStep": "FRAC-7.12/s3",
             "reveals": [
@@ -3815,7 +3747,7 @@
             ]
           },
           {
-            "value": "8 1/4",
+            "value": "5 5/6",
             "mistakeId": "FRAC-7.12/m2",
             "failingStep": "FRAC-7.12/s3",
             "reveals": [
@@ -3823,7 +3755,7 @@
             ]
           },
           {
-            "value": "3 7/16",
+            "value": "1 17/18",
             "mistakeId": "FRAC-7.12/m3",
             "failingStep": "FRAC-7.12/s1",
             "reveals": [
@@ -3831,7 +3763,7 @@
             ]
           },
           {
-            "value": "7 3/4",
+            "value": "5 2/15",
             "mistakeId": "FRAC-7.12/m1",
             "failingStep": "FRAC-7.12/s1",
             "reveals": [
@@ -3842,43 +3774,31 @@
       },
       {
         "id": "FRAC-7.12/f25-01",
-        "prompt": "The terms of a sequence are 4 1/2, 4 1/4, 4, ... They go down by the same amount each time. Write the next term.",
+        "prompt": "The terms of a sequence are 2/3, 5/6, 1, ... Work out the common difference, then type only the next term.",
         "context": null,
-        "answer": "3 3/4",
+        "answer": "1 1/6",
         "accepted": [
-          "15/4",
-          "3 3/4",
-          "3.75",
-          "3.750"
+          "7/6",
+          "1 1/6"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.12/s1": "You found the jump by taking 4 1/2 from 4 1/4, which gave -1/4.",
-          "FRAC-7.12/s2": "You checked that 4 minus 4 1/4 gives the same jump of -1/4.",
-          "FRAC-7.12/s3": "The jump is 4 1/4 - 4 1/2 = -1/4. Add it to 4: 3 3/4.",
-          "FRAC-7.12/s4": "The term you want is 15/4, which is the mixed number 3 3/4."
+          "FRAC-7.12/s1": "You found the jump by taking 2/3 from 5/6, which gave 1/6.",
+          "FRAC-7.12/s2": "You checked that 1 minus 5/6 gives the same jump of 1/6.",
+          "FRAC-7.12/s3": "The jump is 5/6 - 2/3 = 1/6. Add it to 1: 1 1/6.",
+          "FRAC-7.12/s4": "The term you want is 7/6, which is the mixed number 1 1/6."
         },
-        "templateId": "FRAC-7.12/t-std-goes-down",
+        "templateId": "FRAC-7.12/t-std-jump-frac",
         "numbers": [
-          "4",
-          "1",
           "2",
-          "4",
-          "1",
-          "4",
-          "4"
+          "3",
+          "5",
+          "6",
+          "1"
         ],
         "distractors": [
           {
-            "value": "6",
-            "mistakeId": "FRAC-7.12/m5",
-            "failingStep": "FRAC-7.12/s1",
-            "reveals": [
-              "FRAC-7.03"
-            ]
-          },
-          {
-            "value": "4 1/4",
+            "value": "5/6",
             "mistakeId": "FRAC-7.12/m4",
             "failingStep": "FRAC-7.12/s3",
             "reveals": [
@@ -3886,7 +3806,7 @@
             ]
           },
           {
-            "value": "8 1/2",
+            "value": "1 2/3",
             "mistakeId": "FRAC-7.12/m2",
             "failingStep": "FRAC-7.12/s3",
             "reveals": [
@@ -3894,62 +3814,57 @@
             ]
           },
           {
-            "value": "3 7/9",
+            "value": "1 1/4",
             "mistakeId": "FRAC-7.12/m3",
             "failingStep": "FRAC-7.12/s1",
             "reveals": [
               "FRAC-7.12"
+            ]
+          },
+          {
+            "value": "2",
+            "mistakeId": "FRAC-7.12/m1",
+            "failingStep": "FRAC-7.12/s1",
+            "reveals": [
+              "FRAC-7.03"
             ]
           }
         ]
       },
       {
         "id": "FRAC-7.12/f26-01",
-        "prompt": "The terms of a sequence are 4 1/2, 3 3/4, 3, ... They go down by the same amount each time. Write the next term.",
-        "context": null,
-        "answer": "2 1/4",
+        "prompt": "Imagine a rover's battery bank drops by the same amount every hour. After 1 hour it holds 2 2/3 units of charge, after 2 hours 1 11/12 and after 3 hours 1 1/6.\nHow many units of charge are left after 4 hours? Give your answer in simplest form.",
+        "context": "battery-8-3",
+        "answer": "5/12",
         "accepted": [
-          "9/4",
-          "2 1/4",
-          "2.25",
-          "2.250"
+          "5/12"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.12/s1": "You found the jump by taking 4 1/2 from 3 3/4, which gave -3/4.",
-          "FRAC-7.12/s2": "You checked that 3 minus 3 3/4 gives the same jump of -3/4.",
-          "FRAC-7.12/s3": "The jump is 3 3/4 - 4 1/2 = -3/4. Add it to 3: 2 1/4.",
-          "FRAC-7.12/s4": "The term you want is 9/4, which is the mixed number 2 1/4."
+          "FRAC-7.12/s1": "You found the jump by taking 2 2/3 from 1 11/12, which gave -3/4.",
+          "FRAC-7.12/s2": "You checked that 1 1/6 minus 1 11/12 gives the same jump of -3/4.",
+          "FRAC-7.12/s3": "The jump is 1 11/12 - 2 2/3 = -3/4. Add it to 1 1/6: 5/12.",
+          "FRAC-7.12/s4": "Your answer 5/12 is less than 1, so it stays a fraction."
         },
-        "templateId": "FRAC-7.12/t-std-goes-down",
+        "templateId": "FRAC-7.12/t-std-battery-word",
         "numbers": [
-          "4",
           "1",
           "2",
+          "2",
           "3",
+          "2",
+          "1",
+          "11",
+          "12",
           "3",
-          "4",
-          "3"
+          "1",
+          "1",
+          "6",
+          "4"
         ],
         "distractors": [
           {
-            "value": "2 1/2",
-            "mistakeId": "FRAC-7.12/m3",
-            "failingStep": "FRAC-7.12/s1",
-            "reveals": [
-              "FRAC-7.12"
-            ]
-          },
-          {
-            "value": "6",
-            "mistakeId": "FRAC-7.12/m1",
-            "failingStep": "FRAC-7.12/s1",
-            "reveals": [
-              "FRAC-7.03"
-            ]
-          },
-          {
-            "value": "4 1/2",
+            "value": "2 5/12",
             "mistakeId": "FRAC-7.12/m5",
             "failingStep": "FRAC-7.12/s1",
             "reveals": [
@@ -3957,9 +3872,25 @@
             ]
           },
           {
-            "value": "3 3/4",
+            "value": "1 11/12",
             "mistakeId": "FRAC-7.12/m4",
             "failingStep": "FRAC-7.12/s3",
+            "reveals": [
+              "FRAC-7.12"
+            ]
+          },
+          {
+            "value": "3 5/6",
+            "mistakeId": "FRAC-7.12/m2",
+            "failingStep": "FRAC-7.12/s3",
+            "reveals": [
+              "FRAC-7.12"
+            ]
+          },
+          {
+            "value": "161/192",
+            "mistakeId": "FRAC-7.12/m3",
+            "failingStep": "FRAC-7.12/s1",
             "reveals": [
               "FRAC-7.12"
             ]
@@ -4093,35 +4024,35 @@
       },
       {
         "id": "FRAC-7.12/f29-01",
-        "prompt": "Find the next term of the sequence 1 2/3, 2 1/4, 2 5/6, ...",
+        "prompt": "The terms of a sequence are 4 1/2, 3 3/4, 3, ... They go down by the same amount each time. Write the next term.",
         "context": null,
-        "answer": "3 5/12",
+        "answer": "2 1/4",
         "accepted": [
-          "41/12",
-          "3 5/12"
+          "9/4",
+          "2 1/4",
+          "2.25",
+          "2.250"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.12/s1": "You found the jump by taking 1 2/3 from 2 1/4, which gave 7/12.",
-          "FRAC-7.12/s2": "You checked that 2 5/6 minus 2 1/4 gives the same jump of 7/12.",
-          "FRAC-7.12/s3": "The jump is 2 1/4 - 1 2/3 = 7/12. Add it to 2 5/6: 3 5/12.",
-          "FRAC-7.12/s4": "The term you want is 41/12, which is the mixed number 3 5/12."
+          "FRAC-7.12/s1": "You found the jump by taking 4 1/2 from 3 3/4, which gave -3/4.",
+          "FRAC-7.12/s2": "You checked that 3 minus 3 3/4 gives the same jump of -3/4.",
+          "FRAC-7.12/s3": "The jump is 3 3/4 - 4 1/2 = -3/4. Add it to 3: 2 1/4.",
+          "FRAC-7.12/s4": "The term you want is 9/4, which is the mixed number 2 1/4."
         },
-        "templateId": "FRAC-7.12/t-std-mixed-terms",
+        "templateId": "FRAC-7.12/t-std-goes-down",
         "numbers": [
+          "4",
           "1",
           "2",
           "3",
-          "2",
-          "1",
+          "3",
           "4",
-          "2",
-          "5",
-          "6"
+          "3"
         ],
         "distractors": [
           {
-            "value": "3 33/40",
+            "value": "2 1/2",
             "mistakeId": "FRAC-7.12/m3",
             "failingStep": "FRAC-7.12/s1",
             "reveals": [
@@ -4129,7 +4060,7 @@
             ]
           },
           {
-            "value": "6 5/6",
+            "value": "6",
             "mistakeId": "FRAC-7.12/m1",
             "failingStep": "FRAC-7.12/s1",
             "reveals": [
@@ -4137,7 +4068,7 @@
             ]
           },
           {
-            "value": "3 5/6",
+            "value": "4 1/2",
             "mistakeId": "FRAC-7.12/m5",
             "failingStep": "FRAC-7.12/s1",
             "reveals": [
@@ -4145,7 +4076,7 @@
             ]
           },
           {
-            "value": "2 1/4",
+            "value": "3 3/4",
             "mistakeId": "FRAC-7.12/m4",
             "failingStep": "FRAC-7.12/s3",
             "reveals": [
@@ -4156,37 +4087,49 @@
       },
       {
         "id": "FRAC-7.12/f31-01",
-        "prompt": "Find the next term of the sequence 2 3/4, 3 2/3, 4 7/12, ...",
+        "prompt": "The terms of a sequence are 2/3, 13/15, 1 1/15, ... Work out the common difference, then type only the next term.",
         "context": null,
-        "answer": "5 1/2",
+        "answer": "1 4/15",
         "accepted": [
-          "11/2",
-          "5 1/2",
-          "5.5",
-          "5.50"
+          "19/15",
+          "1 4/15"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.12/s1": "You found the jump by taking 2 3/4 from 3 2/3, which gave 11/12.",
-          "FRAC-7.12/s2": "You checked that 4 7/12 minus 3 2/3 gives the same jump of 11/12.",
-          "FRAC-7.12/s3": "The jump is 3 2/3 - 2 3/4 = 11/12. Add it to 4 7/12: 5 1/2.",
-          "FRAC-7.12/s4": "The term you want is 11/2, which is the mixed number 5 1/2."
+          "FRAC-7.12/s1": "You found the jump by taking 2/3 from 13/15, which gave 1/5.",
+          "FRAC-7.12/s2": "You checked that 1 1/15 minus 13/15 gives the same jump of 1/5.",
+          "FRAC-7.12/s3": "The jump is 13/15 - 2/3 = 1/5. Add it to 1 1/15: 1 4/15.",
+          "FRAC-7.12/s4": "The term you want is 19/15, which is the mixed number 1 4/15."
         },
-        "templateId": "FRAC-7.12/t-std-mixed-terms",
+        "templateId": "FRAC-7.12/t-std-jump-frac",
         "numbers": [
           "2",
           "3",
-          "4",
-          "3",
-          "2",
-          "3",
-          "4",
-          "7",
-          "12"
+          "13",
+          "15",
+          "1",
+          "1",
+          "15"
         ],
         "distractors": [
           {
-            "value": "3 2/3",
+            "value": "1 59/60",
+            "mistakeId": "FRAC-7.12/m1",
+            "failingStep": "FRAC-7.12/s1",
+            "reveals": [
+              "FRAC-7.03"
+            ]
+          },
+          {
+            "value": "1 4/5",
+            "mistakeId": "FRAC-7.12/m5",
+            "failingStep": "FRAC-7.12/s1",
+            "reveals": [
+              "FRAC-7.03"
+            ]
+          },
+          {
+            "value": "13/15",
             "mistakeId": "FRAC-7.12/m4",
             "failingStep": "FRAC-7.12/s3",
             "reveals": [
@@ -4194,27 +4137,11 @@
             ]
           },
           {
-            "value": "7 1/3",
+            "value": "1 11/15",
             "mistakeId": "FRAC-7.12/m2",
             "failingStep": "FRAC-7.12/s3",
             "reveals": [
               "FRAC-7.12"
-            ]
-          },
-          {
-            "value": "6 1/9",
-            "mistakeId": "FRAC-7.12/m3",
-            "failingStep": "FRAC-7.12/s1",
-            "reveals": [
-              "FRAC-7.12"
-            ]
-          },
-          {
-            "value": "4 7/12",
-            "mistakeId": "FRAC-7.12/m1",
-            "failingStep": "FRAC-7.12/s1",
-            "reveals": [
-              "FRAC-7.03"
             ]
           }
         ]
@@ -4737,41 +4664,35 @@
       },
       {
         "id": "FRAC-7.12/f40-01",
-        "prompt": "The terms of a sequence are 1/4, 5/12, 7/12, ... Work out the common difference, then type only the next term.",
+        "prompt": "The terms of a sequence are 3 2/3, 3 5/12, 3 1/6, ... They go down by the same amount each time. Write the next term.",
         "context": null,
-        "answer": "3/4",
+        "answer": "2 11/12",
         "accepted": [
-          "3/4",
-          "0.75",
-          "0.750"
+          "35/12",
+          "2 11/12"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.12/s1": "You found the jump by taking 1/4 from 5/12, which gave 1/6.",
-          "FRAC-7.12/s2": "You checked that 7/12 minus 5/12 gives the same jump of 1/6.",
-          "FRAC-7.12/s3": "The jump is 5/12 - 1/4 = 1/6. Add it to 7/12: 3/4.",
-          "FRAC-7.12/s4": "Your answer 3/4 is less than 1, so it stays a fraction."
+          "FRAC-7.12/s1": "You found the jump by taking 3 2/3 from 3 5/12, which gave -1/4.",
+          "FRAC-7.12/s2": "You checked that 3 1/6 minus 3 5/12 gives the same jump of -1/4.",
+          "FRAC-7.12/s3": "The jump is 3 5/12 - 3 2/3 = -1/4. Add it to 3 1/6: 2 11/12.",
+          "FRAC-7.12/s4": "The term you want is 35/12, which is the mixed number 2 11/12."
         },
-        "templateId": "FRAC-7.12/t-std-jump-frac",
+        "templateId": "FRAC-7.12/t-std-goes-down",
         "numbers": [
-          "1",
-          "4",
+          "3",
+          "2",
+          "3",
+          "3",
           "5",
           "12",
-          "7",
-          "12"
+          "3",
+          "1",
+          "6"
         ],
         "distractors": [
           {
-            "value": "11/12",
-            "mistakeId": "FRAC-7.12/m5",
-            "failingStep": "FRAC-7.12/s1",
-            "reveals": [
-              "FRAC-7.03"
-            ]
-          },
-          {
-            "value": "5/12",
+            "value": "3 5/12",
             "mistakeId": "FRAC-7.12/m4",
             "failingStep": "FRAC-7.12/s3",
             "reveals": [
@@ -4779,7 +4700,7 @@
             ]
           },
           {
-            "value": "5/6",
+            "value": "6 5/6",
             "mistakeId": "FRAC-7.12/m2",
             "failingStep": "FRAC-7.12/s3",
             "reveals": [
@@ -4787,64 +4708,55 @@
             ]
           },
           {
-            "value": "35/36",
+            "value": "2 251/264",
             "mistakeId": "FRAC-7.12/m3",
             "failingStep": "FRAC-7.12/s1",
             "reveals": [
               "FRAC-7.12"
+            ]
+          },
+          {
+            "value": "6 1/2",
+            "mistakeId": "FRAC-7.12/m1",
+            "failingStep": "FRAC-7.12/s1",
+            "reveals": [
+              "FRAC-7.03"
             ]
           }
         ]
       },
       {
         "id": "FRAC-7.12/f41-01",
-        "prompt": "The first three terms of a sequence are 3/4, 1 5/8, 2 1/2, ... The terms increase by the same amount. Write down the 4th term.",
+        "prompt": "The first three terms of a sequence are 1/2, 7/8, 1 1/4, ... The terms increase by the same amount. Write down the 4th term.",
         "context": null,
-        "answer": "3 3/8",
+        "answer": "1 5/8",
         "accepted": [
-          "27/8",
-          "3 3/8",
-          "3.375",
-          "3.3750"
+          "13/8",
+          "1 5/8",
+          "1.625",
+          "1.6250"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.12/s1": "You found the jump by taking 3/4 from 1 5/8, which gave 7/8.",
-          "FRAC-7.12/s2": "You checked that 2 1/2 minus 1 5/8 gives the same jump of 7/8.",
-          "FRAC-7.12/s3": "The jump is 1 5/8 - 3/4 = 7/8. Add it to 2 1/2: 3 3/8.",
-          "FRAC-7.12/s4": "The term you want is 27/8, which is the mixed number 3 3/8."
+          "FRAC-7.12/s1": "You found the jump by taking 1/2 from 7/8, which gave 3/8.",
+          "FRAC-7.12/s2": "You checked that 1 1/4 minus 7/8 gives the same jump of 3/8.",
+          "FRAC-7.12/s3": "The jump is 7/8 - 1/2 = 3/8. Add it to 1 1/4: 1 5/8.",
+          "FRAC-7.12/s4": "The term you want is 13/8, which is the mixed number 1 5/8."
         },
         "templateId": "FRAC-7.12/t-std-4th-term",
         "numbers": [
-          "3",
-          "4",
           "1",
-          "5",
+          "2",
+          "7",
           "8",
-          "2",
           "1",
-          "2",
+          "1",
+          "4",
           "4"
         ],
         "distractors": [
           {
-            "value": "3 3/4",
-            "mistakeId": "FRAC-7.12/m5",
-            "failingStep": "FRAC-7.12/s1",
-            "reveals": [
-              "FRAC-7.03"
-            ]
-          },
-          {
-            "value": "1 5/8",
-            "mistakeId": "FRAC-7.12/m4",
-            "failingStep": "FRAC-7.12/s3",
-            "reveals": [
-              "FRAC-7.12"
-            ]
-          },
-          {
-            "value": "3 1/4",
+            "value": "1 3/4",
             "mistakeId": "FRAC-7.12/m2",
             "failingStep": "FRAC-7.12/s3",
             "reveals": [
@@ -4852,11 +4764,27 @@
             ]
           },
           {
-            "value": "5 5/12",
+            "value": "2 3/16",
             "mistakeId": "FRAC-7.12/m3",
             "failingStep": "FRAC-7.12/s1",
             "reveals": [
               "FRAC-7.12"
+            ]
+          },
+          {
+            "value": "2 1/4",
+            "mistakeId": "FRAC-7.12/m1",
+            "failingStep": "FRAC-7.12/s1",
+            "reveals": [
+              "FRAC-7.03"
+            ]
+          },
+          {
+            "value": "2",
+            "mistakeId": "FRAC-7.12/m5",
+            "failingStep": "FRAC-7.12/s1",
+            "reveals": [
+              "FRAC-7.03"
             ]
           }
         ]
@@ -5044,6 +4972,71 @@
           },
           {
             "value": "1 4/5",
+            "mistakeId": "FRAC-7.12/m2",
+            "failingStep": "FRAC-7.12/s3",
+            "reveals": [
+              "FRAC-7.12"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.12/f45-01",
+        "prompt": "The terms of a sequence are 4 1/2, 3 2/3, 2 5/6, ... They go down by the same amount each time. Write the next term.",
+        "context": null,
+        "answer": "2",
+        "accepted": [
+          "2",
+          "2.0",
+          "+2",
+          "2.00"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.12/s1": "You found the jump by taking 4 1/2 from 3 2/3, which gave -5/6.",
+          "FRAC-7.12/s2": "You checked that 2 5/6 minus 3 2/3 gives the same jump of -5/6.",
+          "FRAC-7.12/s3": "The jump is 3 2/3 - 4 1/2 = -5/6. Add it to 2 5/6: 2.",
+          "FRAC-7.12/s4": "Your answer came out as the whole number 2, so no mixed number was needed."
+        },
+        "templateId": "FRAC-7.12/t-std-goes-down",
+        "numbers": [
+          "4",
+          "1",
+          "2",
+          "3",
+          "2",
+          "3",
+          "2",
+          "5",
+          "6"
+        ],
+        "distractors": [
+          {
+            "value": "4 5/6",
+            "mistakeId": "FRAC-7.12/m1",
+            "failingStep": "FRAC-7.12/s1",
+            "reveals": [
+              "FRAC-7.03"
+            ]
+          },
+          {
+            "value": "3 1/2",
+            "mistakeId": "FRAC-7.12/m5",
+            "failingStep": "FRAC-7.12/s1",
+            "reveals": [
+              "FRAC-7.03"
+            ]
+          },
+          {
+            "value": "3 2/3",
+            "mistakeId": "FRAC-7.12/m4",
+            "failingStep": "FRAC-7.12/s3",
+            "reveals": [
+              "FRAC-7.12"
+            ]
+          },
+          {
+            "value": "7 1/3",
             "mistakeId": "FRAC-7.12/m2",
             "failingStep": "FRAC-7.12/s3",
             "reveals": [
@@ -5303,37 +5296,37 @@
       },
       {
         "id": "FRAC-7.12/f51-01",
-        "prompt": "The first three terms of a sequence are 3/4, 1 11/20, 2 7/20, ... The terms increase by the same amount. Write down the 4th term.",
+        "prompt": "Find the next term of the sequence 2 3/4, 3 7/12, 4 5/12, ...",
         "context": null,
-        "answer": "3 3/20",
+        "answer": "5 1/4",
         "accepted": [
-          "63/20",
-          "3 3/20",
-          "3.15",
-          "3.150"
+          "21/4",
+          "5 1/4",
+          "5.25",
+          "5.250"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.12/s1": "You found the jump by taking 3/4 from 1 11/20, which gave 4/5.",
-          "FRAC-7.12/s2": "You checked that 2 7/20 minus 1 11/20 gives the same jump of 4/5.",
-          "FRAC-7.12/s3": "The jump is 1 11/20 - 3/4 = 4/5. Add it to 2 7/20: 3 3/20.",
-          "FRAC-7.12/s4": "The term you want is 63/20, which is the mixed number 3 3/20."
+          "FRAC-7.12/s1": "You found the jump by taking 2 3/4 from 3 7/12, which gave 5/6.",
+          "FRAC-7.12/s2": "You checked that 4 5/12 minus 3 7/12 gives the same jump of 5/6.",
+          "FRAC-7.12/s3": "The jump is 3 7/12 - 2 3/4 = 5/6. Add it to 4 5/12: 5 1/4.",
+          "FRAC-7.12/s4": "The term you want is 21/4, which is the mixed number 5 1/4."
         },
-        "templateId": "FRAC-7.12/t-std-4th-term",
+        "templateId": "FRAC-7.12/t-std-mixed-terms",
         "numbers": [
+          "2",
           "3",
           "4",
-          "1",
-          "11",
-          "20",
-          "2",
+          "3",
           "7",
-          "20",
-          "4"
+          "12",
+          "4",
+          "5",
+          "12"
         ],
         "distractors": [
           {
-            "value": "4 257/300",
+            "value": "5 299/396",
             "mistakeId": "FRAC-7.12/m3",
             "failingStep": "FRAC-7.12/s1",
             "reveals": [
@@ -5341,7 +5334,7 @@
             ]
           },
           {
-            "value": "4 1/10",
+            "value": "8 5/12",
             "mistakeId": "FRAC-7.12/m1",
             "failingStep": "FRAC-7.12/s1",
             "reveals": [
@@ -5349,7 +5342,7 @@
             ]
           },
           {
-            "value": "3 3/4",
+            "value": "7 1/12",
             "mistakeId": "FRAC-7.12/m5",
             "failingStep": "FRAC-7.12/s1",
             "reveals": [
@@ -5357,7 +5350,7 @@
             ]
           },
           {
-            "value": "1 11/20",
+            "value": "3 7/12",
             "mistakeId": "FRAC-7.12/m4",
             "failingStep": "FRAC-7.12/s3",
             "reveals": [
@@ -5434,105 +5427,34 @@
         ]
       },
       {
-        "id": "FRAC-7.12/f53-01",
-        "prompt": "The first three terms of a sequence are 1/3, 1 1/6, 2, ... The terms increase by the same amount. Write down the 4th term.",
-        "context": null,
-        "answer": "2 5/6",
-        "accepted": [
-          "17/6",
-          "2 5/6"
-        ],
-        "form": null,
-        "whys": {
-          "FRAC-7.12/s1": "You found the jump by taking 1/3 from 1 1/6, which gave 5/6.",
-          "FRAC-7.12/s2": "You checked that 2 minus 1 1/6 gives the same jump of 5/6.",
-          "FRAC-7.12/s3": "The jump is 1 1/6 - 1/3 = 5/6. Add it to 2: 2 5/6.",
-          "FRAC-7.12/s4": "The term you want is 17/6, which is the mixed number 2 5/6."
-        },
-        "templateId": "FRAC-7.12/t-std-4th-term",
-        "numbers": [
-          "1",
-          "3",
-          "1",
-          "1",
-          "6",
-          "2",
-          "4"
-        ],
-        "distractors": [
-          {
-            "value": "2 1/3",
-            "mistakeId": "FRAC-7.12/m2",
-            "failingStep": "FRAC-7.12/s3",
-            "reveals": [
-              "FRAC-7.12"
-            ]
-          },
-          {
-            "value": "7",
-            "mistakeId": "FRAC-7.12/m3",
-            "failingStep": "FRAC-7.12/s1",
-            "reveals": [
-              "FRAC-7.12"
-            ]
-          },
-          {
-            "value": "4",
-            "mistakeId": "FRAC-7.12/m1",
-            "failingStep": "FRAC-7.12/s1",
-            "reveals": [
-              "FRAC-7.03"
-            ]
-          },
-          {
-            "value": "3",
-            "mistakeId": "FRAC-7.12/m5",
-            "failingStep": "FRAC-7.12/s1",
-            "reveals": [
-              "FRAC-7.03"
-            ]
-          }
-        ]
-      },
-      {
         "id": "FRAC-7.12/f54-01",
-        "prompt": "Find the next term of the sequence 2 2/3, 3 7/12, 4 1/2, ...",
+        "prompt": "Find the next term of the sequence 1 1/3, 2 1/6, 3, ...",
         "context": null,
-        "answer": "5 5/12",
+        "answer": "3 5/6",
         "accepted": [
-          "65/12",
-          "5 5/12"
+          "23/6",
+          "3 5/6"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.12/s1": "You found the jump by taking 2 2/3 from 3 7/12, which gave 11/12.",
-          "FRAC-7.12/s2": "You checked that 4 1/2 minus 3 7/12 gives the same jump of 11/12.",
-          "FRAC-7.12/s3": "The jump is 3 7/12 - 2 2/3 = 11/12. Add it to 4 1/2: 5 5/12.",
-          "FRAC-7.12/s4": "The term you want is 65/12, which is the mixed number 5 5/12."
+          "FRAC-7.12/s1": "You found the jump by taking 1 1/3 from 2 1/6, which gave 5/6.",
+          "FRAC-7.12/s2": "You checked that 3 minus 2 1/6 gives the same jump of 5/6.",
+          "FRAC-7.12/s3": "The jump is 2 1/6 - 1 1/3 = 5/6. Add it to 3: 3 5/6.",
+          "FRAC-7.12/s4": "The term you want is 23/6, which is the mixed number 3 5/6."
         },
         "templateId": "FRAC-7.12/t-std-mixed-terms",
         "numbers": [
-          "2",
-          "2",
-          "3",
-          "3",
-          "7",
-          "12",
-          "4",
           "1",
-          "2"
+          "1",
+          "3",
+          "2",
+          "1",
+          "6",
+          "3"
         ],
         "distractors": [
           {
-            "value": "7 5/12",
-            "mistakeId": "FRAC-7.12/m5",
-            "failingStep": "FRAC-7.12/s1",
-            "reveals": [
-              "FRAC-7.03"
-            ]
-          },
-          {
-            "value": "3 7/12",
+            "value": "2 1/6",
             "mistakeId": "FRAC-7.12/m4",
             "failingStep": "FRAC-7.12/s3",
             "reveals": [
@@ -5540,7 +5462,7 @@
             ]
           },
           {
-            "value": "7 1/6",
+            "value": "4 1/3",
             "mistakeId": "FRAC-7.12/m2",
             "failingStep": "FRAC-7.12/s3",
             "reveals": [
@@ -5548,54 +5470,55 @@
             ]
           },
           {
-            "value": "6 3/64",
+            "value": "4 7/8",
             "mistakeId": "FRAC-7.12/m3",
             "failingStep": "FRAC-7.12/s1",
             "reveals": [
               "FRAC-7.12"
+            ]
+          },
+          {
+            "value": "6",
+            "mistakeId": "FRAC-7.12/m1",
+            "failingStep": "FRAC-7.12/s1",
+            "reveals": [
+              "FRAC-7.03"
             ]
           }
         ]
       },
       {
-        "id": "FRAC-7.12/f56-01",
-        "prompt": "The terms of a sequence are 5 2/3, 5 1/2, 5 1/3, ... They go down by the same amount each time. Write the next term.",
+        "id": "FRAC-7.12/f55-01",
+        "prompt": "The terms of a sequence are 1/4, 1 1/12, 1 11/12, ... Work out the common difference, then type only the next term.",
         "context": null,
-        "answer": "5 1/6",
+        "answer": "2 3/4",
         "accepted": [
-          "31/6",
-          "5 1/6"
+          "11/4",
+          "2 3/4",
+          "2.75",
+          "2.750"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.12/s1": "You found the jump by taking 5 2/3 from 5 1/2, which gave -1/6.",
-          "FRAC-7.12/s2": "You checked that 5 1/3 minus 5 1/2 gives the same jump of -1/6.",
-          "FRAC-7.12/s3": "The jump is 5 1/2 - 5 2/3 = -1/6. Add it to 5 1/3: 5 1/6.",
-          "FRAC-7.12/s4": "The term you want is 31/6, which is the mixed number 5 1/6."
+          "FRAC-7.12/s1": "You found the jump by taking 1/4 from 1 1/12, which gave 5/6.",
+          "FRAC-7.12/s2": "You checked that 1 11/12 minus 1 1/12 gives the same jump of 5/6.",
+          "FRAC-7.12/s3": "The jump is 1 1/12 - 1/4 = 5/6. Add it to 1 11/12: 2 3/4.",
+          "FRAC-7.12/s4": "The term you want is 11/4, which is the mixed number 2 3/4."
         },
-        "templateId": "FRAC-7.12/t-std-goes-down",
+        "templateId": "FRAC-7.12/t-std-jump-frac",
         "numbers": [
-          "5",
-          "2",
-          "3",
-          "5",
           "1",
-          "2",
-          "5",
+          "4",
           "1",
-          "3"
+          "1",
+          "12",
+          "1",
+          "11",
+          "12"
         ],
         "distractors": [
           {
-            "value": "11",
-            "mistakeId": "FRAC-7.12/m2",
-            "failingStep": "FRAC-7.12/s3",
-            "reveals": [
-              "FRAC-7.12"
-            ]
-          },
-          {
-            "value": "5 3/17",
+            "value": "8 11/36",
             "mistakeId": "FRAC-7.12/m3",
             "failingStep": "FRAC-7.12/s1",
             "reveals": [
@@ -5603,7 +5526,7 @@
             ]
           },
           {
-            "value": "11 1/3",
+            "value": "3 5/12",
             "mistakeId": "FRAC-7.12/m1",
             "failingStep": "FRAC-7.12/s1",
             "reveals": [
@@ -5611,11 +5534,19 @@
             ]
           },
           {
-            "value": "2 1/3",
+            "value": "2 11/12",
             "mistakeId": "FRAC-7.12/m5",
             "failingStep": "FRAC-7.12/s1",
             "reveals": [
               "FRAC-7.03"
+            ]
+          },
+          {
+            "value": "1 1/12",
+            "mistakeId": "FRAC-7.12/m4",
+            "failingStep": "FRAC-7.12/s3",
+            "reveals": [
+              "FRAC-7.12"
             ]
           }
         ]
@@ -5682,51 +5613,38 @@
         ]
       },
       {
-        "id": "FRAC-7.12/f59-01",
-        "prompt": "The first three terms of a sequence are 2/3, 13/15, 1 1/15, ... The terms increase by the same amount. Write down the 4th term.",
+        "id": "FRAC-7.12/f58-01",
+        "prompt": "The first three terms of a sequence are 1/2, 1 3/8, 2 1/4, ... The terms increase by the same amount. Write down the 4th term.",
         "context": null,
-        "answer": "1 4/15",
+        "answer": "3 1/8",
         "accepted": [
-          "19/15",
-          "1 4/15"
+          "25/8",
+          "3 1/8",
+          "3.125",
+          "3.1250"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.12/s1": "You found the jump by taking 2/3 from 13/15, which gave 1/5.",
-          "FRAC-7.12/s2": "You checked that 1 1/15 minus 13/15 gives the same jump of 1/5.",
-          "FRAC-7.12/s3": "The jump is 13/15 - 2/3 = 1/5. Add it to 1 1/15: 1 4/15.",
-          "FRAC-7.12/s4": "The term you want is 19/15, which is the mixed number 1 4/15."
+          "FRAC-7.12/s1": "You found the jump by taking 1/2 from 1 3/8, which gave 7/8.",
+          "FRAC-7.12/s2": "You checked that 2 1/4 minus 1 3/8 gives the same jump of 7/8.",
+          "FRAC-7.12/s3": "The jump is 1 3/8 - 1/2 = 7/8. Add it to 2 1/4: 3 1/8.",
+          "FRAC-7.12/s4": "The term you want is 25/8, which is the mixed number 3 1/8."
         },
         "templateId": "FRAC-7.12/t-std-4th-term",
         "numbers": [
+          "1",
           "2",
+          "1",
           "3",
-          "13",
-          "15",
+          "8",
+          "2",
           "1",
-          "1",
-          "15",
+          "4",
           "4"
         ],
         "distractors": [
           {
-            "value": "1 59/60",
-            "mistakeId": "FRAC-7.12/m1",
-            "failingStep": "FRAC-7.12/s1",
-            "reveals": [
-              "FRAC-7.03"
-            ]
-          },
-          {
-            "value": "1 4/5",
-            "mistakeId": "FRAC-7.12/m5",
-            "failingStep": "FRAC-7.12/s1",
-            "reveals": [
-              "FRAC-7.03"
-            ]
-          },
-          {
-            "value": "13/15",
+            "value": "1 3/8",
             "mistakeId": "FRAC-7.12/m4",
             "failingStep": "FRAC-7.12/s3",
             "reveals": [
@@ -5734,11 +5652,155 @@
             ]
           },
           {
-            "value": "1 11/15",
+            "value": "2 3/4",
             "mistakeId": "FRAC-7.12/m2",
             "failingStep": "FRAC-7.12/s3",
             "reveals": [
               "FRAC-7.12"
+            ]
+          },
+          {
+            "value": "6 3/16",
+            "mistakeId": "FRAC-7.12/m3",
+            "failingStep": "FRAC-7.12/s1",
+            "reveals": [
+              "FRAC-7.12"
+            ]
+          },
+          {
+            "value": "3 11/12",
+            "mistakeId": "FRAC-7.12/m1",
+            "failingStep": "FRAC-7.12/s1",
+            "reveals": [
+              "FRAC-7.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.12/f59-01",
+        "prompt": "The terms of a sequence are 4 2/3, 4 1/2, 4 1/3, ... They go down by the same amount each time. Write the next term.",
+        "context": null,
+        "answer": "4 1/6",
+        "accepted": [
+          "25/6",
+          "4 1/6"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.12/s1": "You found the jump by taking 4 2/3 from 4 1/2, which gave -1/6.",
+          "FRAC-7.12/s2": "You checked that 4 1/3 minus 4 1/2 gives the same jump of -1/6.",
+          "FRAC-7.12/s3": "The jump is 4 1/2 - 4 2/3 = -1/6. Add it to 4 1/3: 4 1/6.",
+          "FRAC-7.12/s4": "The term you want is 25/6, which is the mixed number 4 1/6."
+        },
+        "templateId": "FRAC-7.12/t-std-goes-down",
+        "numbers": [
+          "4",
+          "2",
+          "3",
+          "4",
+          "1",
+          "2",
+          "4",
+          "1",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "9",
+            "mistakeId": "FRAC-7.12/m2",
+            "failingStep": "FRAC-7.12/s3",
+            "reveals": [
+              "FRAC-7.12"
+            ]
+          },
+          {
+            "value": "4 5/28",
+            "mistakeId": "FRAC-7.12/m3",
+            "failingStep": "FRAC-7.12/s1",
+            "reveals": [
+              "FRAC-7.12"
+            ]
+          },
+          {
+            "value": "9 1/3",
+            "mistakeId": "FRAC-7.12/m1",
+            "failingStep": "FRAC-7.12/s1",
+            "reveals": [
+              "FRAC-7.03"
+            ]
+          },
+          {
+            "value": "1 5/6",
+            "mistakeId": "FRAC-7.12/m5",
+            "failingStep": "FRAC-7.12/s1",
+            "reveals": [
+              "FRAC-7.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.12/f60-01",
+        "prompt": "The first three terms of a sequence are 3/4, 1 7/12, 2 5/12, ... The terms increase by the same amount. Write down the 4th term.",
+        "context": null,
+        "answer": "3 1/4",
+        "accepted": [
+          "13/4",
+          "3 1/4",
+          "3.25",
+          "3.250"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.12/s1": "You found the jump by taking 3/4 from 1 7/12, which gave 5/6.",
+          "FRAC-7.12/s2": "You checked that 2 5/12 minus 1 7/12 gives the same jump of 5/6.",
+          "FRAC-7.12/s3": "The jump is 1 7/12 - 3/4 = 5/6. Add it to 2 5/12: 3 1/4.",
+          "FRAC-7.12/s4": "The term you want is 13/4, which is the mixed number 3 1/4."
+        },
+        "templateId": "FRAC-7.12/t-std-4th-term",
+        "numbers": [
+          "3",
+          "4",
+          "1",
+          "7",
+          "12",
+          "2",
+          "5",
+          "12",
+          "4"
+        ],
+        "distractors": [
+          {
+            "value": "1 7/12",
+            "mistakeId": "FRAC-7.12/m4",
+            "failingStep": "FRAC-7.12/s3",
+            "reveals": [
+              "FRAC-7.12"
+            ]
+          },
+          {
+            "value": "3 1/6",
+            "mistakeId": "FRAC-7.12/m2",
+            "failingStep": "FRAC-7.12/s3",
+            "reveals": [
+              "FRAC-7.12"
+            ]
+          },
+          {
+            "value": "5 11/108",
+            "mistakeId": "FRAC-7.12/m3",
+            "failingStep": "FRAC-7.12/s1",
+            "reveals": [
+              "FRAC-7.12"
+            ]
+          },
+          {
+            "value": "4 5/12",
+            "mistakeId": "FRAC-7.12/m1",
+            "failingStep": "FRAC-7.12/s1",
+            "reveals": [
+              "FRAC-7.03"
             ]
           }
         ]
@@ -6055,67 +6117,7 @@
       },
       {
         "id": "FRAC-7.12/f67-01",
-        "prompt": "The first three terms of a sequence are 2/3, 5/6, 1, ... The terms increase by the same amount. Write down the 4th term.",
-        "context": null,
-        "answer": "1 1/6",
-        "accepted": [
-          "7/6",
-          "1 1/6"
-        ],
-        "form": null,
-        "whys": {
-          "FRAC-7.12/s1": "You found the jump by taking 2/3 from 5/6, which gave 1/6.",
-          "FRAC-7.12/s2": "You checked that 1 minus 5/6 gives the same jump of 1/6.",
-          "FRAC-7.12/s3": "The jump is 5/6 - 2/3 = 1/6. Add it to 1: 1 1/6.",
-          "FRAC-7.12/s4": "The term you want is 7/6, which is the mixed number 1 1/6."
-        },
-        "templateId": "FRAC-7.12/t-std-4th-term",
-        "numbers": [
-          "2",
-          "3",
-          "5",
-          "6",
-          "1",
-          "4"
-        ],
-        "distractors": [
-          {
-            "value": "5/6",
-            "mistakeId": "FRAC-7.12/m4",
-            "failingStep": "FRAC-7.12/s3",
-            "reveals": [
-              "FRAC-7.12"
-            ]
-          },
-          {
-            "value": "1 2/3",
-            "mistakeId": "FRAC-7.12/m2",
-            "failingStep": "FRAC-7.12/s3",
-            "reveals": [
-              "FRAC-7.12"
-            ]
-          },
-          {
-            "value": "1 1/4",
-            "mistakeId": "FRAC-7.12/m3",
-            "failingStep": "FRAC-7.12/s1",
-            "reveals": [
-              "FRAC-7.12"
-            ]
-          },
-          {
-            "value": "2",
-            "mistakeId": "FRAC-7.12/m1",
-            "failingStep": "FRAC-7.12/s1",
-            "reveals": [
-              "FRAC-7.03"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.12/f68-01",
-        "prompt": "The first three terms of a sequence are 1/4, 1 1/8, 2, ... The terms increase by the same amount. Write down the 4th term.",
+        "prompt": "The terms of a sequence are 5 1/2, 4 5/8, 3 3/4, ... They go down by the same amount each time. Write the next term.",
         "context": null,
         "answer": "2 7/8",
         "accepted": [
@@ -6126,24 +6128,42 @@
         ],
         "form": null,
         "whys": {
-          "FRAC-7.12/s1": "You found the jump by taking 1/4 from 1 1/8, which gave 7/8.",
-          "FRAC-7.12/s2": "You checked that 2 minus 1 1/8 gives the same jump of 7/8.",
-          "FRAC-7.12/s3": "The jump is 1 1/8 - 1/4 = 7/8. Add it to 2: 2 7/8.",
+          "FRAC-7.12/s1": "You found the jump by taking 5 1/2 from 4 5/8, which gave -7/8.",
+          "FRAC-7.12/s2": "You checked that 3 3/4 minus 4 5/8 gives the same jump of -7/8.",
+          "FRAC-7.12/s3": "The jump is 4 5/8 - 5 1/2 = -7/8. Add it to 3 3/4: 2 7/8.",
           "FRAC-7.12/s4": "The term you want is 23/8, which is the mixed number 2 7/8."
         },
-        "templateId": "FRAC-7.12/t-std-4th-term",
+        "templateId": "FRAC-7.12/t-std-goes-down",
         "numbers": [
+          "5",
           "1",
-          "4",
-          "1",
-          "1",
-          "8",
           "2",
+          "4",
+          "5",
+          "8",
+          "3",
+          "3",
           "4"
         ],
         "distractors": [
           {
-            "value": "4",
+            "value": "9 1/4",
+            "mistakeId": "FRAC-7.12/m2",
+            "failingStep": "FRAC-7.12/s3",
+            "reveals": [
+              "FRAC-7.12"
+            ]
+          },
+          {
+            "value": "3 27/176",
+            "mistakeId": "FRAC-7.12/m3",
+            "failingStep": "FRAC-7.12/s1",
+            "reveals": [
+              "FRAC-7.12"
+            ]
+          },
+          {
+            "value": "8 1/12",
             "mistakeId": "FRAC-7.12/m1",
             "failingStep": "FRAC-7.12/s1",
             "reveals": [
@@ -6151,27 +6171,11 @@
             ]
           },
           {
-            "value": "3",
+            "value": "7",
             "mistakeId": "FRAC-7.12/m5",
             "failingStep": "FRAC-7.12/s1",
             "reveals": [
               "FRAC-7.03"
-            ]
-          },
-          {
-            "value": "1 1/8",
-            "mistakeId": "FRAC-7.12/m4",
-            "failingStep": "FRAC-7.12/s3",
-            "reveals": [
-              "FRAC-7.12"
-            ]
-          },
-          {
-            "value": "2 1/4",
-            "mistakeId": "FRAC-7.12/m2",
-            "failingStep": "FRAC-7.12/s3",
-            "reveals": [
-              "FRAC-7.12"
             ]
           }
         ]

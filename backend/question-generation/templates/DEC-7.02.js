@@ -91,10 +91,12 @@ function scalePart(n, p, f, mult, prompt, extra = {}) {
   const scaled = [1, 2, 3, 4].map((id) =>
     wrong[id] ? { value: rat(wrong[id].value.n * mult, wrong[id].value.d), mistake: wrong[id].mistake } : null,
   );
+  const line = `You multiplied your answer to (a) by ${mult}: ${numText(n * f, p)} × ${mult} = ${numText(n * f * mult, p)}.`;
   return {
     ...extra,
     prompt,
     answer,
+    why: Object.fromEntries([1, 2, 3, 4].map((i) => [S(i), line])),
     check: rat(Math.round(Number(dec(n, p)) * f * mult * pow10(p)), pow10(p)),
     distractors: take(answer, scaled),
   };

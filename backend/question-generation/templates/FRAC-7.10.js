@@ -27,7 +27,7 @@ function divFF(a, b, prompt, extra = {}, { cancel = false } = {}) {
     [S(1)]: `You kept ${pair(A)} exactly as it was.`,
     [S(2)]: `You flipped only ${pair(B)} to ${b.d}/${b.n} and changed ÷ to ×.`,
     [S(3)]: `You multiplied the tops (${a.n} × ${b.d} = ${tn}) and the bottoms (${a.d} × ${b.n} = ${bt}).`,
-    [S(4)]: `You simplified to ${pair(ans)}${ans.d > 1 && ans.n > ans.d ? `, which is ${mixedTxt(ans)} as a mixed number` : ''}.`,
+    [S(4)]: `${ans.n === tn && ans.d === bt ? `Nothing simplifies: your answer is` : `You simplified to`} ${pair(ans)}${ans.d > 1 && ans.n > ans.d ? `, which is ${mixedTxt(ans)} as a mixed number` : ''}.`,
   };
   const cands = [
     // did not flip (multiplied the two fractions)

@@ -673,7 +673,7 @@
     },
     {
       "id": "POW-9.01/m4",
-      "did": "added the base and the index (7 + 3)",
+      "did": "added the base and the index",
       "stepId": "POW-9.01/s1",
       "prereqNodeId": "POW-7.01",
       "feedback": "Do not add. Count how many copies of the number you need, then multiply them."

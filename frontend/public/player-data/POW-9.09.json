@@ -666,7 +666,7 @@
       "did": "raised the number to the top power and forgot the root",
       "stepId": "POW-9.09/s2",
       "prereqNodeId": "POW-9.02",
-      "feedback": "That is a huge number. The bottom of the index says to take a root first."
+      "feedback": "You have not taken the root. The bottom of the index says which root to find. Take the root first."
     },
     {
       "id": "POW-9.09/m3",

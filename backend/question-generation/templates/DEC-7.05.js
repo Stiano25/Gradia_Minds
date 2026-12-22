@@ -312,7 +312,12 @@ export default {
       band: 'exam',
       kind: 'word',
       wording: 'Cups from a drum, then the money',
-      sample: (rng) => ({ ...sampleDiv(rng, { pbLo: 2, pbHi: 2, kLo: 8, kHi: 40 }), price: rng.int(4, 25) }),
+      // (c) halves the number of cups, so the answer to (a) must be even.
+      sample: (rng) => {
+        let q;
+        do q = sampleDiv(rng, { pbLo: 2, pbHi: 2, kLo: 8, kHi: 40 }); while (q.K % 2 !== 0);
+        return { ...q, price: rng.int(4, 25) };
+      },
       build({ B, pb, K, pq, price }) {
         const q = makeQ({ B, pb, K, pq });
         const dv = dec(q.dividend.n, q.dividend.p);

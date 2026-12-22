@@ -42,21 +42,21 @@
     },
     {
       "id": "DEC-8.06/m4",
-      "did": "stopped the point too early, so the first number is 10 or more",
+      "did": "put the point too far to the right",
       "step": "DEC-8.06/s1",
       "reveals": [
         "DEC-8.06"
       ],
-      "feedback": "Check where the point goes. In standard form the first number is at least one and less than ten."
+      "feedback": "Check where the point goes. In standard form the first number is at least 1 and less than 10. For millions, move 6 places."
     },
     {
       "id": "DEC-8.06/m5",
-      "did": "stopped the point before the first digit that is not zero",
+      "did": "put the point too far to the left",
       "step": "DEC-8.06/s1",
       "reveals": [
         "DEC-8.05"
       ],
-      "feedback": "Check where the point goes. In standard form the first number cannot be less than one."
+      "feedback": "Check where the point goes. In standard form the first number cannot be less than 1. For millions, move 6 places."
     }
   ],
   "questions": [
@@ -1129,6 +1129,12 @@
           "label": null,
           "prompt": "(b) Write the amount in millions of shillings.",
           "marks": 1,
+          "why": {
+            "DEC-8.06/s1": "You need millions, not standard form. A million is 1 followed by 6 zeros.",
+            "DEC-8.06/s2": "A million is 10^6, so the point moves 6 places to the left.",
+            "DEC-8.06/s3": "You divided by a million, so the number of millions is smaller than the amount.",
+            "DEC-8.06/s4": "You moved the point 6 places to the left: 604 million."
+          },
           "unit": {
             "want": "millions of shillings",
             "choices": [
@@ -1178,19 +1184,6 @@
                 "DEC-8.05"
               ],
               "failingStep": "DEC-8.06/s1"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 60400,
-                "d": 1
-              },
-              "display": "60400",
-              "mistakeId": "DEC-8.06/m2",
-              "reveals": [
-                "DEC-R.01"
-              ],
-              "failingStep": "DEC-8.06/s2"
             }
           ]
         }

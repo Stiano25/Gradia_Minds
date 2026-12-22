@@ -163,12 +163,11 @@ function fullPlots(nd, prompt, extra = {}) {
     ...exact.why,
     [S(5)]: q.d === 1 ? `The division gives ${n} exactly, so that is ${n} full plots.` : `The division gives ${mixedTxt(q)}. Only full plots count, so the answer is ${n}.`,
   };
-  const cands = [
+  return { ...extra, prompt, answer: rat(n), check, why, distractors: take(rat(n), [
     q.d !== 1 && { value: q, mistake: M(5) },
     q.d !== 1 && { value: rat(n + 1), mistake: M(5) },
     ...exact.distractors,
-  ].filter(Boolean);
-  return { ...extra, prompt, answer: rat(n), check, why, distractors: take(rat(n), cands, 4) };
+  ].filter(Boolean), 4) };
 }
 
 export default {
@@ -203,6 +202,13 @@ export default {
       step: S(1),
       reveals: ['ROOT-mixed-numbers-to-improper-fractions'],
       feedback: 'Multiply the whole number by the bottom, then add the top. How many pieces are in the whole number?',
+    },
+    [M(5)]: {
+      id: M(5),
+      did: 'did not round down to full plots',
+      step: S(5),
+      reveals: ['FRAC-8.03'],
+      feedback: 'Only full plots count. A part of a plot is not a full plot, so round down.',
     },
   },
   templates: [

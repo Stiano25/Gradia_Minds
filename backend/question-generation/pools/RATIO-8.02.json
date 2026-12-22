@@ -15,7 +15,7 @@
   "mistakes": [
     {
       "id": "RATIO-8.02/m1",
-      "did": "wrote the part over the other part instead of over the whole",
+      "did": "mixed up one part out of the whole group with one part compared to the other part",
       "step": "RATIO-8.02/s2",
       "reveals": [
         "ROOT-fractions-write-one-number-as-a-fraction-of-another"
@@ -29,7 +29,7 @@
       "reveals": [
         "RATIO-8.02"
       ],
-      "feedback": "Read again which group the question asks about, and put that number on top."
+      "feedback": "Read again which group the question asks about. Use that group's number. In a ratio, keep the order of the names."
     },
     {
       "id": "RATIO-8.02/m3",
@@ -42,7 +42,7 @@
     },
     {
       "id": "RATIO-8.02/m4",
-      "did": "put the whole on top instead of the part",
+      "did": "put the whole group where one part belongs",
       "step": "RATIO-8.02/s2",
       "reveals": [
         "ROOT-fractions-write-one-number-as-a-fraction-of-another"

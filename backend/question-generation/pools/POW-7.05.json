@@ -968,19 +968,6 @@
                 "POW-7.05"
               ],
               "failingStep": "POW-7.05/s4"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 3,
-                "d": 5
-              },
-              "display": "0.6",
-              "mistakeId": "POW-7.05/m14",
-              "reveals": [
-                "POW-7.05"
-              ],
-              "failingStep": "POW-7.05/s3"
             }
           ]
         }
@@ -1136,19 +1123,6 @@
                 "POW-7.05"
               ],
               "failingStep": "POW-7.05/s4"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 17,
-                "d": 5
-              },
-              "display": "3.4",
-              "mistakeId": "POW-7.05/m14",
-              "reveals": [
-                "POW-7.05"
-              ],
-              "failingStep": "POW-7.05/s3"
             }
           ]
         },
@@ -1447,15 +1421,15 @@
             {
               "value": {
                 "t": "rat",
-                "n": 3,
-                "d": 2
+                "n": 9,
+                "d": 20
               },
-              "display": "1.5",
-              "mistakeId": "POW-7.05/m10",
+              "display": "0.45",
+              "mistakeId": "POW-7.05/m14",
               "reveals": [
                 "POW-7.05"
               ],
-              "failingStep": "POW-7.05/s4"
+              "failingStep": "POW-7.05/s3"
             }
           ]
         },
@@ -1928,14 +1902,14 @@
               "value": {
                 "t": "rat",
                 "n": 3,
-                "d": 7
+                "d": 49
               },
-              "display": "3/7",
-              "mistakeId": "POW-7.05/m10",
+              "display": "3/49",
+              "mistakeId": "POW-7.05/m14",
               "reveals": [
                 "POW-7.05"
               ],
-              "failingStep": "POW-7.05/s4"
+              "failingStep": "POW-7.05/s3"
             }
           ]
         },

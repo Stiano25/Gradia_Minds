@@ -559,17 +559,17 @@
     },
     {
       "id": "DEC-8.06/m4",
-      "did": "stopped the point too early, so the first number is 10 or more",
+      "did": "put the point too far to the right",
       "stepId": "DEC-8.06/s1",
       "prereqNodeId": null,
-      "feedback": "Check where the point goes. In standard form the first number is at least one and less than ten."
+      "feedback": "Check where the point goes. In standard form the first number is at least 1 and less than 10. For millions, move 6 places."
     },
     {
       "id": "DEC-8.06/m5",
-      "did": "stopped the point before the first digit that is not zero",
+      "did": "put the point too far to the left",
       "stepId": "DEC-8.06/s1",
       "prereqNodeId": "DEC-8.05",
-      "feedback": "Check where the point goes. In standard form the first number cannot be less than one."
+      "feedback": "Check where the point goes. In standard form the first number cannot be less than 1. For millions, move 6 places."
     }
   ],
   "nudges": [],
@@ -6844,6 +6844,12 @@
             "thousands of shillings"
           ]
         },
+        "whys": {
+          "DEC-8.06/s1": "You need millions, not standard form. A million is 1 followed by 6 zeros.",
+          "DEC-8.06/s2": "A million is 10^6, so the point moves 6 places to the left.",
+          "DEC-8.06/s3": "You divided by a million, so the number of millions is smaller than the amount.",
+          "DEC-8.06/s4": "You moved the point 6 places to the left: 220 million."
+        },
         "templateId": "x-fund",
         "numbers": [
           "220000000",
@@ -6866,14 +6872,6 @@
             "failingStep": "DEC-8.06/s1",
             "reveals": [
               "DEC-8.05"
-            ]
-          },
-          {
-            "value": "22000",
-            "mistakeId": "DEC-8.06/m2",
-            "failingStep": "DEC-8.06/s2",
-            "reveals": [
-              "DEC-R.01"
             ]
           }
         ]
@@ -7374,6 +7372,12 @@
             "thousands of shillings"
           ]
         },
+        "whys": {
+          "DEC-8.06/s1": "You need millions, not standard form. A million is 1 followed by 6 zeros.",
+          "DEC-8.06/s2": "A million is 10^6, so the point moves 6 places to the left.",
+          "DEC-8.06/s3": "You divided by a million, so the number of millions is smaller than the amount.",
+          "DEC-8.06/s4": "You moved the point 6 places to the left: 288 million."
+        },
         "templateId": "x-fund",
         "numbers": [
           "288000000",
@@ -7396,14 +7400,6 @@
             "failingStep": "DEC-8.06/s1",
             "reveals": [
               "DEC-8.05"
-            ]
-          },
-          {
-            "value": "28800",
-            "mistakeId": "DEC-8.06/m2",
-            "failingStep": "DEC-8.06/s2",
-            "reveals": [
-              "DEC-R.01"
             ]
           }
         ]
@@ -7647,6 +7643,12 @@
             "thousands of shillings"
           ]
         },
+        "whys": {
+          "DEC-8.06/s1": "You need millions, not standard form. A million is 1 followed by 6 zeros.",
+          "DEC-8.06/s2": "A million is 10^6, so the point moves 6 places to the left.",
+          "DEC-8.06/s3": "You divided by a million, so the number of millions is smaller than the amount.",
+          "DEC-8.06/s4": "You moved the point 6 places to the left: 394 million."
+        },
         "templateId": "x-fund",
         "numbers": [
           "394000000",
@@ -7669,14 +7671,6 @@
             "failingStep": "DEC-8.06/s1",
             "reveals": [
               "DEC-8.05"
-            ]
-          },
-          {
-            "value": "39400",
-            "mistakeId": "DEC-8.06/m2",
-            "failingStep": "DEC-8.06/s2",
-            "reveals": [
-              "DEC-R.01"
             ]
           }
         ]
@@ -7755,6 +7749,12 @@
             "thousands of shillings"
           ]
         },
+        "whys": {
+          "DEC-8.06/s1": "You need millions, not standard form. A million is 1 followed by 6 zeros.",
+          "DEC-8.06/s2": "A million is 10^6, so the point moves 6 places to the left.",
+          "DEC-8.06/s3": "You divided by a million, so the number of millions is smaller than the amount.",
+          "DEC-8.06/s4": "You moved the point 6 places to the left: 2.47 million."
+        },
         "templateId": "x-fund",
         "numbers": [
           "2470000",
@@ -7777,14 +7777,6 @@
             "failingStep": "DEC-8.06/s1",
             "reveals": [
               "DEC-8.05"
-            ]
-          },
-          {
-            "value": "247",
-            "mistakeId": "DEC-8.06/m2",
-            "failingStep": "DEC-8.06/s2",
-            "reveals": [
-              "DEC-R.01"
             ]
           }
         ]
@@ -7863,6 +7855,12 @@
             "thousands of shillings"
           ]
         },
+        "whys": {
+          "DEC-8.06/s1": "You need millions, not standard form. A million is 1 followed by 6 zeros.",
+          "DEC-8.06/s2": "A million is 10^6, so the point moves 6 places to the left.",
+          "DEC-8.06/s3": "You divided by a million, so the number of millions is smaller than the amount.",
+          "DEC-8.06/s4": "You moved the point 6 places to the left: 7.2 million."
+        },
         "templateId": "x-fund",
         "numbers": [
           "7200000",
@@ -7885,14 +7883,6 @@
             "failingStep": "DEC-8.06/s1",
             "reveals": [
               "DEC-8.05"
-            ]
-          },
-          {
-            "value": "720",
-            "mistakeId": "DEC-8.06/m2",
-            "failingStep": "DEC-8.06/s2",
-            "reveals": [
-              "DEC-R.01"
             ]
           }
         ]
@@ -8594,6 +8584,12 @@
             "thousands of shillings"
           ]
         },
+        "whys": {
+          "DEC-8.06/s1": "You need millions, not standard form. A million is 1 followed by 6 zeros.",
+          "DEC-8.06/s2": "A million is 10^6, so the point moves 6 places to the left.",
+          "DEC-8.06/s3": "You divided by a million, so the number of millions is smaller than the amount.",
+          "DEC-8.06/s4": "You moved the point 6 places to the left: 530 million."
+        },
         "templateId": "x-fund",
         "numbers": [
           "530000000",
@@ -8616,14 +8612,6 @@
             "failingStep": "DEC-8.06/s1",
             "reveals": [
               "DEC-8.05"
-            ]
-          },
-          {
-            "value": "53000",
-            "mistakeId": "DEC-8.06/m2",
-            "failingStep": "DEC-8.06/s2",
-            "reveals": [
-              "DEC-R.01"
             ]
           }
         ]

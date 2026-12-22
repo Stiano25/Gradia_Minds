@@ -791,10 +791,10 @@
             {
               "value": {
                 "t": "rat",
-                "n": 9,
+                "n": 39,
                 "d": 100
               },
-              "display": "0.09",
+              "display": "0.39",
               "mistakeId": "DEC-8.01/m5",
               "reveals": [
                 "DEC-7.04"
@@ -922,10 +922,10 @@
             {
               "value": {
                 "t": "rat",
-                "n": 4,
-                "d": 125
+                "n": 33,
+                "d": 250
               },
-              "display": "0.032",
+              "display": "0.132",
               "mistakeId": "DEC-8.01/m5",
               "reveals": [
                 "DEC-7.04"
@@ -1404,10 +1404,10 @@
             {
               "value": {
                 "t": "rat",
-                "n": 3,
+                "n": 53,
                 "d": 1
               },
-              "display": "3",
+              "display": "53",
               "mistakeId": "DEC-8.01/m4",
               "reveals": [
                 "DEC-7.04"
@@ -1474,10 +1474,10 @@
             {
               "value": {
                 "t": "rat",
-                "n": 6,
+                "n": 106,
                 "d": 1
               },
-              "display": "6",
+              "display": "106",
               "mistakeId": "DEC-8.01/m4",
               "reveals": [
                 "DEC-7.04"

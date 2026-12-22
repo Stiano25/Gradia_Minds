@@ -931,6 +931,12 @@
           "label": "(b)",
           "prompt": "Hence, find the total length of 10 times as many ribbons.",
           "marks": 1,
+          "why": {
+            "DEC-7.02/s1": "You multiplied your answer to (a) by 10: 15.61 × 10 = 156.1.",
+            "DEC-7.02/s2": "You multiplied your answer to (a) by 10: 15.61 × 10 = 156.1.",
+            "DEC-7.02/s3": "You multiplied your answer to (a) by 10: 15.61 × 10 = 156.1.",
+            "DEC-7.02/s4": "You multiplied your answer to (a) by 10: 15.61 × 10 = 156.1."
+          },
           "unit": {
             "want": "m",
             "choices": [
@@ -1001,6 +1007,12 @@
           "label": "(c)",
           "prompt": "Hence, find the total length of twice as many ribbons as in (a).",
           "marks": 2,
+          "why": {
+            "DEC-7.02/s1": "You multiplied your answer to (a) by 2: 15.61 × 2 = 31.22.",
+            "DEC-7.02/s2": "You multiplied your answer to (a) by 2: 15.61 × 2 = 31.22.",
+            "DEC-7.02/s3": "You multiplied your answer to (a) by 2: 15.61 × 2 = 31.22.",
+            "DEC-7.02/s4": "You multiplied your answer to (a) by 2: 15.61 × 2 = 31.22."
+          },
           "unit": {
             "want": "m",
             "choices": [
@@ -1156,6 +1168,12 @@
           "label": "(b)",
           "prompt": "Hence, work out 10 × your answer to (a).",
           "marks": 1,
+          "why": {
+            "DEC-7.02/s1": "You multiplied your answer to (a) by 10: 19.25 × 10 = 192.5.",
+            "DEC-7.02/s2": "You multiplied your answer to (a) by 10: 19.25 × 10 = 192.5.",
+            "DEC-7.02/s3": "You multiplied your answer to (a) by 10: 19.25 × 10 = 192.5.",
+            "DEC-7.02/s4": "You multiplied your answer to (a) by 10: 19.25 × 10 = 192.5."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1302,6 +1320,12 @@
           "label": "(b)",
           "prompt": "Hence, work out 100 × your answer to (a).",
           "marks": 1,
+          "why": {
+            "DEC-7.02/s1": "You multiplied your answer to (a) by 100: 68.6 × 100 = 6860.",
+            "DEC-7.02/s2": "You multiplied your answer to (a) by 100: 68.6 × 100 = 6860.",
+            "DEC-7.02/s3": "You multiplied your answer to (a) by 100: 68.6 × 100 = 6860.",
+            "DEC-7.02/s4": "You multiplied your answer to (a) by 100: 68.6 × 100 = 6860."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1457,6 +1481,12 @@
           "label": "(b)",
           "prompt": "Hence, find the litres from 10 times as many cows.",
           "marks": 1,
+          "why": {
+            "DEC-7.02/s1": "You multiplied your answer to (a) by 10: 49.32 × 10 = 493.2.",
+            "DEC-7.02/s2": "You multiplied your answer to (a) by 10: 49.32 × 10 = 493.2.",
+            "DEC-7.02/s3": "You multiplied your answer to (a) by 10: 49.32 × 10 = 493.2.",
+            "DEC-7.02/s4": "You multiplied your answer to (a) by 10: 49.32 × 10 = 493.2."
+          },
           "unit": {
             "want": "litres",
             "choices": [

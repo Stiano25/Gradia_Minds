@@ -297,7 +297,6 @@ const node = {
               distractors: take(round, [
                 D(side, M(9)),
                 D(area, M(10)),
-                D(rat(2 * d, pow10(k)), M(14)),
               ]),
             },
           ],
@@ -340,7 +339,7 @@ const node = {
                 [S(3)]: `4 × ${dec(d, 1)} = ${dec(4 * d, 1)} m.`,
                 [S(4)]: `Check: ${dec(4 * d, 1)} ÷ 4 = ${dec(d, 1)} m, the side. ✓`,
               },
-              distractors: take(round, [D(side, M(9)), D(area, M(10)), D(rat(2 * d, 10), M(14))]),
+              distractors: take(round, [D(side, M(9)), D(area, M(10))]),
             },
             {
               label: '(c)', marks: 1,
@@ -411,7 +410,7 @@ const node = {
                 [S(3)]: `${dec(A, 1)} ÷ ${dec(a, 1)} = ${m} tiles.`,
                 [S(4)]: `Check: ${m} tiles × ${dec(a, 1)} m = ${dec(A, 1)} m, the whole side. ✓`,
               },
-              distractors: take(along, [D(cover, M(13)), D(bedSide, M(10))]),
+              distractors: take(along, [D(cover, M(13)), D(rat(A * a, 100), M(14))]),
             },
             {
               label: '(d)', marks: 2,
@@ -529,7 +528,7 @@ const node = {
                 [S(3)]: `${a}/${b} ÷ 1/${b} = ${a} tiles, because ${a}/${b} × ${b} = ${a}.`,
                 [S(4)]: `Check: ${a} tiles of 1/${b} m each give ${a}/${b} m, the whole side. ✓`,
               },
-              distractors: take(along, [D(cover, M(13)), D(bedSide, M(10))]),
+              distractors: take(along, [D(cover, M(13)), D(rat(a, b * b), M(14))]),
             },
             {
               label: '(d)', marks: 2,

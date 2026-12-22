@@ -1783,19 +1783,6 @@
                 "POW-7.01"
               ],
               "failingStep": "POW-7.01/s3"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 8,
-                "d": 1
-              },
-              "display": "8",
-              "mistakeId": "POW-7.01/m12",
-              "reveals": [
-                "POW-7.01"
-              ],
-              "failingStep": "POW-7.01/s3"
             }
           ]
         }

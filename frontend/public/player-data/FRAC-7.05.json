@@ -517,7 +517,7 @@
       "did": "found a common bottom and added instead of multiplying",
       "stepId": "FRAC-7.05/s1",
       "prereqNodeId": "FRAC-7.04",
-      "feedback": "A part of a fraction must be smaller than the fraction you started with. Did you add or multiply? Times does not need a common bottom."
+      "feedback": "Multiply two fractions below 1 and the answer is smaller than each. Did you add or multiply? Times needs no common bottom."
     },
     {
       "id": "FRAC-7.05/m2",
@@ -671,7 +671,7 @@
           "FRAC-7.05/s1": "You multiplied the tops: 1 × 1 = 1.",
           "FRAC-7.05/s2": "You multiplied the bottoms as well: 3 × 3 = 9, so the new pieces are 9ths of a whole.",
           "FRAC-7.05/s3": "1/3 × 1/3 = 1/9. Nothing cancels, so it is already simplest.",
-          "FRAC-7.05/s4": "The answer 1/9 is smaller than both 1/3 and 1/3, which is what a part of a part must be."
+          "FRAC-7.05/s4": "The answer 1/9 is smaller than 1/3, which is what a part of a part must be."
         },
         "templateId": "FRAC-7.05/t-easy-class-word",
         "numbers": [
@@ -1304,7 +1304,7 @@
           "FRAC-7.05/s1": "You multiplied the tops: 1 × 1 = 1.",
           "FRAC-7.05/s2": "You multiplied the bottoms as well: 3 × 3 = 9, so the new pieces are 9ths of a whole.",
           "FRAC-7.05/s3": "1/3 × 1/3 = 1/9. Nothing cancels, so it is already simplest.",
-          "FRAC-7.05/s4": "The answer 1/9 is smaller than both 1/3 and 1/3, which is what a part of a part must be."
+          "FRAC-7.05/s4": "The answer 1/9 is smaller than 1/3, which is what a part of a part must be."
         },
         "templateId": "FRAC-7.05/t-easy-half-of-unit",
         "numbers": [
@@ -9696,7 +9696,7 @@
           "FRAC-7.05/s1": "You multiplied the tops: 5 × 5 = 25.",
           "FRAC-7.05/s2": "You multiplied the bottoms as well: 8 × 8 = 64, so the new pieces are 64ths of a whole.",
           "FRAC-7.05/s3": "5/8 × 5/8 = 25/64. Nothing cancels, so it is already simplest.",
-          "FRAC-7.05/s4": "The answer 25/64 is smaller than both 5/8 and 5/8, which is what a part of a part must be."
+          "FRAC-7.05/s4": "The answer 25/64 is smaller than 5/8, which is what a part of a part must be."
         },
         "templateId": "FRAC-7.05/t-exam-plot-word",
         "numbers": [
@@ -10104,7 +10104,7 @@
           "FRAC-7.05/s1": "You multiplied the tops: 5 × 5 = 25.",
           "FRAC-7.05/s2": "You multiplied the bottoms as well: 8 × 8 = 64, so the new pieces are 64ths of a whole.",
           "FRAC-7.05/s3": "5/8 × 5/8 = 25/64. Nothing cancels, so it is already simplest.",
-          "FRAC-7.05/s4": "The answer 25/64 is smaller than both 5/8 and 5/8, which is what a part of a part must be."
+          "FRAC-7.05/s4": "The answer 25/64 is smaller than 5/8, which is what a part of a part must be."
         },
         "templateId": "FRAC-7.05/t-exam-station-word",
         "numbers": [

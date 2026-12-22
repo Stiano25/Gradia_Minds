@@ -982,20 +982,21 @@
             ]
           },
           {
-            "value": "11",
-            "mistakeId": "WHL-7.12/m2",
-            "failingStep": "WHL-7.12/s1",
-            "reveals": [
-              "WHL-7.12"
-            ]
-          },
-          {
             "value": "2",
             "mistakeId": "WHL-7.12/m3",
             "failingStep": "WHL-7.12/s4",
             "reveals": [
               "WHL-7.12",
               "WHL-7.09"
+            ]
+          },
+          {
+            "value": "5",
+            "mistakeId": "WHL-7.12/m4",
+            "failingStep": "WHL-7.12/s3",
+            "reveals": [
+              "WHL-7.12",
+              "ROOT-add-and-subtract-whole-numbers"
             ]
           }
         ]
@@ -1306,14 +1307,6 @@
             "reveals": [
               "WHL-7.12",
               "WHL-7.09"
-            ]
-          },
-          {
-            "value": "10",
-            "mistakeId": "WHL-7.12/m2",
-            "failingStep": "WHL-7.12/s1",
-            "reveals": [
-              "WHL-7.12"
             ]
           },
           {

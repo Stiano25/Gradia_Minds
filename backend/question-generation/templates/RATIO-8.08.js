@@ -126,7 +126,7 @@ export default {
       did: 'stopped after finding the value of one unit',
       step: S(3),
       reveals: [N],
-      feedback: 'That is the value of ONE unit. The question asks for several units, so multiply it.',
+      feedback: 'That is the value of ONE unit, so you are not finished. For the value of several units, multiply. For how many units, divide.',
     },
     [M(3)]: {
       id: M(3),

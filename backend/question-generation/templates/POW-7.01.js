@@ -371,7 +371,6 @@ const node = {
               distractors: take(rat(4), [
                 { value: rat(k * k - n * n), mistake: M(11) },
                 { value: rat(2), mistake: M(12) },
-                { value: rat(8), mistake: M(12) },
               ]),
             },
           ],
