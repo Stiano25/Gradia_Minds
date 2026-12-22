@@ -175,6 +175,8 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
   }, [screen.id, screen.check?.choices.length])
   const checkOk = !!screen.check && picked !== null && !!screen.check.choices[picked]?.ok
   const last = pos >= total
+  /** Look-first screens: the teacher's line sits in the sheet under the instruction, the question stays alone on the card. */
+  const lookLines = !!screen.lines?.length && !screen.check && !screen.mistake && !screen.tap && !screen.reveal && !hasActivity
 
   const addNote = (n: Omit<NoteSpec, 'key'>, replaceKey?: string) =>
     setNotes((prev) => [...prev.filter((x) => !replaceKey || !x.key.startsWith(replaceKey)), { ...n, key: `${replaceKey ?? 'n'}-${++seq}` }])
@@ -349,11 +351,12 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
       )}
       <div ref={stageRef} className={`tl-stage ${reread ? 'tl-blur' : ''} ${screen.check && !screen.notes?.length && !screen.tap && !screen.build && !screen.join && !screen.counters ? 'tl-stage-plain' : ''}`}>
         <span className="tl-stage-tag" data-avoid>{screen.check ? 'Quick check' : `I do · ${pos} of ${total}`}</span>
-        {screen.lines?.map((l, i) => (
-          <p key={i} className="tl-line">
-            <Fx text={pp(l)} />
-          </p>
-        ))}
+        {!lookLines &&
+          screen.lines?.map((l, i) => (
+            <p key={i} className="tl-line">
+              <Fx text={pp(l)} />
+            </p>
+          ))}
 
         {rows.length > 0 && resultStage < 2 && (
           <div className={screen.recap ? 'tl-recap' : undefined} style={screen.recap ? undefined : { display: 'contents' }}>
@@ -379,9 +382,9 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
           </div>
         )}
 
-        {screen.build && <Build cfg={screen.build} idxPid={idxPid} api={api} />}
+        {screen.build && <Build cfg={screen.build} idxPid={idxPid} api={api} dockEl={dockEl} />}
         {screen.join && <Join cfg={screen.join} api={api} onBounced={() => setBounced(true)} />}
-        {screen.counters && <Counters cfg={screen.counters} api={api} />}
+        {screen.counters && <Counters cfg={screen.counters} api={api} dockEl={dockEl} />}
 
         {showCheck && screen.check?.question && (
           <div ref={checkRef} style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
@@ -425,6 +428,15 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
           />
           <HearButton text={plainInstruction(say)} onUse={() => log({ hear: (rec.current?.row.hear ?? 0) + 1 })} label="Hear the top line" />
         </div>
+        {lookLines && (
+          <div className="tl-sheet-lines">
+            {screen.lines!.map((l, i) => (
+              <p key={i}>
+                <Fx text={pp(l)} />
+              </p>
+            ))}
+          </div>
+        )}
         {reread && (
           <p className="tl-readagain" role="status">
             <Eye size={20} strokeWidth={2.4} aria-hidden="true" />
@@ -511,6 +523,7 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
         {showCheck && screen.check && picked !== null && !checkOk ? (
           <button type="button" className="tl-btn" onClick={() => setPicked(null)}>
             Try again
+            <ArrowRight size={22} strokeWidth={3} aria-hidden="true" />
           </button>
         ) : (
           <button

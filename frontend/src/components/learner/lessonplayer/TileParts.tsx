@@ -119,7 +119,7 @@ export function Eq({ rows, rowOffset = 0, size, values, hl, rings, tapRole, onTa
           const interact = (el: HTMLElement) => (canTap ? onTap?.(pid, el) : wrongTap ? onWrong?.(pid, el) : undefined)
           const props = (extra: string) => ({
             'data-pid': pid,
-            className: `${extra} ${tone} ${hlc} ${canTap || wrongTap ? 'tap' : ''} ${rings?.has(pid) ? 'ring-on' : ''}`.replace(/\s+/g, ' ').trim(),
+            className: `${extra} ${tone} ${hlc} ${canTap || wrongTap ? 'tap' : ''} ${canTap ? 'want' : ''} ${rings?.has(pid) ? 'ring-on' : ''}`.replace(/\s+/g, ' ').trim(),
             ...(canTap || wrongTap
               ? {
                   role: 'button' as const,

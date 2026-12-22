@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { CornerDownLeft, Pencil } from 'lucide-react'
+import { ArrowRight, CornerDownLeft } from 'lucide-react'
 import { StatusIcon } from './FeedbackSheet'
 import type { AnswerStatus } from './FeedbackSheet'
 import { Keypad } from './Keypad'
@@ -166,8 +166,8 @@ export function AnswerInput({ value, onChange, onSubmit, keys, form, disabled, s
       {feedback}
         {collapse && onRetry && !disabled && (
           <button type="button" onClick={onRetry} className="tl-enter green">
-            <Pencil size={20} strokeWidth={2.6} aria-hidden="true" />
             Try again
+            <ArrowRight size={22} strokeWidth={3} aria-hidden="true" />
           </button>
         )}
         {!hideKeys && (

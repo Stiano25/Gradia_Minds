@@ -36,7 +36,7 @@ export function QuestionPaper({ icon: Icon, instruction, tagText, meta, prompt }
           <p className="tl-tag-text">{tagText}</p>
         )}
       </div>
-      <p className={`tl-prompt ${shown.length > 80 ? 'long' : ''}`}>{splitDigits(shown, 'tl-pn')}</p>
+      <p className={`tl-prompt ${shown.length > 140 ? 'long' : ''}`}>{splitDigits(shown, 'tl-pn')}</p>
     </div>
   )
 }

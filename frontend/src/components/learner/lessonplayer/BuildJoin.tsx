@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import type { PointerEvent as RPointerEvent } from 'react'
-import { flushSync } from 'react-dom'
+import { createPortal, flushSync } from 'react-dom'
 import { prettyPowers as pp } from '@/pages/learner/player/prettyPowers'
 import { Fx } from './mathFraction'
 import type { IDoScreen } from '@/pages/learner/player/types'
@@ -19,7 +19,7 @@ export interface StageApi {
 }
 
 /** Build: tap the big source tile and copies fly into the tray. Check mode has no slots and a Done button. */
-export function Build({ cfg, idxPid, api }: { cfg: NonNullable<IDoScreen['build']>; idxPid: string | null; api: StageApi }) {
+export function Build({ cfg, idxPid, api, dockEl }: { cfg: NonNullable<IDoScreen['build']>; idxPid: string | null; api: StageApi; dockEl?: HTMLElement | null }) {
   const [n, setN] = useState(0)
   const [badges, setBadges] = useState(0)
   const [hint, setHint] = useState('')
@@ -91,14 +91,19 @@ export function Build({ cfg, idxPid, api }: { cfg: NonNullable<IDoScreen['build'
               <Tile key={i} v={cfg.base} color={color} pid="tiles" data={{ k: i }} badge={badges > i ? i + 1 : undefined} />
             ))}
       </div>
-      <div className="tl-row">
-        <Tile v={cfg.base} color={color} src onClick={add} label={`Add a ${cfg.base} tile`} tileRef={(el) => { srcRef.current = el }} />
-        {!cfg.slots && (
-          <button type="button" className="tl-chip" disabled={finished} onClick={check}>
-            Done
-          </button>
-        )}
-      </div>
+      {(() => {
+        const row = (
+          <div className={dockEl ? 'tl-row tl-sheet-src' : 'tl-row'}>
+            <Tile v={cfg.base} color={color} src onClick={add} label={`Add a ${cfg.base} tile`} tileRef={(el) => { srcRef.current = el }} />
+            {!cfg.slots && (
+              <button type="button" className="tl-chip" disabled={finished} onClick={check}>
+                Done
+              </button>
+            )}
+          </div>
+        )
+        return dockEl ? createPortal(row, dockEl) : row
+      })()}
       <div className="tl-note" aria-live="polite">{hint}</div>
     </>
   )

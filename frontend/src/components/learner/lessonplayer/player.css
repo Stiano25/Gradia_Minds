@@ -677,3 +677,144 @@ button.tl-seg::before { content: ""; position: absolute; inset: -16px -1.5px; }
 .tl-root.tl-dark .tl-sheet5 .tl-opts { gap: 6px; }
 .tl-root.tl-dark .tl-sheet5 .tl-chip.done { min-height: 40px; padding: 8px 16px; }
 .tl-root.tl-dark .tl-sheet5:empty { display: none; }
+
+/* =====================================================================================================
+   Player pass (design match): tap sentence flows as normal text, meta sits above the question inside the card,
+   Back is a ghost control under the progress bar (not on the card).
+   ===================================================================================================== */
+.tl-root.tl-dark .tl-stage { padding: 28px 22px; }
+.tl-root.tl-dark .tl-stage.tl-stage-plain { padding-top: 28px; }
+.tl-root.tl-dark .tl-stage .tl-stage-tag { position: static; order: -1; left: auto; right: auto; top: auto; margin: 0 0 4px; padding: 0; font: 400 14px/1.3 var(--body); color: #6b6879; text-align: center; }
+.tl-root.tl-dark .tl-top { position: static; display: flex; margin: 6px 18px 0; height: 30px; }
+.tl-root.tl-dark .tl-top + .tl-stage { margin-top: 4px; }
+.tl-root.tl-dark .tl-back { position: relative; min-height: 30px; height: 30px; margin: 0 0 0 -8px; padding: 0 10px 0 6px; gap: 4px; border: 0; background: transparent; color: #9a97aa; font: 500 14px/1 var(--body); border-radius: 15px; }
+.tl-root.tl-dark .tl-back::before { content: ''; position: absolute; inset: -8px -6px; }
+.tl-root.tl-dark .tl-back:hover { color: #fff; background: rgba(255, 255, 255, .08); border: 0; }
+.tl-root.tl-dark .tl-back:focus-visible { outline: 3px solid #fff; outline-offset: 1px; }
+.tl-root.tl-dark .tl-back svg { width: 16px; height: 16px; }
+
+/* Question text on the card: ratio rows 52px, sentences ~30px, flowing like paragraph text */
+.tl-root.tl-dark .tl-stage .tl-eq:not(.md):not(.xs) { font: 600 52px/1.1 var(--head); letter-spacing: -.02em; padding: 0; }
+.tl-root.tl-dark .tl-stage .tl-eq.md, .tl-root.tl-dark .tl-stage .tl-eq.xs { display: block; font: 600 clamp(24px, 7.6vw, 30px)/1.3 var(--head); letter-spacing: -.02em; text-align: center; text-wrap: balance; white-space: normal; }
+.tl-root.tl-dark .tl-stage .tl-card .tl-eq.md { display: block; font: 600 clamp(20px, 5.8vw, 22px)/1.3 var(--head); }
+.tl-root.tl-dark .tl-stage .tl-eq:has(> .tl-base.tap) { display: block; white-space: normal; text-align: center; text-wrap: balance; }
+.tl-root.tl-dark .tl-stage .tl-eq:has(> .tl-base.tap) .tl-txt { white-space: pre-wrap; }
+.tl-root.tl-dark .tl-stage .tl-eq.md .tl-txt, .tl-root.tl-dark .tl-stage .tl-eq.xs .tl-txt { display: inline; }
+.tl-root.tl-dark .tl-stage .tl-eq .tl-base { display: inline; padding: 0 .12em; margin: 0; border-radius: .22em; }
+.tl-root.tl-dark .tl-stage .tl-eq .tl-base.tap { margin: 0; cursor: pointer; }
+/* Tapped amount: yellow marker box. Amount still to tap: small yellow curve underneath. */
+.tl-root.tl-dark .tl-stage .tl-eq .tl-base.ring-on { margin: 0; background: #FFC81E; color: #14111F; }
+.tl-root.tl-dark .tl-stage .tl-eq .tl-base .tl-ring { display: none; }
+.tl-root.tl-dark .tl-stage .tl-eq .tl-base.want:not(.ring-on) { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 8'%3E%3Cpath d='M2 2 Q12 10 22 2' fill='none' stroke='%23FFC81E' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center calc(100% + 4px) / .8em .3em; }
+
+/* Sheet: no icon chip in front of the instruction; the explainer replaces the instruction and the other options */
+.tl-root.tl-dark .tl-sheet5 .tl-hd-ico { display: none; }
+.tl-root.tl-dark .tl-sheet5:has(.tl-note.sun.panel, .tl-yesbar, .tl-wnote) .tl-instrrow { display: none; }
+.tl-root.tl-dark .tl-sheet5 .tl-note.sun.panel .tl-kind { display: none; }
+.tl-root.tl-dark .tl-sheet5:has(.tl-opts) .tl-instr { font-size: 14px; color: #9a97aa; }
+
+/* Rows that must stay on one line (recap working, revealed working): one line that shrinks to fit */
+.tl-root.tl-dark .tl-stage .tl-recap .tl-eq, .tl-root.tl-dark .tl-stage .tl-card .tl-eq.md { display: flex; flex-wrap: nowrap; white-space: nowrap; justify-content: center; align-items: baseline; text-align: center; --g: .16em; gap: var(--g); }
+.tl-root.tl-dark .tl-stage .tl-recap .tl-eq { font: 600 27px/1.25 var(--head); letter-spacing: -.02em; }
+.tl-root.tl-dark .tl-stage .tl-card .tl-eq.md .tl-txt, .tl-root.tl-dark .tl-stage .tl-recap .tl-eq .tl-txt { white-space: pre; display: inline; }
+.tl-root.tl-dark .tl-stage .tl-card .tl-eq.md { font: 600 21px/1.3 var(--head); letter-spacing: -.01em; }
+.tl-root.tl-dark .tl-stage .tl-recap .tl-eq .tl-base { display: inline-block; }
+.tl-root.tl-dark .tl-sheet5 .tl-sheet-lines p { margin: 0; text-align: center; text-wrap: balance; font: 500 20px/1.4 var(--hand); color: #cfcdd9; }
+
+/* Try again carries the arrow chip like Next */
+.tl-root.tl-dark .tl-enter.green { justify-content: space-between; padding: 0 8px 0 24px; }
+.tl-root.tl-dark .tl-enter.green svg { flex: none; width: 42px; height: 42px; padding: 11px; box-sizing: border-box; border-radius: 50%; background: #14111F; color: #05BE55; }
+.tl-root.tl-dark .tl-sheet5 > .tl-btn:not(.alt):has(svg) { justify-content: space-between; padding: 0 8px 0 24px; }
+.tl-root.tl-dark .tl-sheet5 > .tl-btn:not(.alt):has(svg) svg { flex: none; width: 42px; height: 42px; padding: 11px; box-sizing: border-box; border-radius: 50%; background: #14111F; color: #05BE55; }
+
+/* Let's fix it step by step: plain steps on the dark stage, the slipped step in yellow, the answer in green */
+.tl-root.tl-dark .tl-fixwalk { color: #fff; }
+.tl-root.tl-dark .tl-fixwalk > .tl-instrwrap .tl-instr { font: 600 20px/1.3 var(--head); text-align: center; }
+.tl-root.tl-dark .tl-fixstep { padding: 12px 14px; border-radius: 18px; background: #24212F; color: #fff; list-style: none; }
+.tl-root.tl-dark .tl-fixstep.slip { background: rgba(255, 200, 30, .12); color: #FFC81E; }
+.tl-root.tl-dark .tl-fixstep .tl-note { color: inherit; font: 500 18px/1.4 var(--hand); }
+.tl-root.tl-dark .tl-fixstep .tl-note .tl-dg, .tl-root.tl-dark .tl-fixstep .tl-note span { font-family: inherit; }
+.tl-root.tl-dark .tl-fixstep .tl-step-pill { border: 0; border-radius: 99px; font-size: 14px; }
+.tl-root.tl-dark .tl-fixstep svg.shrink-0 { color: #FFC81E; }
+.tl-root.tl-dark .tl-fixans { padding: 14px; border-radius: 18px; background: #24212F; }
+.tl-root.tl-dark .tl-fixans .tl-label { color: #5BEA9A; font-size: 14px; }
+.tl-root.tl-dark .tl-fixans .tl-big { font: 600 40px/1.1 var(--head); color: #5BEA9A; letter-spacing: -.02em; }
+
+/* Instruction words in the sheet are plain text (no green or red pills) */
+.tl-root.tl-dark .tl-sheet5 .tl-instr .tl-pill, .tl-root.tl-dark .tl-sheet5 .tl-instr .tl-key.tl-pill { background: none; color: inherit; box-shadow: none; padding: 0; margin: 0; font-weight: 600; }
+.tl-root.tl-dark .tl-sheet5 .tl-instr .tl-pill-red { color: #FFC81E; }
+.tl-root.tl-dark .tl-sheet5 .tl-instr .tl-num { box-shadow: none; }
+
+/* Lesson opening: top aligned, ink number discs, Start like every green button */
+.tl-root.tl-dark .tl-open { justify-content: flex-start; padding-top: 30px; }
+.tl-root.tl-dark .tl-pc, .tl-root.tl-dark .tl-pc.c1, .tl-root.tl-dark .tl-pc.c2 { background: #14111F; color: #fff; width: 28px; height: 28px; font: 600 14px/1 var(--head); margin-top: 2px; }
+.tl-root.tl-dark .tl-path li:not(:last-child)::before { display: none; }
+.tl-root.tl-dark .tl-path li { padding-bottom: 6px; padding-top: 6px; }
+.tl-root.tl-dark .tl-path-t { padding-top: 0; color: #2a2733; }
+.tl-root.tl-dark .tl-start { height: 58px; min-height: 58px; font-size: 17px; flex-direction: row-reverse; justify-content: space-between; padding: 0 8px 0 24px; gap: 10px; }
+.tl-root.tl-dark .tl-start svg { flex: none; width: 42px; height: 42px; padding: 12px; box-sizing: border-box; border-radius: 50%; background: #14111F; color: #05BE55; }
+
+/* Build and counters: the work shows on the card, the piece to tap sits in the sheet */
+.tl-root.tl-dark .tl-stage .tl-tray { background: none; border: 0; box-shadow: none; padding: 0; min-width: 0; gap: 14px; align-items: center; }
+.tl-root.tl-dark .tl-stage .tl-slot, .tl-root.tl-dark .tl-stage .tl-cslot { width: 74px; height: 74px; min-height: 0; border: 0; border-radius: 16px; background: none; box-shadow: inset 0 0 0 2px #cfcdd9; }
+.tl-root.tl-dark .tl-stage .tl-cslot { width: 56px !important; height: 56px; border-radius: 50%; }
+.tl-root.tl-dark .tl-stage .tl-tile { width: 74px; height: 74px; border-radius: 16px; background: #05BE55; color: #14111F; font: 600 34px/1 var(--head); box-shadow: inset 0 -4px 0 #027A3B; padding: 0; }
+.tl-root.tl-dark .tl-stage .tl-tile.c-yellow { background: #FFC81E; color: #14111F; box-shadow: inset 0 -4px 0 #C99A06; }
+.tl-root.tl-dark .tl-stage .tl-tile.c-plum { background: #14111F; color: #fff; box-shadow: none; }
+.tl-root.tl-dark .tl-sheet-src { margin: 4px 0 6px; }
+.tl-root.tl-dark .tl-sheet-src .tl-tile.src { width: 74px; height: 74px; border-radius: 18px; background: #fff; color: #14111F; font: 600 34px/1 var(--head); box-shadow: inset 0 -4px 0 #cfcdd9; padding: 0; }
+.tl-root.tl-dark .tl-sheet-src .tl-tile.src.c-yellow { background: #FFC81E; box-shadow: inset 0 -4px 0 #C99A06; }
+.tl-root.tl-dark .tl-sheet-src .tl-tile.src.c-plum { background: #fff; color: #14111F; }
+.tl-root.tl-dark .tl-sheet-src .tl-csrc, .tl-root.tl-dark .tl-stage .tl-cg { background: none; border: 0; box-shadow: none; padding: 0; max-width: none; }
+.tl-root.tl-dark .tl-counter { width: 56px; height: 56px; font: 600 20px/1 var(--head); padding: 0; background: radial-gradient(circle at 35% 30%, #FFF0A8, #FFC81E 60%, #C79300); color: #14111F; box-shadow: 0 6px 10px -4px rgba(20, 17, 31, .35), inset 0 0 0 1.5px #14111F; }
+.tl-root.tl-dark .tl-counter.pos { background: radial-gradient(circle at 35% 30%, #5BEA9A, #05BE55 60%, #027A3B); }
+.tl-root.tl-dark .tl-sheet-src .tl-counter { width: 70px; height: 70px; }
+.tl-root.tl-dark .tl-sheet5 > .tl-sheet-src { order: 1; justify-content: center; }
+.tl-root.tl-dark .tl-sheet5 > .tl-next, .tl-root.tl-dark .tl-sheet5 > .tl-btn { order: 5; }
+.tl-root.tl-dark .tl-stage .tl-ctotal { color: #6b6879; font: 500 14px/1 var(--body); }
+
+/* A column of many rows (number line) shrinks to fit the card */
+.tl-root.tl-dark .tl-stage:has(.tl-eq:nth-child(4)) .tl-eq:not(.md):not(.xs) { font-size: 34px; line-height: 1.12; }
+.tl-root.tl-dark .tl-stage:has(.tl-eq:nth-child(7)) .tl-eq:not(.md):not(.xs) { font-size: 26px; line-height: 1.1; }
+
+/* The stacked fraction in the answer box: the raw text stays hidden also after a verdict */
+.tl-root.tl-dark .tl-ansbox.sc .tl-answer.pretty, .tl-root.tl-dark .tl-ansbox.sc .tl-answer.pretty:disabled { color: transparent; -webkit-text-fill-color: transparent; }
+
+/* A common mistake: marked in yellow, never red; the why in green handwriting */
+.tl-root.tl-dark .tl-stage .tl-mistake { margin-top: 18px; max-width: 100%; }
+.tl-root.tl-dark .tl-mistake .tl-label { margin-bottom: 10px; font: 400 14px/1.3 var(--body); letter-spacing: 0; text-transform: none; color: #6b6879; }
+.tl-root.tl-dark .tl-mistake .wrongtxt, .tl-root.tl-dark .tl-mistake .wrongtxt .tl-math { font: 500 28px/1.3 var(--hand); color: #14111F; text-decoration: none; }
+.tl-root.tl-dark .tl-mistake .wrongtxt { display: inline-block; padding: 2px 10px; border-radius: 8px; background: #FFC81E; }
+.tl-root.tl-dark .tl-mistake .why { margin-top: 12px; font: 500 18px/1.4 var(--hand); color: #027A3B; text-wrap: balance; }
+.tl-root.tl-dark .tl-stage .tl-recap { width: 100%; max-width: 100%; }
+.tl-root.tl-dark .tl-slp.gap { width: 34px; }
+.tl-root.tl-dark .tl-slp.gap .tl-cir { width: 46px; height: 40px; margin-top: -21px; margin-left: -23px; }
+.tl-root.tl-dark .tl-stage .tl-txt.tl-hl { padding: 0 6px; margin: 0 2px; }
+
+/* The rule (app-concepts/group2 l3): set like the question text, not handwritten. */
+.tl-root.tl-dark .tl-stage .tl-rule { width: 100%; box-sizing: border-box; padding: 0; font: 600 clamp(24px, 7.6vw, 30px)/1.3 var(--head); letter-spacing: -.02em; color: #14111F; transform: none; text-wrap: balance; }
+.tl-root.tl-dark .tl-stage .tl-rule::before { content: 'The rule'; display: block; margin-bottom: 14px; font: 400 13px/1.3 var(--body); letter-spacing: 0; color: #6b6879; }
+.tl-root.tl-dark .tl-stage .tl-rule span { font-family: inherit; font-size: inherit; font-weight: inherit; color: inherit; }
+.tl-root.tl-dark .tl-stage .tl-rule .txt { display: block; }
+.tl-root.tl-dark .tl-stage .tl-rule .ul { display: none; }
+.tl-root.tl-dark .tl-stage:has(.tl-rule):not(:has(.tl-eq)) .tl-stage-tag { display: none; }
+
+/* Leave sheet (group2 l15): dark like the dock. It is drawn beside .tl-root, not inside it. */
+.tl-root.tl-dark ~ .st-dim { background: rgba(8, 7, 14, .68); }
+.tl-root.tl-dark ~ .st-root.st-sheet { padding: 12px 24px calc(env(safe-area-inset-bottom) + 20px); background: linear-gradient(180deg, #24212F, #1B1924); color: #fff; box-shadow: 0 -20px 40px -24px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .06); }
+.tl-root.tl-dark ~ .st-sheet::before { content: ''; display: block; width: 40px; height: 5px; margin: 0 auto 16px; border-radius: 3px; background: #3a3648; }
+.tl-root.tl-dark ~ .st-sheet .st-av { position: static; display: block; margin: 0 auto 18px; width: 86px; height: 86px; border-radius: 24px; background: none; box-shadow: none; }
+.tl-root.tl-dark ~ .st-sheet .st-av > * { width: 100% !important; height: 100% !important; }
+.tl-root.tl-dark ~ .st-sheet h2 { font: 600 24px/1.2 'Encode Sans', Lexend, system-ui, sans-serif; letter-spacing: -.02em; color: #fff; }
+.tl-root.tl-dark ~ .st-sheet p { margin-top: 8px; color: #cfcdd9; font-size: 15px; }
+.tl-root.tl-dark ~ .st-sheet .st-sgt, .tl-root.tl-dark ~ .st-sheet .st-sgt b { color: #9a97aa; }
+.tl-root.tl-dark ~ .st-sheet .st-tb { color: #fff; text-decoration: none; }
+.tl-root.tl-dark ~ .st-sheet .st-sg5 i:not(.on) { background: #322f3f; }
+.tl-root.tl-dark .tl-stage .tl-rule { animation: tl-fadeUp .4s both; }
+
+/* Join: the joined row must fit the card, so tiles give up width instead of running off it. */
+.tl-root.tl-dark .tl-stage .tl-groups { align-self: stretch; min-width: 0; }
+.tl-root.tl-dark .tl-stage .tl-groups .tl-grp { max-width: 100%; box-sizing: border-box; }
+.tl-root.tl-dark .tl-stage .tl-groups .tl-tile { flex: 0 1 74px; min-width: 0; height: auto; aspect-ratio: 1; }
+/* No red on the card: the "nope!" notes use the dark sun. */
+.tl-root.tl-dark .tl-anno.red, .tl-root.tl-dark .tl-annog.red { color: var(--sg-yD); }

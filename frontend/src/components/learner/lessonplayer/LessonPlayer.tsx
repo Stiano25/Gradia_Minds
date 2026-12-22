@@ -185,7 +185,7 @@ function FixWalk({ fix }: { fix: Fix }) {
           return (
             <li
               key={st.id}
-              className={`rounded-md p-3 ${slip ? 'tl-onyellow border-2 border-[#14111F] bg-[#FFF4CF]' : 'border border-[#E2E0EC] bg-white'}`}
+              className={`tl-fixstep ${slip ? 'slip' : ''}`}
             >
               <div className="flex flex-wrap items-center gap-2">
                 <span className="tl-step-pill">
@@ -226,9 +226,9 @@ function FixWalk({ fix }: { fix: Fix }) {
         })}
       </ol>
       {done && (
-        <div role="status" className="mt-4 border-t-4 border-[#14111F] bg-[#E7F9EE] p-4 text-center">
+        <div role="status" className="tl-fixans mt-4 text-center">
           <p className="tl-label">The answer</p>
-          <p className="tl-big mt-1 font-accent text-4xl font-extrabold text-[#14111F]"><MathText text={fix.answer} /></p>
+          <p className="tl-big mt-1"><MathText text={fix.answer} /></p>
         </div>
       )}
       <div ref={endRef} style={{ scrollMarginBottom: 'calc(var(--dock-h, 0px) + 12px)' }} />
@@ -344,7 +344,8 @@ export function roundMomentData({
   const wrong = Math.max(0, total - score)
   const m: ('right' | 'wrong' | 'close')[] = marks && marks.length === total ? marks : [...Array(Math.min(score, total)).fill('right'), ...Array(wrong).fill('wrong')]
   const short = (t: string) => {
-    const line = pp((t.split('\n')[0] ?? '').trim())
+    // The typing instruction is not part of the question's short name.
+    const line = pp((t.split('\n')[0] ?? '').replace(/\s*Type (the|your)\b.*$/i, '').trim().replace(/\.$/, ''))
     return line.length > 38 ? `${line.slice(0, 36).replace(/\s+\S*$/, '')}…` : line
   }
   const questions = asked.length === m.length ? asked.map(short) : []

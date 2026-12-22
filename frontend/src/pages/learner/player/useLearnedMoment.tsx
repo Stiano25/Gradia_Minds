@@ -94,8 +94,10 @@ export function useLearnedMoment(opts: { nodeId: string; title: string; steps: s
         kind="learned"
         title={title}
         family={me.familyName}
+        familyId={me.familyId}
         grade={me.grade}
         steps={steps}
+        deck={family.length ? { n: family.filter(isLearned).length - 1, total: family.length } : undefined}
         onAdd={() => {
           if (deckDone) setStage('deck')
           else navigate('/learner/lessons', { state: { justLearned: nodeId } })
@@ -109,7 +111,7 @@ export function useLearnedMoment(opts: { nodeId: string; title: string; steps: s
       <DeckCompleteStage
         family={me.familyName}
         grade={me.grade}
-        lessons={family.map((l) => ({ title: l.title }))}
+        lessons={family.map((l) => ({ title: l.title, familyId: l.familyId }))}
         doneLabel="See my deck"
         onDone={() => navigate('/learner/lessons', { state: { justLearned: nodeId, deckComplete: true } })}
       />

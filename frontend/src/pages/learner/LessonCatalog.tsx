@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { api, type FamilyCertificate, type LearnerLessonCatalog, type LearnerLessonChoice, type LearnerNodeCatalog, type LearnerNodeChoice } from '@/lib/api'
 import { useAuthStore } from '@/store/useAuthStore'
 import { parseGradeNumber } from '@/lib/complexityBands'
@@ -119,6 +119,10 @@ const MainButton = ({ children, onClick, disabled }: { children: string; onClick
 export const LessonCatalog = () => {
   const user = useAuthStore((state) => state.user)
   const navigate = useNavigate()
+  const location = useLocation()
+  // sent by the lesson player after "Add to my deck": the card lands on its deck
+  const [landed] = useState(() => location.state as { justLearned?: string; deckComplete?: boolean } | null)
+  const landRef = useRef<HTMLSpanElement | null>(null)
   const gradeNumber = parseGradeNumber(user?.grade)
   const isGrade7to9 = Number.isFinite(gradeNumber) && gradeNumber >= 7 && gradeNumber <= 9
   const [catalog, setCatalog] = useState<LearnerLessonCatalog | LearnerNodeCatalog | null>(null)
@@ -182,7 +186,18 @@ export const LessonCatalog = () => {
       || pick((lesson) => !lesson.mastered)
       || null
   }, [groups])
+  const landKey = landed?.justLearned
+    ? groups.find((group) => group.lessons.some((lesson) => lesson.id === String(landed.justLearned)))?.key
+    : null
   const openGroup = openKey ? groups.find((group) => group.key === openKey) || null : null
+
+  useEffect(() => {
+    if (location.state) navigate(location.pathname, { replace: true, state: null })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  useEffect(() => {
+    if (landKey && landRef.current) landRef.current.scrollIntoView({ block: 'center', behavior: 'smooth' })
+  }, [landKey])
 
   const openLesson = async (lesson: CatalogLesson, decision: 'open' | 'start_anyway' | 'do_first', destinationId?: string) => {
     try {
@@ -303,7 +318,10 @@ export const LessonCatalog = () => {
                 {Array.from({ length: Math.min(3, familyLessons.length - 1) }, (_, j) => (
                   <i key={j} className={`ld-under u${j}`} aria-hidden />
                 )).reverse()}
-                <span className={`ld-top${key === highlightKey ? ' ring' : ''}`}>
+                <span
+                  ref={key === landKey ? landRef : undefined}
+                  className={`ld-top${key === highlightKey ? ' ring' : ''}${key === landKey ? (landed?.deckComplete ? ' ld-land ld-land-done' : ' ld-land') : ''}`}
+                >
                   <Thumb familyId={family.familyId} state={masteredCount ? 'earned' : 'sketch'} />
                 </span>
               </span>

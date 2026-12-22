@@ -114,7 +114,7 @@ export function roundLines(d: RoundMomentData) {
   const next = d.round + 1
   const b3 =
     id === 'perfect' ? `Ready for round ${next}?`
-    : step && stepName ? `Step ${step}, ${stepName.replace(/[.\s]+$/, '').toLowerCase()}, is where it slipped. Next round practises it.`
+    : step && stepName ? `Step ${step}, ${stepName.replace(/[.\s]+$/, '').replace(/^[A-Z](?=[a-z\s])/, (ch) => ch.toLowerCase())}, is where it slipped. Next round practises it.`
     : right <= 1 ? `I'll show you the idea once more, slowly.`
     : `Ready for round ${next}?`
   const showMe = right <= 1 || !step ? 'Show me again' : `Show me step ${step}`
@@ -192,6 +192,12 @@ function Thread(p: RoundMomentProps) {
     const t = window.setTimeout(() => setReady(true), 2300)
     return () => window.clearTimeout(t)
   }, [])
+  // Like any chat, stay on the newest message: the rating row would otherwise sit cut off below the fold.
+  const msgs = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = msgs.current
+    if (ready && el) el.scrollTop = el.scrollHeight
+  }, [ready])
   const yellow = c.id === 'tough' || c.id === 'good' || !!sb
   const stepLine = sb ? stepBackText(sb) : null
   return (
@@ -203,7 +209,7 @@ function Thread(p: RoundMomentProps) {
           <span className="fm-mute">your avatar</span>
         </div>
       </div>
-      <div className="fm-msgs">
+      <div ref={msgs} className="fm-msgs">
         <div className="fm-hero">
           <span className="fm-avs"><Avatar id={me.id} name={me.name} size={112} /></span>
           <b>{me.label}</b>
