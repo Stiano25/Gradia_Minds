@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, CircleHelp, Eye } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, CircleHelp, Eye } from 'lucide-react'
 import { Dock } from './Dock'
 import { MathText } from './MathText'
 import { Build, Join } from './BuildJoin'
@@ -7,7 +7,7 @@ import type { StageApi } from './BuildJoin'
 import { Counters } from './Counters'
 import { NoteLayer } from './Notes'
 import { Hand } from './handwritten'
-import { InlineYes, QuickBar } from './FeedbackSheet'
+import { InlineYes } from './FeedbackSheet'
 import type { NoteSpec } from './Notes'
 import { Eq, pidOf, replay, wait } from './TileParts'
 import { GlossLine, HearButton, VerbIcon, plainInstruction, verbOf } from './ReadAid'
@@ -347,29 +347,8 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
           </button>
         </div>
       )}
-      <div ref={instrRef} className="tl-instrrow tl-hd" onClick={() => reread && endReread()}>
-        <span className={`tl-hd-ico ${sayVerb ? 'act' : 'look'}`} aria-hidden="true">
-          {sayVerb ? <VerbIcon key={sayVerb} verb={sayVerb} /> : screen.check ? <CircleHelp size={22} strokeWidth={2.4} /> : <Eye size={22} strokeWidth={2.4} />}
-        </span>
-        <GlossLine
-          key={say}
-          text={say}
-          animate
-          hideVerb
-          highlight={reread}
-          onGloss={() => log({ gloss: (rec.current?.row.gloss ?? 0) + 1 })}
-        />
-        <HearButton text={plainInstruction(say)} onUse={() => log({ hear: (rec.current?.row.hear ?? 0) + 1 })} label="Hear the top line" />
-      </div>
-      {reread && (
-        <p className="tl-readagain" role="status">
-          <Eye size={20} strokeWidth={2.4} aria-hidden="true" />
-          Read the top line again
-        </p>
-      )}
-
       <div ref={stageRef} className={`tl-stage ${reread ? 'tl-blur' : ''} ${screen.check && !screen.notes?.length && !screen.tap && !screen.build && !screen.join && !screen.counters ? 'tl-stage-plain' : ''}`}>
-        <span className="tl-stage-tag" data-avoid>Screen {pos}</span>
+        <span className="tl-stage-tag" data-avoid>{screen.check ? 'Quick check' : `I do · ${pos} of ${total}`}</span>
         {screen.lines?.map((l, i) => (
           <p key={i} className="tl-line">
             <Fx text={pp(l)} />
@@ -397,11 +376,6 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
                 ))}
               </div>
             ))}
-            {revealed < screen.reveal.length && (
-              <button type="button" className="tl-chip small" onClick={() => setRevealed((n) => n + 1)}>
-                <Fx text={pp(screen.reveal[revealed].button)} />
-              </button>
-            )}
           </div>
         )}
 
@@ -409,16 +383,60 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
         {screen.join && <Join cfg={screen.join} api={api} onBounced={() => setBounced(true)} />}
         {screen.counters && <Counters cfg={screen.counters} api={api} />}
 
-        {showCheck && screen.check && (
+        {showCheck && screen.check?.question && (
           <div ref={checkRef} style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
-            {screen.check.question && (
-              <div className="tl-qrow">
-                <p className="tl-eq xs" style={{ textAlign: 'center', whiteSpace: 'normal', flexWrap: 'wrap' }}><Fx text={pp(screen.check.question)} /></p>
-                <HearButton text={screen.check.question} onUse={() => log({ hear: (rec.current?.row.hear ?? 0) + 1 })} label="Hear the question" />
-              </div>
-            )}
-            <div className="tl-chips" role="group" aria-label="Choices">
+            <div className="tl-qrow">
+              <p className="tl-eq xs tl-qbig" style={{ textAlign: 'center', whiteSpace: 'normal', flexWrap: 'wrap' }}><Fx text={pp(screen.check.question)} /></p>
+              <HearButton text={screen.check.question} onUse={() => log({ hear: (rec.current?.row.hear ?? 0) + 1 })} label="Hear the question" />
+            </div>
+          </div>
+        )}
+
+        {ruleShown && screen.rule && <Rule text={screen.rule.text} />}
+
+        {screen.mistake && (!screen.check || checkOk) && (
+          <div className="tl-mistake">
+            <div className="tl-label">A common mistake</div>
+            <div className="wrongtxt"><MathText text={screen.mistake.wrong} /></div>
+            <div className="why"><MathText text={screen.mistake.note} /></div>
+          </div>
+        )}
+
+        <NoteLayer stageRef={stageRef} notes={notes} />
+        {toast && (
+          <div key={toast.id} className="tl-toast" role="status">
+            {toast.text}
+          </div>
+        )}
+      </div>
+
+      <Dock el={dockEl}>
+      <div ref={instrRef} className="tl-instrrow tl-hd" onClick={() => reread && endReread()}>
+          <span className={`tl-hd-ico ${sayVerb ? 'act' : 'look'}`} aria-hidden="true">
+            {sayVerb ? <VerbIcon key={sayVerb} verb={sayVerb} /> : screen.check ? <CircleHelp size={22} strokeWidth={2.4} /> : <Eye size={22} strokeWidth={2.4} />}
+          </span>
+          <GlossLine
+            key={say}
+            text={screen.check && picked === null && /^(Quick|Last) check\.?$/.test(say) ? 'Tap your answer' : say}
+            animate
+            hideVerb
+            highlight={reread}
+            onGloss={() => log({ gloss: (rec.current?.row.gloss ?? 0) + 1 })}
+          />
+          <HearButton text={plainInstruction(say)} onUse={() => log({ hear: (rec.current?.row.hear ?? 0) + 1 })} label="Hear the top line" />
+        </div>
+        {reread && (
+          <p className="tl-readagain" role="status">
+            <Eye size={20} strokeWidth={2.4} aria-hidden="true" />
+            Read the top line again
+          </p>
+        )}
+
+        {showCheck && screen.check && (
+          <>
+            <div className="tl-opts" role="group" aria-label="Choices">
               {choiceOrder.map((i) => {
+                if (picked !== null && picked !== i) return null
                 const c = screen.check!.choices[i]
                 const isPicked = picked === i && !!c.ok
                 const wrong = wrongSeen.has(i)
@@ -473,30 +491,27 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
                 <span className="tl-kind">A mistake shows us what to practise.</span>
               </div>
             )}
+          </>
+        )}
+        {screen.reveal && (
+          <div className="tl-opts" role="group" aria-label="Steps to press">
+            {screen.reveal.slice(0, revealed).map((r, k) => (
+              <div key={k} className="tl-chip small done">
+                <Fx text={pp(r.button)} />
+                <Check size={16} strokeWidth={3} aria-hidden="true" />
+              </div>
+            ))}
+            {revealed < screen.reveal.length && (
+              <button type="button" className="tl-chip small tl-chip-go" onClick={() => setRevealed((n) => n + 1)}>
+                <Fx text={pp(screen.reveal[revealed].button)} />
+              </button>
+            )}
           </div>
         )}
-
-        {ruleShown && screen.rule && <Rule text={screen.rule.text} />}
-
-        {screen.mistake && (!screen.check || checkOk) && (
-          <div className="tl-mistake">
-            <div className="tl-label">A common mistake</div>
-            <div className="wrongtxt"><MathText text={screen.mistake.wrong} /></div>
-            <div className="why"><MathText text={screen.mistake.note} /></div>
-          </div>
-        )}
-
-        <NoteLayer stageRef={stageRef} notes={notes} />
-        {toast && (
-          <div key={toast.id} className="tl-toast" role="status">
-            {toast.text}
-          </div>
-        )}
-      </div>
-
-      <Dock el={dockEl}>
-        {screen.check && picked !== null ? (
-          <QuickBar key={picked} ok={checkOk} onNext={ready ? onNext : undefined} />
+        {showCheck && screen.check && picked !== null && !checkOk ? (
+          <button type="button" className="tl-btn" onClick={() => setPicked(null)}>
+            Try again
+          </button>
         ) : (
           <button
             type="button"
