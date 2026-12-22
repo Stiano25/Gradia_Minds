@@ -61,7 +61,7 @@ export const LoginLearnerSetup = () => {
         backLabel="Change picture"
         onBack={() => setStep('avatar')}
         onSave={save}
-        onDone={() => navigate('/learner', { replace: true })}
+        onDone={() => navigate('/login/learner/first-card', { replace: true })}
         progress={[0.66, 1]}
         dark
       />
