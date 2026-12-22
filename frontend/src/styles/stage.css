@@ -99,6 +99,23 @@
   .gs-row { gap: 36px 32px; }
 }
 
+/* logo in the middle, the other control stays at its edge (Who's learning, parent login) */
+.gs-bar.mid { position: relative; justify-content: center; }
+.gs-bar.mid img { height: 28px; }
+.gs-form .gs-ghost { flex-wrap: wrap; }
+.gs-bar.mid .gs-parent { position: absolute; right: 0; top: 0; }
+.gs-bar.mid .gs-back { position: absolute; left: 0; top: 0; }
+
+/* Who's learning: big rounded-square avatars, as in app-concepts/i/v2-16-who.jpg */
+.gs-picker .gs-row { margin-top: 24px; }
+.gs-picker .gs-who { width: 128px; }
+.gs-picker .gs-av { width: 112px; height: 112px; border-radius: 30px; }
+.gs-picker .gs-who:not(.gs-add) .gs-av > :first-child, .gs-picker .gs-init { width: 100% !important; height: 100% !important; border-radius: 30px; }
+@media (min-width: 900px) {
+  .gs-picker .gs-who { width: 160px; }
+  .gs-picker .gs-av { width: 140px; height: 140px; }
+}
+
 /* plan ended learner screen, shared phone */
 .gs-big { width: 120px; height: 120px; border-radius: 50%; overflow: hidden; }
 .gs-ring { position: relative; width: 148px; height: 148px; display: flex; align-items: center; justify-content: center; }

@@ -338,9 +338,9 @@ export const ProfilePicker = () => {
               {profile.name.trim().charAt(0).toUpperCase()}
             </span>
           ) : (
-            <Avatar id={profile.avatar} name={profile.name} size={96} />
+            <Avatar id={profile.avatar} name={profile.name} size={112} />
           )}
-          {(profile.isLocked || showPlanLock) && (
+          {profile.isLocked && (
             <span className="gs-lock" aria-label="Locked">
               <Lock />
             </span>
@@ -437,10 +437,10 @@ export const ProfilePicker = () => {
 
   return (
     <div className="gs">
-      <main className="gs-main wide">
+      <main className="gs-main wide gs-picker">
         <>
-          <div className="gs-bar">
-            <Logo variant="mark" tone="dark" alt="Gradia Minds" />
+          <div className="gs-bar mid">
+            <Logo variant="horizontal" tone="dark" alt="Gradia Minds" />
             {parentProfile && !adminProfile && (
               <button
                 type="button"
@@ -456,7 +456,7 @@ export const ProfilePicker = () => {
 
           <div className="gs-body top">
             <h1 className="gs-h">{noLearners ? 'Welcome! Add your first learner.' : "Who's learning?"}</h1>
-            <p className="gs-p">{noLearners ? 'Add a child to get started.' : 'Choose your face.'}</p>
+            {noLearners && <p className="gs-p">Add a child to get started.</p>}
 
             {learnersLocked && (
               <p className="gs-yline" role="status">
