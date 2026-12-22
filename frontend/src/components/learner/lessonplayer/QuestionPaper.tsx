@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react'
 import { prettyPowers as pp } from '@/pages/learner/player/prettyPowers'
 import { partLetters } from '@/pages/learner/player/prettyOps'
+import { isShortSum, splitQuestion } from '@/pages/learner/player/splitQuestion'
 import { GlossLine, HearButton, plainInstruction } from './ReadAid'
 import { splitDigits } from './handwritten'
 import './player.css'
@@ -12,28 +13,34 @@ interface Props {
   instruction?: string
   /** Plain tag text, used when there is no instruction line (for example "Question 2 of 5"). */
   tagText?: string
+  /** Small muted label at the top of the card (for example "We do · 2 of 3"). */
+  meta?: string
   prompt: string
 }
 
 /** The question on a clear white paper panel: small tagged instruction, then a large Encode Sans prompt with Lexend numbers. */
-export function QuestionPaper({ icon: Icon, instruction, tagText, prompt }: Props) {
-  const shown = partLetters(pp(prompt))
+export function QuestionPaper({ icon: Icon, instruction, tagText, meta, prompt }: Props) {
+  // We do / You do (they pass an instruction): the question shows once, big, with only what is left of the line under it.
+  const split = instruction !== undefined ? splitQuestion(prompt, instruction) : null
+  const shown = partLetters(pp(split?.big ?? prompt))
   return (
-    <div className="tl-paper">
+    <div className="tl-paper tl-qcard">
+      {meta && <p className="tl-meta">{meta}</p>}
       <div className="tl-tag">
         <span className="tl-tag-ico">
           <Icon size={17} strokeWidth={2.4} aria-hidden />
         </span>
         {instruction !== undefined ? (
           <>
-            <GlossLine text={instruction} />
+            {split?.under ? <GlossLine text={split.under} /> : null}
             <HearButton text={plainInstruction(instruction)} label="Hear the top line" />
           </>
         ) : (
           <p className="tl-tag-text">{tagText}</p>
         )}
       </div>
-      <p className={`tl-prompt ${shown.length > 80 ? 'long' : ''}`}>{splitDigits(shown, 'tl-pn')}</p>
+      {split?.lead ? <p className="tl-lead">{split.lead}</p> : null}
+      <p className={`tl-prompt ${shown.length > 140 ? 'long' : ''}${split && isShortSum(shown) ? ' sum' : ''}`}>{splitDigits(shown, 'tl-pn')}</p>
     </div>
   )
 }

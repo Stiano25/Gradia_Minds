@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { LearnerPage } from '@/components/layout/LearnerPage'
 import { QuestNextCard } from '@/components/learner/QuestNextCard'
 import { toHomeLesson, type HomeFlags, type HomeView, type NextNodeTask, type NextTaskResponse } from '@/components/learner/home/homeData'
-import { groupCards, countEarned, type CardInfo } from '@/components/learner/cards/cardData'
+import { groupCards, countEarned, isLearnedLesson, type CardInfo } from '@/components/learner/cards/cardData'
 import { useCatalogStore } from '@/components/learner/cards/catalogStore'
 import { useAuthStore } from '@/store/useAuthStore'
 import { api, type LearnerNodeCatalog } from '@/lib/api'
@@ -49,7 +49,7 @@ export const LearnerDashboard = () => {
       if (nodeGrade) {
         catalog = extra.value as LearnerNodeCatalog
         const list = catalog.lessons ?? []
-        flags = { finished: list.some((l) => l.mastered), started: list.some((l) => l.mastered || l.inProgress || l.started) }
+        flags = { finished: list.some(isLearnedLesson), started: list.some((l) => l.mastered || l.inProgress || l.started) }
       } else {
         const report = extra.value as Awaited<ReturnType<typeof api.learner.getProgressReport>>
         const sum = report.summary

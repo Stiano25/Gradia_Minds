@@ -4,7 +4,9 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { createPortal } from 'react-dom'
 import { CircleAlert, CircleHelp, ListOrdered, Pencil, PenLine, Play, Star, X } from 'lucide-react'
 import { RoundMomentStage } from '@/components/learner/celebrations/RoundMoments'
-import type { StepBackInfo } from '@/components/learner/celebrations/RoundMoments'
+import type { RoundCardMeta, RoundItem, StepBackInfo } from '@/components/learner/celebrations/RoundMoments'
+import { questionName } from '@/components/learner/celebrations/questionName'
+import type { RoundLogEntry } from '@/pages/learner/player/useLessonPlayer'
 import { AnswerInput } from './AnswerInput'
 import { CloseSheet, CorrectSheet, SheetNext, answerStatus } from './FeedbackSheet'
 import { QuestionPaper } from './QuestionPaper'
@@ -28,6 +30,7 @@ import { isHelping, setHelping, startSession } from '@/pages/learner/player/read
 import type { PlayerIndexEntry, PlayerNode, PlayerStep } from '@/pages/learner/player/types'
 import { peekResume } from '@/pages/learner/player/resumeStore'
 import { startAnswerQueue } from '@/pages/learner/player/answerQueue'
+import { useLearnedMoment } from '@/pages/learner/player/useLearnedMoment'
 import { startCheckinQueue } from '@/pages/learner/player/checkinQueue'
 import { LeaveSheet, PlayerStrip, useAnswerSaving, usePlayerStrip } from '@/components/learner/states/States'
 import { useAuthStore } from '@/store/useAuthStore'
@@ -176,7 +179,7 @@ function FixWalk({ fix }: { fix: Fix }) {
     endRef.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' })
   }, [fix.idx])
   return (
-    <div className="mt-2">
+    <div className="mt-2 tl-fixwalk">
       <GlossLine text="Let's fix it step by step" />
       <ol className="mt-3 space-y-3">
         {fix.steps.slice(0, shown).map((st, i) => {
@@ -184,7 +187,7 @@ function FixWalk({ fix }: { fix: Fix }) {
           return (
             <li
               key={st.id}
-              className={`rounded-md p-3 ${slip ? 'tl-onyellow border-2 border-[#14111F] bg-[#FFF4CF]' : 'border border-[#E2E0EC] bg-white'}`}
+              className={`tl-fixstep ${slip ? 'slip' : ''}`}
             >
               <div className="flex flex-wrap items-center gap-2">
                 <span className="tl-step-pill">
@@ -225,9 +228,9 @@ function FixWalk({ fix }: { fix: Fix }) {
         })}
       </ol>
       {done && (
-        <div role="status" className="mt-4 border-t-4 border-[#14111F] bg-[#E7F9EE] p-4 text-center">
+        <div role="status" className="tl-fixans mt-4 text-center">
           <p className="tl-label">The answer</p>
-          <p className="tl-big mt-1 font-accent text-4xl font-extrabold text-[#14111F]"><MathText text={fix.answer} /></p>
+          <p className="tl-big mt-1"><MathText text={fix.answer} /></p>
         </div>
       )}
       <div ref={endRef} style={{ scrollMarginBottom: 'calc(var(--dock-h, 0px) + 12px)' }} />
@@ -277,6 +280,9 @@ export function SummaryView({
   round = 1,
   visitRound = 1,
   asked = [],
+  gate,
+  log,
+  card,
 }: {
   score: number
   total: number
@@ -296,18 +302,23 @@ export function SummaryView({
   visitRound?: number
   /** The prompts asked this round, in order. */
   asked?: string[]
+  /** Wraps the exit actions so the Learned moment can come first. */
+  gate?: (run: () => void) => () => void
+  log?: RoundLogEntry[]
+  card?: RoundCardMeta
 }) {
   const navigate = useNavigate()
-  const data = roundMomentData({ score, total, steps, missCounts, failedSteps, marks, lessonTitle, round, visitRound, asked })
+  const g = gate ?? ((run: () => void) => run)
+  const data = roundMomentData({ score, total, steps, missCounts, failedSteps, marks, lessonTitle, round, visitRound, asked, log, card })
   return (
     <RoundMomentStage
       data={data}
       askCheckin={askCheckin}
       onRate={onRate}
-      onStartNext={onAnother}
+      onStartNext={g(onAnother)}
       // The lesson opens at its start again when the page is reloaded after a finished round.
-      onShowMe={() => window.location.reload()}
-      onBack={() => navigate(learnTabPath())}
+      onShowMe={g(() => window.location.reload())}
+      onBack={g(() => navigate(learnTabPath()))}
     />
   )
 }
@@ -324,6 +335,8 @@ export function roundMomentData({
   round,
   visitRound,
   asked,
+  log,
+  card,
 }: {
   score: number
   total: number
@@ -335,11 +348,14 @@ export function roundMomentData({
   round: number
   visitRound: number
   asked: string[]
+  log?: RoundLogEntry[]
+  card?: RoundCardMeta
 }) {
   const wrong = Math.max(0, total - score)
   const m: ('right' | 'wrong' | 'close')[] = marks && marks.length === total ? marks : [...Array(Math.min(score, total)).fill('right'), ...Array(wrong).fill('wrong')]
   const short = (t: string) => {
-    const line = pp((t.split('\n')[0] ?? '').trim())
+    // The typing instruction is not part of the question's short name.
+    const line = pp((t.split('\n')[0] ?? '').replace(/\s*Type (the|your)\b.*$/i, '').trim().replace(/\.$/, ''))
     return line.length > 38 ? `${line.slice(0, 36).replace(/\s+\S*$/, '')}…` : line
   }
   const questions = asked.length === m.length ? asked.map(short) : []
@@ -354,11 +370,17 @@ export function roundMomentData({
     }
   })
   if (focus < 0) focus = failedSteps.map((id) => steps.findIndex((x) => x.id === id)).find((i) => i >= 0) ?? -1
-  return { lessonTitle, round, visitRound, score, total, marks: m, questions, steps: rows, focusStepNo: focus >= 0 ? focus + 1 : null }
+  const items: RoundItem[] = (log?.length === m.length ? log : []).map((e) => {
+    const stepNo = steps.findIndex((x) => x.id === e.stepId) + 1
+    const name = questionName(e.prompt)
+    return { name: name ? pp(name) : null, answer: pp(e.answer), wrong: e.wrong ? pp(e.wrong) : null, did: e.did, stepNo: stepNo || null, band: e.band, part: e.part ? 'abcde'[e.part - 1] : null }
+  })
+  return { lessonTitle, round, visitRound, score, total, marks: m, questions, items, card, steps: rows, focusStepNo: focus >= 0 ? focus + 1 : null }
 }
 
 export function LessonPlayer({ node, index, loadMs = null }: Props) {
   const p = useLessonPlayer(node, index)
+  const lm = useLearnedMoment({ nodeId: node.nodeId, title: pp(node.title), steps: node.steps.map((x) => pp(x.label)), roundDone: p.phase === 'summary' })
   const topRef = useRef<HTMLDivElement>(null)
   // Reading-first pilot: lessons with lure screens show the helper note and log per screen (browser only).
   const pilot = !!node.iDoScreens?.some((sc) => sc.lure || sc.twinOf)
@@ -496,95 +518,87 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
     <SignedMath.Provider value={signedMath}>
     <div
       ref={rootRef}
-      className="tl-root fixed inset-0 z-[110] overflow-y-auto bg-white"
-      style={intro ? undefined : { boxShadow: 'inset 0 6px 0 #05BE55' }}
+      className="tl-root tl-dark fixed inset-0 z-[110] overflow-y-auto"
     >
-    <div ref={topRef} className={`mx-auto flex min-h-full w-full flex-col font-sans text-[#14111F] ${intro ? '' : 'max-w-xl px-4 pt-5 md:min-h-0 md:pb-10'}`}>
+    <div ref={topRef} className={`tl-col mx-auto flex min-h-full w-full flex-col font-sans ${p.phase === 'summary' ? 'max-w-xl px-4 pt-3 md:pb-10' : 'max-w-[480px]'}`}>
     {strip && <PlayerStrip kind={strip} flush={intro} />}
-    <div className={`flex-1 ${intro ? 'flex flex-col' : 'pb-3'}`}>
-      {!intro && (
-        <>
-          <div className="flex items-center justify-between gap-3">
-            <button type="button" className="tl-exit" aria-label="Exit lesson" title="Exit" onClick={() => setLeaving(true)}>
-              <X size={30} strokeWidth={3.6} aria-hidden="true" />
-            </button>
-          </div>
-          {routeLine}
-        </>
-      )}
+    <div className="tl-main flex flex-1 flex-col">
+      <header className="tl-hdr">
+        {intro ? (
+          <Link to={learnTabPath()} className="tl-exit" aria-label="Exit lesson" title="Exit">
+            <X size={22} strokeWidth={2.6} aria-hidden="true" />
+          </Link>
+        ) : (
+          <button type="button" className="tl-exit" aria-label="Exit lesson" title="Exit" onClick={() => setLeaving(true)}>
+            <X size={22} strokeWidth={2.6} aria-hidden="true" />
+          </button>
+        )}
+        {!intro && (
+          <p className="tl-hdr-title">
+            {powerParts(pp(node.title)).map((q, i) => (q.sup ? <sup key={i}>{q.text}</sup> : <span key={i}>{splitDigits(q.text, 'tl-pn')}</span>))}
+          </p>
+        )}
+        <span className="tl-hdr-sp" aria-hidden="true" />
+      </header>
+      {!intro && routeLine}
 
       {showSteps && (
-        <div className="tl-stepswrap mb-4">
+        <div className="tl-stepswrap">
           <StepBoxes steps={node.steps} active={p.activeStep} failed={failedSteps} />
         </div>
       )}
 
       {intro && (
         <section className="tl-intro">
-          <header className="tl-band">
-            <span className="tl-sheet-bg tl-band-bg" aria-hidden="true">
-              <span className="tl-sheet-glow" />
-              <span className="tl-sheet-grain" />
-            </span>
-            <div className="tl-band-in">
-              <Link to={learnTabPath()} className="tl-exit on-band" aria-label="Exit lesson" title="Exit">
-                <X size={30} strokeWidth={3.6} aria-hidden="true" />
-              </Link>
-              <div className="tl-band-text">
-                <FitTitle text={pp(node.title)} />
+          {routeLine}
+          <div className="tl-open">
+            <FitTitle text={pp(node.title)} />
+            <h2 className="tl-open-h">In this lesson</h2>
+            {startedElsewhere && (
+              <p className="mb-3 text-sm font-semibold" role="note">
+                You started this on another phone. Start this lesson.
+              </p>
+            )}
+            <ol className="tl-path" aria-label="Steps">
+              {node.steps.map((st, i) => (
+                <li key={st.id} aria-label={`Step ${i + 1}: ${pp(st.label)}`}>
+                  <span className={`tl-pc c${i % 3}`} aria-hidden="true">{i + 1}</span>
+                  <span className="tl-path-t">
+                    <MathText text={st.label.replace(/[.\s]+$/, '')} />
+                  </span>
+                </li>
+              ))}
+            </ol>
+            {pilot && (
+              <div className="tl-helper">
+                <b>For a parent or helper</b>
+                <p>Before your child answers, ask what the top line wants them to do.</p>
+                <p>Wait, and do not give the answer.</p>
+                <label className="tl-switch">
+                  <input
+                    type="checkbox"
+                    checked={helping}
+                    onChange={(e) => {
+                      setHelping(e.target.checked)
+                      setHelpingState(e.target.checked)
+                    }}
+                  />
+                  I'm helping today
+                </label>
               </div>
-            </div>
-          </header>
-          <div className="tl-open-wrap">
-            <div className="tl-open">
-              {routeLine}
-              <h2 className="tl-open-h">In this lesson</h2>
-              {startedElsewhere && (
-                <p className="mb-3 text-sm font-semibold" role="note">
-                  You started this on another phone. Start this lesson.
-                </p>
-              )}
-              <ol className="tl-path" aria-label="Steps">
-                {node.steps.map((st, i) => (
-                  <li key={st.id} aria-label={`Step ${i + 1}: ${pp(st.label)}`}>
-                    <span className={`tl-pc c${i % 3}`} aria-hidden="true">{i + 1}</span>
-                    <span className="tl-path-t">
-                      <MathText text={st.label.replace(/[.\s]+$/, '')} />
-                    </span>
-                  </li>
-                ))}
-              </ol>
-              {pilot && (
-                <div className="tl-helper">
-                  <b>For a parent or helper</b>
-                  <p>Before your child answers, ask what the top line wants them to do.</p>
-                  <p>Wait, and do not give the answer.</p>
-                  <label className="tl-switch">
-                    <input
-                      type="checkbox"
-                      checked={helping}
-                      onChange={(e) => {
-                        setHelping(e.target.checked)
-                        setHelpingState(e.target.checked)
-                      }}
-                    />
-                    I'm helping today
-                  </label>
-                </div>
-              )}
-              <div className="tl-open-actions">
-                <button type="button" className="tl-start" onClick={p.begin}>
-                  <Play size={22} strokeWidth={2.6} fill="currentColor" aria-hidden="true" />
-                  Start
-                </button>
-                {p.checked && (
-                  <button type="button" className={secondary} onClick={p.skipToRounds}>
-                    Skip to practice
-                  </button>
-                )}
-              </div>
-            </div>
+            )}
           </div>
+          <Dock el={dockEl}>
+            <button type="button" className="tl-start" onClick={p.begin}>
+              <Play size={22} strokeWidth={2.6} fill="currentColor" aria-hidden="true" />
+              Start
+            </button>
+            {p.checked && (
+              <button type="button" className={secondary} onClick={p.skipToRounds}>
+                Skip to practice
+              </button>
+            )}
+          </Dock>
         </section>
       )}
 
@@ -602,7 +616,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
       )}
 
       {p.phase === 'hardestLine' && (
-        <section>
+        <section className="tl-sec-plain">
           <h2 className="font-heading text-2xl font-bold leading-snug">Tap the step that was hardest to follow.</h2>
           <ol className="mt-4 space-y-3">
             {node.steps.map((st, i) => (
@@ -633,6 +647,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
         <section>
           <QuestionPaper
             icon={PenLine}
+            meta="You do"
             instruction={node.youDoCheck.instruction ?? 'Work it out and type your answer.'}
             prompt={node.youDoCheck.prompt}
           />
@@ -668,7 +683,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
       )}
 
       {p.phase === 'youDo' && p.confidencePending && (
-        <section>
+        <section className="tl-sec-plain">
           <h2 className="font-heading text-2xl font-bold leading-snug">How sure are you?</h2>
           <div className="mt-4 flex flex-col gap-3">
             {([['Not sure', 1], ['Quite sure', 2], ['Very sure', 3]] as const).map(([text, n]) => (
@@ -686,7 +701,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
       )}
 
       {p.phase === 'confirm' && (
-        <section>
+        <section className="tl-sec-plain">
           <h2 className="font-heading text-2xl font-bold leading-snug">
             {p.confirmVia === 'weDo' ? 'Good work. Now try some on your own.' : 'Correct. Straight to the rounds.'}
           </h2>
@@ -697,9 +712,11 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
               </button>
             </Dock>
           ) : (
-            <CorrectSheet why={p.confirmWhy} flag={p.confirmUnit ?? undefined}>
-              <SheetNext label="Continue" onClick={p.continueFromConfirm} />
-            </CorrectSheet>
+            <Dock el={dockEl}>
+              <CorrectSheet why={p.confirmWhy} flag={p.confirmUnit ?? undefined}>
+                <SheetNext label="Continue" onClick={p.continueFromConfirm} />
+              </CorrectSheet>
+            </Dock>
           )}
         </section>
       )}
@@ -708,6 +725,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
         <section>
           <QuestionPaper
             icon={PenLine}
+            meta={`${p.phase === 'practice' ? 'Practise' : 'We do'} · ${(p.phase === 'practice' ? p.practiceIdx : p.weIdx) + 1} of ${weTotal}`}
             instruction={('instruction' in weItem && weItem.instruction) || 'Work it out. Type your answer.'}
             prompt={weItem.prompt}
           />
@@ -816,7 +834,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
       )}
 
       {p.phase === 'stepDown' && (
-        <section className="border-t-4 border-[#14111F] bg-[#FFF4CF] p-4">
+        <section className="tl-sec-plain border-t-4 border-[#14111F] bg-[#FFF4CF] p-4">
           <h2 className="font-heading text-2xl font-bold leading-snug">{earlierOpen ? 'Let us go back a step' : 'Let us keep practising this one'}</h2>
           {earlierOpen && (
             <p className="mt-2">
@@ -860,13 +878,15 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
             round: p.roundCount,
             visitRound: p.visitRoundCount,
             asked: p.round.asked,
+            log: p.round.log,
+            card: lm.card,
           })}
           stepBack={stepBackInfo}
           askCheckin={p.visitRoundCount === 1 && !p.roundCheckinAsked}
           onRate={p.submitRoundCheckin}
-          onStartNext={p.another}
-          onShowMe={() => window.location.reload()}
-          onBack={() => navigateOut(learnTabPath())}
+          onStartNext={lm.gate(p.another)}
+          onShowMe={lm.gate(() => window.location.reload())}
+          onBack={lm.gate(() => navigateOut(learnTabPath()))}
         />
       )}
 
@@ -882,16 +902,19 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
           askCheckin={p.visitRoundCount === 1 && !p.roundCheckinAsked}
           onRate={p.submitRoundCheckin}
           onAnother={p.another}
+          gate={lm.gate}
           lessonTitle={pp(node.title)}
           round={p.roundCount}
           visitRound={p.visitRoundCount}
           asked={p.round?.asked ?? []}
+          log={p.round?.log}
+          card={lm.card}
         />
       )}
     </div>
     <div
       ref={setDockEl}
-      className={`sticky bottom-0 -mx-4 flex flex-col gap-2 px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+12px)] empty:hidden md:static md:mx-0 md:border-0 md:bg-transparent md:p-0 ${p.phase === 'iDo' && node.iDoScreens ? 'tl-dockbar bg-white md:mt-5' : 'tl-dockbar solid md:mt-2 bg-white'}`}
+      className="tl-dockbar tl-sheet5 empty:hidden"
     />
     </div>
     </div>
@@ -903,6 +926,7 @@ export function LessonPlayer({ node, index, loadMs = null }: Props) {
         onLeave={() => navigateOut(learnTabPath())}
       />
     )}
+      {lm.stage}
     </SignedMath.Provider>,
     document.body,
   )

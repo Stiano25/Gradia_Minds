@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { CornerDownLeft, Pencil } from 'lucide-react'
+import { ArrowRight, CornerDownLeft } from 'lucide-react'
 import { StatusIcon } from './FeedbackSheet'
 import type { AnswerStatus } from './FeedbackSheet'
 import { Keypad } from './Keypad'
@@ -97,9 +97,11 @@ export function AnswerInput({ value, onChange, onSubmit, keys, form, disabled, s
   // Some answers are cleared from the input once marked; keep showing them over the empty box.
   const pretty = status !== 'close' && shownDiffers(value)
   const kept = !value && (status === 'wrong' || status === 'close') ? wrote ?? '' : ''
+  const hideKeysNow = collapse || status === 'close'
   return (
     <div>
-      <div className="flex items-center gap-3">
+      <Dock el={dockEl}>
+      <div className="tl-ansrow flex items-center gap-3">
         {money && <span className="tl-ksh">KSh</span>}
         <div className={`tl-ansbox ${status ? `sc sc-${status}` : ''}${saving && !status ? ' st-saving' : ''}`}>
           <input
@@ -162,15 +164,14 @@ export function AnswerInput({ value, onChange, onSubmit, keys, form, disabled, s
         </div>
       )}
       {feedback}
-      <Dock el={dockEl}>
         {collapse && onRetry && !disabled && (
-          <button type="button" onClick={onRetry} className="tl-enter green md:hidden">
-            <Pencil size={20} strokeWidth={2.6} aria-hidden="true" />
+          <button type="button" onClick={onRetry} className="tl-enter green">
             Try again
+            <ArrowRight size={22} strokeWidth={3} aria-hidden="true" />
           </button>
         )}
         {!hideKeys && (
-          <div className={collapse ? 'hidden md:block' : ''}>
+          <div className={hideKeysNow ? 'hidden' : ''}>
             <Keypad keys={keys} value={value} onChange={onChange} disabled={disabled} prompt={prompt} needs={needs} />
             <button type="button" disabled={disabled || !value.trim()} onClick={onSubmit} className="tl-enter">
               {submitLabel}

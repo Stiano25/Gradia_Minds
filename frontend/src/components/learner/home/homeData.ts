@@ -1,7 +1,7 @@
 import type { LearnerNodeCatalog } from '@/lib/api'
 import { peekResume } from '@/pages/learner/player/resumeStore'
 import { parseGradeNumber } from '@/lib/complexityBands'
-import { stateOfLesson, cleanTitle, type CardInfo } from '@/components/learner/cards/cardData'
+import { stateOfLesson, isLearnedLesson, cleanTitle, type CardInfo } from '@/components/learner/cards/cardData'
 import type { CardState } from '@/components/learner/cards/FamilyArt'
 
 export type NextTaskPayload = {
@@ -90,6 +90,8 @@ export interface HomeLesson {
   /** The lesson player id, when a saved place can be cleared with "Start again". */
   restartId: string | null
   route: RouteStop[]
+  /** Wide screens: what comes after this lesson, nearest first (up to 3). */
+  ahead?: RouteStop[]
 }
 
 export type HomeView =
@@ -198,8 +200,8 @@ export function toHomeLesson(
         break
       default: {
         const before = idx > 0 ? list.slice(Math.max(0, idx - 2), idx) : []
-        if (before.length === 2 && before.every((l) => l.mastered)) note = 'You learned the two lessons before it'
-        else if (before.length >= 1 && before[before.length - 1].mastered) note = 'You learned the lesson before it'
+        if (before.length === 2 && before.every(isLearnedLesson)) note = 'You learned the two lessons before it'
+        else if (before.length >= 1 && isLearnedLesson(before[before.length - 1])) note = 'You learned the lesson before it'
         else note = family ? `Next in ${family}` : 'Your next lesson'
       }
     }
@@ -214,10 +216,14 @@ export function toHomeLesson(
       const stuck = list.find((l) => cleanTitle(l.title) === cleanTitle(data.stuckTitle ?? ''))
       route.push(stuck ? stopOf(stuck, 0.7) : { key: 'stuck', title: cleanTitle(data.stuckTitle), familyId: null, state: 'ink', opacity: 0.7, current: false })
     } else if (idx >= 0) {
-      const prev = idx > 0 && list[idx - 1] ? [stopOf(list[idx - 1], 0.75)] : []
-      const next = (idx === 0 ? [1, 2] : [idx + 1]).map((i, n) => (list[i] ? stopOf(list[i], n === 0 ? 0.65 : 0.45) : null)).filter(Boolean) as RouteStop[]
+      // First visit: the strip starts at this lesson (h1).
+      const prev = !first && idx > 0 && list[idx - 1] ? [stopOf(list[idx - 1], 0.75)] : []
+      const next = (first || idx === 0 ? [idx + 1, idx + 2] : [idx + 1]).map((i, n) => (list[i] ? stopOf(list[i], n === 0 ? 0.65 : 0.45) : null)).filter(Boolean) as RouteStop[]
       route = [...prev, cur, ...next].slice(0, 3)
     }
+
+    const ahead: RouteStop[] =
+      status === 'fix_gap' && data.stuckTitle ? route.slice(1) : idx >= 0 ? list.slice(idx + 1, idx + 4).map((l) => stopOf(l, 1)) : []
 
     return {
       status,
@@ -232,6 +238,7 @@ export function toHomeLesson(
       button: status === 'first' ? 'Start my first lesson' : status === 'continue' ? 'Carry on' : 'Start lesson',
       restartId: status === 'continue' ? data.nodeId : null,
       route,
+      ahead,
     }
   }
 
@@ -264,6 +271,7 @@ export function toHomeLesson(
     button: status === 'first' ? 'Start my first lesson' : status === 'continue' ? 'Carry on' : 'Start lesson',
     restartId: null,
     route: [{ key: task.lessonId, title: task.title, familyId: null, state, opacity: 1, current: true }],
+    ahead: [],
   }
 }
 

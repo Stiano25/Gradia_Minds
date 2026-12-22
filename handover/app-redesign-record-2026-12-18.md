@@ -344,3 +344,11 @@ These are already in the project instructions as rules 38 to 51:
 - Checks fixed: paper-card marks below 3:1 (darker green/yellow on paper only), arrows missing their targets, long names and 6 children at 320px, Month/Term strips overflowing, the button label wrapping ("Pick a time together").
 - Files: app-concepts/parent-directions/ (SCORECARDS.md, shots/, src/, direction-A/B/C.png). Review page updated in place: https://claude.ai/artifact/Rdfn9TvGZ451YfgFJxXZQP (version 1797723055-db1f).
 - Lesson: a fixed bottom button plus calm content leaves a dead band; each direction needs its own reason to fill it, and the "same skeleton" check has to look at the whole screen, not only the focus component.
+
+## Lesson player, decks, Learned (built 21 Dec, checked 22 Dec)
+- Lessons list is deck cards (C); a lesson with unmet prerequisites opens the A2 sheet (Stiano, 21 Dec).
+- Learned (2A) and Deck complete (3A) fire in the Grade 7 to 9 node player; the sunburst win, level-up and badge screens are removed.
+- "Try again" repeats the same question, then the worked fix. A miss is yellow, never red.
+- No Cards tab; earned cards live on their decks.
+- The concept's per-lesson drawings and one-line card descriptions are not in the app; the family art is used instead.
+- Still differs from the approved frames: after "Add to my deck" the deck's top card drops into place; the full card does not fly in and the deck sheet does not open.

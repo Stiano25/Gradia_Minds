@@ -1,12 +1,15 @@
-import { useEffect, useMemo, useState, type CSSProperties } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { api, type FamilyCertificate, type LearnerLessonCatalog, type LearnerLessonChoice, type LearnerNodeCatalog, type LearnerNodeChoice } from '@/lib/api'
 import { useAuthStore } from '@/store/useAuthStore'
 import { parseGradeNumber } from '@/lib/complexityBands'
-import { ArrowRight, Check, ChevronLeft, ChevronRight, CircleAlert, Download, Play } from 'lucide-react'
-import { Cta, Pulse, SlowNote, StateEmpty, StateError } from '@/components/learner/catalog/PageStates'
+import { ArrowRight, CircleAlert, Download } from 'lucide-react'
+import { Pulse, SlowNote, StateEmpty, StateError } from '@/components/learner/catalog/PageStates'
 import { Sheet } from '@/components/learner/catalog/Sheet'
+import { FamilyArt, tintFor, type CardState } from '@/components/learner/cards/FamilyArt'
+import { CardLanding } from '@/components/learner/celebrations/CardLanding'
 import '@/styles/learner-pages.css'
+import '@/styles/lesson-decks.css'
 
 const escapeXml = (value: string) =>
   value.replace(/[&<>"']/g, (character) => ({
@@ -51,6 +54,8 @@ type CatalogLesson = {
   isRecommended: boolean
   inProgress: boolean
   mastered: boolean
+  /** Learned or higher: the card is in the deck. "mastered" is only the top level. */
+  learned: boolean
   prerequisites: { id: string; title: string }[]
 }
 
@@ -76,6 +81,7 @@ const fromLegacyLessons = (lessons: LearnerLessonChoice[]): CatalogLesson[] =>
     isRecommended: lesson.isRecommended,
     inProgress: lesson.inProgress,
     mastered: lesson.mastered,
+    learned: lesson.mastered,
     prerequisites: lesson.prerequisites
       .filter((prerequisite) => !prerequisite.completed)
       .map((prerequisite) => ({ id: prerequisite.lessonId, title: prerequisite.title })),
@@ -91,12 +97,40 @@ const fromNodeLessons = (lessons: LearnerNodeChoice[]): CatalogLesson[] =>
     isRecommended: lesson.isRecommended,
     inProgress: lesson.inProgress,
     mastered: lesson.mastered,
+    learned: lesson.mastered || (!!lesson.started && !lesson.inProgress),
     prerequisites: lesson.prerequisites.map((prerequisite) => ({ id: prerequisite.nodeId, title: prerequisite.title })),
   }))
+
+const nextLesson = (lessons: CatalogLesson[]) =>
+  lessons.find((lesson) => lesson.inProgress && !lesson.learned)
+  || lessons.find((lesson) => lesson.isRecommended && !lesson.learned)
+  || lessons.find((lesson) => !lesson.learned)
+  || lessons[0]
+
+/** Keeps the just-learned row in view when the deck has more rows than fit. */
+const showRow = (row: HTMLLIElement | null) => row?.scrollIntoView({ block: 'nearest' })
+
+/** The family drawing on a pale card face. */
+const Thumb = ({ familyId, state }: { familyId: string; state: CardState }) => (
+  <span className={`ld-art ld-${state} ld-tint-${tintFor(familyId)}`}>
+    <FamilyArt familyId={familyId} state={state} />
+  </span>
+)
+
+const MainButton = ({ children, onClick, disabled }: { children: string; onClick: () => void; disabled?: boolean }) => (
+  <button type="button" className="ld-main" onClick={onClick} disabled={disabled}>
+    <span>{children}</span>
+    <span className="ar"><ArrowRight strokeWidth={2.6} aria-hidden /></span>
+  </button>
+)
 
 export const LessonCatalog = () => {
   const user = useAuthStore((state) => state.user)
   const navigate = useNavigate()
+  const location = useLocation()
+  // sent by the lesson player after "Add to my deck": the card lands on its deck
+  const [landed] = useState(() => location.state as { justLearned?: string; deckComplete?: boolean } | null)
+  const landRef = useRef<HTMLSpanElement | null>(null)
   const gradeNumber = parseGradeNumber(user?.grade)
   const isGrade7to9 = Number.isFinite(gradeNumber) && gradeNumber >= 7 && gradeNumber <= 9
   const [catalog, setCatalog] = useState<LearnerLessonCatalog | LearnerNodeCatalog | null>(null)
@@ -107,6 +141,8 @@ export const LessonCatalog = () => {
   const [busyCertificate, setBusyCertificate] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
   const [pendingLesson, setPendingLesson] = useState<CatalogLesson | null>(null)
+  const [openKey, setOpenKey] = useState<string | null>(null)
+  const [pickedId, setPickedId] = useState<string | null>(null)
   const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
@@ -139,22 +175,66 @@ export const LessonCatalog = () => {
   const nextGrade = currentGradeIndex >= 0 && currentGradeIndex < grades.length - 1
     ? grades[currentGradeIndex + 1]
     : null
-  const lessons = useMemo<CatalogLesson[]>(
+  const otherGrade = nextGrade || earlierGrade
+  const allLessons = useMemo<CatalogLesson[]>(
     () => {
       if (!catalog) return []
-      const all = isGrade7to9
+      return isGrade7to9
         ? fromNodeLessons((catalog as LearnerNodeCatalog).lessons)
         : fromLegacyLessons((catalog as LearnerLessonCatalog).lessons)
-      return all.filter((lesson) => lesson.grade === grade)
     },
-    [catalog, grade, isGrade7to9],
+    [catalog, isGrade7to9],
   )
+  const lessons = useMemo(() => allLessons.filter((lesson) => lesson.grade === grade), [allLessons, grade])
   const groups = useMemo(() => familyGroups(lessons), [lessons])
-  const gradeSummary = isGrade7to9
-    ? 'Only Grades 7 to 9 are available for now.'
-    : grades.length
-      ? `Published lessons currently cover ${grades.length > 1 ? `Grades ${grades.join(', ')}` : `Grade ${grades[0]}`}.`
-      : 'No grades have published lessons yet.'
+  const highlightKey = useMemo(() => {
+    const pick = (test: (lesson: CatalogLesson) => boolean) => groups.find((group) => group.lessons.some(test))?.key
+    return pick((lesson) => lesson.inProgress && !lesson.learned)
+      || pick((lesson) => lesson.isRecommended && !lesson.learned)
+      || pick((lesson) => !lesson.learned)
+      || null
+  }, [groups])
+  const landKey = landed?.justLearned
+    ? groups.find((group) => group.lessons.some((lesson) => lesson.id === String(landed.justLearned)))?.key
+    : null
+  const openGroup = openKey ? groups.find((group) => group.key === openKey) || null : null
+
+  useEffect(() => {
+    if (location.state) navigate(location.pathname, { replace: true, state: null })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  // The landed card may belong to another grade than the learner's own ("Do that first").
+  useEffect(() => {
+    const grade = allLessons.find((lesson) => lesson.id === String(landed?.justLearned))?.grade
+    if (grade) setSelectedGrade(grade)
+  }, [allLessons, landed])
+
+  // The card flies to its deck, then the deck opens on the new row. Reduced motion: the deck just opens.
+  const [flight, setFlight] = useState<{ lesson: CatalogLesson; to: DOMRect } | null>(null)
+  const [freshId, setFreshId] = useState<string | null>(null)
+  const landedOnce = useRef(false)
+  const openLanded = useCallback(() => {
+    const id = String(landed?.justLearned)
+    const family = groups.find((group) => group.key === landKey)?.lessons || []
+    const at = family.findIndex((lesson) => lesson.id === id)
+    const next = family.slice(at + 1).find((lesson) => !lesson.learned) || family.find((lesson) => !lesson.learned)
+    setFlight(null)
+    setFreshId(id)
+    setPickedId(next?.id || id)
+    setOpenKey(landKey || null)
+  }, [groups, landKey, landed])
+  useEffect(() => {
+    if (!landKey || !landRef.current || landedOnce.current) return
+    landedOnce.current = true
+    landRef.current.scrollIntoView({ block: 'center', behavior: 'auto' })
+    const lesson = lessons.find((item) => item.id === String(landed?.justLearned))
+    if (!lesson || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) openLanded()
+    else setFlight({ lesson, to: landRef.current.getBoundingClientRect() })
+  }, [landKey, lessons, landed, openLanded])
+  const closeDeck = () => {
+    setOpenKey(null)
+    setFreshId(null)
+  }
 
   const openLesson = async (lesson: CatalogLesson, decision: 'open' | 'start_anyway' | 'do_first', destinationId?: string) => {
     try {
@@ -176,6 +256,7 @@ export const LessonCatalog = () => {
         })
       }
       setPendingLesson(null)
+      setOpenKey(null)
       const target = destinationId || lesson.id
       navigate(isGrade7to9 ? `/learner/player/${encodeURIComponent(target)}` : `/learner/lessons/${encodeURIComponent(target)}`)
     } catch (openError) {
@@ -207,157 +288,183 @@ export const LessonCatalog = () => {
 
   if (loading) {
     return (
-      <div className="lp" role="status" aria-busy="true">
+      <div className="lp ld" role="status" aria-busy="true">
         <span className="lp-sr">Loading lessons…</span>
         <SlowNote />
-        <div className="lp-top">
-          <Pulse style={{ height: 44, width: 44, borderRadius: 99 }} />
-          <Pulse style={{ height: 44, width: 150, borderRadius: 99 }} />
-          <Pulse style={{ height: 44, width: 44, borderRadius: 99 }} />
+        <h1 className="ld-h">Lessons</h1>
+        <div className="ld-pills">
+          {[0, 1, 2].map((n) => (
+            <Pulse key={n} style={{ height: 44, width: 96, borderRadius: 99 }} />
+          ))}
         </div>
-        {[0, 1].map((f) => (
-          <div key={f} className="lp-fam">
-            <Pulse style={{ height: 30, width: 220, marginBottom: 16 }} />
-            <div className="lp-list">
-              {[0, 1, 2, 3].map((n) => (
-                <Pulse key={n} className="lp-sk-les" />
-              ))}
-            </div>
-          </div>
-        ))}
+        <div className="ld-grid">
+          {[0, 1, 2, 3].map((n) => (
+            <Pulse key={n} className="ld-sk" />
+          ))}
+        </div>
       </div>
     )
   }
 
   if (error) {
     return (
-      <div className="lp">
-        <StateError onRetry={() => setAttempt((n) => n + 1)} />
+      <div className="lp ld">
+        <div className="ld-state">
+          <StateError onRetry={() => setAttempt((n) => n + 1)} />
+        </div>
       </div>
     )
   }
 
-  const ownGrade = catalog?.ownGrade || user?.grade
-  const otherGrade = nextGrade || earlierGrade
-
   return (
-    <div className="lp">
-      <section aria-label="Choose grade" className="lp-top">
-        <div className="lp-pills">
-          <button type="button" className="lp-pill" disabled={!earlierGrade} onClick={() => earlierGrade && setSelectedGrade(earlierGrade)}>
-            <ChevronLeft strokeWidth={2.4} aria-hidden />
-            <span className="tx">Earlier grades</span>
-            <span className="lp-sr">Earlier grades</span>
+    <div className="lp ld">
+      <h1 className="ld-h">Lessons</h1>
+      <section aria-label="Choose grade" className="ld-pills">
+        {grades.map((item) => (
+          <button key={item} type="button" className="ld-pill" aria-pressed={item === grade} onClick={() => setSelectedGrade(item)}>
+            Grade {item}
           </button>
-          <div className="lp-pill cur">
-            Grade {grade || '—'}
-            {grade === ownGrade ? <em>Your grade</em> : null}
-          </div>
-          <button type="button" className="lp-pill" disabled={!nextGrade} onClick={() => nextGrade && setSelectedGrade(nextGrade)}>
-            <span className="tx">Next grade</span>
-            <span className="lp-sr">Next grade</span>
-            <ChevronRight strokeWidth={2.4} aria-hidden />
-          </button>
-        </div>
-        <p className="lp-sum">{gradeSummary}</p>
+        ))}
       </section>
 
       {notice && (
-        <div role="status" className="lp-note">
+        <div role="status" className="lp-note ld-note">
           <CircleAlert strokeWidth={2} aria-hidden />
           {notice}
         </div>
       )}
 
       {!lessons.length && (
-        <StateEmpty
-          art="sprout"
-          title={`No lessons for Grade ${grade || '—'} yet`}
-          action={otherGrade ? { label: `See Grade ${otherGrade}`, onClick: () => setSelectedGrade(otherGrade) } : { label: 'Back home', to: '/learner' }}
-        />
+        <div className="ld-state">
+          <StateEmpty
+            art="sprout"
+            title={`No lessons for Grade ${grade || '—'} yet`}
+            action={otherGrade ? { label: `See Grade ${otherGrade}`, onClick: () => setSelectedGrade(otherGrade) } : { label: 'Back home', to: '/learner' }}
+          />
+        </div>
       )}
 
-      <div>
+      <div className="ld-grid">
         {groups.map(({ key, lessons: familyLessons }) => {
           const family = familyLessons[0]
-          const masteredCount = familyLessons.filter((lesson) => lesson.mastered).length
-          const familyMastered = familyLessons.length > 0 && masteredCount === familyLessons.length
+          const learnedCount = familyLessons.filter((lesson) => lesson.learned).length
+          const next = nextLesson(familyLessons)
           return (
-            <section key={key} className="lp-fam">
-              <header className="lp-famh">
-                <div>
-                  {(family.subjectName || family.strandName) ? (
-                    <p className="lp-eyebrow">{[family.subjectName, family.strandName].filter(Boolean).join(' · ')}</p>
-                  ) : null}
-                  <h2>{family.familyName}</h2>
-                </div>
-                <div className="lp-fmeta">
-                  <span className="lp-prog">
-                    <span className="lp-bar" aria-hidden>
-                      <i style={{ width: `${(masteredCount / familyLessons.length) * 100}%` }} />
-                    </span>
-                    <span>
-                      <b>{masteredCount}</b> of <b>{familyLessons.length}</b> done
-                    </span>
-                  </span>
-                  {familyMastered && (
-                    <button type="button" className="lp-cert" disabled={busyCertificate === key} onClick={() => void downloadFamilyCertificate(key, familyLessons)}>
-                      <Download strokeWidth={2} aria-hidden />
-                      {busyCertificate === key ? 'Preparing…' : 'Download family certificate'}
-                    </button>
-                  )}
-                </div>
-              </header>
-              <ol className="lp-list">
-                {familyLessons.map((lesson, index) => {
-                  const state = lesson.mastered ? 'done' : lesson.inProgress || lesson.isRecommended ? 'next' : 'todo'
-                  const tag = lesson.mastered ? 'Mastered' : lesson.inProgress ? 'Continue' : lesson.isRecommended ? 'Recommended' : null
-                  return (
-                    <li key={lesson.id} className="lp-les" data-s={state} style={{ '--i': Math.min(index, 10) } as CSSProperties}>
-                      <span className="lp-chip" aria-hidden>
-                        {state === 'done' ? <Check strokeWidth={3} /> : index + 1}
-                      </span>
-                      <div className="lp-lt">
-                        <h3>{lesson.title}</h3>
-                        {tag ? <span className="lp-tag">{tag}</span> : null}
-                      </div>
-                      <button type="button" className="lp-go" disabled={busy} onClick={() => selectLesson(lesson)}>
-                        {lesson.inProgress ? <ArrowRight strokeWidth={2.4} aria-hidden /> : <Play strokeWidth={2.4} fill="currentColor" aria-hidden />}
-                        <span className="lp-sr">
-                          {lesson.inProgress ? 'Continue lesson' : 'Open lesson'}: {lesson.title}
-                        </span>
-                      </button>
-                    </li>
-                  )
-                })}
-              </ol>
-            </section>
+            <button key={key} type="button" className="ld-deck" onClick={() => { setOpenKey(key); setPickedId(next.id); setFreshId(null) }}>
+              <span className="ld-stack">
+                {Array.from({ length: Math.min(3, familyLessons.length - 1) }, (_, j) => (
+                  <i key={j} className={`ld-under u${j}`} aria-hidden />
+                )).reverse()}
+                <span
+                  ref={key === landKey ? landRef : undefined}
+                  className={`ld-top${key === highlightKey || key === landKey ? ' ring' : ''}`}
+                >
+                  <Thumb familyId={family.familyId} state={learnedCount ? 'earned' : 'sketch'} />
+                </span>
+              </span>
+              <span className="ld-name">{family.familyName.split(',')[0]}</span>
+              <span className="ld-sub">
+                {learnedCount === familyLessons.length
+                  ? `All ${familyLessons.length} learned`
+                  : `${learnedCount} of ${familyLessons.length} learned · next: ${next.title}`}
+              </span>
+            </button>
           )
         })}
       </div>
 
-      {pendingLesson && (
-        <Sheet labelledBy="prerequisite-title" onClose={() => setPendingLesson(null)}>
-          <h2 id="prerequisite-title" className="lp-mh">A lesson that may help first</h2>
-          <p className="lp-mp">This uses {pendingLesson.prerequisites.map((item) => item.title).join(', ')}, which you haven’t done yet.</p>
-          <div className="lp-acts">
-            <Cta
+      {openGroup && !pendingLesson && (() => {
+        const familyLessons = openGroup.lessons
+        const family = familyLessons[0]
+        const learnedCount = familyLessons.filter((lesson) => lesson.learned).length
+        const familyLearned = learnedCount === familyLessons.length
+        const familyMastered = familyLessons.every((lesson) => lesson.mastered)
+        const fresh = familyLessons.some((lesson) => lesson.id === freshId)
+        const nextUp = familyLessons.slice(familyLessons.findIndex((lesson) => lesson.id === freshId) + 1).find((lesson) => !lesson.learned)
+          || familyLessons.find((lesson) => !lesson.learned)
+        const picked = familyLessons.find((lesson) => lesson.id === pickedId) || nextLesson(familyLessons)
+        return (
+          <Sheet dark labelledBy="deck-title" onClose={closeDeck}>
+            <h2 id="deck-title" className="ld-sh">{family.familyName}</h2>
+            <p className="ld-ss">{learnedCount} of {familyLessons.length} learned{familyLearned ? ' · deck complete' : ''}</p>
+            <ol className="ld-rows">
+              {familyLessons.map((lesson) => {
+                const on = lesson.id === picked.id
+                const status = lesson.learned ? 'Learned' : lesson.inProgress ? 'Continue' : null
+                return (
+                  <li key={lesson.id} ref={lesson.id === freshId ? showRow : undefined}>
+                    <button type="button" className={`ld-row${on ? ' on' : ''}${lesson.learned || lesson.inProgress ? ' got' : ''}${lesson.id === freshId ? ' new' : ''}`} aria-pressed={on} onClick={() => setPickedId(lesson.id)}>
+                      <span className={`ld-thumb${on ? ' ring' : ''}`}>
+                        <Thumb familyId={lesson.familyId} state={lesson.learned ? 'earned' : lesson.inProgress ? 'ink' : 'sketch'} />
+                      </span>
+                      <span className="ld-rt">
+                        <span className="ld-rn">{lesson.title}</span>
+                        {status ? <span className="ld-rs">{status}</span> : null}
+                      </span>
+                    </button>
+                  </li>
+                )
+              })}
+            </ol>
+            {familyMastered && (
+              <button type="button" className="ld-cert" disabled={busyCertificate === openGroup.key} onClick={() => void downloadFamilyCertificate(openGroup.key, familyLessons)}>
+                <Download strokeWidth={2} aria-hidden />
+                {busyCertificate === openGroup.key ? 'Preparing…' : 'Download family certificate'}
+              </button>
+            )}
+            {fresh && familyLearned && picked.id === freshId ? (
+              <MainButton onClick={closeDeck}>Back to my lessons</MainButton>
+            ) : (
+              <MainButton disabled={busy} onClick={() => selectLesson(picked)}>
+                {fresh && picked.id === nextUp?.id ? 'Start the next lesson' : `Start ${picked.title}`}
+              </MainButton>
+            )}
+          </Sheet>
+        )
+      })()}
+
+      {pendingLesson && (() => {
+        const first = pendingLesson.prerequisites[0]
+        // The prerequisite can be from an earlier grade than the one on screen.
+        const known = allLessons.find((lesson) => lesson.id === first?.id)
+        const subject = known?.subjectName || pendingLesson.subjectName || (isGrade7to9 ? 'Maths' : '')
+        return (
+          <Sheet dark labelledBy="prerequisite-title" onClose={() => setPendingLesson(null)}>
+            <h2 id="prerequisite-title" className="ld-ph">A lesson that may help first</h2>
+            {first ? (
+              <div className="ld-pre">
+                <span className="ld-pthumb"><Thumb familyId={known?.familyId || pendingLesson.familyId} state="sketch" /></span>
+                <span className="ld-ptx">
+                  <b>{first.title}</b>
+                  <small>{[known && 'Grade ' + known.grade, subject].filter(Boolean).join(' · ')}</small>
+                </span>
+              </div>
+            ) : null}
+            <p className="ld-note-y">{pendingLesson.title} uses it. It’s quicker with this one done.</p>
+            <MainButton
               disabled={busy}
               onClick={() => {
-                const prerequisite = pendingLesson.prerequisites[0]
-                if (prerequisite) void openLesson(pendingLesson, 'do_first', prerequisite.id)
+                if (first) void openLesson(pendingLesson, 'do_first', first.id)
               }}
             >
               Do that first
-            </Cta>
-            <button type="button" className="lp-ghost" disabled={busy} onClick={() => void openLesson(pendingLesson, 'start_anyway')}>
+            </MainButton>
+            <button type="button" className="ld-any" disabled={busy} onClick={() => void openLesson(pendingLesson, 'start_anyway')}>
               Start anyway
             </button>
-          </div>
-          <button type="button" className="lp-link" onClick={() => setPendingLesson(null)}>
-            Cancel
-          </button>
-        </Sheet>
+          </Sheet>
+        )
+      })()}
+
+      {flight && (
+        <CardLanding
+          title={flight.lesson.title}
+          family={flight.lesson.familyName}
+          familyId={flight.lesson.familyId}
+          grade={flight.lesson.grade}
+          to={flight.to}
+          onLanded={openLanded}
+        />
       )}
     </div>
   )

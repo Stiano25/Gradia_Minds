@@ -91,6 +91,20 @@ export interface RoundState {
   worstMiss: number
   /** One mark per counted question, in the order asked: right first try, or not. */
   marks: ('right' | 'wrong' | 'close')[]
+  /** What each mark stands for, in the same order: for the round-done lines. */
+  log?: RoundLogEntry[]
+}
+
+export interface RoundLogEntry {
+  prompt: string
+  answer: string
+  /** What was typed first, when not right. */
+  wrong: string | null
+  /** This lesson's step and mistake the wrong answer matched; null for other lessons' questions. */
+  stepId: string | null
+  did: string | null
+  band: Band
+  part: number | null
 }
 
 interface Saved {
@@ -632,7 +646,31 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
   }, [s.round?.plan, s.extraNodes, s.phase])
 
   const iDoTotal = node.iDoScreens?.length ?? 0
-  const set = (p: Partial<S>) => setS((prev) => ({ ...prev, ...p }))
+  const set = (p: Partial<S>) => setS((prev) => ({ ...prev, ...(p.round ? { ...p, round: withLog(prev, p.round) } : p) }))
+
+  /** When an answer adds a mark, note which question it was and what was typed. */
+  function withLog(prev: S, round: RoundState): RoundState {
+    const old = prev.round
+    const q = old?.current
+    const added = round.marks.length
+    if (!old || !q || round.idx !== old.idx || added !== old.marks.length + 1) return round
+    const slot = old.plan[old.idx]
+    const own = !slot || slot.kind === 'node'
+    const right = round.marks[added - 1] === 'right'
+    const hit = right ? null : distractorFor(prev.input, q)
+    const entry: RoundLogEntry = {
+      prompt: q.prompt,
+      answer: q.answer,
+      wrong: right ? null : prev.input.trim(),
+      stepId: right || !own ? null : hit?.failingStep ?? round.lastMissStep,
+      did: hit && own ? node.mistakes.find((m) => m.id === hit.mistakeId)?.did ?? null : null,
+      band: own ? old.qBand : 'easy',
+      part: q.part ?? null,
+    }
+    // A round restored from before this note was kept has no log to add to.
+    const log = old.log ?? (old.marks.length ? null : [])
+    return log ? { ...round, log: [...log, entry] } : round
+  }
 
   const [sessionId] = useState(() => makeUuid())
   const questionShownAtRef = useRef<{ key: string | null; at: number; attempt: number }>({ key: null, at: 0, attempt: 1 })
@@ -951,6 +989,10 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
   }
 
   function newRound(base: S, band: Band): S {
+    // Round done says "next round practises step N": carry the step that slipped most.
+    const last = base.round
+    const worst = Object.entries(last?.missCounts ?? {}).sort((a, b) => b[1] - a[1])[0]?.[0]
+    const focus = worst ?? last?.failedSteps[0] ?? null
     const plan = nextRoundPlan(base.roundCount)
     // Resolve extras that are already prefetched; an unloaded extra falls back to a
     // question from this lesson, so a round never waits on the network.
@@ -966,7 +1008,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       extraPicks[i] = { nodeId: sl.nodeId, qId: ep.q.id, band: ep.band }
       return sl
     })
-    const pick = serveNodeSlot({ node, plan: resolvedPlan, extraPicks, idx: 0, band, asked: [], qs: [], missedStep: null, cursors: base.cursors })
+    const pick = serveNodeSlot({ node, plan: resolvedPlan, extraPicks, idx: 0, band, asked: [], qs: [], missedStep: focus, cursors: base.cursors })
     if (!pick) {
       return { ...base, phase: 'summary', round: null, feedback: null, input: '', unitPick: null, confirmUnit: null, locked: false, activeStep: null }
     }
@@ -992,6 +1034,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       maxBand: pick.band,
       lastTemplate: pick.q.templateId ?? null,
       lastMissStep: null,
+      carryStep: focus,
       stepDownShown: false,
       qs: [pick.q],
       worstMiss: 0,

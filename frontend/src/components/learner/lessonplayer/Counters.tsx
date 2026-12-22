@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import type { PointerEvent as RPointerEvent } from 'react'
+import type { PointerEvent as RPointerEvent, ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import { prettyPowers as pp } from '@/pages/learner/player/prettyPowers'
 import { Fx } from './mathFraction'
 import type { CounterSign, IDoScreen } from '@/pages/learner/player/types'
@@ -18,7 +19,7 @@ function Dots({ size, sign }: { size: number; sign: CounterSign }) {
     <>
       {Array.from({ length: size }, (_, i) => (
         <span key={i} className={`tl-counter ${sign}`} aria-hidden="true">
-          {sign === 'neg' ? '−' : '+'}
+          {sign === 'neg' ? '−1' : '+1'}
         </span>
       ))}
     </>
@@ -31,7 +32,8 @@ function Dots({ size, sign }: { size: number; sign: CounterSign }) {
  * check: the learner picks plus or minus groups, then presses Done.
  * flip: swipe each group over (Enter or Space from the keyboard). With `make`, the learner lays the groups first.
  */
-export function Counters({ cfg, api }: { cfg: NonNullable<IDoScreen['counters']>; api: StageApi }) {
+export function Counters({ cfg, api, dockEl }: { cfg: NonNullable<IDoScreen['counters']>; api: StageApi; dockEl?: HTMLElement | null }) {
+  const wrapSrc = (node: ReactNode) => (dockEl ? createPortal(node, dockEl) : node)
   const { mode, groups, size, sign } = cfg
   const flipMode = mode === 'flip'
   const mustMake = !flipMode || !!cfg.make
@@ -205,8 +207,8 @@ export function Counters({ cfg, api }: { cfg: NonNullable<IDoScreen['counters']>
         {mode === 'check' && placed.length === 0 && <span className="tl-cempty">your groups go here</span>}
       </div>
 
-      {mustMake && !finished && !(flipMode && made) && (
-        <div className="tl-row">
+      {mustMake && !finished && !(flipMode && made) && wrapSrc(
+        <div className={dockEl ? 'tl-row tl-sheet-src' : 'tl-row'}>
           {sources.map((s) => (
             <button
               key={s}
