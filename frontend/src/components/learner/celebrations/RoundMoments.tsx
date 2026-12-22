@@ -448,7 +448,7 @@ function Story(p: RoundMomentProps) {
       )}
       {f === 2 && (
         <div className="fm-sf fm-f3">
-          <LessonCard title={d.lessonTitle} steps={d.steps.map((s) => s.label)} level={1} sketch width={190} />
+          <LessonCard title={d.lessonTitle} steps={d.steps.map((s) => s.label)} level={1} sketch width={220} />
           <div className="h">{lead ? (acts[0].label.startsWith('Start round') ? `Round ${c.next} is ready` : sb ? 'Pick your next move' : 'Step first, then a new round') : ''}</div>
           {sb && stepBackText(sb) && <div className="ssub2">{stepBackText(sb)}</div>}
           {lead && <button type="button" className="fm-go" onClick={lead.run}>{lead.label}</button>}

@@ -271,3 +271,9 @@
 .fm-deck h2 { font-size: min(44px, 9.6vw); padding: 0 16px; }
 .fm-deck .fm-dav { background: none; padding: 0; margin: 0 24px; align-items: center; }
 .fm-deck .fm-dav p { background: #fff; color: #14111F; border-radius: 18px 18px 18px 6px; padding: 12px 16px; font-weight: 600; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .6); }
+
+/* the small pencil card on round done keeps tighter type so its title and level are not cut off */
+.fm-card.sk .fm-card-art .row { font-size: 12px; }
+.fm-card.sk .fm-card-art { gap: 6px; }
+.fm-card.sk .fm-card-t { font-size: 14px; padding-top: 8px; }
+.fm-card.sk .fm-card-l > span:first-child { white-space: nowrap; }
