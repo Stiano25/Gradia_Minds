@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useNavigate } from 'react-router-dom'
-import { MagnifyingGlass as Search, SquaresFour as LayoutDashboard, Medal as Award, Lightbulb, ChartBar as BarChart3, Stack as Layers, FileText, Question as HelpCircle, Users, Books as Library, ArrowElbowDownLeft as CornerDownLeft } from '@phosphor-icons/react'
+import { MagnifyingGlass as Search, SquaresFour as LayoutDashboard, Medal as Award, ChartBar as BarChart3, Stack as Layers, FileText, Question as HelpCircle, Users, Books as Library, ArrowElbowDownLeft as CornerDownLeft } from '@phosphor-icons/react'
 import { useAuthStore } from '@/store/useAuthStore'
 
 interface SearchItem {
@@ -26,30 +26,12 @@ const SEARCH_ITEMS: SearchItem[] = [
     role: 'learner',
   },
   {
-    id: 'l-progress',
-    title: 'Learning Analytics & Progress',
-    subtitle: 'Track mastery, stars and performance trajectory',
-    path: '/learner/progress',
-    category: 'Navigation',
-    icon: BarChart3,
-    role: 'learner',
-  },
-  {
     id: 'l-badges',
     title: 'Badges & Star Awards',
     subtitle: 'Gamification awards and competency milestones',
     path: '/learner/badges',
     category: 'Action',
     icon: Award,
-    role: 'learner',
-  },
-  {
-    id: 'l-recs',
-    title: 'Personalized Recommendations',
-    subtitle: 'AI-tailored next lessons and practice topics',
-    path: '/learner/recommendations',
-    category: 'Action',
-    icon: Lightbulb,
     role: 'learner',
   },
 

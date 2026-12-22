@@ -219,3 +219,30 @@
 .gm-auth.ax-wiz .ax-btn:active:not(:disabled){box-shadow:none}
 .gm-auth.ax-wiz .ax-btn.s{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 @media (min-width:900px){.gm-auth.ax-wiz .ax-btns{left:auto;right:0;margin:0;width:calc(100% * 6 / 11)}}
+
+/* Learner wizard on the shared dark stage: one centred phone-width column, thin bar at the top, 56px fields, red errors */
+.gm-auth.ax-wiz{--field:#221F2C;--fline:#4a4659;--fn:#4a4659;--line:#4a4659;--mut:#B9B6C6;--err:#FF6B73;grid-template-columns:minmax(0,1fr);min-height:100dvh}
+.gm-auth.ax-wiz .ax-side{display:none}
+.gm-auth.ax-wiz .ax-main{width:min(480px,100%);margin:0 auto;padding:0 20px 14px}
+.gm-auth.ax-wiz .ax-top{flex-direction:row-reverse}
+.gm-auth.ax-wiz .ax-top .ax-logo{visibility:visible;pointer-events:auto}
+.gm-auth.ax-wiz .ax-body{width:100%;justify-content:flex-start;padding-top:40px}
+.gm-auth.ax-wiz .ax-h{font:600 28px/1.15 'Encode Sans',Lexend,sans-serif;letter-spacing:-.02em;justify-content:center;text-align:center}
+.gm-auth.ax-wiz .ax-lead{font-size:16px;text-align:center;color:var(--mut)}
+.gm-auth.ax-wiz .ax-hint{text-align:center;color:var(--mut);font-size:14px}
+.gm-auth.ax-wiz .ax-bar{position:absolute;top:60px;left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 40px));height:6px;border-radius:3px;background:#2A2830;overflow:hidden}
+.gm-auth.ax-wiz .ax-bar i{display:block;height:100%;border-radius:3px;background:#05BE55}
+.gm-auth.ax-wiz .ax-in,.gm-auth.ax-wiz .ax-in.txt{height:56px;border-width:1.5px;border-radius:14px}
+.gm-auth.ax-wiz .ax-in.txt{padding:20px 16px 0;font-size:18px}
+.gm-auth.ax-wiz .ax-in:focus{border-color:#14D466}
+.gm-auth.ax-wiz .ax-f.txt>label,.gm-auth.ax-wiz .ax-f>label{top:8px}
+.gm-auth.ax-wiz select.ax-in{padding:18px 12px 0}
+.gm-auth.ax-wiz .ax-err{background:none;text-align:center;font-size:15px;padding:0}
+.gm-auth.ax-wiz .ax-sum{background:none;border-radius:0;padding:0;gap:0;font-size:16px}
+.gm-auth.ax-wiz .ax-sum dt,.gm-auth.ax-wiz .ax-sum dd{padding:12px 0;border-bottom:1px solid #4a4659}
+.gm-auth.ax-wiz .ax-sum dt{padding-right:20px;color:var(--mut);font-weight:400}
+.gm-auth.ax-wiz .ax-sum dd{text-align:right}
+.gm-auth.ax-wiz .ax-btns{left:0;right:0;margin:0 auto;width:min(480px,100%);background:#100E16}
+.gm-auth.ax-wiz .ax-chip{width:28px;height:28px;border-radius:50%;background:#14111F;color:#14D466;display:inline-flex;align-items:center;justify-content:center}
+.gm-auth.ax-wiz .lg-pin-field{margin:0 auto;width:100%}
+.gm-auth.ax-wiz .ax-in:focus-visible{outline:none;box-shadow:none}
