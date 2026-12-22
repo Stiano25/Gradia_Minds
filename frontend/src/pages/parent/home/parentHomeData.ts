@@ -19,9 +19,11 @@ export interface SubjectSummary {
   total: number
   started: number
   mastered: number
-  /** Names of lessons the report says need help (stuck or slipping). */
+  /** Names the report says need help: stuck, due a refresh, low scores, or the earlier lesson behind a stuck one. It does not say which. */
   gaps: string[]
   lessons: SubjectLesson[]
+  /** Grouped wrong answers per gap name. Dev sample only: no parent endpoint sends them yet. */
+  mistakes?: Record<string, { label: string; count: number }[]>
   /** Topics (lesson families) the weekly report mentions for this subject. */
   topics: { name: string; status: 'on_track' | 'likely_gap' | 'not_enough_data'; gaps: string[] }[]
 }
@@ -224,10 +226,10 @@ export const pipsOf = (subject: SubjectSummary): PipKind[] => {
 /** The line under a subject name: what the strip means for the child. */
 export const subjectLine = (subject: SubjectSummary): { lead: string; mark?: string; rest?: string } => {
   if (subject.gaps.length) {
-    return { lead: 'Stuck on ', mark: subject.gaps[0], rest: subject.gaps.length > 1 ? `, and ${subject.gaps.length - 1} more` : '' }
+    return { lead: 'Needs help with ', mark: subject.gaps[0], rest: subject.gaps.length > 1 ? `, and ${subject.gaps.length - 1} more` : '' }
   }
   if (!subject.started) return { lead: 'Not started yet' }
-  return { lead: 'On track' }
+  return { lead: 'Nothing needs help this week' }
 }
 
 export interface Moment {
@@ -296,7 +298,7 @@ export const pickMoment = (name: string, home: ChildHome): Moment => {
     const topic = family?.familyName || stuckSubject.name
     return {
       kind: 'stuck',
-      heading: pick([`${name} is working hard on ${topic}.`, `${stuckLesson} is giving ${name} trouble.`]),
+      heading: pick([`${name} needs a hand with ${topic}.`, `${name} needs help with ${stuckLesson}.`]),
       sub: 'A few minutes together helps.',
       lesson: stuckLesson,
       subjectKey: stuckSubject.key,

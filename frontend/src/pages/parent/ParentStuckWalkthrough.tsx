@@ -115,7 +115,7 @@ export const ParentStuckWalkthrough = () => {
           <div className="ph-center ph-fade">
             <span className="ph-end-avatar"><Avatar id={home.child.avatar || undefined} name={name} size={72} /></span>
             <h1 className="ph-h ph-h-step">Thank you. Tell {name} well done for trying.</h1>
-            <p className="ph-sub">Gradia keeps {lessonTitle} in {name}&rsquo;s lessons until it clicks.</p>
+            <p className="ph-sub">This screen changes as {name} practises.</p>
           </div>
           {endDock}
         </Stage>
@@ -123,12 +123,12 @@ export const ParentStuckWalkthrough = () => {
     }
     return (
       <Stage>
-        <Head title={title} step={step} total={total} label={step === 0 ? 'The question' : 'How you can help'} onBack={goBack} />
+        <Head title={title} step={step} total={total} label={step === 0 ? 'The lesson' : 'How you can help'} onBack={goBack} />
         <div className="ph-fade">
           {step === 0 ? (
             <>
-              <h2 className="ph-h ph-h-step">{name} is stuck on {lessonTitle}</h2>
-              <p className="ph-sub">Stuck means three misses in a row, or twelve answers without getting it.</p>
+              <h2 className="ph-h ph-h-step">{name} needs help with {lessonTitle}</h2>
+              <p className="ph-sub">Gradia picked this from {name}&rsquo;s practice. A few minutes together helps.</p>
             </>
           ) : (
             <>

@@ -103,7 +103,7 @@ export const ParentHome = () => {
 
   let dock = null
   if (moment?.lesson && moment.subjectKey) {
-    dock = <Dock label={`Sit with ${name} on ${moment.lesson}`} sub="See how to help" to={withSample(`/parent/child/${childId}/subject/${moment.subjectKey}/stuck?lesson=0`, sample)} />
+    dock = <Dock label={`Sit with ${name}`} sub={moment.lesson} to={withSample(`/parent/child/${childId}/subject/${moment.subjectKey}/stuck?lesson=0`, sample)} />
   } else if (subjects[0]) {
     const label = moment?.kind === 'away' ? `Sit with ${name} for one lesson` : `Sit with ${name} this week`
     dock = <Dock label={label} sub="See how to help" to={childPath(subjects[0].key)} />

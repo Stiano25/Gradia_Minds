@@ -110,6 +110,17 @@ export const SAMPLE_SUBJECTS: Record<string, SubjectSummary[]> = withTopics({
     {
       key: 'maths', name: 'Maths', total: 94, started: 26, mastered: 11,
       gaps: ['Order of steps', 'Subtracting integers'],
+      mistakes: {
+        'Order of steps': [
+          { label: 'added first', count: 6 },
+          { label: 'worked left to right', count: 2 },
+          { label: 'skipped the brackets', count: 1 },
+        ],
+        'Subtracting integers': [
+          { label: 'added instead of subtracting', count: 4 },
+          { label: 'lost the minus sign', count: 3 },
+        ],
+      },
       lessons: [
         { title: 'Order of steps', state: 'help' },
         { title: 'Subtracting integers', state: 'help' },
