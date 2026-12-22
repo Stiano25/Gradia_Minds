@@ -27,6 +27,8 @@ interface Props {
   dockEl: HTMLElement | null
   onNext: () => void
   onBack: () => void
+  /** A "Show me" replay: nothing is logged and the lesson's own counter and last button are not used. */
+  replay?: boolean
   onAnswer?: (info: {
     screenId: string | undefined
     pos: number
@@ -76,7 +78,7 @@ const FAST_MS = 4000
 /** How long the gentle "read the top line again" highlight stays. */
 const REREAD_MS = 5000
 
-export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswer }: Props) {
+export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswer, replay: isReplay }: Props) {
   const stageRef = useRef<HTMLDivElement>(null)
   const tryCountRef = useRef(0)
   const checkT0Ref = useRef<number | null>(null)
@@ -114,7 +116,7 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
     upsertRow(r.row)
   }
   useEffect(() => {
-    const ses = currentSession()
+    const ses = isReplay ? null : currentSession()
     if (!ses) return
     if (!rec.current) {
       const row: ReadRow = {
@@ -351,7 +353,7 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
         </div>
       )}
       <div ref={stageRef} className={`tl-stage ${reread ? 'tl-blur' : ''} ${screen.check && ruleShown && screen.rule ? 'tl-has-rule' : ''} ${screen.mistake && checkOk ? 'tl-has-mistake' : ''} ${screen.check && !screen.notes?.length && !screen.tap && !screen.build && !screen.join && !screen.counters ? 'tl-stage-plain' : ''}`}>
-        <span className="tl-stage-tag" data-avoid>{screen.check ? 'Quick check' : `I do · ${pos} of ${total}`}</span>
+        {(screen.check || !isReplay) && <span className="tl-stage-tag" data-avoid>{screen.check ? 'Quick check' : `I do · ${pos} of ${total}`}</span>}
         {!lookLines &&
           screen.lines?.map((l, i) => (
             <p key={i} className="tl-line">
@@ -535,7 +537,7 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
             tabIndex={ready ? 0 : -1}
             onClick={onNext}
           >
-            {last ? 'Your turn' : 'Next'}
+            {last && !isReplay ? 'Your turn' : 'Next'}
             <ArrowRight size={22} strokeWidth={3} aria-hidden="true" />
           </button>
         )}

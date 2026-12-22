@@ -59,6 +59,8 @@ export interface RoundMomentData {
   steps: { label: string; right: number }[]
   /** 1-based number of the step that slipped most, when the round named one. */
   focusStepNo: number | null
+  /** 1-based numbers of the steps the lesson can replay. Only these get a "Show me" button. */
+  replaySteps?: number[]
 }
 
 /** The step-back, folded in as one extra choice. */
@@ -78,8 +80,8 @@ export interface RoundMomentProps {
   onRate: (rating: 'too_easy' | 'just_right' | 'too_hard') => void
   /** "Start round N": the next round's first question. */
   onStartNext: () => void
-  /** "Show me": the lesson's Show me screens from the top (jumping to one step needs step ids on the screens: not built). */
-  onShowMe: () => void
+  /** "Show me step N": replays the screens that teach that step. */
+  onShowMe: (stepNo: number) => void
   onBack: () => void
   stepBack?: StepBackInfo
 }
@@ -128,9 +130,6 @@ const itemName = (items: RoundItem[], i: number) => {
   const it = items[i]
   return it.name ?? `question ${i + 1}`
 }
-
-/** The "Show me" breakdown screens are not built (lesson screens carry no step ids), so nothing offers them. */
-const SHOW_ME_BUILT = false
 
 export function roundLines(d: RoundMomentData) {
   const id = momentOf(d)
@@ -229,18 +228,12 @@ export function roundLines(d: RoundMomentData) {
     v3 = `Next round practises step ${step}.`
   }
 
-  const showMe = right <= 1 || !step ? 'Show me again' : `Show me step ${step}`
-  const chips: { label: string; kind: 'next' | 'show' | 'back' }[] =
-    id === 'perfect'
-      ? [{ label: `Start round ${next}`, kind: 'next' }, { label: 'Back to lessons', kind: 'back' }]
-      : right <= 1
-        ? [{ label: showMe, kind: 'show' }, { label: 'Back to lessons', kind: 'back' }]
-        : !step
-          ? [{ label: `Start round ${next}`, kind: 'next' }, { label: 'Back to lessons', kind: 'back' }]
-          : [{ label: showMe, kind: 'show' }, { label: `Start round ${next}`, kind: 'next' }]
-  const shown = SHOW_ME_BUILT ? chips : chips.filter((ch) => ch.kind !== 'show')
-  if (!shown.some((ch) => ch.kind === 'next')) shown.unshift({ label: `Start round ${next}`, kind: 'next' })
-  return { id, head, sub, b2, b3, v2, v3, step, chips: shown, next }
+  const chips: { label: string; kind: 'next' | 'show' | 'back'; stepNo?: number }[] = [{ label: `Start round ${next}`, kind: 'next' }]
+  const show = id !== 'perfect' && step && d.replaySteps?.includes(step) ? { label: `Show me step ${step}`, kind: 'show' as const, stepNo: step } : null
+  // With one right or none, the replay leads; otherwise it sits beside the next round.
+  if (show) chips.unshift(show)
+  if (!show || right <= 1) chips.push({ label: 'Back to lessons', kind: 'back' })
+  return { id, head, sub, b2, b3, v2, v3, step, chips, next }
 }
 
 /* ---------------------------------------------------------------- shared pieces */
@@ -282,11 +275,14 @@ function stepBackText(sb: StepBackInfo) {
 /** Actions under the thread, voice note and story. The lead one is green. */
 function useActions(p: RoundMomentProps, c: ReturnType<typeof roundLines>) {
   const sb = p.stepBack
-  const act = (k: 'next' | 'show' | 'back') => (k === 'next' ? p.onStartNext : k === 'show' ? p.onShowMe : p.onBack)
-  const usual = c.chips.map((ch) => ({ label: ch.label, run: act(ch.kind), kind: ch.kind }))
+  const act = (ch: (typeof c.chips)[number]) => (ch.kind === 'next' ? p.onStartNext : ch.kind === 'show' ? () => p.onShowMe(ch.stepNo!) : p.onBack)
+  const usual = c.chips.map((ch) => ({ label: ch.label, run: act(ch), kind: ch.kind }))
   if (!sb) return usual
-  // The step named in the chat is the last miss's: the replay chip must not name a different one.
-  usual.forEach((a) => { if (a.kind === 'show') a.label = 'Show me again' })
+  // The step named in the chat is the last miss's: the replay chip must name that one, or not be offered.
+  const at = usual.findIndex((a) => a.kind === 'show')
+  if (at >= 0) usual.splice(at, 1)
+  const missed = sb.stepNo
+  if (missed && p.data.replaySteps?.includes(missed)) usual.unshift({ label: `Show me step ${missed}`, run: () => p.onShowMe(missed), kind: 'show' })
   // The step-back is one extra choice, and the lead one: open the earlier lesson when it exists, else keep practising here.
   // "Keep practising here" is the next round, so it takes that chip's place.
   if (sb.onOpenEarlier) return [{ label: 'Open that lesson', run: sb.onOpenEarlier, kind: 'open' as const }, ...usual]

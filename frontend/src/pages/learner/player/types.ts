@@ -82,6 +82,10 @@ export interface IDoScreen {
   lure?: boolean
   /** Reading-first pilot: this is the plain twin (same kind of task, no lure) of the lure screen with this id. */
   twinOf?: string
+  /** The lesson steps ("s1", "s2") this screen teaches. */
+  steps?: string[]
+  /** Steps a worked example shows on its own button; used when no screen is the step's own. */
+  stepsInExample?: string[]
   /** The single plain instruction line, always shown first. */
   instruction: string
   /** Optional short explanation lines. */

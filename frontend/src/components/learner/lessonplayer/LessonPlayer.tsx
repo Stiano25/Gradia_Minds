@@ -10,6 +10,8 @@ import type { RoundCardMeta, RoundItem, StepBackInfo } from '@/components/learne
 import { questionName } from '@/components/learner/celebrations/questionName'
 import type { RoundLogEntry } from '@/pages/learner/player/useLessonPlayer'
 import { AnswerInput } from './AnswerInput'
+import { ShowMeReplay } from './ShowMeReplay'
+import { replayScreens } from '@/pages/learner/player/replay'
 import { CloseSheet, CorrectSheet, SheetNext, answerStatus } from './FeedbackSheet'
 import { QuestionPaper } from './QuestionPaper'
 import { splitDigits } from './handwritten'
@@ -296,6 +298,8 @@ export function SummaryView({
   gate,
   log,
   card,
+  replaySteps,
+  onShowMe,
 }: {
   score: number
   total: number
@@ -319,18 +323,19 @@ export function SummaryView({
   gate?: (run: () => void) => () => void
   log?: RoundLogEntry[]
   card?: RoundCardMeta
+  replaySteps?: number[]
+  onShowMe?: (stepNo: number) => void
 }) {
   const navigate = useNavigate()
   const g = gate ?? ((run: () => void) => run)
-  const data = roundMomentData({ score, total, steps, missCounts, failedSteps, marks, lessonTitle, round, visitRound, asked, log, card })
+  const data = roundMomentData({ score, total, steps, missCounts, failedSteps, marks, lessonTitle, round, visitRound, asked, log, card, replaySteps })
   return (
     <RoundMomentStage
       data={data}
       askCheckin={askCheckin}
       onRate={onRate}
       onStartNext={g(onAnother)}
-      // The lesson opens at its start again when the page is reloaded after a finished round.
-      onShowMe={g(() => window.location.reload())}
+      onShowMe={onShowMe ?? (() => {})}
       onBack={g(() => navigate(learnTabPath()))}
     />
   )
@@ -350,6 +355,7 @@ export function roundMomentData({
   asked,
   log,
   card,
+  replaySteps,
 }: {
   score: number
   total: number
@@ -363,6 +369,7 @@ export function roundMomentData({
   asked: string[]
   log?: RoundLogEntry[]
   card?: RoundCardMeta
+  replaySteps?: number[]
 }) {
   const wrong = Math.max(0, total - score)
   const m: ('right' | 'wrong' | 'close')[] = marks && marks.length === total ? marks : [...Array(Math.min(score, total)).fill('right'), ...Array(wrong).fill('wrong')]
@@ -388,7 +395,7 @@ export function roundMomentData({
     const name = questionName(e.prompt)
     return { name: name ? pp(name) : null, answer: pp(e.answer), wrong: e.wrong ? pp(e.wrong) : null, did: e.did, stepNo: stepNo || null, band: e.band, part: e.part ? 'abcde'[e.part - 1] : null }
   })
-  return { lessonTitle, round, visitRound, score, total, marks: m, questions, items, card, steps: rows, focusStepNo: focus >= 0 ? focus + 1 : null }
+  return { lessonTitle, round, visitRound, score, total, marks: m, questions, items, card, steps: rows, focusStepNo: focus >= 0 ? focus + 1 : null, replaySteps }
 }
 
 export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
@@ -420,6 +427,10 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   const [dockEl, setDockEl] = useState<HTMLDivElement | null>(null)
+  // The step being replayed from round done. Held here only, so a replay changes no progress.
+  const [replayStep, setReplayStep] = useState<number | null>(null)
+  const replay = p.phase === 'summary' ? replayStep : null
+  const replaySteps = node.steps.map((_, i) => i + 1).filter((n) => replayScreens(node, n).length > 0)
   const [leaving, setLeaving] = useState(false)
   const queueStrip = usePlayerStrip()
   const strip = sample ? null : queueStrip
@@ -437,7 +448,7 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
   }, [dockEl])
   useAutoFit(rootRef, topRef)
   // In the sign-up sample nothing is saved, so Esc does what its X does.
-  const askLeave = sample ? sample.onExit : p.phase === 'intro' || p.phase === 'summary' || leaving ? null : () => setLeaving(true)
+  const askLeave = replay ? () => setReplayStep(null) : sample ? sample.onExit : p.phase === 'intro' || p.phase === 'summary' || leaving ? null : () => setLeaving(true)
   useKeyboard(rootRef, askLeave)
   const wide = useWide()
   useEffect(() => {
@@ -548,12 +559,16 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
       ref={rootRef}
       className="tl-root tl-dark fixed inset-0 z-[110] overflow-y-auto"
     >
-    <div ref={topRef} className={`tl-col mx-auto flex min-h-full w-full flex-col font-sans ${p.phase === 'summary' ? 'max-w-xl px-4 pt-3 md:pb-10' : `tl-play max-w-[480px]${p.phase === 'intro' ? ' tl-at-intro' : ''}`}`}>
+    <div ref={topRef} className={`tl-col mx-auto flex min-h-full w-full flex-col font-sans ${p.phase === 'summary' && !replay ? 'max-w-xl px-4 pt-3 md:pb-10' : `tl-play max-w-[480px]${p.phase === 'intro' ? ' tl-at-intro' : ''}`}`}>
     {strip && <PlayerStrip kind={strip} flush={intro} />}
     <div className="tl-main flex flex-1 flex-col">
       <header className="tl-hdr">
         {sample ? (
           <button type="button" className="tl-exit" aria-label="Back to the lessons" title="Back to the lessons" onClick={sample.onExit}>
+            <X size={22} strokeWidth={2.6} aria-hidden="true" />
+          </button>
+        ) : replay ? (
+          <button type="button" className="tl-exit" aria-label="Close" title="Close" onClick={() => setReplayStep(null)}>
             <X size={22} strokeWidth={2.6} aria-hidden="true" />
           </button>
         ) : intro ? (
@@ -573,9 +588,9 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
         )}
         <span className="tl-hdr-sp" aria-hidden="true" />
       </header>
-      {!intro && routeLine}
+      {!intro && !replay && routeLine}
 
-      {showSteps && (
+      {showSteps && !replay && (
         <div className="tl-stepswrap">
           <StepBoxes steps={node.steps} active={p.activeStep} failed={failedSteps} />
         </div>
@@ -912,7 +927,22 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
         </section>
       )}
 
-      {!sample && p.phase === 'summary' && p.round?.stepBackAtEnd && (
+      {replay && (
+        <ShowMeReplay
+          screens={replayScreens(node, replay).map((i) => node.iDoScreens![i])}
+          stepNo={replay}
+          stepLabel={pp(node.steps[replay - 1].label)}
+          nextRound={p.roundCount + 1}
+          dockEl={dockEl}
+          onStartNext={lm.gate(() => {
+            setReplayStep(null)
+            p.another()
+          })}
+          onBack={lm.gate(() => navigateOut(learnTabPath()))}
+        />
+      )}
+
+      {!sample && !replay && p.phase === 'summary' && p.round?.stepBackAtEnd && (
         <RoundStopStage
           data={roundMomentData({
             score: p.round.score,
@@ -927,17 +957,18 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
             asked: p.round.asked,
             log: p.round.log,
             card: lm.card,
+            replaySteps,
           })}
           stepBack={stepBackInfo}
           askCheckin={p.visitRoundCount === 1 && !p.roundCheckinAsked}
           onRate={p.submitRoundCheckin}
           onStartNext={lm.gate(p.another)}
-          onShowMe={lm.gate(() => window.location.reload())}
+          onShowMe={setReplayStep}
           onBack={lm.gate(() => navigateOut(learnTabPath()))}
         />
       )}
 
-      {!sample && p.phase === 'summary' && !p.round?.stepBackAtEnd && (
+      {!sample && !replay && p.phase === 'summary' && !p.round?.stepBackAtEnd && (
         <SummaryView
           score={p.round ? p.round.score : 0}
           total={p.round ? p.round.total : p.roundSize}
@@ -956,6 +987,8 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
           asked={p.round?.asked ?? []}
           log={p.round?.log}
           card={lm.card}
+          replaySteps={replaySteps}
+          onShowMe={setReplayStep}
         />
       )}
     </div>
