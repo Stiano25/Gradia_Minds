@@ -30,11 +30,15 @@ export interface WalkthroughData {
   /** Set for real families only: built from the child's saved answer and the lesson file. */
   real?: {
     typedAnswer: string
-    did: string | null
-    stepLabel: string
-    feedback: string
+    /** The child's mistake, worded for the parent ("added the tops and the bottoms"). */
+    did: string
+    /** Why that gives a wrong answer. */
+    reason: string
+    /** The lesson's steps for this question. */
     why: string[]
     answer: string
+    /** The lesson that needs help, when it is an earlier one than the lesson the question came from. */
+    gapTitle: string | null
   }
 }
 

@@ -27,3 +27,13 @@ Branch `feat/parent-stuck-mistakes`. Grades 7 to 9 only. No SQL and no database 
 - Mistake notes and feedback in the lesson files quote the lesson's own example numbers. Parts that quote numbers the child's question does not have are dropped. A note with nothing left is not listed; step 2 is then headed "What {name} wrote".
 - Where a stuck lesson points at an earlier lesson, the list is headed by the earlier lesson's name (as in the weekly report), but the question card names the lesson the question came from.
 - On wide screens the parent home's right-hand panel now shows the mistakes too.
+
+## Follow-up: wording a parent can read
+- `parentMistakeWords.json` (new): plain wording for all 474 mistakes (what the child did, why it is wrong, what to listen for). Lesson files unchanged. Check: `node --experimental-strip-types scripts/check-parent-words.mjs` from `frontend/`.
+- `parentWhys.ts` (new): turns the lesson's "You ..." reason sentences into instructions.
+- `mathRuns.ts` (new) and `Maths`: a line no longer breaks inside an expression.
+- Step 3 now names the child's answer and the right answer. When the lesson needing help is an earlier one, both lessons are named.
+- Subject screen on wide screens: divider and vertical placement as on the parent home.
+- `together-time-build-2026-12-22.md`: the migration has been run.
+
+For later: the "Show me" breakdown plan (`feat/show-me-breakdown`, not pushed yet) has tap, check and work screens per question, plus lines for the child's own wrong answer. That could feed step 2 (working) and step 3 (tap check), once a lesson has its breakdown file. It only covers the questions that pass its check.

@@ -4,10 +4,10 @@
  */
 import type { ParentStuckLesson } from '@/lib/api'
 import { composePrompt } from '@/pages/learner/player/parts'
-import { tokensOf, usesOnlyKnownTokens } from '@/pages/learner/player/hint'
 import { prettyPowers } from '@/pages/learner/player/prettyPowers'
 import type { PlayerNode, PQ } from '@/pages/learner/player/types'
 import type { WalkthroughData } from './parentSample'
+import { whyForParent } from './parentWhys'
 
 type Example = ParentStuckLesson['mistakes'][number]['examples'][number]
 
@@ -39,24 +39,14 @@ const findQuestion = (node: PlayerNode, example: Example): { answer: string; why
   return q ? { answer: q.answer, whys: (q as PQ & { whys?: Record<string, string> }).whys } : null
 }
 
-/*
- * Mistake notes are written around the lesson's own example. A note that quotes numbers or letters
- * the child's question does not have would be describing another question, so that part is dropped.
- */
-const safeDid = (did: string, example: Example | undefined) => {
-  const prompt = example?.prompt || ''
-  const typed = example?.typedAnswer || ''
-  const text = did.trim().replace(/\.$/, '')
-  if (usesOnlyKnownTokens(text, prompt, typed)) return text
-  const lead = text.split(/,\s|;\s|\s\(/)[0]
-  return lead.split(' ').length >= 2 && /[a-z]$/i.test(lead) && !tokensOf(lead).length ? lead : null
+interface MistakeWords {
+  did: string
+  why: string
+  listen: string
 }
 
-const safeFeedback = (feedback: string, example: Example) =>
-  (feedback.match(/[^.?!]+[.?!]*(\s|$)/g) || [])
-    .map((sentence) => sentence.trim())
-    .filter((sentence) => usesOnlyKnownTokens(sentence, example.prompt, example.typedAnswer))
-    .join(' ')
+/** Every mistake in the lesson files, worded for parents. Loaded only when a parent screen needs it. */
+const loadWords = (): Promise<Record<string, MistakeWords>> => import('./parentMistakeWords.json').then((file) => file.default)
 
 const resolved = (node: PlayerNode, examples: Example[]) => {
   for (const example of examples) {
@@ -66,50 +56,55 @@ const resolved = (node: PlayerNode, examples: Example[]) => {
   return null
 }
 
-/** The grouped mistakes shown on the subject screen, per gap name. */
+const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
+
+/** The grouped mistakes shown on the subject screen, per gap name, and the lesson they were seen on. */
 export const mistakeLists = async (lessons: ParentStuckLesson[]) => {
-  const out: Record<string, { label: string; count: number }[]> = {}
+  const lists: Record<string, { label: string; count: number }[]> = {}
+  const from: Record<string, string> = {}
+  const words = await loadWords()
   await Promise.all(lessons.map(async (lesson) => {
     const node = await loadLessonFile(lesson.nodeId)
     if (!node) return
     const counts = new Map<string, number>()
     for (const mistake of lesson.mistakes) {
-      const known = node.mistakes.find((item) => item.id === mistake.mistakeId)
-      if (!known) continue
-      const label = safeDid(known.did, resolved(node, mistake.examples)?.example)
-      if (label) counts.set(label, (counts.get(label) || 0) + mistake.count)
+      const entry = words[mistake.mistakeId]
+      if (!entry || !node.mistakes.some((item) => item.id === mistake.mistakeId)) continue
+      const label = capital(entry.did)
+      counts.set(label, (counts.get(label) || 0) + mistake.count)
     }
-    if (counts.size) out[lesson.title] = [...counts].map(([label, count]) => ({ label, count }))
+    if (!counts.size) return
+    lists[lesson.title] = [...counts].map(([label, count]) => ({ label, count }))
+    if (node.title !== lesson.title) from[lesson.title] = node.title
   }))
-  return out
+  return { lists, from }
 }
 
 /** The walk-through for the top mistake with a question we can show, or null (the two-step version). */
 export const buildWalkthrough = async (childName: string, lesson: ParentStuckLesson): Promise<WalkthroughData | null> => {
   const node = await loadLessonFile(lesson.nodeId)
   if (!node) return null
+  const words = await loadWords()
   for (const mistake of [...lesson.mistakes].sort((a, b) => b.count - a.count)) {
-    const known = node.mistakes.find((item) => item.id === mistake.mistakeId)
-    const stepInfo = node.steps.find((item) => item.id === known?.stepId)
+    const entry = words[mistake.mistakeId]
     const hit = resolved(node, mistake.examples)
-    if (!known || !stepInfo || !hit) continue
+    if (!entry || !hit || !node.mistakes.some((item) => item.id === mistake.mistakeId)) continue
     const next = node.nextNodeId ? await loadLessonFile(node.nextNodeId) : null
-    const why = node.steps.map((item) => hit.question.whys?.[item.id]).filter((line): line is string => !!line)
-    const did = safeDid(known.did, hit.example)
+    const whys = node.steps.map((item) => hit.question.whys?.[item.id]).filter((line): line is string => !!line).map(whyForParent)
     return {
       lessonTitle: node.title,
       needFor: next?.prereqNodeId === node.nodeId ? `${childName} needs this for the next lesson, ${next.title}.` : undefined,
       question: prettyPowers(hit.example.prompt),
       tries: { wrong: mistake.count, total: lesson.tries.total },
-      listenFor: stepInfo.label,
+      listenFor: entry.listen,
       askLine: 'Show me how you work this one out.',
       real: {
         typedAnswer: prettyPowers(hit.example.typedAnswer),
-        did: did ? did.charAt(0).toUpperCase() + did.slice(1) : null,
-        stepLabel: stepInfo.label,
-        feedback: safeFeedback(known.feedback, hit.example),
-        why: [...new Set(why.length ? why : node.steps.map((item) => item.label))].map(prettyPowers),
+        did: capital(entry.did),
+        reason: entry.why,
+        why: [...new Set(whys.length ? whys : node.steps.map((item) => item.label))].map(prettyPowers),
         answer: prettyPowers(hit.question.answer),
+        gapTitle: node.title === lesson.title ? null : lesson.title,
       },
     }
   }

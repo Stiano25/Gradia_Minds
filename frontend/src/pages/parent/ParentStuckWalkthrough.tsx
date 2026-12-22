@@ -14,7 +14,8 @@ const Underlined = ({ text, part }: { text: string; part?: string }) => {
 
 /** Long questions and step labels are set smaller so they read well on a phone. */
 const Question = ({ text, big = false }: { text: string; big?: boolean }) => (
-  <p className={text.length > 24 ? 'ph-qtext' : `ph-math ${big ? 'ph-math-big' : ''}`}><Maths text={text} /></p>
+  // The span keeps words and sums in one line of text, so the sum layout does not space them apart.
+  <p className={text.length > 24 ? 'ph-qtext' : `ph-math ${big ? 'ph-math-big' : ''}`}><span><Maths text={text} /></span></p>
 )
 
 const LABELS = ['The question', 'What {name} does', 'Why', 'The right way', 'How you can help']
@@ -116,7 +117,7 @@ export const ParentStuckWalkthrough = () => {
   const real = data?.real
   const aside = (underline = false) => (
     <div className="ph-paper ph-wk-aside">
-      <p className="ph-cap">{data ? (data.topic ? `${data.topic} · ` : '') : `${subject.name} · `}{data ? data.lessonTitle : 'The lesson'}</p>
+      <p className="ph-cap">{real?.gapTitle ? 'A question from ' : data ? (data.topic ? `${data.topic} · ` : '') : `${subject.name} · `}{data ? data.lessonTitle : 'The lesson'}</p>
       {real && data ? <Question text={data.question} big /> : (
         <p className={`ph-math ${data ? 'ph-math-big' : ''}`}>
           {!data ? lessonTitle : underline ? <Underlined text={data.question} part={data.check?.options.find((option) => option.correct)?.label} /> : <Maths text={data.question} />}
@@ -223,13 +224,18 @@ export const ParentStuckWalkthrough = () => {
       heading = many ? `${name} keeps getting questions like this wrong` : `${name} got this one wrong`
       body = !wide && (
         <div className="ph-paper">
-          <p className="ph-cap">{data.lessonTitle}</p>
+          <p className="ph-cap">{real.gapTitle ? `A question from ${data.lessonTitle}` : data.lessonTitle}</p>
           <Question text={data.question} big />
         </div>
       )
-      foot = data.needFor && <p className="ph-sub">{data.needFor}</p>
+      foot = (
+        <>
+          {real.gapTitle && <p className="ph-sub">{name} has not learned {real.gapTitle} yet. This lesson builds on it.</p>}
+          {data.needFor && <p className="ph-sub">{data.needFor}</p>}
+        </>
+      )
     } else if (step === 1) {
-      heading = real.did || `What ${name} wrote`
+      heading = real.did
       body = (
         <div className="ph-paper">
           {!wide && (
@@ -249,10 +255,17 @@ export const ParentStuckWalkthrough = () => {
         <p className="ph-sub ph-num"><b>{data.tries.wrong} of {name}&rsquo;s {data.tries.total} tries</b> went this way.</p>
       )
     } else if (step === 2) {
-      heading = real.stepLabel
+      heading = real.typedAnswer.length > 12 ? 'Why this is wrong' : `Why ${real.typedAnswer} is wrong`
       body = (
         <div className="ph-paper">
-          {real.feedback ? <p className="ph-qtext"><Maths text={real.feedback} /></p> : <Question text={data.question} />}
+          {!wide && (
+            <>
+              <Question text={data.question} />
+              <hr className="ph-rule" />
+            </>
+          )}
+          <p className="ph-why"><Maths text={`${name} answered ${real.typedAnswer}. The right answer is ${real.answer}.`} /></p>
+          <p className="ph-why"><Maths text={real.reason} /></p>
         </div>
       )
     } else if (step === 3) {
@@ -269,7 +282,7 @@ export const ParentStuckWalkthrough = () => {
           <p className="ph-math ph-math-lines is-right"><Maths text={real.answer} /></p>
         </div>
       )
-      foot = <p className="ph-sub">This is how the lesson shows it to {name}.</p>
+      foot = <p className="ph-sub">These are the lesson&rsquo;s steps for this question.</p>
     } else {
       heading = 'One thing you can do'
       body = (
@@ -360,7 +373,7 @@ export const ParentStuckWalkthrough = () => {
   return frame(
     <Head title={title} step={step} total={5} label={label(step)} onBack={goBack} />,
     <div className="ph-fade" key={step}>
-      <h2 className={`ph-h ph-h-step ${real && heading.length > 40 ? 'ph-h-long' : ''}`}>{heading}</h2>
+      <h2 className={`ph-h ph-h-step ${real && heading.length > 40 ? 'ph-h-long' : ''}`}><Maths text={heading} /></h2>
       {body}
       {foot}
     </div>,

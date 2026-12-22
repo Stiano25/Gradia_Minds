@@ -25,6 +25,8 @@ export interface SubjectSummary {
   lessons: SubjectLesson[]
   /** Grouped wrong answers per gap name, from the child's saved answers. */
   mistakes?: Record<string, { label: string; count: number }[]>
+  /** Per gap name: the later lesson whose answers show those mistakes, when it is not the gap lesson itself. */
+  mistakesFrom?: Record<string, string>
   /** Topics (lesson families) the weekly report mentions for this subject. */
   topics: { name: string; status: 'on_track' | 'likely_gap' | 'not_enough_data'; gaps: string[] }[]
 }
@@ -168,8 +170,12 @@ export const loadChildHome = async (child: HomeChild, sample: boolean, force = f
   if (stuckResult.status === 'rejected') console.error('Failed to load stuck lessons:', stuckResult.reason)
   else {
     for (const subject of subjects) {
-      const own = subject.gaps.filter((gap) => stuckResult.value[gap]).map((gap) => [gap, stuckResult.value[gap]])
-      if (own.length) subject.mistakes = Object.fromEntries(own)
+      const { lists, from } = stuckResult.value
+      const own = subject.gaps.filter((gap) => lists[gap]).map((gap) => [gap, lists[gap]])
+      if (own.length) {
+        subject.mistakes = Object.fromEntries(own)
+        subject.mistakesFrom = from
+      }
     }
   }
   const data: ChildHome = {
