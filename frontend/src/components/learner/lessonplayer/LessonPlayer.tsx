@@ -281,7 +281,7 @@ function FitTitle({ text }: { text: string }) {
   )
 }
 
-/** The end-of-round screen: the approved round-done finishing moment (thread, voice note or story) on the dark stage. */
+/** The end-of-round screen: the approved round-done finishing moment (the voice note) on the dark stage. */
 export function SummaryView({
   score,
   total,
