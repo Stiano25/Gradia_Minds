@@ -1,12 +1,14 @@
-import { useLocation, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import { isSampleMode, PACE_SUBJECT, paceOf, PLANNED_MATHS_LESSONS, withSample } from './home/parentHomeData'
 import { BackLink, Dock, LoadError, Skeleton, Stage, useChildHome } from './home/parentParts'
+import { togetherLink, useTogether } from './home/togetherApi'
 
 /** What this week's pace means over a whole school year (practice-pace-calc-2026-12-20.md: about 300 Maths rounds a grade, 8 a week finishes it in 36 school weeks). */
 export const ParentPace = () => {
   const { childId } = useParams()
   const sample = isSampleMode(useLocation().search)
   const [state, retry] = useChildHome(childId)
+  const [together] = useTogether(childId, sample)
   if (state.status === 'loading') return <Stage><Skeleton /></Stage>
   if (state.status !== 'ready') return <Stage><LoadError message="We couldn't load the pace." onRetry={retry} /></Stage>
   const { child, report } = state.home
@@ -71,8 +73,15 @@ export const ParentPace = () => {
       <p className="ph-note ph-pace-small">
         {planned ? `${grade} ${PACE_SUBJECT} has ${planned} planned lessons. ` : ''}Times are estimates until we measure real learners.
       </p>
-      {/* OPEN: Together time (step 07) */}
-      <Dock label={`Back to ${name}`} to={back} arrow={false} />
+      {together ? (
+        <Dock
+          label="Pick a time together"
+          to={togetherLink(`/parent/child/${childId}/together`, sample)}
+          ghost={<Link to={back} className="ph-ghost">Back to {name}</Link>}
+        />
+      ) : (
+        <Dock label={`Back to ${name}`} to={back} arrow={false} />
+      )}
     </Stage>
   )
 }

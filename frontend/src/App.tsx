@@ -95,6 +95,9 @@ const ParentSubject = lazy(() =>
 const ParentSubjects = lazy(() =>
   import('@/pages/parent/ParentSubjects').then((m) => ({ default: m.ParentSubjects }))
 )
+const ParentTogether = lazy(() =>
+  import('@/pages/parent/ParentTogether').then((m) => ({ default: m.ParentTogether }))
+)
 const ParentPace = lazy(() =>
   import('@/pages/parent/ParentPace').then((m) => ({ default: m.ParentPace }))
 )
@@ -474,6 +477,14 @@ function App() {
           element={
             <ProtectedRoute requiredRole="parent">
               <ParentPace />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/parent/child/:childId/together"
+          element={
+            <ProtectedRoute requiredRole="parent">
+              <ParentTogether />
             </ProtectedRoute>
           }
         />
