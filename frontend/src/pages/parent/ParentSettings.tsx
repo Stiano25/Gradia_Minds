@@ -19,7 +19,7 @@ import { PinKeypad } from '@/components/auth/PinKeypad'
 import { AvatarPicker } from '@/components/auth/AvatarPicker'
 import { Avatar } from '@/components/avatars'
 import { useReportLanguage, type ReportLanguage } from '@/components/parent/useReportLanguage'
-import { BackLink, Dock, Stage } from './home/parentParts'
+import { BackLink, Dock, Split, Stage, useWide } from './home/parentParts'
 import '@/styles/parent-settings.css'
 
 // WhatsApp is parked (2026-12-20). The code stays; flip this to show the section again.
@@ -30,8 +30,9 @@ const COPY: Record<ReportLanguage, { settings: string; logout: string; logoutTit
   sw: { settings: 'Mipangilio', logout: 'Toka', logoutTitle: 'Kutoka?', logoutAsk: 'Toka kwenye Gradia kwenye simu hii?', cancel: 'Ghairi' },
 }
 
-const Back = ({ onClick, label }: { onClick: () => void; label: string }) => (
-  <div className="ph-top">
+// On wide screens the settings list stays beside the open screen, so "Back to Settings" is not needed there.
+const Back = ({ onClick, label, listShown }: { onClick: () => void; label: string; listShown: boolean }) => (
+  listShown && label === 'Settings' ? null : <div className="ph-top">
     <button type="button" className="ph-back" onClick={onClick} aria-label={`Back to ${label}`}>
       <ArrowLeft size={24} aria-hidden="true" />
     </button>
@@ -249,7 +250,12 @@ export const ParentSettings = () => {
   const [selectedChildId, setSelectedChildId] = useState<string | null>(null)
   const [copied, setCopied] = useState(false)
 
-  const activeChild = children.find((c) => c.id === selectedChildId) || null
+  // Wide screens show the list on the left and one screen on the right: the first child until a row is picked.
+  const wide = useWide()
+  const activeChild = children.find((c) => c.id === selectedChildId) || (wide ? children[0] : null) || null
+  const shownView: View = wide && view === 'list' && !loading ? (children.length ? 'child' : 'plan') : view
+  const overlay = editingChild || pinResetTarget || deletingChild || showDeleteAccountModal
+  const currentRow = (on: boolean) => (wide && on ? 'true' as const : undefined)
 
   // Each short screen starts at its top.
   const screenKey = [view, selectedChildId, editingChild?.id, pinResetTarget?.id, deletingChild?.id, showDeleteAccountModal].join('|')
@@ -261,6 +267,10 @@ export const ParentSettings = () => {
   }
 
   const go = (next: View, childId: string | null = null) => {
+    setEditingChild(null)
+    closeReset()
+    closeDeleteChild()
+    closeDeleteAccount()
     setStatusMessage(null)
     setSelectedChildId(childId)
     setView(next)
@@ -313,12 +323,161 @@ export const ParentSettings = () => {
   const canAddChildBlocked =
     access?.canAddChild && !access.canAddChild.allowed && access.canAddChild.code !== 'MAX_CHILDREN_REACHED'
 
+  const listScreen = (
+      <>
+        <div className="ph-top"><BackLink to="/parent" label="Back to home" /></div>
+        <h1 className="ph-h pst-title">{copy.settings}</h1>
+        {!wide && toast}
+
+        {/* Children */}
+        <section className="pst-group" aria-labelledby="children-title">
+          <p id="children-title" className="pst-label">Children</p>
+          {loading ? (
+            <div aria-busy="true"><div className="pst-pulse" /><div className="pst-pulse" /></div>
+          ) : (
+            <ul className="pst-rows">
+              {children.map((child) => (
+                <li key={child.id}>
+                  <button type="button" className="pst-row" aria-current={currentRow(activeChild?.id === child.id && (shownView === 'child' || Boolean(editingChild || deletingChild || (pinResetTarget && pinResetTarget.id !== parent?.id))))} onClick={() => go('child', child.id)}>
+                    <Avatar id={child.avatar || ''} size={44} />
+                    <span className="pst-row-main">
+                      <span className="pst-row-name block">{child.name}</span>
+                      {child.grade && <span className="pst-row-meta block">Grade {child.grade}</span>}
+                    </span>
+                    <Chevron />
+                  </button>
+                </li>
+              ))}
+              {children.length < 6 && (
+                <li>
+                  {canAddChildBlocked && access?.canAddChild ? (
+                    <div className="pst-row pst-static" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 4, padding: '14px 2px' }}>
+                      <span className="pst-row-name inline-flex items-center gap-2"><Lock className="h-4 w-4" aria-hidden /> Adding children locked</span>
+                      <span className="pst-row-meta">{access.canAddChild.message}</span>
+                      <button type="button" onClick={() => navigate('/parent/plans')} className="pst-row is-yellow" style={{ minHeight: 44 }}>
+                        <span className="pst-row-name">
+                          {access.canAddChild.code === 'CHILD_SLOT_LIMIT_REACHED' ? 'Upgrade or add child slot' : 'Resubscribe to add child'}
+                        </span>
+                      </button>
+                    </div>
+                  ) : (
+                    <button type="button" onClick={() => navigate('/profiles')} className="pst-row is-green">
+                      <Plus className="h-5 w-5" aria-hidden />
+                      <span className="pst-row-main">
+                        <span className="pst-row-name">{children.length === 0 ? 'Add your first child' : 'Add child'}</span>
+                      </span>
+                    </button>
+                  )}
+                </li>
+              )}
+            </ul>
+          )}
+        </section>
+
+        {/* Parent PIN */}
+        {parent && (
+          <section className="pst-group" aria-labelledby="pin-title">
+            <p id="pin-title" className="pst-label">Parent PIN</p>
+            <ul className="pst-rows">
+              <li>
+                <button type="button" className="pst-row" aria-current={currentRow(pinResetTarget?.id === parent.id)} onClick={() => { go('list'); setPinResetTarget(parent) }}>
+                  <span className="pst-row-main">
+                    <span className="pst-row-name block">Change PIN</span>
+                    <span className="pst-row-meta block">Your 4-digit PIN protects reports, child profiles and billing.</span>
+                  </span>
+                  <Chevron />
+                </button>
+              </li>
+            </ul>
+          </section>
+        )}
+
+        {/* WhatsApp is parked (Stiano, 2026-12-20): code kept, section hidden. Set SHOW_WHATSAPP to true to bring it back. */}
+        {SHOW_WHATSAPP && (
+          <section className="pst-group" aria-labelledby="whatsapp-title">
+            <p id="whatsapp-title" className="pst-label">WhatsApp updates</p>
+            <p className="pst-note">
+              Receive a weekly family learning report and subscription reminders at the phone number on your account.
+              The message links back to your signed-in parent dashboard; it will not include your child’s detailed learning data.
+            </p>
+            {whatsappPhone && <p className="pst-note">WhatsApp number: {whatsappPhone}</p>}
+            {whatsappError && <p role="alert" className="pst-err">{whatsappError}</p>}
+            <label className="flex items-start gap-3 text-[15px]">
+              <input
+                type="checkbox"
+                checked={whatsappEnabled}
+                disabled={whatsappLoading || whatsappSaving || !whatsappPhone}
+                onChange={(event) => void updateWhatsAppPreference(event.target.checked)}
+                className="mt-1 h-4 w-4 accent-[#14D466]"
+              />
+              <span>
+                {whatsappSaving ? 'Saving…' : 'I agree to receive these WhatsApp messages.'}
+                <span className="pst-hint block">This is optional. Turn it off here or reply STOP at any time.</span>
+              </span>
+            </label>
+            {!whatsappPhone && !whatsappLoading && (
+              <p className="pst-hint">Add a valid phone number to your account before enabling WhatsApp updates.</p>
+            )}
+          </section>
+        )}
+
+        {/* Plan */}
+        <section className="pst-group" aria-labelledby="plan-title">
+          <p id="plan-title" className="pst-label">Plan</p>
+          <ul className="pst-rows">
+            <li>
+              <button type="button" className="pst-row" aria-current={currentRow(!overlay && shownView === 'plan')} onClick={() => go('plan')}>
+                <span className="pst-row-main">
+                  <span className="pst-row-name block">Plan and payments</span>
+                  <span className="pst-row-meta block">
+                    {billingLoading
+                      ? 'Loading...'
+                      : subscription
+                        ? `${subscription.plan?.name || (subscription.is_trial ? 'Free trial' : 'Family plan')} · ${subscription.status}`
+                        : 'No plan yet'}
+                  </span>
+                </span>
+                <Chevron />
+              </button>
+            </li>
+          </ul>
+        </section>
+
+        {/* Account */}
+        <section className="pst-group" aria-labelledby="account-title">
+          <p id="account-title" className="pst-label">Account</p>
+          <ul className="pst-rows">
+            <li>
+              <Link to="/privacy" className="pst-row">
+                <span className="pst-row-main"><span className="pst-row-name">Privacy notice</span></span>
+                <Chevron />
+              </Link>
+            </li>
+            <li>
+              <button type="button" className="pst-row" aria-current={currentRow(!overlay && shownView === 'logout')} onClick={() => go('logout')}>
+                <span className="pst-row-main"><span className="pst-row-name">{copy.logout}</span></span>
+                <Chevron />
+              </button>
+            </li>
+            <li>
+              <button type="button" className="pst-row is-yellow" aria-current={currentRow(showDeleteAccountModal)} onClick={() => { go('list'); setShowDeleteAccountModal(true) }}>
+                <span className="pst-row-main">
+                  <span className="pst-row-name block">Delete account</span>
+                  <span className="pst-row-meta block">Permanently deletes you, your children, their quiz history, subscriptions and consents.</span>
+                </span>
+              </button>
+            </li>
+          </ul>
+        </section>
+      </>
+  )
+
   let screen: ReactNode
 
   if (showDeleteAccountModal) {
     screen = (
       <>
-        <Back onClick={closeDeleteAccount} label="Settings" />
+        <Back onClick={closeDeleteAccount} label="Settings" listShown={wide} />
         <h1 className="ph-h pst-title">Delete family account?</h1>
         {toast}
         <p className="pst-warn">
@@ -344,7 +503,7 @@ export const ParentSettings = () => {
             tone="yellow"
             label={deletingAccountLoading ? 'Deleting account...' : 'Delete account'}
             disabled={deletingAccountLoading || !deleteAccountPassword}
-            ghost={<button type="button" onClick={closeDeleteAccount} className="ph-ghost">{copy.cancel}</button>}
+            ghost={<button type="button" onClick={closeDeleteAccount} className="ph-ghost" data-esc>{copy.cancel}</button>}
           />
         </form>
       </>
@@ -352,7 +511,7 @@ export const ParentSettings = () => {
   } else if (deletingChild) {
     screen = (
       <>
-        <Back onClick={closeDeleteChild} label={deletingChild.name} />
+        <Back onClick={closeDeleteChild} label={deletingChild.name} listShown={wide} />
         <h1 className="ph-h pst-title">Remove {deletingChild.name}?</h1>
         {toast}
         <p className="pst-warn">
@@ -372,7 +531,7 @@ export const ParentSettings = () => {
             tone="yellow"
             label={deletingChildLoading ? 'Removing...' : 'Remove forever'}
             disabled={deletingChildLoading || parentPinForDelete.length !== 4}
-            ghost={<button type="button" onClick={closeDeleteChild} className="ph-ghost">{copy.cancel}</button>}
+            ghost={<button type="button" onClick={closeDeleteChild} className="ph-ghost" data-esc>{copy.cancel}</button>}
           />
         </form>
       </>
@@ -381,7 +540,7 @@ export const ParentSettings = () => {
     const isParentPin = parent?.id === pinResetTarget.id
     screen = (
       <>
-        <Back onClick={closeReset} label={isParentPin ? 'Settings' : pinResetTarget.name} />
+        <Back onClick={closeReset} label={isParentPin ? 'Settings' : pinResetTarget.name} listShown={wide} />
         <h1 className="ph-h pst-title">{isParentPin ? 'Change your PIN' : `Reset PIN for ${pinResetTarget.name}`}</h1>
         <p className="ph-sub pst-sub">Enter your account password to set a new 4-digit PIN.</p>
         {toast}
@@ -398,23 +557,25 @@ export const ParentSettings = () => {
               required
             />
           </div>
-          <div className="pst-field">
-            <p className="pst-flabel" id="reset-pin">{isParentPin ? 'Your new PIN' : `${pinResetTarget.name}'s new PIN`}</p>
-            <PinKeypad label="New 4-digit PIN" value={newPin} onChange={setNewPin} />
-          </div>
-          <div className="pst-field">
-            <p className="pst-flabel" id="reset-pin-again">Type the new PIN again</p>
-            <PinKeypad label="Type the new 4-digit PIN again" value={confirmNewPin} onChange={setConfirmNewPin} bad={confirmNewPin.length === 4 && newPin.length === 4 && newPin !== confirmNewPin} />
-            {confirmNewPin.length === 4 && newPin.length === 4 && newPin !== confirmNewPin && (
-              <p role="alert" className="pst-err" style={{ marginTop: 8 }}>The two PINs do not match. Try again.</p>
-            )}
+          <div className="pst-pins">
+            <div className="pst-field">
+              <p className="pst-flabel" id="reset-pin">{isParentPin ? 'Your new PIN' : `${pinResetTarget.name}'s new PIN`}</p>
+              <PinKeypad label="New 4-digit PIN" value={newPin} onChange={setNewPin} />
+            </div>
+            <div className="pst-field">
+              <p className="pst-flabel" id="reset-pin-again">Type the new PIN again</p>
+              <PinKeypad label="Type the new 4-digit PIN again" value={confirmNewPin} onChange={setConfirmNewPin} bad={confirmNewPin.length === 4 && newPin.length === 4 && newPin !== confirmNewPin} />
+              {confirmNewPin.length === 4 && newPin.length === 4 && newPin !== confirmNewPin && (
+                <p role="alert" className="pst-err" style={{ marginTop: 8 }}>The two PINs do not match. Try again.</p>
+              )}
+            </div>
           </div>
           <Dock
             submit
             arrow={false}
             label={savingPin ? 'Resetting...' : isParentPin ? 'Save new PIN' : 'Reset PIN'}
             disabled={savingPin || newPin.length !== 4 || newPin !== confirmNewPin || !accountPassword}
-            ghost={<button type="button" onClick={closeReset} className="ph-ghost">{copy.cancel}</button>}
+            ghost={<button type="button" onClick={closeReset} className="ph-ghost" data-esc>{copy.cancel}</button>}
           />
         </form>
       </>
@@ -422,7 +583,7 @@ export const ParentSettings = () => {
   } else if (editingChild) {
     screen = (
       <>
-        <Back onClick={() => setEditingChild(null)} label={editingChild.name} />
+        <Back onClick={() => setEditingChild(null)} label={editingChild.name} listShown={wide} />
         <h1 className="ph-h pst-title">Edit {editingChild.name}</h1>
         {toast}
         <form onSubmit={handleSaveEdit}>
@@ -461,8 +622,11 @@ export const ParentSettings = () => {
             </p>
           </div>
 
-          <div className="pst-avatars">
-            <AvatarPicker selectedAvatar={editAvatar} onSelect={setEditAvatar} />
+          <div className="pst-avatarrow">
+            {wide && <span className="pst-avatarbig"><Avatar id={editAvatar} name={editName} size={160} /></span>}
+            <div className="pst-avatars">
+              <AvatarPicker selectedAvatar={editAvatar} onSelect={setEditAvatar} />
+            </div>
           </div>
 
           {editError && <p role="alert" className="pst-err" style={{ marginTop: 16 }}>{editError}</p>}
@@ -472,15 +636,15 @@ export const ParentSettings = () => {
             arrow={false}
             label={savingEdit ? 'Saving...' : 'Save changes'}
             disabled={savingEdit || editGrade === null}
-            ghost={<button type="button" onClick={() => setEditingChild(null)} className="ph-ghost">{copy.cancel}</button>}
+            ghost={<button type="button" onClick={() => setEditingChild(null)} className="ph-ghost" data-esc>{copy.cancel}</button>}
           />
         </form>
       </>
     )
-  } else if (view === 'child' && activeChild) {
+  } else if (shownView === 'child' && activeChild) {
     screen = (
       <>
-        <Back onClick={() => go('list')} label="Settings" />
+        <Back onClick={() => go('list')} label="Settings" listShown={wide} />
         <h1 className="ph-h pst-title">{activeChild.name}</h1>
         {activeChild.grade && <p className="ph-sub pst-sub">Grade {activeChild.grade}</p>}
         {toast}
@@ -523,24 +687,24 @@ export const ParentSettings = () => {
         </ul>
       </>
     )
-  } else if (view === 'logout') {
+  } else if (shownView === 'logout') {
     screen = (
       <>
-        <Back onClick={() => go('list')} label="Settings" />
+        <Back onClick={() => go('list')} label="Settings" listShown={wide} />
         <h1 className="ph-h pst-title">{copy.logoutTitle}</h1>
         <p className="ph-sub pst-sub">{copy.logoutAsk}</p>
         <Dock
           arrow={false}
           label={copy.logout}
           onClick={handleLogout}
-          ghost={<button type="button" onClick={() => go('list')} className="ph-ghost">{copy.cancel}</button>}
+          ghost={<button type="button" onClick={() => go('list')} className="ph-ghost" data-esc>{copy.cancel}</button>}
         />
       </>
     )
-  } else if (view === 'plan') {
+  } else if (shownView === 'plan') {
     screen = (
       <>
-        <Back onClick={() => go('list')} label="Settings" />
+        <Back onClick={() => go('list')} label="Settings" listShown={wide} />
         <h1 className="ph-h pst-title">Plan and payments</h1>
         {toast}
         <div className="pst-group">
@@ -618,159 +782,24 @@ export const ParentSettings = () => {
       </>
     )
   } else {
-    screen = (
-      <>
-        <div className="ph-top"><BackLink to="/parent" label="Back to home" /></div>
-        <h1 className="ph-h pst-title">{copy.settings}</h1>
-        {toast}
+    screen = null
+  }
 
-        {/* Children */}
-        <section className="pst-group" aria-labelledby="children-title">
-          <p id="children-title" className="pst-label">Children</p>
-          {loading ? (
-            <div aria-busy="true"><div className="pst-pulse" /><div className="pst-pulse" /></div>
-          ) : (
-            <ul className="pst-rows">
-              {children.map((child) => (
-                <li key={child.id}>
-                  <button type="button" className="pst-row" onClick={() => go('child', child.id)}>
-                    <Avatar id={child.avatar || ''} size={44} />
-                    <span className="pst-row-main">
-                      <span className="pst-row-name block">{child.name}</span>
-                      {child.grade && <span className="pst-row-meta block">Grade {child.grade}</span>}
-                    </span>
-                    <Chevron />
-                  </button>
-                </li>
-              ))}
-              {children.length < 6 && (
-                <li>
-                  {canAddChildBlocked && access?.canAddChild ? (
-                    <div className="pst-row pst-static" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 4, padding: '14px 2px' }}>
-                      <span className="pst-row-name inline-flex items-center gap-2"><Lock className="h-4 w-4" aria-hidden /> Adding children locked</span>
-                      <span className="pst-row-meta">{access.canAddChild.message}</span>
-                      <button type="button" onClick={() => navigate('/parent/plans')} className="pst-row is-yellow" style={{ minHeight: 44 }}>
-                        <span className="pst-row-name">
-                          {access.canAddChild.code === 'CHILD_SLOT_LIMIT_REACHED' ? 'Upgrade or add child slot' : 'Resubscribe to add child'}
-                        </span>
-                      </button>
-                    </div>
-                  ) : (
-                    <button type="button" onClick={() => navigate('/profiles')} className="pst-row is-green">
-                      <Plus className="h-5 w-5" aria-hidden />
-                      <span className="pst-row-main">
-                        <span className="pst-row-name">{children.length === 0 ? 'Add your first child' : 'Add child'}</span>
-                      </span>
-                    </button>
-                  )}
-                </li>
-              )}
-            </ul>
-          )}
-        </section>
-
-        {/* Parent PIN */}
-        {parent && (
-          <section className="pst-group" aria-labelledby="pin-title">
-            <p id="pin-title" className="pst-label">Parent PIN</p>
-            <ul className="pst-rows">
-              <li>
-                <button type="button" className="pst-row" onClick={() => { setStatusMessage(null); setPinResetTarget(parent) }}>
-                  <span className="pst-row-main">
-                    <span className="pst-row-name block">Change PIN</span>
-                    <span className="pst-row-meta block">Your 4-digit PIN protects reports, child profiles and billing.</span>
-                  </span>
-                  <Chevron />
-                </button>
-              </li>
-            </ul>
-          </section>
-        )}
-
-        {/* WhatsApp is parked (Stiano, 2026-12-20): code kept, section hidden. Set SHOW_WHATSAPP to true to bring it back. */}
-        {SHOW_WHATSAPP && (
-          <section className="pst-group" aria-labelledby="whatsapp-title">
-            <p id="whatsapp-title" className="pst-label">WhatsApp updates</p>
-            <p className="pst-note">
-              Receive a weekly family learning report and subscription reminders at the phone number on your account.
-              The message links back to your signed-in parent dashboard; it will not include your child’s detailed learning data.
-            </p>
-            {whatsappPhone && <p className="pst-note">WhatsApp number: {whatsappPhone}</p>}
-            {whatsappError && <p role="alert" className="pst-err">{whatsappError}</p>}
-            <label className="flex items-start gap-3 text-[15px]">
-              <input
-                type="checkbox"
-                checked={whatsappEnabled}
-                disabled={whatsappLoading || whatsappSaving || !whatsappPhone}
-                onChange={(event) => void updateWhatsAppPreference(event.target.checked)}
-                className="mt-1 h-4 w-4 accent-[#14D466]"
-              />
-              <span>
-                {whatsappSaving ? 'Saving…' : 'I agree to receive these WhatsApp messages.'}
-                <span className="pst-hint block">This is optional. Turn it off here or reply STOP at any time.</span>
-              </span>
-            </label>
-            {!whatsappPhone && !whatsappLoading && (
-              <p className="pst-hint">Add a valid phone number to your account before enabling WhatsApp updates.</p>
-            )}
-          </section>
-        )}
-
-        {/* Plan */}
-        <section className="pst-group" aria-labelledby="plan-title">
-          <p id="plan-title" className="pst-label">Plan</p>
-          <ul className="pst-rows">
-            <li>
-              <button type="button" className="pst-row" onClick={() => go('plan')}>
-                <span className="pst-row-main">
-                  <span className="pst-row-name block">Plan and payments</span>
-                  <span className="pst-row-meta block">
-                    {billingLoading
-                      ? 'Loading...'
-                      : subscription
-                        ? `${subscription.plan?.name || (subscription.is_trial ? 'Free trial' : 'Family plan')} · ${subscription.status}`
-                        : 'No plan yet'}
-                  </span>
-                </span>
-                <Chevron />
-              </button>
-            </li>
-          </ul>
-        </section>
-
-        {/* Account */}
-        <section className="pst-group" aria-labelledby="account-title">
-          <p id="account-title" className="pst-label">Account</p>
-          <ul className="pst-rows">
-            <li>
-              <Link to="/privacy" className="pst-row">
-                <span className="pst-row-main"><span className="pst-row-name">Privacy notice</span></span>
-                <Chevron />
-              </Link>
-            </li>
-            <li>
-              <button type="button" className="pst-row" onClick={() => go('logout')}>
-                <span className="pst-row-main"><span className="pst-row-name">{copy.logout}</span></span>
-                <Chevron />
-              </button>
-            </li>
-            <li>
-              <button type="button" className="pst-row is-yellow" onClick={() => { setStatusMessage(null); setShowDeleteAccountModal(true) }}>
-                <span className="pst-row-main">
-                  <span className="pst-row-name block">Delete account</span>
-                  <span className="pst-row-meta block">Permanently deletes you, your children, their quiz history, subscriptions and consents.</span>
-                </span>
-              </button>
-            </li>
-          </ul>
-        </section>
-      </>
+  if (wide) {
+    return (
+      <Stage className="ph-w ph-w-settings">
+        <Split
+          className="ph-split-settings"
+          left={<div className="pst">{listScreen}</div>}
+          right={<div className="pst">{screen ?? <div aria-busy="true"><div className="pst-pulse" /><div className="pst-pulse" /></div>}</div>}
+        />
+      </Stage>
     )
   }
 
   return (
     <Stage>
-      <div className="pst">{screen}</div>
+      <div className="pst">{screen ?? listScreen}</div>
     </Stage>
   )
 }

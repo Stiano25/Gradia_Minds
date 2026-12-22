@@ -131,3 +131,64 @@
 .pl-notif span { display: block; font-weight: 400; color: #4a4658; }
 @keyframes pl-pulse { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(20, 212, 102, 0); } 50% { transform: scale(1.06); box-shadow: 0 0 0 8px rgba(20, 212, 102, 0.35); } }
 @media (prefers-reduced-motion: reduce) { .pl-notif { animation: none; } }
+
+@media (hover: hover) and (min-width: 768px) {
+  button.pl-row:not(:disabled):hover { transform: translateY(-2px); }
+  .pl-trial button:not(:disabled):hover, .pst-copy:hover, .pst-grade:hover { border-color: #B9B6C6; }
+}
+
+/* ---------- Tablet and laptop ---------- */
+@media (min-width: 768px) {
+  /* Settings: list on the left, the chosen row's screen on the right. */
+  .ph-col.ph-w-settings { max-width: 1200px; }
+  .ph-w-settings > .ph-split-settings { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; margin: 0 auto auto; align-items: stretch; }
+  .ph-split-settings .ph-pane-right { border-left: 1px solid rgba(255, 255, 255, 0.12); padding-left: 32px; }
+  .ph-split-settings .ph-pane-right > .pst { width: 100%; max-width: 640px; flex: 1; padding-top: 52px; }
+  /* All 24 avatars in as little height as possible; chosen one large beside them. */
+  .ph-split-settings .pst-avatars .grid { grid-template-columns: repeat(auto-fill, minmax(146px, 1fr)); gap: 8px; }
+  .ph-split-settings .pst-avatars button > :first-child { width: 52px !important; height: 52px !important; }
+  .ph-split-settings .ph-pane-right .ph-dock { margin-top: 8px; }
+  .ph-split-settings .pst-row[aria-current='true'] { background: rgba(255, 255, 255, 0.08); box-shadow: inset 3px 0 0 #14D466; padding-left: 12px; }
+  .pst-avatarbig { display: block; width: 160px; height: 160px; margin: 0 auto 16px; border-radius: 30%; overflow: hidden; }
+
+  /* Plans side by side. */
+  .ph-col.ph-w-plans { max-width: 940px; }
+  .ph-w-plans .pl-rows { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin-top: 36px; }
+  .ph-w-plans .pl-row { flex-direction: column; justify-content: space-between; margin-top: 0; text-align: center; min-height: 150px; }
+  .ph-w-plans .pl-main { flex: 1 0 auto; width: 100%; }
+  .ph-w-plans .pl-price { text-align: center; }
+  .ph-w-plans .pl-best { right: 16px; }
+  .ph-w-plans .pl-form, .ph-w-plans .pl-trial { width: 100%; max-width: 420px; margin-left: auto; margin-right: auto; }
+  .ph-w-plans .pl-form .ph-dock { position: static; padding: 0; background: none; }
+  .ph-w-plans .pl-form { scroll-margin-bottom: 16px; }
+}
+@media (min-width: 1024px) {
+  .pst-avatarrow { display: flex; align-items: flex-start; gap: 20px; }
+  .pst-avatarbig { flex: none; position: sticky; top: 16px; width: 130px; height: 130px; margin: 0; }
+  .pst-avatarbig > * { width: 130px !important; height: 130px !important; }
+  .pst-avatars { flex: 1; min-width: 0; }
+}
+@media (min-width: 768px) {
+  /* The list stays put while a long screen on the right scrolls. */
+  .ph-split-settings .ph-pane-left { position: sticky; top: 0; align-self: start; max-height: calc(100dvh - 32px); overflow-y: auto; scrollbar-width: thin; }
+  .ph-split-settings .lg-pin .lg-k { height: 52px; }
+}
+@media (min-width: 1024px) {
+  .pst-pins { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .pst-pins .lg-pin-field { width: 100%; }
+}
+@media (min-width: 768px) and (max-height: 759px) {
+  .ph-split-settings .ph-pane-right > .pst { padding-top: 12px; }
+  .ph-split-settings .pst-title { margin: 0 0 12px; }
+  .ph-split-settings .pst-sub { margin: -6px 0 12px; }
+  .ph-split-settings .pst-field { margin-bottom: 12px; }
+  .ph-split-settings .pst-group { margin-bottom: 10px; }
+  .ph-split-settings .pst-row { min-height: 44px; padding-top: 4px; padding-bottom: 4px; }
+  .ph-split-settings .pst-label { font-size: 13px; }
+  .ph-split-settings .pst-rows .pst-row-meta { line-height: 1.3; }
+  .ph-split-settings .pst-row img, .ph-split-settings .pst-row-main ~ img { max-height: 34px; }
+  .ph-split-settings .lg-pin .lg-k { height: 44px; font-size: 21px; }
+  .ph-split-settings .lg-pin .lg-pad { gap: 6px; padding-top: 4px; margin-top: 0; }
+  .ph-split-settings .lg-pin .lg-dots { margin: 6px 0 2px; }
+  .ph-split-settings .lg-pin .lg-pin-msg { min-height: 0; margin: 0; }
+}
