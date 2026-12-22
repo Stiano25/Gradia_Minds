@@ -13,7 +13,8 @@ Rule (Stiano): no app screen shows a logo that reads "Gradia Minds" (or "Gradia"
 | pages/landing/LoginParent.tsx, LoginLearnerFirstCard.tsx, pages/profiles/ProfilePicker.tsx, styles/stage.css, first-card.css | words lockup replaced, 34px high |
 | components/admin/ui/AdminShell.tsx | icon only in both sidebar states and the drawer |
 | App.tsx | loading icon has an accessible name |
-| styles/learner-states.css | lesson-not-found: removed the second icon that sat on top of the learner top bar and avatar |
+| pages/learner/player/LessonPlayerPage.tsx, components/stage/DarkStage.tsx, styles/stage.css | lesson-not-found now uses the same dark "We can't find that page" stage as the other 404, inside the learner frame; GreenStage.tsx deleted (no other users) |
+| styles/learner-states.css | loading screen fills the whole window |
 | public/brand/favicon.svg, .ico, -16, -32, apple-touch-icon.png | copied from E:\Gradia Minds\Icons\Favicon |
 
 The tab icon was the thicker "small mark" from the digital kit. The brand guidelines PDF (page 6) asks for the small mark under 24px; the newer exports in Icons\Favicon use the full icon. To switch back, revert the five favicon files.
