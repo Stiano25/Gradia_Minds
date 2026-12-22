@@ -101,7 +101,7 @@
 
 /* logo in the middle, the other control stays at its edge (Who's learning, parent login) */
 .gs-bar.mid { position: relative; justify-content: center; }
-.gs-bar.mid img { height: 28px; }
+.gs-bar.mid img { height: 34px; width: auto; }
 .gs-form .gs-ghost { flex-wrap: wrap; }
 .gs-bar.mid .gs-parent { position: absolute; right: 0; top: 0; }
 .gs-bar.mid .gs-back { position: absolute; left: 0; top: 0; }

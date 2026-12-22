@@ -58,7 +58,7 @@ export const LoginParent = () => {
           <button type="button" className="gs-back" onClick={() => navigate('/login')}>
             &lsaquo; Back
           </button>
-          <Logo variant="horizontal" tone="dark" alt="Gradia Minds" />
+          <Logo tone="dark" alt="Gradia Minds" />
         </div>
         <div className="gs-body">
           <h1 className="gs-h">Welcome back</h1>
