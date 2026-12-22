@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'reac
 import { ArrowLeft, X } from 'lucide-react'
 import { Avatar } from '@/components/avatars'
 import { isSampleMode, loadWalkthrough, setSelectedChildId, withSample, type WalkthroughData } from './home/parentHomeData'
-import { Dock, LoadError, Marked, Maths, Skeleton, Stage, useChildHome } from './home/parentParts'
+import { Dock, LoadError, Marked, Maths, Skeleton, Split, Stage, useChildHome, useWide } from './home/parentParts'
 
 /** The question with the part to do first underlined. */
 const Underlined = ({ text, part }: { text: string; part?: string }) => {
@@ -44,6 +44,7 @@ export const ParentStuckWalkthrough = () => {
   const [picked, setPicked] = useState<number | null>(null)
   const [data, setData] = useState<WalkthroughData | null>(null)
   const [dataReady, setDataReady] = useState(false)
+  const wide = useWide()
 
   const home = state.status === 'ready' ? state.home : null
   const subject = home?.subjects.find((item) => item.key === subjectKey)
@@ -106,77 +107,95 @@ export const ParentStuckWalkthrough = () => {
     </div>
   )
 
+  // Wide screens keep the question (or, for real families, the lesson) on the left while the steps change on the right.
+  const aside = (underline = false) => (
+    <div className="ph-paper ph-wk-aside">
+      <p className="ph-cap">{data ? (data.topic ? `${data.topic} · ` : '') : `${subject.name} · `}{data ? lessonTitle : 'The lesson'}</p>
+      <p className={`ph-math ${data ? 'ph-math-big' : ''}`}>
+        {!data ? lessonTitle : underline ? <Underlined text={data.question} part={data.check.options.find((option) => option.correct)?.label} /> : <Maths text={data.question} />}
+      </p>
+    </div>
+  )
+  const frame = (head: ReactNode, content: ReactNode, button: ReactNode, underline = false) => (
+    wide ? (
+      <Stage className="ph-w ph-w-walk">
+        {head}
+        <Split className="ph-split-walk" left={aside(underline)} right={<>{content}{button}</>} />
+      </Stage>
+    ) : (
+      <Stage>
+        {head}
+        {content}
+        {button}
+      </Stage>
+    )
+  )
+
   // ---- Real parents: only what we can back up (no question or working yet) ----
   if (!data) {
     if (step >= 2) {
-      return (
-        <Stage>
-          {endHead(() => setStep(1))}
-          <div className="ph-center ph-fade">
-            <span className="ph-end-avatar"><Avatar id={home.child.avatar || undefined} name={name} size={72} /></span>
-            <h1 className="ph-h ph-h-step">Thank you. Tell {name} well done for trying.</h1>
-            <p className="ph-sub">This screen changes as {name} practises.</p>
-          </div>
-          {endDock}
-        </Stage>
+      return frame(
+        endHead(() => setStep(1)),
+        <div className="ph-center ph-fade">
+          <span className="ph-end-avatar"><Avatar id={home.child.avatar || undefined} name={name} size={72} /></span>
+          <h1 className="ph-h ph-h-step">Thank you. Tell {name} well done for trying.</h1>
+          <p className="ph-sub">This screen changes as {name} practises.</p>
+        </div>,
+        endDock,
       )
     }
-    return (
-      <Stage>
-        <Head title={title} step={step} total={total} label={step === 0 ? 'The lesson' : 'How you can help'} onBack={goBack} />
-        <div className="ph-fade">
-          {step === 0 ? (
-            <>
-              <h2 className="ph-h ph-h-step">{name} needs help with {lessonTitle}</h2>
-              <p className="ph-sub">Gradia picked this from {name}&rsquo;s practice. A few minutes together helps.</p>
-            </>
-          ) : (
-            <>
-              <h2 className="ph-h ph-h-step">One thing you can do</h2>
-              <p className="ph-sub">Ask {name} to say out loud how they work out a {lessonTitle} question. Listen first. Don&rsquo;t correct yet.</p>
-            </>
-          )}
-        </div>
-        <Dock label={step === 0 ? 'Next' : 'Do it now'} onClick={next} />
-      </Stage>
+    return frame(
+      <Head title={title} step={step} total={total} label={step === 0 ? 'The lesson' : 'How you can help'} onBack={goBack} />,
+      <div className="ph-fade">
+        {step === 0 ? (
+          <>
+            <h2 className="ph-h ph-h-step">{name} needs help with {lessonTitle}</h2>
+            <p className="ph-sub">Gradia picked this from {name}&rsquo;s practice. A few minutes together helps.</p>
+          </>
+        ) : (
+          <>
+            <h2 className="ph-h ph-h-step">One thing you can do</h2>
+            <p className="ph-sub">Ask {name} to say out loud how they work out a {lessonTitle} question. Listen first. Don&rsquo;t correct yet.</p>
+          </>
+        )}
+      </div>,
+      <Dock label={step === 0 ? 'Next' : 'Do it now'} onClick={next} />,
     )
   }
 
   // ---- After step 5: "With {name}", then what happens next ----
   if (step === 5) {
-    return (
-      <Stage>
-        <div className="ph-top ph-top-title">
-          <button type="button" className="ph-back" onClick={() => setStep(4)} aria-label="Close"><X size={24} aria-hidden="true" /></button>
-          <p className="ph-with">With {name}</p>
-          <span className="ph-top-space" aria-hidden="true" />
-        </div>
-        <div className="ph-fade">
-          <h2 className="ph-h ph-h-step ph-quote">&ldquo;{data.askLine}&rdquo;</h2>
+    return frame(
+      <div className="ph-top ph-top-title">
+        <button type="button" className="ph-back" onClick={() => setStep(4)} aria-label="Close"><X size={24} aria-hidden="true" /></button>
+        <p className="ph-with">With {name}</p>
+        <span className="ph-top-space" aria-hidden="true" />
+      </div>,
+      <div className="ph-fade">
+        <h2 className="ph-h ph-h-step ph-quote">&ldquo;{data.askLine}&rdquo;</h2>
+        {!wide && (
           <div className="ph-paper">
             <p className="ph-cap">The question</p>
             <p className="ph-math"><Maths text={data.question} /></p>
           </div>
-          <p className="ph-cap ph-cap-dark">Listen for</p>
-          <p className="ph-listen"><Maths text={data.listenFor || ''} /></p>
-          <p className="ph-sub">If {name} says the + part, go through step 3 together.</p>
-          <button type="button" className="ph-link" onClick={() => setStep(2)}>Go to step 3</button>
-        </div>
-        <Dock label="Done" onClick={() => setStep(6)} arrow={false} />
-      </Stage>
+        )}
+        <p className="ph-cap ph-cap-dark">Listen for</p>
+        <p className="ph-listen"><Maths text={data.listenFor || ''} /></p>
+        <p className="ph-sub">If {name} says the + part, go through step 3 together.</p>
+        <button type="button" className="ph-link" onClick={() => setStep(2)}>Go to step 3</button>
+      </div>,
+      <Dock label="Done" onClick={() => setStep(6)} arrow={false} />,
     )
   }
   if (step >= 6) {
-    return (
-      <Stage>
-        {endHead(() => setStep(5))}
-        <div className="ph-center ph-fade">
-          <span className="ph-end-avatar"><Avatar id={home.child.avatar || undefined} name={name} size={72} /></span>
-          <h2 className="ph-h ph-h-step">{name} redoes it in the next lesson</h2>
-          <p className="ph-sub">You&rsquo;ll see how it went here.</p>
-        </div>
-        {endDock}
-      </Stage>
+    return frame(
+      endHead(() => setStep(5)),
+      <div className="ph-center ph-fade">
+        <span className="ph-end-avatar"><Avatar id={home.child.avatar || undefined} name={name} size={72} /></span>
+        <h2 className="ph-h ph-h-step">{name} redoes it in the next lesson</h2>
+        <p className="ph-sub">You&rsquo;ll see how it went here.</p>
+      </div>,
+      endDock,
     )
   }
 
@@ -190,7 +209,7 @@ export const ParentStuckWalkthrough = () => {
 
   if (step === 0) {
     heading = `${name} keeps getting this one wrong`
-    body = (
+    body = !wide && (
       <div className="ph-paper">
         <p className="ph-cap">{data.topic ? `${data.topic} · ` : ''}{subject.gaps[index]}</p>
         <p className="ph-math ph-math-big"><Maths text={data.question} /></p>
@@ -201,8 +220,12 @@ export const ParentStuckWalkthrough = () => {
     heading = `${name} adds first`
     body = (
       <div className="ph-paper">
-        <p className="ph-math"><Maths text={data.question} /></p>
-        <hr className="ph-rule" />
+        {!wide && (
+          <>
+            <p className="ph-math"><Maths text={data.question} /></p>
+            <hr className="ph-rule" />
+          </>
+        )}
         {data.wrongLines.map((line, i) => (
           <p key={line} className={`ph-math ph-math-lines ${i === data.wrongMark ? 'ph-math-noted' : ''}`}>
             {i === data.wrongMark ? <Marked text={line} note={data.wrongNote} /> : <Maths text={line} />}
@@ -235,8 +258,12 @@ export const ParentStuckWalkthrough = () => {
     heading = data.fixTitle || 'The right way'
     body = (
       <div className="ph-paper">
-        <p className="ph-math"><Underlined text={data.question} part={data.check.options.find((option) => option.correct)?.label} /></p>
-        <hr className="ph-rule" />
+        {!wide && (
+          <>
+            <p className="ph-math"><Underlined text={data.question} part={data.check.options.find((option) => option.correct)?.label} /></p>
+            <hr className="ph-rule" />
+          </>
+        )}
         {data.fixLines.map((line, i) => (
           <p key={line} className={`ph-math ph-math-lines ${i === data.fixLines.length - 1 ? 'is-right' : ''}`}><Maths text={line} /></p>
         ))}
@@ -248,7 +275,7 @@ export const ParentStuckWalkthrough = () => {
     body = (
       <div className="ph-paper">
         <p className="ph-cap">Read this to {name}</p>
-        <p className="ph-math"><Maths text={data.question} /></p>
+        {!wide && <p className="ph-math"><Maths text={data.question} /></p>}
         <p className="ph-hand-note ph-hand-green">&ldquo;{data.askLine}&rdquo;</p>
       </div>
     )
@@ -256,15 +283,14 @@ export const ParentStuckWalkthrough = () => {
     dock = <Dock label="Do it now" onClick={() => setStep(5)} ghost={<Link to={subjectPath} className="ph-ghost">Remind me later</Link>} />
   }
 
-  return (
-    <Stage>
-      <Head title={title} step={step} total={5} label={label(step)} onBack={goBack} />
-      <div className="ph-fade" key={step}>
-        <h2 className="ph-h ph-h-step">{heading}</h2>
-        {body}
-        {foot}
-      </div>
-      {dock}
-    </Stage>
+  return frame(
+    <Head title={title} step={step} total={5} label={label(step)} onBack={goBack} />,
+    <div className="ph-fade" key={step}>
+      <h2 className="ph-h ph-h-step">{heading}</h2>
+      {body}
+      {foot}
+    </div>,
+    dock,
+    step === 3,
   )
 }

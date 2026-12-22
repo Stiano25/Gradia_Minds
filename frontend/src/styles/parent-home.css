@@ -459,3 +459,28 @@ a.ph-pace:active { opacity: 0.85; }
   .ph-split-home .ph-pane-left .ph-dock { padding-top: 10px; }
   .ph-split-home .ph-pane-left .ph-main { min-height: 56px; }
 }
+
+/* ---------- Walk-through: question stays on the left, the step changes on the right ---------- */
+@media (min-width: 768px) {
+  .ph-col.ph-w-walk { max-width: 1100px; }
+  .ph-w-walk > .ph-wk-head, .ph-w-walk > .ph-top { width: 100%; }
+  .ph-w-walk > .ph-split-walk { margin: 16px auto auto; min-height: min(calc(100dvh - 160px), 540px); align-items: stretch; }
+  .ph-split-walk .ph-pane-left { justify-content: flex-start; }
+  .ph-split-walk .ph-wk-aside { margin-top: 18px; position: sticky; top: 16px; }
+  .ph-split-walk .ph-pane-right .ph-fade .ph-h-step:first-child { margin-top: 18px; }
+  .ph-split-walk .ph-pane-right .ph-center { flex: 0; padding: 18px 0; }
+  .ph-split-walk .ph-pane-right .ph-paper { margin-top: 20px; }
+  .ph-split-walk .ph-pane-right .ph-math-noted:first-child { margin-top: 40px !important; }
+  .ph-split-walk .ph-pane-right .ph-ghost { background: none; }
+}
+
+/* ---------- Pace: one narrow reading column, wider year bars ---------- */
+@media (min-width: 768px) {
+  .ph-col.ph-w-pace { max-width: 680px; }
+  .ph-w-pace .ph-h-pace, .ph-w-pace .ph-sub, .ph-w-pace .ph-pace-small { max-width: 480px; margin-left: auto; margin-right: auto; }
+  .ph-w-pace .ph-year { height: 48px; }
+}
+@media (min-width: 768px) and (max-height: 759px) {
+  .ph-w-pace .ph-h-pace, .ph-w-pace .ph-yearrow, .ph-w-pace .ph-pace-note { margin-top: 18px; }
+  .ph-w-pace .ph-year { height: 40px; }
+}
