@@ -126,8 +126,11 @@ const listed = (a: string) => {
 }
 const itemName = (items: RoundItem[], i: number) => {
   const it = items[i]
-  return `${it.name ?? `question ${i + 1}`}${it.part ? `, (${it.part})` : ''}`
+  return it.name ?? `question ${i + 1}`
 }
+
+/** The "Show me" breakdown screens are not built (lesson screens carry no step ids), so nothing offers them. */
+const SHOW_ME_BUILT = false
 
 export function roundLines(d: RoundMomentData) {
   const id = momentOf(d)
@@ -148,7 +151,7 @@ export function roundLines(d: RoundMomentData) {
     : id === 'keeps' ? `Round ${d.visitRound} today. That's real work.`
     : id === 'good' ? (step ? `Next round practises step ${step}.` : 'A few questions need one more go.')
     : id === 'ended' ? 'That last one was spot on.'
-    : "Here's the idea once more."
+    : "Let's have another go."
 
   /* bubble 2: the real questions and amounts */
   const lastRight = rightIdx.length ? rightIdx[rightIdx.length - 1] : -1
@@ -175,7 +178,7 @@ export function roundLines(d: RoundMomentData) {
     v2 = `You worked out ${itemName(items, a)}.`
   } else if (id === 'finish') {
     const [x, y] = rightIdx.slice(-2)
-    b2 = `Last 3 right in a row, including ${itemName(items, x)} and ${itemName(items, y)}.`
+    b2 = `Last 3 right in a row, including ${itemName(items, x)}${itemName(items, y) !== itemName(items, x) ? ` and ${itemName(items, y)}` : ''}.`
     v2 = `Last 3 right in a row, up to ${itemName(items, y)}.`
   } else if (id === 'ended') {
     b2 = v2 = `Your last answer was right: ${itemName(items, lastRight)}.`
@@ -203,8 +206,8 @@ export function roundLines(d: RoundMomentData) {
   if (id === 'perfect') {
     b3 = v3 = `Ready for round ${next}?`
   } else if (!at) {
-    b3 = one ? <>Question {wrongIdx[0] + 1} was not yet.{why} Ready for round {next}?</> : right <= 1 ? "I'll show you the idea once more, slowly." : `Ready for round ${next}?`
-    v3 = right <= 1 ? "I'll show you the idea once more, slowly." : `Ready for round ${next}?`
+    b3 = one ? <>Question {wrongIdx[0] + 1} was not yet.{why} Ready for round {next}?</> : right <= 1 ? `Ready for round ${next}?` : `Ready for round ${next}?`
+    v3 = right <= 1 ? `Ready for round ${next}?` : `Ready for round ${next}?`
   } else if (one) {
     b3 = (
       <>
@@ -213,17 +216,17 @@ export function roundLines(d: RoundMomentData) {
     )
     v3 = `Question ${wrongIdx[0] + 1} slipped at step ${step}.`
   } else if (right >= 3) {
-    b3 = `${slipped.length > 1 ? `Questions ${slipped.map((i) => i + 1).join(' and ')} slipped. ` : ''}Next round practises ${at}. Want to see it first?`
+    b3 = `${slipped.length > 1 ? `Questions ${slipped.map((i) => i + 1).join(' and ')} slipped. ` : ''}Next round practises ${at}.`
     v3 = `Next round practises step ${step}.`
   } else if (right === 2) {
-    b3 = `${upperFirst(at)}, is where ${slipped.length > 1 ? `${slipped.length} questions` : slipped.length ? `question ${slipped[0] + 1}` : 'it'} slipped. Let's look at it.`
+    b3 = `${upperFirst(at)}, is where ${slipped.length > 1 ? `${slipped.length} questions` : slipped.length ? `question ${slipped[0] + 1}` : 'it'} slipped. Next round practises it.`
     v3 = `Step ${step} is where it slipped.`
   } else if (right === 1) {
-    b3 = `Want to see ${at}, once more?`
-    v3 = `Let's see step ${step} once more, slowly.`
+    b3 = `Next round practises ${at}.`
+    v3 = `Next round practises step ${step}.`
   } else {
-    b3 = `I'll show you ${at}. Then you try one.`
-    v3 = `Step ${step} first, then you try one.`
+    b3 = `Next round practises ${at}.`
+    v3 = `Next round practises step ${step}.`
   }
 
   const showMe = right <= 1 || !step ? 'Show me again' : `Show me step ${step}`
@@ -235,7 +238,9 @@ export function roundLines(d: RoundMomentData) {
         : !step
           ? [{ label: `Start round ${next}`, kind: 'next' }, { label: 'Back to lessons', kind: 'back' }]
           : [{ label: showMe, kind: 'show' }, { label: `Start round ${next}`, kind: 'next' }]
-  return { id, head, sub, b2, b3, v2, v3, step, chips, next }
+  const shown = SHOW_ME_BUILT ? chips : chips.filter((ch) => ch.kind !== 'show')
+  if (!shown.some((ch) => ch.kind === 'next')) shown.unshift({ label: `Start round ${next}`, kind: 'next' })
+  return { id, head, sub, b2, b3, v2, v3, step, chips: shown, next }
 }
 
 /* ---------------------------------------------------------------- shared pieces */
@@ -520,7 +525,7 @@ function Voice(p: RoundMomentProps) {
         {tip !== null && (
           <div className="fm-tip" role="status">
             <b className={marks[tip] === 'right' ? 'r' : 'w'}>Question {tip + 1}</b>
-            {items[tip]?.name ? ` · ${items[tip].name}${items[tip].part ? `, (${items[tip].part})` : ''}` : !items.length && p.data.questions[tip] ? ` · ${p.data.questions[tip]}` : ''}
+            {items[tip]?.name ? ` · ${items[tip].name}` : !items.length && p.data.questions[tip] ? ` · ${p.data.questions[tip]}` : ''}
             <br />
             {marks[tip] !== 'right' && items[tip]?.wrong
               ? `${TIP[marks[tip]]}: ${items[tip].wrong}.${items[tip].stepNo ? ` Slipped at step ${items[tip].stepNo}.` : ''}`
@@ -567,7 +572,6 @@ function Voice(p: RoundMomentProps) {
 /* ---------------------------------------------------------------- 1C story */
 
 /** One right or none: the story's last frame leads with the step, not the next round. */
-const right1 = (d: RoundMomentData) => d.marks.filter((m) => m === 'right').length <= 1
 
 const Arrow = () => (
   <span className="ar" aria-hidden="true">
@@ -611,7 +615,7 @@ function Story(p: RoundMomentProps) {
   }, [])
   const items = d.items && d.items.length === d.marks.length ? d.items : []
   const names = items.length ? items.map((_, i) => upperFirst(itemName(items, i))) : d.questions.length === d.marks.length ? d.questions : []
-  const note = c.step ? (c.id === 'perfect' ? 'Five new questions.' : low ? 'A slow look, then five new ones.' : `It practises step ${c.step}.`) : 'Five new questions.'
+  const note = c.step ? (c.id === 'perfect' ? 'Five new questions.' : `It practises step ${c.step}.`) : 'Five new questions.'
   return (
     <div ref={root} className={`fm-in-root fm-ph fm-story${(f === 0 && !low) || f === 2 ? ' fm-light' : ''}${start.lift ? ' fm-lift' : ''}`}>
       <div className="fm-sbars" aria-hidden="true">
@@ -677,7 +681,7 @@ function Story(p: RoundMomentProps) {
             <svg width="20" height="24" viewBox="0 0 22 26" aria-hidden="true"><path d="M14 24C9 18 7 12 8 3M3 8l5-6 5 6" stroke="currentColor" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
             Inked in when the lesson is learned
           </p>
-          <div className="h">{low || right1(d) ? (c.step ? `Step ${c.step} first` : 'One more look first') : `Round ${c.next} is ready`}</div>
+          <div className="h">{`Round ${c.next} is ready`}</div>
           <div className="ssub2">{note}</div>
           <button type="button" className="fm-go arrow" onClick={run(lead)}>{lead.label}<Arrow /></button>
           <div className="fm-links">

@@ -364,8 +364,9 @@
   .fm-chat .fm-rate { flex-wrap: nowrap; }
   .fm-chat .fm-rate button { padding: 8px 10px; font-size: 14px; white-space: nowrap; }
   .fm-voice.fm-talk .fm-bigav { animation: fm-breathe 1.3s ease-in-out infinite; }
-  /* story: a column that fills the height */
-  .fm-ph.fm-story { max-width: 600px; }
+  /* story: the scene fills the window; words and buttons keep a readable width */
+  .fm-ph.fm-story { max-width: none; }
+  .fm-f2q { max-width: 600px; }
   .fm-f1 .h { font-size: 56px; }
   .fm-f1 .stk > * { width: clamp(230px, 34dvh, 340px) !important; height: clamp(230px, 34dvh, 340px) !important; }
   .fm-f1 .stk { margin-bottom: 12px; }
