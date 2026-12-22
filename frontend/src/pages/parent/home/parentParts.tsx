@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, ChevronRight, Flag } from 'lucide-react'
 import { Avatar } from '@/components/avatars'
@@ -6,13 +6,55 @@ import { SubscriptionBanner } from '@/components/parent/SubscriptionBanner'
 import '@/styles/parent-home.css'
 import { isSampleMode, loadChildHome, loadFamily, pipsOf, roundsByToday, subjectLine, type ChildHome, type Pace, type SubjectSummary } from './parentHomeData'
 
+const WIDE_QUERY = '(min-width: 768px)'
+const watchWide = (onChange: () => void) => {
+  const media = window.matchMedia(WIDE_QUERY)
+  media.addEventListener('change', onChange)
+  return () => media.removeEventListener('change', onChange)
+}
+
+/** Tablet and laptop. Below this the phone layouts are used unchanged. */
+export const useWide = () => useSyncExternalStore(watchWide, () => window.matchMedia(WIDE_QUERY).matches)
+
+/** Enter presses the green button, Esc cancels or goes back. Fields and focused controls keep their own behaviour. */
+const useStageKeys = () => {
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.repeat) return
+      const target = event.target as HTMLElement
+      let button: HTMLElement | null = null
+      if (event.key === 'Enter') {
+        if (target.closest('a, button, input, select, textarea')) return
+        button = document.querySelector('.ph-stage .ph-main')
+      } else if (event.key === 'Escape') {
+        const all = document.querySelectorAll<HTMLElement>('.ph-stage .ph-back')
+        button = document.querySelector<HTMLElement>('.ph-stage [data-esc]') || all[all.length - 1] || null
+      }
+      if (!button) return
+      event.preventDefault()
+      button.click()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+}
+
+/** Two panels side by side on wide screens. */
+export const Split = ({ left, right, className = '' }: { left: ReactNode; right: ReactNode; className?: string }) => (
+  <div className={`ph-split ${className}`}>
+    <div className="ph-pane ph-pane-left">{left}</div>
+    <div className="ph-pane ph-pane-right">{right}</div>
+  </div>
+)
+
 /** Dark ink stage used by every parent screen in the redesign. Renders the plan banner on top. */
-export const Stage = ({ children, wide }: { children: ReactNode; wide?: boolean }) => {
+export const Stage = ({ children, wide, className }: { children: ReactNode; wide?: boolean; className?: string }) => {
   const sample = isSampleMode(useLocation().search)
+  useStageKeys()
   return (
     <div className="ph-stage">
       <SubscriptionBanner />
-      <div className={wide ? 'ph-report-col' : 'ph-col'}>
+      <div className={wide ? 'ph-report-col' : className ? `ph-col ${className}` : 'ph-col'}>
         {sample && <span className="ph-sample ph-noprint">Sample data (dev preview)</span>}
         {children}
       </div>

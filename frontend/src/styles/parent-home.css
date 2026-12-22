@@ -383,11 +383,79 @@ a.ph-pace:active { opacity: 0.85; }
 
 /* ---------- Home only: one phone screen, no scrolling ---------- */
 .ph-col:has(> .ph-row) { padding-bottom: 100px; }
-.ph-col > .ph-row ~ .ph-fade .ph-h-home { margin-top: 16px; font-size: 28px; }
-.ph-col > .ph-row ~ .ph-fade .ph-sub { margin-top: 8px; font-size: 15px; }
-.ph-col > .ph-row ~ .ph-fade .ph-pace { margin-top: 4px; }
-.ph-col > .ph-row ~ .ph-fade .ph-tray { margin-top: 16px; }
-.ph-col > .ph-row ~ .ph-fade .ph-subj { padding: 9px 0; }
-.ph-col > .ph-row ~ .ph-fade .ph-subj-all { min-height: 44px; display: flex; flex-direction: column; justify-content: center; }
-.ph-col > .ph-row ~ .ph-fade .ph-pips { margin-top: 6px; }
+:is(.ph-col, .ph-pane) > .ph-row ~ .ph-fade .ph-h-home { margin-top: 16px; font-size: 28px; }
+:is(.ph-col, .ph-pane) > .ph-row ~ .ph-fade .ph-sub { margin-top: 8px; font-size: 15px; }
+:is(.ph-col, .ph-pane) > .ph-row ~ .ph-fade .ph-pace { margin-top: 4px; }
+:is(.ph-col, .ph-pane) > .ph-row ~ .ph-fade .ph-tray { margin-top: 16px; }
+:is(.ph-col, .ph-pane) > .ph-row ~ .ph-fade .ph-subj { padding: 9px 0; }
+:is(.ph-col, .ph-pane) > .ph-row ~ .ph-fade .ph-subj-all { min-height: 44px; display: flex; flex-direction: column; justify-content: center; }
+:is(.ph-col, .ph-pane) > .ph-row ~ .ph-fade .ph-pips { margin-top: 6px; }
 @media (max-width: 375px) { .ph-main { font-size: 15.5px; } }
+
+/* ---------- Keyboard and mouse: visible focus, lift only what can be clicked ---------- */
+.ph-stage a:focus-visible, .ph-stage button:focus-visible { outline: 3px solid var(--ph-yellow); outline-offset: 2px; }
+@media (hover: hover) and (min-width: 768px) {
+  a.ph-main:hover, button.ph-main:not([disabled]):hover, .ph-choice:hover, .ph-kid:hover { transform: translateY(-2px); }
+  a.ph-subj:hover, a.ph-pace:hover { transform: translateY(-1px); }
+  a.ph-subj:hover .ph-chev { color: var(--ph-text); }
+  .ph-ghost:hover, .ph-more:hover, .ph-back:hover { color: var(--ph-text); }
+}
+
+/* ---------- Tablet and laptop (parent home: it opens beside) ---------- */
+@media (min-width: 768px) {
+  .ph-dock-in { max-width: 420px; }
+  .ph-col.ph-w { max-width: 1200px; padding: 16px 24px; }
+  .ph-col > .ph-split { width: 100%; margin: auto 0; }
+  .ph-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; justify-content: center; min-height: min(calc(100dvh - 56px), 720px); }
+  .ph-pane { display: flex; flex-direction: column; min-width: 0; }
+  /* The main button sits at the bottom of its own panel; it stays in view if the panel is long. */
+  .ph-pane .ph-dock { position: sticky; bottom: 0; margin-top: auto; padding: 24px 0 8px; background: none; }
+  .ph-pane .ph-dock-in { width: 100%; }
+  /* A soft halo instead of a band, so a long panel fades out under the button without drawing a box. */
+  .ph-pane .ph-main { box-shadow: 0 0 18px 14px rgba(19, 17, 26, 0.92); }
+  .ph-pane .ph-ghost { background: rgba(19, 17, 26, 0.92); border-radius: 999px; }
+  .ph-sample { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); margin: 0; z-index: 5; }
+  .ph-pane-left > .ph-fade, .ph-pane-left > .ph-group { width: 100%; }
+
+  .ph-split-home .ph-pane-left { padding-top: 4px; }
+  .ph-split-home .ph-pane-left > .ph-row ~ .ph-fade .ph-h-home { margin-top: 24px; font-size: 32px; }
+  .ph-split-home .ph-pane-right { border-left: 1px solid var(--ph-line); padding-left: 24px; justify-content: center; }
+  .ph-detail { width: 100%; max-width: 420px; margin: 0 auto; }
+  .ph-detailhead { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.35; text-align: center; color: var(--ph-text-2); }
+  .ph-detail .ph-group { margin-top: 20px; }
+  .ph-detail .ph-paper { margin-top: 12px; padding: 20px; }
+  .ph-detail .ph-math-big { font-size: 24px; }
+  .ph-detail .ph-math-lines { font-size: 20px; }
+  .ph-detail .ph-math-noted { margin-top: 48px !important; }
+  .ph-detail .ph-rule { margin-top: 12px; }
+  .ph-detail .ph-foot { margin-top: 10px; }
+  .ph-detailmore { display: flex; justify-content: center; }
+  .ph-detailsubject + .ph-detailsubject { margin-top: 28px; }
+  .ph-extra { display: none; }
+}
+@media (min-width: 1024px) {
+  .ph-split { grid-template-columns: minmax(0, 440px) minmax(0, 600px); gap: 56px; }
+  .ph-split-home .ph-pane-right { padding-left: 56px; margin-left: -28px; }
+  .ph-split-home .ph-pane-left > .ph-row ~ .ph-fade .ph-h-home { font-size: 36px; }
+}
+@media (min-width: 768px) and (min-height: 860px) {
+  .ph-extra { display: block; border-top: 1px solid var(--ph-line); }
+  .ph-subj-all { display: none !important; }
+}
+/* Short laptop windows: tighten the home column so the subjects and the button fit without scrolling. */
+@media (min-width: 768px) and (max-height: 759px) {
+  .ph-split-home .ph-kid .ph-ring > * { zoom: 0.8; }
+  .ph-split-home .ph-j { margin-top: 0; }
+  .ph-split-home .ph-pane-left > .ph-row ~ .ph-fade .ph-h-home { margin-top: 8px; font-size: 30px; }
+  .ph-split-home .ph-pane-left > .ph-row ~ .ph-fade .ph-sub { margin-top: 4px; }
+  .ph-split-home .ph-pane-left > .ph-row ~ .ph-fade .ph-pace { margin-top: -6px; }
+  .ph-split-home .ph-pane-left > .ph-row ~ .ph-fade .ph-pace-labels { margin-top: 6px; }
+  .ph-split-home .ph-pane-left > .ph-row ~ .ph-fade .ph-tray { margin-top: 8px; padding: 0 18px; }
+  .ph-split-home .ph-pane-left > .ph-row ~ .ph-fade .ph-subj { padding: 5px 0; }
+  .ph-split-home .ph-pane-left > .ph-row ~ .ph-fade .ph-subj-name { font-size: 16px; }
+  .ph-split-home .ph-pane-left > .ph-row ~ .ph-fade .ph-subj-line { font-size: 14px; margin-top: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ph-split-home .ph-pane-left > .ph-row ~ .ph-fade .ph-subj-all { min-height: 36px; padding: 0; }
+  .ph-split-home .ph-pane-left .ph-pips { display: none; }
+  .ph-split-home .ph-pane-left .ph-dock { padding-top: 10px; }
+  .ph-split-home .ph-pane-left .ph-main { min-height: 56px; }
+}

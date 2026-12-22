@@ -7,7 +7,8 @@ import {
   getSelectedChildId, isSampleMode, loadChildHome, loadFamily, pickMoment, setSelectedChildId, withSample,
   type ChildHome, type Family,
 } from './home/parentHomeData'
-import { Dock, LoadError, PaceTrack, Skeleton, Stage, SubjectRow } from './home/parentParts'
+import { Dock, LoadError, PaceTrack, Skeleton, Split, Stage, SubjectRow, useWide } from './home/parentParts'
+import { HomeDetail } from './home/HomeDetail'
 
 export const ParentHome = () => {
   const sample = isSampleMode(useLocation().search)
@@ -18,6 +19,7 @@ export const ParentHome = () => {
   const [home, setHome] = useState<ChildHome | null>(null)
   const [homeLoading, setHomeLoading] = useState(false)
   const [tick, setTick] = useState(0)
+  const wide = useWide()
   const retry = useCallback(() => setTick((value) => value + 1), [])
 
   useEffect(() => {
@@ -109,8 +111,8 @@ export const ParentHome = () => {
     dock = <Dock label={label} sub="See how to help" to={childPath(subjects[0].key)} />
   }
 
-  return (
-    <Stage>
+  const left = (
+    <>
       {row}
       {homeLoading && !current ? (
         <Skeleton />
@@ -133,6 +135,10 @@ export const ParentHome = () => {
               {needHelp.length
                 ? needHelp.map((subject) => <SubjectRow key={subject.key} subject={subject} to={childPath(subject.key)} />)
                 : <p className="ph-subj ph-subj-none">Nothing needs help this week.</p>}
+              {/* Tall tablets and monitors have room for every subject here, so the All subjects page is not needed. */}
+              {wide && subjects.filter((subject) => !needHelp.includes(subject)).map((subject) => (
+                <div key={subject.key} className="ph-extra"><SubjectRow subject={subject} to={childPath(subject.key)} /></div>
+              ))}
               <Link to={withSample(`/parent/child/${childId}/subjects`, sample)} className="ph-subj ph-subj-all">
                 <span className="ph-subj-top">
                   <span className="ph-subj-name">{subjects.length === 1 ? 'All subjects' : `All ${subjects.length} subjects`}</span>
@@ -149,6 +155,17 @@ export const ParentHome = () => {
         </div>
       ) : null}
       {dock}
+    </>
+  )
+
+  if (!wide || current?.reportFailed) return <Stage>{left}</Stage>
+  return (
+    <Stage className="ph-w">
+      <Split
+        className="ph-split-home"
+        left={left}
+        right={current && moment ? <HomeDetail key={childId} home={current} moment={moment} sample={sample} /> : <Skeleton />}
+      />
     </Stage>
   )
 }
