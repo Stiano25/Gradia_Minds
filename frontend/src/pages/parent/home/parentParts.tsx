@@ -98,7 +98,7 @@ export const Marked = ({ text, note }: { text: string; note: string }) => {
 
 /** The one main button, fixed at the bottom. `to` makes it a link. */
 export const Dock = ({
-  label, to, onClick, disabled, arrow = true, ghost, sub, submit, tone,
+  label, to, onClick, disabled, arrow = true, ghost, sub, submit, tone, above,
 }: {
   label: string
   to?: string
@@ -112,6 +112,8 @@ export const Dock = ({
   submit?: boolean
   /** Yellow is for removing things for good. */
   tone?: 'yellow'
+  /** One short line over the button. */
+  above?: ReactNode
 }) => {
   const inner = (
     <>
@@ -122,6 +124,7 @@ export const Dock = ({
   return (
     <div className="ph-dock">
       <div className="ph-dock-in">
+        {above}
         {to ? (
           <Link to={to} className="ph-main">{inner}</Link>
         ) : (

@@ -463,7 +463,7 @@ export const ProfilePicker = () => {
       <main className="gs-main wide gs-picker">
         <>
           <div className="gs-bar mid">
-            <Logo variant="horizontal" tone="dark" alt="Gradia Minds" />
+            <Logo tone="dark" alt="Gradia Minds" />
             {parentProfile && !adminProfile && (
               <button
                 type="button"

@@ -471,6 +471,19 @@ a.ph-pace:active { opacity: 0.85; }
   .ph-split-home .ph-pane-left .ph-pips { display: none; }
   .ph-split-home .ph-pane-left .ph-dock { padding-top: 10px; }
   .ph-split-home .ph-pane-left .ph-main { min-height: 56px; }
+  /* With a together-time line or question as well. */
+  .ph-split-home .ph-pane-left:has(.ph-tg-set) .ph-dock, .ph-split-home .ph-pane-left:has(> .ph-tg-ask) .ph-dock { padding-top: 0; padding-bottom: 0; }
+  .ph-split-home .ph-pane-left:has(.ph-tg-set) .ph-tg-set { min-height: 28px; }
+  .ph-split-home .ph-pane-left:has(.ph-tg-set) > .ph-fade .ph-pips { display: none; }
+  .ph-split-home .ph-pane-left > .ph-tg-ask { margin-top: 0; }
+  .ph-split-home .ph-pane-left > .ph-tg-ask ~ .ph-fade .ph-pace { display: none; }
+  .ph-split-home .ph-pane-left > .ph-tg-ask:not(.is-why) { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px; }
+  .ph-split-home .ph-pane-left > .ph-tg-ask:not(.is-why) .ph-tg-askq { margin: 0; }
+  /* The panel is full while asking: the button's halo would fade the last subject. */
+  .ph-split-home .ph-pane-left:has(> .ph-tg-ask) .ph-main { box-shadow: none; }
+  .ph-split-home .ph-pane-left > .ph-tg-ask ~ .ph-fade .ph-h-home { margin-top: 4px !important; }
+  .ph-split-home .ph-pane-left > .ph-tg-ask ~ .ph-fade .ph-subj { padding-top: 2px !important; padding-bottom: 2px !important; }
+  .ph-split-home .ph-pane-left > .ph-tg-ask ~ .ph-fade .ph-tray { margin-top: 4px !important; }
 }
 
 /* ---------- Walk-through: question stays on the left, the step changes on the right ---------- */
@@ -496,4 +509,107 @@ a.ph-pace:active { opacity: 0.85; }
 @media (min-width: 768px) and (max-height: 759px) {
   .ph-w-pace .ph-h-pace, .ph-w-pace .ph-yearrow, .ph-w-pace .ph-pace-note { margin-top: 18px; }
   .ph-w-pace .ph-year { height: 40px; }
+}
+
+/* ---------- Together time: the picker ---------- */
+.ph-tg-title { flex: 1; margin: 0; text-align: center; font-size: 17px; color: var(--ph-text-2); }
+.ph-tg-body { display: flex; flex-direction: column; }
+.ph-tg-q { font-size: 27px; margin-top: 20px; padding: 0 12px; text-wrap: wrap; }
+.ph-tg-days { display: flex; justify-content: space-between; margin-top: 32px; padding: 0 4px; }
+.ph-tg-day { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 44px; padding: 0; border: 0; border-radius: 12px; background: none; color: var(--ph-muted); font: inherit; font-size: 15px; cursor: pointer; }
+.ph-tg-day i {
+  width: 40px; height: 40px; border-radius: 50%; border: 1.5px dashed #4a4659; display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-heading, 'Encode Sans', sans-serif); font-weight: 600; font-size: 17px; line-height: 1; font-style: normal; color: var(--ph-ink);
+}
+.ph-tg-day[aria-pressed='true'] { color: #fff; font-weight: 600; }
+.ph-tg-day[aria-pressed='true'] i { border: 0; background: radial-gradient(circle at 35% 30%, #5BEA9A, #05BE55 60%, #049A45); }
+.ph-tg-wheel { display: flex; justify-content: center; gap: 4px; margin-top: 24px; position: relative; height: 156px; }
+.ph-tg-wheel::before { content: ''; position: absolute; left: 4px; right: 4px; max-width: 320px; margin: 0 auto; top: 52px; height: 52px; border-radius: 16px; background: #2E2B3A; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07); }
+.ph-tg-col {
+  width: 76px; height: 156px; overflow-y: scroll; scroll-snap-type: y mandatory; scrollbar-width: none; position: relative; border-radius: 12px;
+  -webkit-mask: linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent); mask: linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent);
+}
+.ph-tg-col::-webkit-scrollbar { display: none; }
+/* The fade would hide the focus ring, so a focused column drops it. */
+.ph-tg-col:focus-visible { outline: 3px solid var(--ph-yellow); outline-offset: -3px; -webkit-mask: none; mask: none; }
+.ph-tg-pad { height: 52px; }
+.ph-tg-item { height: 52px; display: flex; align-items: center; justify-content: center; scroll-snap-align: center; cursor: pointer; font-family: var(--font-heading, 'Encode Sans', sans-serif); font-weight: 500; font-size: 26px; line-height: 1; font-variant-numeric: tabular-nums; color: var(--ph-text-2); }
+.ph-tg-item.is-on { color: #fff; font-weight: 600; }
+.ph-tg-colon { align-self: center; position: relative; margin-top: -4px; font-family: var(--font-heading, 'Encode Sans', sans-serif); font-weight: 600; font-size: 26px; line-height: 1; }
+.ph-tg-words { text-align: center; padding: 0 8px; }
+.ph-tg-usual { margin: 10px 0 0; font-size: 14px; color: var(--ph-muted); }
+.ph-tg-why { margin: 30px 0 0; font-size: 16px; line-height: 1.5; color: var(--ph-text-2); }
+.ph-tg-error { margin: 12px 0 0; font-size: 15px; text-align: center; color: #FF6B73; }
+.ph-col.ph-w-together { padding-bottom: 104px; }
+
+/* ---------- Together time: on the parent home ---------- */
+.ph-tg-set { display: flex; align-items: center; justify-content: center; min-height: 36px; text-align: center; font-size: 15px; line-height: 1.3; color: var(--ph-green); text-decoration: none; }
+/* Over the button's soft halo, which would otherwise fade it. */
+.ph-tg-set { position: relative; z-index: 1; }
+@media (max-width: 767px) {
+  .ph-col:has(.ph-dock .ph-tg-set) { padding-bottom: 128px; }
+  /* The line sits higher than the button, so the fade behind it has to be solid. */
+  .ph-dock:has(.ph-tg-set) { padding-top: 14px; background: linear-gradient(to top, #100E16 88%, rgba(16, 14, 22, 0)); }
+}
+.ph-tg-ask { margin-top: 10px; text-align: center; }
+.ph-tg-askq { margin: 0 0 6px; font-weight: 600; font-size: 17px; }
+.ph-tg-answers { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.ph-tg-btn { min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: none; box-shadow: inset 0 0 0 1.5px #4a4659; color: var(--ph-text); font: inherit; font-size: 15px; cursor: pointer; }
+.ph-tg-btn:disabled { opacity: 0.5; cursor: default; }
+/* Short windows: the question takes its room from the pips (and, while picking a reason, the pace track). */
+@media (max-height: 759px) {
+  :is(.ph-col, .ph-pane) > .ph-tg-ask { margin-top: 6px; }
+  .ph-tg-ask ~ .ph-fade .ph-pips { display: none; }
+  .ph-tg-ask ~ .ph-fade .ph-h-home { margin-top: 10px !important; }
+  .ph-tg-ask ~ .ph-fade .ph-tray { margin-top: 8px !important; }
+  .ph-tg-ask ~ .ph-fade .ph-subj { padding-top: 6px !important; padding-bottom: 6px !important; }
+  .ph-tg-ask.is-why ~ .ph-fade .ph-pace { display: none; }
+  .ph-tg-ask ~ .ph-fade .ph-sub { margin-top: 4px !important; }
+  .ph-tg-askq { margin-bottom: 4px; }
+}
+@media (max-width: 767px) and (max-height: 699px) {
+  .ph-col:has(> .ph-tg-ask) { padding-bottom: 90px; }
+  .ph-tg-ask ~ .ph-fade .ph-subj-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+
+/* Short phones: keep the picker on one screen. */
+@media (max-height: 699px) {
+  .ph-tg-q { margin-top: 8px; font-size: 25px; }
+  .ph-tg-days { margin-top: 18px; }
+  .ph-tg-wheel { margin-top: 14px; }
+  .ph-tg-usual { margin-top: 6px; }
+  .ph-tg-why { margin-top: 12px; }
+}
+
+/* Short phones: the pace screen has two buttons now, so it closes up to stay on one screen. */
+@media (max-width: 767px) and (max-height: 699px) {
+  .ph-col.ph-w-pace:has(.ph-ghost) { padding-bottom: 146px; }
+  .ph-w-pace:has(.ph-ghost) :is(.ph-h-pace, .ph-yearrow, .ph-pace-note) { margin-top: 16px; }
+  .ph-w-pace:has(.ph-ghost) .ph-pace-small { margin-top: 8px; }
+}
+
+/* Tablet: the same column, given more room and centred. */
+@media (min-width: 768px) {
+  .ph-col.ph-w-together { max-width: 560px; }
+  .ph-w-together > .ph-tg-body { margin: auto 0; }
+  .ph-tg-q { font-size: 32px; }
+  .ph-tg-days { padding: 0 24px; }
+  .ph-tg-why { font-size: 17px; }
+}
+/* Tablet and laptop: the button sits right under the picker, not at the foot of the window. */
+@media (min-width: 768px) {
+  .ph-col.ph-w-together { padding-bottom: 24px; }
+  .ph-w-together > .ph-tg-body { margin: auto 0 0; }
+  .ph-w-together > .ph-dock { position: static; margin-bottom: auto; padding: 32px 0 0; background: none; }
+}
+/* Laptop: the question and the day on the left, the time on the right. */
+@media (min-width: 1024px) {
+  .ph-col.ph-w-together { max-width: 880px; }
+  .ph-w-together > .ph-tg-body { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 320px); grid-template-areas: 'q wheel' 'days wheel' 'words wheel'; column-gap: 48px; justify-content: center; align-items: center; }
+  .ph-tg-body > .ph-tg-q { grid-area: q; margin: 0; }
+  .ph-tg-body > .ph-tg-days { grid-area: days; margin: 24px 0 0; }
+  .ph-tg-body > .ph-tg-wheel { grid-area: wheel; margin: 0; }
+  .ph-tg-body > .ph-tg-words { grid-area: words; }
+  .ph-tg-body .ph-tg-usual { margin-top: 20px; }
+  .ph-tg-body .ph-tg-why { margin-top: 12px; }
 }

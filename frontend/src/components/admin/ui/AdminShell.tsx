@@ -198,28 +198,19 @@ const SidebarNav = ({ onNavigate, rail, group }: { onNavigate?: () => void; rail
 /** Brand for the mobile drawer. */
 const SidebarBrand = () => (
   <Link to="/admin" className="block px-6 pb-6 pt-6" aria-label="Gradia Minds admin home">
-    <Logo variant="horizontal" className="h-11 w-auto" />
+    <Logo className="h-9 w-auto" />
   </Link>
 )
 
-/** Desktop header: logo cross-fades to the mark; the toggle glides between its two spots (transform only). */
-const DesktopBrand = ({ rail, isXl, collapsed, onToggle }: { rail: boolean; isXl: boolean; collapsed: boolean; onToggle: () => void }) => (
+/** Desktop header: the icon stays put; the toggle glides between its two spots (transform only). */
+const DesktopBrand = ({ isXl, collapsed, onToggle }: { isXl: boolean; collapsed: boolean; onToggle: () => void }) => (
   <div
     className={`relative shrink-0 overflow-hidden transition-[height] duration-200 ease-out ${
       isXl && collapsed ? 'h-[116px]' : 'h-[84px]'
     }`}
   >
     <Link to="/admin" className="absolute left-0 top-0 block h-[84px] w-[190px]" aria-label="Gradia Minds admin home">
-      <Logo
-        variant="horizontal"
-        alt={rail ? '' : 'Gradia Minds'}
-        className={`absolute left-6 top-[28px] h-8 w-auto transition-opacity duration-150 ease-out ${rail ? 'opacity-0' : 'opacity-100'}`}
-      />
-      <Logo
-        variant="mark"
-        alt={rail ? 'Gradia Minds' : ''}
-        className={`absolute left-5 top-6 h-9 w-auto transition-opacity duration-150 ease-out ${rail ? 'opacity-100' : 'opacity-0'}`}
-      />
+      <Logo className="absolute left-5 top-6 h-9 w-auto" />
     </Link>
     {isXl && (
       <button
@@ -382,7 +373,7 @@ export const AdminShell = ({ children }: { children: ReactNode }) => {
         className="relative z-30 hidden shrink-0 bg-white shadow-[1px_0_0_#E2E0EC] lg:block print:hidden"
       >
         <aside className="sticky top-0 flex h-screen flex-col overflow-hidden">
-          <DesktopBrand rail={rail} isXl={isXl} collapsed={collapsed} onToggle={toggleSidebar} />
+          <DesktopBrand isXl={isXl} collapsed={collapsed} onToggle={toggleSidebar} />
           <SidebarNav rail={rail} group="desktop" />
           <SidebarCard rail={rail} />
         </aside>

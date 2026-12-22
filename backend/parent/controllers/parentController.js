@@ -9,6 +9,12 @@ import {
   recordParentWeeklyActionResponse
 } from '../services/parentWeeklyReportService.js';
 import { getChildStuckLessons } from '../services/parentStuckLessonsService.js';
+import {
+  answerTogetherTime,
+  getTogetherTime,
+  saveTogetherTime,
+  stopTogetherTime
+} from '../services/togetherTimeService.js';
 
 const parentId = (req) => req.user?.id || null;
 
@@ -81,5 +87,41 @@ export const postParentWeeklyActionResponse = async (req, res) => {
   } catch (error) {
     console.error('Error recording parent action:', error);
     res.status(error.status || 500).json({ error: error.message || 'Failed to record parent action' });
+  }
+};
+
+export const getParentTogetherTime = async (req, res) => {
+  try {
+    res.json(await getTogetherTime(parentId(req), req.params.id));
+  } catch (error) {
+    console.error('Error loading together time:', error);
+    res.status(error.status || 500).json({ error: error.message || 'Failed to load together time' });
+  }
+};
+
+export const putParentTogetherTime = async (req, res) => {
+  try {
+    res.json(await saveTogetherTime(parentId(req), req.params.id, req.body || {}));
+  } catch (error) {
+    console.error('Error saving together time:', error);
+    res.status(error.status || 500).json({ error: error.message || 'Failed to save together time' });
+  }
+};
+
+export const postParentTogetherAnswer = async (req, res) => {
+  try {
+    res.json(await answerTogetherTime(parentId(req), req.params.id, req.body || {}));
+  } catch (error) {
+    console.error('Error recording together time answer:', error);
+    res.status(error.status || 500).json({ error: error.message || 'Failed to record your answer' });
+  }
+};
+
+export const deleteParentTogetherTime = async (req, res) => {
+  try {
+    res.json(await stopTogetherTime(parentId(req), req.params.id));
+  } catch (error) {
+    console.error('Error stopping together time:', error);
+    res.status(error.status || 500).json({ error: error.message || 'Failed to stop together time' });
   }
 };

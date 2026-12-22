@@ -8,6 +8,7 @@ import { LessonCard } from './CardMoments'
 import { useMomentKeys } from './useMomentKeys'
 import './celebrations.css'
 import './finishing.css'
+import { oneLine } from '@/pages/learner/player/oneLine'
 
 /*
  * Round done, the approved finishing moments (handover handoff-finishing-moments-build-2026-12-19):
@@ -57,6 +58,8 @@ export interface RoundMomentData {
   questions: string[]
   /** The lesson's steps, with how many of the round's questions got each one right. */
   steps: { label: string; right: number }[]
+  /** False when a missed question could not be tied to a step: the per-step counts are then not shown. */
+  stepCounts?: boolean
   /** 1-based number of the step that slipped most, when the round named one. */
   focusStepNo: number | null
 }
@@ -240,6 +243,8 @@ export function roundLines(d: RoundMomentData) {
           : [{ label: showMe, kind: 'show' }, { label: `Start round ${next}`, kind: 'next' }]
   const shown = SHOW_ME_BUILT ? chips : chips.filter((ch) => ch.kind !== 'show')
   if (!shown.some((ch) => ch.kind === 'next')) shown.unshift({ label: `Start round ${next}`, kind: 'next' })
+  // With "Show me" hidden there is always a way out to the lessons.
+  if (!SHOW_ME_BUILT && !shown.some((ch) => ch.kind === 'back')) shown.push({ label: 'Back to lessons', kind: 'back' })
   return { id, head, sub, b2, b3, v2, v3, step, chips: shown, next }
 }
 
@@ -654,9 +659,10 @@ function Story(p: RoundMomentProps) {
           )}
           <div className="fm-srs">
             {d.steps.map((s, i) => {
+              const counted = d.stepCounts !== false
               const slip = s.right < d.total
               return (
-                <div key={i} className={`fm-sr ${slip ? 'no' : 'ok'}`} style={{ '--d': `${0.35 + i * 0.48}s` } as CSSProperties}>
+                <div key={i} className={`fm-sr ${slip ? 'no' : counted ? 'ok' : 'na'}`} style={{ '--d': `${0.35 + i * 0.48}s` } as CSSProperties}>
                   <i />
                   <span>
                     {shortStep(s.label)}
@@ -667,7 +673,7 @@ function Story(p: RoundMomentProps) {
                       </em>
                     )}
                   </span>
-                  <b>{s.right} of {d.total}</b>
+                  {counted && <b>{s.right} of {d.total}</b>}
                 </div>
               )
             })}
@@ -701,11 +707,6 @@ function Story(p: RoundMomentProps) {
 
 /* ---------------------------------------------------------------- the stage */
 
-/** A ratio (a : b, a : b : c, "450 mm : 7 cm") in running text. A bare "step 1: 5" is not one. */
-const AMOUNT = String.raw`(?:KSh\s)?\d+(?:[,.]\d+)*(?:\s?(?:kg|g|km|cm|mm|m²|m³|m|ml|litres?|hours?|minutes?|seconds?|days?)(?![a-z]))?`
-const RATIO = new RegExp(`${AMOUNT}(?:(?:\\s+:\\s+|:)${AMOUNT})+`, 'g')
-/** Non-breaking spaces inside each ratio, so a line never splits one. */
-const oneLine = (t: string) => t.replace(RATIO, (r) => r.replace(/\s/g, '\u00a0'))
 const oneLineOrNull = (t: string | null) => (t === null ? null : oneLine(t))
 
 /** For display only: the same words, with ratios held together. */

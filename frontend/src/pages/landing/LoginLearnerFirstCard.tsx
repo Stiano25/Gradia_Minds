@@ -48,7 +48,7 @@ export const LoginLearnerFirstCard = () => {
 
   return (
     <main className="fc">
-      <Logo variant="horizontal" tone="dark" className="fc-logo" />
+      <Logo tone="dark" className="fc-logo" />
       {task && (
         <>
           <div className="fc-card">
