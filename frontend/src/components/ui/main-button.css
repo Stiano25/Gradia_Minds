@@ -11,7 +11,7 @@
 .mb.mb-plain .mb-label { flex: 0 1 auto; display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 10px; }
 .mb.mb.mb-yellow { background: #FFC81E; box-shadow: 0 3px 0 #C99700; }
 .mb.mb.mb-yellow .mb-chip { color: #FFC81E; }
-.mb.mb.mb-outline { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; color: inherit; }
+.mb.mb.mb-outline { background: transparent; box-shadow: inset 0 0 0 1.5px rgba(127, 127, 140, .6); color: inherit; }
 .mb.mb.mb-outline:hover { color: inherit; }
 .mb.mb:disabled { background: #282633; box-shadow: none; color: #85819A; cursor: default; filter: none; opacity: 1; }
 /* Inside a slim bar */

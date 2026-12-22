@@ -189,8 +189,9 @@ button.tl-seg::before { content: ""; position: absolute; inset: -16px -1.5px; }
 .tl-wnote .tl-step-pill { animation: tl-pop .35s 1.2s both; }
 .tl-enter.green { margin-top: 0; }
 @media (min-width: 768px) { .tl-enter.green { display: none; } }
-.tl-another { display: none; margin-top: 14px; animation: tl-fadeUp .4s 1.6s both; }
-@media (min-width: 768px) { .tl-another { display: flex; } }
+.tl-another.mb.mb { display: none; }
+.tl-another { margin-top: 14px; animation: tl-fadeUp .4s 1.6s both; }
+@media (min-width: 768px) { .tl-another.mb.mb { display: flex; } }
 .tl-step-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border: 2px solid var(--ink); border-radius: 6px; background: var(--yellow); font: 700 .9rem/1 var(--head); color: var(--ink); }
 .tl-wnote.plain { text-align: center; padding: 6px 8px 8px; font: 400 1rem/1.5 var(--body); }
 
@@ -510,7 +511,8 @@ button.tl-seg::before { content: ""; position: absolute; inset: -16px -1.5px; }
 /* beside the green Try again, the second button is words only */
 .tl-root.tl-dark .tl-sheet5:has(.tl-enter.green) > .tl-btn.mb { justify-content: center; min-height: 48px; background: transparent; color: #E8E6EF; box-shadow: none; font: 500 16px/1.3 Lexend, sans-serif; }
 .tl-root.tl-dark .tl-sheet5:has(.tl-enter.green) > .tl-btn.mb .mb-chip { display: none; }
-.tl-root.tl-dark .tl-enter.green { margin-block: 0; }
+/* the lesson keeps this Try again on wide screens too */
+.tl-root.tl-dark .tl-enter.green { display: flex; margin-block: 0; }
 .tl-root.tl-dark .tl-another { display: none !important; }
 
 /* Answer box and keypad */
