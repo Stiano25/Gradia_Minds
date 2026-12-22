@@ -22,7 +22,7 @@ export const Stage = ({ children, wide }: { children: ReactNode; wide?: boolean 
 
 /** The one main button, fixed at the bottom. `to` makes it a link. */
 export const Dock = ({
-  label, to, onClick, disabled, arrow = true, ghost, sub,
+  label, to, onClick, disabled, arrow = true, ghost, sub, submit, tone,
 }: {
   label: string
   to?: string
@@ -32,6 +32,10 @@ export const Dock = ({
   ghost?: ReactNode
   /** Small second line inside the button. */
   sub?: string
+  /** Submit the form the button sits in. */
+  submit?: boolean
+  /** Yellow is for removing things for good. */
+  tone?: 'yellow'
 }) => {
   const inner = (
     <>
@@ -45,7 +49,7 @@ export const Dock = ({
         {to ? (
           <Link to={to} className="ph-main">{inner}</Link>
         ) : (
-          <button type="button" className="ph-main" onClick={onClick} disabled={disabled}>{inner}</button>
+          <button type={submit ? 'submit' : 'button'} className={tone ? 'ph-main is-yellow' : 'ph-main'} onClick={onClick} disabled={disabled}>{inner}</button>
         )}
         {ghost}
       </div>
