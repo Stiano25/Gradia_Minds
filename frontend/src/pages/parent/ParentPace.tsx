@@ -34,7 +34,7 @@ export const ParentPace = () => {
   const bars = years ? Math.max(1, Math.ceil(years - 0.001)) : 0
   const yearsText = years === null ? '' : years <= 1.05 ? 'fits in this school year' : `about ${years.toFixed(1).replace('.0', '')} school years`
   return (
-    <Stage>
+    <Stage className="ph-w-pace">
       <div className="ph-top ph-top-title">
         <BackLink to={back} label="Back" />
         <h1 className="ph-h ph-h-bar">{name}&rsquo;s pace</h1>
