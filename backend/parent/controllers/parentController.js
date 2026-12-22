@@ -8,6 +8,7 @@ import {
   getChildWeeklyReport,
   recordParentWeeklyActionResponse
 } from '../services/parentWeeklyReportService.js';
+import { getChildStuckLessons } from '../services/parentStuckLessonsService.js';
 
 const parentId = (req) => req.user?.id || null;
 
@@ -57,6 +58,15 @@ export const getParentChildWeeklyReport = async (req, res) => {
   } catch (error) {
     console.error('Error loading weekly parent report:', error);
     res.status(error.status || 500).json({ error: error.message || 'Failed to load weekly report' });
+  }
+};
+
+export const getParentChildStuckLessons = async (req, res) => {
+  try {
+    res.json(await getChildStuckLessons(parentId(req), req.params.id));
+  } catch (error) {
+    console.error('Error loading parent stuck lessons:', error);
+    res.status(error.status || 500).json({ error: error.message || 'Failed to load stuck lessons' });
   }
 };
 

@@ -12,24 +12,36 @@ export interface WalkthroughData {
   needFor?: string
   question: string
   tries?: { wrong: number; total: number }
-  /** The child's working, rebuilt from the known mistake pattern (not the child's own writing). */
-  wrongLines: string[]
-  wrongMark: number
-  wrongNote: string
-  rule: string
-  check: { prompt: string; options: { label: string; correct: boolean }[] }
-  fixLines: string[]
-  ask: string
+  /** The child's working, rebuilt from the known mistake pattern (not the child's own writing). Sample only. */
+  wrongLines?: string[]
+  wrongMark?: number
+  wrongNote?: string
+  rule?: string
+  check?: { prompt: string; options: { label: string; correct: boolean }[] }
+  fixLines?: string[]
+  ask?: string
   topic?: string
   fixTitle?: string
   rightWhy?: string
   listenFor?: string
   askLine?: string
   nextLessonTitle?: string
-  practice: { q: string; a: string }[]
+  practice?: { q: string; a: string }[]
+  /** Set for real families only: built from the child's saved answer and the lesson file. */
+  real?: {
+    typedAnswer: string
+    did: string | null
+    stepLabel: string
+    feedback: string
+    why: string[]
+    answer: string
+  }
 }
 
-export const SAMPLE_WALKTHROUGH: WalkthroughData = {
+export type SampleWalkthrough = WalkthroughData &
+  Required<Pick<WalkthroughData, 'wrongLines' | 'wrongMark' | 'wrongNote' | 'rule' | 'check' | 'fixLines' | 'ask' | 'practice'>>
+
+export const SAMPLE_WALKTHROUGH: SampleWalkthrough = {
   lessonTitle: 'Combined operations on fractions with brackets',
   needFor: '{name} needs this for the next lesson, brackets with fractions.',
   question: '2/3 + 1/2 × 3/4',

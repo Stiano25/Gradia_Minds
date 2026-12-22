@@ -138,6 +138,8 @@ export function buildNodeParentReport(
 
   const families = [];
   const lessons = [];
+  // For each gap name listed: the worked-on lesson whose answers put it there.
+  const gapSources = [];
   for (const family of familyMap.values()) {
     const entries = family.nodes;
     const latestMs = Math.max(...entries.map((entry) => entry.latestMs));
@@ -161,7 +163,10 @@ export function buildNodeParentReport(
         const targetNode = targetId ? getNode(targetId) : null;
         if (targetNode) title = targetNode.name;
       }
-      if (!gapSkills.includes(title)) gapSkills.push(title);
+      if (!gapSkills.includes(title)) {
+        gapSkills.push(title);
+        gapSources.push({ title, nodeId: entry.node.id });
+      }
     }
 
     families.push({
@@ -237,6 +242,7 @@ export function buildNodeParentReport(
     roundsThisWeek: roundKeys.size,
     families,
     lessons,
+    gapSources,
     focus
   };
 }
