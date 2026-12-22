@@ -418,10 +418,10 @@
           "label": null,
           "prompt": "Find the reciprocal of 11/5. Type the answer.",
           "why": {
-            "FRAC-7.07/s1": "You swapped the top 1 and the bottom 5 to get 5/11.",
+            "FRAC-7.07/s1": "You swapped the top 11 and the bottom 5 to get 5/11.",
             "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-            "FRAC-7.07/s3": "You checked by multiplying: 2 1/5 × 5/11 = 1.",
-            "FRAC-7.07/s4": "The reciprocal of 1/5 is the whole number 5, so no fraction is left."
+            "FRAC-7.07/s3": "You checked by multiplying: 11/5 × 5/11 = 1.",
+            "FRAC-7.07/s4": "You wrote the reciprocal as 5/11."
           },
           "answer": {
             "value": {
@@ -751,9 +751,9 @@
           "label": null,
           "prompt": "Write the reciprocal of 12/5 as a proper fraction.",
           "why": {
-            "FRAC-7.07/s1": "You swapped the top 2 and the bottom 5 to get 5/12.",
+            "FRAC-7.07/s1": "You swapped the top 12 and the bottom 5 to get 5/12.",
             "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-            "FRAC-7.07/s3": "You checked by multiplying: 2 2/5 × 5/12 = 1.",
+            "FRAC-7.07/s3": "You checked by multiplying: 12/5 × 5/12 = 1.",
             "FRAC-7.07/s4": "You wrote the reciprocal as 5/12."
           },
           "answer": {
@@ -1067,10 +1067,10 @@
           "prompt": "The reciprocal of a whole number of litres is 1/6. What is the whole number?",
           "marks": 2,
           "why": {
-            "FRAC-7.07/s1": "You swapped 6 written over 1: the 1 went to the top and 6 went to the bottom.",
-            "FRAC-7.07/s2": "You wrote the whole number 6 over 1 first, then swapped.",
-            "FRAC-7.07/s3": "You checked by multiplying: 6 × 1/6 = 1.",
-            "FRAC-7.07/s4": "You wrote the reciprocal as 1/6."
+            "FRAC-7.07/s1": "You swapped the top 1 and the bottom 6 to get 6.",
+            "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
+            "FRAC-7.07/s3": "You checked by multiplying: 1/6 × 6 = 1.",
+            "FRAC-7.07/s4": "The reciprocal of 1/6 is the whole number 6, so no fraction is left."
           },
           "unit": {
             "want": "litres",
@@ -1084,23 +1084,26 @@
           "answer": {
             "value": {
               "t": "rat",
-              "n": 1,
-              "d": 6
+              "n": 6,
+              "d": 1
             },
-            "display": "1/6",
-            "display_sup": "1/6"
+            "display": "6",
+            "display_sup": "6"
           },
           "accepted": [
-            "1/6"
+            "6",
+            "6.0",
+            "+6",
+            "6.00"
           ],
           "distractors": [
             {
               "value": {
                 "t": "rat",
-                "n": 6,
-                "d": 1
+                "n": 1,
+                "d": 6
               },
-              "display": "6",
+              "display": "1/6",
               "mistakeId": "FRAC-7.07/m1",
               "reveals": [
                 "FRAC-7.07"
@@ -1110,10 +1113,10 @@
             {
               "value": {
                 "t": "rat",
-                "n": -6,
-                "d": 1
+                "n": -1,
+                "d": 6
               },
-              "display": "-6",
+              "display": "-1/6",
               "mistakeId": "FRAC-7.07/m2",
               "reveals": [
                 "FRAC-7.07"
@@ -1123,15 +1126,15 @@
             {
               "value": {
                 "t": "rat",
-                "n": 1,
-                "d": 1
+                "n": 5,
+                "d": 6
               },
-              "display": "1",
-              "mistakeId": "FRAC-7.07/m4",
+              "display": "5/6",
+              "mistakeId": "FRAC-7.07/m3",
               "reveals": [
-                "FRAC-7.05"
+                "FRAC-7.07"
               ],
-              "failingStep": "FRAC-7.07/s1"
+              "failingStep": "FRAC-7.07/s3"
             }
           ]
         }

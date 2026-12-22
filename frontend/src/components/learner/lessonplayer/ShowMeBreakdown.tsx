@@ -70,7 +70,7 @@ function Bars({ draw }: { draw: Extract<Draw, { bars: unknown }> }) {
   const cols = Math.min(most, longest > 4 ? 4 : longest > 2 ? 7 : 8)
   let k = 0
   const block = (b: (typeof draw.bars)[number], key: string, style: CSSProperties, label?: string) => (
-    <span key={key} className={`tl-bd-block ${b.c}${b.lit ? ' lit' : ''}`} style={{ ...style, '--i': k++ } as CSSProperties}>
+    <span key={key} className={`tl-bd-block ${b.c}${b.lit ? ' lit' : ''}${b.part ? ' part' : ''}`} style={{ ...style, '--i': k++, ...(b.part && { '--part': `${b.part * 100}%` }) } as CSSProperties}>
       {label && <Rich text={label} />}
     </span>
   )

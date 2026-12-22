@@ -4347,14 +4347,14 @@
       },
       {
         "id": "RATIO-8.07/f3-01",
-        "prompt": "Imagine a new tablet lasts 920 minutes on one charge, where the old tablet lasted 1104 minutes.\nFind the percentage decrease in the battery life. Type the number only, without the % sign.",
+        "prompt": "Imagine a new tablet lasts 920 minutes on one charge, where the old tablet lasted 1104 minutes.\nFind the percentage decrease in the battery life. Give your answer to 1 decimal place. Type the number only, without the % sign.",
         "context": "tablet-battery-life",
-        "answer": "20",
+        "answer": "16.7",
         "accepted": [
-          "20",
-          "20.0",
-          "+20",
-          "20.00"
+          "167/10",
+          "16 7/10",
+          "16.7",
+          "16.70"
         ],
         "form": null,
         "unit": {
@@ -4366,19 +4366,32 @@
             "kg"
           ]
         },
+        "round": {
+          "places": 1
+        },
+        "exact": "16.666666666666668",
         "whys": {
           "RATIO-8.07/s1": "You found the change: 1104 − 920 = 184.",
-          "RATIO-8.07/s2": "You divided the change by the original 920: 184 ÷ 920 = 0.2.",
-          "RATIO-8.07/s3": "You multiplied by 100: 0.2 × 100 = 20. The amount went up, so it is a percentage increase."
+          "RATIO-8.07/s2": "You divided the change by the original 1104: 184 ÷ 1104 = 0.1667...",
+          "RATIO-8.07/s3": "You multiplied by 100 and got 16.67..., which is 16.7 to 1 decimal place. It is a decrease."
         },
         "templateId": "RATIO-8.07/t-std-battery",
         "numbers": [
           "920",
-          "1104"
+          "1104",
+          "1"
         ],
         "distractors": [
           {
-            "value": "120",
+            "value": "20",
+            "mistakeId": "RATIO-8.07/m1",
+            "failingStep": "RATIO-8.07/s2",
+            "reveals": [
+              "RATIO-8.07"
+            ]
+          },
+          {
+            "value": "83.3",
             "mistakeId": "RATIO-8.07/m2",
             "failingStep": "RATIO-8.07/s1",
             "reveals": [
@@ -4389,14 +4402,6 @@
             "value": "0.2",
             "mistakeId": "RATIO-8.07/m3",
             "failingStep": "RATIO-8.07/s3",
-            "reveals": [
-              "RATIO-R.01"
-            ]
-          },
-          {
-            "value": "184",
-            "mistakeId": "RATIO-8.07/m4",
-            "failingStep": "RATIO-8.07/s2",
             "reveals": [
               "RATIO-R.01"
             ]
@@ -5125,14 +5130,14 @@
       },
       {
         "id": "RATIO-8.07/f16-01",
-        "prompt": "Imagine a new tablet lasts 940 minutes on one charge, where the old tablet lasted 1128 minutes.\nFind the percentage decrease in the battery life. Type the number only, without the % sign.",
+        "prompt": "Imagine a new tablet lasts 940 minutes on one charge, where the old tablet lasted 1128 minutes.\nFind the percentage decrease in the battery life. Give your answer to 1 decimal place. Type the number only, without the % sign.",
         "context": "tablet-battery-life",
-        "answer": "20",
+        "answer": "16.7",
         "accepted": [
-          "20",
-          "20.0",
-          "+20",
-          "20.00"
+          "167/10",
+          "16 7/10",
+          "16.7",
+          "16.70"
         ],
         "form": null,
         "unit": {
@@ -5144,27 +5149,32 @@
             "kg"
           ]
         },
+        "round": {
+          "places": 1
+        },
+        "exact": "16.666666666666668",
         "whys": {
           "RATIO-8.07/s1": "You found the change: 1128 − 940 = 188.",
-          "RATIO-8.07/s2": "You divided the change by the original 940: 188 ÷ 940 = 0.2.",
-          "RATIO-8.07/s3": "You multiplied by 100: 0.2 × 100 = 20. The amount went up, so it is a percentage increase."
+          "RATIO-8.07/s2": "You divided the change by the original 1128: 188 ÷ 1128 = 0.1667...",
+          "RATIO-8.07/s3": "You multiplied by 100 and got 16.67..., which is 16.7 to 1 decimal place. It is a decrease."
         },
         "templateId": "RATIO-8.07/t-std-battery",
         "numbers": [
           "940",
-          "1128"
+          "1128",
+          "1"
         ],
         "distractors": [
           {
-            "value": "188",
-            "mistakeId": "RATIO-8.07/m4",
+            "value": "20",
+            "mistakeId": "RATIO-8.07/m1",
             "failingStep": "RATIO-8.07/s2",
             "reveals": [
-              "RATIO-R.01"
+              "RATIO-8.07"
             ]
           },
           {
-            "value": "120",
+            "value": "83.3",
             "mistakeId": "RATIO-8.07/m2",
             "failingStep": "RATIO-8.07/s1",
             "reveals": [
@@ -5185,12 +5195,12 @@
         "id": "RATIO-8.07/f17-01",
         "prompt": "Imagine a new tablet lasts 1120 minutes on one charge, where the old tablet lasted 1400 minutes.\nFind the percentage decrease in the battery life. Type the number only, without the % sign.",
         "context": "tablet-battery-life",
-        "answer": "25",
+        "answer": "20",
         "accepted": [
-          "25",
-          "25.0",
-          "+25",
-          "25.00"
+          "20",
+          "20.0",
+          "+20",
+          "20.00"
         ],
         "form": null,
         "unit": {
@@ -5204,8 +5214,8 @@
         },
         "whys": {
           "RATIO-8.07/s1": "You found the change: 1400 − 1120 = 280.",
-          "RATIO-8.07/s2": "You divided the change by the original 1120: 280 ÷ 1120 = 0.25.",
-          "RATIO-8.07/s3": "You multiplied by 100: 0.25 × 100 = 25. The amount went up, so it is a percentage increase."
+          "RATIO-8.07/s2": "You divided the change by the original 1400: 280 ÷ 1400 = 0.2.",
+          "RATIO-8.07/s3": "You multiplied by 100: 0.2 × 100 = 20. The amount went down, so it is a percentage decrease."
         },
         "templateId": "RATIO-8.07/t-std-battery",
         "numbers": [
@@ -5214,7 +5224,7 @@
         ],
         "distractors": [
           {
-            "value": "20",
+            "value": "25",
             "mistakeId": "RATIO-8.07/m1",
             "failingStep": "RATIO-8.07/s2",
             "reveals": [
@@ -5222,7 +5232,7 @@
             ]
           },
           {
-            "value": "125",
+            "value": "80",
             "mistakeId": "RATIO-8.07/m2",
             "failingStep": "RATIO-8.07/s1",
             "reveals": [
@@ -5230,7 +5240,7 @@
             ]
           },
           {
-            "value": "0.25",
+            "value": "0.2",
             "mistakeId": "RATIO-8.07/m3",
             "failingStep": "RATIO-8.07/s3",
             "reveals": [
@@ -6260,14 +6270,14 @@
       },
       {
         "id": "RATIO-8.07/f36-01",
-        "prompt": "Imagine a new tablet lasts 780 minutes on one charge, where the old tablet lasted 858 minutes.\nFind the percentage decrease in the battery life. Type the number only, without the % sign.",
+        "prompt": "Imagine a new tablet lasts 780 minutes on one charge, where the old tablet lasted 858 minutes.\nFind the percentage decrease in the battery life. Give your answer to 1 decimal place. Type the number only, without the % sign.",
         "context": "tablet-battery-life",
-        "answer": "10",
+        "answer": "9.1",
         "accepted": [
-          "10",
-          "10.0",
-          "+10",
-          "10.00"
+          "91/10",
+          "9 1/10",
+          "9.1",
+          "9.10"
         ],
         "form": null,
         "unit": {
@@ -6279,27 +6289,32 @@
             "kg"
           ]
         },
+        "round": {
+          "places": 1
+        },
+        "exact": "9.090909090909092",
         "whys": {
           "RATIO-8.07/s1": "You found the change: 858 − 780 = 78.",
-          "RATIO-8.07/s2": "You divided the change by the original 780: 78 ÷ 780 = 0.1.",
-          "RATIO-8.07/s3": "You multiplied by 100: 0.1 × 100 = 10. The amount went up, so it is a percentage increase."
+          "RATIO-8.07/s2": "You divided the change by the original 858: 78 ÷ 858 = 0.0909...",
+          "RATIO-8.07/s3": "You multiplied by 100 and got 9.09..., which is 9.1 to 1 decimal place. It is a decrease."
         },
         "templateId": "RATIO-8.07/t-std-battery",
         "numbers": [
           "780",
-          "858"
+          "858",
+          "1"
         ],
         "distractors": [
           {
-            "value": "78",
-            "mistakeId": "RATIO-8.07/m4",
+            "value": "10",
+            "mistakeId": "RATIO-8.07/m1",
             "failingStep": "RATIO-8.07/s2",
             "reveals": [
-              "RATIO-R.01"
+              "RATIO-8.07"
             ]
           },
           {
-            "value": "110",
+            "value": "90.9",
             "mistakeId": "RATIO-8.07/m2",
             "failingStep": "RATIO-8.07/s1",
             "reveals": [
@@ -6857,14 +6872,14 @@
       },
       {
         "id": "RATIO-8.07/f46-01",
-        "prompt": "Imagine a new tablet lasts 840 minutes on one charge, where the old tablet lasted 1008 minutes.\nFind the percentage decrease in the battery life. Type the number only, without the % sign.",
+        "prompt": "Imagine a new tablet lasts 840 minutes on one charge, where the old tablet lasted 1008 minutes.\nFind the percentage decrease in the battery life. Give your answer to 1 decimal place. Type the number only, without the % sign.",
         "context": "tablet-battery-life",
-        "answer": "20",
+        "answer": "16.7",
         "accepted": [
-          "20",
-          "20.0",
-          "+20",
-          "20.00"
+          "167/10",
+          "16 7/10",
+          "16.7",
+          "16.70"
         ],
         "form": null,
         "unit": {
@@ -6876,27 +6891,32 @@
             "kg"
           ]
         },
+        "round": {
+          "places": 1
+        },
+        "exact": "16.666666666666668",
         "whys": {
           "RATIO-8.07/s1": "You found the change: 1008 − 840 = 168.",
-          "RATIO-8.07/s2": "You divided the change by the original 840: 168 ÷ 840 = 0.2.",
-          "RATIO-8.07/s3": "You multiplied by 100: 0.2 × 100 = 20. The amount went up, so it is a percentage increase."
+          "RATIO-8.07/s2": "You divided the change by the original 1008: 168 ÷ 1008 = 0.1667...",
+          "RATIO-8.07/s3": "You multiplied by 100 and got 16.67..., which is 16.7 to 1 decimal place. It is a decrease."
         },
         "templateId": "RATIO-8.07/t-std-battery",
         "numbers": [
           "840",
-          "1008"
+          "1008",
+          "1"
         ],
         "distractors": [
           {
-            "value": "168",
-            "mistakeId": "RATIO-8.07/m4",
+            "value": "20",
+            "mistakeId": "RATIO-8.07/m1",
             "failingStep": "RATIO-8.07/s2",
             "reveals": [
-              "RATIO-R.01"
+              "RATIO-8.07"
             ]
           },
           {
-            "value": "120",
+            "value": "83.3",
             "mistakeId": "RATIO-8.07/m2",
             "failingStep": "RATIO-8.07/s1",
             "reveals": [
@@ -6915,14 +6935,14 @@
       },
       {
         "id": "RATIO-8.07/f47-01",
-        "prompt": "Imagine a new tablet lasts 800 minutes on one charge, where the old tablet lasted 880 minutes.\nFind the percentage decrease in the battery life. Type the number only, without the % sign.",
+        "prompt": "Imagine a new tablet lasts 800 minutes on one charge, where the old tablet lasted 880 minutes.\nFind the percentage decrease in the battery life. Give your answer to 1 decimal place. Type the number only, without the % sign.",
         "context": "tablet-battery-life",
-        "answer": "10",
+        "answer": "9.1",
         "accepted": [
-          "10",
-          "10.0",
-          "+10",
-          "10.00"
+          "91/10",
+          "9 1/10",
+          "9.1",
+          "9.10"
         ],
         "form": null,
         "unit": {
@@ -6934,19 +6954,32 @@
             "kg"
           ]
         },
+        "round": {
+          "places": 1
+        },
+        "exact": "9.090909090909092",
         "whys": {
           "RATIO-8.07/s1": "You found the change: 880 − 800 = 80.",
-          "RATIO-8.07/s2": "You divided the change by the original 800: 80 ÷ 800 = 0.1.",
-          "RATIO-8.07/s3": "You multiplied by 100: 0.1 × 100 = 10. The amount went up, so it is a percentage increase."
+          "RATIO-8.07/s2": "You divided the change by the original 880: 80 ÷ 880 = 0.0909...",
+          "RATIO-8.07/s3": "You multiplied by 100 and got 9.09..., which is 9.1 to 1 decimal place. It is a decrease."
         },
         "templateId": "RATIO-8.07/t-std-battery",
         "numbers": [
           "800",
-          "880"
+          "880",
+          "1"
         ],
         "distractors": [
           {
-            "value": "110",
+            "value": "10",
+            "mistakeId": "RATIO-8.07/m1",
+            "failingStep": "RATIO-8.07/s2",
+            "reveals": [
+              "RATIO-8.07"
+            ]
+          },
+          {
+            "value": "90.9",
             "mistakeId": "RATIO-8.07/m2",
             "failingStep": "RATIO-8.07/s1",
             "reveals": [
@@ -6960,27 +6993,19 @@
             "reveals": [
               "RATIO-R.01"
             ]
-          },
-          {
-            "value": "80",
-            "mistakeId": "RATIO-8.07/m4",
-            "failingStep": "RATIO-8.07/s2",
-            "reveals": [
-              "RATIO-R.01"
-            ]
           }
         ]
       },
       {
         "id": "RATIO-8.07/f48-01",
-        "prompt": "Imagine a new tablet lasts 680 minutes on one charge, where the old tablet lasted 748 minutes.\nFind the percentage decrease in the battery life. Type the number only, without the % sign.",
+        "prompt": "Imagine a new tablet lasts 680 minutes on one charge, where the old tablet lasted 748 minutes.\nFind the percentage decrease in the battery life. Give your answer to 1 decimal place. Type the number only, without the % sign.",
         "context": "tablet-battery-life",
-        "answer": "10",
+        "answer": "9.1",
         "accepted": [
-          "10",
-          "10.0",
-          "+10",
-          "10.00"
+          "91/10",
+          "9 1/10",
+          "9.1",
+          "9.10"
         ],
         "form": null,
         "unit": {
@@ -6992,27 +7017,32 @@
             "kg"
           ]
         },
+        "round": {
+          "places": 1
+        },
+        "exact": "9.090909090909092",
         "whys": {
           "RATIO-8.07/s1": "You found the change: 748 − 680 = 68.",
-          "RATIO-8.07/s2": "You divided the change by the original 680: 68 ÷ 680 = 0.1.",
-          "RATIO-8.07/s3": "You multiplied by 100: 0.1 × 100 = 10. The amount went up, so it is a percentage increase."
+          "RATIO-8.07/s2": "You divided the change by the original 748: 68 ÷ 748 = 0.0909...",
+          "RATIO-8.07/s3": "You multiplied by 100 and got 9.09..., which is 9.1 to 1 decimal place. It is a decrease."
         },
         "templateId": "RATIO-8.07/t-std-battery",
         "numbers": [
           "680",
-          "748"
+          "748",
+          "1"
         ],
         "distractors": [
           {
-            "value": "68",
-            "mistakeId": "RATIO-8.07/m4",
+            "value": "10",
+            "mistakeId": "RATIO-8.07/m1",
             "failingStep": "RATIO-8.07/s2",
             "reveals": [
-              "RATIO-R.01"
+              "RATIO-8.07"
             ]
           },
           {
-            "value": "110",
+            "value": "90.9",
             "mistakeId": "RATIO-8.07/m2",
             "failingStep": "RATIO-8.07/s1",
             "reveals": [
@@ -7141,14 +7171,14 @@
       },
       {
         "id": "RATIO-8.07/f51-01",
-        "prompt": "Imagine a new tablet lasts 1040 minutes on one charge, where the old tablet lasted 1144 minutes.\nFind the percentage decrease in the battery life. Type the number only, without the % sign.",
+        "prompt": "Imagine a new tablet lasts 1040 minutes on one charge, where the old tablet lasted 1144 minutes.\nFind the percentage decrease in the battery life. Give your answer to 1 decimal place. Type the number only, without the % sign.",
         "context": "tablet-battery-life",
-        "answer": "10",
+        "answer": "9.1",
         "accepted": [
-          "10",
-          "10.0",
-          "+10",
-          "10.00"
+          "91/10",
+          "9 1/10",
+          "9.1",
+          "9.10"
         ],
         "form": null,
         "unit": {
@@ -7160,19 +7190,32 @@
             "kg"
           ]
         },
+        "round": {
+          "places": 1
+        },
+        "exact": "9.090909090909092",
         "whys": {
           "RATIO-8.07/s1": "You found the change: 1144 − 1040 = 104.",
-          "RATIO-8.07/s2": "You divided the change by the original 1040: 104 ÷ 1040 = 0.1.",
-          "RATIO-8.07/s3": "You multiplied by 100: 0.1 × 100 = 10. The amount went up, so it is a percentage increase."
+          "RATIO-8.07/s2": "You divided the change by the original 1144: 104 ÷ 1144 = 0.0909...",
+          "RATIO-8.07/s3": "You multiplied by 100 and got 9.09..., which is 9.1 to 1 decimal place. It is a decrease."
         },
         "templateId": "RATIO-8.07/t-std-battery",
         "numbers": [
           "1040",
-          "1144"
+          "1144",
+          "1"
         ],
         "distractors": [
           {
-            "value": "110",
+            "value": "10",
+            "mistakeId": "RATIO-8.07/m1",
+            "failingStep": "RATIO-8.07/s2",
+            "reveals": [
+              "RATIO-8.07"
+            ]
+          },
+          {
+            "value": "90.9",
             "mistakeId": "RATIO-8.07/m2",
             "failingStep": "RATIO-8.07/s1",
             "reveals": [
@@ -7183,14 +7226,6 @@
             "value": "0.1",
             "mistakeId": "RATIO-8.07/m3",
             "failingStep": "RATIO-8.07/s3",
-            "reveals": [
-              "RATIO-R.01"
-            ]
-          },
-          {
-            "value": "104",
-            "mistakeId": "RATIO-8.07/m4",
-            "failingStep": "RATIO-8.07/s2",
             "reveals": [
               "RATIO-R.01"
             ]
@@ -7259,14 +7294,14 @@
       },
       {
         "id": "RATIO-8.07/f53-01",
-        "prompt": "Imagine a new tablet lasts 1100 minutes on one charge, where the old tablet lasted 1210 minutes.\nFind the percentage decrease in the battery life. Type the number only, without the % sign.",
+        "prompt": "Imagine a new tablet lasts 1100 minutes on one charge, where the old tablet lasted 1210 minutes.\nFind the percentage decrease in the battery life. Give your answer to 1 decimal place. Type the number only, without the % sign.",
         "context": "tablet-battery-life",
-        "answer": "10",
+        "answer": "9.1",
         "accepted": [
-          "10",
-          "10.0",
-          "+10",
-          "10.00"
+          "91/10",
+          "9 1/10",
+          "9.1",
+          "9.10"
         ],
         "form": null,
         "unit": {
@@ -7278,19 +7313,32 @@
             "kg"
           ]
         },
+        "round": {
+          "places": 1
+        },
+        "exact": "9.090909090909092",
         "whys": {
           "RATIO-8.07/s1": "You found the change: 1210 − 1100 = 110.",
-          "RATIO-8.07/s2": "You divided the change by the original 1100: 110 ÷ 1100 = 0.1.",
-          "RATIO-8.07/s3": "You multiplied by 100: 0.1 × 100 = 10. The amount went up, so it is a percentage increase."
+          "RATIO-8.07/s2": "You divided the change by the original 1210: 110 ÷ 1210 = 0.0909...",
+          "RATIO-8.07/s3": "You multiplied by 100 and got 9.09..., which is 9.1 to 1 decimal place. It is a decrease."
         },
         "templateId": "RATIO-8.07/t-std-battery",
         "numbers": [
           "1100",
-          "1210"
+          "1210",
+          "1"
         ],
         "distractors": [
           {
-            "value": "110",
+            "value": "10",
+            "mistakeId": "RATIO-8.07/m1",
+            "failingStep": "RATIO-8.07/s2",
+            "reveals": [
+              "RATIO-8.07"
+            ]
+          },
+          {
+            "value": "90.9",
             "mistakeId": "RATIO-8.07/m2",
             "failingStep": "RATIO-8.07/s1",
             "reveals": [
@@ -7487,14 +7535,14 @@
       },
       {
         "id": "RATIO-8.07/f57-01",
-        "prompt": "Imagine a new tablet lasts 600 minutes on one charge, where the old tablet lasted 720 minutes.\nFind the percentage decrease in the battery life. Type the number only, without the % sign.",
+        "prompt": "Imagine a new tablet lasts 600 minutes on one charge, where the old tablet lasted 720 minutes.\nFind the percentage decrease in the battery life. Give your answer to 1 decimal place. Type the number only, without the % sign.",
         "context": "tablet-battery-life",
-        "answer": "20",
+        "answer": "16.7",
         "accepted": [
-          "20",
-          "20.0",
-          "+20",
-          "20.00"
+          "167/10",
+          "16 7/10",
+          "16.7",
+          "16.70"
         ],
         "form": null,
         "unit": {
@@ -7506,19 +7554,32 @@
             "kg"
           ]
         },
+        "round": {
+          "places": 1
+        },
+        "exact": "16.666666666666668",
         "whys": {
           "RATIO-8.07/s1": "You found the change: 720 − 600 = 120.",
-          "RATIO-8.07/s2": "You divided the change by the original 600: 120 ÷ 600 = 0.2.",
-          "RATIO-8.07/s3": "You multiplied by 100: 0.2 × 100 = 20. The amount went up, so it is a percentage increase."
+          "RATIO-8.07/s2": "You divided the change by the original 720: 120 ÷ 720 = 0.1667...",
+          "RATIO-8.07/s3": "You multiplied by 100 and got 16.67..., which is 16.7 to 1 decimal place. It is a decrease."
         },
         "templateId": "RATIO-8.07/t-std-battery",
         "numbers": [
           "600",
-          "720"
+          "720",
+          "1"
         ],
         "distractors": [
           {
-            "value": "120",
+            "value": "20",
+            "mistakeId": "RATIO-8.07/m1",
+            "failingStep": "RATIO-8.07/s2",
+            "reveals": [
+              "RATIO-8.07"
+            ]
+          },
+          {
+            "value": "83.3",
             "mistakeId": "RATIO-8.07/m2",
             "failingStep": "RATIO-8.07/s1",
             "reveals": [
@@ -7597,14 +7658,14 @@
       },
       {
         "id": "RATIO-8.07/f59-01",
-        "prompt": "Imagine a new tablet lasts 1200 minutes on one charge, where the old tablet lasted 1320 minutes.\nFind the percentage decrease in the battery life. Type the number only, without the % sign.",
+        "prompt": "Imagine a new tablet lasts 1200 minutes on one charge, where the old tablet lasted 1320 minutes.\nFind the percentage decrease in the battery life. Give your answer to 1 decimal place. Type the number only, without the % sign.",
         "context": "tablet-battery-life",
-        "answer": "10",
+        "answer": "9.1",
         "accepted": [
-          "10",
-          "10.0",
-          "+10",
-          "10.00"
+          "91/10",
+          "9 1/10",
+          "9.1",
+          "9.10"
         ],
         "form": null,
         "unit": {
@@ -7616,19 +7677,32 @@
             "kg"
           ]
         },
+        "round": {
+          "places": 1
+        },
+        "exact": "9.090909090909092",
         "whys": {
           "RATIO-8.07/s1": "You found the change: 1320 − 1200 = 120.",
-          "RATIO-8.07/s2": "You divided the change by the original 1200: 120 ÷ 1200 = 0.1.",
-          "RATIO-8.07/s3": "You multiplied by 100: 0.1 × 100 = 10. The amount went up, so it is a percentage increase."
+          "RATIO-8.07/s2": "You divided the change by the original 1320: 120 ÷ 1320 = 0.0909...",
+          "RATIO-8.07/s3": "You multiplied by 100 and got 9.09..., which is 9.1 to 1 decimal place. It is a decrease."
         },
         "templateId": "RATIO-8.07/t-std-battery",
         "numbers": [
           "1200",
-          "1320"
+          "1320",
+          "1"
         ],
         "distractors": [
           {
-            "value": "110",
+            "value": "10",
+            "mistakeId": "RATIO-8.07/m1",
+            "failingStep": "RATIO-8.07/s2",
+            "reveals": [
+              "RATIO-8.07"
+            ]
+          },
+          {
+            "value": "90.9",
             "mistakeId": "RATIO-8.07/m2",
             "failingStep": "RATIO-8.07/s1",
             "reveals": [
@@ -7639,14 +7713,6 @@
             "value": "0.1",
             "mistakeId": "RATIO-8.07/m3",
             "failingStep": "RATIO-8.07/s3",
-            "reveals": [
-              "RATIO-R.01"
-            ]
-          },
-          {
-            "value": "120",
-            "mistakeId": "RATIO-8.07/m4",
-            "failingStep": "RATIO-8.07/s2",
             "reveals": [
               "RATIO-R.01"
             ]
@@ -12160,5 +12226,7 @@
       }
     ]
   },
-  "keys": []
+  "keys": [
+    "dot"
+  ]
 }

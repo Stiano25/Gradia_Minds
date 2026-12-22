@@ -33,10 +33,10 @@ The step labels in `screens.json` are left as they were.
 
 ## Keeping breakdowns right when questions change
 
-Run `npm run breakdowns:build` then `npm run breakdowns:check` in `backend/` after any change to question data
-(for example when `fix/lesson-mistakes` is merged, which changes FRAC-8.03). Until then the player compares the
+Run `npm run breakdowns:build` then `npm run breakdowns:check` in `backend/` after any change to question data.
+`fix/lesson-mistakes` is merged into this branch and the three lessons are rebuilt against it. Until they are rebuilt then the player compares the
 stored answer and hides the button for a question whose answer changed.
 
 ## Done so far
 
-RATIO-8.05 (180 questions), FRAC-8.03 (167), INT-8.03 (183). The other 79 lessons have no file, so no button.
+RATIO-8.05 (180 questions), FRAC-8.03 (167), INT-8.03 (183). The other 79 lessons have no file, so no button: see `handoff-other-79-lessons.md`.

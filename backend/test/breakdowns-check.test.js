@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { checkBreakdown, servedQuestions, shownText, PLAYER, OUT } from '../question-generation/breakdowns-check.js';
+import fractions from '../question-generation/templates/FRAC-8.03.js';
+import fractionsRecipe from '../question-generation/breakdowns/FRAC-8.03.js';
 import { stripTypingInstructions } from '../question-generation/export-player.js';
 
 const read = (dir, node) => JSON.parse(fs.readFileSync(path.join(dir, `${node}.json`), 'utf8'));
@@ -60,3 +62,21 @@ for (const [node, extra] of Object.entries(ONLY)) {
     });
   }
 }
+
+// No served farmer question leaves a part plot yet, so this one is built here.
+test('a part plot is left out of the full plots, and wrong copies are rejected', () => {
+  const template = fractions.templates.find((t) => t.id.endsWith('t-exam-farmer'));
+  const params = { total: { w: 9, n: 1, d: 2 }, u1: { w: 3, n: 3, d: 4 }, u2: { w: 1, n: 3, d: 4 }, plot: { w: 1, n: 1, d: 4 } };
+  const { stem, parts } = template.build(params);
+  const text = shownText(`${stem} (b) ${parts[1].prompt.replace(/^\(b\) /, '')}`);
+  const build = () => fractionsRecipe.build({ template, params, part: { answer: '3', distractors: [] }, index: 1, text });
+  const facts = { text, answer: '3' };
+  assert.deepEqual(checkBreakdown(build(), facts), []);
+  const wrong = [
+    (bd) => { bd.s.at(-1).draw.bars[0].n = 4; },
+    (bd) => { bd.s.at(-1).draw.bars[1].l = '2/5'; },
+    (bd) => { bd.s.at(-2).r = bd.s.at(-2).o.indexOf('4'); },
+    (bd) => { bd.ans = '4'; },
+  ];
+  for (const change of wrong) { const bd = build(); change(bd); assert.notDeepEqual(checkBreakdown(bd, facts), []); }
+});

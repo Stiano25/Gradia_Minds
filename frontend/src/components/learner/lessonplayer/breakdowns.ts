@@ -5,7 +5,7 @@ import type { RoundLogEntry } from '@/pages/learner/player/useLessonPlayer'
 
 export type Seg = string | { k: string; t: string; m: 'g' | 'y' | 'u' | 'n' }
 
-export interface Bar { n: number; c: 'g' | 'y' | 'w'; l?: string; lit?: 1; who?: string; solid?: 1 }
+export interface Bar { n: number; c: 'g' | 'y' | 'w'; l?: string; lit?: 1; who?: string; solid?: 1; part?: number }
 
 export type Draw =
   | { bars: Bar[]; cap?: string }

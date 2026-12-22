@@ -22,3 +22,4 @@ Screen numbers count from 1 in each lesson's `.screens.json`.
 |---|---|
 | INT-8.03 mistake m4, `did` text | "counted the starting dot as step 1, so moved only 2 steps" is only true when 3 is added. Round done shows it for every question (seen with + 10). Suggested: "counted the starting dot as step 1, so moved one step too few" |
 | RATIO-8.05 t-easy-for-every | "A garden where for every 3 maize plants there are 2 bean plants." is not a full sentence |
+| FRAC-8.03 t-exam-farmer (b), after the full-plots fix | `fullPlots` tags its wrong answers with mistake m5, but the lesson has only m1 to m4. The generator silently drops every version with a part plot, so all 7 served versions divide exactly and the rounding down is never practised. Suggested: add mistake m5 (step s5), then rebuild the questions and the breakdowns; the breakdown for a part plot is ready |

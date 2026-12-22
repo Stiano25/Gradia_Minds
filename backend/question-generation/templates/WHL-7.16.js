@@ -303,7 +303,7 @@ export default {
           stem: `Imagine matatu A leaves the stage every ${fmt(xs[0])} minutes and matatu B every ${fmt(xs[1])} minutes. Both leave together at 6:00 am.`,
           parts: [
             lcmStory(xs, { label: '(a)', marks: 2, prompt: 'After how many minutes do they next leave together? Write the least common multiple of the two gaps.' }),
-            sharePart(xs, { label: '(b)', marks: 1, prompt: 'In that time, how many times has matatu A left the stage?' }),
+            sharePart(xs, { label: '(b)', marks: 1, prompt: 'After 6:00 am, up to and including that time, how many times has matatu A left the stage?' }),
           ],
         };
       },

@@ -361,7 +361,7 @@ export default {
           parts: [
             placePart(n, p, k, `Write the total value of the digit ${digitAt(n, p, k)}, in kg.`, [1, 2, 3, 4], { label: '(a)', marks: 1 }),
             placePart(n, p, q, `Write the total value of the digit ${digitAt(n, p, q)}, in kg.`, [2, 4, 1, 3], { label: '(b)', marks: 1 }),
-            diffPart(n, p, k, q, 'Hence, find how much bigger your first total value is than your second.', { label: '(c)', marks: 2 }),
+            diffPart(n, p, k, q, 'Hence, find the difference between your two total values.', { label: '(c)', marks: 2 }),
           ],
         };
       },

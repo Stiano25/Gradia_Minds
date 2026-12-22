@@ -329,6 +329,10 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
     (!screen.rule || ruleShown)
 
   const showCheck = !!screen.check && (!screen.join || bounced) && resultStage < 2
+  /** A check with nothing else for the card: its instruction is the question, shown on the card and not repeated in the sheet. */
+  const cardInstruction =
+    !!screen.check && !screen.check.question && rows.length === 0 && !screen.lines?.length &&
+    !screen.build && !screen.join && !screen.counters && !screen.reveal
   const eqProps = { size, hl, tapRole, onTap: onTapPart, onWrong: onWrongPart, rings: new Set(tapped) }
 
   useEffect(() => {
@@ -352,7 +356,7 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
           </button>
         </div>
       )}
-      <div ref={stageRef} className={`tl-stage ${reread ? 'tl-blur' : ''} ${screen.check && ruleShown && screen.rule ? 'tl-has-rule' : ''} ${screen.mistake && checkOk ? 'tl-has-mistake' : ''} ${screen.check && !screen.notes?.length && !screen.tap && !screen.build && !screen.join && !screen.counters ? 'tl-stage-plain' : ''}`}>
+      <div ref={stageRef} className={`tl-stage ${reread && !cardInstruction ? 'tl-blur' : ''} ${screen.check && ruleShown && screen.rule ? 'tl-has-rule' : ''} ${screen.mistake && checkOk ? 'tl-has-mistake' : ''} ${screen.check && !screen.notes?.length && !screen.tap && !screen.build && !screen.join && !screen.counters ? 'tl-stage-plain' : ''}`}>
         {(screen.check || !isReplay) && <span className="tl-stage-tag" data-avoid>{screen.check ? 'Quick check' : `I do · ${pos} of ${total}`}</span>}
         {!lookLines &&
           screen.lines?.map((l, i) => (
@@ -398,6 +402,20 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
           </div>
         )}
 
+        {showCheck && cardInstruction && (
+          <div ref={checkRef} style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
+            <div className="tl-qrow tl-qinstr" onClick={() => reread && endReread()}>
+              <GlossLine
+                text={screen.instruction}
+                hideVerb
+                highlight={reread}
+                onGloss={() => log({ gloss: (rec.current?.row.gloss ?? 0) + 1 })}
+              />
+              <HearButton text={plainInstruction(screen.instruction)} onUse={() => log({ hear: (rec.current?.row.hear ?? 0) + 1 })} label="Hear the question" />
+            </div>
+          </div>
+        )}
+
         {ruleShown && screen.rule && <Rule text={screen.rule.text} />}
 
         {screen.mistake && (!screen.check || checkOk) && (
@@ -423,10 +441,10 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
           </span>
           <GlossLine
             key={say}
-            text={screen.check && picked === null && /^(Quick|Last) check\.?$/.test(say) ? 'Tap your answer' : say}
+            text={screen.check && picked === null && (/^(Quick|Last) check\.?$/.test(say) || (cardInstruction && say === screen.instruction)) ? 'Tap your answer' : say}
             animate
             hideVerb
-            highlight={reread}
+            highlight={reread && !cardInstruction}
             onGloss={() => log({ gloss: (rec.current?.row.gloss ?? 0) + 1 })}
           />
           <HearButton text={plainInstruction(say)} onUse={() => log({ hear: (rec.current?.row.hear ?? 0) + 1 })} label="Hear the top line" />
@@ -443,7 +461,7 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
         {reread && (
           <p className="tl-readagain" role="status">
             <Eye size={20} strokeWidth={2.4} aria-hidden="true" />
-            Read the top line again
+            {cardInstruction ? 'Read the question again' : 'Read the top line again'}
           </p>
         )}
 

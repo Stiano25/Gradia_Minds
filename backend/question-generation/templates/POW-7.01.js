@@ -319,17 +319,17 @@ const node = {
             },
             {
               label: '(c)', marks: 1,
-              prompt: 'How much bigger is the exact area than your estimate?',
-              answer: rat(n * n - r * r), check: rat(times(n, 2) - times(r, 2)),
+              prompt: 'What is the difference between the exact area and your estimate?',
+              answer: rat(Math.abs(n * n - r * r)), check: rat(Math.max(times(n, 2), times(r, 2)) - Math.min(times(n, 2), times(r, 2))),
               why: {
                 [S(1)]: `Each area is a side used twice: the ${n} and the ${r} each squared.`,
                 [S(2)]: `You wrote both lengths twice with × between: ${n} × ${n} and ${r} × ${r}.`,
-                [S(3)]: `${n * n} − ${r * r} = ${n * n - r * r}.`,
+                [S(3)]: `${Math.max(n * n, r * r)} − ${Math.min(n * n, r * r)} = ${Math.abs(n * n - r * r)}.`,
               },
-              distractors: take(rat(n * n - r * r), [
+              distractors: take(rat(Math.abs(n * n - r * r)), [
                 { value: rat(n * n + r * r), mistake: M(6) },
                 { value: rat((n - r) ** 2), mistake: M(9) },
-                { value: rat(n - r), mistake: M(10) },
+                { value: rat(Math.abs(n - r)), mistake: M(10) },
               ]),
             },
           ],

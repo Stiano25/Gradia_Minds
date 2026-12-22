@@ -56,7 +56,7 @@ function flatValue(nd) {
 }
 
 // ---------- the screens for the sum ----------
-function calc(root, served, { sub, unitWords }) {
+function calc(root, served, { sub, unitWords, full }) {
   const s = [];
   const mixed = leaves(root).filter((o) => o.w > 0 && o.n > 0);
   if (mixed.length) {
@@ -172,7 +172,24 @@ function calc(root, served, { sub, unitWords }) {
     s.push(check(smaller ? `What is ${raw} in simplest form?` : `What is ${raw} as a mixed number?`, options(ans, slips), ans,
       `${ans}. It has the same value as ${raw}.`, no, { step: 4, only: 1, is: raw, draw: { lines: [`${raw} = ?`] } }));
   }
-  s.push(work(ins, { lines: [chain.join(' = ')] }, after, { step: 4, ans }));
+  const whole = Math.floor(low.n / low.d);
+  if (full && low.d !== 1) {
+    // Only full plots count: the division is not the answer yet.
+    const left = `${low.n - whole * low.d}/${low.d}`;
+    const plots = whole === 1 ? 'full plot' : 'full plots';
+    s.push(work(ins, { lines: [chain.join(' = ')] }, `The land left makes ${ans} plots.`, { step: 4 }));
+    s.push(check(`How many full plots are in ${ans}?`, [`${whole}`, `${whole + 1}`, ans], `${whole}`,
+      `${whole}. The ${left} left over is not a full plot.`, 'Count only the whole ones.', { step: 4, only: 1 }));
+    const draw = { bars: [{ n: whole, c: 'g', l: '1' }, { n: 1, c: 'w', l: left, part: low.n / low.d - whole }], cap: `${whole} + ${left} = ${ans}` };
+    s.push(work('Count only the full plots.', draw, `${left} of a plot is not a full plot. So ${whole} ${plots}.`, {
+      step: 4,
+      ans: `${whole}`,
+      mine: { [ans]: `${ans} is the division. Only full plots count.`, [`${whole + 1}`]: `There is not enough land for ${whole + 1} full plots.` },
+    }));
+    return { s, done: { draw: { ...draw, bars: [{ ...draw.bars[0], lit: 1 }, draw.bars[1]] }, sub }, ans: served.answer };
+  }
+  const exact = full && `No land is left over, so that is ${ans} full ${ans === '1' ? 'plot' : 'plots'}.`;
+  s.push(work(ins, { lines: [chain.join(' = ')] }, exact || after, { step: 4, ans }));
 
   const lines = raw === ans ? [`${doneSum} = [${ans}]`] : [`${doneSum} = ${raw}`, `= [${ans}]`];
   return { s, done: { draw: { lines }, sub }, ans: served.answer };
@@ -215,7 +232,7 @@ const restTree = (p) => br(op('−', leaf(p.total), br(op('+', leaf(p.u1), leaf(
 const STORIES = {
   't-easy-ribbon-word': (p) => ({ start: { ...p, total: p.a }, piece: p.p, units: ['m', 'm'], by: `${leafTxt(p.p)} m`, asked: 'How many pieces', last: 'pieces', says: 'How many pieces the rest makes.' }),
   't-std-tank-word': (p) => ({ start: p, piece: p.k, units: ['litres', p.u2.n === 1 ? 'litre' : 'litres'], by: `${p.k.w} buckets`, asked: 'in each bucket', last: 'litres in each bucket', says: 'The litres in one bucket.' }),
-  't-exam-farmer': (p) => ({ start: p, piece: p.plot, units: ['hectares', 'hectares'], by: `${leafTxt(p.plot)} hectares`, asked: ['the area of land left', 'how many plots'], last: ['hectares', 'plots'], says: ['What is left after both uses.', 'How many plots the rest makes.'] }),
+  't-exam-farmer': (p) => ({ start: p, piece: p.plot, units: ['hectares', 'hectares'], by: `${leafTxt(p.plot)} hectares`, asked: ['the area of land left', 'how many full plots'], last: ['hectares', 'full plots'], full: true, says: ['What is left after both uses.', 'How many whole plots fit in the rest.'] }),
   't-exam-ribbon': (p) => ({ start: p, piece: p.piece, units: ['m', 'm'], by: `${leafTxt(p.piece)} m`, asked: ['ribbon is left', 'How many pieces'], last: ['m', 'pieces'], says: ['What is left after both uses.', 'How many pieces the rest makes.'] }),
   't-exam-buckets': (p) => ({ start: p, piece: p.k, units: ['litres', 'litres'], by: `${p.k.w} buckets`, asked: ['litres are left', 'each bucket'], last: ['litres', 'litres in each bucket'], says: ['What is left after both uses.', 'The litres in one bucket.'] }),
   't-exam-rover': (p) => ({ start: p, piece: p.piece, units: ['hours', 'hours'], by: `${leafTxt(p.piece)} hours`, asked: ['hours of charge are left', 'How many tools'], last: ['hours', 'tools'], says: ['What is left after both uses.', 'How many tools can share the rest.'] }),
@@ -244,12 +261,12 @@ function story(id, params, index, part, text) {
   const sum = shared ? `(${show(rest.e)}) ÷ ${leafTxt(c.piece)}` : show(rest.e);
   const ans = part.answer;
   // "1 piece", not "1 pieces".
-  const unit = (w) => (ans === '1' ? w.replace(/^(\w+?)s\b/, '$1') : w);
+  const unit = (w) => (ans === '1' ? w.replace(/s\b(?= in|$)/, '') : w);
   const be = ans === '1' ? 'is' : 'are';
   let sub = `There ${words === 'm' ? 'is' : be} ${ans} ${unit(words)} left.`;
   if (shared && buckets) sub = `There ${be} ${ans} ${unit(words)}.`;
-  else if (shared) sub = { pieces: `She cuts ${ans} ${unit(words)}.`, plots: `The farmer makes ${ans} ${unit(words)}.`, tools: `${ans} ${unit(words)} can share the charge.` }[words];
-  const body = calc(root, part, { sub, unitWords: unit(words.replace(/ in each bucket$/, '')) });
+  else if (shared) sub = { pieces: `She cuts ${ans} ${unit(words)}.`, 'full plots': `The farmer makes ${ans} ${unit(words)}.`, tools: `${ans} ${unit(words)} can share the charge.` }[words];
+  const body = calc(root, part, { sub, unitWords: unit(words.replace(/ in each bucket$/, '')), full: shared && c.full });
   const short = [
     ...(shared ? ['('] : []), key('total', leafTxt(total), 'g'), ' − (', key('u1', leafTxt(u1), 'y'), ' + ', key('u2', leafTxt(u2), 'y'), ')',
     ...(shared ? [') ÷ ', key('piece', buckets ? `${c.piece.w}` : leafTxt(c.piece), 'y')] : []),

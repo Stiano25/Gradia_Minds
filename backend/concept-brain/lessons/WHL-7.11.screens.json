@@ -89,10 +89,9 @@
     },
     {
       "instruction": "Spot the mistake.",
-      "check": {"question":"Ben thinks the last digit must be 6. What does he answer?","choices": [
-        {"t":"6","ok":true,"why":"Yes. But 746 fails the 3 test."},
-        {"t":"4","why":"4 is the right answer, but Ben's rule gives 6."},
-        {"t":"8","why":"748 fails the 3 test. Ben's rule is wrong anyway."}
+      "check": {"question":"Ben says d must be 6, because it is in the 6 table. Is 746 divisible by 6?","choices": [
+        {"t":"No","ok":true,"why":"Right. 746 is even, but 7 + 4 + 6 = 17 fails the 3 test."},
+        {"t":"Yes","why":"746 is even, but 7 + 4 + 6 = 17 is not in the 3 table."}
       ]},
       "mistake": {"wrong":"74d divisible by 6: d = 6, the last digit","note":"The 6 table ends 0, 2, 4, 6, 8. Test 2 and 3 instead."}
     },

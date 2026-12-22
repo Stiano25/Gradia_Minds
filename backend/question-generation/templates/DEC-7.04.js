@@ -299,7 +299,7 @@ export default {
           stem: `Imagine a rope is ${dec(dv.n, dv.p)} m long and is cut into ${f} equal pieces.`,
           parts: [
             divPart(k, p, f, 'Find the length of one piece, in metres.', [1, 2, 3, 4], { label: '(a)', marks: 2 }),
-            scalePart(k, p, f, 2, 'Hence, find the length of twice as many pieces.', { label: '(b)', marks: 1 }),
+            scalePart(k, p, f, 2, 'Hence, find the total length of 2 pieces.', { label: '(b)', marks: 1 }),
           ],
         };
       },

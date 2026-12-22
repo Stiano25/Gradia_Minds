@@ -203,8 +203,18 @@ export function checkBreakdown(bd, { text, answer, earlier } = {}) {
   const draws = [...bd.s.map((sc) => sc.draw), bd.done.draw].filter(Boolean);
   const totalSeg = segs.find((x) => x.k === 'total');
   const total = totalSeg && tokensOf(totalSeg.t).length ? valueOf(tokensOf(totalSeg.t)[0]) : null;
+  // "How many full ...": whole blocks of 1 and one piece left over, which is not counted.
+  const full = /how many full /i.test(joined);
   for (const d of draws.filter((x) => x.bars)) {
     const ns = d.bars.map((b) => b.n);
+    if (full) {
+      const [one, left] = d.bars;
+      const over = left ? valueOf(left.l) : null;
+      const sum = over && evaluate(tokensOf(d.cap ?? '').at(-1) ?? '0');
+      if (d.bars.length !== 2 || one.l !== '1' || left.n !== 1 || over.n <= 0 || over.n >= over.d || Math.abs(left.part - over.n / over.d) > 1e-9) bad('full blocks and the piece left over are drawn wrong');
+      else if (String(one.n) !== String(answer) || !same(frac(one.n * over.d + over.n, over.d), sum)) bad(`${one.n} full blocks and ${left.l} do not match the answer`);
+      continue;
+    }
     if (!ratio || ns.join() !== ratio.map(Number).join()) { bad(`bars ${ns.join(':')} do not match the ratio`); continue; }
     const parts = ns.reduce((a, b) => a + b, 0);
     for (const b of d.bars) {
@@ -233,7 +243,10 @@ export function checkBreakdown(bd, { text, answer, earlier } = {}) {
     if (!Number.isInteger(sc.r) || sc.r < 0 || sc.r >= sc.o.length) { bad(`${at}: no right option`); continue; }
     if (new Set(sc.o).size !== sc.o.length || sc.o.length < 2) bad(`${at}: options repeat`);
     const numeric = sc.o.every((o) => /^[−-]?[\d\s,./]+$/.test(o));
-    if (numeric && sc.is === undefined) bad(`${at}: number options need a sum to prove`);
+    if (full && /^How many full /.test(sc.ins)) {
+      const v = evaluate(tokensOf(sc.ins)[0]);
+      if (sc.o[sc.r] !== String(Math.floor(v.n / v.d))) bad(`${at}: ${sc.o[sc.r]} is not the whole part`);
+    } else if (numeric && sc.is === undefined) bad(`${at}: number options need a sum to prove`);
     if (sc.is !== undefined) {
       try {
         const want = evaluate(sc.is);

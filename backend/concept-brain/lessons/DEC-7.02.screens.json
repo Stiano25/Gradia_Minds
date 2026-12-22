@@ -26,7 +26,7 @@
     },
     {
       "steps": ["s3"],
-      "instruction": "345 × 6 = 2070. So where does the point go?",
+      "instruction": "345 × 6 = 2070. Where's the point in 3.45 × 6?",
       "check": {"choices": [
         {"t":"20.70: 2 places","ok":true,"why":"Yes. 3.45 has 2 places, so the answer needs 2."},
         {"t":"2070: no point","why":"3.45 is about 3, so 6 lots is about 18."},

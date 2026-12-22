@@ -128,7 +128,7 @@ const PageFallback = () => {
   const slow = useSlow()
   return (
     <div className="ls-fb" role="status" aria-label="Loading">
-      <Logo variant="mark" tone="dark" alt="" />
+      <Logo variant="mark" tone="dark" />
       {slow ? <p className="ls-fb-slow">Still loading...</p> : null}
     </div>
   )

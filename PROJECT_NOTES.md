@@ -114,4 +114,4 @@ Open product decisions:
 
 ## Show me breakdowns (branch feat/show-me-breakdown)
 - After a round with a miss, "Show me question N / step k / again" takes a question apart tap by tap. Recipes in `backend/question-generation/breakdowns/`, checked output in `frontend/public/player-data/breakdowns/`. A question without a checked breakdown gets no button.
-- Built: RATIO-8.05, FRAC-8.03, INT-8.03. To do: the other 79 lessons, after Stiano has seen these three. Notes: `handover/show-me/`.
+- Built: RATIO-8.05, FRAC-8.03, INT-8.03. To do: the other 79 lessons, after Stiano has seen these three and the question fixes (fix/lesson-mistakes, fix/deeper-lesson-check) are merged. Start from `handover/show-me/handoff-other-79-lessons.md`.

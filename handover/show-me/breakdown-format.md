@@ -9,8 +9,9 @@ type Seg = string | { k: string; t: string; m: 'g' | 'y' | 'u' | 'n' };
 // added, outside the bracket), u green underline (what is asked), n a name (never tapped, dimmed after `dim`)
 
 type Draw =
-  | { bars: { n: number; c: 'g' | 'y' | 'w'; l?: string; lit?: 1; who?: string; solid?: 1 }[]; cap?: string }
+  | { bars: { n: number; c: 'g' | 'y' | 'w'; l?: string; lit?: 1; who?: string; solid?: 1; part?: number }[]; cap?: string }
      // n equal blocks, each showing l. c: 1st share g, 2nd y, 3rd w. solid: one block n units wide (done screen).
+     // part: 0 to 1, a block only partly filled (the piece left over in a "how many full ..." question).
   | { lines: string[]; dim?: 1 }                       // worked lines
   | { line: { from: number; jumps: number; dir: 1 | -1 | 0; unit: number; land?: 1; arrow?: 1 }; cap?: string };
      // number line. dot at from; `arrow` shows only the direction; `jumps` arcs of size unit; land labels the last dot
@@ -48,3 +49,7 @@ A breakdown is left out of the file if any of these fail:
 5. Bars hold the right number of blocks, and block values add up to the total; number lines land where the sum says.
 6. Checks have one right option, no repeats, and `is` equals it.
 7. A long question has a `short` of at most 90 characters, with no unknown keys and no number out of nowhere.
+
+## Whole-number answers ("how many full plots")
+The division is one screen, then a last screen counts only the full ones. Bars: whole blocks labelled 1, then one `part` block with the piece left over.
+`cap` is the sum of the two. The check proves the whole part and the piece against the answer. When it divides exactly, the last line says nothing is left over.

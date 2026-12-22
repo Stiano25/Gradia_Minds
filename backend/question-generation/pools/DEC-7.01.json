@@ -1339,17 +1339,8 @@
         },
         {
           "label": "(c)",
-          "prompt": "Hence, find how much bigger your first total value is than your second.",
+          "prompt": "Hence, find the difference between your two total values.",
           "marks": 2,
-          "unit": {
-            "want": "kg",
-            "choices": [
-              "g",
-              "kg",
-              "KSh",
-              "tonnes"
-            ]
-          },
           "answer": {
             "value": {
               "t": "rat",

@@ -62,6 +62,46 @@ function pctKit(old, next) {
     }),
   };
 }
+// Half-up to 1 decimal place, in tenths, from a fraction n / d of whole numbers.
+const tenths = (n, d) => rat(Math.floor((n * 20 + d) / (2 * d)), 10);
+
+// The tablet question: the old tablet (`from`) is the original value. The percentage is often not a whole
+// number, so then the question asks for 1 decimal place and the answer and wrong answers are rounded.
+function batteryPart(from, to) {
+  const change = from - to;
+  const exact = rat(change * 100, from);
+  const ask = `Find the percentage decrease in the battery life.`;
+  if (exact.d === 1) return { prompt: `${ask} ${PCT}`, ...pctKit(from, to) };
+  const kit = pctKit(from, to);
+  const answer = tenths(change * 100, from);
+  const cands = [
+    { value: rat(change * 100, to), mistake: M(1) }, // divided by the new value
+    { value: tenths(to * 100, from), mistake: M(2) }, // new / old, change never taken
+    { value: tenths(change, from), mistake: M(3) }, // forgot to multiply by 100
+    { value: rat(change), mistake: M(4) }, // wrote the change itself as the percentage
+    { value: tenths(from * 100, to), mistake: M(5) }, // divided old by new
+  ].filter((c) => c.value.d === 1 || c.value.d === 2 || c.value.d === 5 || c.value.d === 10);
+  const share = (change / from).toFixed(4);
+  const pct = ((change * 100) / from).toFixed(2);
+  return {
+    prompt: `${ask} Give your answer to 1 decimal place. ${PCT}`,
+    round: { places: 1 },
+    dp: 1,
+    exact: (change * 100) / from,
+    answer,
+    // the multiplier route: 100% less the percentage that is left
+    check: rat(Math.round((100 - (to / from) * 100) * 10), 10),
+    distractors: take(answer, cands),
+    why: {
+      ...kit.why,
+      ...whys(N, {
+        s2: `You divided the change by the original ${from}: ${change} ÷ ${from} = ${share}...`,
+        s3: `You multiplied by 100 and got ${pct}..., which is ${dec(answer)} to 1 decimal place. It is a decrease.`,
+      }),
+    },
+  };
+}
+
 export default {
   nodeId: N,
   displayStyle: 'decimal',
@@ -222,7 +262,7 @@ export default {
           wording: 'Battery life of a tablet',
           context: 'tablet-battery-life',
           stem: `Imagine a new tablet lasts ${old} minutes on one charge, where the old tablet lasted ${next} minutes.`,
-          parts: [{ prompt: `Find the percentage decrease in the battery life. ${PCT}`, ...pctKit(old, next) }],
+          parts: [batteryPart(next, old)],
         };
       },
     },

@@ -14,16 +14,19 @@ function recip(a, prompt, extra = {}) {
   const g = gcd(ans.n, ans.d);
   const check = rat(ans.n / g, ans.d / g);
   const isWhole = a.n === 0 || a.d === 1;
+  const improper = `${top(a)}/${a.d}`;
   const why = {
     [S(1)]: isWhole
       ? `You swapped ${show(a)} written over 1: the 1 went to the top and ${top(a)} went to the bottom.`
-      : `You swapped the top ${a.n} and the bottom ${a.d} to get ${pair(ans)}.`,
+      : `You swapped the top ${top(a)} and the bottom ${a.d} to get ${pair(ans)}.`,
     [S(2)]: isWhole
       ? `You wrote the whole number ${show(a)} over 1 first, then swapped.`
-      : `There was no whole number here, so you swapped the top and the bottom straight away.`,
+      : a.w > 0
+        ? `You wrote ${show(a)} as the improper fraction ${improper} first, then swapped.`
+        : `There was no whole number here, so you swapped the top and the bottom straight away.`,
     [S(3)]: `You checked by multiplying: ${show(a)} × ${pair(ans)} = 1.`,
     [S(4)]:
-      a.n === 1
+      !isWhole && top(a) === 1
         ? `The reciprocal of 1/${a.d} is the whole number ${a.d}, so no fraction is left.`
         : ans.d === 1
           ? `The reciprocal came out as the whole number ${pair(ans)}.`
@@ -171,7 +174,8 @@ export default {
       build({ a }) {
         return {
           wording: 'Find the reciprocal',
-          parts: [recip(a, `Find the reciprocal of ${top(a)}/${a.d}. Type the answer.`)],
+          // the question shows an improper fraction, so the steps work from that too
+          parts: [recip({ w: 0, n: top(a), d: a.d }, `Find the reciprocal of ${top(a)}/${a.d}. Type the answer.`)],
         };
       },
     },
@@ -234,7 +238,7 @@ export default {
       build({ a }) {
         return {
           wording: 'Write the answer',
-          parts: [recip(a, `Write the reciprocal of ${top(a)}/${a.d} as a proper fraction.`)],
+          parts: [recip({ w: 0, n: top(a), d: a.d }, `Write the reciprocal of ${top(a)}/${a.d} as a proper fraction.`)],
         };
       },
     },
@@ -273,7 +277,8 @@ export default {
           stem: `Imagine a dairy sells milk in small jugs that hold ${show(a)} of a litre.`,
           parts: [
             recip(a, `How many jugs fill exactly 1 litre? Type the answer.`, { label: 'a', marks: 2 }),
-            recip(b, `The reciprocal of a whole number of litres is 1/${b.w}. What is the whole number?`, {
+            // the answer is the whole number, so it is found by flipping 1/b
+            recip({ w: 0, n: 1, d: b.w }, `The reciprocal of a whole number of litres is 1/${b.w}. What is the whole number?`, {
               label: 'b',
               marks: 2,
             }),

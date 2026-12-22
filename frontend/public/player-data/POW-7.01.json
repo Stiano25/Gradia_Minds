@@ -7518,7 +7518,7 @@
       },
       {
         "id": "POW-7.01/f8-01.3",
-        "prompt": "A square maize plot has sides of 25 m.\n(c) How much bigger is the exact area than your estimate?",
+        "prompt": "A square maize plot has sides of 25 m.\n(c) What is the difference between the exact area and your estimate?",
         "group": "POW-7.01/f8-01",
         "part": 3,
         "parts": 3,
@@ -7534,14 +7534,12 @@
           }
         ],
         "context": "maize-plot",
-        "answer": "-275",
+        "answer": "275",
         "accepted": [
-          "-275",
-          "−275",
-          "-275.0",
-          "−275.0",
-          "-275.00",
-          "−275.00"
+          "275",
+          "275.0",
+          "+275",
+          "275.00"
         ],
         "form": null,
         "unit": {
@@ -7556,7 +7554,7 @@
         "whys": {
           "POW-7.01/s1": "Each area is a side used twice: the 25 and the 30 each squared.",
           "POW-7.01/s2": "You wrote both lengths twice with × between: 25 × 25 and 30 × 30.",
-          "POW-7.01/s3": "625 − 900 = -275."
+          "POW-7.01/s3": "900 − 625 = 275."
         },
         "templateId": "POW-7.01/t-exam-estimate-area",
         "numbers": [
@@ -7582,7 +7580,7 @@
             ]
           },
           {
-            "value": "-5",
+            "value": "5",
             "mistakeId": "POW-7.01/m10",
             "failingStep": "POW-7.01/s3",
             "reveals": [
@@ -8030,7 +8028,7 @@
       },
       {
         "id": "POW-7.01/f11-01.3",
-        "prompt": "A square maize plot has sides of 36 m.\n(c) How much bigger is the exact area than your estimate?",
+        "prompt": "A square maize plot has sides of 36 m.\n(c) What is the difference between the exact area and your estimate?",
         "group": "POW-7.01/f11-01",
         "part": 3,
         "parts": 3,
@@ -8046,14 +8044,12 @@
           }
         ],
         "context": "maize-plot",
-        "answer": "-304",
+        "answer": "304",
         "accepted": [
-          "-304",
-          "−304",
-          "-304.0",
-          "−304.0",
-          "-304.00",
-          "−304.00"
+          "304",
+          "304.0",
+          "+304",
+          "304.00"
         ],
         "form": null,
         "unit": {
@@ -8068,7 +8064,7 @@
         "whys": {
           "POW-7.01/s1": "Each area is a side used twice: the 36 and the 40 each squared.",
           "POW-7.01/s2": "You wrote both lengths twice with × between: 36 × 36 and 40 × 40.",
-          "POW-7.01/s3": "1296 − 1600 = -304."
+          "POW-7.01/s3": "1600 − 1296 = 304."
         },
         "templateId": "POW-7.01/t-exam-estimate-area",
         "numbers": [
@@ -8094,7 +8090,7 @@
             ]
           },
           {
-            "value": "-4",
+            "value": "4",
             "mistakeId": "POW-7.01/m10",
             "failingStep": "POW-7.01/s3",
             "reveals": [
@@ -8782,7 +8778,7 @@
       },
       {
         "id": "POW-7.01/f17-01.3",
-        "prompt": "A square maize plot has sides of 35 m.\n(c) How much bigger is the exact area than your estimate?",
+        "prompt": "A square maize plot has sides of 35 m.\n(c) What is the difference between the exact area and your estimate?",
         "group": "POW-7.01/f17-01",
         "part": 3,
         "parts": 3,
@@ -8798,14 +8794,12 @@
           }
         ],
         "context": "maize-plot",
-        "answer": "-375",
+        "answer": "375",
         "accepted": [
-          "-375",
-          "−375",
-          "-375.0",
-          "−375.0",
-          "-375.00",
-          "−375.00"
+          "375",
+          "375.0",
+          "+375",
+          "375.00"
         ],
         "form": null,
         "unit": {
@@ -8820,7 +8814,7 @@
         "whys": {
           "POW-7.01/s1": "Each area is a side used twice: the 35 and the 40 each squared.",
           "POW-7.01/s2": "You wrote both lengths twice with × between: 35 × 35 and 40 × 40.",
-          "POW-7.01/s3": "1225 − 1600 = -375."
+          "POW-7.01/s3": "1600 − 1225 = 375."
         },
         "templateId": "POW-7.01/t-exam-estimate-area",
         "numbers": [
@@ -8846,7 +8840,7 @@
             ]
           },
           {
-            "value": "-5",
+            "value": "5",
             "mistakeId": "POW-7.01/m10",
             "failingStep": "POW-7.01/s3",
             "reveals": [
@@ -10772,7 +10766,7 @@
       },
       {
         "id": "POW-7.01/f31-01.3",
-        "prompt": "A square maize plot has sides of 34 m.\n(c) How much bigger is the exact area than your estimate?",
+        "prompt": "A square maize plot has sides of 34 m.\n(c) What is the difference between the exact area and your estimate?",
         "group": "POW-7.01/f31-01",
         "part": 3,
         "parts": 3,
@@ -10845,7 +10839,5 @@
       }
     ]
   },
-  "keys": [
-    "minus"
-  ]
+  "keys": []
 }
