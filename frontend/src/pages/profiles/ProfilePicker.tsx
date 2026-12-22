@@ -48,6 +48,23 @@ export const ProfilePicker = () => {
     loadProfiles()
   }, [])
 
+  // Esc closes the PIN step or the add-child panel, the same as its Back or Cancel.
+  useEffect(() => {
+    if (!selectedProfile && !showSetupParentPinModal && !showParentPinForChild && !showAddChildModal) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || e.defaultPrevented) return
+      setSelectedProfile(null)
+      setShowSetupParentPinModal(false)
+      setShowParentPinForChild(false)
+      if (showAddChildModal) {
+        setShowAddChildModal(false)
+        loadProfiles()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [selectedProfile, showSetupParentPinModal, showParentPinForChild, showAddChildModal])
+
   const loadProfiles = async () => {
     setLoading(true)
     setError(null)
@@ -381,57 +398,63 @@ export const ProfilePicker = () => {
     const isParentSel = selectedProfile.role === 'parent'
     const firstName = selectedProfile.name.trim().split(/\s+/)[0]
     return (
-      <PinScreen
-        title={isAdminSel ? 'Admin PIN' : isParentSel ? 'Parent PIN' : `${firstName}'s PIN`}
-        lead={isParentSel || isAdminSel ? undefined : 'Type your 4-digit PIN'}
-        avatarId={selectedProfile.avatar}
-        name={selectedProfile.name}
-        showInitial={isAdminSel}
-        backLabel={isParentSel || isAdminSel ? 'Back' : `Not ${firstName}?`}
-        onBack={() => setSelectedProfile(null)}
-      >
-        <LoginPinPad
-          key={selectedProfile.id}
-          onSubmit={handleLearnerPin}
-          onSuccess={handlePinSuccess}
-          showForgot={!isParentSel && !isAdminSel}
-          lockedUntil={selectedProfile.isLocked ? selectedProfile.lockedUntil : null}
-        />
-      </PinScreen>
+      <div className="gs-pinwrap">
+        <PinScreen
+          title={isAdminSel ? 'Admin PIN' : isParentSel ? 'Parent PIN' : `${firstName}'s PIN`}
+          lead={isParentSel || isAdminSel ? undefined : 'Type your 4-digit PIN'}
+          avatarId={selectedProfile.avatar}
+          name={selectedProfile.name}
+          showInitial={isAdminSel}
+          backLabel={isParentSel || isAdminSel ? 'Back' : `Not ${firstName}?`}
+          onBack={() => setSelectedProfile(null)}
+        >
+          <LoginPinPad
+            key={selectedProfile.id}
+            onSubmit={handleLearnerPin}
+            onSuccess={handlePinSuccess}
+            showForgot={!isParentSel && !isAdminSel}
+            lockedUntil={selectedProfile.isLocked ? selectedProfile.lockedUntil : null}
+          />
+        </PinScreen>
+      </div>
     )
   }
 
   if (showSetupParentPinModal) {
     const admin = isAdminProfile(parentProfile)
     return (
-      <PinCreate
-        title={admin ? 'Create your admin PIN' : 'Create your parent PIN'}
-        lead={admin ? 'You will type it each time you open the admin area.' : 'It keeps payments and child settings for you.'}
-        avatarId={parentProfile?.avatar}
-        name={parentProfile?.name}
-        showInitial={admin}
-        backLabel="Back"
-        onBack={() => setShowSetupParentPinModal(false)}
-        onSave={handleSetupParentPin}
-      />
+      <div className="gs-pinwrap">
+        <PinCreate
+          title={admin ? 'Create your admin PIN' : 'Create your parent PIN'}
+          lead={admin ? 'You will type it each time you open the admin area.' : 'It keeps payments and child settings for you.'}
+          avatarId={parentProfile?.avatar}
+          name={parentProfile?.name}
+          showInitial={admin}
+          backLabel="Back"
+          onBack={() => setShowSetupParentPinModal(false)}
+          onSave={handleSetupParentPin}
+        />
+      </div>
     )
   }
 
   if (showParentPinForChild && parentProfile) {
     return (
-      <PinScreen
-        title="Parent PIN"
-        lead="Only a parent can add a child."
-        avatarId={parentProfile.avatar}
-        name={parentProfile.name}
-        backLabel="Cancel"
-        onBack={() => setShowParentPinForChild(false)}
-      >
-        <LoginPinPad
-          onSubmit={handleParentPinPad}
-          lockedUntil={parentProfile.isLocked ? parentProfile.lockedUntil : null}
-        />
-      </PinScreen>
+      <div className="gs-pinwrap">
+        <PinScreen
+          title="Parent PIN"
+          lead="Only a parent can add a child."
+          avatarId={parentProfile.avatar}
+          name={parentProfile.name}
+          backLabel="Cancel"
+          onBack={() => setShowParentPinForChild(false)}
+        >
+          <LoginPinPad
+            onSubmit={handleParentPinPad}
+            lockedUntil={parentProfile.isLocked ? parentProfile.lockedUntil : null}
+          />
+        </PinScreen>
+      </div>
     )
   }
 
