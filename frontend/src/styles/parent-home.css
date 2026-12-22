@@ -451,7 +451,7 @@ a.ph-pace:active { opacity: 0.85; }
   .ph-split-home .ph-j { margin-top: 0; }
   .ph-split-home .ph-pane-left > .ph-row ~ .ph-fade .ph-h-home { margin-top: 8px; font-size: 30px; }
   .ph-split-home .ph-pane-left > .ph-row ~ .ph-fade .ph-sub { margin-top: 4px; }
-  .ph-split-home .ph-pane-left > .ph-row ~ .ph-fade .ph-pace { margin-top: -6px; }
+  .ph-split-home .ph-pane-left > .ph-row ~ .ph-fade .ph-pace { margin-top: 6px; }
   .ph-split-home .ph-pane-left > .ph-row ~ .ph-fade .ph-pace-labels { margin-top: 6px; }
   .ph-split-home .ph-pane-left > .ph-row ~ .ph-fade .ph-tray { margin-top: 8px; padding: 0 18px; }
   .ph-split-home .ph-pane-left > .ph-row ~ .ph-fade .ph-subj { padding: 5px 0; }
