@@ -333,6 +333,36 @@
 .fm-f3 .fm-ask p { color: #4b4759; }
 .fm-f2 { overflow-y: auto; }
 
+/* round done on a short phone (360 x 640): the avatar and the gaps give way, so nothing is cut off behind the buttons */
+@media (max-width: 699px) and (max-height: 700px) {
+  .fm-voice .fm-vtop { height: 118px; }
+  .fm-voice .fm-vav > * { width: 72px !important; height: 72px !important; }
+  .fm-voice .fm-vav { border-radius: 24px; }
+  .fm-voice .fm-vring { width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 30px; }
+  .fm-voice .fm-vname { bottom: 0; }
+  .fm-voice .fm-vn { height: 64px; }
+  .fm-voice .fm-cap { margin-top: 12px; margin-left: 20px; margin-right: 20px; }
+  .fm-voice .fm-cap .l0 { font-size: 26px; margin-bottom: 4px; }
+  .fm-voice .fm-cap .l1, .fm-voice .fm-cap .l2 { font-size: 16px; line-height: 1.35; margin-top: 4px; }
+  .fm-voice .fm-ask p { margin-bottom: 6px; }
+  .fm-voice .fm-rate { gap: 6px; flex-wrap: nowrap; }
+  .fm-voice .fm-rate button { padding-left: 12px; padding-right: 12px; white-space: nowrap; }
+  /* the chat and the voice note: tighter buttons */
+  .fm-rate button { min-height: 44px; padding-top: 8px; padding-bottom: 8px; }
+  .fm-voice .fm-chips, .fm-chat .fm-chips { gap: 8px; padding-top: 8px; padding-bottom: calc(env(safe-area-inset-bottom) + 12px); }
+  .fm-voice .fm-chip, .fm-chat .fm-chip { min-height: 48px; padding-top: 12px; padding-bottom: 12px; }
+  .fm-chat .fm-msgs { gap: 8px; }
+  /* story, the last frame: with the question showing, the card gets smaller so everything fits */
+  .fm-f3:has(.fm-ask) { padding-top: 62px; gap: 6px; }
+  .fm-f3:has(.fm-ask) .fm-card { zoom: .66; }
+  .fm-f3:has(.fm-ask) .h { font-size: 30px; }
+  .fm-f3 .fm-ask p { margin-bottom: 4px; }
+  .fm-f3 .fm-rate { flex-wrap: nowrap; gap: 6px; }
+  .fm-f3 .fm-rate button { padding-left: 12px; padding-right: 12px; white-space: nowrap; }
+  /* story, the steps frame */
+  .fm-srs { margin-top: 14px; gap: 12px; }
+}
+
 /* ---------------- tablet and laptop (wide-layouts/plan-v1.md). CSS only, so resizing never resets a moment. ---------------- */
 @media (min-width: 700px) {
   .fm-b.big .h { font-size: 36px; }

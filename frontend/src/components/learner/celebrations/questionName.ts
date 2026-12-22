@@ -38,3 +38,23 @@ export function questionName(prompt: string): string | null {
   // A story: its first quantity says which question it was.
   return quantity ? `the ${quantity} question` : null
 }
+
+/**
+ * Names for one round's questions. Two that would read the same get the second amount of their own words,
+ * then their part letter, then their question number, so a learner can tell them apart.
+ */
+export function distinctNames(list: { prompt: string; part?: number | null }[]): (string | null)[] {
+  let names = list.map((q) => questionName(q.prompt))
+  const clashes = (i: number) => !!names[i] && names.indexOf(names[i]) !== names.lastIndexOf(names[i])
+  const fix = (rename: (i: number) => string | null) => {
+    const next = names.map((n, i) => (clashes(i) ? rename(i) ?? n : n))
+    names = next
+  }
+  fix((i) => {
+    const two = list[i].prompt.match(new RegExp(QUANTITY.source, 'g'))?.slice(0, 2)
+    return two?.length === 2 && names[i] === `the ${two[0]} question` ? `the ${two[0]} and ${two[1]} question` : null
+  })
+  fix((i) => (list[i].part ? `${names[i]} (${'abcde'[(list[i].part as number) - 1]})` : null))
+  fix((i) => `${names[i]} (question ${i + 1})`)
+  return names
+}
