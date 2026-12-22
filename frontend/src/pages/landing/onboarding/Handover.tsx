@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { Avatar } from '@/components/avatars'
 import { useAuthStore } from '@/store/useAuthStore'
 import { SAMPLE_AVATAR } from './SampleLesson'
-import { NoteArrow, OnbFrame } from './OnbFrame'
+import { OnbFrame } from './OnbFrame'
 
 /** After the learner is added: the parent gives the phone to the child, who sets a picture and PIN. */
 export function Handover({ name, gradiaId, onLater }: { name: string; gradiaId: string; onLater: () => void }) {
@@ -42,8 +42,7 @@ export function Handover({ name, gradiaId, onLater }: { name: string; gradiaId: 
       <p className="ob-lead">
         {name} picks a picture and a secret 4-digit PIN. It takes about a minute. You won't see the PIN, but you can reset it from your parent area.
       </p>
-      <div className="ob-note">
-        <NoteArrow />
+      <div className="ob-note plain">
         <p>Your account is ready. Reports start after {name}'s first lesson.</p>
       </div>
     </OnbFrame>

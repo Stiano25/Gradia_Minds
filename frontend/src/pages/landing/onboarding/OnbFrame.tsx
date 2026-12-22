@@ -93,7 +93,7 @@ export const ObError = ({ message }: { message?: string }) =>
 /** The curved hand-drawn arrow of a note; it points up at what is above it. */
 export const NoteArrow = () => (
   <svg width="34" height="40" viewBox="0 0 34 40" aria-hidden="true">
-    <path d="M30 4C16 4 9 15 10 33" />
-    <path d="M3 26l7 9 7-8" />
+    <path d="M30 36C16 36 9 25 10 7" />
+    <path d="M3 14l7-9 7 8" />
   </svg>
 )
