@@ -195,7 +195,7 @@ function FixWalk({ fix, lessonSteps }: { fix: Fix; lessonSteps: PlayerStep[] }) 
     <div className="mt-2 tl-fixwalk">
       <GlossLine text="Let's fix it step by step" />
       {fix.compare && (
-        <p className="tl-note mt-2" style={{ textAlign: 'left', transform: 'none' }}>
+        <p className="tl-note mt-2">
           Compare each line with yours.
         </p>
       )}
