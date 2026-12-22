@@ -902,31 +902,31 @@
   "mistakes": [
     {
       "id": "INT-9.03/m1",
-      "did": "two negatives stay negative",
+      "did": "got the sign wrong where two signs were the same",
       "stepId": "INT-9.03/s2",
       "prereqNodeId": "INT-9.02",
-      "feedback": "Multiply back: (−8) × (−7) = 56, not −56. What sign makes it work?"
+      "feedback": "Check the sign one division at a time. Multiply back to test it."
     },
     {
       "id": "INT-9.03/m2",
-      "did": "took the sizes away, 56 − 7, instead of dividing",
+      "did": "took the sizes away instead of dividing",
       "stepId": "INT-9.03/s1",
       "prereqNodeId": "ROOT-whole-numbers-divide",
-      "feedback": "Divide asks how many 7s fit into 56. Check: 49 × 7 is far more than 56."
+      "feedback": "Divide asks how many of the second number fit into the first."
     },
     {
       "id": "INT-9.03/m3",
       "did": "multiplied instead of dividing",
       "stepId": "INT-9.03/s1",
       "prereqNodeId": "INT-9.02",
-      "feedback": "The question says divide. Check: 392 × (−7) is far bigger than −56."
+      "feedback": "You need to divide here. Multiply back to check your answer."
     },
     {
       "id": "INT-9.03/m4",
-      "did": "worked out (−56) − (−7) by mixing up the signs",
+      "did": "subtracted instead of dividing",
       "stepId": "INT-9.03/s1",
       "prereqNodeId": "INT-9.01",
-      "feedback": "Divide means how many 7s are in 56. Subtracting does not answer that. Multiply back to check."
+      "feedback": "Taking away does not answer a divide question. Multiply back to check."
     }
   ],
   "nudges": [],

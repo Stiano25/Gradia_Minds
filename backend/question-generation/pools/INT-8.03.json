@@ -15,39 +15,39 @@
   "mistakes": [
     {
       "id": "INT-8.03/m1",
-      "did": "ignored the minus and started at +5",
+      "did": "ignored the minus sign on the first number",
       "step": "INT-8.03/s1",
       "reveals": [
         "INT-8.02"
       ],
-      "feedback": "Where is −5 on the line, left or right of 0?"
+      "feedback": "Is the first number left or right of zero? Start there."
     },
     {
       "id": "INT-8.03/m2",
-      "did": "moved left for the 3, so both moves went left",
+      "did": "moved the wrong way for the number you add",
       "step": "INT-8.03/s2",
       "reveals": [
         "INT-8.03"
       ],
-      "feedback": "You are adding +3. Which way does a plus move you?"
+      "feedback": "Look at the sign of the number you add. Plus goes right and minus goes left."
     },
     {
       "id": "INT-8.03/m3",
-      "did": "found the gap 5 − 3 = 2 and wrote it without the sign",
+      "did": "found the size but left off the minus sign",
       "step": "INT-8.03/s4",
       "reveals": [
         "INT-8.02"
       ],
-      "feedback": "Did you finish left or right of 0? Check your landing point."
+      "feedback": "Did you finish left or right of zero? Check your landing point."
     },
     {
       "id": "INT-8.03/m4",
-      "did": "counted the starting dot as step 1, so moved only 2 steps",
+      "did": "counted the starting dot as a step, so moved one step too few",
       "step": "INT-8.03/s3",
       "reveals": [
         "ROOT-whole-number-line"
       ],
-      "feedback": "Count jumps, not dots. 3 jumps from −5 is where?"
+      "feedback": "Count the jumps, not the dots. Do not count where you start."
     }
   ],
   "questions": [
@@ -639,18 +639,18 @@
       "context": "submarine",
       "params": {
         "a": 25,
-        "b": 26
+        "b": 16
       },
       "stem": null,
       "parts": [
         {
           "label": null,
-          "prompt": "A submarine is at −25 m, which is 25 m below sea level. It rises 26 m. Find its new position as an integer. Leave out the units when you type.",
+          "prompt": "A submarine is at −25 m, which is 25 m below sea level. It rises 16 m. Find its new position as an integer. Leave out the units when you type.",
           "why": {
             "INT-8.03/s1": "You put the dot at −25, on the left side of zero.",
-            "INT-8.03/s2": "Adding 26 moved you right, because a plus moves right.",
-            "INT-8.03/s3": "You counted 26 jumps along the line.",
-            "INT-8.03/s4": "You landed on 1 and read its sign there."
+            "INT-8.03/s2": "Adding 16 moved you right, because a plus moves right.",
+            "INT-8.03/s3": "You counted 16 jumps along the line.",
+            "INT-8.03/s4": "You landed on −9 and read its sign there."
           },
           "unit": {
             "want": "m",
@@ -664,26 +664,25 @@
           "answer": {
             "value": {
               "t": "rat",
-              "n": 1,
+              "n": -9,
               "d": 1
             },
-            "display": "1",
-            "display_sup": "1"
+            "display": "-9",
+            "display_sup": "-9"
           },
           "accepted": [
-            "1",
-            "1.0",
-            "+1",
-            "1.00"
+            "-9",
+            "-9.0",
+            "-9.00"
           ],
           "distractors": [
             {
               "value": {
                 "t": "rat",
-                "n": 51,
+                "n": 41,
                 "d": 1
               },
-              "display": "51",
+              "display": "41",
               "mistakeId": "INT-8.03/m1",
               "reveals": [
                 "INT-8.02"
@@ -693,10 +692,10 @@
             {
               "value": {
                 "t": "rat",
-                "n": 0,
+                "n": -10,
                 "d": 1
               },
-              "display": "0",
+              "display": "-10",
               "mistakeId": "INT-8.03/m4",
               "reveals": [
                 "ROOT-whole-number-line"
@@ -706,10 +705,10 @@
             {
               "value": {
                 "t": "rat",
-                "n": -51,
+                "n": -41,
                 "d": 1
               },
-              "display": "-51",
+              "display": "-41",
               "mistakeId": "INT-8.03/m2",
               "reveals": [
                 "INT-8.03"
@@ -1097,7 +1096,7 @@
         },
         {
           "label": "(c)",
-          "prompt": "Find the total change in temperature from midday to evening, that is 12 + (−3). Leave out the units when you type.",
+          "prompt": "Find the total change in temperature from night to evening, that is 12 + (−3). Leave out the units when you type.",
           "marks": 1,
           "why": {
             "INT-8.03/s1": "You put the dot at 12, on the right side of zero.",

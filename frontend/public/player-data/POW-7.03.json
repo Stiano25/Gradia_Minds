@@ -117,11 +117,11 @@
       }
     },
     {
-      "instruction": "[[Build]] 4² to get the digits. Tap the 4 tile.",
+      "instruction": "[[Build]] 3² to get the digits. Tap the 3 tile.",
       "big": [
         [
           {
-            "t": "4",
+            "t": "3",
             "role": "base",
             "id": "a-base"
           },
@@ -133,14 +133,14 @@
         ]
       ],
       "build": {
-        "base": "4",
+        "base": "3",
         "count": 2,
         "slots": true,
         "counter": true,
         "color": "green",
-        "done": "Two 4s: 4² = 16.",
+        "done": "Two 3s: 3² = 9.",
         "note": {
-          "text": "digits: 16",
+          "text": "digits: 9",
           "targets": [
             "a-idx"
           ],
@@ -149,7 +149,7 @@
           "tilt": 4,
           "dist": 34
         },
-        "full": "Full! 4² = 16. Now place the point."
+        "full": "Full! 3² = 9. Now place the point."
       }
     },
     {
@@ -481,8 +481,8 @@
             "why": "She did square 4. The point is missing."
           },
           {
-            "t": "to double the places",
-            "why": "She forgot the point; two places gives 0.16."
+            "t": "to multiply 4 by 4",
+            "why": "She did multiply 4 by 4 and got 16."
           }
         ]
       },
@@ -680,10 +680,10 @@
   "mistakes": [
     {
       "id": "POW-7.03/m1",
-      "did": "multiplied the number by 2 instead of squaring it",
+      "did": "doubled the number instead of squaring it",
       "stepId": "POW-7.03/s1",
       "prereqNodeId": "POW-7.01",
-      "feedback": "The small 2 means two copies multiplied, not the number added to itself."
+      "feedback": "Squaring means the number times itself, not the number added to itself."
     },
     {
       "id": "POW-7.03/m2",
@@ -697,14 +697,14 @@
       "did": "squared the digits and left the decimal point out",
       "stepId": "POW-7.03/s3",
       "prereqNodeId": "DEC-7.03",
-      "feedback": "The number is less than 1, so its square is smaller still. Count the places back in."
+      "feedback": "Put the decimal point back. The answer needs twice as many decimal places as the number you square."
     },
     {
       "id": "POW-7.03/m4",
       "did": "put the point one place too far left",
       "stepId": "POW-7.03/s3",
       "prereqNodeId": "DEC-7.03",
-      "feedback": "One place doubled is two places, not three. Write the digits and count from the right."
+      "feedback": "Count the places again. The answer has exactly twice as many decimal places as the number you square."
     },
     {
       "id": "POW-7.03/m5",
@@ -718,7 +718,7 @@
       "did": "squared the whole part and the decimal part separately, then added them",
       "stepId": "POW-7.03/s1",
       "prereqNodeId": "DEC-7.03",
-      "feedback": "The whole number and the decimal are one length. Square the digits of the whole thing, then place the point."
+      "feedback": "The whole part and the decimal part are one number. Square all the digits together, then place the point."
     },
     {
       "id": "POW-7.03/m7",
@@ -760,7 +760,7 @@
       "did": "doubled the area when every side doubled",
       "stepId": "POW-7.03/s3",
       "prereqNodeId": null,
-      "feedback": "Both the length and the width double, so the area is multiplied by 4, not by 2."
+      "feedback": "Both the length and the width double, so the area is four times as big, not two times."
     },
     {
       "id": "POW-7.03/m13",

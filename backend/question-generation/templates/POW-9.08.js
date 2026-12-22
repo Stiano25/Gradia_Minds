@@ -31,7 +31,7 @@ const monoAns = (v, k) => (k === 0 ? '1' : pw(v, k));
 // A rational as it is typed.
 const rtxt = (r) => (r.d === 1 ? `${r.n}` : `${r.n}/${r.d}`);
 // The last step (multiply any number in front, then simplify) when nothing sits in front.
-const noFront = (r) => `There was no number in front to multiply, so the answer is ${rtxt(r)}.`;
+const noFront = (r) => `So the answer is ${rtxt(r)}.`;
 
 const node = {
   nodeId: N,
@@ -44,11 +44,11 @@ const node = {
   ],
   // Mistake map (node level). Every wrong answer below is produced by code from the numbers.
   mistakes: {
-    [M(1)]: { id: M(1), did: 'worked out 2⁴ and ignored the minus (no flip)', step: S(2), reveals: ['FRAC-8.01'], feedback: 'Multiply your answer by 2⁴. Do you get 1? A negative index means flip.' },
-    [M(2)]: { id: M(2), did: 'put the minus on the answer', step: S(2), reveals: [N], feedback: 'The minus belongs to the index, and it says flip. Is 2⁻⁴ below zero, or a small share of 1?' },
-    [M(3)]: { id: M(3), did: 'worked out 2 × 4 = 8 for the bottom instead of 2⁴', step: S(3), reveals: ['POW-9.03'], feedback: '2⁴ means four 2s multiplied: 2 × 2 × 2 × 2.' },
-    [M(4)]: { id: M(4), did: 'multiplied the base by the negative index (2 × −4)', step: S(3), reveals: ['POW-9.03'], feedback: 'The index counts copies of 2. It is not a number to multiply by.' },
-    [M(5)]: { id: M(5), did: 'flipped, but kept the minus on the fraction', step: S(2), reveals: [N], feedback: 'After the flip, the index is positive and so is the fraction. 1/16 is above 0.' },
+    [M(1)]: { id: M(1), did: 'ignored the minus in the index and did not flip', step: S(2), reveals: ['FRAC-8.01'], feedback: 'A negative index means flip the base, then use a positive index.' },
+    [M(2)]: { id: M(2), did: 'put the minus on the answer', step: S(2), reveals: [N], feedback: 'The minus belongs to the index. It does not make the answer negative.' },
+    [M(3)]: { id: M(3), did: 'multiplied the base by the index instead of using copies', step: S(3), reveals: ['POW-9.03'], feedback: 'The index counts copies of the base to multiply. It is not base times index.' },
+    [M(4)]: { id: M(4), did: 'multiplied by the negative index', step: S(3), reveals: ['POW-9.03'], feedback: 'The index counts copies of the base. It is not a number to multiply by.' },
+    [M(5)]: { id: M(5), did: 'flipped, but kept the minus on the fraction', step: S(2), reveals: [N], feedback: 'After the flip, the index is positive. The answer has no minus sign.' },
   },
   templates: [
     // ---------------- easy (4) ----------------
@@ -245,13 +245,13 @@ const node = {
         return {
           wording: 'Simplify letters with a minus index',
           parts: [{
-            prompt: `Simplify ${pw(v, m)} × ${pw(v, -n)}.`,
+            prompt: k < 0 ? `Write ${pw(v, m)} × ${pw(v, -n)} as a single power of ${v}.` : `Simplify ${pw(v, m)} × ${pw(v, -n)}.`,
             answer: ans, check: mono(1, { [v]: span(1, m).length - n }),
             why: {
               [S(1)]: `Both powers have the base ${v}, so the indices are added.`,
               [S(2)]: `The minus index still counts as a power: ${m} + (−${n}) = ${k}.`,
               [S(3)]: `Keep the base: ${pw(v, k)}${k === 0 ? ' (which is 1)' : ''}.`,
-              [S(4)]: `There was no number in front to multiply: the answer is ${monoAns(v, k)}.`,
+              [S(4)]: `So the answer is ${monoAns(v, k)}.`,
             },
             distractors: take(ans, [
               D(mono(1, { [v]: m + n }), M(1)),
@@ -371,7 +371,7 @@ const node = {
                 [S(1)]: `Both powers have the base ${v}, so the indices are added.`,
                 [S(2)]: `${m} + (−${n}) = ${m - n}.`,
                 [S(3)]: `Keep the base: ${pw(v, m - n)}.`,
-                [S(4)]: `There was no number in front to multiply: the answer is ${monoAns(v, m - n)}.`,
+                [S(4)]: `So the answer is ${monoAns(v, m - n)}.`,
               },
               distractors: take(ansA, [
                 D(mono(1, { [v]: m + n }), M(1)),
@@ -386,7 +386,7 @@ const node = {
                 [S(1)]: `Both powers have the base ${v}, so the indices are added.`,
                 [S(2)]: `−${n} + (−${k}) = −${n + k}.`,
                 [S(3)]: `Keep the base: ${v}^-${n + k}. Both flips together make a smaller share, so the index stays negative.`,
-                [S(4)]: `There was no number in front to multiply: the answer is ${monoAns(v, -(n + k))}.`,
+                [S(4)]: `So the answer is ${monoAns(v, -(n + k))}.`,
               },
               distractors: take(ansB, [
                 D(mono(1, { [v]: n + k }), M(1)),

@@ -15,39 +15,39 @@
   "mistakes": [
     {
       "id": "FRAC-7.01/m1",
-      "did": "compared the tops and the bottoms (3 is more than 2, 5 is more than 3) without a common bottom",
+      "did": "used the tops and bottoms as written, without making the pieces the same size",
       "step": "FRAC-7.01/s1",
       "reveals": [
         "ROOT-equivalent-fractions"
       ],
-      "feedback": "Fifths and thirds are different-sized pieces. Cut both into the same size first. What do 3 and 5 both go into?"
+      "feedback": "Do not use the tops and bottoms as they are written. Make the pieces the same size first, with the same bottom."
     },
     {
       "id": "FRAC-7.01/m2",
-      "did": "rewrote both correctly but picked the smaller top",
+      "did": "picked the wrong fraction, or put the fractions in the wrong order",
       "step": "FRAC-7.01/s3",
       "reveals": [
         "FRAC-7.01"
       ],
-      "feedback": "10/15 and 9/15: which has more pieces of the same size?"
+      "feedback": "Check what the question asks for. With the same bottom, a bigger top means a bigger fraction."
     },
     {
       "id": "FRAC-7.01/m3",
-      "did": "worked out how much bigger instead of which is bigger",
+      "did": "mixed up which is bigger with how much bigger",
       "step": "FRAC-7.01/s4",
       "reveals": [
         "FRAC-7.01"
       ],
-      "feedback": "1/15 is the gap between them. The question asks for the bigger fraction itself."
+      "feedback": "Read the question again. Which is bigger asks for an amount in the question. How much more asks for the difference."
     },
     {
       "id": "FRAC-7.01/m4",
-      "did": "cross-multiplied (2 × 5) and typed the product",
+      "did": "typed a whole number from the working instead of a fraction",
       "step": "FRAC-7.01/s4",
       "reveals": [
         "FRAC-7.01"
       ],
-      "feedback": "10 is a whole number. Which fraction does the 10 belong to? Type that fraction."
+      "feedback": "That whole number is only a step in the working. Finish it and write a fraction."
     }
   ],
   "questions": [

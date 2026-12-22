@@ -79,9 +79,9 @@ export default {
   nodeId: N,
   steps: [S(1), S(2), S(3), S(4)],
   mistakes: {
-    [M(1)]: { id: M(1), did: 'added the tops and added the bottoms', step: S(1), reveals: ['FRAC-7.02'], feedback: 'Pieces of different sizes cannot just be counted together. Is your answer even bigger than the first fraction?' },
+    [M(1)]: { id: M(1), did: 'added the tops and added the bottoms', step: S(1), reveals: ['FRAC-7.02'], feedback: 'Pieces of different sizes cannot just be counted together. Do not add the bottoms. Make the bottoms the same first.' },
     [M(2)]: { id: M(2), did: 'found the common bottom but did not rescale the tops', step: S(2), reveals: ['FRAC-7.01'], feedback: 'When the bottom changes, the top must change too. What do you multiply top and bottom by?' },
-    [M(3)]: { id: M(3), did: 'rescaled one fraction but left the other with its old top', step: S(2), reveals: ['FRAC-7.01'], feedback: 'Both fractions need the same bottom. Rewrite the other one too.' },
+    [M(3)]: { id: M(3), did: 'rescaled one fraction but left another with its old top', step: S(2), reveals: ['FRAC-7.01'], feedback: 'Every fraction needs the same bottom. Change the other tops too.' },
     [M(4)]: { id: M(4), did: 'added wholes and fractions but did not carry', step: S(4), reveals: ['ROOT-mixed-numbers-to-improper-fractions'], feedback: 'If the fraction part is more than one whole, move the extra whole across.' },
   },
   templates: [
@@ -218,7 +218,9 @@ export default {
           const x = frac(rng, [2, 3, 4, 6, 8]), y = frac(rng, [2, 3, 4, 6, 8]), z = frac(rng, [3, 4, 6, 8, 12]);
           if (new Set([x.d, y.d, z.d]).size < 3) continue;
           const t = total([x, y, z]);
-          if (t > 1 && t < 3 && lcm2(lcm2(x.d, y.d), z.d) <= 24) return { x, y, z };
+          const L = lcm2(lcm2(x.d, y.d), z.d);
+          const whole = [x, y, z].reduce((s, f) => s + f.n * (L / f.d), 0) % L === 0; // a mixed number is asked for
+          if (t > 1 && t < 3 && L <= 24 && !whole) return { x, y, z };
         }
         return { x: { w: 0, n: 1, d: 2 }, y: { w: 0, n: 2, d: 3 }, z: { w: 0, n: 3, d: 4 } };
       },

@@ -168,12 +168,12 @@
             "why": "Yes. Rewrite 1/3 as 2/6 first."
           },
           {
-            "t": "the jump is 1/2",
-            "why": "True. 3/6 = 1/2, not 4/3."
+            "t": "you cannot subtract fractions",
+            "why": "You can: 5/6 − 2/6 = 3/6."
           },
           {
-            "t": "1/3 + 4/3 is 5/3",
-            "why": "True: that jump would give 5/3, not 5/6."
+            "t": "the terms should be added",
+            "why": "The jump is later minus earlier, so subtract."
           }
         ]
       },
@@ -338,7 +338,7 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "Ama wrote the next term as 13/6. What did she do?",
+        "question": "Ama wrote the next term of 1/2, 5/6, 7/6 as 13/6. What did she do?",
         "choices": [
           {
             "t": "subtracted tops and bottoms: jumped 1",
@@ -363,7 +363,7 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "Ben wrote the next term as 5/3. What did he do?",
+        "question": "Ben wrote the next term of 1/2, 5/6, 7/6 as 5/3. What did he do?",
         "choices": [
           {
             "t": "added the first term, not the jump",
@@ -534,7 +534,7 @@
       "did": "subtracted the tops and the bottoms separately",
       "stepId": "FRAC-7.12/s1",
       "prereqNodeId": "FRAC-7.03",
-      "feedback": "The terms grow by a small amount, so a jump as big as that is too much. Put both terms over the same bottom first."
+      "feedback": "The terms change by a small amount, so a jump as big as that is too much. Put both terms over the same bottom first."
     },
     {
       "id": "FRAC-7.12/m2",
@@ -2371,7 +2371,7 @@
     "standard": [
       {
         "id": "FRAC-7.12/f1-01",
-        "prompt": "The terms of a sequence are 2/3, 1 4/15, 1 13/15, ... Find the common difference, then the next term.",
+        "prompt": "The terms of a sequence are 2/3, 1 4/15, 1 13/15, ... Work out the common difference, then type only the next term.",
         "context": null,
         "answer": "2 7/15",
         "accepted": [
@@ -2433,7 +2433,7 @@
       },
       {
         "id": "FRAC-7.12/f2-01",
-        "prompt": "Imagine a rover battery drops by the same fraction every hour. After 1 hour 3 2/3 of a charge is left, after 2 hours 2 11/12 and after 3 hours 2 1/6.\nHow much charge is left after 4 hours? Give your answer in simplest form.",
+        "prompt": "Imagine a rover's battery bank drops by the same amount every hour. After 1 hour it holds 3 2/3 units of charge, after 2 hours 2 11/12 and after 3 hours 2 1/6.\nHow many units of charge are left after 4 hours? Give your answer in simplest form.",
         "context": "battery-11-3",
         "answer": "1 5/12",
         "accepted": [
@@ -2564,7 +2564,7 @@
       },
       {
         "id": "FRAC-7.12/f4-01",
-        "prompt": "The terms of a sequence are 2/5, 1, 1 3/5, ... Find the common difference, then the next term.",
+        "prompt": "The terms of a sequence are 2/5, 1, 1 3/5, ... Work out the common difference, then type only the next term.",
         "context": null,
         "answer": "2 1/5",
         "accepted": [
@@ -2689,7 +2689,7 @@
       },
       {
         "id": "FRAC-7.12/f6-01",
-        "prompt": "The terms of a sequence are 4/5, 29/30, 1 2/15, ... Find the common difference, then the next term.",
+        "prompt": "The terms of a sequence are 4/5, 29/30, 1 2/15, ... Work out the common difference, then type only the next term.",
         "context": null,
         "answer": "1 3/10",
         "accepted": [
@@ -2752,7 +2752,7 @@
       },
       {
         "id": "FRAC-7.12/f7-01",
-        "prompt": "Imagine a rover battery drops by the same fraction every hour. After 1 hour 3 2/3 of a charge is left, after 2 hours 3 5/12 and after 3 hours 3 1/6.\nHow much charge is left after 4 hours? Give your answer in simplest form.",
+        "prompt": "Imagine a rover's battery bank drops by the same amount every hour. After 1 hour it holds 3 2/3 units of charge, after 2 hours 3 5/12 and after 3 hours 3 1/6.\nHow many units of charge are left after 4 hours? Give your answer in simplest form.",
         "context": "battery-11-3",
         "answer": "2 11/12",
         "accepted": [
@@ -2819,7 +2819,7 @@
       },
       {
         "id": "FRAC-7.12/f8-01",
-        "prompt": "The terms of a sequence are 1/2, 13/14, 1 5/14, ... Find the common difference, then the next term.",
+        "prompt": "The terms of a sequence are 1/2, 13/14, 1 5/14, ... Work out the common difference, then type only the next term.",
         "context": null,
         "answer": "1 11/14",
         "accepted": [
@@ -2880,7 +2880,7 @@
       },
       {
         "id": "FRAC-7.12/f9-01",
-        "prompt": "Imagine a rover battery drops by the same fraction every hour. After 1 hour 3 2/3 of a charge is left, after 2 hours 3 1/2 and after 3 hours 3 1/3.\nHow much charge is left after 4 hours? Give your answer in simplest form.",
+        "prompt": "Imagine a rover's battery bank drops by the same amount every hour. After 1 hour it holds 3 2/3 units of charge, after 2 hours 3 1/2 and after 3 hours 3 1/3.\nHow many units of charge are left after 4 hours? Give your answer in simplest form.",
         "context": "battery-11-3",
         "answer": "3 1/6",
         "accepted": [
@@ -2947,7 +2947,7 @@
       },
       {
         "id": "FRAC-7.12/f10-01",
-        "prompt": "Imagine a rover battery drops by the same fraction every hour. After 1 hour 3 2/3 of a charge is left, after 2 hours 3 1/12 and after 3 hours 2 1/2.\nHow much charge is left after 4 hours? Give your answer in simplest form.",
+        "prompt": "Imagine a rover's battery bank drops by the same amount every hour. After 1 hour it holds 3 2/3 units of charge, after 2 hours 3 1/12 and after 3 hours 2 1/2.\nHow many units of charge are left after 4 hours? Give your answer in simplest form.",
         "context": "battery-11-3",
         "answer": "1 11/12",
         "accepted": [
@@ -3136,7 +3136,7 @@
       },
       {
         "id": "FRAC-7.12/f13-01",
-        "prompt": "The terms of a sequence are 1/2, 1 1/3, 2 1/6, ... Find the common difference, then the next term.",
+        "prompt": "The terms of a sequence are 1/2, 1 1/3, 2 1/6, ... Work out the common difference, then type only the next term.",
         "context": null,
         "answer": "3",
         "accepted": [
@@ -3392,7 +3392,7 @@
       },
       {
         "id": "FRAC-7.12/f17-01",
-        "prompt": "Imagine a rover battery drops by the same fraction every hour. After 1 hour 2 2/3 of a charge is left, after 2 hours 2 1/2 and after 3 hours 2 1/3.\nHow much charge is left after 4 hours? Give your answer in simplest form.",
+        "prompt": "Imagine a rover's battery bank drops by the same amount every hour. After 1 hour it holds 2 2/3 units of charge, after 2 hours 2 1/2 and after 3 hours 2 1/3.\nHow many units of charge are left after 4 hours? Give your answer in simplest form.",
         "context": "battery-8-3",
         "answer": "2 1/6",
         "accepted": [
@@ -3459,7 +3459,7 @@
       },
       {
         "id": "FRAC-7.12/f18-01",
-        "prompt": "The terms of a sequence are 1/2, 1 1/14, 1 9/14, ... Find the common difference, then the next term.",
+        "prompt": "The terms of a sequence are 1/2, 1 1/14, 1 9/14, ... Work out the common difference, then type only the next term.",
         "context": null,
         "answer": "2 3/14",
         "accepted": [
@@ -3646,7 +3646,7 @@
       },
       {
         "id": "FRAC-7.12/f22-01",
-        "prompt": "Imagine a rover battery drops by the same fraction every hour. After 1 hour 2 1/2 of a charge is left, after 2 hours 1 3/4 and after 3 hours 1.\nHow much charge is left after 4 hours? Give your answer in simplest form.",
+        "prompt": "Imagine a rover's battery bank drops by the same amount every hour. After 1 hour it holds 2 1/2 units of charge, after 2 hours 1 3/4 and after 3 hours 1.\nHow many units of charge are left after 4 hours? Give your answer in simplest form.",
         "context": "battery-5-2",
         "answer": "1/4",
         "accepted": [
@@ -3712,7 +3712,7 @@
       },
       {
         "id": "FRAC-7.12/f23-01",
-        "prompt": "Imagine a rover battery drops by the same fraction every hour. After 1 hour 2 1/3 of a charge is left, after 2 hours 2 1/6 and after 3 hours 2.\nHow much charge is left after 4 hours? Give your answer in simplest form.",
+        "prompt": "Imagine a rover's battery bank drops by the same amount every hour. After 1 hour it holds 2 1/3 units of charge, after 2 hours 2 1/6 and after 3 hours 2.\nHow many units of charge are left after 4 hours? Give your answer in simplest form.",
         "context": "battery-7-3",
         "answer": "1 5/6",
         "accepted": [
@@ -4031,7 +4031,7 @@
       },
       {
         "id": "FRAC-7.12/f28-01",
-        "prompt": "The terms of a sequence are 3/4, 1 17/28, 2 13/28, ... Find the common difference, then the next term.",
+        "prompt": "The terms of a sequence are 3/4, 1 17/28, 2 13/28, ... Work out the common difference, then type only the next term.",
         "context": null,
         "answer": "3 9/28",
         "accepted": [
@@ -4221,7 +4221,7 @@
       },
       {
         "id": "FRAC-7.12/f32-01",
-        "prompt": "The terms of a sequence are 3/5, 23/30, 14/15, ... Find the common difference, then the next term.",
+        "prompt": "The terms of a sequence are 3/5, 23/30, 14/15, ... Work out the common difference, then type only the next term.",
         "context": null,
         "answer": "1 1/10",
         "accepted": [
@@ -4348,7 +4348,7 @@
       },
       {
         "id": "FRAC-7.12/f34-01",
-        "prompt": "Imagine a rover battery drops by the same fraction every hour. After 1 hour 2 2/3 of a charge is left, after 2 hours 2 7/12 and after 3 hours 2 1/2.\nHow much charge is left after 4 hours? Give your answer in simplest form.",
+        "prompt": "Imagine a rover's battery bank drops by the same amount every hour. After 1 hour it holds 2 2/3 units of charge, after 2 hours 2 7/12 and after 3 hours 2 1/2.\nHow many units of charge are left after 4 hours? Give your answer in simplest form.",
         "context": "battery-8-3",
         "answer": "2 5/12",
         "accepted": [
@@ -4543,7 +4543,7 @@
       },
       {
         "id": "FRAC-7.12/f37-01",
-        "prompt": "Imagine a rover battery drops by the same fraction every hour. After 1 hour 2 1/2 of a charge is left, after 2 hours 2 1/12 and after 3 hours 1 2/3.\nHow much charge is left after 4 hours? Give your answer in simplest form.",
+        "prompt": "Imagine a rover's battery bank drops by the same amount every hour. After 1 hour it holds 2 1/2 units of charge, after 2 hours 2 1/12 and after 3 hours 1 2/3.\nHow many units of charge are left after 4 hours? Give your answer in simplest form.",
         "context": "battery-5-2",
         "answer": "1 1/4",
         "accepted": [
@@ -4737,7 +4737,7 @@
       },
       {
         "id": "FRAC-7.12/f40-01",
-        "prompt": "The terms of a sequence are 1/4, 5/12, 7/12, ... Find the common difference, then the next term.",
+        "prompt": "The terms of a sequence are 1/4, 5/12, 7/12, ... Work out the common difference, then type only the next term.",
         "context": null,
         "answer": "3/4",
         "accepted": [
@@ -4991,7 +4991,7 @@
       },
       {
         "id": "FRAC-7.12/f44-01",
-        "prompt": "The terms of a sequence are 1/2, 9/10, 1 3/10, ... Find the common difference, then the next term.",
+        "prompt": "The terms of a sequence are 1/2, 9/10, 1 3/10, ... Work out the common difference, then type only the next term.",
         "context": null,
         "answer": "1 7/10",
         "accepted": [
@@ -5119,7 +5119,7 @@
       },
       {
         "id": "FRAC-7.12/f48-01",
-        "prompt": "The terms of a sequence are 1/3, 8/15, 11/15, ... Find the common difference, then the next term.",
+        "prompt": "The terms of a sequence are 1/3, 8/15, 11/15, ... Work out the common difference, then type only the next term.",
         "context": null,
         "answer": "14/15",
         "accepted": [
@@ -5178,7 +5178,7 @@
       },
       {
         "id": "FRAC-7.12/f49-01",
-        "prompt": "The terms of a sequence are 1/2, 1 5/14, 2 3/14, ... Find the common difference, then the next term.",
+        "prompt": "The terms of a sequence are 1/2, 1 5/14, 2 3/14, ... Work out the common difference, then type only the next term.",
         "context": null,
         "answer": "3 1/14",
         "accepted": [
@@ -5368,7 +5368,7 @@
       },
       {
         "id": "FRAC-7.12/f52-01",
-        "prompt": "Imagine a rover battery drops by the same fraction every hour. After 1 hour 3 1/2 of a charge is left, after 2 hours 3 1/4 and after 3 hours 3.\nHow much charge is left after 4 hours? Give your answer in simplest form.",
+        "prompt": "Imagine a rover's battery bank drops by the same amount every hour. After 1 hour it holds 3 1/2 units of charge, after 2 hours 3 1/4 and after 3 hours 3.\nHow many units of charge are left after 4 hours? Give your answer in simplest form.",
         "context": "battery-7-2",
         "answer": "2 3/4",
         "accepted": [
@@ -5745,7 +5745,7 @@
       },
       {
         "id": "FRAC-7.12/f61-01",
-        "prompt": "Imagine a rover battery drops by the same fraction every hour. After 1 hour 2 1/2 of a charge is left, after 2 hours 1 11/12 and after 3 hours 1 1/3.\nHow much charge is left after 4 hours? Give your answer in simplest form.",
+        "prompt": "Imagine a rover's battery bank drops by the same amount every hour. After 1 hour it holds 2 1/2 units of charge, after 2 hours 1 11/12 and after 3 hours 1 1/3.\nHow many units of charge are left after 4 hours? Give your answer in simplest form.",
         "context": "battery-5-2",
         "answer": "3/4",
         "accepted": [
@@ -5813,7 +5813,7 @@
       },
       {
         "id": "FRAC-7.12/f62-01",
-        "prompt": "Imagine a rover battery drops by the same fraction every hour. After 1 hour 3 1/2 of a charge is left, after 2 hours 2 2/3 and after 3 hours 1 5/6.\nHow much charge is left after 4 hours? Give your answer in simplest form.",
+        "prompt": "Imagine a rover's battery bank drops by the same amount every hour. After 1 hour it holds 3 1/2 units of charge, after 2 hours 2 2/3 and after 3 hours 1 5/6.\nHow many units of charge are left after 4 hours? Give your answer in simplest form.",
         "context": "battery-7-2",
         "answer": "1",
         "accepted": [
@@ -5882,7 +5882,7 @@
       },
       {
         "id": "FRAC-7.12/f64-01",
-        "prompt": "The terms of a sequence are 1/4, 1 1/20, 1 17/20, ... Find the common difference, then the next term.",
+        "prompt": "The terms of a sequence are 1/4, 1 1/20, 1 17/20, ... Work out the common difference, then type only the next term.",
         "context": null,
         "answer": "2 13/20",
         "accepted": [
@@ -6009,7 +6009,7 @@
       },
       {
         "id": "FRAC-7.12/f66-01",
-        "prompt": "The terms of a sequence are 2/5, 3/5, 4/5, ... Find the common difference, then the next term.",
+        "prompt": "The terms of a sequence are 2/5, 3/5, 4/5, ... Work out the common difference, then type only the next term.",
         "context": null,
         "answer": "1",
         "accepted": [

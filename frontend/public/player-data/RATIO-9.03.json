@@ -290,6 +290,11 @@
     },
     {
       "instruction": "@tap [[Press]] the buttons for the tap and the leak.",
+      "lines": [
+        "A tap fills a tank in 4 hours.",
+        "A leak empties it in 12 hours.",
+        "How long to fill it with both open?"
+      ],
       "reveal": [
         {
           "button": "Rates",
@@ -685,7 +690,7 @@
       "did": "added the times instead of the rates",
       "stepId": "RATIO-9.03/s1",
       "prereqNodeId": null,
-      "feedback": "One of them alone already finishes in that time. Two people together cannot take longer than one. Add what they do in one hour, not how long they take."
+      "feedback": "Do not just use the times. Find the share of the job each one does in one hour or one day. Add the shares that help. Subtract any share that is taken away."
     },
     {
       "id": "RATIO-9.03/m2",
@@ -696,10 +701,10 @@
     },
     {
       "id": "RATIO-9.03/m3",
-      "did": "stopped at the share of the job done in one hour and did not flip it",
+      "did": "stopped at the share of the job and did not turn it into what was asked",
       "stepId": "RATIO-9.03/s3",
       "prereqNodeId": null,
-      "feedback": "That is the share done in ONE hour. How many hours does the whole job need? Divide 1 by that share."
+      "feedback": "Check what the question asks for. Is it a share of the job or a time? Is it the whole job, a part, or what is left?"
     },
     {
       "id": "RATIO-9.03/m4",
@@ -713,7 +718,7 @@
       "did": "read the top number of the fraction as the answer",
       "stepId": "RATIO-9.03/s3",
       "prereqNodeId": null,
-      "feedback": "The top number only counts parts out of the whole. A share of the job in one hour is not a number of hours."
+      "feedback": "The top number of a fraction only counts parts. It is not the whole answer. Check what the question asks for."
     }
   ],
   "nudges": [],

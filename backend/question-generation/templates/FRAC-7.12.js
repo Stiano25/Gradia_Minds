@@ -88,7 +88,7 @@ export default {
       did: 'subtracted the tops and the bottoms separately',
       step: S(1),
       reveals: ['FRAC-7.03'],
-      feedback: 'The terms grow by a small amount, so a jump as big as that is too much. Put both terms over the same bottom first.',
+      feedback: 'The terms change by a small amount, so a jump as big as that is too much. Put both terms over the same bottom first.',
     },
     [M(2)]: {
       id: M(2),
@@ -226,7 +226,7 @@ export default {
               v1,
               v2,
               v3,
-              `The terms of a sequence are ${seqTxt(v1, v2, v3)} Find the common difference, then the next term.`,
+              `The terms of a sequence are ${seqTxt(v1, v2, v3)} Work out the common difference, then type only the next term.`,
             ),
           ],
         };
@@ -327,9 +327,9 @@ export default {
         return {
           wording: 'Rover battery',
           context: `battery-${v1.n}-${v1.d}`,
-          stem: `Imagine a rover battery drops by the same fraction every hour. After 1 hour ${mixedTxt(v1)} of a charge is left, after 2 hours ${mixedTxt(v2)} and after 3 hours ${mixedTxt(v3)}.`,
+          stem: `Imagine a rover's battery bank drops by the same amount every hour. After 1 hour it holds ${mixedTxt(v1)} units of charge, after 2 hours ${mixedTxt(v2)} and after 3 hours ${mixedTxt(v3)}.`,
           parts: [
-            seqNext(v1, v2, v3, `How much charge is left after 4 hours? Give your answer in simplest form.`),
+            seqNext(v1, v2, v3, `How many units of charge are left after 4 hours? Give your answer in simplest form.`),
           ],
         };
       },

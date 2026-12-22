@@ -58,10 +58,10 @@ export default {
   nodeId: N,
   steps: [`${N}/s1`, `${N}/s2`, `${N}/s3`, `${N}/s4`],
   mistakes: {
-    [M(1)]: { id: M(1), did: 'wrong order: worked left to right (3 + 2 = 5, then 5 × (−4)), or ignored the brackets', step: `${N}/s1`, reveals: [N], feedback: 'Brackets first, then × and ÷, then + and −. What is 2 × (−4) on its own?' },
-    [M(2)]: { id: M(2), did: 'got the sign of the × or ÷ answer wrong: 2 × (−4) came out as +8, so 3 + 8', step: `${N}/s2`, reveals: ['INT-9.02'], feedback: 'Different signs give a negative, same signs give a positive. What is 2 × (−4)?' },
-    [M(3)]: { id: M(3), did: 'got −8, then did 8 − 3 and dropped the sign', step: `${N}/s4`, reveals: ['INT-9.01'], feedback: '3 + (−8): which size is bigger, and is it positive or negative?' },
-    [M(4)]: { id: M(4), did: 'got −8, then added the sizes, 3 + 8, and kept minus', step: `${N}/s4`, reveals: ['INT-9.01'], feedback: '3 and −8 have different signs. Add sizes only when the signs match.' },
+    [M(1)]: { id: M(1), did: 'did the steps in the wrong order, or ignored the brackets', step: `${N}/s1`, reveals: [N], feedback: 'Brackets first, then times and divide, then add and take away. What comes first?' },
+    [M(2)]: { id: M(2), did: 'used the wrong sign on one number or one part', step: `${N}/s2`, reveals: ['INT-9.02'], feedback: 'Check each sign again, one part at a time.' },
+    [M(3)]: { id: M(3), did: 'dropped the minus sign on the last step', step: `${N}/s4`, reveals: ['INT-9.01'], feedback: 'Should your answer be above zero or below zero? Check its sign.' },
+    [M(4)]: { id: M(4), did: 'added the sizes and put a minus sign on the total', step: `${N}/s4`, reveals: ['INT-9.01'], feedback: 'Are both numbers on the last step negative? If not, do not just add the sizes.' },
   },
   templates: [
     // ---------------- easy (4) ----------------
@@ -245,8 +245,9 @@ export default {
         const p = h * -f;
         const ansA = nz(T + p), ansB = nz(ansA - g), ansC = T - ansB;
         const candA = [[1, (T + h) * -f], [2, T + h * f], [3, droppedSign(T, p)], [4, addedSizes(T, p)]];
-        const candB = carry(candA, (v) => v - g);
-        const candC = carry(candB, (v) => T - v);
+        // (b) and (c) are one take-away each: wrong sign, lost sign, or sizes added and kept minus
+        const candB = [[2, ansA + g], [3, -ansB]];
+        const candC = [[2, T + ansB], [4, ansB - T], [3, abs(T + ansB)]];
         return {
           wording: 'Write a calculation and work out',
           context: 'mountain',
@@ -291,7 +292,7 @@ export default {
         const c1 = C / e;
         const ansA = n * -p + -c1, ansB = B + ansA;
         const candA = [[1, (n * -p + -C) / e], [2, n * p - c1]];
-        const candB = carry(candA, (v) => B + v);
+        const candB = [[2, B - ansA], [4, ansA - B]]; // added the wrong way, or added the sizes and kept minus
         return {
           wording: 'Write a calculation and work out',
           context: 'account',
@@ -364,7 +365,7 @@ export default {
         const ansA = nz(-s + y), ansB = nz(ansA - v);
         let depth = -s; for (let i = 0; i < t; i++) depth += r; // minute by minute
         const candA = [[1, (-s + t) * r], [2, -s - y], [3, droppedSign(-s, y)], [4, addedSizes(-s, y)]];
-        const candB = carry(candA, (w) => w - v);
+        const candB = [[2, ansA + v], [3, -ansB]]; // added instead of taking away, or lost the minus sign
         return {
           wording: 'Write a calculation and work out',
           context: 'diver',
@@ -382,7 +383,7 @@ export default {
               why: {
                 [`${N}/s1`]: `No × or ÷ here: start from the depth in (a), ${int(ansA)}.`,
                 [`${N}/s2`]: `Just one step: he went ${v} m further down, so take ${v} away.`,
-                [`${N}/s4`]: `You dived ${v} m further down: ${int(ansA)} - ${v} = ${int(ansB)}.`,
+                [`${N}/s4`]: `He dived ${v} m further down: ${int(ansA)} - ${v} = ${int(ansB)}.`,
               },
             },
           ],

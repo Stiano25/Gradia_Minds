@@ -541,7 +541,7 @@
       "did": "kept the first number but used the wrong sign on the power",
       "stepId": "DEC-8.06/s3",
       "prereqNodeId": null,
-      "feedback": "A small number below 1 needs a negative power. Check by multiplying back: 5.2 x 10^4 is 52000, which is far too big."
+      "feedback": "Check the sign of the power. Numbers below one need a negative power. Big numbers need a positive power."
     },
     {
       "id": "DEC-8.06/m2",
@@ -562,14 +562,14 @@
       "did": "stopped the point too early, so the first number is 10 or more",
       "stepId": "DEC-8.06/s1",
       "prereqNodeId": null,
-      "feedback": "The first number must be from 1 up to 10. If it is 52 or 72, move the point one more place and add one to the power."
+      "feedback": "Check where the point goes. In standard form the first number is at least one and less than ten."
     },
     {
       "id": "DEC-8.06/m5",
       "did": "stopped the point before the first digit that is not zero",
       "stepId": "DEC-8.06/s1",
       "prereqNodeId": "DEC-8.05",
-      "feedback": "The first number must be 1 or more. 0.52 is below 1, so the point goes right after the 5."
+      "feedback": "Check where the point goes. In standard form the first number cannot be less than one."
     }
   ],
   "nudges": [],
@@ -6837,12 +6837,11 @@
         ],
         "form": null,
         "unit": {
-          "want": "KSh",
+          "want": "millions of shillings",
           "choices": [
-            "litres",
-            "hours",
-            "kg",
-            "KSh"
+            "shillings",
+            "millions of shillings",
+            "thousands of shillings"
           ]
         },
         "templateId": "x-fund",
@@ -7091,7 +7090,7 @@
       },
       {
         "id": "DEC-8.06/f6-01.2",
-        "prompt": "Imagine one switch inside a phone chip is a rectangle.\n(b) Hence, work out the width of 1000 of these switches. Give your answer in standard form.",
+        "prompt": "Imagine one switch inside a phone chip is a rectangle.\n(b) Hence, work out the width of 1000 of these switches placed side by side. Give your answer in standard form.",
         "group": "DEC-8.06/f6-01",
         "part": 2,
         "parts": 3,
@@ -7156,7 +7155,7 @@
             "answer": "2 x 10^-5"
           },
           {
-            "prompt": "(b) Hence, work out the width of 1000 of these switches. Give your answer in standard form.",
+            "prompt": "(b) Hence, work out the width of 1000 of these switches placed side by side. Give your answer in standard form.",
             "answer": "2 x 10^-2"
           }
         ],
@@ -7368,12 +7367,11 @@
         ],
         "form": null,
         "unit": {
-          "want": "KSh",
+          "want": "millions of shillings",
           "choices": [
-            "litres",
-            "hours",
-            "kg",
-            "KSh"
+            "shillings",
+            "millions of shillings",
+            "thousands of shillings"
           ]
         },
         "templateId": "x-fund",
@@ -7642,12 +7640,11 @@
         ],
         "form": null,
         "unit": {
-          "want": "KSh",
+          "want": "millions of shillings",
           "choices": [
-            "litres",
-            "hours",
-            "kg",
-            "KSh"
+            "shillings",
+            "millions of shillings",
+            "thousands of shillings"
           ]
         },
         "templateId": "x-fund",
@@ -7751,12 +7748,11 @@
         ],
         "form": null,
         "unit": {
-          "want": "KSh",
+          "want": "millions of shillings",
           "choices": [
-            "litres",
-            "hours",
-            "kg",
-            "KSh"
+            "shillings",
+            "millions of shillings",
+            "thousands of shillings"
           ]
         },
         "templateId": "x-fund",
@@ -7860,12 +7856,11 @@
         ],
         "form": null,
         "unit": {
-          "want": "KSh",
+          "want": "millions of shillings",
           "choices": [
-            "litres",
-            "hours",
-            "kg",
-            "KSh"
+            "shillings",
+            "millions of shillings",
+            "thousands of shillings"
           ]
         },
         "templateId": "x-fund",
@@ -8592,12 +8587,11 @@
         ],
         "form": null,
         "unit": {
-          "want": "KSh",
+          "want": "millions of shillings",
           "choices": [
-            "litres",
-            "hours",
-            "kg",
-            "KSh"
+            "shillings",
+            "millions of shillings",
+            "thousands of shillings"
           ]
         },
         "templateId": "x-fund",
@@ -8779,7 +8773,7 @@
       },
       {
         "id": "DEC-8.06/f20-01.2",
-        "prompt": "Imagine one switch inside a phone chip is a rectangle.\n(b) Hence, work out the width of 1000 of these switches. Give your answer in standard form.",
+        "prompt": "Imagine one switch inside a phone chip is a rectangle.\n(b) Hence, work out the width of 1000 of these switches placed side by side. Give your answer in standard form.",
         "group": "DEC-8.06/f20-01",
         "part": 2,
         "parts": 3,
@@ -8844,7 +8838,7 @@
             "answer": "4 x 10^-6"
           },
           {
-            "prompt": "(b) Hence, work out the width of 1000 of these switches. Give your answer in standard form.",
+            "prompt": "(b) Hence, work out the width of 1000 of these switches placed side by side. Give your answer in standard form.",
             "answer": "4 x 10^-3"
           }
         ],

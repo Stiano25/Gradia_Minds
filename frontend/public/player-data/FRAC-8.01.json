@@ -573,52 +573,52 @@
   "mistakes": [
     {
       "id": "FRAC-8.01/m1",
-      "did": "flipped only the fraction part 3/5 and dropped the whole",
+      "did": "flipped only the fraction part and dropped the whole number",
       "stepId": "FRAC-8.01/s1",
       "prereqNodeId": "ROOT-mixed-numbers-to-improper-fractions",
-      "feedback": "The reciprocal of a number bigger than 1 is smaller than 1. Is 5/3 smaller than 1? Write 2 3/5 as one fraction first."
+      "feedback": "A number bigger than one has a reciprocal smaller than one. Write the mixed number as one fraction first."
     },
     {
       "id": "FRAC-8.01/m2",
-      "did": "converted to an improper fraction but did not flip",
+      "did": "did not flip the number",
       "stepId": "FRAC-8.01/s2",
       "prereqNodeId": "FRAC-7.07",
-      "feedback": "13/5 is 2 3/5 again. Flip it so the 5 goes on top."
+      "feedback": "That is the same number again. Flip it, so the top and bottom swap places."
     },
     {
       "id": "FRAC-8.01/m3",
-      "did": "built the improper fraction as (2 × 3 + 5)/5",
+      "did": "built the improper fraction wrongly: multiplied the whole number by the top, then added the bottom",
       "stepId": "FRAC-8.01/s1",
       "prereqNodeId": "ROOT-mixed-numbers-to-improper-fractions",
-      "feedback": "Count the fifths: 2 wholes is 10 fifths, not 6. Multiply the whole by the bottom."
+      "feedback": "Count the pieces. Multiply the whole number by the bottom, then add the top."
     },
     {
       "id": "FRAC-8.01/m4",
-      "did": "added the whole to the top, (2 + 3)/5 = 1, then flipped",
+      "did": "added the whole number to the top, then flipped",
       "stepId": "FRAC-8.01/s1",
       "prereqNodeId": "FRAC-7.06",
-      "feedback": "A reciprocal of 1 would be 1. But 2 3/5 is not 1. Multiply the whole by the bottom, then add the top."
+      "feedback": "Each whole is made of many pieces. Multiply the whole number by the bottom, then add the top."
     },
     {
       "id": "FRAC-8.01/m5",
       "did": "wrote the opposite (the negative) instead of the reciprocal",
       "stepId": "FRAC-8.01/s2",
       "prereqNodeId": "FRAC-7.07",
-      "feedback": "The opposite changes the sign. The reciprocal flips the fraction. Which one gives 1 when you multiply it by the number?"
+      "feedback": "The opposite changes the sign. The reciprocal flips the fraction. Which one gives one when you multiply it by the number?"
     },
     {
       "id": "FRAC-8.01/m6",
       "did": "multiplied by the number itself instead of its reciprocal",
       "stepId": "FRAC-8.01/s4",
       "prereqNodeId": "FRAC-7.07",
-      "feedback": "Dividing by 2 3/5 means multiplying by its reciprocal. Flip 13/5 first."
+      "feedback": "To divide, multiply by the reciprocal. Flip the number you divide by first."
     },
     {
       "id": "FRAC-8.01/m7",
-      "did": "flipped the number being divided (6) instead of the number divided by",
+      "did": "flipped the number being divided instead of the number divided by",
       "stepId": "FRAC-8.01/s4",
       "prereqNodeId": "FRAC-7.07",
-      "feedback": "Only the number you divide by is flipped. Leave the 6 as it is."
+      "feedback": "Only the number you divide by is flipped. Leave the first number as it is."
     }
   ],
   "nudges": [],

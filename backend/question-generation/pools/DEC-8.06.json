@@ -20,7 +20,7 @@
       "reveals": [
         "DEC-8.06"
       ],
-      "feedback": "A small number below 1 needs a negative power. Check by multiplying back: 5.2 x 10^4 is 52000, which is far too big."
+      "feedback": "Check the sign of the power. Numbers below one need a negative power. Big numbers need a positive power."
     },
     {
       "id": "DEC-8.06/m2",
@@ -47,7 +47,7 @@
       "reveals": [
         "DEC-8.06"
       ],
-      "feedback": "The first number must be from 1 up to 10. If it is 52 or 72, move the point one more place and add one to the power."
+      "feedback": "Check where the point goes. In standard form the first number is at least one and less than ten."
     },
     {
       "id": "DEC-8.06/m5",
@@ -56,7 +56,7 @@
       "reveals": [
         "DEC-8.05"
       ],
-      "feedback": "The first number must be 1 or more. 0.52 is below 1, so the point goes right after the 5."
+      "feedback": "Check where the point goes. In standard form the first number cannot be less than one."
     }
   ],
   "questions": [
@@ -1130,12 +1130,11 @@
           "prompt": "(b) Write the amount in millions of shillings.",
           "marks": 1,
           "unit": {
-            "want": "KSh",
+            "want": "millions of shillings",
             "choices": [
-              "litres",
-              "hours",
-              "kg",
-              "KSh"
+              "shillings",
+              "millions of shillings",
+              "thousands of shillings"
             ]
           },
           "answer": {
@@ -1269,7 +1268,7 @@
         },
         {
           "label": null,
-          "prompt": "(b) Hence, work out the width of 1000 of these switches. Give your answer in standard form.",
+          "prompt": "(b) Hence, work out the width of 1000 of these switches placed side by side. Give your answer in standard form.",
           "marks": 1,
           "answer": {
             "value": {

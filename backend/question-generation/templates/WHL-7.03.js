@@ -68,10 +68,10 @@ export default {
   nodeId: N,
   steps: [S(1), S(2), S(3), S(4)],
   mistakes: {
-    [M(1)]: { id: M(1), did: 'cut the number off and never rounded up', step: S(3), reveals: ['WHL-7.03'], feedback: 'The next digit is 8. Is the number nearer the lower or the higher hundred thousand?' },
-    [M(2)]: { id: M(2), did: 'rounded to the nearest million, the wrong place', step: S(1), reveals: ['WHL-7.01'], feedback: 'The question asks for hundred thousands. Underline that digit first.' },
-    [M(3)]: { id: M(3), did: 'rounded to the nearest ten thousand, the wrong place', step: S(1), reveals: ['WHL-7.01'], feedback: 'Count the places again: ones, tens, hundreds, thousands, ten thousands, hundred thousands.' },
-    [M(4)]: { id: M(4), did: 'rounded to the nearest thousand, the wrong place', step: S(1), reveals: ['WHL-7.01'], feedback: 'How many zeros should a number rounded to hundred thousands end with?' },
+    [M(1)]: { id: M(1), did: 'did not finish a step, or cut the number off without rounding up', step: S(3), reveals: ['WHL-7.03'], feedback: 'Have you done every step? When you round, check the next digit: five or more rounds up.' },
+    [M(2)]: { id: M(2), did: 'used the wrong place or the wrong number', step: S(1), reveals: ['WHL-7.01'], feedback: 'Read the question again. Which place or number does it ask for?' },
+    [M(3)]: { id: M(3), did: 'used the wrong place value', step: S(1), reveals: ['WHL-7.01'], feedback: 'Count the places from the right again. Check each zero.' },
+    [M(4)]: { id: M(4), did: 'used a place that is too small, or added a wrong amount', step: S(1), reveals: ['WHL-7.01'], feedback: 'Check the place you need and count your zeros.' },
   },
   templates: [
     {
@@ -214,7 +214,12 @@ export default {
     },
     {
       id: `${N}/t-exam-million`, band: 'exam', kind: 'plain', wording: 'Round to the nearest hundred thousand',
-      sample: (rng) => ({ n: sampleNumber(rng) }),
+      // a hundred thousands digit of 4 would make rounding (a) again differ from rounding the number itself
+      sample: (rng) => {
+        let n = sampleNumber(rng);
+        while (digit(n, 5) === 4) n = sampleNumber(rng);
+        return { n };
+      },
       build({ n }) {
         const r = roundRule(n, 5);
         const A = roundBy(r, 6);

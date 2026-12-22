@@ -168,8 +168,8 @@
             "why": "Yes. Change both to improper fractions."
           },
           {
-            "t": "1 1/2 lots is more than 2 1/3",
-            "why": "True. So 2 1/6, which is smaller, cannot be right."
+            "t": "2 1/6 is bigger than 2 1/3",
+            "why": "No. 2 1/6 is smaller than 2 1/3."
           },
           {
             "t": "the fractions were added",
@@ -330,7 +330,7 @@
           },
           {
             "t": "2 1/8",
-            "why": "4 × 2 1/2 is about 8, a bit more."
+            "why": "4 × 2 is 8 and 4 halves make 2 more: 10."
           }
         ]
       }
@@ -527,24 +527,24 @@
   "mistakes": [
     {
       "id": "FRAC-7.06/m1",
-      "did": "multiplied the whole parts and left the fractions out",
+      "did": "multiplied the whole parts on their own, not together with the fractions",
       "stepId": "FRAC-7.06/s1",
       "prereqNodeId": null,
-      "feedback": "The answer must be bigger than either number you started with. Did yours grow? Change both to improper fractions first."
+      "feedback": "Change every mixed number to an improper fraction first, then multiply."
     },
     {
       "id": "FRAC-7.06/m2",
       "did": "added the whole number to the top when converting",
       "stepId": "FRAC-7.06/s1",
       "prereqNodeId": "ROOT-mixed-numbers-to-improper-fractions",
-      "feedback": "A mixed number counts pieces of the same size. How many halves are in 2 wholes? Whole × bottom + top gives the count."
+      "feedback": "A mixed number counts pieces of the same size. Multiply the whole by the bottom to count its pieces. Then add the top."
     },
     {
       "id": "FRAC-7.06/m3",
       "did": "dropped the whole part of the second number",
       "stepId": "FRAC-7.06/s1",
       "prereqNodeId": null,
-      "feedback": "Both numbers must be changed, not just the first. How many thirds are in the second number?"
+      "feedback": "Each mixed number keeps its whole part when you change it. Check both numbers."
     },
     {
       "id": "FRAC-7.06/m4",

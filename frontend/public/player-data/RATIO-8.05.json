@@ -162,7 +162,7 @@
     {
       "instruction": "Quick check.",
       "check": {
-        "question": "How many equal parts are there altogether?",
+        "question": "500 is shared in the ratio 2 : 3. How many equal parts are there?",
         "choices": [
           {
             "t": "5",
@@ -242,7 +242,7 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "Which pair of shares is right?",
+        "question": "Mary and Peter share KSh 500 in the ratio 2 : 3. Which pair of shares is right?",
         "choices": [
           {
             "t": "Mary KSh 2, Peter KSh 3",
@@ -295,7 +295,7 @@
     {
       "instruction": "Share 360 m² in the ratio 1 : 2 : 3.",
       "check": {
-        "question": "How many equal parts are there?",
+        "question": "Maize, beans and kale share it 1 : 2 : 3. How many equal parts are there?",
         "choices": [
           {
             "t": "6",
@@ -6284,7 +6284,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 7 + 5 = 12 parts.",
-          "RATIO-8.05/s2": "7 + 5 = 12 parts, so one part is 2040 ÷ 12 = 170."
+          "RATIO-8.05/s2": "7 + 5 = 12 parts, so one part is 2040 ÷ 12 = 170.",
+          "RATIO-8.05/s3": "7 x 170 = 1190 and 5 x 170 = 850. Then 1190 − 850 = 340."
         },
         "templateId": "RATIO-8.05/t-std-how-much-more",
         "numbers": [
@@ -6343,7 +6344,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 5 + 2 = 7 parts.",
-          "RATIO-8.05/s2": "5 + 2 = 7 parts, so one part is 56 ÷ 7 = 8."
+          "RATIO-8.05/s2": "5 + 2 = 7 parts, so one part is 56 ÷ 7 = 8.",
+          "RATIO-8.05/s3": "White paint is 2 x 8 = 16 litres."
         },
         "templateId": "RATIO-8.05/t-std-paint",
         "numbers": [
@@ -6472,7 +6474,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 3 + 2 = 5 parts.",
-          "RATIO-8.05/s2": "3 + 2 = 5 parts, so one part is 70 ÷ 5 = 14."
+          "RATIO-8.05/s2": "3 + 2 = 5 parts, so one part is 70 ÷ 5 = 14.",
+          "RATIO-8.05/s3": "White paint is 2 x 14 = 28 litres."
         },
         "templateId": "RATIO-8.05/t-std-paint",
         "numbers": [
@@ -6530,7 +6533,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 4 + 3 = 7 parts.",
-          "RATIO-8.05/s2": "4 + 3 = 7 parts, so one part is 98 ÷ 7 = 14."
+          "RATIO-8.05/s2": "4 + 3 = 7 parts, so one part is 98 ÷ 7 = 14.",
+          "RATIO-8.05/s3": "White paint is 3 x 14 = 42 litres."
         },
         "templateId": "RATIO-8.05/t-std-paint",
         "numbers": [
@@ -6588,7 +6592,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 3 + 5 = 8 parts.",
-          "RATIO-8.05/s2": "3 + 5 = 8 parts, so one part is 96 ÷ 8 = 12."
+          "RATIO-8.05/s2": "3 + 5 = 8 parts, so one part is 96 ÷ 8 = 12.",
+          "RATIO-8.05/s3": "White paint is 5 x 12 = 60 litres."
         },
         "templateId": "RATIO-8.05/t-std-paint",
         "numbers": [
@@ -6859,7 +6864,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 7 + 3 = 10 parts.",
-          "RATIO-8.05/s2": "7 + 3 = 10 parts, so one part is 3900 ÷ 10 = 390."
+          "RATIO-8.05/s2": "7 + 3 = 10 parts, so one part is 3900 ÷ 10 = 390.",
+          "RATIO-8.05/s3": "7 x 390 = 2730 and 3 x 390 = 1170. Then 2730 − 1170 = 1560."
         },
         "templateId": "RATIO-8.05/t-std-how-much-more",
         "numbers": [
@@ -6918,7 +6924,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 6 + 1 = 7 parts.",
-          "RATIO-8.05/s2": "6 + 1 = 7 parts, so one part is 70 ÷ 7 = 10."
+          "RATIO-8.05/s2": "6 + 1 = 7 parts, so one part is 70 ÷ 7 = 10.",
+          "RATIO-8.05/s3": "White paint is 1 x 10 = 10 litres."
         },
         "templateId": "RATIO-8.05/t-std-paint",
         "numbers": [
@@ -6976,7 +6983,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 1 + 7 = 8 parts.",
-          "RATIO-8.05/s2": "1 + 7 = 8 parts, so one part is 3040 ÷ 8 = 380."
+          "RATIO-8.05/s2": "1 + 7 = 8 parts, so one part is 3040 ÷ 8 = 380.",
+          "RATIO-8.05/s3": "7 x 380 = 2660 and 1 x 380 = 380. Then 2660 − 380 = 2280."
         },
         "templateId": "RATIO-8.05/t-std-how-much-more",
         "numbers": [
@@ -7248,7 +7256,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 3 + 4 = 7 parts.",
-          "RATIO-8.05/s2": "3 + 4 = 7 parts, so one part is 1505 ÷ 7 = 215."
+          "RATIO-8.05/s2": "3 + 4 = 7 parts, so one part is 1505 ÷ 7 = 215.",
+          "RATIO-8.05/s3": "The larger share is 4 x 215 = 860."
         },
         "templateId": "RATIO-8.05/t-std-larger-share",
         "numbers": [
@@ -7378,7 +7387,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 7 + 2 = 9 parts.",
-          "RATIO-8.05/s2": "7 + 2 = 9 parts, so one part is 2070 ÷ 9 = 230."
+          "RATIO-8.05/s2": "7 + 2 = 9 parts, so one part is 2070 ÷ 9 = 230.",
+          "RATIO-8.05/s3": "7 x 230 = 1610 and 2 x 230 = 460. Then 1610 − 460 = 1150."
         },
         "templateId": "RATIO-8.05/t-std-how-much-more",
         "numbers": [
@@ -7508,7 +7518,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 5 + 3 = 8 parts.",
-          "RATIO-8.05/s2": "5 + 3 = 8 parts, so one part is 2240 ÷ 8 = 280."
+          "RATIO-8.05/s2": "5 + 3 = 8 parts, so one part is 2240 ÷ 8 = 280.",
+          "RATIO-8.05/s3": "The larger share is 5 x 280 = 1400."
         },
         "templateId": "RATIO-8.05/t-std-larger-share",
         "numbers": [
@@ -7567,7 +7578,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 3 + 1 = 4 parts.",
-          "RATIO-8.05/s2": "3 + 1 = 4 parts, so one part is 560 ÷ 4 = 140."
+          "RATIO-8.05/s2": "3 + 1 = 4 parts, so one part is 560 ÷ 4 = 140.",
+          "RATIO-8.05/s3": "3 x 140 = 420 and 1 x 140 = 140. Then 420 − 140 = 280."
         },
         "templateId": "RATIO-8.05/t-std-how-much-more",
         "numbers": [
@@ -7696,7 +7708,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 5 + 1 = 6 parts.",
-          "RATIO-8.05/s2": "5 + 1 = 6 parts, so one part is 660 ÷ 6 = 110."
+          "RATIO-8.05/s2": "5 + 1 = 6 parts, so one part is 660 ÷ 6 = 110.",
+          "RATIO-8.05/s3": "The larger share is 5 x 110 = 550."
         },
         "templateId": "RATIO-8.05/t-std-larger-share",
         "numbers": [
@@ -7825,7 +7838,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 6 + 1 = 7 parts.",
-          "RATIO-8.05/s2": "6 + 1 = 7 parts, so one part is 2030 ÷ 7 = 290."
+          "RATIO-8.05/s2": "6 + 1 = 7 parts, so one part is 2030 ÷ 7 = 290.",
+          "RATIO-8.05/s3": "6 x 290 = 1740 and 1 x 290 = 290. Then 1740 − 290 = 1450."
         },
         "templateId": "RATIO-8.05/t-std-how-much-more",
         "numbers": [
@@ -7884,7 +7898,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 2 + 5 = 7 parts.",
-          "RATIO-8.05/s2": "2 + 5 = 7 parts, so one part is 945 ÷ 7 = 135."
+          "RATIO-8.05/s2": "2 + 5 = 7 parts, so one part is 945 ÷ 7 = 135.",
+          "RATIO-8.05/s3": "The larger share is 5 x 135 = 675."
         },
         "templateId": "RATIO-8.05/t-std-larger-share",
         "numbers": [
@@ -7942,7 +7957,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 2 + 5 = 7 parts.",
-          "RATIO-8.05/s2": "2 + 5 = 7 parts, so one part is 1820 ÷ 7 = 260."
+          "RATIO-8.05/s2": "2 + 5 = 7 parts, so one part is 1820 ÷ 7 = 260.",
+          "RATIO-8.05/s3": "5 x 260 = 1300 and 2 x 260 = 520. Then 1300 − 520 = 780."
         },
         "templateId": "RATIO-8.05/t-std-how-much-more",
         "numbers": [
@@ -8072,7 +8088,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 6 + 5 = 11 parts.",
-          "RATIO-8.05/s2": "6 + 5 = 11 parts, so one part is 242 ÷ 11 = 22."
+          "RATIO-8.05/s2": "6 + 5 = 11 parts, so one part is 242 ÷ 11 = 22.",
+          "RATIO-8.05/s3": "White paint is 5 x 22 = 110 litres."
         },
         "templateId": "RATIO-8.05/t-std-paint",
         "numbers": [
@@ -8201,7 +8218,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 1 + 7 = 8 parts.",
-          "RATIO-8.05/s2": "1 + 7 = 8 parts, so one part is 2000 ÷ 8 = 250."
+          "RATIO-8.05/s2": "1 + 7 = 8 parts, so one part is 2000 ÷ 8 = 250.",
+          "RATIO-8.05/s3": "7 x 250 = 1750 and 1 x 250 = 250. Then 1750 − 250 = 1500."
         },
         "templateId": "RATIO-8.05/t-std-how-much-more",
         "numbers": [
@@ -8260,7 +8278,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 1 + 6 = 7 parts.",
-          "RATIO-8.05/s2": "1 + 6 = 7 parts, so one part is 1610 ÷ 7 = 230."
+          "RATIO-8.05/s2": "1 + 6 = 7 parts, so one part is 1610 ÷ 7 = 230.",
+          "RATIO-8.05/s3": "6 x 230 = 1380 and 1 x 230 = 230. Then 1380 − 230 = 1150."
         },
         "templateId": "RATIO-8.05/t-std-how-much-more",
         "numbers": [
@@ -8319,7 +8338,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 7 + 1 = 8 parts.",
-          "RATIO-8.05/s2": "7 + 1 = 8 parts, so one part is 2720 ÷ 8 = 340."
+          "RATIO-8.05/s2": "7 + 1 = 8 parts, so one part is 2720 ÷ 8 = 340.",
+          "RATIO-8.05/s3": "7 x 340 = 2380 and 1 x 340 = 340. Then 2380 − 340 = 2040."
         },
         "templateId": "RATIO-8.05/t-std-how-much-more",
         "numbers": [
@@ -8520,7 +8540,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 5 + 1 = 6 parts.",
-          "RATIO-8.05/s2": "5 + 1 = 6 parts, so one part is 1320 ÷ 6 = 220."
+          "RATIO-8.05/s2": "5 + 1 = 6 parts, so one part is 1320 ÷ 6 = 220.",
+          "RATIO-8.05/s3": "5 x 220 = 1100 and 1 x 220 = 220. Then 1100 − 220 = 880."
         },
         "templateId": "RATIO-8.05/t-std-how-much-more",
         "numbers": [
@@ -8792,7 +8813,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 4 + 5 = 9 parts.",
-          "RATIO-8.05/s2": "4 + 5 = 9 parts, so one part is 108 ÷ 9 = 12."
+          "RATIO-8.05/s2": "4 + 5 = 9 parts, so one part is 108 ÷ 9 = 12.",
+          "RATIO-8.05/s3": "White paint is 5 x 12 = 60 litres."
         },
         "templateId": "RATIO-8.05/t-std-paint",
         "numbers": [
@@ -9063,7 +9085,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 3 + 7 = 10 parts.",
-          "RATIO-8.05/s2": "3 + 7 = 10 parts, so one part is 4000 ÷ 10 = 400."
+          "RATIO-8.05/s2": "3 + 7 = 10 parts, so one part is 4000 ÷ 10 = 400.",
+          "RATIO-8.05/s3": "7 x 400 = 2800 and 3 x 400 = 1200. Then 2800 − 1200 = 1600."
         },
         "templateId": "RATIO-8.05/t-std-how-much-more",
         "numbers": [
@@ -9193,7 +9216,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 3 + 4 = 7 parts.",
-          "RATIO-8.05/s2": "3 + 4 = 7 parts, so one part is 112 ÷ 7 = 16."
+          "RATIO-8.05/s2": "3 + 4 = 7 parts, so one part is 112 ÷ 7 = 16.",
+          "RATIO-8.05/s3": "White paint is 4 x 16 = 64 litres."
         },
         "templateId": "RATIO-8.05/t-std-paint",
         "numbers": [
@@ -9251,7 +9275,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 7 + 5 = 12 parts.",
-          "RATIO-8.05/s2": "7 + 5 = 12 parts, so one part is 2760 ÷ 12 = 230."
+          "RATIO-8.05/s2": "7 + 5 = 12 parts, so one part is 2760 ÷ 12 = 230.",
+          "RATIO-8.05/s3": "The larger share is 7 x 230 = 1610."
         },
         "templateId": "RATIO-8.05/t-std-larger-share",
         "numbers": [
@@ -9310,7 +9335,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 5 + 4 = 9 parts.",
-          "RATIO-8.05/s2": "5 + 4 = 9 parts, so one part is 144 ÷ 9 = 16."
+          "RATIO-8.05/s2": "5 + 4 = 9 parts, so one part is 144 ÷ 9 = 16.",
+          "RATIO-8.05/s3": "White paint is 4 x 16 = 64 litres."
         },
         "templateId": "RATIO-8.05/t-std-paint",
         "numbers": [
@@ -9368,7 +9394,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 3 + 4 = 7 parts.",
-          "RATIO-8.05/s2": "3 + 4 = 7 parts, so one part is 805 ÷ 7 = 115."
+          "RATIO-8.05/s2": "3 + 4 = 7 parts, so one part is 805 ÷ 7 = 115.",
+          "RATIO-8.05/s3": "The larger share is 4 x 115 = 460."
         },
         "templateId": "RATIO-8.05/t-std-larger-share",
         "numbers": [
@@ -9426,7 +9453,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 4 + 5 = 9 parts.",
-          "RATIO-8.05/s2": "4 + 5 = 9 parts, so one part is 1530 ÷ 9 = 170."
+          "RATIO-8.05/s2": "4 + 5 = 9 parts, so one part is 1530 ÷ 9 = 170.",
+          "RATIO-8.05/s3": "5 x 170 = 850 and 4 x 170 = 680. Then 850 − 680 = 170."
         },
         "templateId": "RATIO-8.05/t-std-how-much-more",
         "numbers": [
@@ -9548,7 +9576,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 5 + 2 = 7 parts.",
-          "RATIO-8.05/s2": "5 + 2 = 7 parts, so one part is 1085 ÷ 7 = 155."
+          "RATIO-8.05/s2": "5 + 2 = 7 parts, so one part is 1085 ÷ 7 = 155.",
+          "RATIO-8.05/s3": "The larger share is 5 x 155 = 775."
         },
         "templateId": "RATIO-8.05/t-std-larger-share",
         "numbers": [
@@ -9607,7 +9636,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 1 + 2 = 3 parts.",
-          "RATIO-8.05/s2": "1 + 2 = 3 parts, so one part is 600 ÷ 3 = 200."
+          "RATIO-8.05/s2": "1 + 2 = 3 parts, so one part is 600 ÷ 3 = 200.",
+          "RATIO-8.05/s3": "The larger share is 2 x 200 = 400."
         },
         "templateId": "RATIO-8.05/t-std-larger-share",
         "numbers": [
@@ -9665,7 +9695,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 1 + 2 = 3 parts.",
-          "RATIO-8.05/s2": "1 + 2 = 3 parts, so one part is 24 ÷ 3 = 8."
+          "RATIO-8.05/s2": "1 + 2 = 3 parts, so one part is 24 ÷ 3 = 8.",
+          "RATIO-8.05/s3": "White paint is 2 x 8 = 16 litres."
         },
         "templateId": "RATIO-8.05/t-std-paint",
         "numbers": [
@@ -9723,7 +9754,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 1 + 2 = 3 parts.",
-          "RATIO-8.05/s2": "1 + 2 = 3 parts, so one part is 48 ÷ 3 = 16."
+          "RATIO-8.05/s2": "1 + 2 = 3 parts, so one part is 48 ÷ 3 = 16.",
+          "RATIO-8.05/s3": "White paint is 2 x 16 = 32 litres."
         },
         "templateId": "RATIO-8.05/t-std-paint",
         "numbers": [
@@ -9781,7 +9813,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 4 + 5 = 9 parts.",
-          "RATIO-8.05/s2": "4 + 5 = 9 parts, so one part is 1080 ÷ 9 = 120."
+          "RATIO-8.05/s2": "4 + 5 = 9 parts, so one part is 1080 ÷ 9 = 120.",
+          "RATIO-8.05/s3": "5 x 120 = 600 and 4 x 120 = 480. Then 600 − 480 = 120."
         },
         "templateId": "RATIO-8.05/t-std-how-much-more",
         "numbers": [
@@ -9982,7 +10015,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 5 + 2 = 7 parts.",
-          "RATIO-8.05/s2": "5 + 2 = 7 parts, so one part is 1400 ÷ 7 = 200."
+          "RATIO-8.05/s2": "5 + 2 = 7 parts, so one part is 1400 ÷ 7 = 200.",
+          "RATIO-8.05/s3": "5 x 200 = 1000 and 2 x 200 = 400. Then 1000 − 400 = 600."
         },
         "templateId": "RATIO-8.05/t-std-how-much-more",
         "numbers": [
@@ -10041,7 +10075,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 1 + 3 = 4 parts.",
-          "RATIO-8.05/s2": "1 + 3 = 4 parts, so one part is 560 ÷ 4 = 140."
+          "RATIO-8.05/s2": "1 + 3 = 4 parts, so one part is 560 ÷ 4 = 140.",
+          "RATIO-8.05/s3": "The larger share is 3 x 140 = 420."
         },
         "templateId": "RATIO-8.05/t-std-larger-share",
         "numbers": [
@@ -10207,6 +10242,11 @@
             "KSh"
           ]
         },
+        "whys": {
+          "RATIO-8.05/s1": "You added the ratio numbers: 1 + 4 = 5 parts.",
+          "RATIO-8.05/s2": "1 + 4 = 5 parts, so one part is 100 ÷ 5 = 20.",
+          "RATIO-8.05/s3": "4 x 20 = 80 and 1 x 20 = 20. Then 80 − 20 = 60."
+        },
         "templateId": "RATIO-8.05/t-exam-maize-more",
         "numbers": [
           "100",
@@ -10260,7 +10300,8 @@
         "form": null,
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 7 + 3 = 10 parts.",
-          "RATIO-8.05/s2": "7 + 3 = 10 parts, so one part is 800 ÷ 10 = 80."
+          "RATIO-8.05/s2": "7 + 3 = 10 parts, so one part is 800 ÷ 10 = 80.",
+          "RATIO-8.05/s3": "The number of girls is 3 x 80 = 240."
         },
         "templateId": "RATIO-8.05/t-exam-school",
         "numbers": [
@@ -10325,6 +10366,11 @@
             "girls",
             "%"
           ]
+        },
+        "whys": {
+          "RATIO-8.05/s1": "You added the ratio numbers: 7 + 3 = 10 parts.",
+          "RATIO-8.05/s2": "7 + 3 = 10 parts, so one part is 800 ÷ 10 = 80.",
+          "RATIO-8.05/s3": "There are 240 girls, so 40% of them is 240 × 40 ÷ 100 = 96."
         },
         "templateId": "RATIO-8.05/t-exam-school",
         "numbers": [
@@ -10442,7 +10488,8 @@
         "form": null,
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 3 + 7 = 10 parts.",
-          "RATIO-8.05/s2": "3 + 7 = 10 parts, so one part is 500 ÷ 10 = 50."
+          "RATIO-8.05/s2": "3 + 7 = 10 parts, so one part is 500 ÷ 10 = 50.",
+          "RATIO-8.05/s3": "The number of girls is 7 x 50 = 350."
         },
         "templateId": "RATIO-8.05/t-exam-school",
         "numbers": [
@@ -10508,6 +10555,11 @@
             "%"
           ]
         },
+        "whys": {
+          "RATIO-8.05/s1": "You added the ratio numbers: 3 + 7 = 10 parts.",
+          "RATIO-8.05/s2": "3 + 7 = 10 parts, so one part is 500 ÷ 10 = 50.",
+          "RATIO-8.05/s3": "There are 350 girls, so 40% of them is 350 × 40 ÷ 100 = 140."
+        },
         "templateId": "RATIO-8.05/t-exam-school",
         "numbers": [
           "500",
@@ -10562,7 +10614,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 3 + 7 = 10 parts.",
-          "RATIO-8.05/s2": "3 + 7 = 10 parts, so one part is 280 ÷ 10 = 28."
+          "RATIO-8.05/s2": "3 + 7 = 10 parts, so one part is 280 ÷ 10 = 28.",
+          "RATIO-8.05/s3": "The number of sheep is 7 x 28 = 196."
         },
         "templateId": "RATIO-8.05/t-exam-livestock",
         "numbers": [
@@ -10627,6 +10680,11 @@
             "kg",
             "hours"
           ]
+        },
+        "whys": {
+          "RATIO-8.05/s1": "You added the ratio numbers: 3 + 7 = 10 parts.",
+          "RATIO-8.05/s2": "3 + 7 = 10 parts, so one part is 280 ÷ 10 = 28.",
+          "RATIO-8.05/s3": "7 x 28 = 196 and 3 x 28 = 84. Then 196 − 84 = 112."
         },
         "templateId": "RATIO-8.05/t-exam-livestock",
         "numbers": [
@@ -10790,6 +10848,11 @@
             "tonnes",
             "KSh"
           ]
+        },
+        "whys": {
+          "RATIO-8.05/s1": "You added the ratio numbers: 5 + 7 = 12 parts.",
+          "RATIO-8.05/s2": "5 + 7 = 12 parts, so one part is 720 ÷ 12 = 60.",
+          "RATIO-8.05/s3": "7 x 60 = 420 and 5 x 60 = 300. Then 420 − 300 = 120."
         },
         "templateId": "RATIO-8.05/t-exam-maize-more",
         "numbers": [
@@ -10955,6 +11018,11 @@
             "KSh"
           ]
         },
+        "whys": {
+          "RATIO-8.05/s1": "You added the ratio numbers: 5 + 7 = 12 parts.",
+          "RATIO-8.05/s2": "5 + 7 = 12 parts, so one part is 600 ÷ 12 = 50.",
+          "RATIO-8.05/s3": "7 x 50 = 350 and 5 x 50 = 250. Then 350 − 250 = 100."
+        },
         "templateId": "RATIO-8.05/t-exam-maize-more",
         "numbers": [
           "600",
@@ -11008,7 +11076,8 @@
         "form": null,
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 1 + 5 = 6 parts.",
-          "RATIO-8.05/s2": "1 + 5 = 6 parts, so one part is 180 ÷ 6 = 30."
+          "RATIO-8.05/s2": "1 + 5 = 6 parts, so one part is 180 ÷ 6 = 30.",
+          "RATIO-8.05/s3": "The number of girls is 5 x 30 = 150."
         },
         "templateId": "RATIO-8.05/t-exam-school",
         "numbers": [
@@ -11074,6 +11143,11 @@
             "%"
           ]
         },
+        "whys": {
+          "RATIO-8.05/s1": "You added the ratio numbers: 1 + 5 = 6 parts.",
+          "RATIO-8.05/s2": "1 + 5 = 6 parts, so one part is 180 ÷ 6 = 30.",
+          "RATIO-8.05/s3": "There are 150 girls, so 20% of them is 150 × 20 ÷ 100 = 30."
+        },
         "templateId": "RATIO-8.05/t-exam-school",
         "numbers": [
           "180",
@@ -11136,7 +11210,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 4 + 7 = 11 parts.",
-          "RATIO-8.05/s2": "4 + 7 = 11 parts, so one part is 330 ÷ 11 = 30."
+          "RATIO-8.05/s2": "4 + 7 = 11 parts, so one part is 330 ÷ 11 = 30.",
+          "RATIO-8.05/s3": "The number of sheep is 7 x 30 = 210."
         },
         "templateId": "RATIO-8.05/t-exam-livestock",
         "numbers": [
@@ -11201,6 +11276,11 @@
             "kg",
             "hours"
           ]
+        },
+        "whys": {
+          "RATIO-8.05/s1": "You added the ratio numbers: 4 + 7 = 11 parts.",
+          "RATIO-8.05/s2": "4 + 7 = 11 parts, so one part is 330 ÷ 11 = 30.",
+          "RATIO-8.05/s3": "7 x 30 = 210 and 4 x 30 = 120. Then 210 − 120 = 90."
         },
         "templateId": "RATIO-8.05/t-exam-livestock",
         "numbers": [
@@ -11325,7 +11405,8 @@
         "form": null,
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 5 + 3 = 8 parts.",
-          "RATIO-8.05/s2": "5 + 3 = 8 parts, so one part is 320 ÷ 8 = 40."
+          "RATIO-8.05/s2": "5 + 3 = 8 parts, so one part is 320 ÷ 8 = 40.",
+          "RATIO-8.05/s3": "The number of girls is 3 x 40 = 120."
         },
         "templateId": "RATIO-8.05/t-exam-school",
         "numbers": [
@@ -11390,6 +11471,11 @@
             "girls",
             "%"
           ]
+        },
+        "whys": {
+          "RATIO-8.05/s1": "You added the ratio numbers: 5 + 3 = 8 parts.",
+          "RATIO-8.05/s2": "5 + 3 = 8 parts, so one part is 320 ÷ 8 = 40.",
+          "RATIO-8.05/s3": "There are 120 girls, so 60% of them is 120 × 60 ÷ 100 = 72."
         },
         "templateId": "RATIO-8.05/t-exam-school",
         "numbers": [
@@ -11834,6 +11920,11 @@
             "KSh"
           ]
         },
+        "whys": {
+          "RATIO-8.05/s1": "You added the ratio numbers: 7 + 1 = 8 parts.",
+          "RATIO-8.05/s2": "7 + 1 = 8 parts, so one part is 520 ÷ 8 = 65.",
+          "RATIO-8.05/s3": "7 x 65 = 455 and 1 x 65 = 65. Then 455 − 65 = 390."
+        },
         "templateId": "RATIO-8.05/t-exam-maize-more",
         "numbers": [
           "520",
@@ -12070,6 +12161,11 @@
             "KSh"
           ]
         },
+        "whys": {
+          "RATIO-8.05/s1": "You added the ratio numbers: 4 + 5 = 9 parts.",
+          "RATIO-8.05/s2": "4 + 5 = 9 parts, so one part is 315 ÷ 9 = 35.",
+          "RATIO-8.05/s3": "5 x 35 = 175 and 4 x 35 = 140. Then 175 − 140 = 35."
+        },
         "templateId": "RATIO-8.05/t-exam-maize-more",
         "numbers": [
           "315",
@@ -12124,7 +12220,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 2 + 5 = 7 parts.",
-          "RATIO-8.05/s2": "2 + 5 = 7 parts, so one part is 210 ÷ 7 = 30."
+          "RATIO-8.05/s2": "2 + 5 = 7 parts, so one part is 210 ÷ 7 = 30.",
+          "RATIO-8.05/s3": "The number of sheep is 5 x 30 = 150."
         },
         "templateId": "RATIO-8.05/t-exam-livestock",
         "numbers": [
@@ -12190,6 +12287,11 @@
             "hours"
           ]
         },
+        "whys": {
+          "RATIO-8.05/s1": "You added the ratio numbers: 2 + 5 = 7 parts.",
+          "RATIO-8.05/s2": "2 + 5 = 7 parts, so one part is 210 ÷ 7 = 30.",
+          "RATIO-8.05/s3": "5 x 30 = 150 and 2 x 30 = 60. Then 150 − 60 = 90."
+        },
         "templateId": "RATIO-8.05/t-exam-livestock",
         "numbers": [
           "2",
@@ -12242,7 +12344,8 @@
         "form": null,
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 7 + 6 = 13 parts.",
-          "RATIO-8.05/s2": "7 + 6 = 13 parts, so one part is 780 ÷ 13 = 60."
+          "RATIO-8.05/s2": "7 + 6 = 13 parts, so one part is 780 ÷ 13 = 60.",
+          "RATIO-8.05/s3": "The number of girls is 6 x 60 = 360."
         },
         "templateId": "RATIO-8.05/t-exam-school",
         "numbers": [
@@ -12307,6 +12410,11 @@
             "girls",
             "%"
           ]
+        },
+        "whys": {
+          "RATIO-8.05/s1": "You added the ratio numbers: 7 + 6 = 13 parts.",
+          "RATIO-8.05/s2": "7 + 6 = 13 parts, so one part is 780 ÷ 13 = 60.",
+          "RATIO-8.05/s3": "There are 360 girls, so 40% of them is 360 × 40 ÷ 100 = 144."
         },
         "templateId": "RATIO-8.05/t-exam-school",
         "numbers": [
@@ -12463,6 +12571,11 @@
             "tonnes",
             "KSh"
           ]
+        },
+        "whys": {
+          "RATIO-8.05/s1": "You added the ratio numbers: 2 + 5 = 7 parts.",
+          "RATIO-8.05/s2": "2 + 5 = 7 parts, so one part is 140 ÷ 7 = 20.",
+          "RATIO-8.05/s3": "5 x 20 = 100 and 2 x 20 = 40. Then 100 − 40 = 60."
         },
         "templateId": "RATIO-8.05/t-exam-maize-more",
         "numbers": [
@@ -12700,6 +12813,11 @@
             "KSh"
           ]
         },
+        "whys": {
+          "RATIO-8.05/s1": "You added the ratio numbers: 5 + 7 = 12 parts.",
+          "RATIO-8.05/s2": "5 + 7 = 12 parts, so one part is 420 ÷ 12 = 35.",
+          "RATIO-8.05/s3": "7 x 35 = 245 and 5 x 35 = 175. Then 245 − 175 = 70."
+        },
         "templateId": "RATIO-8.05/t-exam-maize-more",
         "numbers": [
           "420",
@@ -12762,7 +12880,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 5 + 7 = 12 parts.",
-          "RATIO-8.05/s2": "5 + 7 = 12 parts, so one part is 360 ÷ 12 = 30."
+          "RATIO-8.05/s2": "5 + 7 = 12 parts, so one part is 360 ÷ 12 = 30.",
+          "RATIO-8.05/s3": "The number of sheep is 7 x 30 = 210."
         },
         "templateId": "RATIO-8.05/t-exam-livestock",
         "numbers": [
@@ -12828,6 +12947,11 @@
             "hours"
           ]
         },
+        "whys": {
+          "RATIO-8.05/s1": "You added the ratio numbers: 5 + 7 = 12 parts.",
+          "RATIO-8.05/s2": "5 + 7 = 12 parts, so one part is 360 ÷ 12 = 30.",
+          "RATIO-8.05/s3": "7 x 30 = 210 and 5 x 30 = 150. Then 210 − 150 = 60."
+        },
         "templateId": "RATIO-8.05/t-exam-livestock",
         "numbers": [
           "5",
@@ -12889,7 +13013,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 3 + 4 = 7 parts.",
-          "RATIO-8.05/s2": "3 + 4 = 7 parts, so one part is 168 ÷ 7 = 24."
+          "RATIO-8.05/s2": "3 + 4 = 7 parts, so one part is 168 ÷ 7 = 24.",
+          "RATIO-8.05/s3": "The number of sheep is 4 x 24 = 96."
         },
         "templateId": "RATIO-8.05/t-exam-livestock",
         "numbers": [
@@ -12955,6 +13080,11 @@
             "hours"
           ]
         },
+        "whys": {
+          "RATIO-8.05/s1": "You added the ratio numbers: 3 + 4 = 7 parts.",
+          "RATIO-8.05/s2": "3 + 4 = 7 parts, so one part is 168 ÷ 7 = 24.",
+          "RATIO-8.05/s3": "4 x 24 = 96 and 3 x 24 = 72. Then 96 − 72 = 24."
+        },
         "templateId": "RATIO-8.05/t-exam-livestock",
         "numbers": [
           "3",
@@ -13007,7 +13137,8 @@
         "form": null,
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 3 + 2 = 5 parts.",
-          "RATIO-8.05/s2": "3 + 2 = 5 parts, so one part is 350 ÷ 5 = 70."
+          "RATIO-8.05/s2": "3 + 2 = 5 parts, so one part is 350 ÷ 5 = 70.",
+          "RATIO-8.05/s3": "The number of girls is 2 x 70 = 140."
         },
         "templateId": "RATIO-8.05/t-exam-school",
         "numbers": [
@@ -13072,6 +13203,11 @@
             "girls",
             "%"
           ]
+        },
+        "whys": {
+          "RATIO-8.05/s1": "You added the ratio numbers: 3 + 2 = 5 parts.",
+          "RATIO-8.05/s2": "3 + 2 = 5 parts, so one part is 350 ÷ 5 = 70.",
+          "RATIO-8.05/s3": "There are 140 girls, so 40% of them is 140 × 40 ÷ 100 = 56."
         },
         "templateId": "RATIO-8.05/t-exam-school",
         "numbers": [
@@ -13301,6 +13437,11 @@
             "KSh"
           ]
         },
+        "whys": {
+          "RATIO-8.05/s1": "You added the ratio numbers: 6 + 1 = 7 parts.",
+          "RATIO-8.05/s2": "6 + 1 = 7 parts, so one part is 525 ÷ 7 = 75.",
+          "RATIO-8.05/s3": "6 x 75 = 450 and 1 x 75 = 75. Then 450 − 75 = 375."
+        },
         "templateId": "RATIO-8.05/t-exam-maize-more",
         "numbers": [
           "525",
@@ -13465,6 +13606,11 @@
             "KSh"
           ]
         },
+        "whys": {
+          "RATIO-8.05/s1": "You added the ratio numbers: 5 + 6 = 11 parts.",
+          "RATIO-8.05/s2": "5 + 6 = 11 parts, so one part is 550 ÷ 11 = 50.",
+          "RATIO-8.05/s3": "6 x 50 = 300 and 5 x 50 = 250. Then 300 − 250 = 50."
+        },
         "templateId": "RATIO-8.05/t-exam-maize-more",
         "numbers": [
           "550",
@@ -13510,7 +13656,8 @@
         "form": null,
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 1 + 2 = 3 parts.",
-          "RATIO-8.05/s2": "1 + 2 = 3 parts, so one part is 120 ÷ 3 = 40."
+          "RATIO-8.05/s2": "1 + 2 = 3 parts, so one part is 120 ÷ 3 = 40.",
+          "RATIO-8.05/s3": "The number of girls is 2 x 40 = 80."
         },
         "templateId": "RATIO-8.05/t-exam-school",
         "numbers": [
@@ -13575,6 +13722,11 @@
             "girls",
             "%"
           ]
+        },
+        "whys": {
+          "RATIO-8.05/s1": "You added the ratio numbers: 1 + 2 = 3 parts.",
+          "RATIO-8.05/s2": "1 + 2 = 3 parts, so one part is 120 ÷ 3 = 40.",
+          "RATIO-8.05/s3": "There are 80 girls, so 40% of them is 80 × 40 ÷ 100 = 32."
         },
         "templateId": "RATIO-8.05/t-exam-school",
         "numbers": [
@@ -13876,6 +14028,11 @@
             "KSh"
           ]
         },
+        "whys": {
+          "RATIO-8.05/s1": "You added the ratio numbers: 5 + 7 = 12 parts.",
+          "RATIO-8.05/s2": "5 + 7 = 12 parts, so one part is 840 ÷ 12 = 70.",
+          "RATIO-8.05/s3": "7 x 70 = 490 and 5 x 70 = 350. Then 490 − 350 = 140."
+        },
         "templateId": "RATIO-8.05/t-exam-maize-more",
         "numbers": [
           "840",
@@ -13938,7 +14095,8 @@
         },
         "whys": {
           "RATIO-8.05/s1": "You added the ratio numbers: 5 + 7 = 12 parts.",
-          "RATIO-8.05/s2": "5 + 7 = 12 parts, so one part is 192 ÷ 12 = 16."
+          "RATIO-8.05/s2": "5 + 7 = 12 parts, so one part is 192 ÷ 12 = 16.",
+          "RATIO-8.05/s3": "The number of sheep is 7 x 16 = 112."
         },
         "templateId": "RATIO-8.05/t-exam-livestock",
         "numbers": [
@@ -14003,6 +14161,11 @@
             "kg",
             "hours"
           ]
+        },
+        "whys": {
+          "RATIO-8.05/s1": "You added the ratio numbers: 5 + 7 = 12 parts.",
+          "RATIO-8.05/s2": "5 + 7 = 12 parts, so one part is 192 ÷ 12 = 16.",
+          "RATIO-8.05/s3": "7 x 16 = 112 and 5 x 16 = 80. Then 112 − 80 = 32."
         },
         "templateId": "RATIO-8.05/t-exam-livestock",
         "numbers": [

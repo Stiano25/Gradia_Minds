@@ -75,7 +75,7 @@ export default {
       did: 'flipped the fraction, multiplying by old/new',
       step: S(2),
       reveals: [N],
-      feedback: 'It says increase. Is the answer bigger than the old amount? Put the new number on top of the fraction.',
+      feedback: 'Check the direction: should the new amount be bigger or smaller? Multiply by new over old.',
     },
     [M(2)]: {
       id: M(2),
@@ -313,7 +313,7 @@ export default {
         return {
           wording: 'Exam: battery pack upgraded',
           context: 'solar-battery-upgraded',
-          stem: `Imagine a solar battery pack stores ${qty} units of charge. A new pack stores the same charge increased in the ratio ${a} : ${b}.`,
+          stem: `Imagine a solar battery pack stores ${qty} units of charge. A new pack stores more: the old amount increased in the ratio ${a} : ${b}.`,
           parts: [{ marks: 2, prompt: `How many units of charge does the new pack store? ${NUM}`, ...changeKit(qty, a, b) }],
         };
       },

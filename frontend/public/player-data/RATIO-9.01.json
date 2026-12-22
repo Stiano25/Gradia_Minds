@@ -361,7 +361,7 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "A learner wrote days = 4 × 9/6 × 3 = 18. What went wrong?",
+        "question": "6 workers pack 120 boxes in 4 days. How many days for 9 workers to pack 360? A learner wrote 4 × 9/6 × 3 = 18. What went wrong?",
         "choices": [
           {
             "t": "The workers factor is upside down",
@@ -757,7 +757,7 @@
       "did": "treated every changing quantity as direct, so each factor was new ÷ old",
       "stepId": "RATIO-9.01/s2",
       "prereqNodeId": "RATIO-8.09",
-      "feedback": "Not every quantity pulls the same way. More hands on the same job finish it sooner, so that factor must turn the answer down."
+      "feedback": "Not every quantity pulls the same way. Check each one: when it goes up, does the answer go up or down?"
     },
     {
       "id": "RATIO-9.01/m2",
@@ -785,7 +785,7 @@
       "did": "got the first quantity right but treated the second one as direct",
       "stepId": "RATIO-9.01/s2",
       "prereqNodeId": "RATIO-8.09",
-      "feedback": "Longer hours each day finish the job in fewer days. That quantity is indirect, so its factor is old ÷ new."
+      "feedback": "Check the second quantity on its own. If it goes up and the answer goes down, its factor is old ÷ new."
     },
     {
       "id": "RATIO-9.01/m6",

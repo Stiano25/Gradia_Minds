@@ -5,7 +5,7 @@ Family: Integers (INT) · Level 9.04 · Hard prerequisites: INT-9.01 (add and su
 ## Step boxes
 | ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
 |---|---|---|---|
-| INT-9.04/s1 | Underline what goes first: brackets, then × and ÷, then + and − | stay (INT-9.04) | You found the × or ÷ that goes first. |
+| INT-9.04/s1 | Underline what goes first: brackets, then × and ÷, then + and − | stay (INT-9.04) | You found the part that goes first. |
 | INT-9.04/s2 | Work out the underlined × or ÷ with the sign rule | INT-9.02 | You used the sign rule on that × or ÷. |
 | INT-9.04/s3 | Write the sum again with that answer in its place, keeping its sign | stay (INT-9.04) | You put the answer back in the line with its sign. |
 | INT-9.04/s4 | Add and subtract from left to right with the sign rules | INT-9.01 | You added and subtracted left to right with the signs. |

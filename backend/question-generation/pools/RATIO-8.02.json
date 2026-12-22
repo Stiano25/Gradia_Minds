@@ -20,7 +20,7 @@
       "reveals": [
         "ROOT-fractions-write-one-number-as-a-fraction-of-another"
       ],
-      "feedback": "A fraction of the group is part over the whole group, not part over part. Add the parts first."
+      "feedback": "Check what each number stands for: one part or the whole group. A fraction is a part out of the whole. A ratio of two groups is part to part."
     },
     {
       "id": "RATIO-8.02/m2",
@@ -47,7 +47,7 @@
       "reveals": [
         "ROOT-fractions-write-one-number-as-a-fraction-of-another"
       ],
-      "feedback": "The part goes on top and the whole on the bottom. A part is less than the whole."
+      "feedback": "Check where the whole belongs. A fraction has the part on top and the whole below. A ratio of two groups uses only the two parts."
     }
   ],
   "questions": [
@@ -67,7 +67,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "What fraction of the class are girls? Type the fraction only, like 5/8.",
+          "prompt": "What fraction of the class are girls? Type the fraction only, like 3/100.",
           "why": {
             "RATIO-8.02/s1": "You added 1 + 5 = 6 parts in the whole.",
             "RATIO-8.02/s2": "You put 5 parts over the whole of 6 parts.",
@@ -145,7 +145,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "What fraction of the flowers are red? Type the fraction only, like 5/8.",
+          "prompt": "What fraction of the flowers are red? Type the fraction only, like 3/100.",
           "why": {
             "RATIO-8.02/s1": "You added 7 + 1 = 8 parts in the whole.",
             "RATIO-8.02/s2": "You put 7 parts over the whole of 8 parts.",
@@ -353,7 +353,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "What fraction of the animals are cats? Type the fraction only, like 5/8.",
+          "prompt": "What fraction of the animals are cats? Type the fraction only, like 3/100.",
           "why": {
             "RATIO-8.02/s1": "You added 9 + 5 = 14 parts in the whole.",
             "RATIO-8.02/s2": "You put 9 parts over the whole of 14 parts.",
@@ -690,7 +690,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "What fraction of the ribbon is green? Give it in its simplest form. Type the fraction only, like 5/8.",
+          "prompt": "What fraction of the ribbon is green? Give it in its simplest form. Type the fraction only, like 3/100.",
           "why": {
             "RATIO-8.02/s1": "You added 2 + 4 + 5 = 11 parts in the whole.",
             "RATIO-8.02/s2": "You put 5 parts over the whole of 11 parts.",
@@ -768,7 +768,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "What fraction of the members are boys? Type the fraction only, like 5/8.",
+          "prompt": "What fraction of the members are boys? Type the fraction only, like 3/100.",
           "why": {
             "RATIO-8.02/s1": "You added 7 + 12 = 19 parts in the whole.",
             "RATIO-8.02/s2": "You put 7 parts over the whole of 19 parts.",
@@ -975,7 +975,7 @@
       "parts": [
         {
           "label": "(a)",
-          "prompt": "What fraction of the paint is blue? Type the fraction only, like 5/8.",
+          "prompt": "What fraction of the paint is blue? Type the fraction only, like 3/100.",
           "marks": 1,
           "why": {
             "RATIO-8.02/s1": "You added the parts of the tin, 11 + 1 = 12.",
@@ -1168,7 +1168,7 @@
       "parts": [
         {
           "label": "(a)",
-          "prompt": "What fraction of the class are girls? Type the fraction only, like 5/8.",
+          "prompt": "What fraction of the class are girls? Type the fraction only, like 3/100.",
           "marks": 1,
           "why": {
             "RATIO-8.02/s1": "You added 5 + 2 = 7 parts in the whole.",
@@ -1231,7 +1231,7 @@
         },
         {
           "label": "(b)",
-          "prompt": "What fraction of the class are boys? Type the fraction only, like 5/8.",
+          "prompt": "What fraction of the class are boys? Type the fraction only, like 3/100.",
           "marks": 1,
           "why": {
             "RATIO-8.02/s1": "You added 5 + 2 = 7 parts in the whole.",
@@ -1558,7 +1558,7 @@
       "parts": [
         {
           "label": "(a)",
-          "prompt": "What fraction of the marbles are red? Give it in its simplest form. Type the fraction only, like 5/8.",
+          "prompt": "What fraction of the marbles are red? Give it in its simplest form. Type the fraction only, like 3/100.",
           "marks": 1,
           "why": {
             "RATIO-8.02/s1": "You added 2 + 4 + 5 = 11 parts in the whole.",
@@ -1621,7 +1621,7 @@
         },
         {
           "label": "(b)",
-          "prompt": "What fraction of the marbles are not red? Give it in its simplest form. Type the fraction only, like 5/8.",
+          "prompt": "What fraction of the marbles are not red? Give it in its simplest form. Type the fraction only, like 3/100.",
           "marks": 2,
           "why": {
             "RATIO-8.02/s1": "You added 2 + 4 + 5 = 11 parts in the whole.",

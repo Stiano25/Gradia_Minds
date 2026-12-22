@@ -11,7 +11,7 @@
       "id": "INT-9.04/s1",
       "label": "Underline what goes first: brackets, then × and ÷, then + and −",
       "prereq": null,
-      "why": "You found the × or ÷ that goes first."
+      "why": "You found the part that goes first."
     },
     {
       "id": "INT-9.04/s2",
@@ -938,31 +938,31 @@
   "mistakes": [
     {
       "id": "INT-9.04/m1",
-      "did": "wrong order: worked left to right (3 + 2 = 5, then 5 × (−4)), or ignored the brackets",
+      "did": "did the steps in the wrong order, or ignored the brackets",
       "stepId": "INT-9.04/s1",
       "prereqNodeId": null,
-      "feedback": "Brackets first, then × and ÷, then + and −. What is 2 × (−4) on its own?"
+      "feedback": "Brackets first, then times and divide, then add and take away. What comes first?"
     },
     {
       "id": "INT-9.04/m2",
-      "did": "got the sign of the × or ÷ answer wrong: 2 × (−4) came out as +8, so 3 + 8",
+      "did": "used the wrong sign on one number or one part",
       "stepId": "INT-9.04/s2",
       "prereqNodeId": "INT-9.02",
-      "feedback": "Different signs give a negative, same signs give a positive. What is 2 × (−4)?"
+      "feedback": "Check each sign again, one part at a time."
     },
     {
       "id": "INT-9.04/m3",
-      "did": "got −8, then did 8 − 3 and dropped the sign",
+      "did": "dropped the minus sign on the last step",
       "stepId": "INT-9.04/s4",
       "prereqNodeId": "INT-9.01",
-      "feedback": "3 + (−8): which size is bigger, and is it positive or negative?"
+      "feedback": "Should your answer be above zero or below zero? Check its sign."
     },
     {
       "id": "INT-9.04/m4",
-      "did": "got −8, then added the sizes, 3 + 8, and kept minus",
+      "did": "added the sizes and put a minus sign on the total",
       "stepId": "INT-9.04/s4",
       "prereqNodeId": "INT-9.01",
-      "feedback": "3 and −8 have different signs. Add sizes only when the signs match."
+      "feedback": "Are both numbers on the last step negative? If not, do not just add the sizes."
     }
   ],
   "nudges": [],
@@ -7037,7 +7037,7 @@
         "whys": {
           "INT-9.04/s1": "No × or ÷ here: start from the depth in (a), (-2).",
           "INT-9.04/s2": "Just one step: he went 6 m further down, so take 6 away.",
-          "INT-9.04/s4": "You dived 6 m further down: (-2) - 6 = (-8)."
+          "INT-9.04/s4": "He dived 6 m further down: (-2) - 6 = (-8)."
         },
         "templateId": "INT-9.04/t-exam-diver",
         "numbers": [
@@ -7050,15 +7050,7 @@
         ],
         "distractors": [
           {
-            "value": "-30",
-            "mistakeId": "INT-9.04/m1",
-            "failingStep": "INT-9.04/s1",
-            "reveals": [
-              "INT-9.04"
-            ]
-          },
-          {
-            "value": "-26",
+            "value": "4",
             "mistakeId": "INT-9.04/m2",
             "failingStep": "INT-9.04/s2",
             "reveals": [
@@ -7066,7 +7058,7 @@
             ]
           },
           {
-            "value": "-4",
+            "value": "8",
             "mistakeId": "INT-9.04/m3",
             "failingStep": "INT-9.04/s4",
             "reveals": [
@@ -7192,15 +7184,7 @@
         ],
         "distractors": [
           {
-            "value": "-60",
-            "mistakeId": "INT-9.04/m1",
-            "failingStep": "INT-9.04/s1",
-            "reveals": [
-              "INT-9.04"
-            ]
-          },
-          {
-            "value": "20",
+            "value": "-10",
             "mistakeId": "INT-9.04/m2",
             "failingStep": "INT-9.04/s2",
             "reveals": [
@@ -7208,7 +7192,7 @@
             ]
           },
           {
-            "value": "10",
+            "value": "30",
             "mistakeId": "INT-9.04/m3",
             "failingStep": "INT-9.04/s4",
             "reveals": [
@@ -7269,15 +7253,7 @@
         ],
         "distractors": [
           {
-            "value": "65",
-            "mistakeId": "INT-9.04/m1",
-            "failingStep": "INT-9.04/s1",
-            "reveals": [
-              "INT-9.04"
-            ]
-          },
-          {
-            "value": "-15",
+            "value": "-25",
             "mistakeId": "INT-9.04/m2",
             "failingStep": "INT-9.04/s2",
             "reveals": [
@@ -7285,7 +7261,15 @@
             ]
           },
           {
-            "value": "-5",
+            "value": "-35",
+            "mistakeId": "INT-9.04/m4",
+            "failingStep": "INT-9.04/s4",
+            "reveals": [
+              "INT-9.01"
+            ]
+          },
+          {
+            "value": "25",
             "mistakeId": "INT-9.04/m3",
             "failingStep": "INT-9.04/s4",
             "reveals": [
@@ -7411,15 +7395,7 @@
         ],
         "distractors": [
           {
-            "value": "-50",
-            "mistakeId": "INT-9.04/m1",
-            "failingStep": "INT-9.04/s1",
-            "reveals": [
-              "INT-9.04"
-            ]
-          },
-          {
-            "value": "18",
+            "value": "-2",
             "mistakeId": "INT-9.04/m2",
             "failingStep": "INT-9.04/s2",
             "reveals": [
@@ -7427,7 +7403,7 @@
             ]
           },
           {
-            "value": "2",
+            "value": "18",
             "mistakeId": "INT-9.04/m3",
             "failingStep": "INT-9.04/s4",
             "reveals": [
@@ -7488,14 +7464,6 @@
         ],
         "distractors": [
           {
-            "value": "58",
-            "mistakeId": "INT-9.04/m1",
-            "failingStep": "INT-9.04/s1",
-            "reveals": [
-              "INT-9.04"
-            ]
-          },
-          {
             "value": "-10",
             "mistakeId": "INT-9.04/m2",
             "failingStep": "INT-9.04/s2",
@@ -7504,7 +7472,15 @@
             ]
           },
           {
-            "value": "6",
+            "value": "-26",
+            "mistakeId": "INT-9.04/m4",
+            "failingStep": "INT-9.04/s4",
+            "reveals": [
+              "INT-9.01"
+            ]
+          },
+          {
+            "value": "10",
             "mistakeId": "INT-9.04/m3",
             "failingStep": "INT-9.04/s4",
             "reveals": [
@@ -7620,19 +7596,19 @@
         ],
         "distractors": [
           {
-            "value": "315",
-            "mistakeId": "INT-9.04/m1",
-            "failingStep": "INT-9.04/s1",
-            "reveals": [
-              "INT-9.04"
-            ]
-          },
-          {
-            "value": "795",
+            "value": "885",
             "mistakeId": "INT-9.04/m2",
             "failingStep": "INT-9.04/s2",
             "reveals": [
               "INT-9.02"
+            ]
+          },
+          {
+            "value": "-885",
+            "mistakeId": "INT-9.04/m4",
+            "failingStep": "INT-9.04/s4",
+            "reveals": [
+              "INT-9.01"
             ]
           }
         ]
@@ -7744,19 +7720,19 @@
         ],
         "distractors": [
           {
-            "value": "305",
-            "mistakeId": "INT-9.04/m1",
-            "failingStep": "INT-9.04/s1",
-            "reveals": [
-              "INT-9.04"
-            ]
-          },
-          {
-            "value": "705",
+            "value": "785",
             "mistakeId": "INT-9.04/m2",
             "failingStep": "INT-9.04/s2",
             "reveals": [
               "INT-9.02"
+            ]
+          },
+          {
+            "value": "-785",
+            "mistakeId": "INT-9.04/m4",
+            "failingStep": "INT-9.04/s4",
+            "reveals": [
+              "INT-9.01"
             ]
           }
         ]
@@ -7878,14 +7854,6 @@
         ],
         "distractors": [
           {
-            "value": "-51",
-            "mistakeId": "INT-9.04/m1",
-            "failingStep": "INT-9.04/s1",
-            "reveals": [
-              "INT-9.04"
-            ]
-          },
-          {
             "value": "9",
             "mistakeId": "INT-9.04/m2",
             "failingStep": "INT-9.04/s2",
@@ -7894,7 +7862,7 @@
             ]
           },
           {
-            "value": "-9",
+            "value": "15",
             "mistakeId": "INT-9.04/m3",
             "failingStep": "INT-9.04/s4",
             "reveals": [
@@ -7955,15 +7923,7 @@
         ],
         "distractors": [
           {
-            "value": "60",
-            "mistakeId": "INT-9.04/m1",
-            "failingStep": "INT-9.04/s1",
-            "reveals": [
-              "INT-9.04"
-            ]
-          },
-          {
-            "value": "0",
+            "value": "-6",
             "mistakeId": "INT-9.04/m2",
             "failingStep": "INT-9.04/s2",
             "reveals": [
@@ -7971,7 +7931,15 @@
             ]
           },
           {
-            "value": "18",
+            "value": "-24",
+            "mistakeId": "INT-9.04/m4",
+            "failingStep": "INT-9.04/s4",
+            "reveals": [
+              "INT-9.01"
+            ]
+          },
+          {
+            "value": "6",
             "mistakeId": "INT-9.04/m3",
             "failingStep": "INT-9.04/s4",
             "reveals": [
@@ -8075,7 +8043,7 @@
         "whys": {
           "INT-9.04/s1": "No × or ÷ here: start from the depth in (a), (-6).",
           "INT-9.04/s2": "Just one step: he went 6 m further down, so take 6 away.",
-          "INT-9.04/s4": "You dived 6 m further down: (-6) - 6 = (-12)."
+          "INT-9.04/s4": "He dived 6 m further down: (-6) - 6 = (-12)."
         },
         "templateId": "INT-9.04/t-exam-diver",
         "numbers": [
@@ -8088,15 +8056,15 @@
         ],
         "distractors": [
           {
-            "value": "-24",
-            "mistakeId": "INT-9.04/m1",
-            "failingStep": "INT-9.04/s1",
+            "value": "0",
+            "mistakeId": "INT-9.04/m2",
+            "failingStep": "INT-9.04/s2",
             "reveals": [
-              "INT-9.04"
+              "INT-9.02"
             ]
           },
           {
-            "value": "0",
+            "value": "12",
             "mistakeId": "INT-9.04/m3",
             "failingStep": "INT-9.04/s4",
             "reveals": [
@@ -8320,15 +8288,7 @@
         ],
         "distractors": [
           {
-            "value": "-86",
-            "mistakeId": "INT-9.04/m1",
-            "failingStep": "INT-9.04/s1",
-            "reveals": [
-              "INT-9.04"
-            ]
-          },
-          {
-            "value": "28",
+            "value": "-10",
             "mistakeId": "INT-9.04/m2",
             "failingStep": "INT-9.04/s2",
             "reveals": [
@@ -8336,7 +8296,7 @@
             ]
           },
           {
-            "value": "10",
+            "value": "32",
             "mistakeId": "INT-9.04/m3",
             "failingStep": "INT-9.04/s4",
             "reveals": [
@@ -8397,15 +8357,7 @@
         ],
         "distractors": [
           {
-            "value": "95",
-            "mistakeId": "INT-9.04/m1",
-            "failingStep": "INT-9.04/s1",
-            "reveals": [
-              "INT-9.04"
-            ]
-          },
-          {
-            "value": "-19",
+            "value": "-23",
             "mistakeId": "INT-9.04/m2",
             "failingStep": "INT-9.04/s2",
             "reveals": [
@@ -8413,7 +8365,15 @@
             ]
           },
           {
-            "value": "-1",
+            "value": "-41",
+            "mistakeId": "INT-9.04/m4",
+            "failingStep": "INT-9.04/s4",
+            "reveals": [
+              "INT-9.01"
+            ]
+          },
+          {
+            "value": "23",
             "mistakeId": "INT-9.04/m3",
             "failingStep": "INT-9.04/s4",
             "reveals": [
@@ -8627,19 +8587,19 @@
         ],
         "distractors": [
           {
-            "value": "120",
-            "mistakeId": "INT-9.04/m1",
-            "failingStep": "INT-9.04/s1",
-            "reveals": [
-              "INT-9.04"
-            ]
-          },
-          {
-            "value": "330",
+            "value": "380",
             "mistakeId": "INT-9.04/m2",
             "failingStep": "INT-9.04/s2",
             "reveals": [
               "INT-9.02"
+            ]
+          },
+          {
+            "value": "-380",
+            "mistakeId": "INT-9.04/m4",
+            "failingStep": "INT-9.04/s4",
+            "reveals": [
+              "INT-9.01"
             ]
           }
         ]
@@ -8751,19 +8711,19 @@
         ],
         "distractors": [
           {
-            "value": "203",
-            "mistakeId": "INT-9.04/m1",
-            "failingStep": "INT-9.04/s1",
-            "reveals": [
-              "INT-9.04"
-            ]
-          },
-          {
-            "value": "503",
+            "value": "543",
             "mistakeId": "INT-9.04/m2",
             "failingStep": "INT-9.04/s2",
             "reveals": [
               "INT-9.02"
+            ]
+          },
+          {
+            "value": "-543",
+            "mistakeId": "INT-9.04/m4",
+            "failingStep": "INT-9.04/s4",
+            "reveals": [
+              "INT-9.01"
             ]
           }
         ]
@@ -8871,7 +8831,7 @@
         "whys": {
           "INT-9.04/s1": "No × or ÷ here: start from the depth in (a), (-1).",
           "INT-9.04/s2": "Just one step: he went 4 m further down, so take 4 away.",
-          "INT-9.04/s4": "You dived 4 m further down: (-1) - 4 = (-5)."
+          "INT-9.04/s4": "He dived 4 m further down: (-1) - 4 = (-5)."
         },
         "templateId": "INT-9.04/t-exam-diver",
         "numbers": [
@@ -8884,15 +8844,7 @@
         ],
         "distractors": [
           {
-            "value": "-12",
-            "mistakeId": "INT-9.04/m1",
-            "failingStep": "INT-9.04/s1",
-            "reveals": [
-              "INT-9.04"
-            ]
-          },
-          {
-            "value": "-17",
+            "value": "3",
             "mistakeId": "INT-9.04/m2",
             "failingStep": "INT-9.04/s2",
             "reveals": [
@@ -8900,7 +8852,7 @@
             ]
           },
           {
-            "value": "-3",
+            "value": "5",
             "mistakeId": "INT-9.04/m3",
             "failingStep": "INT-9.04/s4",
             "reveals": [
@@ -9110,7 +9062,7 @@
         "whys": {
           "INT-9.04/s1": "No × or ÷ here: start from the depth in (a), (-3).",
           "INT-9.04/s2": "Just one step: he went 5 m further down, so take 5 away.",
-          "INT-9.04/s4": "You dived 5 m further down: (-3) - 5 = (-8)."
+          "INT-9.04/s4": "He dived 5 m further down: (-3) - 5 = (-8)."
         },
         "templateId": "INT-9.04/t-exam-diver",
         "numbers": [
@@ -9123,15 +9075,7 @@
         ],
         "distractors": [
           {
-            "value": "-17",
-            "mistakeId": "INT-9.04/m1",
-            "failingStep": "INT-9.04/s1",
-            "reveals": [
-              "INT-9.04"
-            ]
-          },
-          {
-            "value": "-20",
+            "value": "2",
             "mistakeId": "INT-9.04/m2",
             "failingStep": "INT-9.04/s2",
             "reveals": [
@@ -9139,7 +9083,7 @@
             ]
           },
           {
-            "value": "-2",
+            "value": "8",
             "mistakeId": "INT-9.04/m3",
             "failingStep": "INT-9.04/s4",
             "reveals": [
@@ -9251,7 +9195,7 @@
         "whys": {
           "INT-9.04/s1": "No × or ÷ here: start from the depth in (a), (-3).",
           "INT-9.04/s2": "Just one step: he went 5 m further down, so take 5 away.",
-          "INT-9.04/s4": "You dived 5 m further down: (-3) - 5 = (-8)."
+          "INT-9.04/s4": "He dived 5 m further down: (-3) - 5 = (-8)."
         },
         "templateId": "INT-9.04/t-exam-diver",
         "numbers": [
@@ -9264,15 +9208,7 @@
         ],
         "distractors": [
           {
-            "value": "-32",
-            "mistakeId": "INT-9.04/m1",
-            "failingStep": "INT-9.04/s1",
-            "reveals": [
-              "INT-9.04"
-            ]
-          },
-          {
-            "value": "-26",
+            "value": "2",
             "mistakeId": "INT-9.04/m2",
             "failingStep": "INT-9.04/s2",
             "reveals": [
@@ -9280,7 +9216,7 @@
             ]
           },
           {
-            "value": "-2",
+            "value": "8",
             "mistakeId": "INT-9.04/m3",
             "failingStep": "INT-9.04/s4",
             "reveals": [
@@ -9406,15 +9342,7 @@
         ],
         "distractors": [
           {
-            "value": "-71",
-            "mistakeId": "INT-9.04/m1",
-            "failingStep": "INT-9.04/s1",
-            "reveals": [
-              "INT-9.04"
-            ]
-          },
-          {
-            "value": "9",
+            "value": "7",
             "mistakeId": "INT-9.04/m2",
             "failingStep": "INT-9.04/s2",
             "reveals": [
@@ -9422,7 +9350,7 @@
             ]
           },
           {
-            "value": "-7",
+            "value": "31",
             "mistakeId": "INT-9.04/m3",
             "failingStep": "INT-9.04/s4",
             "reveals": [
@@ -9483,15 +9411,7 @@
         ],
         "distractors": [
           {
-            "value": "79",
-            "mistakeId": "INT-9.04/m1",
-            "failingStep": "INT-9.04/s1",
-            "reveals": [
-              "INT-9.04"
-            ]
-          },
-          {
-            "value": "-1",
+            "value": "-23",
             "mistakeId": "INT-9.04/m2",
             "failingStep": "INT-9.04/s2",
             "reveals": [
@@ -9499,7 +9419,15 @@
             ]
           },
           {
-            "value": "15",
+            "value": "-39",
+            "mistakeId": "INT-9.04/m4",
+            "failingStep": "INT-9.04/s4",
+            "reveals": [
+              "INT-9.01"
+            ]
+          },
+          {
+            "value": "23",
             "mistakeId": "INT-9.04/m3",
             "failingStep": "INT-9.04/s4",
             "reveals": [
@@ -9625,15 +9553,7 @@
         ],
         "distractors": [
           {
-            "value": "-49",
-            "mistakeId": "INT-9.04/m1",
-            "failingStep": "INT-9.04/s1",
-            "reveals": [
-              "INT-9.04"
-            ]
-          },
-          {
-            "value": "5",
+            "value": "3",
             "mistakeId": "INT-9.04/m2",
             "failingStep": "INT-9.04/s2",
             "reveals": [
@@ -9641,7 +9561,7 @@
             ]
           },
           {
-            "value": "-3",
+            "value": "25",
             "mistakeId": "INT-9.04/m3",
             "failingStep": "INT-9.04/s4",
             "reveals": [
@@ -9702,15 +9622,7 @@
         ],
         "distractors": [
           {
-            "value": "53",
-            "mistakeId": "INT-9.04/m1",
-            "failingStep": "INT-9.04/s1",
-            "reveals": [
-              "INT-9.04"
-            ]
-          },
-          {
-            "value": "-1",
+            "value": "-21",
             "mistakeId": "INT-9.04/m2",
             "failingStep": "INT-9.04/s2",
             "reveals": [
@@ -9718,7 +9630,15 @@
             ]
           },
           {
-            "value": "7",
+            "value": "-29",
+            "mistakeId": "INT-9.04/m4",
+            "failingStep": "INT-9.04/s4",
+            "reveals": [
+              "INT-9.01"
+            ]
+          },
+          {
+            "value": "21",
             "mistakeId": "INT-9.04/m3",
             "failingStep": "INT-9.04/s4",
             "reveals": [
@@ -10040,15 +9960,7 @@
         ],
         "distractors": [
           {
-            "value": "-43",
-            "mistakeId": "INT-9.04/m1",
-            "failingStep": "INT-9.04/s1",
-            "reveals": [
-              "INT-9.04"
-            ]
-          },
-          {
-            "value": "7",
+            "value": "3",
             "mistakeId": "INT-9.04/m2",
             "failingStep": "INT-9.04/s2",
             "reveals": [
@@ -10056,7 +9968,7 @@
             ]
           },
           {
-            "value": "-3",
+            "value": "23",
             "mistakeId": "INT-9.04/m3",
             "failingStep": "INT-9.04/s4",
             "reveals": [
@@ -10117,15 +10029,7 @@
         ],
         "distractors": [
           {
-            "value": "48",
-            "mistakeId": "INT-9.04/m1",
-            "failingStep": "INT-9.04/s1",
-            "reveals": [
-              "INT-9.04"
-            ]
-          },
-          {
-            "value": "-2",
+            "value": "-18",
             "mistakeId": "INT-9.04/m2",
             "failingStep": "INT-9.04/s2",
             "reveals": [
@@ -10133,7 +10037,15 @@
             ]
           },
           {
-            "value": "8",
+            "value": "-28",
+            "mistakeId": "INT-9.04/m4",
+            "failingStep": "INT-9.04/s4",
+            "reveals": [
+              "INT-9.01"
+            ]
+          },
+          {
+            "value": "18",
             "mistakeId": "INT-9.04/m3",
             "failingStep": "INT-9.04/s4",
             "reveals": [
@@ -10276,7 +10188,7 @@
         "whys": {
           "INT-9.04/s1": "No × or ÷ here: start from the depth in (a), (-3).",
           "INT-9.04/s2": "Just one step: he went 3 m further down, so take 3 away.",
-          "INT-9.04/s4": "You dived 3 m further down: (-3) - 3 = (-6)."
+          "INT-9.04/s4": "He dived 3 m further down: (-3) - 3 = (-6)."
         },
         "templateId": "INT-9.04/t-exam-diver",
         "numbers": [
@@ -10289,15 +10201,7 @@
         ],
         "distractors": [
           {
-            "value": "-30",
-            "mistakeId": "INT-9.04/m1",
-            "failingStep": "INT-9.04/s1",
-            "reveals": [
-              "INT-9.04"
-            ]
-          },
-          {
-            "value": "-24",
+            "value": "0",
             "mistakeId": "INT-9.04/m2",
             "failingStep": "INT-9.04/s2",
             "reveals": [
@@ -10305,7 +10209,7 @@
             ]
           },
           {
-            "value": "0",
+            "value": "6",
             "mistakeId": "INT-9.04/m3",
             "failingStep": "INT-9.04/s4",
             "reveals": [
@@ -10529,15 +10433,7 @@
         ],
         "distractors": [
           {
-            "value": "-49",
-            "mistakeId": "INT-9.04/m1",
-            "failingStep": "INT-9.04/s1",
-            "reveals": [
-              "INT-9.04"
-            ]
-          },
-          {
-            "value": "7",
+            "value": "9",
             "mistakeId": "INT-9.04/m2",
             "failingStep": "INT-9.04/s2",
             "reveals": [
@@ -10545,7 +10441,7 @@
             ]
           },
           {
-            "value": "-9",
+            "value": "17",
             "mistakeId": "INT-9.04/m3",
             "failingStep": "INT-9.04/s4",
             "reveals": [
@@ -10606,15 +10502,7 @@
         ],
         "distractors": [
           {
-            "value": "57",
-            "mistakeId": "INT-9.04/m1",
-            "failingStep": "INT-9.04/s1",
-            "reveals": [
-              "INT-9.04"
-            ]
-          },
-          {
-            "value": "1",
+            "value": "-9",
             "mistakeId": "INT-9.04/m2",
             "failingStep": "INT-9.04/s2",
             "reveals": [
@@ -10622,7 +10510,15 @@
             ]
           },
           {
-            "value": "17",
+            "value": "-25",
+            "mistakeId": "INT-9.04/m4",
+            "failingStep": "INT-9.04/s4",
+            "reveals": [
+              "INT-9.01"
+            ]
+          },
+          {
+            "value": "9",
             "mistakeId": "INT-9.04/m3",
             "failingStep": "INT-9.04/s4",
             "reveals": [

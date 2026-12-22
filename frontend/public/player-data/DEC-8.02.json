@@ -555,17 +555,17 @@
     },
     {
       "id": "DEC-8.02/m4",
-      "did": "put the bracket round a digit that does not repeat",
+      "did": "put the bracket round the wrong digits",
       "stepId": "DEC-8.02/s2",
       "prereqNodeId": null,
-      "feedback": "That digit appears once and is gone. Find the remainder that comes back, and bracket the digits after it."
+      "feedback": "Find the remainder that comes back. Bracket the whole block of digits that repeats, and nothing else."
     },
     {
       "id": "DEC-8.02/m5",
       "did": "divided the bottom by the top",
       "stepId": "DEC-8.02/s1",
       "prereqNodeId": "DEC-8.01",
-      "feedback": "A proper fraction is less than 1. Divide the top by the bottom, not the bottom by the top."
+      "feedback": "Divide the top by the bottom, not the bottom by the top."
     },
     {
       "id": "DEC-8.02/m6",
@@ -815,7 +815,7 @@
       },
       {
         "id": "DEC-8.02/f7-01",
-        "prompt": "Imagine 1 chapatis are shared equally among 3 friends, so each friend gets 1/3 of a chapati.\nWrite the share one friend gets as a recurring decimal.",
+        "prompt": "Imagine 1 chapati is shared equally among 3 friends, so each friend gets 1/3 of a chapati.\nWrite the share one friend gets as a recurring decimal.",
         "context": "chapatis",
         "answer": "0.(3)",
         "accepted": [
@@ -1906,7 +1906,7 @@
       },
       {
         "id": "DEC-8.02/f63-01",
-        "prompt": "Imagine 1 chapatis are shared equally among 6 friends, so each friend gets 1/6 of a chapati.\nWrite the share one friend gets as a recurring decimal.",
+        "prompt": "Imagine 1 chapati is shared equally among 6 friends, so each friend gets 1/6 of a chapati.\nWrite the share one friend gets as a recurring decimal.",
         "context": "chapatis",
         "answer": "0.1(6)",
         "accepted": [
@@ -2337,7 +2337,7 @@
       },
       {
         "id": "DEC-8.02/f202-01",
-        "prompt": "Imagine 1 chapatis are shared equally among 9 friends, so each friend gets 1/9 of a chapati.\nWrite the share one friend gets as a recurring decimal.",
+        "prompt": "Imagine 1 chapati is shared equally among 9 friends, so each friend gets 1/9 of a chapati.\nWrite the share one friend gets as a recurring decimal.",
         "context": "chapatis",
         "answer": "0.(1)",
         "accepted": [
@@ -3002,7 +3002,7 @@
       },
       {
         "id": "DEC-8.02/f11-01.2",
-        "prompt": "Imagine Kiptoo jogs at a steady pace and finishes a whole lap in 3 minutes.\n(b) Write the fraction of a lap Kiptoo covers in 5 minutes as a recurring decimal.",
+        "prompt": "Imagine Kiptoo jogs at a steady pace and finishes a whole lap in 3 minutes.\n(b) How many laps does Kiptoo cover in 5 minutes? Write it as a recurring decimal.",
         "group": "DEC-8.02/f11-01",
         "part": 2,
         "parts": 2,
@@ -3019,6 +3019,15 @@
           "1.(6)"
         ],
         "form": null,
+        "unit": {
+          "want": "laps",
+          "choices": [
+            "laps",
+            "minutes",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-8.02/s1": "You divided 5 by 3 and wrote down each remainder.",
           "DEC-8.02/s2": "You stopped when a remainder came back, so 6 repeats.",
@@ -3393,7 +3402,7 @@
       },
       {
         "id": "DEC-8.02/f19-01.2",
-        "prompt": "Imagine Achieng jogs at a steady pace and finishes a whole lap in 11 minutes.\n(b) Write the fraction of a lap Achieng covers in 5 minutes as a recurring decimal.",
+        "prompt": "Imagine Achieng jogs at a steady pace and finishes a whole lap in 11 minutes.\n(b) How many laps does Achieng cover in 5 minutes? Write it as a recurring decimal.",
         "group": "DEC-8.02/f19-01",
         "part": 2,
         "parts": 2,
@@ -3410,6 +3419,15 @@
           "0.(45)"
         ],
         "form": null,
+        "unit": {
+          "want": "laps",
+          "choices": [
+            "laps",
+            "minutes",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-8.02/s1": "You divided 5 by 11 and wrote down each remainder.",
           "DEC-8.02/s2": "You stopped when a remainder came back, so 45 repeats.",
@@ -3831,7 +3849,7 @@
       },
       {
         "id": "DEC-8.02/f30-01.2",
-        "prompt": "Imagine Achieng jogs at a steady pace and finishes a whole lap in 6 minutes.\n(b) Write the fraction of a lap Achieng covers in 5 minutes as a recurring decimal.",
+        "prompt": "Imagine Achieng jogs at a steady pace and finishes a whole lap in 6 minutes.\n(b) How many laps does Achieng cover in 5 minutes? Write it as a recurring decimal.",
         "group": "DEC-8.02/f30-01",
         "part": 2,
         "parts": 2,
@@ -3848,6 +3866,15 @@
           "0.8(3)"
         ],
         "form": null,
+        "unit": {
+          "want": "laps",
+          "choices": [
+            "laps",
+            "minutes",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-8.02/s1": "You divided 5 by 6 and wrote down each remainder.",
           "DEC-8.02/s2": "You stopped when a remainder came back, so 3 repeats.",
@@ -3987,7 +4014,7 @@
       },
       {
         "id": "DEC-8.02/f34-01.2",
-        "prompt": "Imagine Achieng jogs at a steady pace and finishes a whole lap in 9 minutes.\n(b) Write the fraction of a lap Achieng covers in 5 minutes as a recurring decimal.",
+        "prompt": "Imagine Achieng jogs at a steady pace and finishes a whole lap in 9 minutes.\n(b) How many laps does Achieng cover in 5 minutes? Write it as a recurring decimal.",
         "group": "DEC-8.02/f34-01",
         "part": 2,
         "parts": 2,
@@ -4004,6 +4031,15 @@
           "0.(5)"
         ],
         "form": null,
+        "unit": {
+          "want": "laps",
+          "choices": [
+            "laps",
+            "minutes",
+            "kg",
+            "KSh"
+          ]
+        },
         "whys": {
           "DEC-8.02/s1": "You divided 5 by 9 and wrote down each remainder.",
           "DEC-8.02/s2": "You stopped when a remainder came back, so 5 repeats.",

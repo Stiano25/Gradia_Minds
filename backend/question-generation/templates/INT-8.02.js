@@ -177,11 +177,11 @@ export default {
   nodeId: N,
   steps: [S(1), S(2), S(3), S(4)],
   mistakes: {
-    [M(1)]: { id: M(1), did: 'thought −5 is bigger than −2 because 5 is bigger than 2', step: S(3), reveals: [N], feedback: 'Which is further left, −5 or −2? Which is colder?' },
-    [M(2)]: { id: M(2), did: 'picked the number with the smallest size, ignoring signs', step: S(3), reveals: [N], feedback: 'Is any number on your line to the left of 0?' },
-    [M(3)]: { id: M(3), did: 'read the line from the right and chose the largest', step: S(3), reveals: [N], feedback: 'Smallest is on the left. Which end did you read from?' },
-    [M(4)]: { id: M(4), did: 'dropped the minus sign on −5 and wrote it as 5', step: S(2), reveals: ['INT-8.01'], feedback: 'Is −5 above zero or below zero? Which side does it go?' },
-    [M(5)]: { id: M(5), did: 'combined the sizes the wrong way: added them when both numbers are on the same side of 0, or gave only one of the sizes', step: S(2), reveals: [N], feedback: 'Count the steps from the first number to the second, not from 0. Are they on the same side of 0?' },
+    [M(1)]: { id: M(1), did: 'thought a number below zero is bigger because its size is bigger', step: S(3), reveals: [N], feedback: 'Which is further left on the line? Further left is smaller.' },
+    [M(2)]: { id: M(2), did: 'looked at the sizes and ignored the signs', step: S(3), reveals: [N], feedback: 'Which numbers are below zero? They go to the left of zero.' },
+    [M(3)]: { id: M(3), did: 'read the line from the wrong end, or moved the wrong way', step: S(3), reveals: [N], feedback: 'Left is smaller and right is bigger. Which way does this question need?' },
+    [M(4)]: { id: M(4), did: 'dropped or ignored a minus sign', step: S(2), reveals: ['INT-8.01'], feedback: 'Is the number above zero or below zero? Keep its sign.' },
+    [M(5)]: { id: M(5), did: 'added or took away the sizes the wrong way, or gave only one size', step: S(2), reveals: [N], feedback: 'Count the steps from one number to the other, not from zero. Are they on the same side of zero?' },
   },
   templates: [
     // ---------------- easy (4) ----------------

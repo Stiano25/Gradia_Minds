@@ -111,10 +111,15 @@ function scalePart(q, num, den, prompt, extra = {}) {
   const scaled = [1, 2, 3, 4].map((id) =>
     wrong[id] ? { value: rat(wrong[id].value.n * num, wrong[id].value.d * den), mistake: wrong[id].mistake } : null,
   );
+  const got = numText(q.K, q.pq); // the answer to (a)
+  const line = den === 1
+    ? `You multiplied your answer to (a) by ${num}: ${got} × ${num} = ${numText(q.K * num, q.pq)}.`
+    : `Cups twice as big fill half as many: ${got} ÷ 2 = ${numText(q.K * 5, q.pq + 1)}.`;
   return {
     ...extra,
     prompt,
     answer,
+    why: Object.fromEntries([1, 2, 3, 4].map((i) => [S(i), line])),
     check: byFloat((Number(dec(q.dividend.n, q.dividend.p)) / Number(dec(q.divisor.n, q.divisor.p))) * num / den),
     distractors: take(answer, scaled),
   };
@@ -156,7 +161,7 @@ export default {
     [M(1)]: { id: M(1), did: 'moved the point in the divisor only', step: S(2), reveals: ['DEC-7.01'], feedback: 'Move the point in both numbers by the same number of places.' },
     [M(2)]: { id: M(2), did: 'moved the point two places in the divisor but only one in the dividend', step: S(2), reveals: ['DEC-7.01'], feedback: 'Both numbers move the same number of places: add a zero when the places run out.' },
     [M(3)]: { id: M(3), did: 'moved the point left instead of right', step: S(2), reveals: ['DEC-7.01'], feedback: 'Moving the point right makes a number bigger. The dividend must get bigger, not smaller.' },
-    [M(4)]: { id: M(4), did: 'multiplied instead of dividing', step: S(1), reveals: ['DEC-7.03'], feedback: 'The question says divide. The divisor is less than 1, so many of them fit.' },
+    [M(4)]: { id: M(4), did: 'multiplied instead of dividing', step: S(1), reveals: ['DEC-7.03'], feedback: 'The question says divide. The number you divide by is less than one, so many of them fit.' },
   },
   templates: [
     // ---------------- easy ----------------

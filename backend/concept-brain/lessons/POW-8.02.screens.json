@@ -106,7 +106,7 @@
       "check": {"question":"Ama wrote √(8² + 15²) = 233. What did she do?","choices": [
         {"t":"left 15² outside the root","ok":true,"why":"Yes. 8 + 225 = 233. Put the sum inside."},
         {"t":"squared 289","why":"289² is 83521, not 233."},
-        {"t":"added 15 only","why":"She added 15² = 225 outside the root."}
+        {"t":"added 15 only","why":"8 + 15 = 23, not 233. She added 225, which is 15²."}
       ]},
       "mistake": {"wrong":"√(8² + 15²) = 233","note":"Put everything under the root: √(64 + 225) = √289 = 17."}
     },

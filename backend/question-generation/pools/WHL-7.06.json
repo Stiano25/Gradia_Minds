@@ -15,22 +15,22 @@
   "mistakes": [
     {
       "id": "WHL-7.06/m1",
-      "did": "mixed up the two cases: added 2 to an odd number (or 1 to an even number)",
+      "did": "took the wrong step or left one number out",
       "step": "WHL-7.06/s4",
       "reveals": [
         "WHL-7.06",
         "ROOT-skip-counting-in-2s"
       ],
-      "feedback": "Adding 2 to an odd number gives another odd number. Check the ones digit of your answer: is it even?"
+      "feedback": "Check what the question asks for. Do you need an even number, an odd number, or both answers added?"
     },
     {
       "id": "WHL-7.06/m2",
-      "did": "went to the even number below, not after",
+      "did": "went to the wrong side of the number",
       "step": "WHL-7.06/s4",
       "reveals": [
         "WHL-7.06"
       ],
-      "feedback": "Your answer comes before the number in the question. \"After\" means bigger. Which even number is bigger?"
+      "feedback": "Check which way to go. After or next means bigger. Smaller than means go down."
     },
     {
       "id": "WHL-7.06/m3",
@@ -53,12 +53,12 @@
     },
     {
       "id": "WHL-7.06/m5",
-      "did": "looked at the first digit, saw it was even, and kept the number",
+      "did": "kept a number already given instead of finding a new one",
       "step": "WHL-7.06/s1",
       "reveals": [
         "WHL-7.06"
       ],
-      "feedback": "Only the ones digit decides, not the first digit. Which digit is in the ones place?"
+      "feedback": "Your answer is a number you already had. Do the step the question asks for, then check the ones digit."
     },
     {
       "id": "WHL-7.06/m6",
@@ -67,7 +67,7 @@
       "reveals": [
         "WHL-7.06"
       ],
-      "feedback": "Two odd numbers make an even number: each has one left over, and the two left-overs pair up. Try 3 + 5."
+      "feedback": "Two odd numbers make an even number: each has one left over, and the two left-overs pair up. Try two small odd numbers."
     },
     {
       "id": "WHL-7.06/m7",

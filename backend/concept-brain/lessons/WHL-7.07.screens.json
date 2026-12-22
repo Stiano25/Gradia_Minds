@@ -69,30 +69,30 @@
       ]}
     },
     {
-      "instruction": "Smallest prime bigger than 90?",
+      "instruction": "Smallest prime bigger than 48?",
       "check": {"choices": [
-        {"t":"97","ok":true,"why":"Yes. 91, 93 and 95 are composite."},
-        {"t":"91","why":"91 = 7 × 13, so it is composite."},
-        {"t":"93","why":"93 = 3 × 31: its digits add to 12."}
+        {"t":"53","ok":true,"why":"Yes. 49, 50, 51 and 52 are composite."},
+        {"t":"49","why":"49 = 7 × 7, so it is composite."},
+        {"t":"51","why":"51 = 3 × 17: its digits add to 6."}
       ]}
     },
     {
       "instruction": "Spot the mistake.",
       "check": {"question":"Ama said 91 is prime. What did she miss?","choices": [
-        {"t":"stopped at 2, 3 and 5 only","ok":true,"why":"Yes. 7 divides 91."},
-        {"t":"added 5 to 90","why":"That gives 95, not 91."},
-        {"t":"went below 90","why":"That gives 89, not 91."}
+        {"t":"she did not test 7","ok":true,"why":"Yes. 7 × 13 = 91."},
+        {"t":"she did not test 2","why":"91 is odd, so 2 does not divide it."},
+        {"t":"she did not test 5","why":"91 does not end in 0 or 5."}
       ]},
       "mistake": {"wrong":"91 is prime","note":"Test 7: 7 × 13 = 91. Odd does not mean prime."}
     },
     {
       "instruction": "Spot the mistake.",
-      "check": {"question":"Ben said the smallest prime over 90 is 93. What went wrong?","choices": [
-        {"t":"took the next odd number","ok":true,"why":"Yes. 93 = 3 × 31."},
-        {"t":"forgot 5","why":"95 fails 5. He chose 93, which fails 3."},
-        {"t":"went down, not up","why":"89 is prime but below 90."}
+      "check": {"question":"Ben said the smallest prime over 48 is 51. What went wrong?","choices": [
+        {"t":"took an odd number without testing 3","ok":true,"why":"Yes. 51 = 3 × 17."},
+        {"t":"forgot to test 5","why":"51 does not end in 0 or 5. It fails the test for 3."},
+        {"t":"went down, not up","why":"51 is above 48, so he went up."}
       ]},
-      "mistake": {"wrong":"the smallest prime over 90 is 93","note":"93 = 3 × 31. Keep going: 97 is the first prime."}
+      "mistake": {"wrong":"the smallest prime over 48 is 51","note":"51 = 3 × 17. Keep going: 53 is the first prime."}
     },
     {
       "instruction": "Careful. Is 1 a prime number?",

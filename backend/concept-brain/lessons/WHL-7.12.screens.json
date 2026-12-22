@@ -76,7 +76,7 @@
     },
     {
       "instruction": "Spot the mistake.",
-      "check": {"question":"Ama said d = 8, since 7 + 8 + 2 + 5 = 22. What did she do?","choices": [
+      "check": {"question":"7d25 is divisible by 11. Ama said d = 8, since 7 + 8 + 2 + 5 = 22. What did she do?","choices": [
         {"t":"added all the digits","ok":true,"why":"Yes. That is the 3 and 9 test."},
         {"t":"paired the digits wrongly","why":"That gives 0, not 8."},
         {"t":"used the 3 test","why":"That gives 1, not 8."}
@@ -85,7 +85,7 @@
     },
     {
       "instruction": "Spot the mistake.",
-      "check": {"question":"Ben said d = 9, since 7 + 2 = 9. What did he do?","choices": [
+      "check": {"question":"7d25 is divisible by 11. Ben said d = 9, since 7 + 2 = 9. What did he do?","choices": [
         {"t":"stopped after the plus digits","ok":true,"why":"Yes. 9 is only one total."},
         {"t":"added all the digits","why":"That gives 8, not 9."},
         {"t":"used the 3 test","why":"That gives 1, not 9."}

@@ -54,19 +54,20 @@
    }
   },
   {
-   "instruction": "Sum rules. Press the buttons.",
+   "instruction": "Sum and product rules. Press the buttons.",
    "big": [
     [ { "t": "Even + odd = ?" } ]
    ],
    "reveal": [
     { "button": "Even + even", "rows": [ [ { "t": "even" } ] ] },
     { "button": "Odd + odd", "rows": [ [ { "t": "even" } ] ] },
-    { "button": "Odd + even", "rows": [ [ { "t": "odd" } ] ], "lines": [ "Two odds make an even: the two leftovers pair up." ] }
+    { "button": "Odd + even", "rows": [ [ { "t": "odd" } ] ], "lines": [ "Two odds make an even: the two leftovers pair up." ] },
+    { "button": "Times (×)", "rows": [ [ { "t": "odd × odd = odd" } ], [ { "t": "even × any number = even" } ] ] }
    ]
   },
   {
    "instruction": "Check. Use the sum rule.",
-   "rule": {"text":"Only the ones digit decides even or odd.\nEven + odd = odd.\nOdd + odd = even.","say":"Only the ones digit decides even or odd."},
+   "rule": {"text":"Only the ones digit decides even or odd.\nEven + odd = odd.\nOdd + odd = even.\nOdd × odd = odd. Even × any = even.","say":"Only the ones digit decides even or odd."},
    "check": {
     "question": "1,248 is even and 1,375 is odd. Their sum is?",
     "choices": [
@@ -100,23 +101,23 @@
   {
    "instruction": "Spot the mistake.",
    "check": {
-    "question": "David wrote the next even after 4,837 as 4,839. What is wrong?",
+    "question": "David wrote the next even after 5,261 as 5,263. What is wrong?",
     "choices": [
-     { "t": "Adding 2 to an odd gives another odd", "ok": true, "why": "4,839 ends in 9, which is odd. The next even is 4,838." },
-     { "t": "It is right", "why": "It is not. 4,839 is odd." },
-     { "t": "It should be 4,836", "why": "4,836 is the even before 4,837, not after." }
+     { "t": "Adding 2 to an odd gives another odd", "ok": true, "why": "5,263 ends in 3, which is odd. The next even is 5,262." },
+     { "t": "It is right", "why": "It is not. 5,263 is odd." },
+     { "t": "It should be 5,260", "why": "5,260 is the even before 5,261, not after." }
     ]
    }
   },
   {
    "instruction": "Ready to try alone?",
    "check": {
-    "question": "The next even number after 4,837 is?",
+    "question": "The next even number after 7,415 is?",
     "choices": [
-     { "t": "4,838", "ok": true, "why": "4,837 is odd, so add 1 to get the next even." },
-     { "t": "4,839", "why": "4,839 is odd. Adding 2 to an odd skips the next even." },
-     { "t": "4,840", "why": "That is two steps too far." },
-     { "t": "4,836", "why": "That is the even before 4,837." }
+     { "t": "7,416", "ok": true, "why": "7,415 is odd, so add 1 to get the next even." },
+     { "t": "7,417", "why": "7,417 is odd. Adding 2 to an odd skips the next even." },
+     { "t": "7,418", "why": "That skips 7,416, the first even after 7,415." },
+     { "t": "7,414", "why": "That is the even before 7,415." }
     ]
    }
   }

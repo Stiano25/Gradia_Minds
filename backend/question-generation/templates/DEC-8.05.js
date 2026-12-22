@@ -207,7 +207,7 @@ export default {
       did: 'kept the right figures but cut off without rounding up',
       step: S(3),
       reveals: [N],
-      feedback: 'Look at the next digit. Is it 5 or more? Then the last figure you kept goes up.',
+      feedback: 'Look at the next digit. Is it five or more? Then the last figure you kept goes up.',
     },
     [M(3)]: {
       id: M(3),

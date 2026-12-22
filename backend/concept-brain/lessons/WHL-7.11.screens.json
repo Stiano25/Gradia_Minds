@@ -78,7 +78,7 @@
     },
     {
       "instruction": "Spot the mistake.",
-      "check": {"question":"Ama said d = 7, since 7 + 4 + 7 = 18. What did she do?","choices": [
+      "check": {"question":"74d is divisible by 6. Ama said d = 7, since 7 + 4 + 7 = 18. What did she do?","choices": [
         {"t":"skipped the even check","ok":true,"why":"Yes. 747 is odd, so it fails 2."},
         {"t":"added the digits wrongly","why":"18 is right. 747 is odd."},
         {"t":"picked the biggest even digit","why":"That gives 8, not 7."}

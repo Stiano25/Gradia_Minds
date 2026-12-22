@@ -186,7 +186,7 @@ export default {
       did: 'cut off after the wanted places without rounding',
       step: S(3),
       reveals: [N],
-      feedback: 'Look at the next digit. Is it 5 or more? Then the last digit you kept goes up.',
+      feedback: 'Look at the next digit. Is it five or more? Then the last digit you kept goes up.',
     },
     [M(2)]: {
       id: M(2),
@@ -197,10 +197,10 @@ export default {
     },
     [M(3)]: {
       id: M(3),
-      did: 'wrote 0 for the 9 that became 10 but forgot to carry the 1',
+      did: 'rounded a nine up but did not carry to the next digit',
       step: S(3),
       reveals: ['DEC-7.01'],
-      feedback: '9 + 1 = 10. Write 0 and add the 1 to the digit next to it.',
+      feedback: 'When a nine goes up, write a nought and carry to the digit on its left.',
     },
     [M(4)]: {
       id: M(4),
@@ -339,7 +339,7 @@ export default {
           wording: 'Probe reading to 1 d.p.',
           context: 'probe',
           stem: `Imagine a space probe sends back a distance of ${dec(n, p)} million km.`,
-          parts: [dpPart(n, p, 1, 'Round the distance to 1 decimal place.', [1, 4, 5, 3])],
+          parts: [dpPart(n, p, 1, 'Round the distance to 1 decimal place.', [1, 4, 5, 3], { unit: { want: 'million km', choices: ['km', 'million km', 'm'] } })],
         };
       },
     },
@@ -361,7 +361,7 @@ export default {
           stem: `Imagine a shop sells rice at ${money(n, p)} per kg.`,
           parts: [
             dpPart(n, p, k, 'Write the price correct to 2 decimal places.', [1, 3, 4, 2, 5], { label: '(a)', marks: 1 }),
-            timesPart(n, p, k, 3, 'Hence estimate the cost of 3 kg.', { label: '(b)', marks: 2 }),
+            timesPart(n, p, k, 3, 'Hence work out the cost of 3 kg.', { label: '(b)', marks: 2 }),
             {
               label: '(c)',
               marks: 1,

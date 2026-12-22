@@ -113,8 +113,8 @@ function listPart(lo, hi, extra = {}) {
     answer: A, check: list(...ints(lo, hi).filter(isPrime).map((p) => rat(p))),
     why: {
       [S(1)]: `You ruled out the ${evens} even numbers from ${lo} to ${hi}: an even number bigger than 2 is composite.`,
-      [S(3)]: `You kept ${ans.length} numbers, from ${ans[0]} up to ${ans[ans.length - 1]}.`,
-      [S(2)]: `You tested each number with 2, 3, 5 and 7.`,
+      [S(2)]: `You tested the numbers left with 2, 3, 5 and 7: ${ans.length} passed.`,
+      [S(3)]: `You kept the ${ans.length} that passed, from ${ans[0]} up to ${ans[ans.length - 1]}.`,
       // a list does not stop at the first prime, unlike a "smallest prime above n" question
       [S(4)]: `You moved up one number at a time from ${lo} and kept every prime: ${listed}.`,
     },
@@ -127,8 +127,8 @@ export default {
   steps: [S(1), S(2), S(3), S(4)],
   mistakes: {
     [M(1)]: { id: M(1), did: 'called a number with no factor 2, 3 or 5 prime', step: S(2), reveals: [N], feedback: 'A number can have a bigger prime factor. Keep testing until you pass its square root, or use the sieve.' },
-    [M(2)]: { id: M(2), did: 'took every odd number for a prime', step: S(2), reveals: [N], feedback: 'Odd does not mean prime. Add the digits and test for 3 as well.' },
-    [M(3)]: { id: M(3), did: 'forgot to test for 5', step: S(2), reveals: [N], feedback: 'A number that ends in 0 or 5 is in the 5 times table. Say the 5 times table and check.' },
+    [M(2)]: { id: M(2), did: 'took every odd number for a prime', step: S(2), reveals: [N], feedback: 'Odd does not mean prime. Test for 3, 5 and 7.' },
+    [M(3)]: { id: M(3), did: 'forgot to test for 5', step: S(2), reveals: [N], feedback: 'A number that ends in zero or five is in the five times table. Say the five times table and check.' },
     [M(4)]: { id: M(4), did: 'walked to the wrong side of the number', step: S(4), reveals: [N], feedback: 'Read the question again: is it the biggest prime below the number or the smallest prime above it?' },
   },
   templates: [
@@ -202,7 +202,7 @@ export default {
         return {
           wording: 'List the prime numbers in a range',
           context: 'notebook',
-          parts: [listPart(lo, hi, { prompt: `${who} writes down every prime number between ${lo} and ${hi}. Which numbers does ${who} write?` })],
+          parts: [listPart(lo, hi, { prompt: `${who} writes down every prime number between ${lo} and ${hi}, smallest first. Which numbers does ${who} write?` })],
         };
       },
     },

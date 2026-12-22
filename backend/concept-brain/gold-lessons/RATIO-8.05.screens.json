@@ -100,7 +100,7 @@
   {
    "instruction": "Quick check.",
    "check": {
-    "question": "How many equal parts are there altogether?",
+    "question": "500 is shared in the ratio 2 : 3. How many equal parts are there?",
     "choices": [
      {
       "t": "5",
@@ -180,7 +180,7 @@
   {
    "instruction": "Spot the mistake.",
    "check": {
-    "question": "Which pair of shares is right?",
+    "question": "Mary and Peter share KSh 500 in the ratio 2 : 3. Which pair of shares is right?",
     "choices": [
      {
       "t": "Mary KSh 2, Peter KSh 3",
@@ -230,7 +230,7 @@
   {
    "instruction": "Share 360 m² in the ratio 1 : 2 : 3.",
    "check": {
-    "question": "How many equal parts are there?",
+    "question": "Maize, beans and kale share it 1 : 2 : 3. How many equal parts are there?",
     "choices": [
      {
       "t": "6",

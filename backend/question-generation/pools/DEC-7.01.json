@@ -15,12 +15,12 @@
   "mistakes": [
     {
       "id": "DEC-7.01/m1",
-      "did": "jumped to the first place after the point instead of counting to the digit",
+      "did": "used the wrong column for a digit",
       "step": "DEC-7.01/s2",
       "reveals": [
         "DEC-7.01"
       ],
-      "feedback": "Count the places from the decimal point one at a time, and stop at the digit you were asked about. A zero after the point still holds a place, so count it."
+      "feedback": "Check the column of each digit. Count from the decimal point, zeros too. If you also had to multiply, check that step."
     },
     {
       "id": "DEC-7.01/m2",
@@ -29,16 +29,16 @@
       "reveals": [
         "DEC-7.01"
       ],
-      "feedback": "Start counting from the decimal point, not from the last digit."
+      "feedback": "Count the columns from the decimal point, not from the last digit. If you also had to multiply, check that step."
     },
     {
       "id": "DEC-7.01/m3",
-      "did": "gave the digit instead of its total value",
+      "did": "used the digit itself, not its total value",
       "step": "DEC-7.01/s3",
       "reveals": [
         "ROOT-place-value-of-4-6-digit-numbers"
       ],
-      "feedback": "That is only the digit. Which column does it sit in, and what is that one column worth?"
+      "feedback": "A digit is not worth just itself. Which column is it in, and what is that column worth?"
     },
     {
       "id": "DEC-7.01/m4",
@@ -47,7 +47,7 @@
       "reveals": [
         "ROOT-decimals-to-hundredths"
       ],
-      "feedback": "Hundredths are parts of 1, not lots of 100. A column after the point makes the value smaller, not bigger."
+      "feedback": "Hundredths are small parts of a whole, not big hundreds. A column after the point makes the value smaller."
     }
   ],
   "questions": [
@@ -968,6 +968,12 @@
           "label": "(c)",
           "prompt": "Hence, find the difference between your two total values.",
           "marks": 2,
+          "why": {
+            "DEC-7.01/s1": "You took the smaller value from the bigger one: 0.05 − 0.002 = 0.048.",
+            "DEC-7.01/s2": "You took the smaller value from the bigger one: 0.05 − 0.002 = 0.048.",
+            "DEC-7.01/s3": "You took the smaller value from the bigger one: 0.05 − 0.002 = 0.048.",
+            "DEC-7.01/s4": "You took the smaller value from the bigger one: 0.05 − 0.002 = 0.048."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1008,19 +1014,6 @@
                 "DEC-7.01"
               ],
               "failingStep": "DEC-7.01/s2"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 13,
-                "d": 250
-              },
-              "display": "0.052",
-              "mistakeId": "DEC-7.01/m4",
-              "reveals": [
-                "ROOT-decimals-to-hundredths"
-              ],
-              "failingStep": "DEC-7.01/s1"
             }
           ]
         }
@@ -1112,6 +1105,12 @@
           "label": "(b)",
           "prompt": "Hence, work out 10 × your answer to (a).",
           "marks": 2,
+          "why": {
+            "DEC-7.01/s1": "You multiplied your answer to (a) by 10: 0.07 × 10 = 0.7.",
+            "DEC-7.01/s2": "You multiplied your answer to (a) by 10: 0.07 × 10 = 0.7.",
+            "DEC-7.01/s3": "You multiplied your answer to (a) by 10: 0.07 × 10 = 0.7.",
+            "DEC-7.01/s4": "You multiplied your answer to (a) by 10: 0.07 × 10 = 0.7."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1341,6 +1340,12 @@
           "label": "(c)",
           "prompt": "Hence, find the difference between your two total values.",
           "marks": 2,
+          "why": {
+            "DEC-7.01/s1": "You took the smaller value from the bigger one: 0.5 − 0.06 = 0.44.",
+            "DEC-7.01/s2": "You took the smaller value from the bigger one: 0.5 − 0.06 = 0.44.",
+            "DEC-7.01/s3": "You took the smaller value from the bigger one: 0.5 − 0.06 = 0.44.",
+            "DEC-7.01/s4": "You took the smaller value from the bigger one: 0.5 − 0.06 = 0.44."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1381,19 +1386,6 @@
                 "DEC-7.01"
               ],
               "failingStep": "DEC-7.01/s2"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 14,
-                "d": 25
-              },
-              "display": "0.56",
-              "mistakeId": "DEC-7.01/m4",
-              "reveals": [
-                "ROOT-decimals-to-hundredths"
-              ],
-              "failingStep": "DEC-7.01/s1"
             }
           ]
         }
@@ -1485,6 +1477,12 @@
           "label": "(b)",
           "prompt": "Hence, work out 100 × your answer to (a).",
           "marks": 2,
+          "why": {
+            "DEC-7.01/s1": "You multiplied your answer to (a) by 100: 0.003 × 100 = 0.3.",
+            "DEC-7.01/s2": "You multiplied your answer to (a) by 100: 0.003 × 100 = 0.3.",
+            "DEC-7.01/s3": "You multiplied your answer to (a) by 100: 0.003 × 100 = 0.3.",
+            "DEC-7.01/s4": "You multiplied your answer to (a) by 100: 0.003 × 100 = 0.3."
+          },
           "answer": {
             "value": {
               "t": "rat",

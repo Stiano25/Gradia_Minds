@@ -27,8 +27,8 @@
       "instruction": "Why is 5/6 − 1/3 not 4/3?",
       "check": {"choices": [
         {"t":"tops and bottoms were subtracted","ok":true,"why":"Yes. Rewrite 1/3 as 2/6 first."},
-        {"t":"the jump is 1/2","why":"True. 3/6 = 1/2, not 4/3."},
-        {"t":"1/3 + 4/3 is 5/3","why":"True: that jump would give 5/3, not 5/6."}
+        {"t":"you cannot subtract fractions","why":"You can: 5/6 − 2/6 = 3/6."},
+        {"t":"the terms should be added","why":"The jump is later minus earlier, so subtract."}
       ]},
       "rule": {"text":"Later term minus earlier term.\nCheck the same jump on the next pair.\nAdd the jump for the next term.","say":"Find the jump, then add it to the last term."}
     },
@@ -79,7 +79,7 @@
     },
     {
       "instruction": "Spot the mistake.",
-      "check": {"question":"Ama wrote the next term as 13/6. What did she do?","choices": [
+      "check": {"question":"Ama wrote the next term of 1/2, 5/6, 7/6 as 13/6. What did she do?","choices": [
         {"t":"subtracted tops and bottoms: jumped 1","ok":true,"why":"Yes. She did (5 − 1)/(6 − 2) = 1."},
         {"t":"added the first term","why":"That gives 5/3, not 13/6."},
         {"t":"subtracted the jump","why":"That gives 5/6, not 13/6."}
@@ -88,7 +88,7 @@
     },
     {
       "instruction": "Spot the mistake.",
-      "check": {"question":"Ben wrote the next term as 5/3. What did he do?","choices": [
+      "check": {"question":"Ben wrote the next term of 1/2, 5/6, 7/6 as 5/3. What did he do?","choices": [
         {"t":"added the first term, not the jump","ok":true,"why":"Yes. He added 1/2 instead of 1/3."},
         {"t":"subtracted the jump","why":"That gives 5/6, not 5/3."},
         {"t":"multiplied","why":"That gives 35/18, not 5/3."}

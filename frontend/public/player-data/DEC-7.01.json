@@ -232,7 +232,7 @@
           },
           {
             "t": "0.9",
-            "why": "0.9 is tenths. Skip the zero and count again."
+            "why": "0.9 is tenths. Count the zero: the 9 is second, so hundredths."
           },
           {
             "t": "0.009",
@@ -335,7 +335,7 @@
       ]
     },
     {
-      "instruction": "Write 2.35 as a sum of its digits.",
+      "instruction": "Write 2.35 as a sum of the values of its digits.",
       "check": {
         "choices": [
           {
@@ -386,12 +386,12 @@
         "choices": [
           {
             "t": "counted from the right end",
-            "ok": true,
-            "why": "Yes. Start at the point: the 3 is fourth place."
+            "why": "That gives 0.3, not 0.003."
           },
           {
             "t": "skipped the zero",
-            "why": "Skipping the zero gives 0.07, not 0.003."
+            "ok": true,
+            "why": "Yes. He left out the 0, so he called the 3 third. It is fourth: 0.0003."
           },
           {
             "t": "gave the digit itself",
@@ -562,14 +562,13 @@
       "instruction": "Total value of 8 in 15.678. Type the decimal."
     },
     {
-      "prompt": "Write 2.35 as a sum of the values of its digits",
+      "prompt": "Write 2.35 as a sum: 2 + 0.3 + ? Type the last value",
       "stepId": "DEC-7.01/s3",
-      "answer": "2.35",
+      "answer": "0.05",
       "accepted": [
-        "47/20",
-        "2 7/20",
-        "2.35",
-        "2.350"
+        "1/20",
+        "0.05",
+        "0.050"
       ],
       "instruction": "Write 2.35 as a sum: 2 + 0.3 + ... Type the last value."
     }
@@ -577,31 +576,31 @@
   "mistakes": [
     {
       "id": "DEC-7.01/m1",
-      "did": "jumped to the first place after the point instead of counting to the digit",
+      "did": "used the wrong column for a digit",
       "stepId": "DEC-7.01/s2",
       "prereqNodeId": null,
-      "feedback": "Count the places from the decimal point one at a time, and stop at the digit you were asked about. A zero after the point still holds a place, so count it."
+      "feedback": "Check the column of each digit. Count from the decimal point, zeros too. If you also had to multiply, check that step."
     },
     {
       "id": "DEC-7.01/m2",
       "did": "counted places from the right end of the number",
       "stepId": "DEC-7.01/s2",
       "prereqNodeId": null,
-      "feedback": "Start counting from the decimal point, not from the last digit."
+      "feedback": "Count the columns from the decimal point, not from the last digit. If you also had to multiply, check that step."
     },
     {
       "id": "DEC-7.01/m3",
-      "did": "gave the digit instead of its total value",
+      "did": "used the digit itself, not its total value",
       "stepId": "DEC-7.01/s3",
       "prereqNodeId": "ROOT-place-value-of-4-6-digit-numbers",
-      "feedback": "That is only the digit. Which column does it sit in, and what is that one column worth?"
+      "feedback": "A digit is not worth just itself. Which column is it in, and what is that column worth?"
     },
     {
       "id": "DEC-7.01/m4",
       "did": "read the place after the point as hundreds instead of hundredths",
       "stepId": "DEC-7.01/s1",
       "prereqNodeId": "ROOT-decimals-to-hundredths",
-      "feedback": "Hundredths are parts of 1, not lots of 100. A column after the point makes the value smaller, not bigger."
+      "feedback": "Hundredths are small parts of a whole, not big hundreds. A column after the point makes the value smaller."
     }
   ],
   "nudges": [],
@@ -6971,6 +6970,12 @@
           "0.02910"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.01/s1": "You took the smaller value from the bigger one: 0.03 − 0.0009 = 0.0291.",
+          "DEC-7.01/s2": "You took the smaller value from the bigger one: 0.03 − 0.0009 = 0.0291.",
+          "DEC-7.01/s3": "You took the smaller value from the bigger one: 0.03 − 0.0009 = 0.0291.",
+          "DEC-7.01/s4": "You took the smaller value from the bigger one: 0.03 − 0.0009 = 0.0291."
+        },
         "templateId": "DEC-7.01/t-exam-two-digits",
         "numbers": [
           "8.5329",
@@ -6992,14 +6997,6 @@
             "failingStep": "DEC-7.01/s2",
             "reveals": [
               "DEC-7.01"
-            ]
-          },
-          {
-            "value": "0.0309",
-            "mistakeId": "DEC-7.01/m4",
-            "failingStep": "DEC-7.01/s1",
-            "reveals": [
-              "ROOT-decimals-to-hundredths"
             ]
           }
         ]
@@ -7160,6 +7157,12 @@
           "0.0220"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.01/s1": "You took the smaller value from the bigger one: 0.03 − 0.008 = 0.022.",
+          "DEC-7.01/s2": "You took the smaller value from the bigger one: 0.03 − 0.008 = 0.022.",
+          "DEC-7.01/s3": "You took the smaller value from the bigger one: 0.03 − 0.008 = 0.022.",
+          "DEC-7.01/s4": "You took the smaller value from the bigger one: 0.03 − 0.008 = 0.022."
+        },
         "templateId": "DEC-7.01/t-exam-mass",
         "numbers": [
           "4.9385",
@@ -7181,14 +7184,6 @@
             "failingStep": "DEC-7.01/s2",
             "reveals": [
               "DEC-7.01"
-            ]
-          },
-          {
-            "value": "0.038",
-            "mistakeId": "DEC-7.01/m4",
-            "failingStep": "DEC-7.01/s1",
-            "reveals": [
-              "ROOT-decimals-to-hundredths"
             ]
           }
         ]
@@ -7331,6 +7326,12 @@
           "0.00150"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.01/s1": "You took the smaller value from the bigger one: 0.002 − 0.0005 = 0.0015.",
+          "DEC-7.01/s2": "You took the smaller value from the bigger one: 0.002 − 0.0005 = 0.0015.",
+          "DEC-7.01/s3": "You took the smaller value from the bigger one: 0.002 − 0.0005 = 0.0015.",
+          "DEC-7.01/s4": "You took the smaller value from the bigger one: 0.002 − 0.0005 = 0.0015."
+        },
         "templateId": "DEC-7.01/t-exam-two-digits",
         "numbers": [
           "6.9125",
@@ -7352,14 +7353,6 @@
             "failingStep": "DEC-7.01/s2",
             "reveals": [
               "DEC-7.01"
-            ]
-          },
-          {
-            "value": "0.0025",
-            "mistakeId": "DEC-7.01/m4",
-            "failingStep": "DEC-7.01/s1",
-            "reveals": [
-              "ROOT-decimals-to-hundredths"
             ]
           }
         ]
@@ -7438,6 +7431,12 @@
           "0.050"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.01/s1": "You multiplied your answer to (a) by 100: 0.0005 × 100 = 0.05.",
+          "DEC-7.01/s2": "You multiplied your answer to (a) by 100: 0.0005 × 100 = 0.05.",
+          "DEC-7.01/s3": "You multiplied your answer to (a) by 100: 0.0005 × 100 = 0.05.",
+          "DEC-7.01/s4": "You multiplied your answer to (a) by 100: 0.0005 × 100 = 0.05."
+        },
         "templateId": "DEC-7.01/t-exam-hundred-times",
         "numbers": [
           "4.0915",
@@ -7545,6 +7544,12 @@
           "0.20"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.01/s1": "You multiplied your answer to (a) by 10: 0.02 × 10 = 0.2.",
+          "DEC-7.01/s2": "You multiplied your answer to (a) by 10: 0.02 × 10 = 0.2.",
+          "DEC-7.01/s3": "You multiplied your answer to (a) by 10: 0.02 × 10 = 0.2.",
+          "DEC-7.01/s4": "You multiplied your answer to (a) by 10: 0.02 × 10 = 0.2."
+        },
         "templateId": "DEC-7.01/t-exam-times-ten",
         "numbers": [
           "8.0273",
@@ -7652,6 +7657,12 @@
           "0.070"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.01/s1": "You multiplied your answer to (a) by 100: 0.0007 × 100 = 0.07.",
+          "DEC-7.01/s2": "You multiplied your answer to (a) by 100: 0.0007 × 100 = 0.07.",
+          "DEC-7.01/s3": "You multiplied your answer to (a) by 100: 0.0007 × 100 = 0.07.",
+          "DEC-7.01/s4": "You multiplied your answer to (a) by 100: 0.0007 × 100 = 0.07."
+        },
         "templateId": "DEC-7.01/t-exam-hundred-times",
         "numbers": [
           "8.9047",
@@ -7841,6 +7852,12 @@
           "0.0390"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.01/s1": "You took the smaller value from the bigger one: 0.04 − 0.001 = 0.039.",
+          "DEC-7.01/s2": "You took the smaller value from the bigger one: 0.04 − 0.001 = 0.039.",
+          "DEC-7.01/s3": "You took the smaller value from the bigger one: 0.04 − 0.001 = 0.039.",
+          "DEC-7.01/s4": "You took the smaller value from the bigger one: 0.04 − 0.001 = 0.039."
+        },
         "templateId": "DEC-7.01/t-exam-mass",
         "numbers": [
           "2.3417",
@@ -7862,14 +7879,6 @@
             "failingStep": "DEC-7.01/s2",
             "reveals": [
               "DEC-7.01"
-            ]
-          },
-          {
-            "value": "0.041",
-            "mistakeId": "DEC-7.01/m4",
-            "failingStep": "DEC-7.01/s1",
-            "reveals": [
-              "ROOT-decimals-to-hundredths"
             ]
           }
         ]
@@ -8012,6 +8021,12 @@
           "0.00240"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.01/s1": "You took the smaller value from the bigger one: 0.003 − 0.0006 = 0.0024.",
+          "DEC-7.01/s2": "You took the smaller value from the bigger one: 0.003 − 0.0006 = 0.0024.",
+          "DEC-7.01/s3": "You took the smaller value from the bigger one: 0.003 − 0.0006 = 0.0024.",
+          "DEC-7.01/s4": "You took the smaller value from the bigger one: 0.003 − 0.0006 = 0.0024."
+        },
         "templateId": "DEC-7.01/t-exam-two-digits",
         "numbers": [
           "9.7936",
@@ -8033,14 +8048,6 @@
             "failingStep": "DEC-7.01/s2",
             "reveals": [
               "DEC-7.01"
-            ]
-          },
-          {
-            "value": "0.0036",
-            "mistakeId": "DEC-7.01/m4",
-            "failingStep": "DEC-7.01/s1",
-            "reveals": [
-              "ROOT-decimals-to-hundredths"
             ]
           }
         ]
@@ -8201,6 +8208,12 @@
           "0.0590"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.01/s1": "You took the smaller value from the bigger one: 0.06 − 0.001 = 0.059.",
+          "DEC-7.01/s2": "You took the smaller value from the bigger one: 0.06 − 0.001 = 0.059.",
+          "DEC-7.01/s3": "You took the smaller value from the bigger one: 0.06 − 0.001 = 0.059.",
+          "DEC-7.01/s4": "You took the smaller value from the bigger one: 0.06 − 0.001 = 0.059."
+        },
         "templateId": "DEC-7.01/t-exam-mass",
         "numbers": [
           "8.9618",
@@ -8222,14 +8235,6 @@
             "failingStep": "DEC-7.01/s2",
             "reveals": [
               "DEC-7.01"
-            ]
-          },
-          {
-            "value": "0.061",
-            "mistakeId": "DEC-7.01/m4",
-            "failingStep": "DEC-7.01/s1",
-            "reveals": [
-              "ROOT-decimals-to-hundredths"
             ]
           }
         ]
@@ -8308,6 +8313,12 @@
           "0.80"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.01/s1": "You multiplied your answer to (a) by 10: 0.08 × 10 = 0.8.",
+          "DEC-7.01/s2": "You multiplied your answer to (a) by 10: 0.08 × 10 = 0.8.",
+          "DEC-7.01/s3": "You multiplied your answer to (a) by 10: 0.08 × 10 = 0.8.",
+          "DEC-7.01/s4": "You multiplied your answer to (a) by 10: 0.08 × 10 = 0.8."
+        },
         "templateId": "DEC-7.01/t-exam-times-ten",
         "numbers": [
           "1.6890",
@@ -8415,6 +8426,12 @@
           "0.70"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.01/s1": "You multiplied your answer to (a) by 100: 0.007 × 100 = 0.7.",
+          "DEC-7.01/s2": "You multiplied your answer to (a) by 100: 0.007 × 100 = 0.7.",
+          "DEC-7.01/s3": "You multiplied your answer to (a) by 100: 0.007 × 100 = 0.7.",
+          "DEC-7.01/s4": "You multiplied your answer to (a) by 100: 0.007 × 100 = 0.7."
+        },
         "templateId": "DEC-7.01/t-exam-hundred-times",
         "numbers": [
           "9.1070",
@@ -8604,6 +8621,12 @@
           "0.0340"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.01/s1": "You took the smaller value from the bigger one: 0.04 − 0.006 = 0.034.",
+          "DEC-7.01/s2": "You took the smaller value from the bigger one: 0.04 − 0.006 = 0.034.",
+          "DEC-7.01/s3": "You took the smaller value from the bigger one: 0.04 − 0.006 = 0.034.",
+          "DEC-7.01/s4": "You took the smaller value from the bigger one: 0.04 − 0.006 = 0.034."
+        },
         "templateId": "DEC-7.01/t-exam-mass",
         "numbers": [
           "7.1462",
@@ -8625,14 +8648,6 @@
             "failingStep": "DEC-7.01/s2",
             "reveals": [
               "DEC-7.01"
-            ]
-          },
-          {
-            "value": "0.046",
-            "mistakeId": "DEC-7.01/m4",
-            "failingStep": "DEC-7.01/s1",
-            "reveals": [
-              "ROOT-decimals-to-hundredths"
             ]
           }
         ]
@@ -8711,6 +8726,12 @@
           "0.040"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.01/s1": "You multiplied your answer to (a) by 100: 0.0004 × 100 = 0.04.",
+          "DEC-7.01/s2": "You multiplied your answer to (a) by 100: 0.0004 × 100 = 0.04.",
+          "DEC-7.01/s3": "You multiplied your answer to (a) by 100: 0.0004 × 100 = 0.04.",
+          "DEC-7.01/s4": "You multiplied your answer to (a) by 100: 0.0004 × 100 = 0.04."
+        },
         "templateId": "DEC-7.01/t-exam-hundred-times",
         "numbers": [
           "2.0804",
@@ -8818,6 +8839,12 @@
           "0.060"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.01/s1": "You multiplied your answer to (a) by 10: 0.006 × 10 = 0.06.",
+          "DEC-7.01/s2": "You multiplied your answer to (a) by 10: 0.006 × 10 = 0.06.",
+          "DEC-7.01/s3": "You multiplied your answer to (a) by 10: 0.006 × 10 = 0.06.",
+          "DEC-7.01/s4": "You multiplied your answer to (a) by 10: 0.006 × 10 = 0.06."
+        },
         "templateId": "DEC-7.01/t-exam-times-ten",
         "numbers": [
           "1.0468",
@@ -8989,6 +9016,12 @@
           "0.2930"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.01/s1": "You took the smaller value from the bigger one: 0.3 − 0.007 = 0.293.",
+          "DEC-7.01/s2": "You took the smaller value from the bigger one: 0.3 − 0.007 = 0.293.",
+          "DEC-7.01/s3": "You took the smaller value from the bigger one: 0.3 − 0.007 = 0.293.",
+          "DEC-7.01/s4": "You took the smaller value from the bigger one: 0.3 − 0.007 = 0.293."
+        },
         "templateId": "DEC-7.01/t-exam-two-digits",
         "numbers": [
           "6.3670",
@@ -9010,14 +9043,6 @@
             "failingStep": "DEC-7.01/s2",
             "reveals": [
               "DEC-7.01"
-            ]
-          },
-          {
-            "value": "0.307",
-            "mistakeId": "DEC-7.01/m4",
-            "failingStep": "DEC-7.01/s1",
-            "reveals": [
-              "ROOT-decimals-to-hundredths"
             ]
           }
         ]
@@ -9096,6 +9121,12 @@
           "0.070"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.01/s1": "You multiplied your answer to (a) by 100: 0.0007 × 100 = 0.07.",
+          "DEC-7.01/s2": "You multiplied your answer to (a) by 100: 0.0007 × 100 = 0.07.",
+          "DEC-7.01/s3": "You multiplied your answer to (a) by 100: 0.0007 × 100 = 0.07.",
+          "DEC-7.01/s4": "You multiplied your answer to (a) by 100: 0.0007 × 100 = 0.07."
+        },
         "templateId": "DEC-7.01/t-exam-hundred-times",
         "numbers": [
           "2.6907",
@@ -9203,6 +9234,12 @@
           "0.60"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.01/s1": "You multiplied your answer to (a) by 10: 0.06 × 10 = 0.6.",
+          "DEC-7.01/s2": "You multiplied your answer to (a) by 10: 0.06 × 10 = 0.6.",
+          "DEC-7.01/s3": "You multiplied your answer to (a) by 10: 0.06 × 10 = 0.6.",
+          "DEC-7.01/s4": "You multiplied your answer to (a) by 10: 0.06 × 10 = 0.6."
+        },
         "templateId": "DEC-7.01/t-exam-times-ten",
         "numbers": [
           "5.0604",
@@ -9392,6 +9429,12 @@
           "0.0010"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.01/s1": "You took the smaller value from the bigger one: 0.01 − 0.009 = 0.001.",
+          "DEC-7.01/s2": "You took the smaller value from the bigger one: 0.01 − 0.009 = 0.001.",
+          "DEC-7.01/s3": "You took the smaller value from the bigger one: 0.01 − 0.009 = 0.001.",
+          "DEC-7.01/s4": "You took the smaller value from the bigger one: 0.01 − 0.009 = 0.001."
+        },
         "templateId": "DEC-7.01/t-exam-mass",
         "numbers": [
           "2.6194",
@@ -9413,14 +9456,6 @@
             "failingStep": "DEC-7.01/s2",
             "reveals": [
               "DEC-7.01"
-            ]
-          },
-          {
-            "value": "0.019",
-            "mistakeId": "DEC-7.01/m4",
-            "failingStep": "DEC-7.01/s1",
-            "reveals": [
-              "ROOT-decimals-to-hundredths"
             ]
           }
         ]
@@ -9563,6 +9598,12 @@
           "0.140"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.01/s1": "You took the smaller value from the bigger one: 0.2 − 0.06 = 0.14.",
+          "DEC-7.01/s2": "You took the smaller value from the bigger one: 0.2 − 0.06 = 0.14.",
+          "DEC-7.01/s3": "You took the smaller value from the bigger one: 0.2 − 0.06 = 0.14.",
+          "DEC-7.01/s4": "You took the smaller value from the bigger one: 0.2 − 0.06 = 0.14."
+        },
         "templateId": "DEC-7.01/t-exam-two-digits",
         "numbers": [
           "1.2685",
@@ -9584,14 +9625,6 @@
             "failingStep": "DEC-7.01/s2",
             "reveals": [
               "DEC-7.01"
-            ]
-          },
-          {
-            "value": "0.26",
-            "mistakeId": "DEC-7.01/m4",
-            "failingStep": "DEC-7.01/s1",
-            "reveals": [
-              "ROOT-decimals-to-hundredths"
             ]
           }
         ]
@@ -9670,6 +9703,12 @@
           "0.80"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.01/s1": "You multiplied your answer to (a) by 10: 0.08 × 10 = 0.8.",
+          "DEC-7.01/s2": "You multiplied your answer to (a) by 10: 0.08 × 10 = 0.8.",
+          "DEC-7.01/s3": "You multiplied your answer to (a) by 10: 0.08 × 10 = 0.8.",
+          "DEC-7.01/s4": "You multiplied your answer to (a) by 10: 0.08 × 10 = 0.8."
+        },
         "templateId": "DEC-7.01/t-exam-times-ten",
         "numbers": [
           "9.2870",
@@ -9777,6 +9816,12 @@
           "0.090"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.01/s1": "You multiplied your answer to (a) by 10: 0.009 × 10 = 0.09.",
+          "DEC-7.01/s2": "You multiplied your answer to (a) by 10: 0.009 × 10 = 0.09.",
+          "DEC-7.01/s3": "You multiplied your answer to (a) by 10: 0.009 × 10 = 0.09.",
+          "DEC-7.01/s4": "You multiplied your answer to (a) by 10: 0.009 × 10 = 0.09."
+        },
         "templateId": "DEC-7.01/t-exam-times-ten",
         "numbers": [
           "3.6092",
@@ -9884,6 +9929,12 @@
           "0.70"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.01/s1": "You multiplied your answer to (a) by 10: 0.07 × 10 = 0.7.",
+          "DEC-7.01/s2": "You multiplied your answer to (a) by 10: 0.07 × 10 = 0.7.",
+          "DEC-7.01/s3": "You multiplied your answer to (a) by 10: 0.07 × 10 = 0.7.",
+          "DEC-7.01/s4": "You multiplied your answer to (a) by 10: 0.07 × 10 = 0.7."
+        },
         "templateId": "DEC-7.01/t-exam-times-ten",
         "numbers": [
           "9.4740",
@@ -9991,6 +10042,12 @@
           "0.070"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.01/s1": "You multiplied your answer to (a) by 10: 0.007 × 10 = 0.07.",
+          "DEC-7.01/s2": "You multiplied your answer to (a) by 10: 0.007 × 10 = 0.07.",
+          "DEC-7.01/s3": "You multiplied your answer to (a) by 10: 0.007 × 10 = 0.07.",
+          "DEC-7.01/s4": "You multiplied your answer to (a) by 10: 0.007 × 10 = 0.07."
+        },
         "templateId": "DEC-7.01/t-exam-times-ten",
         "numbers": [
           "6.0976",
@@ -10162,6 +10219,12 @@
           "0.240"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.01/s1": "You took the smaller value from the bigger one: 0.3 − 0.06 = 0.24.",
+          "DEC-7.01/s2": "You took the smaller value from the bigger one: 0.3 − 0.06 = 0.24.",
+          "DEC-7.01/s3": "You took the smaller value from the bigger one: 0.3 − 0.06 = 0.24.",
+          "DEC-7.01/s4": "You took the smaller value from the bigger one: 0.3 − 0.06 = 0.24."
+        },
         "templateId": "DEC-7.01/t-exam-two-digits",
         "numbers": [
           "8.3685",
@@ -10183,14 +10246,6 @@
             "failingStep": "DEC-7.01/s2",
             "reveals": [
               "DEC-7.01"
-            ]
-          },
-          {
-            "value": "0.36",
-            "mistakeId": "DEC-7.01/m4",
-            "failingStep": "DEC-7.01/s1",
-            "reveals": [
-              "ROOT-decimals-to-hundredths"
             ]
           }
         ]
@@ -10275,6 +10330,12 @@
           "0.50"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.01/s1": "You multiplied your answer to (a) by 10: 0.05 × 10 = 0.5.",
+          "DEC-7.01/s2": "You multiplied your answer to (a) by 10: 0.05 × 10 = 0.5.",
+          "DEC-7.01/s3": "You multiplied your answer to (a) by 10: 0.05 × 10 = 0.5.",
+          "DEC-7.01/s4": "You multiplied your answer to (a) by 10: 0.05 × 10 = 0.5."
+        },
         "templateId": "DEC-7.01/t-exam-times-ten",
         "numbers": [
           "2.0540",

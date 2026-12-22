@@ -73,7 +73,7 @@
             "DEC-7.02/s1": "Without the point: 58 × 6 = 348.",
             "DEC-7.02/s2": "You counted 1 decimal place in 5.8.",
             "DEC-7.02/s3": "58 × 6 = 348. Then give it 1 decimal place: 34.8.",
-            "DEC-7.02/s4": "You rounded 5.8 to 6, and 6 × 6 is near 34.8."
+            "DEC-7.02/s4": "5.8 is between 5 and 6, so the answer is between 5 × 6 = 30 and 6 × 6 = 36."
           },
           "answer": {
             "value": {
@@ -156,7 +156,7 @@
             "DEC-7.02/s1": "Without the point: 42 × 6 = 252.",
             "DEC-7.02/s2": "You counted 1 decimal place in 4.2.",
             "DEC-7.02/s3": "42 × 6 = 252. Then give it 1 decimal place: 25.2.",
-            "DEC-7.02/s4": "You rounded 4.2 to 4, and 4 × 6 is near 25.2."
+            "DEC-7.02/s4": "4.2 is between 4 and 5, so the answer is between 4 × 6 = 24 and 5 × 6 = 30."
           },
           "answer": {
             "value": {
@@ -239,7 +239,7 @@
             "DEC-7.02/s1": "Without the point: 258 × 4 = 1032.",
             "DEC-7.02/s2": "You counted 2 decimal places in 2.58.",
             "DEC-7.02/s3": "258 × 4 = 1032. Then give it 2 decimal places: 10.32.",
-            "DEC-7.02/s4": "You rounded 2.58 to 3, and 3 × 4 is near 10.32."
+            "DEC-7.02/s4": "2.58 is between 2 and 3, so the answer is between 2 × 4 = 8 and 3 × 4 = 12."
           },
           "answer": {
             "value": {
@@ -323,7 +323,7 @@
             "DEC-7.02/s1": "Without the point: 167 × 4 = 668.",
             "DEC-7.02/s2": "You counted 2 decimal places in 1.67.",
             "DEC-7.02/s3": "167 × 4 = 668. Then give it 2 decimal places: 6.68.",
-            "DEC-7.02/s4": "You rounded 1.67 to 2, and 2 × 4 is near 6.68."
+            "DEC-7.02/s4": "1.67 is between 1 and 2, so the answer is between 1 × 4 = 4 and 2 × 4 = 8."
           },
           "unit": {
             "want": "litres",
@@ -415,7 +415,7 @@
             "DEC-7.02/s1": "Without the point: 571 × 5 = 2855.",
             "DEC-7.02/s2": "You counted 2 decimal places in 5.71.",
             "DEC-7.02/s3": "571 × 5 = 2855. Then give it 2 decimal places: 28.55.",
-            "DEC-7.02/s4": "You rounded 5.71 to 6, and 6 × 5 is near 28.55."
+            "DEC-7.02/s4": "5.71 is between 5 and 6, so the answer is between 5 × 5 = 25 and 6 × 5 = 30."
           },
           "answer": {
             "value": {
@@ -498,7 +498,7 @@
             "DEC-7.02/s1": "Without the point: 3928 × 4 = 15712.",
             "DEC-7.02/s2": "You counted 3 decimal places in 3.928.",
             "DEC-7.02/s3": "3928 × 4 = 15712. Then give it 3 decimal places: 15.712.",
-            "DEC-7.02/s4": "You rounded 3.928 to 4, and 4 × 4 is near 15.712."
+            "DEC-7.02/s4": "3.928 is between 3 and 4, so the answer is between 3 × 4 = 12 and 4 × 4 = 16."
           },
           "answer": {
             "value": {
@@ -581,7 +581,7 @@
             "DEC-7.02/s1": "Without the point: 45 × 6 = 270.",
             "DEC-7.02/s2": "You counted 1 decimal place in 4.5.",
             "DEC-7.02/s3": "45 × 6 = 270. Then give it 1 decimal place: 27.",
-            "DEC-7.02/s4": "You rounded 4.5 to 5, and 5 × 6 is near 27."
+            "DEC-7.02/s4": "4.5 is between 4 and 5, so the answer is between 4 × 6 = 24 and 5 × 6 = 30."
           },
           "unit": {
             "want": "litres",
@@ -673,7 +673,7 @@
             "DEC-7.02/s1": "Without the point: 378 × 5 = 1890.",
             "DEC-7.02/s2": "You counted 2 decimal places in 3.78.",
             "DEC-7.02/s3": "378 × 5 = 1890. Then give it 2 decimal places: 18.9.",
-            "DEC-7.02/s4": "You rounded 3.78 to 4, and 4 × 5 is near 18.9."
+            "DEC-7.02/s4": "3.78 is between 3 and 4, so the answer is between 3 × 5 = 15 and 4 × 5 = 20."
           },
           "unit": {
             "want": "kg",
@@ -765,7 +765,7 @@
             "DEC-7.02/s1": "Without the point: 793 × 5 = 3965.",
             "DEC-7.02/s2": "You counted 2 decimal places in 7.93.",
             "DEC-7.02/s3": "793 × 5 = 3965. Then give it 2 decimal places: 39.65.",
-            "DEC-7.02/s4": "You rounded 7.93 to 8, and 8 × 5 is near 39.65."
+            "DEC-7.02/s4": "7.93 is between 7 and 8, so the answer is between 7 × 5 = 35 and 8 × 5 = 40."
           },
           "unit": {
             "want": "km",
@@ -859,7 +859,7 @@
             "DEC-7.02/s1": "Without the point: 223 × 7 = 1561.",
             "DEC-7.02/s2": "You counted 2 decimal places in 2.23.",
             "DEC-7.02/s3": "223 × 7 = 1561. Then give it 2 decimal places: 15.61.",
-            "DEC-7.02/s4": "You rounded 2.23 to 2, and 2 × 7 is near 15.61."
+            "DEC-7.02/s4": "2.23 is between 2 and 3, so the answer is between 2 × 7 = 14 and 3 × 7 = 21."
           },
           "unit": {
             "want": "m",
@@ -999,7 +999,7 @@
         },
         {
           "label": "(c)",
-          "prompt": "Hence, find the total length of twice as many ribbons.",
+          "prompt": "Hence, find the total length of twice as many ribbons as in (a).",
           "marks": 2,
           "unit": {
             "want": "m",
@@ -1093,7 +1093,7 @@
             "DEC-7.02/s1": "Without the point: 385 × 5 = 1925.",
             "DEC-7.02/s2": "You counted 2 decimal places in 3.85.",
             "DEC-7.02/s3": "385 × 5 = 1925. Then give it 2 decimal places: 19.25.",
-            "DEC-7.02/s4": "You rounded 3.85 to 4, and 4 × 5 is near 19.25."
+            "DEC-7.02/s4": "3.85 is between 3 and 4, so the answer is between 3 × 5 = 15 and 4 × 5 = 20."
           },
           "answer": {
             "value": {
@@ -1239,7 +1239,7 @@
             "DEC-7.02/s1": "Without the point: 98 × 7 = 686.",
             "DEC-7.02/s2": "You counted 1 decimal place in 9.8.",
             "DEC-7.02/s3": "98 × 7 = 686. Then give it 1 decimal place: 68.6.",
-            "DEC-7.02/s4": "You rounded 9.8 to 10, and 10 × 7 is near 68.6."
+            "DEC-7.02/s4": "9.8 is between 9 and 10, so the answer is between 9 × 7 = 63 and 10 × 7 = 70."
           },
           "answer": {
             "value": {
@@ -1385,7 +1385,7 @@
             "DEC-7.02/s1": "Without the point: 548 × 9 = 4932.",
             "DEC-7.02/s2": "You counted 2 decimal places in 5.48.",
             "DEC-7.02/s3": "548 × 9 = 4932. Then give it 2 decimal places: 49.32.",
-            "DEC-7.02/s4": "You rounded 5.48 to 5, and 5 × 9 is near 49.32."
+            "DEC-7.02/s4": "5.48 is between 5 and 6, so the answer is between 5 × 9 = 45 and 6 × 9 = 54."
           },
           "unit": {
             "want": "litres",

@@ -109,7 +109,7 @@
     {
       "instruction": "Check. The gap stays the same.",
       "check": {
-        "question": "What is the gap between neighbours?",
+        "question": "In 5, 9, 13, 17, ... what is the gap between neighbours?",
         "choices": [
           {
             "t": "4",
@@ -130,7 +130,7 @@
     {
       "instruction": "Find the rule.",
       "check": {
-        "question": "What is the rule of this sequence?",
+        "question": "What is the rule of 5, 9, 13, 17, ...?",
         "choices": [
           {
             "t": "Add 4",
@@ -193,7 +193,7 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "Grace wrote 17 + 5 = 22. What is wrong?",
+        "question": "For 5, 9, 13, 17, Grace wrote 17 + 5 = 22. What is wrong?",
         "choices": [
           {
             "t": "The gap is 4, not 5",
@@ -275,6 +275,13 @@
     },
     {
       "instruction": "Jump to the 10th term. Press the buttons.",
+      "big": [
+        [
+          {
+            "t": "100, 94, 88, 82, ..."
+          }
+        ]
+      ],
       "reveal": [
         {
           "button": "9 steps of 6",
@@ -533,31 +540,31 @@
   "mistakes": [
     {
       "id": "WHL-7.05/m1",
-      "did": "kept adding the first term, 4",
+      "did": "used the first term instead of the gap",
       "stepId": "WHL-7.05/s1",
       "prereqNodeId": "ROOT-number-patterns",
-      "feedback": "Adding the first term again is a guess. Work out the gap between neighbours and check it is the same each time."
+      "feedback": "The first term is not the gap. Work out the gap between neighbours and check it is the same each time."
     },
     {
       "id": "WHL-7.05/m2",
-      "did": "guessed doubling without testing it",
+      "did": "used a rule without testing it, such as doubling",
       "stepId": "WHL-7.05/s2",
       "prereqNodeId": null,
       "feedback": "Test your rule on the first pair of terms. Does it turn the first term into the second?"
     },
     {
       "id": "WHL-7.05/m3",
-      "did": "let the gap grow each time (8, then 9)",
+      "did": "let the gap grow each time",
       "stepId": "WHL-7.05/s3",
       "prereqNodeId": "ROOT-number-patterns",
       "feedback": "Look at the gaps so far. If they are all the same, why would the next one change?"
     },
     {
       "id": "WHL-7.05/m4",
-      "did": "jumped a whole gap twice, skipping a term",
+      "did": "counted one step too many or too few",
       "stepId": "WHL-7.05/s4",
       "prereqNodeId": null,
-      "feedback": "The next term is one step after the last term shown. How many steps did you take?"
+      "feedback": "Count your steps again. Each term is one step after the one before. Did you take one too many or too few?"
     }
   ],
   "nudges": [],

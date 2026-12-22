@@ -20,7 +20,7 @@
       "reveals": [
         "DEC-7.01"
       ],
-      "feedback": "A decimal that stops is over 100 (or over 10). This one goes on for ever, so it is bigger than that. Multiply by 100 and subtract."
+      "feedback": "This decimal goes on for ever, so it is bigger than one that stops. Give it a letter name, multiply, then subtract."
     },
     {
       "id": "DEC-8.03/m2",
@@ -29,7 +29,7 @@
       "reveals": [
         "DEC-8.03"
       ],
-      "feedback": "Count the digits in the block. One digit gives 10 − 1 = 9, two digits give 100 − 1 = 99, not 9."
+      "feedback": "Count the digits that repeat. The number of nines must match."
     },
     {
       "id": "DEC-8.03/m3",
@@ -38,7 +38,7 @@
       "reveals": [
         "DEC-8.03"
       ],
-      "feedback": "How many x are left after the subtraction? 100x − x = 99x, whatever the digits in the block."
+      "feedback": "You used too many nines. Use one nine for each digit that repeats."
     },
     {
       "id": "DEC-8.03/m4",
@@ -56,7 +56,7 @@
       "reveals": [
         "LINEQ-7.02"
       ],
-      "feedback": "That fraction is bigger than 1, but a proper recurring decimal is less than 1. Solve the line properly: x = the number left over ÷ the nines."
+      "feedback": "You turned the fraction upside down. The number left after you subtract goes on the top."
     },
     {
       "id": "DEC-8.03/m6",
@@ -1369,7 +1369,7 @@
       "params": {
         "block": "27"
       },
-      "stem": "Imagine Baraka runs the same stretch of track again and again, so the fraction of a lap he has run grows 0.27, 0.2727, ...",
+      "stem": "Imagine a timer app shows 0.272727... of a lap.",
       "parts": [
         {
           "label": null,
@@ -1437,7 +1437,7 @@
         },
         {
           "label": null,
-          "prompt": "(b) On the next lap Baraka has covered 0.2 of a lap and then the 7 repeats from there, giving 0.2(7). Write 0.2(7) as a fraction in its simplest form.",
+          "prompt": "(b) Later the app shows 0.2(7) of a lap. Only the 7 repeats. Write 0.2(7) as a fraction in its simplest form.",
           "marks": 2,
           "why": {
             "DEC-8.03/s1": "You called 0.2(7) x and counted 1 digit in the repeat.",

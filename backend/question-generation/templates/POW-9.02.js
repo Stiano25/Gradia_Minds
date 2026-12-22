@@ -44,7 +44,7 @@ const rootWhy = (idx, withForm = true) => {
 // a part that only asks for the index form
 const formWhy = (idx) => ({
   [`${N}/s1`]: `You wrote ${value(idx)} in index form: ${showPrimes(idx)}.`,
-  [`${N}/s2`]: `You stopped at the index form: the indices of ${value(idx)} are not divided by 3 yet.`,
+  [`${N}/s2`]: `The question asks for index form, so stop at ${showPrimes(idx)}.`,
 });
 // a part that also takes the cube root of r^3 and multiplies by it
 const timesRoot = (a, r) => ({
@@ -84,17 +84,17 @@ export default {
   nodeId: N,
   steps: [`${N}/s1`, `${N}/s2`, `${N}/s3`],
   mistakes: {
-    [M(1)]: { id: M(1), did: 'divided the number by 3', step: `${N}/s2`, reveals: ['POW-9.01'], feedback: '∛1728 is the number that, multiplied by itself three times, makes 1728. Is 576 × 576 × 576 close?' },
-    [M(2)]: { id: M(2), did: 'kept each prime once and ignored the indices (2 × 3)', step: `${N}/s2`, reveals: ['WHL-7.13'], feedback: '2⁶ has six 2s, so more than one 2 goes in each group. Divide the index by 3.' },
-    [M(3)]: { id: M(3), did: 'halved the indices, as for a square root (2³ × 3)', step: `${N}/s2`, reveals: ['POW-9.01'], feedback: 'For a cube root the indices are divided by 3, not 2. Try 24 × 24 × 24.' },
-    [M(4)]: { id: M(4), did: 'worked out 2² and dropped the 3', step: `${N}/s3`, reveals: [N], feedback: '3³ also gives a group: one 3. Multiply every prime you kept.' },
-    [M(5)]: { id: M(5), did: 'squared the 2 and the 3 instead of dividing the indices (2² × 3²)', step: `${N}/s2`, reveals: ['POW-9.01'], feedback: 'Divide each index by 3. 3³ becomes 3¹, not 3².' },
-    [M(6)]: { id: M(6), did: 'forgot that 1 litre is 1000 cm³, so the edge is in the wrong unit', step: `${N}/s3`, reveals: ['ROOT-measure-length-in-cm-and-m'], feedback: 'Change the litres into cm³ first (× 1000). Then take the cube root.' },
-    [M(7)]: { id: M(7), did: 'changed litres to cm³ but stopped before the cube root', step: `${N}/s2`, reveals: [N], feedback: 'The edge is the cube root of the volume. Take the cube root of the cm³.' },
-    [M(8)]: { id: M(8), did: 'multiplied the root by the extra factor itself instead of its cube root', step: `${N}/s3`, reveals: [N], feedback: 'The extra factor also needs its own cube root. For 1000 that is 10, not 1000.' },
+    [M(1)]: { id: M(1), did: 'divided the number by three', step: `${N}/s2`, reveals: ['POW-9.01'], feedback: 'A cube root is not dividing by three. Find the number that, used three times in a multiplication, makes this number.' },
+    [M(2)]: { id: M(2), did: 'kept each prime once and ignored the indices', step: `${N}/s2`, reveals: ['WHL-7.13'], feedback: 'Count the copies of each prime. For a cube root, take one from every group of three.' },
+    [M(3)]: { id: M(3), did: 'halved the indices, as for a square root', step: `${N}/s2`, reveals: ['POW-9.01'], feedback: 'For a cube root, divide each index by three, not by two.' },
+    [M(4)]: { id: M(4), did: 'left out the last prime', step: `${N}/s3`, reveals: [N], feedback: 'Every prime gives part of the root. Multiply all the primes you kept.' },
+    [M(5)]: { id: M(5), did: 'gave each prime the index two', step: `${N}/s2`, reveals: ['POW-9.01'], feedback: 'Check the indices. Count the copies of each prime. For a cube root, divide each count by three.' },
+    [M(6)]: { id: M(6), did: 'did not change the litres into cubic centimetres, so the edge is in the wrong unit', step: `${N}/s3`, reveals: ['ROOT-measure-length-in-cm-and-m'], feedback: 'Change the litres into cubic centimetres first. Then take the cube root.' },
+    [M(7)]: { id: M(7), did: 'changed the litres into cubic centimetres but stopped before the cube root', step: `${N}/s2`, reveals: [N], feedback: 'The edge is the cube root of the volume. Take the cube root of the volume.' },
+    [M(8)]: { id: M(8), did: 'multiplied the root by the extra factor itself instead of its cube root', step: `${N}/s3`, reveals: [N], feedback: 'The extra factor also needs its own cube root. Take that cube root first, then multiply.' },
     [M(9)]: { id: M(9), did: 'added the cube root of the extra factor instead of multiplying', step: `${N}/s3`, reveals: [ROOT_FACTS], feedback: 'The root of a product is the product of the roots. Multiply, do not add.' },
-    [M(10)]: { id: M(10), did: 'added the extra length to the volume instead of to the edge', step: `${N}/s3`, reveals: ['POW-9.01'], feedback: 'The edge grows by 1 m. Add 1 to the edge first, then cube it.' },
-    [M(11)]: { id: M(11), did: 'multiplied the new edge by 3 instead of cubing it', step: `${N}/s3`, reveals: ['POW-9.01'], feedback: 'Volume of a cube is edge × edge × edge, not edge × 3.' },
+    [M(10)]: { id: M(10), did: 'added the extra length to the volume instead of to the edge', step: `${N}/s3`, reveals: ['POW-9.01'], feedback: 'The edge gets longer, not the volume. Add the extra length to the edge first, then cube it.' },
+    [M(11)]: { id: M(11), did: 'multiplied the new edge by three instead of cubing it', step: `${N}/s3`, reveals: ['POW-9.01'], feedback: 'The volume of a cube is edge × edge × edge, not three times the edge.' },
     [M(12)]: { id: M(12), did: 'squared the new edge instead of cubing it', step: `${N}/s3`, reveals: ['POW-9.01'], feedback: 'Squaring gives the floor only. A cube needs one more factor of the edge.' },
   },
   templates: [

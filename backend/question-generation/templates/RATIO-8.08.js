@@ -133,14 +133,14 @@ export default {
       did: 'took the difference between the two numbers instead of scaling',
       step: S(3),
       reveals: ['RATIO-8.04'],
-      feedback: 'A few more units do not cost a few more shillings. Work out the value of one unit first, then multiply.',
+      feedback: 'Do not just add or take away the difference. Find the value of one unit first, then scale it.',
     },
     [M(4)]: {
       id: M(4),
       did: 'multiplied the whole known amount instead of finding one unit first',
       step: S(2),
       reveals: [N],
-      feedback: 'The known amount already pays for several units. Find the value of one unit before you multiply.',
+      feedback: 'The known amount is for several units. Find the value of one unit first.',
     },
   },
   templates: [

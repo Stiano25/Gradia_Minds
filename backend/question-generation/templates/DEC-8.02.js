@@ -181,17 +181,17 @@ export default {
     },
     [M(4)]: {
       id: M(4),
-      did: 'put the bracket round a digit that does not repeat',
+      did: 'put the bracket round the wrong digits',
       step: S(2),
       reveals: [N],
-      feedback: 'That digit appears once and is gone. Find the remainder that comes back, and bracket the digits after it.',
+      feedback: 'Find the remainder that comes back. Bracket the whole block of digits that repeats, and nothing else.',
     },
     [M(5)]: {
       id: M(5),
       did: 'divided the bottom by the top',
       step: S(1),
       reveals: ['DEC-8.01'],
-      feedback: 'A proper fraction is less than 1. Divide the top by the bottom, not the bottom by the top.',
+      feedback: 'Divide the top by the bottom, not the bottom by the top.',
     },
     [M(6)]: {
       id: M(6),
@@ -226,7 +226,7 @@ export default {
       sample(rng) { const s = sampleFrac(rng, { qs: [3, 6, 9] }); return { p: s.p, q: s.q }; },
       build(p) {
         return {
-          stem: `Imagine ${p.p} chapatis are shared equally among ${p.q} friends, so each friend gets ${frac(p.p, p.q)} of a chapati.`,
+          stem: `Imagine ${p.p} ${p.p === 1 ? 'chapati is' : 'chapatis are'} shared equally among ${p.q} friends, so each friend gets ${frac(p.p, p.q)} of a chapati.`,
           context: 'chapatis',
           parts: [recurPart(p.p, p.q, 'Write the share one friend gets as a recurring decimal.', { why: S(3), rot: 0 })],
         };
@@ -267,7 +267,7 @@ export default {
           context: 'laps',
           parts: [
             recurPart(1, p.q, `(a) Write the fraction of a lap ${p.who} covers in one minute as a recurring decimal.`, { why: S(2) }),
-            recurPart(k, p.q, `(b) Write the fraction of a lap ${p.who} covers in ${k} minutes as a recurring decimal.`, { why: S(2), rot: 1 }),
+            recurPart(k, p.q, `(b) How many laps does ${p.who} cover in ${k} minutes? Write it as a recurring decimal.`, { why: S(2), rot: 1 }),
           ],
         };
       },

@@ -28,7 +28,7 @@
       "reveals": [
         "RATIO-8.07"
       ],
-      "feedback": "That is the whole new amount as a percentage of the old one. The percentage change is only the extra part, so take away the 100% you already had."
+      "feedback": "That is the whole new amount as a percentage of the old one. The percentage change is only how far this is from one hundred per cent."
     },
     {
       "id": "RATIO-8.07/m3",
@@ -37,7 +37,7 @@
       "reveals": [
         "RATIO-R.01"
       ],
-      "feedback": "A percentage is out of 100. Write that fraction with 100 underneath."
+      "feedback": "A percentage is out of a hundred. Multiply your fraction by one hundred."
     },
     {
       "id": "RATIO-8.07/m4",
@@ -46,7 +46,7 @@
       "reveals": [
         "RATIO-R.01"
       ],
-      "feedback": "That is the size of the change, not a percentage. Compare the change with the original first, then multiply by 100."
+      "feedback": "That is the size of the change, not a percentage. Compare the change with the original first, then multiply by one hundred."
     },
     {
       "id": "RATIO-8.07/m5",
@@ -1052,7 +1052,7 @@
         },
         {
           "label": "(c)",
-          "prompt": "Find the overall percentage change from KSh 3,100 to KSh 2,976. Type the number only, without the % sign.",
+          "prompt": "Find the overall percentage decrease from KSh 3,100 to KSh 2,976. Type the number only, without the % sign.",
           "marks": 2,
           "why": {
             "RATIO-8.07/s1": "You found the change: 3100 − 2976 = 124.",
@@ -1561,7 +1561,7 @@
         "sold": 3240,
         "sold2": 2295
       },
-      "stem": "Imagine a trader buys a radio for KSh 2,700. He sells it for KSh 3,240. Later he sells an identical radio for KSh 2,295.",
+      "stem": "Imagine a trader buys a radio for KSh 2,700. He sells it for KSh 3,240. He buys an identical radio at the same price and sells it for KSh 2,295.",
       "parts": [
         {
           "label": "(a)",

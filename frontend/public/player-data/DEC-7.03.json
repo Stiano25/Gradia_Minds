@@ -224,7 +224,7 @@
     {
       "instruction": "Quick check.",
       "check": {
-        "question": "How many decimal places will the answer have?",
+        "question": "How many decimal places will 0.4 × 0.3 have?",
         "choices": [
           {
             "t": "2",
@@ -244,6 +244,13 @@
     },
     {
       "instruction": "Here is the rule. Press the buttons.",
+      "big": [
+        [
+          {
+            "t": "0.4 × 0.3"
+          }
+        ]
+      ],
       "rule": {
         "text": "Ignore the points and multiply.\nCount the places in both numbers.\nPut in that many places.",
         "say": "Multiply as whole numbers, then count the places."
@@ -431,7 +438,7 @@
           "tilt": -3
         },
         {
-          "text": "count the places in both: 1 + 1 = 2",
+          "text": "count the places in both and add them",
           "targets": [
             "r1",
             "r2"
@@ -441,7 +448,7 @@
           "tilt": 2
         },
         {
-          "text": "the answer is smaller than either number",
+          "text": "both under 1: answer smaller than either",
           "targets": [
             "r2"
           ],

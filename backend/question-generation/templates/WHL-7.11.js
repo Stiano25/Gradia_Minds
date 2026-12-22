@@ -178,12 +178,12 @@ export default {
     { id: S(4), text: 'Divisible by 6 only if both tests pass. State the verdict.', stepDown: `stay (${N})` },
   ],
   mistakes: {
-    [M(1)]: { id: M(1), did: 'used only the digit sum test and skipped the even check', step: S(1), reveals: [N, 'WHL-7.08'], feedback: 'A digit sum in the 3 table is only half of the test. 747 ends in 7, and 6 is in the 2 times table, so the number must be even as well.' },
-    [M(2)]: { id: M(2), did: 'picked the biggest even digit and never added the digits', step: S(3), reveals: [N, 'WHL-7.09'], feedback: 'Even is only the first gate. Add the digits and check the 3 times table as well: 748 gives 7 + 4 + 8 = 19, and 19 is not in the 3 times table.' },
-    [M(3)]: { id: M(3), did: 'thought the last digit must be 6', step: S(4), reveals: [N], feedback: 'The 6 times table ends in 6, 2, 8, 4, 0. The last digit tells you about 2 only, so test for 2 and for 3.' },
-    [M(4)]: { id: M(4), did: 'found the digit for the test for 3 and forgot the even check', step: S(1), reveals: [N, 'WHL-7.08'], feedback: '741 is odd, and an odd number is never in the 6 times table. The 3 test on its own leaves a remainder by 3, which is not the remainder by 6.' },
-    [M(5)]: { id: M(5), did: 'took 0 as even and "divisible by everything" without adding the digits', step: S(2), reveals: [N, 'ROOT-add-several-digits'], feedback: '0 is even, but the digits still have to add to a multiple of 3: 740 gives 7 + 4 + 0 = 11, and 11 is not in the 3 times table.' },
-    [M(6)]: { id: M(6), did: 'counted the leftover as one more (or one less) than it really is', step: S(4), reveals: [N], feedback: 'Count the full sixes first, then the leftover: 1,816 = 6 × 302 + 4, so 302 full sixes leave 4. The leftover is never rounded up or down.' },
+    [M(1)]: { id: M(1), did: 'used only the digit sum test and skipped the even check', step: S(1), reveals: [N, 'WHL-7.08'], feedback: 'A digit sum in the three times table is only half of the test. The number must be even too.' },
+    [M(2)]: { id: M(2), did: 'checked for an even digit only and did not add the digits', step: S(3), reveals: [N, 'WHL-7.09'], feedback: 'Even is only the first check. Add all the digits and check the three times table too.' },
+    [M(3)]: { id: M(3), did: 'thought the number must end in six', step: S(4), reveals: [N], feedback: 'The last digit does not have to be six. Test for even, and test the digit sum.' },
+    [M(4)]: { id: M(4), did: 'used only the test for three', step: S(1), reveals: [N, 'WHL-7.08'], feedback: 'The test for three alone is not enough. A number in the six times table must also be even.' },
+    [M(5)]: { id: M(5), did: 'answered zero without checking both tests', step: S(2), reveals: [N, 'ROOT-add-several-digits'], feedback: 'Zero is not a safe answer. Add all the digits and test for three as well as for even.' },
+    [M(6)]: { id: M(6), did: 'counted the leftover as one more (or one less) than it really is', step: S(4), reveals: [N], feedback: 'Count the full sixes first, then count what is left over. The leftover is never rounded up or down.' },
   },
   templates: [
     // ---------------- easy (4) ----------------

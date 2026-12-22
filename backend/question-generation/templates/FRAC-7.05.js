@@ -61,21 +61,21 @@ export default {
       did: 'multiplied the tops but kept one bottom',
       step: S(2),
       reveals: [N],
-      feedback: 'Quarters and fifths together make smaller pieces, not quarters. What do you do with both bottoms?',
+      feedback: 'Both bottoms count, because the pieces get smaller. What do you do with both bottoms?',
     },
     [M(3)]: {
       id: M(3),
       did: 'multiplied the tops but added the bottoms',
       step: S(2),
       reveals: [N],
-      feedback: 'Picture the grid: 4 columns and 5 rows make how many small boxes? Adding the bottoms gives the wrong count.',
+      feedback: 'Picture a grid of columns and rows. You multiply to count the small boxes. Multiply the bottoms, do not add them.',
     },
     [M(4)]: {
       id: M(4),
       did: 'flipped the second fraction and multiplied, as if dividing',
       step: S(1),
       reveals: ['FRAC-7.05'],
-      feedback: 'Flipping is for dividing. The sign here is times, so the second fraction stays as it is.',
+      feedback: 'Flipping is for dividing. This question needs multiplying, so do not flip the second fraction.',
     },
   },
   templates: [
@@ -128,8 +128,8 @@ export default {
         return {
           wording: 'What fraction of the class',
           context: `class-${a.n}${a.d}-${b.n}${b.d}`,
-          stem: `Imagine ${show(a)} of a class walks to school and ${show(b)} of those walkers are in Form 1.`,
-          parts: [mulFF(a, b, 'What fraction of the whole class are Form 1 learners who walk? Type the answer.')],
+          stem: `Imagine ${show(a)} of a class walks to school and ${show(b)} of those walkers are girls.`,
+          parts: [mulFF(a, b, 'What fraction of the whole class are girls who walk? Type the answer.')],
         };
       },
     },
@@ -275,7 +275,7 @@ export default {
             {
               label: '(b)',
               marks: 2,
-              ...mulFF(asOp(cut), c, `Then ${show(c)} of the harvested maize is sold. What fraction of the whole farm is sold?`),
+              ...mulFF(asOp(cut), c, `Then ${show(c)} of the harvested maize is sold. The maize that is sold grew on what fraction of the whole farm?`),
             },
           ],
         };
@@ -347,7 +347,7 @@ export default {
             {
               label: '(b)',
               marks: 2,
-              ...mulFF(asOp(maize), c, `${show(c)} of the maize is sold at the market. What fraction of the whole plot is sold?`),
+              ...mulFF(asOp(maize), c, `${show(c)} of the maize is sold at the market. The maize that is sold grew on what fraction of the whole plot?`),
             },
           ],
         };

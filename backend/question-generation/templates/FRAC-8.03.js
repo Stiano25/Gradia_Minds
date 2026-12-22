@@ -140,8 +140,8 @@ function exprPart(nd, prompt, extra = {}) {
       : `There was no add or subtract left outside the brackets.`,
     [S(5)]:
       ans.d === 1
-        ? `Your answer came out as the whole number ${pair(ans)}, in simplest form with the units put back.`
-        : `In simplest form the answer is ${mixedTxt(ans)}, with the units put back.`,
+        ? `Your answer came out as the whole number ${pair(ans)}, in simplest form.`
+        : `In simplest form the answer is ${mixedTxt(ans)}.`,
   };
   const cands = [
     { value: evFlat(nd), mistake: M(1) },
@@ -292,11 +292,16 @@ export default {
       band: 'standard',
       kind: 'plain',
       wording: 'Calculate',
-      sample: (rng) => ({
-        a: frac(rng, [2, 3], 1),
-        b: frac(rng, [3, 4], rng.int(2, 3)),
-        c: proper(rng, [3, 4]),
-      }),
+      sample: (rng) => {
+        for (let i = 0; i < 100; i++) {
+          const a = frac(rng, [2, 3], 1);
+          const b = frac(rng, [3, 4], rng.int(2, 3));
+          const c = proper(rng, [3, 4]);
+          // a whole number answer cannot be given as a mixed number
+          if (ev(op('×', leaf(a), br(op('-', leaf(b), leaf(c))))).d !== 1) return { a, b, c };
+        }
+        return { a: { w: 1, n: 1, d: 2 }, b: { w: 2, n: 1, d: 4 }, c: { w: 0, n: 1, d: 3 } };
+      },
       build({ a, b, c }) {
         const nd = br(op('×', leaf(a), br(op('-', leaf(b), leaf(c)))));
         return {
@@ -392,12 +397,19 @@ export default {
       band: 'exam',
       kind: 'word',
       wording: 'Ribbon for gifts',
-      sample: (rng) => ({
-        total: frac(rng, [2], rng.int(4, 6)),
-        u1: frac(rng, [4], 1),
-        u2: frac(rng, [4, 8], rng.int(0, 1) === 0 ? 1 : 1),
-        piece: unit(rng.pick([2, 4])),
-      }),
+      sample: (rng) => {
+        // pieces are counted in wholes, so the rest must cut up exactly
+        for (let i = 0; i < 200; i++) {
+          const x = {
+            total: frac(rng, [2], rng.int(4, 6)),
+            u1: frac(rng, [4], 1),
+            u2: frac(rng, [4, 8], rng.int(0, 1) === 0 ? 1 : 1),
+            piece: unit(rng.pick([2, 4])),
+          };
+          if (ev(br(op('÷', restTree(x.total, x.u1, x.u2), leaf(x.piece)))).d === 1) return x;
+        }
+        return { total: { w: 5, n: 1, d: 2 }, u1: { w: 1, n: 1, d: 4 }, u2: { w: 1, n: 3, d: 4 }, piece: unit(2) };
+      },
       build({ total, u1, u2, piece }) {
         const rest = restTree(total, u1, u2);
         return {

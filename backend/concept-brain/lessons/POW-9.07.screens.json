@@ -115,7 +115,7 @@
         {"t":"0^5","ok":true,"why":"Yes. 0 × 0 × 0 × 0 × 0 = 0, not 1."},
         {"t":"9^0","why":"9^0 = 1."},
         {"t":"(2x)^0","why":"The bracket is one thing: 1."}
-      ],"say":"The base cannot be 0: 0^5 = 0."}
+      ],"say":"The power is 5, not 0. So 0^5 = 0."}
     },
     {
       "instruction": "Spot the mistake.",

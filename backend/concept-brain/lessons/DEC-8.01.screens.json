@@ -80,12 +80,12 @@
     },
     {
       "instruction": "Spot the mistake.",
-      "check": {"question":"Ama wrote 3/8 = 0.38. What did she do?","choices": [
+      "check": {"question":"Ama wrote 3/8 = 3.8. What did she do?","choices": [
         {"t":"put top and bottom beside a point","ok":true,"why":"Yes. She wrote 3 and 8 with a point between."},
-        {"t":"divided bottom by top","why":"That gives 2.67, not 0.38."},
-        {"t":"rounded early","why":"Rounding 0.375 gives 0.38, but she wrote 0.38 as exact."}
+        {"t":"divided bottom by top","why":"That gives 2.67, not 3.8."},
+        {"t":"rounded early","why":"Rounding 0.375 gives 0.38, not 3.8."}
       ]},
-      "mistake": {"wrong":"3/8 = 0.38","note":"3/8 is less than half. Do 3 ÷ 8 = 0.375."}
+      "mistake": {"wrong":"3/8 = 3.8","note":"3/8 is less than 1. Do 3 ÷ 8 = 0.375."}
     },
     {
       "instruction": "Spot the mistake.",

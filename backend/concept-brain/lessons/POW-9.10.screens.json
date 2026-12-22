@@ -61,7 +61,7 @@
       "big": [[{"t":"log "},{"t":"100 000","id":"n"}]],
       "check": {"choices": [
         {"t":"5","ok":true,"why":"Yes. 100 000 = 10^5."},
-        {"t":"4","why":"Four zeros? 10^4 = 10 000, not 100 000."},
+        {"t":"4","why":"10^4 = 10 000 has only four zeros. 100 000 has five."},
         {"t":"6","why":"10^6 = 1 000 000 is too big."},
         {"t":"100 000","why":"The log is the index, not the number."}
       ]}

@@ -158,31 +158,31 @@ export default {
   mistakes: {
     [M(1)]: {
       id: M(1),
-      did: 'compared the tops and the bottoms (3 is more than 2, 5 is more than 3) without a common bottom',
+      did: 'used the tops and bottoms as written, without making the pieces the same size',
       step: S(1),
       reveals: ['ROOT-equivalent-fractions'],
-      feedback: 'Fifths and thirds are different-sized pieces. Cut both into the same size first. What do 3 and 5 both go into?',
+      feedback: 'Do not use the tops and bottoms as they are written. Make the pieces the same size first, with the same bottom.',
     },
     [M(2)]: {
       id: M(2),
-      did: 'rewrote both correctly but picked the smaller top',
+      did: 'picked the wrong fraction, or put the fractions in the wrong order',
       step: S(3),
       reveals: [N],
-      feedback: '10/15 and 9/15: which has more pieces of the same size?',
+      feedback: 'Check what the question asks for. With the same bottom, a bigger top means a bigger fraction.',
     },
     [M(3)]: {
       id: M(3),
-      did: 'worked out how much bigger instead of which is bigger',
+      did: 'mixed up which is bigger with how much bigger',
       step: S(4),
       reveals: [N],
-      feedback: '1/15 is the gap between them. The question asks for the bigger fraction itself.',
+      feedback: 'Read the question again. Which is bigger asks for an amount in the question. How much more asks for the difference.',
     },
     [M(4)]: {
       id: M(4),
-      did: 'cross-multiplied (2 × 5) and typed the product',
+      did: 'typed a whole number from the working instead of a fraction',
       step: S(4),
       reveals: [N],
-      feedback: '10 is a whole number. Which fraction does the 10 belong to? Type that fraction.',
+      feedback: 'That whole number is only a step in the working. Finish it and write a fraction.',
     },
   },
   templates: [
@@ -266,7 +266,9 @@ export default {
       wording: 'Which is bigger',
       sample: (rng) => {
         const ds = [3, 4, 5, 6, 7, 8, 10];
-        const a = proper(rng, ds), b = proper(rng, ds);
+        const a = proper(rng, ds);
+        let b = proper(rng, ds);
+        while (top(a) * b.d === top(b) * a.d) b = proper(rng, ds);
         return rng.int(0, 1) ? { x: a, z: b } : { x: b, z: a };
       },
       build({ x, z }) {
@@ -341,7 +343,9 @@ export default {
       wording: 'Who has more',
       sample: (rng) => {
         const ds = [3, 4, 5, 6, 8];
-        const a = proper(rng, ds), b = proper(rng, ds);
+        const a = proper(rng, ds);
+        let b = proper(rng, ds);
+        while (top(a) * b.d === top(b) * a.d) b = proper(rng, ds);
         const [p, q] = twoNames(rng);
         return rng.int(0, 1) ? { x: a, y: b, p, q } : { x: b, y: a, p, q };
       },

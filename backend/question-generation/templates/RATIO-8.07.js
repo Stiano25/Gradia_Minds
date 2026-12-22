@@ -119,21 +119,21 @@ export default {
       did: 'divided the new value by the old one and never took the change',
       step: S(1),
       reveals: [N],
-      feedback: 'That is the whole new amount as a percentage of the old one. The percentage change is only the extra part, so take away the 100% you already had.',
+      feedback: 'That is the whole new amount as a percentage of the old one. The percentage change is only how far this is from one hundred per cent.',
     },
     [M(3)]: {
       id: M(3),
       did: 'forgot to multiply by 100',
       step: S(3),
       reveals: ['RATIO-R.01'],
-      feedback: 'A percentage is out of 100. Write that fraction with 100 underneath.',
+      feedback: 'A percentage is out of a hundred. Multiply your fraction by one hundred.',
     },
     [M(4)]: {
       id: M(4),
       did: 'wrote the change itself as the percentage',
       step: S(2),
       reveals: ['RATIO-R.01'],
-      feedback: 'That is the size of the change, not a percentage. Compare the change with the original first, then multiply by 100.',
+      feedback: 'That is the size of the change, not a percentage. Compare the change with the original first, then multiply by one hundred.',
     },
     [M(5)]: {
       id: M(5),
@@ -304,7 +304,7 @@ export default {
             {
               label: '(c)',
               marks: 2,
-              prompt: `Find the overall percentage change from ${money(old)} to ${money(end)}. ${PCT}`,
+              prompt: `Find the overall percentage decrease from ${money(old)} to ${money(end)}. ${PCT}`,
               ...pctKit(old, end),
             },
           ],
@@ -363,7 +363,7 @@ export default {
         return {
           wording: 'Exam: a profit and a loss',
           context: 'radio-bought-and-sold',
-          stem: `Imagine a trader buys a radio for ${money(buy)}. He sells it for ${money(sold)}. Later he sells an identical radio for ${money(sold2)}.`,
+          stem: `Imagine a trader buys a radio for ${money(buy)}. He sells it for ${money(sold)}. He buys an identical radio at the same price and sells it for ${money(sold2)}.`,
           parts: [
             { label: '(a)', marks: 2, prompt: `Find the percentage profit on the first radio. ${PCT}`, ...pctKit(buy, sold) },
             { label: '(b)', marks: 2, prompt: `Find the percentage loss on the second radio. ${PCT}`, ...pctKit(buy, sold2) },

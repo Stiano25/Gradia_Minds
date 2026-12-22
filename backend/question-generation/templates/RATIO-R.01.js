@@ -124,31 +124,31 @@ export default {
   mistakes: {
     [M(1)]: {
       id: M(1),
-      did: 'multiplied the amount by the percentage number and never divided by 100',
+      did: 'multiplied the amount by the percentage number and never divided by a hundred',
       step: S(1),
       reveals: [N],
-      feedback: 'A part cannot be bigger than the whole. 30% means 30 out of every 100, so divide by 100 as well.',
+      feedback: 'A part cannot be bigger than the whole. Per cent means out of every hundred, so divide by a hundred as well.',
     },
     [M(2)]: {
       id: M(2),
-      did: 'wrote the percentage as 0.0p instead of p/100, so the answer came out ten times too small',
+      did: 'wrote the percentage with the decimal point in the wrong place',
       step: S(1),
       reveals: ['ROOT-decimals-to-hundredths'],
-      feedback: '30% is 30/100 = 0.30, not 0.03. One tenth of the amount is already bigger than your answer.',
+      feedback: 'Per cent means hundredths. Write the percentage over a hundred, then check where the decimal point goes.',
     },
     [M(3)]: {
       id: M(3),
       did: 'divided by the bottom number and stopped, forgetting to multiply by the top number',
       step: S(3),
       reveals: ['ROOT-fraction-of-a-quantity'],
-      feedback: 'Dividing by the bottom number gives one part out of a hundred. You need the top number of those parts.',
+      feedback: 'Check the share you found. Write the percentage over a hundred and simplify it. Divide by the bottom number, then multiply by the top number. Then check what the question asks for.',
     },
     [M(4)]: {
       id: M(4),
       did: 'took the percentage number away from the amount instead of taking a share of it',
       step: S(1),
       reveals: ['ROOT-fraction-of-a-quantity'],
-      feedback: 'A percentage of an amount is a share of it, not the amount minus the percentage number. 30% means 30 out of every 100.',
+      feedback: 'A percentage of an amount is a share of it. Do not just take the percentage number away from the amount.',
     },
   },
   templates: [

@@ -339,7 +339,7 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "Ama said ■ = 1. What did she use?",
+        "question": "4 7 ■ is divisible by 9. Ama said ■ = 1. What did she use?",
         "choices": [
           {
             "t": "the 3 test for a 9 question",
@@ -364,7 +364,7 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "Ben said ■ = 18. What did he do?",
+        "question": "4 7 ■ is divisible by 9. Ben said ■ = 18. What did he do?",
         "choices": [
           {
             "t": "typed the sum target, not the digit",
@@ -525,10 +525,10 @@
   "mistakes": [
     {
       "id": "WHL-7.09/m1",
-      "did": "used the test for 3 when the question asked about 9",
+      "did": "used the test for three when the question was about nine",
       "stepId": "WHL-7.09/s3",
       "prereqNodeId": null,
-      "feedback": "12 is in the 3 times table but not the 9 table. For 9 the digit sum must be 9, 18, 27 ..."
+      "feedback": "Use the nine times table, not the three times table. Check the digit sum again."
     },
     {
       "id": "WHL-7.09/m2",
@@ -546,17 +546,17 @@
     },
     {
       "id": "WHL-7.09/m4",
-      "did": "subtracted the test number from the digit sum instead of building up to the next multiple",
+      "did": "took the test number away from the digit sum instead of using the right multiple",
       "stepId": "WHL-7.09/s4",
       "prereqNodeId": "ROOT-add-several-digits",
-      "feedback": "You need the next multiple of the test number, not the digit sum minus the test number."
+      "feedback": "Taking the test number away once is not enough. For a missing digit, go up to the next multiple. For a remainder, take away the biggest multiple that fits."
     },
     {
       "id": "WHL-7.09/m5",
-      "did": "looked only at the last digit, using the test for 2 or 5",
+      "did": "looked only at the last digit",
       "stepId": "WHL-7.09/s3",
       "prereqNodeId": "WHL-7.08",
-      "feedback": "The tests for 3 and 9 use all the digits, not just the last one."
+      "feedback": "This test uses all the digits, not just the last one."
     },
     {
       "id": "WHL-7.09/m6",

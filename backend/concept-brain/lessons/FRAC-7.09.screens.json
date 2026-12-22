@@ -96,7 +96,7 @@
       "mistake": {"wrong":"6 ÷ 2/3 = 3","note":"6 ÷ 2 ignores the 3. Each whole holds 3 thirds."}
     },
     {
-      "instruction": "Careful. Should the answer be bigger than 6?",
+      "instruction": "Careful. Is 6 ÷ 2/3 bigger than 6?",
       "check": {"choices": [
         {"t":"yes: 2/3 is less than 1","ok":true,"why":"Yes. Small pieces fit more than 6 times."},
         {"t":"no: dividing makes it smaller","why":"Dividing by a small piece fits many, so bigger."},

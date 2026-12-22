@@ -14,12 +14,12 @@
   "mistakes": [
     {
       "id": "POW-9.01/m1",
-      "did": "multiplied the base by the index (7 × 3)",
+      "did": "multiplied the base by the index",
       "step": "POW-9.01/s1",
       "reveals": [
         "POW-7.01"
       ],
-      "feedback": "7³ means three 7s multiplied together, not 7 times 3. Write 7 × 7 × 7."
+      "feedback": "The index counts how many copies of the number to multiply together. Do not multiply the number by the index."
     },
     {
       "id": "POW-9.01/m2",
@@ -28,16 +28,16 @@
       "reveals": [
         "POW-7.01"
       ],
-      "feedback": "49 is 7². A cube needs one more 7. Multiply 49 by 7."
+      "feedback": "That is only the square. A cube needs one more copy of the number. Multiply once more."
     },
     {
       "id": "POW-9.01/m3",
-      "did": "multiplied the square by itself (49 × 49)",
+      "did": "multiplied the square by itself",
       "step": "POW-9.01/s3",
       "reveals": [
         "POW-7.01"
       ],
-      "feedback": "7³ has three 7s. 49 × 49 uses four. Multiply 49 by just one more 7."
+      "feedback": "The square times the square uses too many copies. Multiply the square by the number just once more."
     },
     {
       "id": "POW-9.01/m4",
@@ -46,7 +46,7 @@
       "reveals": [
         "POW-7.01"
       ],
-      "feedback": "The small 3 counts how many 7s to multiply. Write them out."
+      "feedback": "Do not add. Count how many copies of the number you need, then multiply them."
     },
     {
       "id": "POW-9.01/m5",
@@ -68,12 +68,12 @@
     },
     {
       "id": "POW-9.01/m7",
-      "did": "cubed the number in front as well, (2x)³",
+      "did": "cubed the number in front as well",
       "step": "POW-9.01/s1",
       "reveals": [
         "POW-9.01"
       ],
-      "feedback": "Only x is cubed. Work out x³ first, then multiply by the number in front."
+      "feedback": "Only the letter is cubed. Work out the cube first, then multiply by the number in front."
     },
     {
       "id": "POW-9.01/m8",
@@ -91,7 +91,7 @@
       "reveals": [
         "POW-9.01"
       ],
-      "feedback": "The digits are right. Count the decimal places: each factor of 0.1 steps contributes one, and a cube has three factors, so the answer needs three decimal places."
+      "feedback": "The digits are right. Count the decimal places in each number you multiply. Add them up for the answer."
     },
     {
       "id": "POW-9.01/m9",

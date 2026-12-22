@@ -476,7 +476,7 @@
           },
           {
             "t": "added 15 only",
-            "why": "She added 15² = 225 outside the root."
+            "why": "8 + 15 = 23, not 233. She added 225, which is 15²."
           }
         ]
       },
@@ -680,11 +680,11 @@
       "did": "worked out the number under the root and never pressed the root key",
       "stepId": "POW-8.02/s1",
       "prereqNodeId": "POW-7.04",
-      "feedback": "That is the square of the answer. Which key takes you back to the side?"
+      "feedback": "That is the number before the root. Press the square root key to finish."
     },
     {
       "id": "POW-8.02/m3",
-      "did": "pressed x² where the root key was wanted",
+      "did": "pressed the square key where the root key was wanted",
       "stepId": "POW-8.02/s1",
       "prereqNodeId": "POW-7.04",
       "feedback": "The answer should be smaller than the number under the root. Which key makes a number smaller here?"
@@ -722,7 +722,7 @@
       "did": "pressed the root key where the square key was wanted",
       "stepId": "POW-8.02/s1",
       "prereqNodeId": "POW-7.04",
-      "feedback": "The little 2 above the number says square it, so the answer must be bigger than the number you started with."
+      "feedback": "This question asks you to square, so press the square key. Do not take a root."
     },
     {
       "id": "POW-8.02/m9",
@@ -757,14 +757,14 @@
       "did": "doubled the number instead of squaring it",
       "stepId": "POW-8.02/s1",
       "prereqNodeId": "POW-7.01",
-      "feedback": "Squaring means the number times itself, not the number times 2."
+      "feedback": "Squaring means the number times itself, not the number times two."
     },
     {
       "id": "POW-8.02/m14",
       "did": "ignored the decimal point when keying the number",
       "stepId": "POW-8.02/s2",
       "prereqNodeId": null,
-      "feedback": "Key the point as well as the digits. 13.4 is not 134."
+      "feedback": "Key the decimal point as well as the digits."
     },
     {
       "id": "POW-8.02/m15",
@@ -7488,7 +7488,7 @@
       },
       {
         "id": "POW-8.02/f1-01.3",
-        "prompt": "A ladder is 10.1 m long. Its foot stands 2.8 m out from the bottom of a wall.\nHow much further up the wall does the ladder reach now than it did before? Give your answer in m, correct to 2 decimal places.",
+        "prompt": "A ladder is 10.1 m long. Its foot stands 2.8 m out from the bottom of a wall.\nThe foot of the ladder was pulled 0.5 m closer to the wall. Find the old and new heights correct to 2 decimal places. How much further up the wall does the ladder reach now? Give your answer in m.",
         "group": "POW-8.02/f1-01",
         "part": 3,
         "parts": 3,
@@ -7531,6 +7531,7 @@
           "2.8",
           "9.70",
           "9.83",
+          "0.5",
           "2"
         ],
         "distractors": [
@@ -8126,7 +8127,7 @@
       },
       {
         "id": "POW-8.02/f5-01.3",
-        "prompt": "A square field has an area of 118 m^2. A second square field has sides of 12.6 m.\nHow many metres longer is the side of the second field than the side of the first field? (Leave out the units when you type.)",
+        "prompt": "A square field has an area of 118 m^2. A second square field has sides of 12.6 m.\nHow many metres longer is the side of the second field than the side of the first field? Give your answer correct to 1 decimal place. (Leave out the units when you type.)",
         "group": "POW-8.02/f5-01",
         "part": 3,
         "parts": 3,
@@ -8170,7 +8171,8 @@
           "2",
           "12.6",
           "10.9",
-          "158.76"
+          "158.76",
+          "1"
         ],
         "distractors": [
           {
@@ -8461,7 +8463,7 @@
       },
       {
         "id": "POW-8.02/f7-01.3",
-        "prompt": "A ladder is 6.0 m long. Its foot stands 3.8 m out from the bottom of a wall.\nHow much further up the wall does the ladder reach now than it did before? Give your answer in m, correct to 2 decimal places.",
+        "prompt": "A ladder is 6.0 m long. Its foot stands 3.8 m out from the bottom of a wall.\nThe foot of the ladder was pulled 0.5 m closer to the wall. Find the old and new heights correct to 2 decimal places. How much further up the wall does the ladder reach now? Give your answer in m.",
         "group": "POW-8.02/f7-01",
         "part": 3,
         "parts": 3,
@@ -8504,6 +8506,7 @@
           "3.8",
           "4.64",
           "5.01",
+          "0.5",
           "2"
         ],
         "distractors": [
@@ -8796,7 +8799,7 @@
       },
       {
         "id": "POW-8.02/f9-01.3",
-        "prompt": "A ladder is 10.5 m long. Its foot stands 1.8 m out from the bottom of a wall.\nHow much further up the wall does the ladder reach now than it did before? Give your answer in m, correct to 2 decimal places.",
+        "prompt": "A ladder is 10.5 m long. Its foot stands 1.8 m out from the bottom of a wall.\nThe foot of the ladder was pulled 0.5 m closer to the wall. Find the old and new heights correct to 2 decimal places. How much further up the wall does the ladder reach now? Give your answer in m.",
         "group": "POW-8.02/f9-01",
         "part": 3,
         "parts": 3,
@@ -8839,6 +8842,7 @@
           "1.8",
           "10.34",
           "10.42",
+          "0.5",
           "2"
         ],
         "distractors": [
@@ -9136,7 +9140,7 @@
       },
       {
         "id": "POW-8.02/f12-01.3",
-        "prompt": "A ladder is 10.9 m long. Its foot stands 3.7 m out from the bottom of a wall.\nHow much further up the wall does the ladder reach now than it did before? Give your answer in m, correct to 2 decimal places.",
+        "prompt": "A ladder is 10.9 m long. Its foot stands 3.7 m out from the bottom of a wall.\nThe foot of the ladder was pulled 0.5 m closer to the wall. Find the old and new heights correct to 2 decimal places. How much further up the wall does the ladder reach now? Give your answer in m.",
         "group": "POW-8.02/f12-01",
         "part": 3,
         "parts": 3,
@@ -9179,6 +9183,7 @@
           "3.7",
           "10.25",
           "10.42",
+          "0.5",
           "2"
         ],
         "distractors": [
@@ -9270,7 +9275,7 @@
       },
       {
         "id": "POW-8.02/f13-01.2",
-        "prompt": "A square plot has an area of 30 m^2. A fence costs KSh 500 for each metre.\nFind the distance right round the plot in m. (Leave out the units when you type.)",
+        "prompt": "A square plot has an area of 30 m^2. A fence costs KSh 500 for each metre.\nUse the side of the plot correct to 2 decimal places. Find the distance right round the plot in m. (Leave out the units when you type.)",
         "group": "POW-8.02/f13-01",
         "part": 2,
         "parts": 3,
@@ -9309,7 +9314,8 @@
           "30",
           "2",
           "500",
-          "5.48"
+          "5.48",
+          "2"
         ],
         "distractors": [
           {
@@ -9340,7 +9346,7 @@
       },
       {
         "id": "POW-8.02/f13-01.3",
-        "prompt": "A square plot has an area of 30 m^2. A fence costs KSh 500 for each metre.\nFind the cost of the fence, in KSh.",
+        "prompt": "A square plot has an area of 30 m^2. A fence costs KSh 500 for each metre.\nUse the side of the plot correct to 2 decimal places. Find the cost of the fence right round the plot, in KSh.",
         "group": "POW-8.02/f13-01",
         "part": 3,
         "parts": 3,
@@ -9351,7 +9357,7 @@
             "answer": "5.48"
           },
           {
-            "prompt": "Find the distance right round the plot in m.",
+            "prompt": "Use the side of the plot correct to 2 decimal places. Find the distance right round the plot in m.",
             "answer": "21.92"
           }
         ],
@@ -9384,7 +9390,8 @@
           "2",
           "500",
           "5.48",
-          "21.92"
+          "21.92",
+          "2"
         ],
         "distractors": [
           {
@@ -9554,7 +9561,7 @@
       },
       {
         "id": "POW-8.02/f14-01.3",
-        "prompt": "A square field has an area of 58 m^2. A second square field has sides of 13.4 m.\nHow many metres longer is the side of the second field than the side of the first field? (Leave out the units when you type.)",
+        "prompt": "A square field has an area of 58 m^2. A second square field has sides of 13.4 m.\nHow many metres longer is the side of the second field than the side of the first field? Give your answer correct to 1 decimal place. (Leave out the units when you type.)",
         "group": "POW-8.02/f14-01",
         "part": 3,
         "parts": 3,
@@ -9598,7 +9605,8 @@
           "2",
           "13.4",
           "7.6",
-          "179.56"
+          "179.56",
+          "1"
         ],
         "distractors": [
           {
@@ -9763,7 +9771,7 @@
       },
       {
         "id": "POW-8.02/f16-01.3",
-        "prompt": "A ladder is 12.4 m long. Its foot stands 1.8 m out from the bottom of a wall.\nHow much further up the wall does the ladder reach now than it did before? Give your answer in m, correct to 2 decimal places.",
+        "prompt": "A ladder is 12.4 m long. Its foot stands 1.8 m out from the bottom of a wall.\nThe foot of the ladder was pulled 0.5 m closer to the wall. Find the old and new heights correct to 2 decimal places. How much further up the wall does the ladder reach now? Give your answer in m.",
         "group": "POW-8.02/f16-01",
         "part": 3,
         "parts": 3,
@@ -9806,6 +9814,7 @@
           "1.8",
           "12.27",
           "12.33",
+          "0.5",
           "2"
         ],
         "distractors": [
@@ -9969,7 +9978,7 @@
       },
       {
         "id": "POW-8.02/f18-01.3",
-        "prompt": "A ladder is 6.8 m long. Its foot stands 2.0 m out from the bottom of a wall.\nHow much further up the wall does the ladder reach now than it did before? Give your answer in m, correct to 2 decimal places.",
+        "prompt": "A ladder is 6.8 m long. Its foot stands 2.0 m out from the bottom of a wall.\nThe foot of the ladder was pulled 0.5 m closer to the wall. Find the old and new heights correct to 2 decimal places. How much further up the wall does the ladder reach now? Give your answer in m.",
         "group": "POW-8.02/f18-01",
         "part": 3,
         "parts": 3,
@@ -10012,6 +10021,7 @@
           "2.0",
           "6.50",
           "6.63",
+          "0.5",
           "2"
         ],
         "distractors": [
@@ -10103,7 +10113,7 @@
       },
       {
         "id": "POW-8.02/f20-01.2",
-        "prompt": "A square plot has an area of 136 m^2. A fence costs KSh 400 for each metre.\nFind the distance right round the plot in m. (Leave out the units when you type.)",
+        "prompt": "A square plot has an area of 136 m^2. A fence costs KSh 400 for each metre.\nUse the side of the plot correct to 2 decimal places. Find the distance right round the plot in m. (Leave out the units when you type.)",
         "group": "POW-8.02/f20-01",
         "part": 2,
         "parts": 3,
@@ -10142,7 +10152,8 @@
           "136",
           "2",
           "400",
-          "11.66"
+          "11.66",
+          "2"
         ],
         "distractors": [
           {
@@ -10173,7 +10184,7 @@
       },
       {
         "id": "POW-8.02/f20-01.3",
-        "prompt": "A square plot has an area of 136 m^2. A fence costs KSh 400 for each metre.\nFind the cost of the fence, in KSh.",
+        "prompt": "A square plot has an area of 136 m^2. A fence costs KSh 400 for each metre.\nUse the side of the plot correct to 2 decimal places. Find the cost of the fence right round the plot, in KSh.",
         "group": "POW-8.02/f20-01",
         "part": 3,
         "parts": 3,
@@ -10184,7 +10195,7 @@
             "answer": "11.66"
           },
           {
-            "prompt": "Find the distance right round the plot in m.",
+            "prompt": "Use the side of the plot correct to 2 decimal places. Find the distance right round the plot in m.",
             "answer": "46.64"
           }
         ],
@@ -10217,7 +10228,8 @@
           "2",
           "400",
           "11.66",
-          "46.64"
+          "46.64",
+          "2"
         ],
         "distractors": [
           {
@@ -10306,7 +10318,7 @@
       },
       {
         "id": "POW-8.02/f21-01.2",
-        "prompt": "A square plot has an area of 296 m^2. A fence costs KSh 350 for each metre.\nFind the distance right round the plot in m. (Leave out the units when you type.)",
+        "prompt": "A square plot has an area of 296 m^2. A fence costs KSh 350 for each metre.\nUse the side of the plot correct to 2 decimal places. Find the distance right round the plot in m. (Leave out the units when you type.)",
         "group": "POW-8.02/f21-01",
         "part": 2,
         "parts": 3,
@@ -10345,7 +10357,8 @@
           "296",
           "2",
           "350",
-          "17.20"
+          "17.20",
+          "2"
         ],
         "distractors": [
           {
@@ -10376,7 +10389,7 @@
       },
       {
         "id": "POW-8.02/f21-01.3",
-        "prompt": "A square plot has an area of 296 m^2. A fence costs KSh 350 for each metre.\nFind the cost of the fence, in KSh.",
+        "prompt": "A square plot has an area of 296 m^2. A fence costs KSh 350 for each metre.\nUse the side of the plot correct to 2 decimal places. Find the cost of the fence right round the plot, in KSh.",
         "group": "POW-8.02/f21-01",
         "part": 3,
         "parts": 3,
@@ -10387,7 +10400,7 @@
             "answer": "17.20"
           },
           {
-            "prompt": "Find the distance right round the plot in m.",
+            "prompt": "Use the side of the plot correct to 2 decimal places. Find the distance right round the plot in m.",
             "answer": "68.8"
           }
         ],
@@ -10420,7 +10433,8 @@
           "2",
           "350",
           "17.20",
-          "68.8"
+          "68.8",
+          "2"
         ],
         "distractors": [
           {
@@ -10590,7 +10604,7 @@
       },
       {
         "id": "POW-8.02/f22-01.3",
-        "prompt": "A square field has an area of 35 m^2. A second square field has sides of 19.3 m.\nHow many metres longer is the side of the second field than the side of the first field? (Leave out the units when you type.)",
+        "prompt": "A square field has an area of 35 m^2. A second square field has sides of 19.3 m.\nHow many metres longer is the side of the second field than the side of the first field? Give your answer correct to 1 decimal place. (Leave out the units when you type.)",
         "group": "POW-8.02/f22-01",
         "part": 3,
         "parts": 3,
@@ -10634,7 +10648,8 @@
           "2",
           "19.3",
           "5.9",
-          "372.49"
+          "372.49",
+          "1"
         ],
         "distractors": [
           {
@@ -10796,7 +10811,7 @@
       },
       {
         "id": "POW-8.02/f24-01.3",
-        "prompt": "A square field has an area of 51 m^2. A second square field has sides of 16.6 m.\nHow many metres longer is the side of the second field than the side of the first field? (Leave out the units when you type.)",
+        "prompt": "A square field has an area of 51 m^2. A second square field has sides of 16.6 m.\nHow many metres longer is the side of the second field than the side of the first field? Give your answer correct to 1 decimal place. (Leave out the units when you type.)",
         "group": "POW-8.02/f24-01",
         "part": 3,
         "parts": 3,
@@ -10840,7 +10855,8 @@
           "2",
           "16.6",
           "7.1",
-          "275.56"
+          "275.56",
+          "1"
         ],
         "distractors": [
           {
@@ -10931,7 +10947,7 @@
       },
       {
         "id": "POW-8.02/f25-01.2",
-        "prompt": "A square plot has an area of 190 m^2. A fence costs KSh 500 for each metre.\nFind the distance right round the plot in m. (Leave out the units when you type.)",
+        "prompt": "A square plot has an area of 190 m^2. A fence costs KSh 500 for each metre.\nUse the side of the plot correct to 2 decimal places. Find the distance right round the plot in m. (Leave out the units when you type.)",
         "group": "POW-8.02/f25-01",
         "part": 2,
         "parts": 3,
@@ -10970,7 +10986,8 @@
           "190",
           "2",
           "500",
-          "13.78"
+          "13.78",
+          "2"
         ],
         "distractors": [
           {
@@ -11001,7 +11018,7 @@
       },
       {
         "id": "POW-8.02/f25-01.3",
-        "prompt": "A square plot has an area of 190 m^2. A fence costs KSh 500 for each metre.\nFind the cost of the fence, in KSh.",
+        "prompt": "A square plot has an area of 190 m^2. A fence costs KSh 500 for each metre.\nUse the side of the plot correct to 2 decimal places. Find the cost of the fence right round the plot, in KSh.",
         "group": "POW-8.02/f25-01",
         "part": 3,
         "parts": 3,
@@ -11012,7 +11029,7 @@
             "answer": "13.78"
           },
           {
-            "prompt": "Find the distance right round the plot in m.",
+            "prompt": "Use the side of the plot correct to 2 decimal places. Find the distance right round the plot in m.",
             "answer": "55.12"
           }
         ],
@@ -11045,7 +11062,8 @@
           "2",
           "500",
           "13.78",
-          "55.12"
+          "55.12",
+          "2"
         ],
         "distractors": [
           {
@@ -11215,7 +11233,7 @@
       },
       {
         "id": "POW-8.02/f27-01.3",
-        "prompt": "A square field has an area of 76 m^2. A second square field has sides of 18.7 m.\nHow many metres longer is the side of the second field than the side of the first field? (Leave out the units when you type.)",
+        "prompt": "A square field has an area of 76 m^2. A second square field has sides of 18.7 m.\nHow many metres longer is the side of the second field than the side of the first field? Give your answer correct to 1 decimal place. (Leave out the units when you type.)",
         "group": "POW-8.02/f27-01",
         "part": 3,
         "parts": 3,
@@ -11259,7 +11277,8 @@
           "2",
           "18.7",
           "8.7",
-          "349.69"
+          "349.69",
+          "1"
         ],
         "distractors": [
           {
@@ -11350,7 +11369,7 @@
       },
       {
         "id": "POW-8.02/f28-01.2",
-        "prompt": "A square plot has an area of 287 m^2. A fence costs KSh 350 for each metre.\nFind the distance right round the plot in m. (Leave out the units when you type.)",
+        "prompt": "A square plot has an area of 287 m^2. A fence costs KSh 350 for each metre.\nUse the side of the plot correct to 2 decimal places. Find the distance right round the plot in m. (Leave out the units when you type.)",
         "group": "POW-8.02/f28-01",
         "part": 2,
         "parts": 3,
@@ -11389,7 +11408,8 @@
           "287",
           "2",
           "350",
-          "16.94"
+          "16.94",
+          "2"
         ],
         "distractors": [
           {
@@ -11864,7 +11884,7 @@
       },
       {
         "id": "POW-8.02/f28-01.3",
-        "prompt": "A square plot has an area of 287 m^2. A fence costs KSh 350 for each metre.\nFind the cost of the fence, in KSh.",
+        "prompt": "A square plot has an area of 287 m^2. A fence costs KSh 350 for each metre.\nUse the side of the plot correct to 2 decimal places. Find the cost of the fence right round the plot, in KSh.",
         "group": "POW-8.02/f28-01",
         "part": 3,
         "parts": 3,
@@ -11875,7 +11895,7 @@
             "answer": "16.94"
           },
           {
-            "prompt": "Find the distance right round the plot in m.",
+            "prompt": "Use the side of the plot correct to 2 decimal places. Find the distance right round the plot in m.",
             "answer": "67.76"
           }
         ],
@@ -11908,7 +11928,8 @@
           "2",
           "350",
           "16.94",
-          "67.76"
+          "67.76",
+          "2"
         ],
         "distractors": [
           {

@@ -15,12 +15,12 @@
   "mistakes": [
     {
       "id": "FRAC-7.07/m1",
-      "did": "did not flip (wrote the same number)",
+      "did": "did not flip (used the same number again)",
       "step": "FRAC-7.07/s1",
       "reveals": [
         "FRAC-7.07"
       ],
-      "feedback": "Multiply the number by your answer. Do you get exactly 1? Swap the top and the bottom."
+      "feedback": "A number times its reciprocal gives exactly one. Swap the top and the bottom to find the reciprocal."
     },
     {
       "id": "FRAC-7.07/m2",
@@ -29,25 +29,25 @@
       "reveals": [
         "FRAC-7.07"
       ],
-      "feedback": "A reciprocal keeps the sign. Which number times the one you were given gives 1?"
+      "feedback": "A reciprocal keeps the sign. A number times its reciprocal gives one."
     },
     {
       "id": "FRAC-7.07/m3",
-      "did": "took 1 minus the fraction (the other part of a whole)",
+      "did": "took the fraction away from one (the other part of a whole)",
       "step": "FRAC-7.07/s3",
       "reveals": [
         "FRAC-7.07"
       ],
-      "feedback": "A reciprocal is not \"what is left of 1\". Multiply your answer by the fraction: does it give 1?"
+      "feedback": "A reciprocal is not what is left of one whole. A number times its reciprocal gives one."
     },
     {
       "id": "FRAC-7.07/m4",
-      "did": "put 1 over the top only instead of swapping both numbers",
+      "did": "did not swap both the top and the bottom",
       "step": "FRAC-7.07/s1",
       "reveals": [
         "FRAC-7.05"
       ],
-      "feedback": "Both numbers move: the top becomes the bottom and the bottom becomes the top."
+      "feedback": "Both numbers move: the top goes to the bottom and the bottom goes to the top. Write a whole number over one first."
     }
   ],
   "questions": [
@@ -988,22 +988,13 @@
       "parts": [
         {
           "label": "a",
-          "prompt": "How many jugs fill exactly 1 litre? Type the answer.",
+          "prompt": "How many jugfuls make exactly 1 litre? Type the answer.",
           "marks": 2,
           "why": {
             "FRAC-7.07/s1": "You swapped the top 1 and the bottom 5 to get 5.",
             "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
             "FRAC-7.07/s3": "You checked by multiplying: 1/5 × 5 = 1.",
             "FRAC-7.07/s4": "The reciprocal of 1/5 is the whole number 5, so no fraction is left."
-          },
-          "unit": {
-            "want": "jugs",
-            "choices": [
-              "jugs",
-              "KSh",
-              "kg",
-              "litres"
-            ]
           },
           "answer": {
             "value": {
@@ -1064,22 +1055,13 @@
         },
         {
           "label": "b",
-          "prompt": "The reciprocal of a whole number of litres is 1/6. What is the whole number?",
+          "prompt": "The reciprocal of a whole number is 1/6. What is the number? Type the answer.",
           "marks": 2,
           "why": {
             "FRAC-7.07/s1": "You swapped the top 1 and the bottom 6 to get 6.",
             "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
             "FRAC-7.07/s3": "You checked by multiplying: 1/6 × 6 = 1.",
             "FRAC-7.07/s4": "The reciprocal of 1/6 is the whole number 6, so no fraction is left."
-          },
-          "unit": {
-            "want": "litres",
-            "choices": [
-              "ml",
-              "KSh",
-              "kg",
-              "litres"
-            ]
           },
           "answer": {
             "value": {
@@ -1148,50 +1130,48 @@
       "templateId": "FRAC-7.07/t-exam-rope-word",
       "kind": "word",
       "wording": "Rope pieces",
-      "context": "rope-1-6",
+      "context": "rope-3-8",
       "params": {
         "a": {
           "w": 0,
-          "n": 1,
-          "d": 6
+          "n": 3,
+          "d": 8
         }
       },
-      "stem": "Imagine a rope is cut into equal pieces, and each piece is 1/6 of a metre long.",
+      "stem": "Imagine a rope is cut into equal pieces, and each piece is 3/8 of a metre long.",
       "parts": [
         {
           "label": "a",
-          "prompt": "Write the reciprocal of 1/6 as a mixed number.",
+          "prompt": "Write the reciprocal of 3/8 as a mixed number.",
           "form": "mixed",
           "marks": 2,
           "why": {
-            "FRAC-7.07/s1": "You swapped the top 1 and the bottom 6 to get 6.",
+            "FRAC-7.07/s1": "You swapped the top 3 and the bottom 8 to get 8/3.",
             "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-            "FRAC-7.07/s3": "You checked by multiplying: 1/6 × 6 = 1.",
-            "FRAC-7.07/s4": "The reciprocal of 1/6 is the whole number 6, so no fraction is left."
+            "FRAC-7.07/s3": "You checked by multiplying: 3/8 × 8/3 = 1.",
+            "FRAC-7.07/s4": "You wrote the reciprocal as 8/3, which is 2 2/3 as a mixed number."
           },
           "answer": {
             "value": {
               "t": "rat",
-              "n": 6,
-              "d": 1
+              "n": 8,
+              "d": 3
             },
-            "display": "6",
-            "display_sup": "6"
+            "display": "2 2/3",
+            "display_sup": "2 2/3"
           },
           "accepted": [
-            "6",
-            "6.0",
-            "+6",
-            "6.00"
+            "8/3",
+            "2 2/3"
           ],
           "distractors": [
             {
               "value": {
                 "t": "rat",
-                "n": 1,
-                "d": 6
+                "n": 3,
+                "d": 8
               },
-              "display": "1/6",
+              "display": "3/8",
               "mistakeId": "FRAC-7.07/m1",
               "reveals": [
                 "FRAC-7.07"
@@ -1201,10 +1181,10 @@
             {
               "value": {
                 "t": "rat",
-                "n": -1,
-                "d": 6
+                "n": -3,
+                "d": 8
               },
-              "display": "-1/6",
+              "display": "-3/8",
               "mistakeId": "FRAC-7.07/m2",
               "reveals": [
                 "FRAC-7.07"
@@ -1215,9 +1195,9 @@
               "value": {
                 "t": "rat",
                 "n": 5,
-                "d": 6
+                "d": 8
               },
-              "display": "5/6",
+              "display": "5/8",
               "mistakeId": "FRAC-7.07/m3",
               "reveals": [
                 "FRAC-7.07"
@@ -1228,94 +1208,7 @@
         },
         {
           "label": "b",
-          "prompt": "Now check: what is 1/6 times its reciprocal? Type the product.",
-          "marks": 2,
-          "why": {
-            "FRAC-7.07/s1": "The reciprocal of 1/6 is 6: you swapped the top and the bottom.",
-            "FRAC-7.07/s2": "Both numbers are fractions here, so nothing had to be written over 1.",
-            "FRAC-7.07/s3": "You multiplied 1/6 by its reciprocal 6 and got 1.",
-            "FRAC-7.07/s4": "The product is exactly the whole number 1, which is the test for a reciprocal."
-          },
-          "answer": {
-            "value": {
-              "t": "rat",
-              "n": 1,
-              "d": 1
-            },
-            "display": "1",
-            "display_sup": "1"
-          },
-          "accepted": [
-            "1",
-            "1.0",
-            "+1",
-            "1.00"
-          ],
-          "distractors": [
-            {
-              "value": {
-                "t": "rat",
-                "n": 1,
-                "d": 36
-              },
-              "display": "1/36",
-              "mistakeId": "FRAC-7.07/m1",
-              "reveals": [
-                "FRAC-7.07"
-              ],
-              "failingStep": "FRAC-7.07/s1"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": -1,
-                "d": 36
-              },
-              "display": "-1/36",
-              "mistakeId": "FRAC-7.07/m2",
-              "reveals": [
-                "FRAC-7.07"
-              ],
-              "failingStep": "FRAC-7.07/s3"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 5,
-                "d": 36
-              },
-              "display": "5/36",
-              "mistakeId": "FRAC-7.07/m3",
-              "reveals": [
-                "FRAC-7.07"
-              ],
-              "failingStep": "FRAC-7.07/s3"
-            }
-          ]
-        }
-      ],
-      "marksTotal": 4
-    },
-    {
-      "id": "FRAC-7.07/q13",
-      "nodeId": "FRAC-7.07",
-      "band": "exam",
-      "templateId": "FRAC-7.07/t-exam-cloth-word",
-      "kind": "word",
-      "wording": "Cloth and uniforms",
-      "context": "cloth-3-8",
-      "params": {
-        "a": {
-          "w": 0,
-          "n": 3,
-          "d": 8
-        }
-      },
-      "stem": "Imagine a tailor uses 3/8 of a roll of cloth for one uniform.",
-      "parts": [
-        {
-          "label": "a",
-          "prompt": "First check the idea: what is 3/8 times its reciprocal? Type the product.",
+          "prompt": "Now check: what is 3/8 times its reciprocal? Type the product.",
           "marks": 2,
           "why": {
             "FRAC-7.07/s1": "The reciprocal of 3/8 is 8/3: you swapped the top and the bottom.",
@@ -1379,38 +1272,60 @@
               "failingStep": "FRAC-7.07/s3"
             }
           ]
-        },
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "FRAC-7.07/q13",
+      "nodeId": "FRAC-7.07",
+      "band": "exam",
+      "templateId": "FRAC-7.07/t-exam-cloth-word",
+      "kind": "word",
+      "wording": "Cloth and uniforms",
+      "context": "cloth-2-7",
+      "params": {
+        "a": {
+          "w": 0,
+          "n": 2,
+          "d": 7
+        }
+      },
+      "stem": "Imagine a tailor uses 2/7 of a roll of cloth for one uniform.",
+      "parts": [
         {
-          "label": "b",
-          "prompt": "What is the reciprocal of 3/8? Type the answer as a fraction.",
+          "label": "a",
+          "prompt": "First check the idea: what is 2/7 times its reciprocal? Type the product.",
           "marks": 2,
           "why": {
-            "FRAC-7.07/s1": "You swapped the top 3 and the bottom 8 to get 8/3.",
-            "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-            "FRAC-7.07/s3": "You checked by multiplying: 3/8 × 8/3 = 1.",
-            "FRAC-7.07/s4": "You wrote the reciprocal as 8/3, which is 2 2/3 as a mixed number."
+            "FRAC-7.07/s1": "The reciprocal of 2/7 is 7/2: you swapped the top and the bottom.",
+            "FRAC-7.07/s2": "Both numbers are fractions here, so nothing had to be written over 1.",
+            "FRAC-7.07/s3": "You multiplied 2/7 by its reciprocal 7/2 and got 1.",
+            "FRAC-7.07/s4": "The product is exactly the whole number 1, which is the test for a reciprocal."
           },
           "answer": {
             "value": {
               "t": "rat",
-              "n": 8,
-              "d": 3
+              "n": 1,
+              "d": 1
             },
-            "display": "2 2/3",
-            "display_sup": "2 2/3"
+            "display": "1",
+            "display_sup": "1"
           },
           "accepted": [
-            "8/3",
-            "2 2/3"
+            "1",
+            "1.0",
+            "+1",
+            "1.00"
           ],
           "distractors": [
             {
               "value": {
                 "t": "rat",
-                "n": 3,
-                "d": 8
+                "n": 4,
+                "d": 49
               },
-              "display": "3/8",
+              "display": "4/49",
               "mistakeId": "FRAC-7.07/m1",
               "reveals": [
                 "FRAC-7.07"
@@ -1420,10 +1335,77 @@
             {
               "value": {
                 "t": "rat",
-                "n": -3,
-                "d": 8
+                "n": -4,
+                "d": 49
               },
-              "display": "-3/8",
+              "display": "-4/49",
+              "mistakeId": "FRAC-7.07/m2",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.07/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 10,
+                "d": 49
+              },
+              "display": "10/49",
+              "mistakeId": "FRAC-7.07/m3",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.07/s3"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "prompt": "What is the reciprocal of 2/7? Type the answer as a fraction.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.07/s1": "You swapped the top 2 and the bottom 7 to get 7/2.",
+            "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
+            "FRAC-7.07/s3": "You checked by multiplying: 2/7 × 7/2 = 1.",
+            "FRAC-7.07/s4": "You wrote the reciprocal as 7/2, which is 3 1/2 as a mixed number."
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 7,
+              "d": 2
+            },
+            "display": "3 1/2",
+            "display_sup": "3 1/2"
+          },
+          "accepted": [
+            "7/2",
+            "3 1/2",
+            "3.5",
+            "3.50"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 7
+              },
+              "display": "2/7",
+              "mistakeId": "FRAC-7.07/m1",
+              "reveals": [
+                "FRAC-7.07"
+              ],
+              "failingStep": "FRAC-7.07/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -2,
+                "d": 7
+              },
+              "display": "-2/7",
               "mistakeId": "FRAC-7.07/m2",
               "reveals": [
                 "FRAC-7.07"
@@ -1434,9 +1416,9 @@
               "value": {
                 "t": "rat",
                 "n": 5,
-                "d": 8
+                "d": 7
               },
-              "display": "5/8",
+              "display": "5/7",
               "mistakeId": "FRAC-7.07/m3",
               "reveals": [
                 "FRAC-7.07"

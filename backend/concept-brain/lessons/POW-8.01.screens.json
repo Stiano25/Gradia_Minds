@@ -45,7 +45,7 @@
         {"t":"it stays × 10","why":"60² is 3600, so × 10 gives far too small."},
         {"t":"it becomes 10 × 2 = 20","why":"10² = 100, not 10 × 2."}
       ]},
-      "rule": {"text":"Tables hold 1 to 10.\nWrite A × 10^n,\nthen square the 10 too.","say":"Square the table number, then square the 10."}
+      "rule": {"text":"Square tables hold 1 to 10.\nWrite A × 10^n,\nthen square the 10 too.","say":"Square the table number, then square the 10."}
     },
     {
       "instruction": "Use the table: square 62.8. [[Press]] the buttons.",
@@ -57,8 +57,8 @@
       ]
     },
     {
-      "instruction": "Table: row 3.8, column 5. What is 3.85²?",
-      "big": [[{"t":"3.85","role":"base","id":"a-base"},{"t":"^2","role":"index","id":"a-idx"}]],
+      "instruction": "Use row 3.8 of the table. What is 3.85²?",
+      "big": [[{"t":"3.85","role":"base","id":"a-base"},{"t":"^2","role":"index","id":"a-idx"}], [{"t":"column 4: 14.75"}], [{"t":"column 5: 14.82"}], [{"t":"column 6: 14.90"}]],
       "check": {"choices": [
         {"t":"14.82","ok":true,"why":"Yes. Row 3.8, column 5 gives 14.82."},
         {"t":"22.09","why":"22.09 is 4.7². Use row 3.8, column 5."},
@@ -115,7 +115,7 @@
       "check": {"question":"Ama wrote 43.7² = 19.1. What did she forget?","choices": [
         {"t":"to scale back","ok":true,"why":"Yes. 19.10 is 4.37². Multiply by 100."},
         {"t":"to read the table","why":"She read 19.10. The scaling is missing."},
-        {"t":"to square the 10","why":"That is it: 10 becomes 100, so 1910."}
+        {"t":"to double 19.1","why":"Double 19.1 is 38.2. She needed × 100, giving 1910."}
       ]},
       "mistake": {"wrong":"43.7² = 19.1","note":"4.37² = 19.10, and 43.7 = 4.37 × 10, so × 100."}
     },
@@ -149,10 +149,10 @@
       ]
     }
   ],
-  "youDoInstruction": "Use tables to find 43.7². Type the number only.",
+  "youDoInstruction": "Row 4.3: column 6 is 19.01, column 7 is 19.10, column 8 is 19.18. Find 43.7². Type the number only.",
   "weDoInstructions": [
-    "Use tables to find 3.85². Type the number only.",
-    "Use tables to find 0.47². Type the number only.",
-    "Use tables to find √6500. Type the number only."
+    "Row 3.8: column 4 is 14.75, column 5 is 14.82, column 6 is 14.90. Find 3.85². Type the number only.",
+    "Row 4.7: column 0 is 22.09, column 1 is 22.18. Find 0.47². Type the number only.",
+    "The table gives √65 = 8.062. Find √6500. Type the number only."
   ]
 }

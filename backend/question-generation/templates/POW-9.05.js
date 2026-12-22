@@ -46,10 +46,10 @@ const node = {
   ],
   // Mistake map (node level). Every wrong answer below is produced by code from the numbers.
   mistakes: {
-    [M(1)]: { id: M(1), did: 'added the indices (used the multiply law)', step: S(2), reveals: ['POW-9.03'], feedback: "Dividing cancels p's. Should there be more p's than the p⁷ you started with?" },
-    [M(2)]: { id: M(2), did: 'divided the indices', step: S(2), reveals: ['POW-9.03'], feedback: "Cancel three p's from seven p's. How many are left?" },
-    [M(3)]: { id: M(3), did: 'subtracted the other way round (3 − 7)', step: S(2), reveals: ['INT-9.01'], feedback: "There are more p's on top than on the bottom. Top index minus bottom index." },
-    [M(4)]: { id: M(4), did: 'subtracted correctly but dropped the base', step: S(3), reveals: [N], feedback: 'The 4 counts how many p\'s are left. Write the p with the 4 above it.' },
+    [M(1)]: { id: M(1), did: 'added the indices (used the multiply law)', step: S(2), reveals: ['POW-9.03'], feedback: 'Dividing takes copies away. Subtract the indices. Do not add them.' },
+    [M(2)]: { id: M(2), did: 'divided the indices', step: S(2), reveals: ['POW-9.03'], feedback: 'Cancel the copies on the top and the bottom, then count what is left. Subtract, do not divide.' },
+    [M(3)]: { id: M(3), did: 'worked the wrong way round', step: S(2), reveals: ['INT-9.01'], feedback: 'Check the order. Start with the top, or first, power. Then use the bottom, or second, one.' },
+    [M(4)]: { id: M(4), did: 'gave a number without the base', step: S(3), reveals: [N], feedback: 'The index only counts the copies. The base must still be used.' },
   },
   templates: [
     // ---------------- easy (4) ----------------
@@ -322,8 +322,8 @@ const node = {
               answer: rat(power(at, d)), check: rat(power(at, m) / power(at, n)),
               why: {
                 [S(1)]: `The index counts copies of ${at}, and the base is ${at}.`,
-                [S(2)]: `${at}^${m} ÷ ${at}^${n} = ${at}^${d}, because the indices are subtracted.`,
-                [S(3)]: `${power(at, m)} ÷ ${power(at, n)} = ${power(at, d)}.`,
+                [S(2)]: `${at}^${d} = ${Array(d).fill(at).join(' × ')}.`,
+                [S(3)]: `So ${at}^${d} = ${power(at, d)}.`,
               },
               distractors: take(rat(power(at, d)), [
                 D(rat(power(at, m + n)), M(1)),

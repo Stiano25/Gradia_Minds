@@ -2,7 +2,7 @@
   "iDoScreens": [
     {
       "instruction": "Don't solve it yet. [[Tap]] the smallest prime that divides 132.",
-      "big": [[{"t":"1"},{"t":"3","role":"digit","id":"d3"},{"t":"2","role":"prime","id":"d2"}]],
+      "big": [[{"t":"132"}],[{"t":"2","role":"prime","id":"d2"},{"t":"   "},{"t":"3","role":"digit","id":"d3"},{"t":"   "},{"t":"11","role":"digit","id":"d11"}]],
       "tap": {"role":"prime","done":"132 is even, so start by dividing by 2.","notes":["start with 2"],"say":"Start with the smallest prime that divides the number.","wrong":"Tap the 2: 132 is even."}
     },
     {
@@ -119,8 +119,8 @@
   ],
   "youDoInstruction": "Write 132 as a product of prime factors in index form.",
   "weDoInstructions": [
-    "Write 60 as a product of prime factors.",
-    "Write 98 as a product of prime factors.",
+    "Write 60 as a product of prime factors, in index form.",
+    "Write 98 as a product of prime factors, in index form.",
     "Write 330 as a product of prime factors."
   ]
 }

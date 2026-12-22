@@ -110,11 +110,11 @@ export default {
   // s1 smallest prime that divides it; s2 divide and repeat; s3 every factor prime; s4 index form and multiply back
   steps: [S(1), S(2), S(3), S(4)],
   mistakes: {
-    [M(1)]: { id: M(1), did: 'stopped after one split', step: S(2), reveals: [N], feedback: 'Is 66 a prime? It is even, so it divides by 2 again.' },
-    [M(2)]: { id: M(2), did: 'left the composite 4 unsplit', step: S(3), reveals: ['WHL-7.07'], feedback: '4 = 2 × 2. Every factor must be a prime.' },
-    [M(3)]: { id: M(3), did: 'dropped the 11', step: S(2), reveals: [N], feedback: 'Multiply back: 12 is not 132. Where did the 11 go?' },
-    [M(4)]: { id: M(4), did: 'started at 3 and stopped', step: S(1), reveals: ['WHL-7.08'], feedback: 'Try the smallest prime first. 132 is even, so start with 2.' },
-    [M(5)]: { id: M(5), did: 'added the primes instead of multiplying', step: S(4), reveals: [N, 'WHL-7.07'], feedback: 'Factors are multiplied: 2 × 2 × 3 × 11. The sum is 18, not 132.' },
+    [M(1)]: { id: M(1), did: 'stopped after one split', step: S(2), reveals: [N], feedback: 'Is every number in your list a prime? Split any number that can still be divided.' },
+    [M(2)]: { id: M(2), did: 'left a factor that is not a prime', step: S(3), reveals: ['WHL-7.07'], feedback: 'One factor can still be split. Every factor must be a prime.' },
+    [M(3)]: { id: M(3), did: 'dropped one of the primes', step: S(2), reveals: [N], feedback: 'Multiply your primes back. Do you get the number you started with? A prime is missing.' },
+    [M(4)]: { id: M(4), did: 'started at three and stopped', step: S(1), reveals: ['WHL-7.08'], feedback: 'Start with the smallest prime that divides the number, and keep going.' },
+    [M(5)]: { id: M(5), did: 'added the primes instead of multiplying', step: S(4), reveals: [N, 'WHL-7.07'], feedback: 'Factors are multiplied, not added.' },
   },
   templates: [
     // ---------------- easy (4) ----------------

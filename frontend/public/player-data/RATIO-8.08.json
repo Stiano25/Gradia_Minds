@@ -272,6 +272,11 @@
     },
     {
       "instruction": "@tap [[Press]] the buttons for the packing machine.",
+      "lines": [
+        "A machine packs 240 packets in 8 minutes.",
+        "(a) How many packets in 30 minutes?",
+        "(b) How long for 1,500 packets?"
+      ],
       "reveal": [
         {
           "button": "One minute",
@@ -369,7 +374,7 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "A learner wrote 8 − 5 = 3, so KSh 603 for 8 kg. What went wrong?",
+        "question": "5 kg of sugar costs KSh 600. For 8 kg, a learner wrote 8 − 5 = 3, so KSh 603. What went wrong?",
         "choices": [
           {
             "t": "Added the difference in kg as shillings",
@@ -692,14 +697,14 @@
       "did": "took the difference between the two numbers instead of scaling",
       "stepId": "RATIO-8.08/s3",
       "prereqNodeId": "RATIO-8.04",
-      "feedback": "A few more units do not cost a few more shillings. Work out the value of one unit first, then multiply."
+      "feedback": "Do not just add or take away the difference. Find the value of one unit first, then scale it."
     },
     {
       "id": "RATIO-8.08/m4",
       "did": "multiplied the whole known amount instead of finding one unit first",
       "stepId": "RATIO-8.08/s2",
       "prereqNodeId": null,
-      "feedback": "The known amount already pays for several units. Find the value of one unit before you multiply."
+      "feedback": "The known amount is for several units. Find the value of one unit first."
     }
   ],
   "nudges": [],

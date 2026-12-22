@@ -20,7 +20,7 @@
       "reveals": [
         "DEC-8.04"
       ],
-      "feedback": "Look at the next digit. Is it 5 or more? Then the last digit you kept goes up."
+      "feedback": "Look at the next digit. Is it five or more? Then the last digit you kept goes up."
     },
     {
       "id": "DEC-8.04/m2",
@@ -33,12 +33,12 @@
     },
     {
       "id": "DEC-8.04/m3",
-      "did": "wrote 0 for the 9 that became 10 but forgot to carry the 1",
+      "did": "rounded a nine up but did not carry to the next digit",
       "step": "DEC-8.04/s3",
       "reveals": [
         "DEC-7.01"
       ],
-      "feedback": "9 + 1 = 10. Write 0 and add the 1 to the digit next to it."
+      "feedback": "When a nine goes up, write a nought and carry to the digit on its left."
     },
     {
       "id": "DEC-8.04/m4",
@@ -827,12 +827,11 @@
           "exact": "87.7358",
           "dp": 1,
           "unit": {
-            "want": "km",
+            "want": "million km",
             "choices": [
-              "m",
-              "cm",
-              "hours",
-              "km"
+              "km",
+              "million km",
+              "m"
             ]
           },
           "answer": {
@@ -983,7 +982,7 @@
         },
         {
           "label": "(b)",
-          "prompt": "Hence estimate the cost of 3 kg.",
+          "prompt": "Hence work out the cost of 3 kg.",
           "marks": 2,
           "dp": 2,
           "unit": {

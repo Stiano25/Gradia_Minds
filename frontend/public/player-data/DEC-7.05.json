@@ -546,7 +546,7 @@
       "did": "multiplied instead of dividing",
       "stepId": "DEC-7.05/s1",
       "prereqNodeId": "DEC-7.03",
-      "feedback": "The question says divide. The divisor is less than 1, so many of them fit."
+      "feedback": "The question says divide. The number you divide by is less than one, so many of them fit."
     }
   ],
   "nudges": [],
@@ -6992,6 +6992,12 @@
           "2400.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.05/s1": "You multiplied your answer to (a) by 100: 24 × 100 = 2400.",
+          "DEC-7.05/s2": "You multiplied your answer to (a) by 100: 24 × 100 = 2400.",
+          "DEC-7.05/s3": "You multiplied your answer to (a) by 100: 24 × 100 = 2400.",
+          "DEC-7.05/s4": "You multiplied your answer to (a) by 100: 24 × 100 = 2400."
+        },
         "templateId": "DEC-7.05/t-exam-time-steps",
         "numbers": [
           "4.56",
@@ -7102,6 +7108,12 @@
           "3300.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.05/s1": "You multiplied your answer to (a) by 100: 33 × 100 = 3300.",
+          "DEC-7.05/s2": "You multiplied your answer to (a) by 100: 33 × 100 = 3300.",
+          "DEC-7.05/s3": "You multiplied your answer to (a) by 100: 33 × 100 = 3300.",
+          "DEC-7.05/s4": "You multiplied your answer to (a) by 100: 33 × 100 = 3300."
+        },
         "templateId": "DEC-7.05/t-exam-time-steps",
         "numbers": [
           "29.7",
@@ -7214,6 +7226,12 @@
           "90.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.05/s1": "You multiplied your answer to (a) by 10: 9 × 10 = 90.",
+          "DEC-7.05/s2": "You multiplied your answer to (a) by 10: 9 × 10 = 90.",
+          "DEC-7.05/s3": "You multiplied your answer to (a) by 10: 9 × 10 = 90.",
+          "DEC-7.05/s4": "You multiplied your answer to (a) by 10: 9 × 10 = 90."
+        },
         "templateId": "DEC-7.05/t-exam-ten-times",
         "numbers": [
           "5.4",
@@ -7324,6 +7342,12 @@
           "3700.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.05/s1": "You multiplied your answer to (a) by 100: 37 × 100 = 3700.",
+          "DEC-7.05/s2": "You multiplied your answer to (a) by 100: 37 × 100 = 3700.",
+          "DEC-7.05/s3": "You multiplied your answer to (a) by 100: 37 × 100 = 3700.",
+          "DEC-7.05/s4": "You multiplied your answer to (a) by 100: 37 × 100 = 3700."
+        },
         "templateId": "DEC-7.05/t-exam-time-steps",
         "numbers": [
           "2.96",
@@ -7436,6 +7460,12 @@
           "390.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.05/s1": "You multiplied your answer to (a) by 10: 39 × 10 = 390.",
+          "DEC-7.05/s2": "You multiplied your answer to (a) by 10: 39 × 10 = 390.",
+          "DEC-7.05/s3": "You multiplied your answer to (a) by 10: 39 × 10 = 390.",
+          "DEC-7.05/s4": "You multiplied your answer to (a) by 10: 39 × 10 = 390."
+        },
         "templateId": "DEC-7.05/t-exam-ten-times",
         "numbers": [
           "15.6",
@@ -7565,6 +7595,12 @@
             "kg"
           ]
         },
+        "whys": {
+          "DEC-7.05/s1": "You multiplied your answer to (a) by 19: 26 × 19 = 494.",
+          "DEC-7.05/s2": "You multiplied your answer to (a) by 19: 26 × 19 = 494.",
+          "DEC-7.05/s3": "You multiplied your answer to (a) by 19: 26 × 19 = 494.",
+          "DEC-7.05/s4": "You multiplied your answer to (a) by 19: 26 × 19 = 494."
+        },
         "templateId": "DEC-7.05/t-exam-drum-cups",
         "numbers": [
           "5.72",
@@ -7625,6 +7661,12 @@
           "13.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.05/s1": "Cups twice as big fill half as many: 26 ÷ 2 = 13.",
+          "DEC-7.05/s2": "Cups twice as big fill half as many: 26 ÷ 2 = 13.",
+          "DEC-7.05/s3": "Cups twice as big fill half as many: 26 ÷ 2 = 13.",
+          "DEC-7.05/s4": "Cups twice as big fill half as many: 26 ÷ 2 = 13."
+        },
         "templateId": "DEC-7.05/t-exam-drum-cups",
         "numbers": [
           "5.72",
@@ -7738,6 +7780,12 @@
           "90.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.05/s1": "You multiplied your answer to (a) by 10: 9 × 10 = 90.",
+          "DEC-7.05/s2": "You multiplied your answer to (a) by 10: 9 × 10 = 90.",
+          "DEC-7.05/s3": "You multiplied your answer to (a) by 10: 9 × 10 = 90.",
+          "DEC-7.05/s4": "You multiplied your answer to (a) by 10: 9 × 10 = 90."
+        },
         "templateId": "DEC-7.05/t-exam-ten-times",
         "numbers": [
           "1.8",
@@ -7850,6 +7898,12 @@
           "50.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.05/s1": "You multiplied your answer to (a) by 10: 5 × 10 = 50.",
+          "DEC-7.05/s2": "You multiplied your answer to (a) by 10: 5 × 10 = 50.",
+          "DEC-7.05/s3": "You multiplied your answer to (a) by 10: 5 × 10 = 50.",
+          "DEC-7.05/s4": "You multiplied your answer to (a) by 10: 5 × 10 = 50."
+        },
         "templateId": "DEC-7.05/t-exam-ten-times",
         "numbers": [
           "1.5",
@@ -7979,6 +8033,12 @@
             "kg"
           ]
         },
+        "whys": {
+          "DEC-7.05/s1": "You multiplied your answer to (a) by 7: 30 × 7 = 210.",
+          "DEC-7.05/s2": "You multiplied your answer to (a) by 7: 30 × 7 = 210.",
+          "DEC-7.05/s3": "You multiplied your answer to (a) by 7: 30 × 7 = 210.",
+          "DEC-7.05/s4": "You multiplied your answer to (a) by 7: 30 × 7 = 210."
+        },
         "templateId": "DEC-7.05/t-exam-drum-cups",
         "numbers": [
           "7.5",
@@ -8039,6 +8099,12 @@
           "15.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.05/s1": "Cups twice as big fill half as many: 30 ÷ 2 = 15.",
+          "DEC-7.05/s2": "Cups twice as big fill half as many: 30 ÷ 2 = 15.",
+          "DEC-7.05/s3": "Cups twice as big fill half as many: 30 ÷ 2 = 15.",
+          "DEC-7.05/s4": "Cups twice as big fill half as many: 30 ÷ 2 = 15."
+        },
         "templateId": "DEC-7.05/t-exam-drum-cups",
         "numbers": [
           "7.5",
@@ -8152,6 +8218,12 @@
           "270.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.05/s1": "You multiplied your answer to (a) by 10: 27 × 10 = 270.",
+          "DEC-7.05/s2": "You multiplied your answer to (a) by 10: 27 × 10 = 270.",
+          "DEC-7.05/s3": "You multiplied your answer to (a) by 10: 27 × 10 = 270.",
+          "DEC-7.05/s4": "You multiplied your answer to (a) by 10: 27 × 10 = 270."
+        },
         "templateId": "DEC-7.05/t-exam-ten-times",
         "numbers": [
           "8.1",
@@ -8262,6 +8334,12 @@
           "2300.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.05/s1": "You multiplied your answer to (a) by 100: 23 × 100 = 2300.",
+          "DEC-7.05/s2": "You multiplied your answer to (a) by 100: 23 × 100 = 2300.",
+          "DEC-7.05/s3": "You multiplied your answer to (a) by 100: 23 × 100 = 2300.",
+          "DEC-7.05/s4": "You multiplied your answer to (a) by 100: 23 × 100 = 2300."
+        },
         "templateId": "DEC-7.05/t-exam-time-steps",
         "numbers": [
           "5.29",
@@ -8372,6 +8450,12 @@
           "2700.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.05/s1": "You multiplied your answer to (a) by 100: 27 × 100 = 2700.",
+          "DEC-7.05/s2": "You multiplied your answer to (a) by 100: 27 × 100 = 2700.",
+          "DEC-7.05/s3": "You multiplied your answer to (a) by 100: 27 × 100 = 2700.",
+          "DEC-7.05/s4": "You multiplied your answer to (a) by 100: 27 × 100 = 2700."
+        },
         "templateId": "DEC-7.05/t-exam-time-steps",
         "numbers": [
           "13.5",
@@ -8501,6 +8585,12 @@
             "kg"
           ]
         },
+        "whys": {
+          "DEC-7.05/s1": "You multiplied your answer to (a) by 15: 18 × 15 = 270.",
+          "DEC-7.05/s2": "You multiplied your answer to (a) by 15: 18 × 15 = 270.",
+          "DEC-7.05/s3": "You multiplied your answer to (a) by 15: 18 × 15 = 270.",
+          "DEC-7.05/s4": "You multiplied your answer to (a) by 15: 18 × 15 = 270."
+        },
         "templateId": "DEC-7.05/t-exam-drum-cups",
         "numbers": [
           "2.88",
@@ -8561,6 +8651,12 @@
           "9.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.05/s1": "Cups twice as big fill half as many: 18 ÷ 2 = 9.",
+          "DEC-7.05/s2": "Cups twice as big fill half as many: 18 ÷ 2 = 9.",
+          "DEC-7.05/s3": "Cups twice as big fill half as many: 18 ÷ 2 = 9.",
+          "DEC-7.05/s4": "Cups twice as big fill half as many: 18 ÷ 2 = 9."
+        },
         "templateId": "DEC-7.05/t-exam-drum-cups",
         "numbers": [
           "2.88",
@@ -8691,6 +8787,12 @@
             "kg"
           ]
         },
+        "whys": {
+          "DEC-7.05/s1": "You multiplied your answer to (a) by 8: 40 × 8 = 320.",
+          "DEC-7.05/s2": "You multiplied your answer to (a) by 8: 40 × 8 = 320.",
+          "DEC-7.05/s3": "You multiplied your answer to (a) by 8: 40 × 8 = 320.",
+          "DEC-7.05/s4": "You multiplied your answer to (a) by 8: 40 × 8 = 320."
+        },
         "templateId": "DEC-7.05/t-exam-drum-cups",
         "numbers": [
           "7.2",
@@ -8751,6 +8853,12 @@
           "20.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.05/s1": "Cups twice as big fill half as many: 40 ÷ 2 = 20.",
+          "DEC-7.05/s2": "Cups twice as big fill half as many: 40 ÷ 2 = 20.",
+          "DEC-7.05/s3": "Cups twice as big fill half as many: 40 ÷ 2 = 20.",
+          "DEC-7.05/s4": "Cups twice as big fill half as many: 40 ÷ 2 = 20."
+        },
         "templateId": "DEC-7.05/t-exam-drum-cups",
         "numbers": [
           "7.2",
@@ -8862,6 +8970,12 @@
           "700.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.05/s1": "You multiplied your answer to (a) by 100: 7 × 100 = 700.",
+          "DEC-7.05/s2": "You multiplied your answer to (a) by 100: 7 × 100 = 700.",
+          "DEC-7.05/s3": "You multiplied your answer to (a) by 100: 7 × 100 = 700.",
+          "DEC-7.05/s4": "You multiplied your answer to (a) by 100: 7 × 100 = 700."
+        },
         "templateId": "DEC-7.05/t-exam-time-steps",
         "numbers": [
           "0.14",
@@ -8974,6 +9088,12 @@
           "380.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.05/s1": "You multiplied your answer to (a) by 10: 38 × 10 = 380.",
+          "DEC-7.05/s2": "You multiplied your answer to (a) by 10: 38 × 10 = 380.",
+          "DEC-7.05/s3": "You multiplied your answer to (a) by 10: 38 × 10 = 380.",
+          "DEC-7.05/s4": "You multiplied your answer to (a) by 10: 38 × 10 = 380."
+        },
         "templateId": "DEC-7.05/t-exam-ten-times",
         "numbers": [
           "11.4",
@@ -9103,6 +9223,12 @@
             "KSh"
           ]
         },
+        "whys": {
+          "DEC-7.05/s1": "You multiplied your answer to (a) by 37: 7 × 37 = 259.",
+          "DEC-7.05/s2": "You multiplied your answer to (a) by 37: 7 × 37 = 259.",
+          "DEC-7.05/s3": "You multiplied your answer to (a) by 37: 7 × 37 = 259.",
+          "DEC-7.05/s4": "You multiplied your answer to (a) by 37: 7 × 37 = 259."
+        },
         "templateId": "DEC-7.05/t-exam-tiles",
         "numbers": [
           "1.26",
@@ -9213,6 +9339,12 @@
           "1800.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.05/s1": "You multiplied your answer to (a) by 100: 18 × 100 = 1800.",
+          "DEC-7.05/s2": "You multiplied your answer to (a) by 100: 18 × 100 = 1800.",
+          "DEC-7.05/s3": "You multiplied your answer to (a) by 100: 18 × 100 = 1800.",
+          "DEC-7.05/s4": "You multiplied your answer to (a) by 100: 18 × 100 = 1800."
+        },
         "templateId": "DEC-7.05/t-exam-time-steps",
         "numbers": [
           "0.72",
@@ -9342,6 +9474,12 @@
             "kg"
           ]
         },
+        "whys": {
+          "DEC-7.05/s1": "You multiplied your answer to (a) by 17: 13 × 17 = 221.",
+          "DEC-7.05/s2": "You multiplied your answer to (a) by 17: 13 × 17 = 221.",
+          "DEC-7.05/s3": "You multiplied your answer to (a) by 17: 13 × 17 = 221.",
+          "DEC-7.05/s4": "You multiplied your answer to (a) by 17: 13 × 17 = 221."
+        },
         "templateId": "DEC-7.05/t-exam-drum-cups",
         "numbers": [
           "0.65",
@@ -9402,6 +9540,12 @@
           "6.50"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.05/s1": "Cups twice as big fill half as many: 13 ÷ 2 = 6.5.",
+          "DEC-7.05/s2": "Cups twice as big fill half as many: 13 ÷ 2 = 6.5.",
+          "DEC-7.05/s3": "Cups twice as big fill half as many: 13 ÷ 2 = 6.5.",
+          "DEC-7.05/s4": "Cups twice as big fill half as many: 13 ÷ 2 = 6.5."
+        },
         "templateId": "DEC-7.05/t-exam-drum-cups",
         "numbers": [
           "0.65",
@@ -9515,6 +9659,12 @@
           "120.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.05/s1": "You multiplied your answer to (a) by 10: 12 × 10 = 120.",
+          "DEC-7.05/s2": "You multiplied your answer to (a) by 10: 12 × 10 = 120.",
+          "DEC-7.05/s3": "You multiplied your answer to (a) by 10: 12 × 10 = 120.",
+          "DEC-7.05/s4": "You multiplied your answer to (a) by 10: 12 × 10 = 120."
+        },
         "templateId": "DEC-7.05/t-exam-ten-times",
         "numbers": [
           "8.4",
@@ -9625,6 +9775,12 @@
           "2300.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.05/s1": "You multiplied your answer to (a) by 100: 23 × 100 = 2300.",
+          "DEC-7.05/s2": "You multiplied your answer to (a) by 100: 23 × 100 = 2300.",
+          "DEC-7.05/s3": "You multiplied your answer to (a) by 100: 23 × 100 = 2300.",
+          "DEC-7.05/s4": "You multiplied your answer to (a) by 100: 23 × 100 = 2300."
+        },
         "templateId": "DEC-7.05/t-exam-time-steps",
         "numbers": [
           "13.8",
@@ -9737,6 +9893,12 @@
           "390.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.05/s1": "You multiplied your answer to (a) by 10: 39 × 10 = 390.",
+          "DEC-7.05/s2": "You multiplied your answer to (a) by 10: 39 × 10 = 390.",
+          "DEC-7.05/s3": "You multiplied your answer to (a) by 10: 39 × 10 = 390.",
+          "DEC-7.05/s4": "You multiplied your answer to (a) by 10: 39 × 10 = 390."
+        },
         "templateId": "DEC-7.05/t-exam-ten-times",
         "numbers": [
           "19.5",
@@ -9866,6 +10028,12 @@
             "kg"
           ]
         },
+        "whys": {
+          "DEC-7.05/s1": "You multiplied your answer to (a) by 6: 12 × 6 = 72.",
+          "DEC-7.05/s2": "You multiplied your answer to (a) by 6: 12 × 6 = 72.",
+          "DEC-7.05/s3": "You multiplied your answer to (a) by 6: 12 × 6 = 72.",
+          "DEC-7.05/s4": "You multiplied your answer to (a) by 6: 12 × 6 = 72."
+        },
         "templateId": "DEC-7.05/t-exam-drum-cups",
         "numbers": [
           "2.16",
@@ -9926,6 +10094,12 @@
           "6.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.05/s1": "Cups twice as big fill half as many: 12 ÷ 2 = 6.",
+          "DEC-7.05/s2": "Cups twice as big fill half as many: 12 ÷ 2 = 6.",
+          "DEC-7.05/s3": "Cups twice as big fill half as many: 12 ÷ 2 = 6.",
+          "DEC-7.05/s4": "Cups twice as big fill half as many: 12 ÷ 2 = 6."
+        },
         "templateId": "DEC-7.05/t-exam-drum-cups",
         "numbers": [
           "2.16",
@@ -10039,6 +10213,12 @@
           "130.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.05/s1": "You multiplied your answer to (a) by 10: 13 × 10 = 130.",
+          "DEC-7.05/s2": "You multiplied your answer to (a) by 10: 13 × 10 = 130.",
+          "DEC-7.05/s3": "You multiplied your answer to (a) by 10: 13 × 10 = 130.",
+          "DEC-7.05/s4": "You multiplied your answer to (a) by 10: 13 × 10 = 130."
+        },
         "templateId": "DEC-7.05/t-exam-ten-times",
         "numbers": [
           "2.6",
@@ -10167,6 +10347,12 @@
             "kg",
             "KSh"
           ]
+        },
+        "whys": {
+          "DEC-7.05/s1": "You multiplied your answer to (a) by 79: 28 × 79 = 2212.",
+          "DEC-7.05/s2": "You multiplied your answer to (a) by 79: 28 × 79 = 2212.",
+          "DEC-7.05/s3": "You multiplied your answer to (a) by 79: 28 × 79 = 2212.",
+          "DEC-7.05/s4": "You multiplied your answer to (a) by 79: 28 × 79 = 2212."
         },
         "templateId": "DEC-7.05/t-exam-tiles",
         "numbers": [
@@ -10297,6 +10483,12 @@
             "KSh"
           ]
         },
+        "whys": {
+          "DEC-7.05/s1": "You multiplied your answer to (a) by 26: 24 × 26 = 624.",
+          "DEC-7.05/s2": "You multiplied your answer to (a) by 26: 24 × 26 = 624.",
+          "DEC-7.05/s3": "You multiplied your answer to (a) by 26: 24 × 26 = 624.",
+          "DEC-7.05/s4": "You multiplied your answer to (a) by 26: 24 × 26 = 624."
+        },
         "templateId": "DEC-7.05/t-exam-tiles",
         "numbers": [
           "5.76",
@@ -10426,6 +10618,12 @@
             "kg"
           ]
         },
+        "whys": {
+          "DEC-7.05/s1": "You multiplied your answer to (a) by 9: 22 × 9 = 198.",
+          "DEC-7.05/s2": "You multiplied your answer to (a) by 9: 22 × 9 = 198.",
+          "DEC-7.05/s3": "You multiplied your answer to (a) by 9: 22 × 9 = 198.",
+          "DEC-7.05/s4": "You multiplied your answer to (a) by 9: 22 × 9 = 198."
+        },
         "templateId": "DEC-7.05/t-exam-drum-cups",
         "numbers": [
           "3.74",
@@ -10492,6 +10690,12 @@
           "11.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.05/s1": "Cups twice as big fill half as many: 22 ÷ 2 = 11.",
+          "DEC-7.05/s2": "Cups twice as big fill half as many: 22 ÷ 2 = 11.",
+          "DEC-7.05/s3": "Cups twice as big fill half as many: 22 ÷ 2 = 11.",
+          "DEC-7.05/s4": "Cups twice as big fill half as many: 22 ÷ 2 = 11."
+        },
         "templateId": "DEC-7.05/t-exam-drum-cups",
         "numbers": [
           "3.74",

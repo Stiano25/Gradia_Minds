@@ -33,7 +33,7 @@ Family: Decimals (DEC) · Level 7.1 · Hard prerequisites: ROOT-decimals-to-hund
 ## We do
 1. Total value of 9 in 0.093 (s2) → 0 tenths, 9 hundredths: 9 × 0.01 = **0.09**
 2. Total value of 8 in 15.678 (s2) → 6 tenths, 7 hundredths, 8 thousandths: 8 × 0.001 = **0.008**
-3. Write 2.35 as a sum of the values of its digits (s3) → 2 + 0.3 + 0.05 = **2.35**, so the answer is 2 + 0.3 + 0.05
+3. Write 2.35 as a sum: 2 + 0.3 + ? Type the last value (s3) → 2 + 0.3 + **0.05**
 
 ## You do — rounds of 5 (illustration)
 - Easy: total value of 3 in 6.31 (0.3), total value of 8 in 0.085 (0.08)

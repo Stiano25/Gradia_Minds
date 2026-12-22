@@ -399,7 +399,7 @@
           {
             "t": "yes: 2 1/2 is more than 1",
             "ok": true,
-            "why": "Yes. Dividing by more than 1 gives 1 1/2."
+            "why": "Yes. Dividing by 2 1/2, more than 1, makes it smaller: 1 1/2."
           },
           {
             "t": "no: dividing always gives more",
@@ -524,7 +524,7 @@
       "did": "split the mixed numbers into whole parts and fraction parts",
       "stepId": "FRAC-7.11/s1",
       "prereqNodeId": "ROOT-mixed-numbers-to-improper-fractions",
-      "feedback": "Turn both mixed numbers into improper fractions first, then divide those."
+      "feedback": "Turn every mixed number into an improper fraction first, then divide."
     },
     {
       "id": "FRAC-7.11/m2",
@@ -642,7 +642,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 1/2 = 3/2 and 2 = 2/1.",
           "FRAC-7.11/s2": "1 1/2 = 3/2. Keep 3/2, flip 2 to 1/2, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "Your answer 3/4 is less than 1, so it stays a fraction."
         },
         "templateId": "FRAC-7.11/t-easy-mixed-by-two",
@@ -900,7 +900,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 2 1/2 = 5/2 and 3 = 3/1.",
           "FRAC-7.11/s2": "2 1/2 = 5/2. Keep 5/2, flip 3 to 1/3, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "Your answer 5/6 is less than 1, so it stays a fraction."
         },
         "templateId": "FRAC-7.11/t-easy-mixed-by-small-whole",
@@ -1136,7 +1136,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 2 1/4 = 9/4 and 5 = 5/1.",
           "FRAC-7.11/s2": "2 1/4 = 9/4. Keep 9/4, flip 5 to 1/5, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "Your answer 9/20 is less than 1, so it stays a fraction."
         },
         "templateId": "FRAC-7.11/t-easy-mixed-by-small-whole",
@@ -1431,7 +1431,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 1/2 = 3/2 and 5 = 5/1.",
           "FRAC-7.11/s2": "1 1/2 = 3/2. Keep 3/2, flip 5 to 1/5, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "Your answer 3/10 is less than 1, so it stays a fraction."
         },
         "templateId": "FRAC-7.11/t-easy-mixed-by-small-whole",
@@ -1490,7 +1490,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 1/4 = 5/4 and 2 = 2/1.",
           "FRAC-7.11/s2": "1 1/4 = 5/4. Keep 5/4, flip 2 to 1/2, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "Your answer 5/8 is less than 1, so it stays a fraction."
         },
         "templateId": "FRAC-7.11/t-easy-mixed-by-two",
@@ -1741,7 +1741,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 4/5 = 9/5 and 2 = 2/1.",
           "FRAC-7.11/s2": "1 4/5 = 9/5. Keep 9/5, flip 2 to 1/2, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "Your answer 9/10 is less than 1, so it stays a fraction."
         },
         "templateId": "FRAC-7.11/t-easy-mixed-by-two",
@@ -1800,7 +1800,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 3/4 = 7/4 and 4 = 4/1.",
           "FRAC-7.11/s2": "1 3/4 = 7/4. Keep 7/4, flip 4 to 1/4, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "Your answer 7/16 is less than 1, so it stays a fraction."
         },
         "templateId": "FRAC-7.11/t-easy-mixed-by-small-whole",
@@ -1918,7 +1918,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 1/3 = 4/3 and 3 = 3/1.",
           "FRAC-7.11/s2": "1 1/3 = 4/3. Keep 4/3, flip 3 to 1/3, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "Your answer 4/9 is less than 1, so it stays a fraction."
         },
         "templateId": "FRAC-7.11/t-easy-mixed-by-small-whole",
@@ -2048,7 +2048,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 2 1/2 = 5/2 and 2 = 2/1.",
           "FRAC-7.11/s2": "2 1/2 = 5/2. Keep 5/2, flip 2 to 1/2, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "2 1/2 ÷ 2 = 5/4, which is the mixed number 1 1/4."
         },
         "templateId": "FRAC-7.11/t-easy-mixed-by-two",
@@ -2166,7 +2166,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 2 2/3 = 8/3 and 3 = 3/1.",
           "FRAC-7.11/s2": "2 2/3 = 8/3. Keep 8/3, flip 3 to 1/3, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "Your answer 8/9 is less than 1, so it stays a fraction."
         },
         "templateId": "FRAC-7.11/t-easy-mixed-by-small-whole",
@@ -2347,7 +2347,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 2 3/4 = 11/4 and 5 = 5/1.",
           "FRAC-7.11/s2": "2 3/4 = 11/4. Keep 11/4, flip 5 to 1/5, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "Your answer 11/20 is less than 1, so it stays a fraction."
         },
         "templateId": "FRAC-7.11/t-easy-mixed-by-small-whole",
@@ -2406,7 +2406,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 3/4 = 7/4 and 5 = 5/1.",
           "FRAC-7.11/s2": "1 3/4 = 7/4. Keep 7/4, flip 5 to 1/5, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "Your answer 7/20 is less than 1, so it stays a fraction."
         },
         "templateId": "FRAC-7.11/t-easy-mixed-by-small-whole",
@@ -2592,7 +2592,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 1/3 = 4/3 and 5 = 5/1.",
           "FRAC-7.11/s2": "1 1/3 = 4/3. Keep 4/3, flip 5 to 1/5, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "Your answer 4/15 is less than 1, so it stays a fraction."
         },
         "templateId": "FRAC-7.11/t-easy-mixed-by-small-whole",
@@ -2651,7 +2651,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 2/5 = 7/5 and 2 = 2/1.",
           "FRAC-7.11/s2": "1 2/5 = 7/5. Keep 7/5, flip 2 to 1/2, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "Your answer 7/10 is less than 1, so it stays a fraction."
         },
         "templateId": "FRAC-7.11/t-easy-mixed-by-two",
@@ -2710,7 +2710,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 2 1/4 = 9/4 and 4 = 4/1.",
           "FRAC-7.11/s2": "2 1/4 = 9/4. Keep 9/4, flip 4 to 1/4, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "Your answer 9/16 is less than 1, so it stays a fraction."
         },
         "templateId": "FRAC-7.11/t-easy-mixed-by-small-whole",
@@ -2883,7 +2883,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 2 3/4 = 11/4 and 3 = 3/1.",
           "FRAC-7.11/s2": "2 3/4 = 11/4. Keep 11/4, flip 3 to 1/3, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "Your answer 11/12 is less than 1, so it stays a fraction."
         },
         "templateId": "FRAC-7.11/t-easy-mixed-by-small-whole",
@@ -3202,7 +3202,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 2 3/5 = 13/5 and 2 = 2/1.",
           "FRAC-7.11/s2": "2 3/5 = 13/5. Keep 13/5, flip 2 to 1/2, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "2 3/5 ÷ 2 = 13/10, which is the mixed number 1 3/10."
         },
         "templateId": "FRAC-7.11/t-easy-mixed-by-two",
@@ -3260,7 +3260,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 2 1/3 = 7/3 and 2 = 2/1.",
           "FRAC-7.11/s2": "2 1/3 = 7/3. Keep 7/3, flip 2 to 1/2, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "2 1/3 ÷ 2 = 7/6, which is the mixed number 1 1/6."
         },
         "templateId": "FRAC-7.11/t-easy-mixed-by-two",
@@ -3320,7 +3320,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 2 3/4 = 11/4 and 2 = 2/1.",
           "FRAC-7.11/s2": "2 3/4 = 11/4. Keep 11/4, flip 2 to 1/2, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "2 3/4 ÷ 2 = 11/8, which is the mixed number 1 3/8."
         },
         "templateId": "FRAC-7.11/t-easy-mixed-by-two",
@@ -3499,7 +3499,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 2 1/2 = 5/2 and 4 = 4/1.",
           "FRAC-7.11/s2": "2 1/2 = 5/2. Keep 5/2, flip 4 to 1/4, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "Your answer 5/8 is less than 1, so it stays a fraction."
         },
         "templateId": "FRAC-7.11/t-easy-mixed-by-small-whole",
@@ -3558,7 +3558,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 1/4 = 5/4 and 4 = 4/1.",
           "FRAC-7.11/s2": "1 1/4 = 5/4. Keep 5/4, flip 4 to 1/4, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "Your answer 5/16 is less than 1, so it stays a fraction."
         },
         "templateId": "FRAC-7.11/t-easy-mixed-by-small-whole",
@@ -3809,7 +3809,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 3/4 = 7/4 and 2 = 2/1.",
           "FRAC-7.11/s2": "1 3/4 = 7/4. Keep 7/4, flip 2 to 1/2, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "Your answer 7/8 is less than 1, so it stays a fraction."
         },
         "templateId": "FRAC-7.11/t-easy-mixed-by-two",
@@ -3929,7 +3929,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 2 1/4 = 9/4 and 2 = 2/1.",
           "FRAC-7.11/s2": "2 1/4 = 9/4. Keep 9/4, flip 2 to 1/2, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "2 1/4 ÷ 2 = 9/8, which is the mixed number 1 1/8."
         },
         "templateId": "FRAC-7.11/t-easy-mixed-by-two",
@@ -3986,7 +3986,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 3/4 = 7/4 and 3 = 3/1.",
           "FRAC-7.11/s2": "1 3/4 = 7/4. Keep 7/4, flip 3 to 1/3, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "Your answer 7/12 is less than 1, so it stays a fraction."
         },
         "templateId": "FRAC-7.11/t-easy-mixed-by-small-whole",
@@ -4104,7 +4104,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 2 1/3 = 7/3 and 3 = 3/1.",
           "FRAC-7.11/s2": "2 1/3 = 7/3. Keep 7/3, flip 3 to 1/3, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "Your answer 7/9 is less than 1, so it stays a fraction."
         },
         "templateId": "FRAC-7.11/t-easy-mixed-by-small-whole",
@@ -4212,32 +4212,29 @@
     "standard": [
       {
         "id": "FRAC-7.11/f1-01",
-        "prompt": "Work out 2 1/3 ÷ 1 1/2. Type the answer.",
+        "prompt": "Divide 3 1/3 by 7. Type the answer.",
         "context": null,
-        "answer": "1 5/9",
+        "answer": "10/21",
         "accepted": [
-          "14/9",
-          "1 5/9"
+          "10/21"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 2 1/3 = 7/3 and 1 1/2 = 3/2.",
-          "FRAC-7.11/s2": "2 1/3 = 7/3. Keep 7/3, flip 1 1/2 to 2/3, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "2 1/3 ÷ 1 1/2 = 14/9, which is the mixed number 1 5/9."
+          "FRAC-7.11/s1": "As improper fractions: 3 1/3 = 10/3 and 7 = 7/1.",
+          "FRAC-7.11/s2": "3 1/3 = 10/3. Keep 10/3, flip 7 to 1/7, and multiply.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "Your answer 10/21 is less than 1, so it stays a fraction."
         },
-        "templateId": "FRAC-7.11/t-std-two-mixed",
+        "templateId": "FRAC-7.11/t-std-mixed-whole",
         "numbers": [
-          "2",
-          "1",
           "3",
           "1",
-          "1",
-          "2"
+          "3",
+          "7"
         ],
         "distractors": [
           {
-            "value": "2 2/3",
+            "value": "16/21",
             "mistakeId": "FRAC-7.11/m1",
             "failingStep": "FRAC-7.11/s1",
             "reveals": [
@@ -4245,7 +4242,7 @@
             ]
           },
           {
-            "value": "2",
+            "value": "3/7",
             "mistakeId": "FRAC-7.11/m1",
             "failingStep": "FRAC-7.11/s1",
             "reveals": [
@@ -4253,7 +4250,7 @@
             ]
           },
           {
-            "value": "2/9",
+            "value": "1/21",
             "mistakeId": "FRAC-7.11/m1",
             "failingStep": "FRAC-7.11/s1",
             "reveals": [
@@ -4261,7 +4258,7 @@
             ]
           },
           {
-            "value": "3 1/2",
+            "value": "23 1/3",
             "mistakeId": "FRAC-7.11/m2",
             "failingStep": "FRAC-7.11/s2",
             "reveals": [
@@ -4272,310 +4269,14 @@
       },
       {
         "id": "FRAC-7.11/f2-01",
-        "prompt": "Work out 1 1/2 ÷ 1 1/3. Type the answer.",
-        "context": null,
-        "answer": "1 1/8",
+        "prompt": "Imagine a roll of fencing wire is 9 1/4 metres long. It is cut into pieces 1 1/3 metres long.\nHow many full pieces can be cut from the roll? Type the answer.",
+        "context": "wire-37-4-4-3",
+        "answer": "6",
         "accepted": [
-          "9/8",
-          "1 1/8",
-          "1.125",
-          "1.1250"
-        ],
-        "form": null,
-        "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 1 1/2 = 3/2 and 1 1/3 = 4/3.",
-          "FRAC-7.11/s2": "1 1/2 = 3/2. Keep 3/2, flip 1 1/3 to 3/4, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "1 1/2 ÷ 1 1/3 = 9/8, which is the mixed number 1 1/8."
-        },
-        "templateId": "FRAC-7.11/t-std-two-mixed",
-        "numbers": [
-          "1",
-          "1",
-          "2",
-          "1",
-          "1",
-          "3"
-        ],
-        "distractors": [
-          {
-            "value": "2 1/2",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "1",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "3/8",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "2",
-            "mistakeId": "FRAC-7.11/m2",
-            "failingStep": "FRAC-7.11/s2",
-            "reveals": [
-              "FRAC-7.10"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.11/f3-01",
-        "prompt": "Work out 1 2/3 ÷ 1/4. Type the answer.",
-        "context": null,
-        "answer": "6 2/3",
-        "accepted": [
-          "20/3",
-          "6 2/3"
-        ],
-        "form": null,
-        "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 1 2/3 = 5/3 and 1/4.",
-          "FRAC-7.11/s2": "1 2/3 = 5/3. Keep 5/3, flip 1/4 to 4/1, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "1 2/3 ÷ 1/4 = 20/3, which is the mixed number 6 2/3."
-        },
-        "templateId": "FRAC-7.11/t-std-mixed-frac",
-        "numbers": [
-          "1",
-          "2",
-          "3",
-          "1",
-          "4"
-        ],
-        "distractors": [
-          {
-            "value": "2 2/3",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "5/12",
-            "mistakeId": "FRAC-7.11/m2",
-            "failingStep": "FRAC-7.11/s2",
-            "reveals": [
-              "FRAC-7.10"
-            ]
-          },
-          {
-            "value": "3/20",
-            "mistakeId": "FRAC-7.11/m3",
-            "failingStep": "FRAC-7.11/s2",
-            "reveals": [
-              "FRAC-7.10"
-            ]
-          },
-          {
-            "value": "2 2/5",
-            "mistakeId": "FRAC-7.11/m4",
-            "failingStep": "FRAC-7.11/s2",
-            "reveals": [
-              "FRAC-7.10"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.11/f4-01",
-        "prompt": "Work out 2 1/4 ÷ 1 2/3. Type the answer.",
-        "context": null,
-        "answer": "1 7/20",
-        "accepted": [
-          "27/20",
-          "1 7/20",
-          "1.35",
-          "1.350"
-        ],
-        "form": null,
-        "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 2 1/4 = 9/4 and 1 2/3 = 5/3.",
-          "FRAC-7.11/s2": "2 1/4 = 9/4. Keep 9/4, flip 1 2/3 to 3/5, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "2 1/4 ÷ 1 2/3 = 27/20, which is the mixed number 1 7/20."
-        },
-        "templateId": "FRAC-7.11/t-std-two-mixed",
-        "numbers": [
-          "2",
-          "1",
-          "4",
-          "1",
-          "2",
-          "3"
-        ],
-        "distractors": [
-          {
-            "value": "2 3/8",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "2",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "3/20",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "3 3/4",
-            "mistakeId": "FRAC-7.11/m2",
-            "failingStep": "FRAC-7.11/s2",
-            "reveals": [
-              "FRAC-7.10"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.11/f5-01",
-        "prompt": "Work out 1 3/4 ÷ 1 1/2. Type the answer.",
-        "context": null,
-        "answer": "1 1/6",
-        "accepted": [
-          "7/6",
-          "1 1/6"
-        ],
-        "form": null,
-        "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 1 3/4 = 7/4 and 1 1/2 = 3/2.",
-          "FRAC-7.11/s2": "1 3/4 = 7/4. Keep 7/4, flip 1 1/2 to 2/3, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "1 3/4 ÷ 1 1/2 = 7/6, which is the mixed number 1 1/6."
-        },
-        "templateId": "FRAC-7.11/t-std-two-mixed",
-        "numbers": [
-          "1",
-          "3",
-          "4",
-          "1",
-          "1",
-          "2"
-        ],
-        "distractors": [
-          {
-            "value": "2 1/2",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "1",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "1/2",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "2 5/8",
-            "mistakeId": "FRAC-7.11/m2",
-            "failingStep": "FRAC-7.11/s2",
-            "reveals": [
-              "FRAC-7.10"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.11/f6-01",
-        "prompt": "Work out 1 1/2 ÷ 2/3. Type the answer.",
-        "context": null,
-        "answer": "2 1/4",
-        "accepted": [
-          "9/4",
-          "2 1/4",
-          "2.25",
-          "2.250"
-        ],
-        "form": null,
-        "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 1 1/2 = 3/2 and 2/3.",
-          "FRAC-7.11/s2": "1 1/2 = 3/2. Keep 3/2, flip 2/3 to 3/2, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "1 1/2 ÷ 2/3 = 9/4, which is the mixed number 2 1/4."
-        },
-        "templateId": "FRAC-7.11/t-std-mixed-frac",
-        "numbers": [
-          "1",
-          "1",
-          "2",
-          "2",
-          "3"
-        ],
-        "distractors": [
-          {
-            "value": "3/4",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "1",
-            "mistakeId": "FRAC-7.11/m2",
-            "failingStep": "FRAC-7.11/s2",
-            "reveals": [
-              "FRAC-7.10"
-            ]
-          },
-          {
-            "value": "4/9",
-            "mistakeId": "FRAC-7.11/m3",
-            "failingStep": "FRAC-7.11/s2",
-            "reveals": [
-              "FRAC-7.10"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.11/f7-01",
-        "prompt": "Imagine a roll of fencing wire is 7 1/3 metres long. It is cut into pieces 1 1/3 metres long.\nHow many full pieces can be cut from the roll? Type the answer.",
-        "context": "wire-22-3-4-3",
-        "answer": "5",
-        "accepted": [
-          "5",
-          "5.0",
-          "+5",
-          "5.00"
+          "6",
+          "6.0",
+          "+6",
+          "6.00"
         ],
         "form": null,
         "unit": {
@@ -4588,23 +4289,23 @@
           ]
         },
         "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 7 1/3 = 22/3 and 1 1/3 = 4/3.",
-          "FRAC-7.11/s2": "7 1/3 = 22/3. Keep 22/3, flip 1 1/3 to 3/4, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "7 1/3 ÷ 1 1/3 = 5 1/2. Only full ones count, so the answer is 5."
+          "FRAC-7.11/s1": "As improper fractions: 9 1/4 = 37/4 and 1 1/3 = 4/3.",
+          "FRAC-7.11/s2": "9 1/4 = 37/4. Keep 37/4, flip 1 1/3 to 3/4, and multiply.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "9 1/4 ÷ 1 1/3 = 6 15/16. Only full ones count, so the answer is 6."
         },
         "templateId": "FRAC-7.11/t-std-wire-word",
         "numbers": [
-          "7",
+          "9",
           "1",
-          "3",
+          "4",
           "1",
           "1",
           "3"
         ],
         "distractors": [
           {
-            "value": "5 1/2",
+            "value": "6 15/16",
             "mistakeId": "FRAC-7.11/m5",
             "failingStep": "FRAC-7.11/s4",
             "reveals": [
@@ -4612,11 +4313,279 @@
             ]
           },
           {
-            "value": "6",
+            "value": "7",
             "mistakeId": "FRAC-7.11/m5",
             "failingStep": "FRAC-7.11/s4",
             "reveals": [
               "FRAC-7.11"
+            ]
+          },
+          {
+            "value": "9 3/4",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "9",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.11/f3-01",
+        "prompt": "Work out 1 2/3 ÷ 2/3. Type the answer.",
+        "context": null,
+        "answer": "2 1/2",
+        "accepted": [
+          "5/2",
+          "2 1/2",
+          "2.5",
+          "2.50"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.11/s1": "As improper fractions: 1 2/3 = 5/3 and 2/3.",
+          "FRAC-7.11/s2": "1 2/3 = 5/3. Keep 5/3, flip 2/3 to 3/2, and multiply.",
+          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "1 2/3 ÷ 2/3 = 5/2, which is the mixed number 2 1/2."
+        },
+        "templateId": "FRAC-7.11/t-std-mixed-frac",
+        "numbers": [
+          "1",
+          "2",
+          "3",
+          "2",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "1",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "1 1/9",
+            "mistakeId": "FRAC-7.11/m2",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "2/5",
+            "mistakeId": "FRAC-7.11/m3",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "9/10",
+            "mistakeId": "FRAC-7.11/m4",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.11/f4-01",
+        "prompt": "Imagine a roll of fencing wire is 9 2/3 metres long. It is cut into pieces 1 1/2 metres long.\nHow many full pieces can be cut from the roll? Type the answer.",
+        "context": "wire-29-3-3-2",
+        "answer": "6",
+        "accepted": [
+          "6",
+          "6.0",
+          "+6",
+          "6.00"
+        ],
+        "form": null,
+        "unit": {
+          "want": "pieces",
+          "choices": [
+            "m",
+            "KSh",
+            "kg",
+            "pieces"
+          ]
+        },
+        "whys": {
+          "FRAC-7.11/s1": "As improper fractions: 9 2/3 = 29/3 and 1 1/2 = 3/2.",
+          "FRAC-7.11/s2": "9 2/3 = 29/3. Keep 29/3, flip 1 1/2 to 2/3, and multiply.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "9 2/3 ÷ 1 1/2 = 6 4/9. Only full ones count, so the answer is 6."
+        },
+        "templateId": "FRAC-7.11/t-std-wire-word",
+        "numbers": [
+          "9",
+          "2",
+          "3",
+          "1",
+          "1",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "6 4/9",
+            "mistakeId": "FRAC-7.11/m5",
+            "failingStep": "FRAC-7.11/s4",
+            "reveals": [
+              "FRAC-7.11"
+            ]
+          },
+          {
+            "value": "7",
+            "mistakeId": "FRAC-7.11/m5",
+            "failingStep": "FRAC-7.11/s4",
+            "reveals": [
+              "FRAC-7.11"
+            ]
+          },
+          {
+            "value": "10 1/3",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "9",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.11/f5-01",
+        "prompt": "Divide 2 1/3 by 7. Type the answer.",
+        "context": null,
+        "answer": "1/3",
+        "accepted": [
+          "1/3"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.11/s1": "As improper fractions: 2 1/3 = 7/3 and 7 = 7/1.",
+          "FRAC-7.11/s2": "2 1/3 = 7/3. Keep 7/3, flip 7 to 1/7, and multiply.",
+          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "Your answer 1/3 is less than 1, so it stays a fraction."
+        },
+        "templateId": "FRAC-7.11/t-std-mixed-whole",
+        "numbers": [
+          "2",
+          "1",
+          "3",
+          "7"
+        ],
+        "distractors": [
+          {
+            "value": "13/21",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "2/7",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "1/21",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "16 1/3",
+            "mistakeId": "FRAC-7.11/m2",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.11/f6-01",
+        "prompt": "Imagine a roll of fencing wire is 8 2/3 metres long. It is cut into pieces 1 1/3 metres long.\nHow many full pieces can be cut from the roll? Type the answer.",
+        "context": "wire-26-3-4-3",
+        "answer": "6",
+        "accepted": [
+          "6",
+          "6.0",
+          "+6",
+          "6.00"
+        ],
+        "form": null,
+        "unit": {
+          "want": "pieces",
+          "choices": [
+            "m",
+            "KSh",
+            "kg",
+            "pieces"
+          ]
+        },
+        "whys": {
+          "FRAC-7.11/s1": "As improper fractions: 8 2/3 = 26/3 and 1 1/3 = 4/3.",
+          "FRAC-7.11/s2": "8 2/3 = 26/3. Keep 26/3, flip 1 1/3 to 3/4, and multiply.",
+          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "8 2/3 ÷ 1 1/3 = 6 1/2. Only full ones count, so the answer is 6."
+        },
+        "templateId": "FRAC-7.11/t-std-wire-word",
+        "numbers": [
+          "8",
+          "2",
+          "3",
+          "1",
+          "1",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "6 1/2",
+            "mistakeId": "FRAC-7.11/m5",
+            "failingStep": "FRAC-7.11/s4",
+            "reveals": [
+              "FRAC-7.11"
+            ]
+          },
+          {
+            "value": "7",
+            "mistakeId": "FRAC-7.11/m5",
+            "failingStep": "FRAC-7.11/s4",
+            "reveals": [
+              "FRAC-7.11"
+            ]
+          },
+          {
+            "value": "10",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
             ]
           },
           {
@@ -4626,9 +4595,72 @@
             "reveals": [
               "ROOT-mixed-numbers-to-improper-fractions"
             ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.11/f7-01",
+        "prompt": "Imagine a roll of fencing wire is 8 3/5 metres long. It is cut into pieces 1 1/3 metres long.\nHow many full pieces can be cut from the roll? Type the answer.",
+        "context": "wire-43-5-4-3",
+        "answer": "6",
+        "accepted": [
+          "6",
+          "6.0",
+          "+6",
+          "6.00"
+        ],
+        "form": null,
+        "unit": {
+          "want": "pieces",
+          "choices": [
+            "m",
+            "KSh",
+            "kg",
+            "pieces"
+          ]
+        },
+        "whys": {
+          "FRAC-7.11/s1": "As improper fractions: 8 3/5 = 43/5 and 1 1/3 = 4/3.",
+          "FRAC-7.11/s2": "8 3/5 = 43/5. Keep 43/5, flip 1 1/3 to 3/4, and multiply.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "8 3/5 ÷ 1 1/3 = 6 9/20. Only full ones count, so the answer is 6."
+        },
+        "templateId": "FRAC-7.11/t-std-wire-word",
+        "numbers": [
+          "8",
+          "3",
+          "5",
+          "1",
+          "1",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "6 9/20",
+            "mistakeId": "FRAC-7.11/m5",
+            "failingStep": "FRAC-7.11/s4",
+            "reveals": [
+              "FRAC-7.11"
+            ]
           },
           {
             "value": "7",
+            "mistakeId": "FRAC-7.11/m5",
+            "failingStep": "FRAC-7.11/s4",
+            "reveals": [
+              "FRAC-7.11"
+            ]
+          },
+          {
+            "value": "9 4/5",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "8",
             "mistakeId": "FRAC-7.11/m1",
             "failingStep": "FRAC-7.11/s1",
             "reveals": [
@@ -4639,7 +4671,7 @@
       },
       {
         "id": "FRAC-7.11/f8-01",
-        "prompt": "Work out 1 1/2 ÷ 1/4. Give your answer as a mixed number.",
+        "prompt": "Work out 1 1/2 ÷ 1/4. Type the answer.",
         "context": null,
         "answer": "6",
         "accepted": [
@@ -4648,14 +4680,14 @@
           "+6",
           "6.00"
         ],
-        "form": "mixed",
+        "form": null,
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 1/2 = 3/2 and 1/4.",
           "FRAC-7.11/s2": "1 1/2 = 3/2. Keep 3/2, flip 1/4 to 4/1, and multiply.",
           "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "Your answer came out as the whole number 6, so no mixed number was needed."
         },
-        "templateId": "FRAC-7.11/t-std-mixed-number-answer",
+        "templateId": "FRAC-7.11/t-std-mixed-frac",
         "numbers": [
           "1",
           "1",
@@ -4700,34 +4732,59 @@
       },
       {
         "id": "FRAC-7.11/f9-01",
-        "prompt": "Work out 1 2/3 ÷ 1 1/3. Type the answer.",
-        "context": null,
-        "answer": "1 1/4",
+        "prompt": "Imagine a roll of fencing wire is 5 1/3 metres long. It is cut into pieces 1 1/2 metres long.\nHow many full pieces can be cut from the roll? Type the answer.",
+        "context": "wire-16-3-3-2",
+        "answer": "3",
         "accepted": [
-          "5/4",
-          "1 1/4",
-          "1.25",
-          "1.250"
+          "3",
+          "3.0",
+          "+3",
+          "3.00"
         ],
         "form": null,
-        "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 1 2/3 = 5/3 and 1 1/3 = 4/3.",
-          "FRAC-7.11/s2": "1 2/3 = 5/3. Keep 5/3, flip 1 1/3 to 3/4, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "1 2/3 ÷ 1 1/3 = 5/4, which is the mixed number 1 1/4."
+        "unit": {
+          "want": "pieces",
+          "choices": [
+            "m",
+            "KSh",
+            "kg",
+            "pieces"
+          ]
         },
-        "templateId": "FRAC-7.11/t-std-two-mixed",
+        "whys": {
+          "FRAC-7.11/s1": "As improper fractions: 5 1/3 = 16/3 and 1 1/2 = 3/2.",
+          "FRAC-7.11/s2": "5 1/3 = 16/3. Keep 16/3, flip 1 1/2 to 2/3, and multiply.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "5 1/3 ÷ 1 1/2 = 3 5/9. Only full ones count, so the answer is 3."
+        },
+        "templateId": "FRAC-7.11/t-std-wire-word",
         "numbers": [
+          "5",
           "1",
-          "2",
           "3",
           "1",
           "1",
-          "3"
+          "2"
         ],
         "distractors": [
           {
-            "value": "3",
+            "value": "3 5/9",
+            "mistakeId": "FRAC-7.11/m5",
+            "failingStep": "FRAC-7.11/s4",
+            "reveals": [
+              "FRAC-7.11"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "FRAC-7.11/m5",
+            "failingStep": "FRAC-7.11/s4",
+            "reveals": [
+              "FRAC-7.11"
+            ]
+          },
+          {
+            "value": "5 2/3",
             "mistakeId": "FRAC-7.11/m1",
             "failingStep": "FRAC-7.11/s1",
             "reveals": [
@@ -4735,27 +4792,11 @@
             ]
           },
           {
-            "value": "1",
+            "value": "5",
             "mistakeId": "FRAC-7.11/m1",
             "failingStep": "FRAC-7.11/s1",
             "reveals": [
               "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "1/2",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "2 2/9",
-            "mistakeId": "FRAC-7.11/m2",
-            "failingStep": "FRAC-7.11/s2",
-            "reveals": [
-              "FRAC-7.10"
             ]
           }
         ]
@@ -4784,7 +4825,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 9 2/5 = 47/5 and 1 1/2 = 3/2.",
           "FRAC-7.11/s2": "9 2/5 = 47/5. Keep 47/5, flip 1 1/2 to 2/3, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "9 2/5 ÷ 1 1/2 = 6 4/15. Only full ones count, so the answer is 6."
         },
         "templateId": "FRAC-7.11/t-std-wire-word",
@@ -4833,59 +4874,33 @@
       },
       {
         "id": "FRAC-7.11/f11-01",
-        "prompt": "Imagine a roll of fencing wire is 9 2/3 metres long. It is cut into pieces 1 1/2 metres long.\nHow many full pieces can be cut from the roll? Type the answer.",
-        "context": "wire-29-3-3-2",
-        "answer": "6",
+        "prompt": "Work out 1 1/2 ÷ 2/5. Type the answer.",
+        "context": null,
+        "answer": "3 3/4",
         "accepted": [
-          "6",
-          "6.0",
-          "+6",
-          "6.00"
+          "15/4",
+          "3 3/4",
+          "3.75",
+          "3.750"
         ],
         "form": null,
-        "unit": {
-          "want": "pieces",
-          "choices": [
-            "m",
-            "KSh",
-            "kg",
-            "pieces"
-          ]
-        },
         "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 9 2/3 = 29/3 and 1 1/2 = 3/2.",
-          "FRAC-7.11/s2": "9 2/3 = 29/3. Keep 29/3, flip 1 1/2 to 2/3, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "9 2/3 ÷ 1 1/2 = 6 4/9. Only full ones count, so the answer is 6."
+          "FRAC-7.11/s1": "As improper fractions: 1 1/2 = 3/2 and 2/5.",
+          "FRAC-7.11/s2": "1 1/2 = 3/2. Keep 3/2, flip 2/5 to 5/2, and multiply.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "1 1/2 ÷ 2/5 = 15/4, which is the mixed number 3 3/4."
         },
-        "templateId": "FRAC-7.11/t-std-wire-word",
+        "templateId": "FRAC-7.11/t-std-mixed-frac",
         "numbers": [
-          "9",
+          "1",
+          "1",
           "2",
-          "3",
-          "1",
-          "1",
-          "2"
+          "2",
+          "5"
         ],
         "distractors": [
           {
-            "value": "6 4/9",
-            "mistakeId": "FRAC-7.11/m5",
-            "failingStep": "FRAC-7.11/s4",
-            "reveals": [
-              "FRAC-7.11"
-            ]
-          },
-          {
-            "value": "7",
-            "mistakeId": "FRAC-7.11/m5",
-            "failingStep": "FRAC-7.11/s4",
-            "reveals": [
-              "FRAC-7.11"
-            ]
-          },
-          {
-            "value": "10 1/3",
+            "value": "1 1/4",
             "mistakeId": "FRAC-7.11/m1",
             "failingStep": "FRAC-7.11/s1",
             "reveals": [
@@ -4893,52 +4908,7 @@
             ]
           },
           {
-            "value": "9",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.11/f12-01",
-        "prompt": "Work out 1 3/4 ÷ 2/3. Give your answer as a mixed number.",
-        "context": null,
-        "answer": "2 5/8",
-        "accepted": [
-          "21/8",
-          "2 5/8",
-          "2.625",
-          "2.6250"
-        ],
-        "form": "mixed",
-        "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 1 3/4 = 7/4 and 2/3.",
-          "FRAC-7.11/s2": "1 3/4 = 7/4. Keep 7/4, flip 2/3 to 3/2, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "1 3/4 ÷ 2/3 = 21/8, which is the mixed number 2 5/8."
-        },
-        "templateId": "FRAC-7.11/t-std-mixed-number-answer",
-        "numbers": [
-          "1",
-          "3",
-          "4",
-          "2",
-          "3"
-        ],
-        "distractors": [
-          {
-            "value": "1 1/8",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "1 1/6",
+            "value": "3/5",
             "mistakeId": "FRAC-7.11/m2",
             "failingStep": "FRAC-7.11/s2",
             "reveals": [
@@ -4946,7 +4916,7 @@
             ]
           },
           {
-            "value": "8/21",
+            "value": "4/15",
             "mistakeId": "FRAC-7.11/m3",
             "failingStep": "FRAC-7.11/s2",
             "reveals": [
@@ -4954,7 +4924,66 @@
             ]
           },
           {
-            "value": "6/7",
+            "value": "1 2/3",
+            "mistakeId": "FRAC-7.11/m4",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.11/f12-01",
+        "prompt": "Work out 1 2/3 ÷ 1/4. Type the answer.",
+        "context": null,
+        "answer": "6 2/3",
+        "accepted": [
+          "20/3",
+          "6 2/3"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.11/s1": "As improper fractions: 1 2/3 = 5/3 and 1/4.",
+          "FRAC-7.11/s2": "1 2/3 = 5/3. Keep 5/3, flip 1/4 to 4/1, and multiply.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "1 2/3 ÷ 1/4 = 20/3, which is the mixed number 6 2/3."
+        },
+        "templateId": "FRAC-7.11/t-std-mixed-frac",
+        "numbers": [
+          "1",
+          "2",
+          "3",
+          "1",
+          "4"
+        ],
+        "distractors": [
+          {
+            "value": "2 2/3",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "5/12",
+            "mistakeId": "FRAC-7.11/m2",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "3/20",
+            "mistakeId": "FRAC-7.11/m3",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "2 2/5",
             "mistakeId": "FRAC-7.11/m4",
             "failingStep": "FRAC-7.11/s2",
             "reveals": [
@@ -5025,111 +5054,40 @@
         ]
       },
       {
-        "id": "FRAC-7.11/f15-01",
-        "prompt": "Imagine a roll of fencing wire is 7 1/3 metres long. It is cut into pieces 1 1/2 metres long.\nHow many full pieces can be cut from the roll? Type the answer.",
-        "context": "wire-22-3-3-2",
-        "answer": "4",
-        "accepted": [
-          "4",
-          "4.0",
-          "+4",
-          "4.00"
-        ],
-        "form": null,
-        "unit": {
-          "want": "pieces",
-          "choices": [
-            "m",
-            "KSh",
-            "kg",
-            "pieces"
-          ]
-        },
-        "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 7 1/3 = 22/3 and 1 1/2 = 3/2.",
-          "FRAC-7.11/s2": "7 1/3 = 22/3. Keep 22/3, flip 1 1/2 to 2/3, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "7 1/3 ÷ 1 1/2 = 4 8/9. Only full ones count, so the answer is 4."
-        },
-        "templateId": "FRAC-7.11/t-std-wire-word",
-        "numbers": [
-          "7",
-          "1",
-          "3",
-          "1",
-          "1",
-          "2"
-        ],
-        "distractors": [
-          {
-            "value": "4 8/9",
-            "mistakeId": "FRAC-7.11/m5",
-            "failingStep": "FRAC-7.11/s4",
-            "reveals": [
-              "FRAC-7.11"
-            ]
-          },
-          {
-            "value": "5",
-            "mistakeId": "FRAC-7.11/m5",
-            "failingStep": "FRAC-7.11/s4",
-            "reveals": [
-              "FRAC-7.11"
-            ]
-          },
-          {
-            "value": "7 2/3",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "7",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.11/f16-01",
-        "prompt": "Work out 1 1/3 ÷ 1/4. Type the answer.",
+        "id": "FRAC-7.11/f14-01",
+        "prompt": "Work out 1 2/3 ÷ 4/5. Give your answer as a mixed number.",
         "context": null,
-        "answer": "5 1/3",
+        "answer": "2 1/12",
         "accepted": [
-          "16/3",
-          "5 1/3"
+          "25/12",
+          "2 1/12"
         ],
-        "form": null,
+        "form": "mixed",
         "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 1 1/3 = 4/3 and 1/4.",
-          "FRAC-7.11/s2": "1 1/3 = 4/3. Keep 4/3, flip 1/4 to 4/1, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "1 1/3 ÷ 1/4 = 16/3, which is the mixed number 5 1/3."
+          "FRAC-7.11/s1": "As improper fractions: 1 2/3 = 5/3 and 4/5.",
+          "FRAC-7.11/s2": "1 2/3 = 5/3. Keep 5/3, flip 4/5 to 5/4, and multiply.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "1 2/3 ÷ 4/5 = 25/12, which is the mixed number 2 1/12."
         },
-        "templateId": "FRAC-7.11/t-std-mixed-frac",
+        "templateId": "FRAC-7.11/t-std-mixed-number-answer",
         "numbers": [
           "1",
-          "1",
+          "2",
           "3",
-          "1",
-          "4"
+          "4",
+          "5"
         ],
         "distractors": [
+          {
+            "value": "5/6",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
           {
             "value": "1 1/3",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "1/3",
             "mistakeId": "FRAC-7.11/m2",
             "failingStep": "FRAC-7.11/s2",
             "reveals": [
@@ -5137,7 +5095,7 @@
             ]
           },
           {
-            "value": "3/16",
+            "value": "12/25",
             "mistakeId": "FRAC-7.11/m3",
             "failingStep": "FRAC-7.11/s2",
             "reveals": [
@@ -5145,7 +5103,66 @@
             ]
           },
           {
-            "value": "3",
+            "value": "3/4",
+            "mistakeId": "FRAC-7.11/m4",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.11/f15-01",
+        "prompt": "Work out 1 1/3 ÷ 3/5. Give your answer as a mixed number.",
+        "context": null,
+        "answer": "2 2/9",
+        "accepted": [
+          "20/9",
+          "2 2/9"
+        ],
+        "form": "mixed",
+        "whys": {
+          "FRAC-7.11/s1": "As improper fractions: 1 1/3 = 4/3 and 3/5.",
+          "FRAC-7.11/s2": "1 1/3 = 4/3. Keep 4/3, flip 3/5 to 5/3, and multiply.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "1 1/3 ÷ 3/5 = 20/9, which is the mixed number 2 2/9."
+        },
+        "templateId": "FRAC-7.11/t-std-mixed-number-answer",
+        "numbers": [
+          "1",
+          "1",
+          "3",
+          "3",
+          "5"
+        ],
+        "distractors": [
+          {
+            "value": "5/9",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "4/5",
+            "mistakeId": "FRAC-7.11/m2",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "9/20",
+            "mistakeId": "FRAC-7.11/m3",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "1 1/4",
             "mistakeId": "FRAC-7.11/m4",
             "failingStep": "FRAC-7.11/s2",
             "reveals": [
@@ -5156,34 +5173,32 @@
       },
       {
         "id": "FRAC-7.11/f17-01",
-        "prompt": "Work out 2 3/4 ÷ 1 2/3. Type the answer.",
+        "prompt": "Work out 1 2/3 ÷ 1 1/2. Type the answer.",
         "context": null,
-        "answer": "1 13/20",
+        "answer": "1 1/9",
         "accepted": [
-          "33/20",
-          "1 13/20",
-          "1.65",
-          "1.650"
+          "10/9",
+          "1 1/9"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 2 3/4 = 11/4 and 1 2/3 = 5/3.",
-          "FRAC-7.11/s2": "2 3/4 = 11/4. Keep 11/4, flip 1 2/3 to 3/5, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "2 3/4 ÷ 1 2/3 = 33/20, which is the mixed number 1 13/20."
+          "FRAC-7.11/s1": "As improper fractions: 1 2/3 = 5/3 and 1 1/2 = 3/2.",
+          "FRAC-7.11/s2": "1 2/3 = 5/3. Keep 5/3, flip 1 1/2 to 2/3, and multiply.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "1 2/3 ÷ 1 1/2 = 10/9, which is the mixed number 1 1/9."
         },
         "templateId": "FRAC-7.11/t-std-two-mixed",
         "numbers": [
-          "2",
-          "3",
-          "4",
           "1",
           "2",
-          "3"
+          "3",
+          "1",
+          "1",
+          "2"
         ],
         "distractors": [
           {
-            "value": "3 1/8",
+            "value": "2 1/3",
             "mistakeId": "FRAC-7.11/m1",
             "failingStep": "FRAC-7.11/s1",
             "reveals": [
@@ -5191,7 +5206,7 @@
             ]
           },
           {
-            "value": "2",
+            "value": "1",
             "mistakeId": "FRAC-7.11/m1",
             "failingStep": "FRAC-7.11/s1",
             "reveals": [
@@ -5199,7 +5214,7 @@
             ]
           },
           {
-            "value": "9/20",
+            "value": "4/9",
             "mistakeId": "FRAC-7.11/m1",
             "failingStep": "FRAC-7.11/s1",
             "reveals": [
@@ -5207,7 +5222,7 @@
             ]
           },
           {
-            "value": "4 7/12",
+            "value": "2 1/2",
             "mistakeId": "FRAC-7.11/m2",
             "failingStep": "FRAC-7.11/s2",
             "reveals": [
@@ -5218,33 +5233,31 @@
       },
       {
         "id": "FRAC-7.11/f18-01",
-        "prompt": "Work out 1 3/4 ÷ 2/3. Type the answer.",
+        "prompt": "Work out 1 1/4 ÷ 3/5. Give your answer as a mixed number.",
         "context": null,
-        "answer": "2 5/8",
+        "answer": "2 1/12",
         "accepted": [
-          "21/8",
-          "2 5/8",
-          "2.625",
-          "2.6250"
+          "25/12",
+          "2 1/12"
         ],
-        "form": null,
+        "form": "mixed",
         "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 1 3/4 = 7/4 and 2/3.",
-          "FRAC-7.11/s2": "1 3/4 = 7/4. Keep 7/4, flip 2/3 to 3/2, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "1 3/4 ÷ 2/3 = 21/8, which is the mixed number 2 5/8."
+          "FRAC-7.11/s1": "As improper fractions: 1 1/4 = 5/4 and 3/5.",
+          "FRAC-7.11/s2": "1 1/4 = 5/4. Keep 5/4, flip 3/5 to 5/3, and multiply.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "1 1/4 ÷ 3/5 = 25/12, which is the mixed number 2 1/12."
         },
-        "templateId": "FRAC-7.11/t-std-mixed-frac",
+        "templateId": "FRAC-7.11/t-std-mixed-number-answer",
         "numbers": [
           "1",
-          "3",
+          "1",
           "4",
-          "2",
-          "3"
+          "3",
+          "5"
         ],
         "distractors": [
           {
-            "value": "1 1/8",
+            "value": "5/12",
             "mistakeId": "FRAC-7.11/m1",
             "failingStep": "FRAC-7.11/s1",
             "reveals": [
@@ -5252,7 +5265,7 @@
             ]
           },
           {
-            "value": "1 1/6",
+            "value": "3/4",
             "mistakeId": "FRAC-7.11/m2",
             "failingStep": "FRAC-7.11/s2",
             "reveals": [
@@ -5260,7 +5273,7 @@
             ]
           },
           {
-            "value": "8/21",
+            "value": "12/25",
             "mistakeId": "FRAC-7.11/m3",
             "failingStep": "FRAC-7.11/s2",
             "reveals": [
@@ -5268,7 +5281,7 @@
             ]
           },
           {
-            "value": "6/7",
+            "value": "1 1/3",
             "mistakeId": "FRAC-7.11/m4",
             "failingStep": "FRAC-7.11/s2",
             "reveals": [
@@ -5279,29 +5292,89 @@
       },
       {
         "id": "FRAC-7.11/f19-01",
-        "prompt": "Work out 1 1/3 ÷ 1/6. Give your answer as a mixed number.",
+        "prompt": "Divide 2 1/2 by 4. Type the answer.",
         "context": null,
-        "answer": "8",
+        "answer": "5/8",
         "accepted": [
-          "8",
-          "8.0",
-          "+8",
-          "8.00"
+          "5/8",
+          "0.625",
+          "0.6250"
         ],
-        "form": "mixed",
+        "form": null,
         "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 1 1/3 = 4/3 and 1/6.",
-          "FRAC-7.11/s2": "1 1/3 = 4/3. Keep 4/3, flip 1/6 to 6/1, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "Your answer came out as the whole number 8, so no mixed number was needed."
+          "FRAC-7.11/s1": "As improper fractions: 2 1/2 = 5/2 and 4 = 4/1.",
+          "FRAC-7.11/s2": "2 1/2 = 5/2. Keep 5/2, flip 4 to 1/4, and multiply.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "Your answer 5/8 is less than 1, so it stays a fraction."
         },
-        "templateId": "FRAC-7.11/t-std-mixed-number-answer",
+        "templateId": "FRAC-7.11/t-std-mixed-whole",
+        "numbers": [
+          "2",
+          "1",
+          "2",
+          "4"
+        ],
+        "distractors": [
+          {
+            "value": "1",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "1/2",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "1/8",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "10",
+            "mistakeId": "FRAC-7.11/m2",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.11/f20-01",
+        "prompt": "Work out 1 1/2 ÷ 1 1/2. Type the answer.",
+        "context": null,
+        "answer": "1",
+        "accepted": [
+          "1",
+          "1.0",
+          "+1",
+          "1.00"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.11/s1": "As improper fractions: 1 1/2 = 3/2 and 1 1/2 = 3/2.",
+          "FRAC-7.11/s2": "1 1/2 = 3/2. Keep 3/2, flip 1 1/2 to 2/3, and multiply.",
+          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "Your answer came out as the whole number 1, so no mixed number was needed."
+        },
+        "templateId": "FRAC-7.11/t-std-two-mixed",
         "numbers": [
           "1",
           "1",
-          "3",
+          "2",
           "1",
-          "6"
+          "1",
+          "2"
         ],
         "distractors": [
           {
@@ -5313,60 +5386,7 @@
             ]
           },
           {
-            "value": "2/9",
-            "mistakeId": "FRAC-7.11/m2",
-            "failingStep": "FRAC-7.11/s2",
-            "reveals": [
-              "FRAC-7.10"
-            ]
-          },
-          {
-            "value": "1/8",
-            "mistakeId": "FRAC-7.11/m3",
-            "failingStep": "FRAC-7.11/s2",
-            "reveals": [
-              "FRAC-7.10"
-            ]
-          },
-          {
-            "value": "4 1/2",
-            "mistakeId": "FRAC-7.11/m4",
-            "failingStep": "FRAC-7.11/s2",
-            "reveals": [
-              "FRAC-7.10"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.11/f20-01",
-        "prompt": "Work out 1 3/4 ÷ 1/4. Type the answer.",
-        "context": null,
-        "answer": "7",
-        "accepted": [
-          "7",
-          "7.0",
-          "+7",
-          "7.00"
-        ],
-        "form": null,
-        "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 1 3/4 = 7/4 and 1/4.",
-          "FRAC-7.11/s2": "1 3/4 = 7/4. Keep 7/4, flip 1/4 to 4/1, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "Your answer came out as the whole number 7, so no mixed number was needed."
-        },
-        "templateId": "FRAC-7.11/t-std-mixed-frac",
-        "numbers": [
-          "1",
-          "3",
-          "4",
-          "1",
-          "4"
-        ],
-        "distractors": [
-          {
-            "value": "3",
+            "value": "1/3",
             "mistakeId": "FRAC-7.11/m1",
             "failingStep": "FRAC-7.11/s1",
             "reveals": [
@@ -5374,7 +5394,7 @@
             ]
           },
           {
-            "value": "7/16",
+            "value": "2 1/4",
             "mistakeId": "FRAC-7.11/m2",
             "failingStep": "FRAC-7.11/s2",
             "reveals": [
@@ -5382,15 +5402,7 @@
             ]
           },
           {
-            "value": "1/7",
-            "mistakeId": "FRAC-7.11/m3",
-            "failingStep": "FRAC-7.11/s2",
-            "reveals": [
-              "FRAC-7.10"
-            ]
-          },
-          {
-            "value": "2 2/7",
+            "value": "4/9",
             "mistakeId": "FRAC-7.11/m4",
             "failingStep": "FRAC-7.11/s2",
             "reveals": [
@@ -5401,29 +5413,34 @@
       },
       {
         "id": "FRAC-7.11/f21-01",
-        "prompt": "Divide 2 3/4 by 7. Type the answer.",
+        "prompt": "Work out 2 1/4 ÷ 1 1/2. Type the answer.",
         "context": null,
-        "answer": "11/28",
+        "answer": "1 1/2",
         "accepted": [
-          "11/28"
+          "3/2",
+          "1 1/2",
+          "1.5",
+          "1.50"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 2 3/4 = 11/4 and 7 = 7/1.",
-          "FRAC-7.11/s2": "2 3/4 = 11/4. Keep 11/4, flip 7 to 1/7, and multiply.",
+          "FRAC-7.11/s1": "As improper fractions: 2 1/4 = 9/4 and 1 1/2 = 3/2.",
+          "FRAC-7.11/s2": "2 1/4 = 9/4. Keep 9/4, flip 1 1/2 to 2/3, and multiply.",
           "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "Your answer 11/28 is less than 1, so it stays a fraction."
+          "FRAC-7.11/s4": "2 1/4 ÷ 1 1/2 = 3/2, which is the mixed number 1 1/2."
         },
-        "templateId": "FRAC-7.11/t-std-mixed-whole",
+        "templateId": "FRAC-7.11/t-std-two-mixed",
         "numbers": [
           "2",
-          "3",
+          "1",
           "4",
-          "7"
+          "1",
+          "1",
+          "2"
         ],
         "distractors": [
           {
-            "value": "1 1/28",
+            "value": "2 1/2",
             "mistakeId": "FRAC-7.11/m1",
             "failingStep": "FRAC-7.11/s1",
             "reveals": [
@@ -5431,7 +5448,7 @@
             ]
           },
           {
-            "value": "2/7",
+            "value": "2",
             "mistakeId": "FRAC-7.11/m1",
             "failingStep": "FRAC-7.11/s1",
             "reveals": [
@@ -5439,7 +5456,7 @@
             ]
           },
           {
-            "value": "3/28",
+            "value": "1/6",
             "mistakeId": "FRAC-7.11/m1",
             "failingStep": "FRAC-7.11/s1",
             "reveals": [
@@ -5447,7 +5464,7 @@
             ]
           },
           {
-            "value": "19 1/4",
+            "value": "3 3/8",
             "mistakeId": "FRAC-7.11/m2",
             "failingStep": "FRAC-7.11/s2",
             "reveals": [
@@ -5518,73 +5535,14 @@
       },
       {
         "id": "FRAC-7.11/f23-01",
-        "prompt": "Work out 1 2/3 ÷ 4/5. Type the answer.",
-        "context": null,
-        "answer": "2 1/12",
+        "prompt": "Imagine a roll of fencing wire is 6 2/3 metres long. It is cut into pieces 1 1/3 metres long.\nHow many full pieces can be cut from the roll? Type the answer.",
+        "context": "wire-20-3-4-3",
+        "answer": "5",
         "accepted": [
-          "25/12",
-          "2 1/12"
-        ],
-        "form": null,
-        "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 1 2/3 = 5/3 and 4/5.",
-          "FRAC-7.11/s2": "1 2/3 = 5/3. Keep 5/3, flip 4/5 to 5/4, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "1 2/3 ÷ 4/5 = 25/12, which is the mixed number 2 1/12."
-        },
-        "templateId": "FRAC-7.11/t-std-mixed-frac",
-        "numbers": [
-          "1",
-          "2",
-          "3",
-          "4",
-          "5"
-        ],
-        "distractors": [
-          {
-            "value": "5/6",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "1 1/3",
-            "mistakeId": "FRAC-7.11/m2",
-            "failingStep": "FRAC-7.11/s2",
-            "reveals": [
-              "FRAC-7.10"
-            ]
-          },
-          {
-            "value": "12/25",
-            "mistakeId": "FRAC-7.11/m3",
-            "failingStep": "FRAC-7.11/s2",
-            "reveals": [
-              "FRAC-7.10"
-            ]
-          },
-          {
-            "value": "3/4",
-            "mistakeId": "FRAC-7.11/m4",
-            "failingStep": "FRAC-7.11/s2",
-            "reveals": [
-              "FRAC-7.10"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.11/f24-01",
-        "prompt": "Imagine a roll of fencing wire is 4 1/4 metres long. It is cut into pieces 1 1/2 metres long.\nHow many full pieces can be cut from the roll? Type the answer.",
-        "context": "wire-17-4-3-2",
-        "answer": "2",
-        "accepted": [
-          "2",
-          "2.0",
-          "+2",
-          "2.00"
+          "5",
+          "5.0",
+          "+5",
+          "5.00"
         ],
         "form": null,
         "unit": {
@@ -5597,39 +5555,23 @@
           ]
         },
         "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 4 1/4 = 17/4 and 1 1/2 = 3/2.",
-          "FRAC-7.11/s2": "4 1/4 = 17/4. Keep 17/4, flip 1 1/2 to 2/3, and multiply.",
+          "FRAC-7.11/s1": "As improper fractions: 6 2/3 = 20/3 and 1 1/3 = 4/3.",
+          "FRAC-7.11/s2": "6 2/3 = 20/3. Keep 20/3, flip 1 1/3 to 3/4, and multiply.",
           "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "4 1/4 ÷ 1 1/2 = 2 5/6. Only full ones count, so the answer is 2."
+          "FRAC-7.11/s4": "6 2/3 ÷ 1 1/3 = 5 exactly, so the answer is 5."
         },
         "templateId": "FRAC-7.11/t-std-wire-word",
         "numbers": [
-          "4",
+          "6",
+          "2",
+          "3",
           "1",
-          "4",
           "1",
-          "1",
-          "2"
+          "3"
         ],
         "distractors": [
           {
-            "value": "2 5/6",
-            "mistakeId": "FRAC-7.11/m5",
-            "failingStep": "FRAC-7.11/s4",
-            "reveals": [
-              "FRAC-7.11"
-            ]
-          },
-          {
-            "value": "3",
-            "mistakeId": "FRAC-7.11/m5",
-            "failingStep": "FRAC-7.11/s4",
-            "reveals": [
-              "FRAC-7.11"
-            ]
-          },
-          {
-            "value": "4 1/2",
+            "value": "8",
             "mistakeId": "FRAC-7.11/m1",
             "failingStep": "FRAC-7.11/s1",
             "reveals": [
@@ -5637,11 +5579,27 @@
             ]
           },
           {
-            "value": "4",
+            "value": "6",
             "mistakeId": "FRAC-7.11/m1",
             "failingStep": "FRAC-7.11/s1",
             "reveals": [
               "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "1/2",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "8 8/9",
+            "mistakeId": "FRAC-7.11/m2",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
             ]
           }
         ]
@@ -5661,7 +5619,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 1/2 = 3/2 and 2/3.",
           "FRAC-7.11/s2": "1 1/2 = 3/2. Keep 3/2, flip 2/3 to 3/2, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "1 1/2 ÷ 2/3 = 9/4, which is the mixed number 2 1/4."
         },
         "templateId": "FRAC-7.11/t-std-mixed-number-answer",
@@ -5701,14 +5659,14 @@
       },
       {
         "id": "FRAC-7.11/f26-01",
-        "prompt": "Imagine a roll of fencing wire is 7 2/3 metres long. It is cut into pieces 1 1/2 metres long.\nHow many full pieces can be cut from the roll? Type the answer.",
-        "context": "wire-23-3-3-2",
-        "answer": "5",
+        "prompt": "Imagine a roll of fencing wire is 9 4/5 metres long. It is cut into pieces 1 1/3 metres long.\nHow many full pieces can be cut from the roll? Type the answer.",
+        "context": "wire-49-5-4-3",
+        "answer": "7",
         "accepted": [
-          "5",
-          "5.0",
-          "+5",
-          "5.00"
+          "7",
+          "7.0",
+          "+7",
+          "7.00"
         ],
         "form": null,
         "unit": {
@@ -5721,23 +5679,23 @@
           ]
         },
         "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 7 2/3 = 23/3 and 1 1/2 = 3/2.",
-          "FRAC-7.11/s2": "7 2/3 = 23/3. Keep 23/3, flip 1 1/2 to 2/3, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "7 2/3 ÷ 1 1/2 = 5 1/9. Only full ones count, so the answer is 5."
+          "FRAC-7.11/s1": "As improper fractions: 9 4/5 = 49/5 and 1 1/3 = 4/3.",
+          "FRAC-7.11/s2": "9 4/5 = 49/5. Keep 49/5, flip 1 1/3 to 3/4, and multiply.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "9 4/5 ÷ 1 1/3 = 7 7/20. Only full ones count, so the answer is 7."
         },
         "templateId": "FRAC-7.11/t-std-wire-word",
         "numbers": [
-          "7",
-          "2",
-          "3",
+          "9",
+          "4",
+          "5",
           "1",
           "1",
-          "2"
+          "3"
         ],
         "distractors": [
           {
-            "value": "5 1/9",
+            "value": "7 7/20",
             "mistakeId": "FRAC-7.11/m5",
             "failingStep": "FRAC-7.11/s4",
             "reveals": [
@@ -5745,7 +5703,7 @@
             ]
           },
           {
-            "value": "6",
+            "value": "8",
             "mistakeId": "FRAC-7.11/m5",
             "failingStep": "FRAC-7.11/s4",
             "reveals": [
@@ -5753,7 +5711,7 @@
             ]
           },
           {
-            "value": "8 1/3",
+            "value": "11 2/5",
             "mistakeId": "FRAC-7.11/m1",
             "failingStep": "FRAC-7.11/s1",
             "reveals": [
@@ -5761,7 +5719,7 @@
             ]
           },
           {
-            "value": "7",
+            "value": "9",
             "mistakeId": "FRAC-7.11/m1",
             "failingStep": "FRAC-7.11/s1",
             "reveals": [
@@ -5771,33 +5729,34 @@
         ]
       },
       {
-        "id": "FRAC-7.11/f28-01",
-        "prompt": "Work out 2 2/3 ÷ 1 1/2. Type the answer.",
+        "id": "FRAC-7.11/f27-01",
+        "prompt": "Work out 1 1/4 ÷ 1/3. Give your answer as a mixed number.",
         "context": null,
-        "answer": "1 7/9",
+        "answer": "3 3/4",
         "accepted": [
-          "16/9",
-          "1 7/9"
+          "15/4",
+          "3 3/4",
+          "3.75",
+          "3.750"
         ],
-        "form": null,
+        "form": "mixed",
         "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 2 2/3 = 8/3 and 1 1/2 = 3/2.",
-          "FRAC-7.11/s2": "2 2/3 = 8/3. Keep 8/3, flip 1 1/2 to 2/3, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "2 2/3 ÷ 1 1/2 = 16/9, which is the mixed number 1 7/9."
+          "FRAC-7.11/s1": "As improper fractions: 1 1/4 = 5/4 and 1/3.",
+          "FRAC-7.11/s2": "1 1/4 = 5/4. Keep 5/4, flip 1/3 to 3/1, and multiply.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "1 1/4 ÷ 1/3 = 15/4, which is the mixed number 3 3/4."
         },
-        "templateId": "FRAC-7.11/t-std-two-mixed",
+        "templateId": "FRAC-7.11/t-std-mixed-number-answer",
         "numbers": [
-          "2",
-          "2",
-          "3",
           "1",
           "1",
-          "2"
+          "4",
+          "1",
+          "3"
         ],
         "distractors": [
           {
-            "value": "3 1/3",
+            "value": "3/4",
             "mistakeId": "FRAC-7.11/m1",
             "failingStep": "FRAC-7.11/s1",
             "reveals": [
@@ -5805,7 +5764,56 @@
             ]
           },
           {
-            "value": "2",
+            "value": "5/12",
+            "mistakeId": "FRAC-7.11/m2",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "4/15",
+            "mistakeId": "FRAC-7.11/m3",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "2 2/5",
+            "mistakeId": "FRAC-7.11/m4",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.11/f28-01",
+        "prompt": "Divide 2 1/4 by 7. Type the answer.",
+        "context": null,
+        "answer": "9/28",
+        "accepted": [
+          "9/28"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.11/s1": "As improper fractions: 2 1/4 = 9/4 and 7 = 7/1.",
+          "FRAC-7.11/s2": "2 1/4 = 9/4. Keep 9/4, flip 7 to 1/7, and multiply.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "Your answer 9/28 is less than 1, so it stays a fraction."
+        },
+        "templateId": "FRAC-7.11/t-std-mixed-whole",
+        "numbers": [
+          "2",
+          "1",
+          "4",
+          "7"
+        ],
+        "distractors": [
+          {
+            "value": "15/28",
             "mistakeId": "FRAC-7.11/m1",
             "failingStep": "FRAC-7.11/s1",
             "reveals": [
@@ -5813,7 +5821,7 @@
             ]
           },
           {
-            "value": "4/9",
+            "value": "2/7",
             "mistakeId": "FRAC-7.11/m1",
             "failingStep": "FRAC-7.11/s1",
             "reveals": [
@@ -5821,7 +5829,15 @@
             ]
           },
           {
-            "value": "4",
+            "value": "1/28",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "15 3/4",
             "mistakeId": "FRAC-7.11/m2",
             "failingStep": "FRAC-7.11/s2",
             "reveals": [
@@ -5832,73 +5848,14 @@
       },
       {
         "id": "FRAC-7.11/f29-01",
-        "prompt": "Work out 1 3/4 ÷ 3/4. Give your answer as a mixed number.",
-        "context": null,
-        "answer": "2 1/3",
+        "prompt": "Imagine a roll of fencing wire is 7 1/3 metres long. It is cut into pieces 1 1/2 metres long.\nHow many full pieces can be cut from the roll? Type the answer.",
+        "context": "wire-22-3-3-2",
+        "answer": "4",
         "accepted": [
-          "7/3",
-          "2 1/3"
-        ],
-        "form": "mixed",
-        "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 1 3/4 = 7/4 and 3/4.",
-          "FRAC-7.11/s2": "1 3/4 = 7/4. Keep 7/4, flip 3/4 to 4/3, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "1 3/4 ÷ 3/4 = 7/3, which is the mixed number 2 1/3."
-        },
-        "templateId": "FRAC-7.11/t-std-mixed-number-answer",
-        "numbers": [
-          "1",
-          "3",
           "4",
-          "3",
-          "4"
-        ],
-        "distractors": [
-          {
-            "value": "1",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "1 5/16",
-            "mistakeId": "FRAC-7.11/m2",
-            "failingStep": "FRAC-7.11/s2",
-            "reveals": [
-              "FRAC-7.10"
-            ]
-          },
-          {
-            "value": "3/7",
-            "mistakeId": "FRAC-7.11/m3",
-            "failingStep": "FRAC-7.11/s2",
-            "reveals": [
-              "FRAC-7.10"
-            ]
-          },
-          {
-            "value": "16/21",
-            "mistakeId": "FRAC-7.11/m4",
-            "failingStep": "FRAC-7.11/s2",
-            "reveals": [
-              "FRAC-7.10"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.11/f30-01",
-        "prompt": "Imagine a roll of fencing wire is 7 4/5 metres long. It is cut into pieces 1 1/2 metres long.\nHow many full pieces can be cut from the roll? Type the answer.",
-        "context": "wire-39-5-3-2",
-        "answer": "5",
-        "accepted": [
-          "5",
-          "5.0",
-          "+5",
-          "5.00"
+          "4.0",
+          "+4",
+          "4.00"
         ],
         "form": null,
         "unit": {
@@ -5911,23 +5868,23 @@
           ]
         },
         "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 7 4/5 = 39/5 and 1 1/2 = 3/2.",
-          "FRAC-7.11/s2": "7 4/5 = 39/5. Keep 39/5, flip 1 1/2 to 2/3, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "7 4/5 ÷ 1 1/2 = 5 1/5. Only full ones count, so the answer is 5."
+          "FRAC-7.11/s1": "As improper fractions: 7 1/3 = 22/3 and 1 1/2 = 3/2.",
+          "FRAC-7.11/s2": "7 1/3 = 22/3. Keep 22/3, flip 1 1/2 to 2/3, and multiply.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "7 1/3 ÷ 1 1/2 = 4 8/9. Only full ones count, so the answer is 4."
         },
         "templateId": "FRAC-7.11/t-std-wire-word",
         "numbers": [
           "7",
-          "4",
-          "5",
+          "1",
+          "3",
           "1",
           "1",
           "2"
         ],
         "distractors": [
           {
-            "value": "5 1/5",
+            "value": "4 8/9",
             "mistakeId": "FRAC-7.11/m5",
             "failingStep": "FRAC-7.11/s4",
             "reveals": [
@@ -5935,7 +5892,7 @@
             ]
           },
           {
-            "value": "6",
+            "value": "5",
             "mistakeId": "FRAC-7.11/m5",
             "failingStep": "FRAC-7.11/s4",
             "reveals": [
@@ -5943,7 +5900,7 @@
             ]
           },
           {
-            "value": "8 3/5",
+            "value": "7 2/3",
             "mistakeId": "FRAC-7.11/m1",
             "failingStep": "FRAC-7.11/s1",
             "reveals": [
@@ -5961,32 +5918,34 @@
         ]
       },
       {
-        "id": "FRAC-7.11/f31-01",
-        "prompt": "Work out 1 2/3 ÷ 1/5. Type the answer.",
+        "id": "FRAC-7.11/f30-01",
+        "prompt": "Work out 1 1/3 ÷ 1 2/3. Type the answer.",
         "context": null,
-        "answer": "8 1/3",
+        "answer": "4/5",
         "accepted": [
-          "25/3",
-          "8 1/3"
+          "4/5",
+          "0.8",
+          "0.80"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 1 2/3 = 5/3 and 1/5.",
-          "FRAC-7.11/s2": "1 2/3 = 5/3. Keep 5/3, flip 1/5 to 5/1, and multiply.",
+          "FRAC-7.11/s1": "As improper fractions: 1 1/3 = 4/3 and 1 2/3 = 5/3.",
+          "FRAC-7.11/s2": "1 1/3 = 4/3. Keep 4/3, flip 1 2/3 to 3/5, and multiply.",
           "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "1 2/3 ÷ 1/5 = 25/3, which is the mixed number 8 1/3."
+          "FRAC-7.11/s4": "Your answer 4/5 is less than 1, so it stays a fraction."
         },
-        "templateId": "FRAC-7.11/t-std-mixed-frac",
+        "templateId": "FRAC-7.11/t-std-two-mixed",
         "numbers": [
           "1",
-          "2",
+          "1",
           "3",
           "1",
-          "5"
+          "2",
+          "3"
         ],
         "distractors": [
           {
-            "value": "3 1/3",
+            "value": "1 1/2",
             "mistakeId": "FRAC-7.11/m1",
             "failingStep": "FRAC-7.11/s1",
             "reveals": [
@@ -5994,27 +5953,98 @@
             ]
           },
           {
-            "value": "1/3",
+            "value": "1",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "1/5",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "2 2/9",
             "mistakeId": "FRAC-7.11/m2",
             "failingStep": "FRAC-7.11/s2",
             "reveals": [
               "FRAC-7.10"
             ]
-          },
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.11/f32-01",
+        "prompt": "Imagine a roll of fencing wire is 7 2/5 metres long. It is cut into pieces 1 2/3 metres long.\nHow many full pieces can be cut from the roll? Type the answer.",
+        "context": "wire-37-5-5-3",
+        "answer": "4",
+        "accepted": [
+          "4",
+          "4.0",
+          "+4",
+          "4.00"
+        ],
+        "form": null,
+        "unit": {
+          "want": "pieces",
+          "choices": [
+            "m",
+            "KSh",
+            "kg",
+            "pieces"
+          ]
+        },
+        "whys": {
+          "FRAC-7.11/s1": "As improper fractions: 7 2/5 = 37/5 and 1 2/3 = 5/3.",
+          "FRAC-7.11/s2": "7 2/5 = 37/5. Keep 37/5, flip 1 2/3 to 3/5, and multiply.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "7 2/5 ÷ 1 2/3 = 4 11/25. Only full ones count, so the answer is 4."
+        },
+        "templateId": "FRAC-7.11/t-std-wire-word",
+        "numbers": [
+          "7",
+          "2",
+          "5",
+          "1",
+          "2",
+          "3"
+        ],
+        "distractors": [
           {
-            "value": "3/25",
-            "mistakeId": "FRAC-7.11/m3",
-            "failingStep": "FRAC-7.11/s2",
+            "value": "4 11/25",
+            "mistakeId": "FRAC-7.11/m5",
+            "failingStep": "FRAC-7.11/s4",
             "reveals": [
-              "FRAC-7.10"
+              "FRAC-7.11"
             ]
           },
           {
-            "value": "3",
-            "mistakeId": "FRAC-7.11/m4",
-            "failingStep": "FRAC-7.11/s2",
+            "value": "5",
+            "mistakeId": "FRAC-7.11/m5",
+            "failingStep": "FRAC-7.11/s4",
             "reveals": [
-              "FRAC-7.10"
+              "FRAC-7.11"
+            ]
+          },
+          {
+            "value": "7 3/5",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "7",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
             ]
           }
         ]
@@ -6082,33 +6112,34 @@
       },
       {
         "id": "FRAC-7.11/f34-01",
-        "prompt": "Work out 1 1/2 ÷ 5/6. Give your answer as a mixed number.",
+        "prompt": "Work out 2 1/2 ÷ 1 2/3. Type the answer.",
         "context": null,
-        "answer": "1 4/5",
+        "answer": "1 1/2",
         "accepted": [
-          "9/5",
-          "1 4/5",
-          "1.8",
-          "1.80"
+          "3/2",
+          "1 1/2",
+          "1.5",
+          "1.50"
         ],
-        "form": "mixed",
+        "form": null,
         "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 1 1/2 = 3/2 and 5/6.",
-          "FRAC-7.11/s2": "1 1/2 = 3/2. Keep 3/2, flip 5/6 to 6/5, and multiply.",
+          "FRAC-7.11/s1": "As improper fractions: 2 1/2 = 5/2 and 1 2/3 = 5/3.",
+          "FRAC-7.11/s2": "2 1/2 = 5/2. Keep 5/2, flip 1 2/3 to 3/5, and multiply.",
           "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "1 1/2 ÷ 5/6 = 9/5, which is the mixed number 1 4/5."
+          "FRAC-7.11/s4": "2 1/2 ÷ 1 2/3 = 3/2, which is the mixed number 1 1/2."
         },
-        "templateId": "FRAC-7.11/t-std-mixed-number-answer",
+        "templateId": "FRAC-7.11/t-std-two-mixed",
         "numbers": [
-          "1",
+          "2",
           "1",
           "2",
-          "5",
-          "6"
+          "1",
+          "2",
+          "3"
         ],
         "distractors": [
           {
-            "value": "3/5",
+            "value": "2 3/4",
             "mistakeId": "FRAC-7.11/m1",
             "failingStep": "FRAC-7.11/s1",
             "reveals": [
@@ -6116,24 +6147,24 @@
             ]
           },
           {
-            "value": "1 1/4",
+            "value": "2",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "3/10",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "4 1/6",
             "mistakeId": "FRAC-7.11/m2",
-            "failingStep": "FRAC-7.11/s2",
-            "reveals": [
-              "FRAC-7.10"
-            ]
-          },
-          {
-            "value": "5/9",
-            "mistakeId": "FRAC-7.11/m3",
-            "failingStep": "FRAC-7.11/s2",
-            "reveals": [
-              "FRAC-7.10"
-            ]
-          },
-          {
-            "value": "4/5",
-            "mistakeId": "FRAC-7.11/m4",
             "failingStep": "FRAC-7.11/s2",
             "reveals": [
               "FRAC-7.10"
@@ -6143,33 +6174,34 @@
       },
       {
         "id": "FRAC-7.11/f35-01",
-        "prompt": "Work out 1 1/2 ÷ 2/5. Give your answer as a mixed number.",
+        "prompt": "Work out 2 3/4 ÷ 1 2/3. Type the answer.",
         "context": null,
-        "answer": "3 3/4",
+        "answer": "1 13/20",
         "accepted": [
-          "15/4",
-          "3 3/4",
-          "3.75",
-          "3.750"
+          "33/20",
+          "1 13/20",
+          "1.65",
+          "1.650"
         ],
-        "form": "mixed",
+        "form": null,
         "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 1 1/2 = 3/2 and 2/5.",
-          "FRAC-7.11/s2": "1 1/2 = 3/2. Keep 3/2, flip 2/5 to 5/2, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "1 1/2 ÷ 2/5 = 15/4, which is the mixed number 3 3/4."
+          "FRAC-7.11/s1": "As improper fractions: 2 3/4 = 11/4 and 1 2/3 = 5/3.",
+          "FRAC-7.11/s2": "2 3/4 = 11/4. Keep 11/4, flip 1 2/3 to 3/5, and multiply.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "2 3/4 ÷ 1 2/3 = 33/20, which is the mixed number 1 13/20."
         },
-        "templateId": "FRAC-7.11/t-std-mixed-number-answer",
+        "templateId": "FRAC-7.11/t-std-two-mixed",
         "numbers": [
-          "1",
+          "2",
+          "3",
+          "4",
           "1",
           "2",
-          "2",
-          "5"
+          "3"
         ],
         "distractors": [
           {
-            "value": "1 1/4",
+            "value": "3 1/8",
             "mistakeId": "FRAC-7.11/m1",
             "failingStep": "FRAC-7.11/s1",
             "reveals": [
@@ -6177,24 +6209,24 @@
             ]
           },
           {
-            "value": "3/5",
+            "value": "2",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "9/20",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "4 7/12",
             "mistakeId": "FRAC-7.11/m2",
-            "failingStep": "FRAC-7.11/s2",
-            "reveals": [
-              "FRAC-7.10"
-            ]
-          },
-          {
-            "value": "4/15",
-            "mistakeId": "FRAC-7.11/m3",
-            "failingStep": "FRAC-7.11/s2",
-            "reveals": [
-              "FRAC-7.10"
-            ]
-          },
-          {
-            "value": "1 2/3",
-            "mistakeId": "FRAC-7.11/m4",
             "failingStep": "FRAC-7.11/s2",
             "reveals": [
               "FRAC-7.10"
@@ -6204,73 +6236,14 @@
       },
       {
         "id": "FRAC-7.11/f36-01",
-        "prompt": "Divide 3 1/4 by 4. Type the answer.",
-        "context": null,
-        "answer": "13/16",
+        "prompt": "Imagine a roll of fencing wire is 9 3/4 metres long. It is cut into pieces 1 1/3 metres long.\nHow many full pieces can be cut from the roll? Type the answer.",
+        "context": "wire-39-4-4-3",
+        "answer": "7",
         "accepted": [
-          "13/16",
-          "0.8125",
-          "0.81250"
-        ],
-        "form": null,
-        "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 3 1/4 = 13/4 and 4 = 4/1.",
-          "FRAC-7.11/s2": "3 1/4 = 13/4. Keep 13/4, flip 4 to 1/4, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "Your answer 13/16 is less than 1, so it stays a fraction."
-        },
-        "templateId": "FRAC-7.11/t-std-mixed-whole",
-        "numbers": [
-          "3",
-          "1",
-          "4",
-          "4"
-        ],
-        "distractors": [
-          {
-            "value": "1",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "3/4",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "1/16",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "13",
-            "mistakeId": "FRAC-7.11/m2",
-            "failingStep": "FRAC-7.11/s2",
-            "reveals": [
-              "FRAC-7.10"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.11/f37-01",
-        "prompt": "Imagine a roll of fencing wire is 8 3/5 metres long. It is cut into pieces 1 2/3 metres long.\nHow many full pieces can be cut from the roll? Type the answer.",
-        "context": "wire-43-5-5-3",
-        "answer": "5",
-        "accepted": [
-          "5",
-          "5.0",
-          "+5",
-          "5.00"
+          "7",
+          "7.0",
+          "+7",
+          "7.00"
         ],
         "form": null,
         "unit": {
@@ -6283,51 +6256,110 @@
           ]
         },
         "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 8 3/5 = 43/5 and 1 2/3 = 5/3.",
-          "FRAC-7.11/s2": "8 3/5 = 43/5. Keep 43/5, flip 1 2/3 to 3/5, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "8 3/5 ÷ 1 2/3 = 5 4/25. Only full ones count, so the answer is 5."
+          "FRAC-7.11/s1": "As improper fractions: 9 3/4 = 39/4 and 1 1/3 = 4/3.",
+          "FRAC-7.11/s2": "9 3/4 = 39/4. Keep 39/4, flip 1 1/3 to 3/4, and multiply.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "9 3/4 ÷ 1 1/3 = 7 5/16. Only full ones count, so the answer is 7."
         },
         "templateId": "FRAC-7.11/t-std-wire-word",
         "numbers": [
-          "8",
+          "9",
           "3",
-          "5",
+          "4",
           "1",
-          "2",
+          "1",
           "3"
         ],
         "distractors": [
           {
-            "value": "5 4/25",
+            "value": "7 5/16",
             "mistakeId": "FRAC-7.11/m5",
             "failingStep": "FRAC-7.11/s4",
             "reveals": [
               "FRAC-7.11"
-            ]
-          },
-          {
-            "value": "6",
-            "mistakeId": "FRAC-7.11/m5",
-            "failingStep": "FRAC-7.11/s4",
-            "reveals": [
-              "FRAC-7.11"
-            ]
-          },
-          {
-            "value": "8 9/10",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
             ]
           },
           {
             "value": "8",
+            "mistakeId": "FRAC-7.11/m5",
+            "failingStep": "FRAC-7.11/s4",
+            "reveals": [
+              "FRAC-7.11"
+            ]
+          },
+          {
+            "value": "11 1/4",
             "mistakeId": "FRAC-7.11/m1",
             "failingStep": "FRAC-7.11/s1",
             "reveals": [
               "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "9",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.11/f37-01",
+        "prompt": "Work out 1 1/3 ÷ 1 1/2. Type the answer.",
+        "context": null,
+        "answer": "8/9",
+        "accepted": [
+          "8/9"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.11/s1": "As improper fractions: 1 1/3 = 4/3 and 1 1/2 = 3/2.",
+          "FRAC-7.11/s2": "1 1/3 = 4/3. Keep 4/3, flip 1 1/2 to 2/3, and multiply.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "Your answer 8/9 is less than 1, so it stays a fraction."
+        },
+        "templateId": "FRAC-7.11/t-std-two-mixed",
+        "numbers": [
+          "1",
+          "1",
+          "3",
+          "1",
+          "1",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "1 2/3",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "1",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "2/9",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "2",
+            "mistakeId": "FRAC-7.11/m2",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
             ]
           }
         ]
@@ -6344,7 +6376,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 2 1/2 = 5/2 and 3 = 3/1.",
           "FRAC-7.11/s2": "2 1/2 = 5/2. Keep 5/2, flip 3 to 1/3, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "Your answer 5/6 is less than 1, so it stays a fraction."
         },
         "templateId": "FRAC-7.11/t-std-mixed-whole",
@@ -6472,7 +6504,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 3/4 = 7/4 and 3 = 3/1.",
           "FRAC-7.11/s2": "1 3/4 = 7/4. Keep 7/4, flip 3 to 1/3, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "Your answer 7/12 is less than 1, so it stays a fraction."
         },
         "templateId": "FRAC-7.11/t-std-mixed-whole",
@@ -6518,15 +6550,15 @@
         ]
       },
       {
-        "id": "FRAC-7.11/f41-01",
-        "prompt": "Imagine a roll of fencing wire is 7 1/4 metres long. It is cut into pieces 1 1/3 metres long.\nHow many full pieces can be cut from the roll? Type the answer.",
-        "context": "wire-29-4-4-3",
-        "answer": "5",
+        "id": "FRAC-7.11/f44-01",
+        "prompt": "Imagine a roll of fencing wire is 4 3/5 metres long. It is cut into pieces 1 1/2 metres long.\nHow many full pieces can be cut from the roll? Type the answer.",
+        "context": "wire-23-5-3-2",
+        "answer": "3",
         "accepted": [
-          "5",
-          "5.0",
-          "+5",
-          "5.00"
+          "3",
+          "3.0",
+          "+3",
+          "3.00"
         ],
         "form": null,
         "unit": {
@@ -6539,23 +6571,23 @@
           ]
         },
         "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 7 1/4 = 29/4 and 1 1/3 = 4/3.",
-          "FRAC-7.11/s2": "7 1/4 = 29/4. Keep 29/4, flip 1 1/3 to 3/4, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "7 1/4 ÷ 1 1/3 = 5 7/16. Only full ones count, so the answer is 5."
+          "FRAC-7.11/s1": "As improper fractions: 4 3/5 = 23/5 and 1 1/2 = 3/2.",
+          "FRAC-7.11/s2": "4 3/5 = 23/5. Keep 23/5, flip 1 1/2 to 2/3, and multiply.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "4 3/5 ÷ 1 1/2 = 3 1/15. Only full ones count, so the answer is 3."
         },
         "templateId": "FRAC-7.11/t-std-wire-word",
         "numbers": [
-          "7",
-          "1",
           "4",
+          "3",
+          "5",
           "1",
           "1",
-          "3"
+          "2"
         ],
         "distractors": [
           {
-            "value": "5 7/16",
+            "value": "3 1/15",
             "mistakeId": "FRAC-7.11/m5",
             "failingStep": "FRAC-7.11/s4",
             "reveals": [
@@ -6563,7 +6595,7 @@
             ]
           },
           {
-            "value": "6",
+            "value": "4",
             "mistakeId": "FRAC-7.11/m5",
             "failingStep": "FRAC-7.11/s4",
             "reveals": [
@@ -6571,7 +6603,7 @@
             ]
           },
           {
-            "value": "7 3/4",
+            "value": "5 1/5",
             "mistakeId": "FRAC-7.11/m1",
             "failingStep": "FRAC-7.11/s1",
             "reveals": [
@@ -6579,7 +6611,7 @@
             ]
           },
           {
-            "value": "7",
+            "value": "2/5",
             "mistakeId": "FRAC-7.11/m1",
             "failingStep": "FRAC-7.11/s1",
             "reveals": [
@@ -6590,31 +6622,31 @@
       },
       {
         "id": "FRAC-7.11/f45-01",
-        "prompt": "Divide 1 1/2 by 5. Type the answer.",
+        "prompt": "Divide 1 3/4 by 2. Type the answer.",
         "context": null,
-        "answer": "3/10",
+        "answer": "7/8",
         "accepted": [
-          "3/10",
-          "0.3",
-          "0.30"
+          "7/8",
+          "0.875",
+          "0.8750"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 1 1/2 = 3/2 and 5 = 5/1.",
-          "FRAC-7.11/s2": "1 1/2 = 3/2. Keep 3/2, flip 5 to 1/5, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "Your answer 3/10 is less than 1, so it stays a fraction."
+          "FRAC-7.11/s1": "As improper fractions: 1 3/4 = 7/4 and 2 = 2/1.",
+          "FRAC-7.11/s2": "1 3/4 = 7/4. Keep 7/4, flip 2 to 1/2, and multiply.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "Your answer 7/8 is less than 1, so it stays a fraction."
         },
         "templateId": "FRAC-7.11/t-std-mixed-whole",
         "numbers": [
           "1",
-          "1",
-          "2",
-          "5"
+          "3",
+          "4",
+          "2"
         ],
         "distractors": [
           {
-            "value": "7/10",
+            "value": "1 1/4",
             "mistakeId": "FRAC-7.11/m1",
             "failingStep": "FRAC-7.11/s1",
             "reveals": [
@@ -6622,7 +6654,7 @@
             ]
           },
           {
-            "value": "1/5",
+            "value": "1/2",
             "mistakeId": "FRAC-7.11/m1",
             "failingStep": "FRAC-7.11/s1",
             "reveals": [
@@ -6630,7 +6662,7 @@
             ]
           },
           {
-            "value": "1/10",
+            "value": "3/8",
             "mistakeId": "FRAC-7.11/m1",
             "failingStep": "FRAC-7.11/s1",
             "reveals": [
@@ -6638,7 +6670,7 @@
             ]
           },
           {
-            "value": "7 1/2",
+            "value": "3 1/2",
             "mistakeId": "FRAC-7.11/m2",
             "failingStep": "FRAC-7.11/s2",
             "reveals": [
@@ -6649,33 +6681,33 @@
       },
       {
         "id": "FRAC-7.11/f46-01",
-        "prompt": "Work out 1 1/4 ÷ 1 1/3. Type the answer.",
+        "prompt": "Work out 1 1/4 ÷ 1/3. Type the answer.",
         "context": null,
-        "answer": "15/16",
+        "answer": "3 3/4",
         "accepted": [
-          "15/16",
-          "0.9375",
-          "0.93750"
+          "15/4",
+          "3 3/4",
+          "3.75",
+          "3.750"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 1 1/4 = 5/4 and 1 1/3 = 4/3.",
-          "FRAC-7.11/s2": "1 1/4 = 5/4. Keep 5/4, flip 1 1/3 to 3/4, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "Your answer 15/16 is less than 1, so it stays a fraction."
+          "FRAC-7.11/s1": "As improper fractions: 1 1/4 = 5/4 and 1/3.",
+          "FRAC-7.11/s2": "1 1/4 = 5/4. Keep 5/4, flip 1/3 to 3/1, and multiply.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "1 1/4 ÷ 1/3 = 15/4, which is the mixed number 3 3/4."
         },
-        "templateId": "FRAC-7.11/t-std-two-mixed",
+        "templateId": "FRAC-7.11/t-std-mixed-frac",
         "numbers": [
           "1",
           "1",
           "4",
           "1",
-          "1",
           "3"
         ],
         "distractors": [
           {
-            "value": "1 3/4",
+            "value": "3/4",
             "mistakeId": "FRAC-7.11/m1",
             "failingStep": "FRAC-7.11/s1",
             "reveals": [
@@ -6683,24 +6715,24 @@
             ]
           },
           {
-            "value": "1",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "3/16",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "1 2/3",
+            "value": "5/12",
             "mistakeId": "FRAC-7.11/m2",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "4/15",
+            "mistakeId": "FRAC-7.11/m3",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "2 2/5",
+            "mistakeId": "FRAC-7.11/m4",
             "failingStep": "FRAC-7.11/s2",
             "reveals": [
               "FRAC-7.10"
@@ -6710,14 +6742,14 @@
       },
       {
         "id": "FRAC-7.11/f47-01",
-        "prompt": "Imagine a roll of fencing wire is 6 1/3 metres long. It is cut into pieces 1 1/3 metres long.\nHow many full pieces can be cut from the roll? Type the answer.",
-        "context": "wire-19-3-4-3",
-        "answer": "4",
+        "prompt": "Imagine a roll of fencing wire is 4 2/5 metres long. It is cut into pieces 1 1/2 metres long.\nHow many full pieces can be cut from the roll? Type the answer.",
+        "context": "wire-22-5-3-2",
+        "answer": "2",
         "accepted": [
-          "4",
-          "4.0",
-          "+4",
-          "4.00"
+          "2",
+          "2.0",
+          "+2",
+          "2.00"
         ],
         "form": null,
         "unit": {
@@ -6730,23 +6762,23 @@
           ]
         },
         "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 6 1/3 = 19/3 and 1 1/3 = 4/3.",
-          "FRAC-7.11/s2": "6 1/3 = 19/3. Keep 19/3, flip 1 1/3 to 3/4, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "6 1/3 ÷ 1 1/3 = 4 3/4. Only full ones count, so the answer is 4."
+          "FRAC-7.11/s1": "As improper fractions: 4 2/5 = 22/5 and 1 1/2 = 3/2.",
+          "FRAC-7.11/s2": "4 2/5 = 22/5. Keep 22/5, flip 1 1/2 to 2/3, and multiply.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "4 2/5 ÷ 1 1/2 = 2 14/15. Only full ones count, so the answer is 2."
         },
         "templateId": "FRAC-7.11/t-std-wire-word",
         "numbers": [
-          "6",
+          "4",
+          "2",
+          "5",
           "1",
-          "3",
           "1",
-          "1",
-          "3"
+          "2"
         ],
         "distractors": [
           {
-            "value": "4 3/4",
+            "value": "2 14/15",
             "mistakeId": "FRAC-7.11/m5",
             "failingStep": "FRAC-7.11/s4",
             "reveals": [
@@ -6754,7 +6786,7 @@
             ]
           },
           {
-            "value": "5",
+            "value": "3",
             "mistakeId": "FRAC-7.11/m5",
             "failingStep": "FRAC-7.11/s4",
             "reveals": [
@@ -6762,7 +6794,7 @@
             ]
           },
           {
-            "value": "7",
+            "value": "4 4/5",
             "mistakeId": "FRAC-7.11/m1",
             "failingStep": "FRAC-7.11/s1",
             "reveals": [
@@ -6770,7 +6802,7 @@
             ]
           },
           {
-            "value": "6",
+            "value": "4",
             "mistakeId": "FRAC-7.11/m1",
             "failingStep": "FRAC-7.11/s1",
             "reveals": [
@@ -6793,7 +6825,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 3 1/2 = 7/2 and 5 = 5/1.",
           "FRAC-7.11/s2": "3 1/2 = 7/2. Keep 7/2, flip 5 to 1/5, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "Your answer 7/10 is less than 1, so it stays a fraction."
         },
         "templateId": "FRAC-7.11/t-std-mixed-whole",
@@ -6839,7 +6871,652 @@
         ]
       },
       {
-        "id": "FRAC-7.11/f50-01",
+        "id": "FRAC-7.11/f49-01",
+        "prompt": "Work out 1 3/4 ÷ 3/5. Type the answer.",
+        "context": null,
+        "answer": "2 11/12",
+        "accepted": [
+          "35/12",
+          "2 11/12"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.11/s1": "As improper fractions: 1 3/4 = 7/4 and 3/5.",
+          "FRAC-7.11/s2": "1 3/4 = 7/4. Keep 7/4, flip 3/5 to 5/3, and multiply.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "1 3/4 ÷ 3/5 = 35/12, which is the mixed number 2 11/12."
+        },
+        "templateId": "FRAC-7.11/t-std-mixed-frac",
+        "numbers": [
+          "1",
+          "3",
+          "4",
+          "3",
+          "5"
+        ],
+        "distractors": [
+          {
+            "value": "1 1/4",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "1 1/20",
+            "mistakeId": "FRAC-7.11/m2",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "12/35",
+            "mistakeId": "FRAC-7.11/m3",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "20/21",
+            "mistakeId": "FRAC-7.11/m4",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.11/f52-01",
+        "prompt": "Work out 1 1/3 ÷ 3/4. Type the answer.",
+        "context": null,
+        "answer": "1 7/9",
+        "accepted": [
+          "16/9",
+          "1 7/9"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.11/s1": "As improper fractions: 1 1/3 = 4/3 and 3/4.",
+          "FRAC-7.11/s2": "1 1/3 = 4/3. Keep 4/3, flip 3/4 to 4/3, and multiply.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "1 1/3 ÷ 3/4 = 16/9, which is the mixed number 1 7/9."
+        },
+        "templateId": "FRAC-7.11/t-std-mixed-frac",
+        "numbers": [
+          "1",
+          "1",
+          "3",
+          "3",
+          "4"
+        ],
+        "distractors": [
+          {
+            "value": "4/9",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "1",
+            "mistakeId": "FRAC-7.11/m2",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "9/16",
+            "mistakeId": "FRAC-7.11/m3",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.11/f53-01",
+        "prompt": "Divide 1 1/3 by 3. Type the answer.",
+        "context": null,
+        "answer": "4/9",
+        "accepted": [
+          "4/9"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.11/s1": "As improper fractions: 1 1/3 = 4/3 and 3 = 3/1.",
+          "FRAC-7.11/s2": "1 1/3 = 4/3. Keep 4/3, flip 3 to 1/3, and multiply.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "Your answer 4/9 is less than 1, so it stays a fraction."
+        },
+        "templateId": "FRAC-7.11/t-std-mixed-whole",
+        "numbers": [
+          "1",
+          "1",
+          "3",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "2/3",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "1/3",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "1/9",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "FRAC-7.11/m2",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.11/f54-01",
+        "prompt": "Work out 1 2/3 ÷ 1/5. Type the answer.",
+        "context": null,
+        "answer": "8 1/3",
+        "accepted": [
+          "25/3",
+          "8 1/3"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.11/s1": "As improper fractions: 1 2/3 = 5/3 and 1/5.",
+          "FRAC-7.11/s2": "1 2/3 = 5/3. Keep 5/3, flip 1/5 to 5/1, and multiply.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "1 2/3 ÷ 1/5 = 25/3, which is the mixed number 8 1/3."
+        },
+        "templateId": "FRAC-7.11/t-std-mixed-frac",
+        "numbers": [
+          "1",
+          "2",
+          "3",
+          "1",
+          "5"
+        ],
+        "distractors": [
+          {
+            "value": "3 1/3",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "1/3",
+            "mistakeId": "FRAC-7.11/m2",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "3/25",
+            "mistakeId": "FRAC-7.11/m3",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "3",
+            "mistakeId": "FRAC-7.11/m4",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.11/f55-01",
+        "prompt": "Divide 1 1/2 by 4. Type the answer.",
+        "context": null,
+        "answer": "3/8",
+        "accepted": [
+          "3/8",
+          "0.375",
+          "0.3750"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.11/s1": "As improper fractions: 1 1/2 = 3/2 and 4 = 4/1.",
+          "FRAC-7.11/s2": "1 1/2 = 3/2. Keep 3/2, flip 4 to 1/4, and multiply.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "Your answer 3/8 is less than 1, so it stays a fraction."
+        },
+        "templateId": "FRAC-7.11/t-std-mixed-whole",
+        "numbers": [
+          "1",
+          "1",
+          "2",
+          "4"
+        ],
+        "distractors": [
+          {
+            "value": "3/4",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "1/4",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "1/8",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "6",
+            "mistakeId": "FRAC-7.11/m2",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.11/f58-01",
+        "prompt": "Work out 1 1/3 ÷ 4/5. Type the answer.",
+        "context": null,
+        "answer": "1 2/3",
+        "accepted": [
+          "5/3",
+          "1 2/3"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.11/s1": "As improper fractions: 1 1/3 = 4/3 and 4/5.",
+          "FRAC-7.11/s2": "1 1/3 = 4/3. Keep 4/3, flip 4/5 to 5/4, and multiply.",
+          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "1 1/3 ÷ 4/5 = 5/3, which is the mixed number 1 2/3."
+        },
+        "templateId": "FRAC-7.11/t-std-mixed-frac",
+        "numbers": [
+          "1",
+          "1",
+          "3",
+          "4",
+          "5"
+        ],
+        "distractors": [
+          {
+            "value": "5/12",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "1 1/15",
+            "mistakeId": "FRAC-7.11/m2",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "3/5",
+            "mistakeId": "FRAC-7.11/m3",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "15/16",
+            "mistakeId": "FRAC-7.11/m4",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.11/f62-01",
+        "prompt": "Work out 1 1/2 ÷ 1/3. Type the answer.",
+        "context": null,
+        "answer": "4 1/2",
+        "accepted": [
+          "9/2",
+          "4 1/2",
+          "4.5",
+          "4.50"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.11/s1": "As improper fractions: 1 1/2 = 3/2 and 1/3.",
+          "FRAC-7.11/s2": "1 1/2 = 3/2. Keep 3/2, flip 1/3 to 3/1, and multiply.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "1 1/2 ÷ 1/3 = 9/2, which is the mixed number 4 1/2."
+        },
+        "templateId": "FRAC-7.11/t-std-mixed-frac",
+        "numbers": [
+          "1",
+          "1",
+          "2",
+          "1",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "1 1/2",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "1/2",
+            "mistakeId": "FRAC-7.11/m2",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "2/9",
+            "mistakeId": "FRAC-7.11/m3",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "2",
+            "mistakeId": "FRAC-7.11/m4",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.11/f63-01",
+        "prompt": "Work out 1 1/2 ÷ 4/5. Type the answer.",
+        "context": null,
+        "answer": "1 7/8",
+        "accepted": [
+          "15/8",
+          "1 7/8",
+          "1.875",
+          "1.8750"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.11/s1": "As improper fractions: 1 1/2 = 3/2 and 4/5.",
+          "FRAC-7.11/s2": "1 1/2 = 3/2. Keep 3/2, flip 4/5 to 5/4, and multiply.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "1 1/2 ÷ 4/5 = 15/8, which is the mixed number 1 7/8."
+        },
+        "templateId": "FRAC-7.11/t-std-mixed-frac",
+        "numbers": [
+          "1",
+          "1",
+          "2",
+          "4",
+          "5"
+        ],
+        "distractors": [
+          {
+            "value": "5/8",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "1 1/5",
+            "mistakeId": "FRAC-7.11/m2",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "8/15",
+            "mistakeId": "FRAC-7.11/m3",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "5/6",
+            "mistakeId": "FRAC-7.11/m4",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.11/f64-01",
+        "prompt": "Work out 1 3/4 ÷ 1/3. Give your answer as a mixed number.",
+        "context": null,
+        "answer": "5 1/4",
+        "accepted": [
+          "21/4",
+          "5 1/4",
+          "5.25",
+          "5.250"
+        ],
+        "form": "mixed",
+        "whys": {
+          "FRAC-7.11/s1": "As improper fractions: 1 3/4 = 7/4 and 1/3.",
+          "FRAC-7.11/s2": "1 3/4 = 7/4. Keep 7/4, flip 1/3 to 3/1, and multiply.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "1 3/4 ÷ 1/3 = 21/4, which is the mixed number 5 1/4."
+        },
+        "templateId": "FRAC-7.11/t-std-mixed-number-answer",
+        "numbers": [
+          "1",
+          "3",
+          "4",
+          "1",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "2 1/4",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "7/12",
+            "mistakeId": "FRAC-7.11/m2",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "4/21",
+            "mistakeId": "FRAC-7.11/m3",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          },
+          {
+            "value": "1 5/7",
+            "mistakeId": "FRAC-7.11/m4",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.11/f66-01",
+        "prompt": "Work out 1 1/4 ÷ 1 2/3. Type the answer.",
+        "context": null,
+        "answer": "3/4",
+        "accepted": [
+          "3/4",
+          "0.75",
+          "0.750"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.11/s1": "As improper fractions: 1 1/4 = 5/4 and 1 2/3 = 5/3.",
+          "FRAC-7.11/s2": "1 1/4 = 5/4. Keep 5/4, flip 1 2/3 to 3/5, and multiply.",
+          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "Your answer 3/4 is less than 1, so it stays a fraction."
+        },
+        "templateId": "FRAC-7.11/t-std-two-mixed",
+        "numbers": [
+          "1",
+          "1",
+          "4",
+          "1",
+          "2",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "1 3/8",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "1",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "3/20",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "2 1/12",
+            "mistakeId": "FRAC-7.11/m2",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.11/f67-01",
+        "prompt": "Divide 2 1/3 by 3. Type the answer.",
+        "context": null,
+        "answer": "7/9",
+        "accepted": [
+          "7/9"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.11/s1": "As improper fractions: 2 1/3 = 7/3 and 3 = 3/1.",
+          "FRAC-7.11/s2": "2 1/3 = 7/3. Keep 7/3, flip 3 to 1/3, and multiply.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "Your answer 7/9 is less than 1, so it stays a fraction."
+        },
+        "templateId": "FRAC-7.11/t-std-mixed-whole",
+        "numbers": [
+          "2",
+          "1",
+          "3",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "1",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "2/3",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "1/9",
+            "mistakeId": "FRAC-7.11/m1",
+            "failingStep": "FRAC-7.11/s1",
+            "reveals": [
+              "ROOT-mixed-numbers-to-improper-fractions"
+            ]
+          },
+          {
+            "value": "7",
+            "mistakeId": "FRAC-7.11/m2",
+            "failingStep": "FRAC-7.11/s2",
+            "reveals": [
+              "FRAC-7.10"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.11/f70-01",
         "prompt": "Work out 1 1/4 ÷ 1 1/2. Type the answer.",
         "context": null,
         "answer": "5/6",
@@ -6898,32 +7575,32 @@
         ]
       },
       {
-        "id": "FRAC-7.11/f52-01",
-        "prompt": "Divide 2 1/2 by 4. Type the answer.",
+        "id": "FRAC-7.11/f71-01",
+        "prompt": "Work out 1 2/3 ÷ 1/4. Give your answer as a mixed number.",
         "context": null,
-        "answer": "5/8",
+        "answer": "6 2/3",
         "accepted": [
-          "5/8",
-          "0.625",
-          "0.6250"
+          "20/3",
+          "6 2/3"
         ],
-        "form": null,
+        "form": "mixed",
         "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 2 1/2 = 5/2 and 4 = 4/1.",
-          "FRAC-7.11/s2": "2 1/2 = 5/2. Keep 5/2, flip 4 to 1/4, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "Your answer 5/8 is less than 1, so it stays a fraction."
+          "FRAC-7.11/s1": "As improper fractions: 1 2/3 = 5/3 and 1/4.",
+          "FRAC-7.11/s2": "1 2/3 = 5/3. Keep 5/3, flip 1/4 to 4/1, and multiply.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "1 2/3 ÷ 1/4 = 20/3, which is the mixed number 6 2/3."
         },
-        "templateId": "FRAC-7.11/t-std-mixed-whole",
+        "templateId": "FRAC-7.11/t-std-mixed-number-answer",
         "numbers": [
-          "2",
           "1",
           "2",
+          "3",
+          "1",
           "4"
         ],
         "distractors": [
           {
-            "value": "1",
+            "value": "2 2/3",
             "mistakeId": "FRAC-7.11/m1",
             "failingStep": "FRAC-7.11/s1",
             "reveals": [
@@ -6931,398 +7608,7 @@
             ]
           },
           {
-            "value": "1/2",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "1/8",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "10",
-            "mistakeId": "FRAC-7.11/m2",
-            "failingStep": "FRAC-7.11/s2",
-            "reveals": [
-              "FRAC-7.10"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.11/f53-01",
-        "prompt": "Divide 1 1/3 by 3. Type the answer.",
-        "context": null,
-        "answer": "4/9",
-        "accepted": [
-          "4/9"
-        ],
-        "form": null,
-        "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 1 1/3 = 4/3 and 3 = 3/1.",
-          "FRAC-7.11/s2": "1 1/3 = 4/3. Keep 4/3, flip 3 to 1/3, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "Your answer 4/9 is less than 1, so it stays a fraction."
-        },
-        "templateId": "FRAC-7.11/t-std-mixed-whole",
-        "numbers": [
-          "1",
-          "1",
-          "3",
-          "3"
-        ],
-        "distractors": [
-          {
-            "value": "2/3",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "1/3",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "1/9",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "4",
-            "mistakeId": "FRAC-7.11/m2",
-            "failingStep": "FRAC-7.11/s2",
-            "reveals": [
-              "FRAC-7.10"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.11/f55-01",
-        "prompt": "Imagine a roll of fencing wire is 9 1/4 metres long. It is cut into pieces 1 2/3 metres long.\nHow many full pieces can be cut from the roll? Type the answer.",
-        "context": "wire-37-4-5-3",
-        "answer": "5",
-        "accepted": [
-          "5",
-          "5.0",
-          "+5",
-          "5.00"
-        ],
-        "form": null,
-        "unit": {
-          "want": "pieces",
-          "choices": [
-            "m",
-            "KSh",
-            "kg",
-            "pieces"
-          ]
-        },
-        "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 9 1/4 = 37/4 and 1 2/3 = 5/3.",
-          "FRAC-7.11/s2": "9 1/4 = 37/4. Keep 37/4, flip 1 2/3 to 3/5, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "9 1/4 ÷ 1 2/3 = 5 11/20. Only full ones count, so the answer is 5."
-        },
-        "templateId": "FRAC-7.11/t-std-wire-word",
-        "numbers": [
-          "9",
-          "1",
-          "4",
-          "1",
-          "2",
-          "3"
-        ],
-        "distractors": [
-          {
-            "value": "5 11/20",
-            "mistakeId": "FRAC-7.11/m5",
-            "failingStep": "FRAC-7.11/s4",
-            "reveals": [
-              "FRAC-7.11"
-            ]
-          },
-          {
-            "value": "6",
-            "mistakeId": "FRAC-7.11/m5",
-            "failingStep": "FRAC-7.11/s4",
-            "reveals": [
-              "FRAC-7.11"
-            ]
-          },
-          {
-            "value": "9 3/8",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "9",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.11/f57-01",
-        "prompt": "Imagine a roll of fencing wire is 8 2/5 metres long. It is cut into pieces 1 2/3 metres long.\nHow many full pieces can be cut from the roll? Type the answer.",
-        "context": "wire-42-5-5-3",
-        "answer": "5",
-        "accepted": [
-          "5",
-          "5.0",
-          "+5",
-          "5.00"
-        ],
-        "form": null,
-        "unit": {
-          "want": "pieces",
-          "choices": [
-            "m",
-            "KSh",
-            "kg",
-            "pieces"
-          ]
-        },
-        "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 8 2/5 = 42/5 and 1 2/3 = 5/3.",
-          "FRAC-7.11/s2": "8 2/5 = 42/5. Keep 42/5, flip 1 2/3 to 3/5, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "8 2/5 ÷ 1 2/3 = 5 1/25. Only full ones count, so the answer is 5."
-        },
-        "templateId": "FRAC-7.11/t-std-wire-word",
-        "numbers": [
-          "8",
-          "2",
-          "5",
-          "1",
-          "2",
-          "3"
-        ],
-        "distractors": [
-          {
-            "value": "5 1/25",
-            "mistakeId": "FRAC-7.11/m5",
-            "failingStep": "FRAC-7.11/s4",
-            "reveals": [
-              "FRAC-7.11"
-            ]
-          },
-          {
-            "value": "6",
-            "mistakeId": "FRAC-7.11/m5",
-            "failingStep": "FRAC-7.11/s4",
-            "reveals": [
-              "FRAC-7.11"
-            ]
-          },
-          {
-            "value": "8 3/5",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "8",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.11/f58-01",
-        "prompt": "Imagine a roll of fencing wire is 7 1/5 metres long. It is cut into pieces 1 1/2 metres long.\nHow many full pieces can be cut from the roll? Type the answer.",
-        "context": "wire-36-5-3-2",
-        "answer": "4",
-        "accepted": [
-          "4",
-          "4.0",
-          "+4",
-          "4.00"
-        ],
-        "form": null,
-        "unit": {
-          "want": "pieces",
-          "choices": [
-            "m",
-            "KSh",
-            "kg",
-            "pieces"
-          ]
-        },
-        "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 7 1/5 = 36/5 and 1 1/2 = 3/2.",
-          "FRAC-7.11/s2": "7 1/5 = 36/5. Keep 36/5, flip 1 1/2 to 2/3, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "7 1/5 ÷ 1 1/2 = 4 4/5. Only full ones count, so the answer is 4."
-        },
-        "templateId": "FRAC-7.11/t-std-wire-word",
-        "numbers": [
-          "7",
-          "1",
-          "5",
-          "1",
-          "1",
-          "2"
-        ],
-        "distractors": [
-          {
-            "value": "4 4/5",
-            "mistakeId": "FRAC-7.11/m5",
-            "failingStep": "FRAC-7.11/s4",
-            "reveals": [
-              "FRAC-7.11"
-            ]
-          },
-          {
-            "value": "5",
-            "mistakeId": "FRAC-7.11/m5",
-            "failingStep": "FRAC-7.11/s4",
-            "reveals": [
-              "FRAC-7.11"
-            ]
-          },
-          {
-            "value": "7 2/5",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "7",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.11/f64-01",
-        "prompt": "Divide 3 3/4 by 3. Type the answer.",
-        "context": null,
-        "answer": "1 1/4",
-        "accepted": [
-          "5/4",
-          "1 1/4",
-          "1.25",
-          "1.250"
-        ],
-        "form": null,
-        "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 3 3/4 = 15/4 and 3 = 3/1.",
-          "FRAC-7.11/s2": "3 3/4 = 15/4. Keep 15/4, flip 3 to 1/3, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "3 3/4 ÷ 3 = 5/4, which is the mixed number 1 1/4."
-        },
-        "templateId": "FRAC-7.11/t-std-mixed-whole",
-        "numbers": [
-          "3",
-          "3",
-          "4",
-          "3"
-        ],
-        "distractors": [
-          {
-            "value": "1 3/4",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "1",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "1/4",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "11 1/4",
-            "mistakeId": "FRAC-7.11/m2",
-            "failingStep": "FRAC-7.11/s2",
-            "reveals": [
-              "FRAC-7.10"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.11/f66-01",
-        "prompt": "Work out 1 1/3 ÷ 1/3. Type the answer.",
-        "context": null,
-        "answer": "4",
-        "accepted": [
-          "4",
-          "4.0",
-          "+4",
-          "4.00"
-        ],
-        "form": null,
-        "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 1 1/3 = 4/3 and 1/3.",
-          "FRAC-7.11/s2": "1 1/3 = 4/3. Keep 4/3, flip 1/3 to 3/1, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "Your answer came out as the whole number 4, so no mixed number was needed."
-        },
-        "templateId": "FRAC-7.11/t-std-mixed-frac",
-        "numbers": [
-          "1",
-          "1",
-          "3",
-          "1",
-          "3"
-        ],
-        "distractors": [
-          {
-            "value": "1",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "4/9",
+            "value": "5/12",
             "mistakeId": "FRAC-7.11/m2",
             "failingStep": "FRAC-7.11/s2",
             "reveals": [
@@ -7330,7 +7616,7 @@
             ]
           },
           {
-            "value": "1/4",
+            "value": "3/20",
             "mistakeId": "FRAC-7.11/m3",
             "failingStep": "FRAC-7.11/s2",
             "reveals": [
@@ -7338,7 +7624,7 @@
             ]
           },
           {
-            "value": "2 1/4",
+            "value": "2 2/5",
             "mistakeId": "FRAC-7.11/m4",
             "failingStep": "FRAC-7.11/s2",
             "reveals": [
@@ -7348,30 +7634,32 @@
         ]
       },
       {
-        "id": "FRAC-7.11/f67-01",
-        "prompt": "Divide 2 1/3 by 3. Type the answer.",
+        "id": "FRAC-7.11/f72-01",
+        "prompt": "Divide 1 1/2 by 5. Type the answer.",
         "context": null,
-        "answer": "7/9",
+        "answer": "3/10",
         "accepted": [
-          "7/9"
+          "3/10",
+          "0.3",
+          "0.30"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 2 1/3 = 7/3 and 3 = 3/1.",
-          "FRAC-7.11/s2": "2 1/3 = 7/3. Keep 7/3, flip 3 to 1/3, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "Your answer 7/9 is less than 1, so it stays a fraction."
+          "FRAC-7.11/s1": "As improper fractions: 1 1/2 = 3/2 and 5 = 5/1.",
+          "FRAC-7.11/s2": "1 1/2 = 3/2. Keep 3/2, flip 5 to 1/5, and multiply.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "Your answer 3/10 is less than 1, so it stays a fraction."
         },
         "templateId": "FRAC-7.11/t-std-mixed-whole",
         "numbers": [
-          "2",
           "1",
-          "3",
-          "3"
+          "1",
+          "2",
+          "5"
         ],
         "distractors": [
           {
-            "value": "1",
+            "value": "7/10",
             "mistakeId": "FRAC-7.11/m1",
             "failingStep": "FRAC-7.11/s1",
             "reveals": [
@@ -7379,7 +7667,7 @@
             ]
           },
           {
-            "value": "2/3",
+            "value": "1/5",
             "mistakeId": "FRAC-7.11/m1",
             "failingStep": "FRAC-7.11/s1",
             "reveals": [
@@ -7387,7 +7675,7 @@
             ]
           },
           {
-            "value": "1/9",
+            "value": "1/10",
             "mistakeId": "FRAC-7.11/m1",
             "failingStep": "FRAC-7.11/s1",
             "reveals": [
@@ -7395,7 +7683,7 @@
             ]
           },
           {
-            "value": "7",
+            "value": "7 1/2",
             "mistakeId": "FRAC-7.11/m2",
             "failingStep": "FRAC-7.11/s2",
             "reveals": [
@@ -7405,26 +7693,30 @@
         ]
       },
       {
-        "id": "FRAC-7.11/f68-01",
-        "prompt": "Divide 2 1/2 by 6. Type the answer.",
+        "id": "FRAC-7.11/f73-01",
+        "prompt": "Work out 1 1/2 ÷ 3/5. Give your answer as a mixed number.",
         "context": null,
-        "answer": "5/12",
+        "answer": "2 1/2",
         "accepted": [
-          "5/12"
+          "5/2",
+          "2 1/2",
+          "2.5",
+          "2.50"
         ],
-        "form": null,
+        "form": "mixed",
         "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 2 1/2 = 5/2 and 6 = 6/1.",
-          "FRAC-7.11/s2": "2 1/2 = 5/2. Keep 5/2, flip 6 to 1/6, and multiply.",
+          "FRAC-7.11/s1": "As improper fractions: 1 1/2 = 3/2 and 3/5.",
+          "FRAC-7.11/s2": "1 1/2 = 3/2. Keep 3/2, flip 3/5 to 5/3, and multiply.",
           "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "Your answer 5/12 is less than 1, so it stays a fraction."
+          "FRAC-7.11/s4": "1 1/2 ÷ 3/5 = 5/2, which is the mixed number 2 1/2."
         },
-        "templateId": "FRAC-7.11/t-std-mixed-whole",
+        "templateId": "FRAC-7.11/t-std-mixed-number-answer",
         "numbers": [
-          "2",
+          "1",
           "1",
           "2",
-          "6"
+          "3",
+          "5"
         ],
         "distractors": [
           {
@@ -7436,231 +7728,27 @@
             ]
           },
           {
-            "value": "1/3",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "1/12",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "15",
+            "value": "9/10",
             "mistakeId": "FRAC-7.11/m2",
             "failingStep": "FRAC-7.11/s2",
             "reveals": [
               "FRAC-7.10"
             ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.11/f69-01",
-        "prompt": "Imagine a roll of fencing wire is 4 2/3 metres long. It is cut into pieces 1 1/2 metres long.\nHow many full pieces can be cut from the roll? Type the answer.",
-        "context": "wire-14-3-3-2",
-        "answer": "3",
-        "accepted": [
-          "3",
-          "3.0",
-          "+3",
-          "3.00"
-        ],
-        "form": null,
-        "unit": {
-          "want": "pieces",
-          "choices": [
-            "m",
-            "KSh",
-            "kg",
-            "pieces"
-          ]
-        },
-        "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 4 2/3 = 14/3 and 1 1/2 = 3/2.",
-          "FRAC-7.11/s2": "4 2/3 = 14/3. Keep 14/3, flip 1 1/2 to 2/3, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "4 2/3 ÷ 1 1/2 = 3 1/9. Only full ones count, so the answer is 3."
-        },
-        "templateId": "FRAC-7.11/t-std-wire-word",
-        "numbers": [
-          "4",
-          "2",
-          "3",
-          "1",
-          "1",
-          "2"
-        ],
-        "distractors": [
-          {
-            "value": "3 1/9",
-            "mistakeId": "FRAC-7.11/m5",
-            "failingStep": "FRAC-7.11/s4",
-            "reveals": [
-              "FRAC-7.11"
-            ]
           },
           {
-            "value": "4",
-            "mistakeId": "FRAC-7.11/m5",
-            "failingStep": "FRAC-7.11/s4",
-            "reveals": [
-              "FRAC-7.11"
-            ]
-          },
-          {
-            "value": "5 1/3",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "4/9",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.11/f71-01",
-        "prompt": "Work out 2 1/4 ÷ 1 1/2. Type the answer.",
-        "context": null,
-        "answer": "1 1/2",
-        "accepted": [
-          "3/2",
-          "1 1/2",
-          "1.5",
-          "1.50"
-        ],
-        "form": null,
-        "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 2 1/4 = 9/4 and 1 1/2 = 3/2.",
-          "FRAC-7.11/s2": "2 1/4 = 9/4. Keep 9/4, flip 1 1/2 to 2/3, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "2 1/4 ÷ 1 1/2 = 3/2, which is the mixed number 1 1/2."
-        },
-        "templateId": "FRAC-7.11/t-std-two-mixed",
-        "numbers": [
-          "2",
-          "1",
-          "4",
-          "1",
-          "1",
-          "2"
-        ],
-        "distractors": [
-          {
-            "value": "2 1/2",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "2",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "1/6",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "3 3/8",
-            "mistakeId": "FRAC-7.11/m2",
+            "value": "2/5",
+            "mistakeId": "FRAC-7.11/m3",
             "failingStep": "FRAC-7.11/s2",
             "reveals": [
               "FRAC-7.10"
             ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.11/f73-01",
-        "prompt": "Imagine a roll of fencing wire is 8 1/3 metres long. It is cut into pieces 1 1/2 metres long.\nHow many full pieces can be cut from the roll? Type the answer.",
-        "context": "wire-25-3-3-2",
-        "answer": "5",
-        "accepted": [
-          "5",
-          "5.0",
-          "+5",
-          "5.00"
-        ],
-        "form": null,
-        "unit": {
-          "want": "pieces",
-          "choices": [
-            "m",
-            "KSh",
-            "kg",
-            "pieces"
-          ]
-        },
-        "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 8 1/3 = 25/3 and 1 1/2 = 3/2.",
-          "FRAC-7.11/s2": "8 1/3 = 25/3. Keep 25/3, flip 1 1/2 to 2/3, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "8 1/3 ÷ 1 1/2 = 5 5/9. Only full ones count, so the answer is 5."
-        },
-        "templateId": "FRAC-7.11/t-std-wire-word",
-        "numbers": [
-          "8",
-          "1",
-          "3",
-          "1",
-          "1",
-          "2"
-        ],
-        "distractors": [
-          {
-            "value": "5 5/9",
-            "mistakeId": "FRAC-7.11/m5",
-            "failingStep": "FRAC-7.11/s4",
-            "reveals": [
-              "FRAC-7.11"
-            ]
           },
           {
-            "value": "6",
-            "mistakeId": "FRAC-7.11/m5",
-            "failingStep": "FRAC-7.11/s4",
+            "value": "1 1/9",
+            "mistakeId": "FRAC-7.11/m4",
+            "failingStep": "FRAC-7.11/s2",
             "reveals": [
-              "FRAC-7.11"
-            ]
-          },
-          {
-            "value": "8 2/3",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "8",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
+              "FRAC-7.10"
             ]
           }
         ]
@@ -7689,7 +7777,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 4 2/5 = 22/5 and 1 2/3 = 5/3.",
           "FRAC-7.11/s2": "4 2/5 = 22/5. Keep 22/5, flip 1 2/3 to 3/5, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "4 2/5 ÷ 1 2/3 = 2 16/25. Only full ones count, so the answer is 2."
         },
         "templateId": "FRAC-7.11/t-std-wire-word",
@@ -7738,102 +7826,31 @@
       },
       {
         "id": "FRAC-7.11/f75-01",
-        "prompt": "Imagine a roll of fencing wire is 4 1/4 metres long. It is cut into pieces 1 1/3 metres long.\nHow many full pieces can be cut from the roll? Type the answer.",
-        "context": "wire-17-4-4-3",
-        "answer": "3",
-        "accepted": [
-          "3",
-          "3.0",
-          "+3",
-          "3.00"
-        ],
-        "form": null,
-        "unit": {
-          "want": "pieces",
-          "choices": [
-            "m",
-            "KSh",
-            "kg",
-            "pieces"
-          ]
-        },
-        "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 4 1/4 = 17/4 and 1 1/3 = 4/3.",
-          "FRAC-7.11/s2": "4 1/4 = 17/4. Keep 17/4, flip 1 1/3 to 3/4, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "4 1/4 ÷ 1 1/3 = 3 3/16. Only full ones count, so the answer is 3."
-        },
-        "templateId": "FRAC-7.11/t-std-wire-word",
-        "numbers": [
-          "4",
-          "1",
-          "4",
-          "1",
-          "1",
-          "3"
-        ],
-        "distractors": [
-          {
-            "value": "3 3/16",
-            "mistakeId": "FRAC-7.11/m5",
-            "failingStep": "FRAC-7.11/s4",
-            "reveals": [
-              "FRAC-7.11"
-            ]
-          },
-          {
-            "value": "4",
-            "mistakeId": "FRAC-7.11/m5",
-            "failingStep": "FRAC-7.11/s4",
-            "reveals": [
-              "FRAC-7.11"
-            ]
-          },
-          {
-            "value": "4 3/4",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "3/16",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.11/f76-01",
-        "prompt": "Work out 1 1/3 ÷ 2/5. Give your answer as a mixed number.",
+        "prompt": "Work out 1 2/3 ÷ 3/4. Give your answer as a mixed number.",
         "context": null,
-        "answer": "3 1/3",
+        "answer": "2 2/9",
         "accepted": [
-          "10/3",
-          "3 1/3"
+          "20/9",
+          "2 2/9"
         ],
         "form": "mixed",
         "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 1 1/3 = 4/3 and 2/5.",
-          "FRAC-7.11/s2": "1 1/3 = 4/3. Keep 4/3, flip 2/5 to 5/2, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "1 1/3 ÷ 2/5 = 10/3, which is the mixed number 3 1/3."
+          "FRAC-7.11/s1": "As improper fractions: 1 2/3 = 5/3 and 3/4.",
+          "FRAC-7.11/s2": "1 2/3 = 5/3. Keep 5/3, flip 3/4 to 4/3, and multiply.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
+          "FRAC-7.11/s4": "1 2/3 ÷ 3/4 = 20/9, which is the mixed number 2 2/9."
         },
         "templateId": "FRAC-7.11/t-std-mixed-number-answer",
         "numbers": [
           "1",
-          "1",
-          "3",
           "2",
-          "5"
+          "3",
+          "3",
+          "4"
         ],
         "distractors": [
           {
-            "value": "5/6",
+            "value": "8/9",
             "mistakeId": "FRAC-7.11/m1",
             "failingStep": "FRAC-7.11/s1",
             "reveals": [
@@ -7841,7 +7858,7 @@
             ]
           },
           {
-            "value": "8/15",
+            "value": "1 1/4",
             "mistakeId": "FRAC-7.11/m2",
             "failingStep": "FRAC-7.11/s2",
             "reveals": [
@@ -7849,7 +7866,7 @@
             ]
           },
           {
-            "value": "3/10",
+            "value": "9/20",
             "mistakeId": "FRAC-7.11/m3",
             "failingStep": "FRAC-7.11/s2",
             "reveals": [
@@ -7857,7 +7874,7 @@
             ]
           },
           {
-            "value": "1 7/8",
+            "value": "4/5",
             "mistakeId": "FRAC-7.11/m4",
             "failingStep": "FRAC-7.11/s2",
             "reveals": [
@@ -7881,7 +7898,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 1/2 = 3/2 and 1/3.",
           "FRAC-7.11/s2": "1 1/2 = 3/2. Keep 3/2, flip 1/3 to 3/1, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "1 1/2 ÷ 1/3 = 9/2, which is the mixed number 4 1/2."
         },
         "templateId": "FRAC-7.11/t-std-mixed-number-answer",
@@ -7920,63 +7937,6 @@
           {
             "value": "2",
             "mistakeId": "FRAC-7.11/m4",
-            "failingStep": "FRAC-7.11/s2",
-            "reveals": [
-              "FRAC-7.10"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.11/f79-01",
-        "prompt": "Divide 1 3/4 by 6. Type the answer.",
-        "context": null,
-        "answer": "7/24",
-        "accepted": [
-          "7/24"
-        ],
-        "form": null,
-        "whys": {
-          "FRAC-7.11/s1": "As improper fractions: 1 3/4 = 7/4 and 6 = 6/1.",
-          "FRAC-7.11/s2": "1 3/4 = 7/4. Keep 7/4, flip 6 to 1/6, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-          "FRAC-7.11/s4": "Your answer 7/24 is less than 1, so it stays a fraction."
-        },
-        "templateId": "FRAC-7.11/t-std-mixed-whole",
-        "numbers": [
-          "1",
-          "3",
-          "4",
-          "6"
-        ],
-        "distractors": [
-          {
-            "value": "11/12",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "1/6",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "1/8",
-            "mistakeId": "FRAC-7.11/m1",
-            "failingStep": "FRAC-7.11/s1",
-            "reveals": [
-              "ROOT-mixed-numbers-to-improper-fractions"
-            ]
-          },
-          {
-            "value": "10 1/2",
-            "mistakeId": "FRAC-7.11/m2",
             "failingStep": "FRAC-7.11/s2",
             "reveals": [
               "FRAC-7.10"
@@ -8251,7 +8211,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 1/3 = 4/3 and 1/4.",
           "FRAC-7.11/s2": "1 1/3 = 4/3. Keep 4/3, flip 1/4 to 4/1, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "1 1/3 ÷ 1/4 = 5 1/3. Only full ones count, so the answer is 5."
         },
         "templateId": "FRAC-7.11/t-exam-juice",
@@ -8328,7 +8288,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 2/5 = 7/5 and 1/3.",
           "FRAC-7.11/s2": "1 2/5 = 7/5. Keep 7/5, flip 1/3 to 3/1, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "1 2/5 ÷ 1/3 = 4 1/5. Only full ones count, so the answer is 4."
         },
         "templateId": "FRAC-7.11/t-exam-juice",
@@ -8408,7 +8368,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 2/5 = 7/5 and 1/4.",
           "FRAC-7.11/s2": "1 2/5 = 7/5. Keep 7/5, flip 1/4 to 4/1, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "1 2/5 ÷ 1/4 = 5 3/5. Only full ones count, so the answer is 5."
         },
         "templateId": "FRAC-7.11/t-exam-juice",
@@ -8485,7 +8445,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 1/2 = 3/2 and 2/3.",
           "FRAC-7.11/s2": "1 1/2 = 3/2. Keep 3/2, flip 2/3 to 3/2, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "1 1/2 ÷ 2/3 = 2 1/4. Only full ones count, so the answer is 2."
         },
         "templateId": "FRAC-7.11/t-exam-shifts",
@@ -8565,7 +8525,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 1/2 = 3/2 and 4/5.",
           "FRAC-7.11/s2": "1 1/2 = 3/2. Keep 3/2, flip 4/5 to 5/4, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "1 1/2 ÷ 4/5 = 1 7/8. Only full ones count, so the answer is 1."
         },
         "templateId": "FRAC-7.11/t-exam-shifts",
@@ -8642,7 +8602,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 2/3 = 5/3 and 1/4.",
           "FRAC-7.11/s2": "1 2/3 = 5/3. Keep 5/3, flip 1/4 to 4/1, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "1 2/3 ÷ 1/4 = 6 2/3. Only full ones count, so the answer is 6."
         },
         "templateId": "FRAC-7.11/t-exam-shifts",
@@ -8799,7 +8759,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 3/5 = 8/5 and 1/4.",
           "FRAC-7.11/s2": "1 3/5 = 8/5. Keep 8/5, flip 1/4 to 4/1, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "1 3/5 ÷ 1/4 = 6 2/5. Only full ones count, so the answer is 6."
         },
         "templateId": "FRAC-7.11/t-exam-juice",
@@ -8879,7 +8839,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 3/5 = 8/5 and 1/6.",
           "FRAC-7.11/s2": "1 3/5 = 8/5. Keep 8/5, flip 1/6 to 6/1, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "1 3/5 ÷ 1/6 = 9 3/5. Only full ones count, so the answer is 9."
         },
         "templateId": "FRAC-7.11/t-exam-juice",
@@ -9196,7 +9156,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 3/4 = 7/4 and 2/3.",
           "FRAC-7.11/s2": "1 3/4 = 7/4. Keep 7/4, flip 2/3 to 3/2, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "1 3/4 ÷ 2/3 = 2 5/8. The part left over needs one more, so the answer is 3."
         },
         "templateId": "FRAC-7.11/t-exam-bus",
@@ -9274,7 +9234,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 1/4 = 5/4 and 1/3.",
           "FRAC-7.11/s2": "1 1/4 = 5/4. Keep 5/4, flip 1/3 to 3/1, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "1 1/4 ÷ 1/3 = 3 3/4. Only full ones count, so the answer is 3."
         },
         "templateId": "FRAC-7.11/t-exam-juice",
@@ -9431,7 +9391,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 5 2/5 = 27/5 and 1 2/3 = 5/3.",
           "FRAC-7.11/s2": "5 2/5 = 27/5. Keep 27/5, flip 1 2/3 to 3/5, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "5 2/5 ÷ 1 2/3 = 3 6/25. Only full ones count, so the answer is 3."
         },
         "templateId": "FRAC-7.11/t-exam-wire",
@@ -9512,7 +9472,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 5 2/5 = 27/5 and 1 1/3 = 4/3.",
           "FRAC-7.11/s2": "5 2/5 = 27/5. Keep 27/5, flip 1 1/3 to 3/4, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "5 2/5 ÷ 1 1/3 = 4 1/20. Only full ones count, so the answer is 4."
         },
         "templateId": "FRAC-7.11/t-exam-wire",
@@ -9591,7 +9551,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 9 2/5 = 47/5 and 1 1/2 = 3/2.",
           "FRAC-7.11/s2": "9 2/5 = 47/5. Keep 47/5, flip 1 1/2 to 2/3, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "9 2/5 ÷ 1 1/2 = 6 4/15. Only full ones count, so the answer is 6."
         },
         "templateId": "FRAC-7.11/t-exam-wire",
@@ -9672,7 +9632,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 9 2/5 = 47/5 and 1 1/3 = 4/3.",
           "FRAC-7.11/s2": "9 2/5 = 47/5. Keep 47/5, flip 1 1/3 to 3/4, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "9 2/5 ÷ 1 1/3 = 7 1/20. Only full ones count, so the answer is 7."
         },
         "templateId": "FRAC-7.11/t-exam-wire",
@@ -9751,7 +9711,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 4 3/4 = 19/4 and 1 1/3 = 4/3.",
           "FRAC-7.11/s2": "4 3/4 = 19/4. Keep 19/4, flip 1 1/3 to 3/4, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "4 3/4 ÷ 1 1/3 = 3 9/16. Only full ones count, so the answer is 3."
         },
         "templateId": "FRAC-7.11/t-exam-wire",
@@ -9911,7 +9871,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 8 3/5 = 43/5 and 1 1/2 = 3/2.",
           "FRAC-7.11/s2": "8 3/5 = 43/5. Keep 43/5, flip 1 1/2 to 2/3, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "8 3/5 ÷ 1 1/2 = 5 11/15. Only full ones count, so the answer is 5."
         },
         "templateId": "FRAC-7.11/t-exam-wire",
@@ -9992,7 +9952,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 8 3/5 = 43/5 and 1 1/3 = 4/3.",
           "FRAC-7.11/s2": "8 3/5 = 43/5. Keep 43/5, flip 1 1/3 to 3/4, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "8 3/5 ÷ 1 1/3 = 6 9/20. Only full ones count, so the answer is 6."
         },
         "templateId": "FRAC-7.11/t-exam-wire",
@@ -10077,7 +10037,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 1/5 = 6/5 and 1/4.",
           "FRAC-7.11/s2": "1 1/5 = 6/5. Keep 6/5, flip 1/4 to 4/1, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "1 1/5 ÷ 1/4 = 4 4/5. Only full ones count, so the answer is 4."
         },
         "templateId": "FRAC-7.11/t-exam-juice",
@@ -10154,7 +10114,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 2/3 = 5/3 and 3/4.",
           "FRAC-7.11/s2": "1 2/3 = 5/3. Keep 5/3, flip 3/4 to 4/3, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "1 2/3 ÷ 3/4 = 2 2/9. Only full ones count, so the answer is 2."
         },
         "templateId": "FRAC-7.11/t-exam-shifts",
@@ -10234,7 +10194,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 2/3 = 5/3 and 7/8.",
           "FRAC-7.11/s2": "1 2/3 = 5/3. Keep 5/3, flip 7/8 to 8/7, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "1 2/3 ÷ 7/8 = 1 19/21. Only full ones count, so the answer is 1."
         },
         "templateId": "FRAC-7.11/t-exam-shifts",
@@ -10317,7 +10277,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 1/5 = 6/5 and 1/3.",
           "FRAC-7.11/s2": "1 1/5 = 6/5. Keep 6/5, flip 1/3 to 3/1, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "1 1/5 ÷ 1/3 = 3 3/5. Only full ones count, so the answer is 3."
         },
         "templateId": "FRAC-7.11/t-exam-juice",
@@ -10474,7 +10434,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 2/3 = 5/3 and 3/5.",
           "FRAC-7.11/s2": "1 2/3 = 5/3. Keep 5/3, flip 3/5 to 5/3, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "1 2/3 ÷ 3/5 = 2 7/9. Only full ones count, so the answer is 2."
         },
         "templateId": "FRAC-7.11/t-exam-shifts",
@@ -10632,7 +10592,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 1/2 = 3/2 and 2/3.",
           "FRAC-7.11/s2": "1 1/2 = 3/2. Keep 3/2, flip 2/3 to 3/2, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "1 1/2 ÷ 2/3 = 2 1/4. The part left over needs one more, so the answer is 3."
         },
         "templateId": "FRAC-7.11/t-exam-bus",
@@ -10716,7 +10676,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 4/5 = 9/5 and 1/4.",
           "FRAC-7.11/s2": "1 4/5 = 9/5. Keep 9/5, flip 1/4 to 4/1, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "1 4/5 ÷ 1/4 = 7 1/5. Only full ones count, so the answer is 7."
         },
         "templateId": "FRAC-7.11/t-exam-juice",
@@ -10793,7 +10753,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 2/3 = 5/3 and 1 1/2 = 3/2.",
           "FRAC-7.11/s2": "1 2/3 = 5/3. Keep 5/3, flip 1 1/2 to 2/3, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "1 2/3 ÷ 1 1/2 = 1 1/9. The part left over needs one more, so the answer is 2."
         },
         "templateId": "FRAC-7.11/t-exam-bus",
@@ -10874,7 +10834,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 2/5 = 7/5 and 1/6.",
           "FRAC-7.11/s2": "1 2/5 = 7/5. Keep 7/5, flip 1/6 to 6/1, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "1 2/5 ÷ 1/6 = 8 2/5. Only full ones count, so the answer is 8."
         },
         "templateId": "FRAC-7.11/t-exam-juice",
@@ -11031,7 +10991,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 1/2 = 3/2 and 2/5.",
           "FRAC-7.11/s2": "1 1/2 = 3/2. Keep 3/2, flip 2/5 to 5/2, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "1 1/2 ÷ 2/5 = 3 3/4. Only full ones count, so the answer is 3."
         },
         "templateId": "FRAC-7.11/t-exam-shifts",
@@ -11108,7 +11068,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 1/3 = 4/3 and 3/5.",
           "FRAC-7.11/s2": "1 1/3 = 4/3. Keep 4/3, flip 3/5 to 5/3, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "1 1/3 ÷ 3/5 = 2 2/9. Only full ones count, so the answer is 2."
         },
         "templateId": "FRAC-7.11/t-exam-shifts",
@@ -11354,7 +11314,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 1/2 = 3/2 and 4/5.",
           "FRAC-7.11/s2": "1 1/2 = 3/2. Keep 3/2, flip 4/5 to 5/4, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "1 1/2 ÷ 4/5 = 1 7/8. The part left over needs one more, so the answer is 2."
         },
         "templateId": "FRAC-7.11/t-exam-bus",
@@ -11432,7 +11392,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 1/3 = 4/3 and 1 1/4 = 5/4.",
           "FRAC-7.11/s2": "1 1/3 = 4/3. Keep 4/3, flip 1 1/4 to 4/5, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "1 1/3 ÷ 1 1/4 = 1 1/15. The part left over needs one more, so the answer is 2."
         },
         "templateId": "FRAC-7.11/t-exam-bus",
@@ -11591,7 +11551,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 1/4 = 5/4 and 3/5.",
           "FRAC-7.11/s2": "1 1/4 = 5/4. Keep 5/4, flip 3/5 to 5/3, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "1 1/4 ÷ 3/5 = 2 1/12. Only full ones count, so the answer is 2."
         },
         "templateId": "FRAC-7.11/t-exam-shifts",
@@ -11754,7 +11714,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 1/5 = 6/5 and 1/6.",
           "FRAC-7.11/s2": "1 1/5 = 6/5. Keep 6/5, flip 1/6 to 6/1, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "1 1/5 ÷ 1/6 = 7 1/5. Only full ones count, so the answer is 7."
         },
         "templateId": "FRAC-7.11/t-exam-juice",
@@ -12063,7 +12023,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 7 3/5 = 38/5 and 1 2/3 = 5/3.",
           "FRAC-7.11/s2": "7 3/5 = 38/5. Keep 38/5, flip 1 2/3 to 3/5, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "7 3/5 ÷ 1 2/3 = 4 14/25. Only full ones count, so the answer is 4."
         },
         "templateId": "FRAC-7.11/t-exam-wire",
@@ -12223,7 +12183,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 7 1/3 = 22/3 and 1 1/2 = 3/2.",
           "FRAC-7.11/s2": "7 1/3 = 22/3. Keep 22/3, flip 1 1/2 to 2/3, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "7 1/3 ÷ 1 1/2 = 4 8/9. Only full ones count, so the answer is 4."
         },
         "templateId": "FRAC-7.11/t-exam-wire",
@@ -12457,7 +12417,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 1/3 = 4/3 and 3/4.",
           "FRAC-7.11/s2": "1 1/3 = 4/3. Keep 4/3, flip 3/4 to 4/3, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "1 1/3 ÷ 3/4 = 1 7/9. Only full ones count, so the answer is 1."
         },
         "templateId": "FRAC-7.11/t-exam-juice",
@@ -12697,7 +12657,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 2/5 = 7/5 and 3/4.",
           "FRAC-7.11/s2": "1 2/5 = 7/5. Keep 7/5, flip 3/4 to 4/3, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "1 2/5 ÷ 3/4 = 1 13/15. Only full ones count, so the answer is 1."
         },
         "templateId": "FRAC-7.11/t-exam-juice",
@@ -12925,7 +12885,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 4/5 = 9/5 and 1/3.",
           "FRAC-7.11/s2": "1 4/5 = 9/5. Keep 9/5, flip 1/3 to 3/1, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "1 4/5 ÷ 1/3 = 5 2/5. Only full ones count, so the answer is 5."
         },
         "templateId": "FRAC-7.11/t-exam-juice",
@@ -13005,7 +12965,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 2/3 = 5/3 and 3/4.",
           "FRAC-7.11/s2": "1 2/3 = 5/3. Keep 5/3, flip 3/4 to 4/3, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "1 2/3 ÷ 3/4 = 2 2/9. The part left over needs one more, so the answer is 3."
         },
         "templateId": "FRAC-7.11/t-exam-bus",
@@ -13083,7 +13043,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 2/5 = 7/5 and 1/3.",
           "FRAC-7.11/s2": "1 2/5 = 7/5. Keep 7/5, flip 1/3 to 3/1, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "1 2/5 ÷ 1/3 = 4 1/5. Only full ones count, so the answer is 4."
         },
         "templateId": "FRAC-7.11/t-exam-juice",
@@ -13157,7 +13117,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 3/4 = 7/4 and 2/3.",
           "FRAC-7.11/s2": "1 3/4 = 7/4. Keep 7/4, flip 2/3 to 3/2, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "1 3/4 ÷ 2/3 = 2 5/8. Only full ones count, so the answer is 2."
         },
         "templateId": "FRAC-7.11/t-exam-shifts",
@@ -13380,7 +13340,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 1/2 = 3/2 and 2/3.",
           "FRAC-7.11/s2": "1 1/2 = 3/2. Keep 3/2, flip 2/3 to 3/2, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "1 1/2 ÷ 2/3 = 2 1/4. Only full ones count, so the answer is 2."
         },
         "templateId": "FRAC-7.11/t-exam-shifts",
@@ -13460,7 +13420,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 1/4 = 5/4 and 1/3.",
           "FRAC-7.11/s2": "1 1/4 = 5/4. Keep 5/4, flip 1/3 to 3/1, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "1 1/4 ÷ 1/3 = 3 3/4. Only full ones count, so the answer is 3."
         },
         "templateId": "FRAC-7.11/t-exam-juice",
@@ -13609,7 +13569,7 @@
         "whys": {
           "FRAC-7.11/s1": "As improper fractions: 1 2/5 = 7/5 and 1/6.",
           "FRAC-7.11/s2": "1 2/5 = 7/5. Keep 7/5, flip 1/6 to 6/1, and multiply.",
-          "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+          "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
           "FRAC-7.11/s4": "1 2/5 ÷ 1/6 = 8 2/5. Only full ones count, so the answer is 8."
         },
         "templateId": "FRAC-7.11/t-exam-juice",

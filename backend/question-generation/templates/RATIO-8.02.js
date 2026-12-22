@@ -9,7 +9,7 @@ const N = 'RATIO-8.02';
 const M = (n) => `${N}/m${n}`;
 const S = (n) => `${N}/s${n}`;
 const BOX2 = 'Type the two numbers in order, with and between them.';
-const FRAC = 'Type the fraction only, like 5/8.';
+const FRAC = 'Type the fraction only, like 3/100.';
 const total = (ns) => ns.reduce((s, n) => s + n, 0);
 const partsOf = (n) => `${n} part${n === 1 ? '' : 's'}`;
 
@@ -135,7 +135,7 @@ export default {
       did: 'wrote the part over the other part instead of over the whole',
       step: S(2),
       reveals: ['ROOT-fractions-write-one-number-as-a-fraction-of-another'],
-      feedback: 'A fraction of the group is part over the whole group, not part over part. Add the parts first.',
+      feedback: 'Check what each number stands for: one part or the whole group. A fraction is a part out of the whole. A ratio of two groups is part to part.',
     },
     [M(2)]: {
       id: M(2),
@@ -156,7 +156,7 @@ export default {
       did: 'put the whole on top instead of the part',
       step: S(2),
       reveals: ['ROOT-fractions-write-one-number-as-a-fraction-of-another'],
-      feedback: 'The part goes on top and the whole on the bottom. A part is less than the whole.',
+      feedback: 'Check where the whole belongs. A fraction has the part on top and the whole below. A ratio of two groups uses only the two parts.',
     },
   },
   templates: [

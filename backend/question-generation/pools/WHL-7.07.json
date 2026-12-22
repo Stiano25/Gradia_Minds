@@ -29,7 +29,7 @@
       "reveals": [
         "WHL-7.07"
       ],
-      "feedback": "Odd does not mean prime. Add the digits and test for 3 as well."
+      "feedback": "Odd does not mean prime. Test for 3, 5 and 7."
     },
     {
       "id": "WHL-7.07/m3",
@@ -38,7 +38,7 @@
       "reveals": [
         "WHL-7.07"
       ],
-      "feedback": "A number that ends in 0 or 5 is in the 5 times table. Say the 5 times table and check."
+      "feedback": "A number that ends in zero or five is in the five times table. Say the five times table and check."
     },
     {
       "id": "WHL-7.07/m4",
@@ -321,8 +321,8 @@
           "prompt": "Write down, in order, all the prime numbers between 52 and 72.",
           "why": {
             "WHL-7.07/s1": "You ruled out the 11 even numbers from 52 to 72: an even number bigger than 2 is composite.",
-            "WHL-7.07/s3": "You kept 5 numbers, from 53 up to 71.",
-            "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+            "WHL-7.07/s2": "You tested the numbers left with 2, 3, 5 and 7: 5 passed.",
+            "WHL-7.07/s3": "You kept the 5 that passed, from 53 up to 71.",
             "WHL-7.07/s4": "You moved up one number at a time from 52 and kept every prime: 53, 59, 61, 67 and 71."
           },
           "answer": {
@@ -773,11 +773,11 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Grace writes down every prime number between 60 and 84. Which numbers does Grace write?",
+          "prompt": "Grace writes down every prime number between 60 and 84, smallest first. Which numbers does Grace write?",
           "why": {
             "WHL-7.07/s1": "You ruled out the 13 even numbers from 60 to 84: an even number bigger than 2 is composite.",
-            "WHL-7.07/s3": "You kept 6 numbers, from 61 up to 83.",
-            "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+            "WHL-7.07/s2": "You tested the numbers left with 2, 3, 5 and 7: 6 passed.",
+            "WHL-7.07/s3": "You kept the 6 that passed, from 61 up to 83.",
             "WHL-7.07/s4": "You moved up one number at a time from 60 and kept every prime: 61, 67, 71, 73, 79 and 83."
           },
           "answer": {
@@ -1291,8 +1291,8 @@
           "marks": 2,
           "why": {
             "WHL-7.07/s1": "You ruled out the 8 even numbers from 48 to 62: an even number bigger than 2 is composite.",
-            "WHL-7.07/s3": "You kept 3 numbers, from 53 up to 61.",
-            "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+            "WHL-7.07/s2": "You tested the numbers left with 2, 3, 5 and 7: 3 passed.",
+            "WHL-7.07/s3": "You kept the 3 that passed, from 53 up to 61.",
             "WHL-7.07/s4": "You moved up one number at a time from 48 and kept every prime: 53, 59 and 61."
           },
           "answer": {

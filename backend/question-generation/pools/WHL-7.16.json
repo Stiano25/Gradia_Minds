@@ -15,50 +15,50 @@
   "mistakes": [
     {
       "id": "WHL-7.16/m1",
-      "did": "found the LCM instead of the GCD",
+      "did": "mixed up the GCD and the LCM",
       "step": "WHL-7.16/s2",
       "reveals": [
         "WHL-7.15",
         "WHL-7.14"
       ],
-      "feedback": "The LCM would need more beads than there are. Equal groups, nothing left over, as many as possible: that is the GCD."
+      "feedback": "Check what the story needs. Cutting or sharing into equal parts needs the GCD. Happening together again needs the LCM."
     },
     {
       "id": "WHL-7.16/m2",
-      "did": "multiplied the two amounts together",
+      "did": "multiplied the two numbers together",
       "step": "WHL-7.16/s3",
       "reveals": [
         "WHL-7.15"
       ],
-      "feedback": "Far more groups than items is impossible. Use the primes the two amounts share."
+      "feedback": "Do not just multiply the two numbers. Work with their prime factors."
     },
     {
       "id": "WHL-7.16/m3",
-      "did": "kept one shared prime and lost another",
+      "did": "lost a prime or a power",
       "step": "WHL-7.16/s3",
       "reveals": [
         "WHL-7.14"
       ],
-      "feedback": "Take the lowest power of EVERY shared prime, then multiply them all."
+      "feedback": "A prime is missing. Check every prime again, and how many times it appears."
     },
     {
       "id": "WHL-7.16/m4",
-      "did": "gave the amount in each group, not the number of groups",
+      "did": "answered a different question from the one asked",
       "step": "WHL-7.16/s4",
       "reveals": [
         "WHL-7.16"
       ],
-      "feedback": "Re-read what is asked. \"How many groups?\" and \"how many in each group?\" are different numbers, and the question word tells you which one is wanted."
+      "feedback": "Read what is asked again. Then check what your number counts."
     },
     {
       "id": "WHL-7.16/m5",
-      "did": "added the two amounts",
+      "did": "added the two numbers",
       "step": "WHL-7.16/s2",
       "reveals": [
         "WHL-7.16",
         "WHL-7.04"
       ],
-      "feedback": "Adding gives the total, and the total is not a number of equal groups."
+      "feedback": "Adding the two numbers does not answer this. Work with their prime factors."
     }
   ],
   "questions": [
@@ -77,7 +77,7 @@
         ],
         "name": "John"
       },
-      "stem": "Imagine John has 108 red beads and 162 blue beads. He makes identical bracelets with no beads left over, and he wants as many bracelets as possible.",
+      "stem": "Imagine John has 108 red beads and 162 blue beads. John makes identical bracelets with no beads left over, and wants as many bracelets as possible.",
       "parts": [
         {
           "label": null,
@@ -353,7 +353,7 @@
         ],
         "name": "Mary"
       },
-      "stem": "Imagine Mary has a 12 m ribbon and an 18 m ribbon. She cuts both into equal pieces, as long as possible, with none left over.",
+      "stem": "Imagine Mary has a 12 m ribbon and an 18 m ribbon. Mary cuts both into equal pieces, as long as possible, with none left over.",
       "parts": [
         {
           "label": null,
@@ -362,7 +362,7 @@
             "WHL-7.16/s1": "You circled the quantity the story asks for and underlined the two amounts, 12 and 18.",
             "WHL-7.16/s2": "Equal groups with nothing left over means the GCD, not the LCM.",
             "WHL-7.16/s3": "12 = 2^2 × 3 and 18 = 2 × 3^2. Shared primes 2 × 3, lowest powers 2 × 3.",
-            "WHL-7.16/s4": "2 × 3 = 6, so there are 6 groups: 12 ÷ 6 = 2 and 18 ÷ 6 = 3. ✓"
+            "WHL-7.16/s4": "2 × 3 = 6, so each piece is 6 m: 12 ÷ 6 = 2 pieces and 18 ÷ 6 = 3 pieces. ✓"
           },
           "unit": {
             "want": "m",
@@ -457,7 +457,7 @@
             "WHL-7.16/s1": "You circled the quantity the story asks for and underlined the two amounts, 45 and 75.",
             "WHL-7.16/s2": "Equal groups with nothing left over means the GCD, not the LCM.",
             "WHL-7.16/s3": "45 = 3^2 × 5 and 75 = 3 × 5^2. Shared primes 3 × 5, lowest powers 3 × 5.",
-            "WHL-7.16/s4": "3 × 5 = 15, so there are 15 groups: 45 ÷ 15 = 3 and 75 ÷ 15 = 5. ✓"
+            "WHL-7.16/s4": "3 × 5 = 15, so each team has 15: 45 ÷ 15 = 3 boy teams and 75 ÷ 15 = 5 girl teams. ✓"
           },
           "answer": {
             "value": {
@@ -635,7 +635,7 @@
           "label": null,
           "prompt": "After how many laps by Daniel do they next meet at the start line?",
           "why": {
-            "WHL-7.16/s1": "You circled what is asked: how many of the 24 fit into the time, not the time itself.",
+            "WHL-7.16/s1": "Find how many 24-second laps fit into 120 seconds.",
             "WHL-7.16/s2": "\"Together again\" needs a time both gaps fit into: the LCM, 120.",
             "WHL-7.16/s3": "The LCM of 24 and 40 is 120.",
             "WHL-7.16/s4": "The LCM of 24 and 40 is 120, and 120 ÷ 24 = 5. ✓"
@@ -725,7 +725,7 @@
         ],
         "name": "Sarah"
       },
-      "stem": "Imagine Sarah has 120 bananas and 180 oranges. She packs them into identical packs with no fruit left over, using as many packs as possible.",
+      "stem": "Imagine Sarah has 120 bananas and 180 oranges. Sarah packs them into identical packs with no fruit left over, using as many packs as possible.",
       "parts": [
         {
           "label": null,
@@ -905,7 +905,7 @@
         ],
         "name": "Faith"
       },
-      "stem": "Imagine a trader in a market has 84 bananas and 126 oranges. She packs them into identical packs with no fruit left over, using as many packs as possible.",
+      "stem": "Imagine a trader in a market has 84 bananas and 126 oranges. Faith packs them into identical packs with no fruit left over, using as many packs as possible.",
       "parts": [
         {
           "label": "(a)",
@@ -954,31 +954,16 @@
               "value": {
                 "t": "primes",
                 "f": {
-                  "84": 1
-                }
-              },
-              "display": "84",
-              "mistakeId": "WHL-7.16/m2",
-              "reveals": [
-                "WHL-7.15"
-              ],
-              "failingStep": "WHL-7.16/s3"
-            },
-            {
-              "value": {
-                "t": "primes",
-                "f": {
                   "2": 1,
                   "3": 1
                 }
               },
               "display": "2 × 3",
-              "mistakeId": "WHL-7.16/m1",
+              "mistakeId": "WHL-7.16/m3",
               "reveals": [
-                "WHL-7.15",
                 "WHL-7.14"
               ],
-              "failingStep": "WHL-7.16/s2"
+              "failingStep": "WHL-7.16/s3"
             }
           ]
         },
@@ -1029,37 +1014,22 @@
               "value": {
                 "t": "primes",
                 "f": {
-                  "126": 1
-                }
-              },
-              "display": "126",
-              "mistakeId": "WHL-7.16/m2",
-              "reveals": [
-                "WHL-7.15"
-              ],
-              "failingStep": "WHL-7.16/s3"
-            },
-            {
-              "value": {
-                "t": "primes",
-                "f": {
                   "2": 1,
                   "3": 1
                 }
               },
               "display": "2 × 3",
-              "mistakeId": "WHL-7.16/m1",
+              "mistakeId": "WHL-7.16/m3",
               "reveals": [
-                "WHL-7.15",
                 "WHL-7.14"
               ],
-              "failingStep": "WHL-7.16/s2"
+              "failingStep": "WHL-7.16/s3"
             }
           ]
         },
         {
           "label": "(c)",
-          "prompt": "Hence find the greatest number of packs she can make, with no fruit left over.",
+          "prompt": "Hence find the greatest number of packs Faith can make, with no fruit left over.",
           "marks": 2,
           "why": {
             "WHL-7.16/s1": "You circled the quantity the story asks for and underlined the two amounts, 84 and 126.",
@@ -1304,7 +1274,7 @@
           "prompt": "After 6:00 am, up to and including that time, how many times has matatu A left the stage?",
           "marks": 1,
           "why": {
-            "WHL-7.16/s1": "You circled what is asked: how many of the 8 fit into the time, not the time itself.",
+            "WHL-7.16/s1": "Find how many 8-minute gaps fit into 24 minutes.",
             "WHL-7.16/s2": "\"Together again\" needs a time both gaps fit into: the LCM, 24.",
             "WHL-7.16/s3": "The LCM of 8 and 12 is 24.",
             "WHL-7.16/s4": "The LCM of 8 and 12 is 24, and 24 ÷ 8 = 3. ✓"
@@ -1396,7 +1366,7 @@
             "WHL-7.16/s1": "You circled the quantity the story asks for and underlined the two amounts, 108 and 180.",
             "WHL-7.16/s2": "Equal groups with nothing left over means the GCD, not the LCM.",
             "WHL-7.16/s3": "108 = 2^2 × 3^3 and 180 = 2^2 × 3^2 × 5. Shared primes 2 × 3, lowest powers 2^2 × 3^2.",
-            "WHL-7.16/s4": "2^2 × 3^2 = 36, so there are 36 groups: 108 ÷ 36 = 3 and 180 ÷ 36 = 5. ✓"
+            "WHL-7.16/s4": "2^2 × 3^2 = 36, so each piece is 36 m: 108 ÷ 36 = 3 pieces and 180 ÷ 36 = 5 pieces. ✓"
           },
           "unit": {
             "want": "m",
@@ -1467,7 +1437,7 @@
         },
         {
           "label": "(b)",
-          "prompt": "How many pieces does she get altogether?",
+          "prompt": "How many pieces does Samuel get altogether?",
           "marks": 1,
           "why": {
             "WHL-7.16/s1": "You circled what is asked: the total number of pieces, not the length of each piece.",

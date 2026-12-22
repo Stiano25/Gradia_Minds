@@ -821,7 +821,7 @@
         "failingStep": "POW-9.05/s2"
       },
       {
-        "value": "p^",
+        "value": "p^(7/3)",
         "mistakeId": "POW-9.05/m2",
         "failingStep": "POW-9.05/s2"
       },
@@ -876,28 +876,28 @@
       "did": "added the indices (used the multiply law)",
       "stepId": "POW-9.05/s2",
       "prereqNodeId": "POW-9.03",
-      "feedback": "Dividing cancels p's. Should there be more p's than the p⁷ you started with?"
+      "feedback": "Dividing takes copies away. Subtract the indices. Do not add them."
     },
     {
       "id": "POW-9.05/m2",
       "did": "divided the indices",
       "stepId": "POW-9.05/s2",
       "prereqNodeId": "POW-9.03",
-      "feedback": "Cancel three p's from seven p's. How many are left?"
+      "feedback": "Cancel the copies on the top and the bottom, then count what is left. Subtract, do not divide."
     },
     {
       "id": "POW-9.05/m3",
-      "did": "subtracted the other way round (3 − 7)",
+      "did": "worked the wrong way round",
       "stepId": "POW-9.05/s2",
       "prereqNodeId": "INT-9.01",
-      "feedback": "There are more p's on top than on the bottom. Top index minus bottom index."
+      "feedback": "Check the order. Start with the top, or first, power. Then use the bottom, or second, one."
     },
     {
       "id": "POW-9.05/m4",
-      "did": "subtracted correctly but dropped the base",
+      "did": "gave a number without the base",
       "stepId": "POW-9.05/s3",
       "prereqNodeId": null,
-      "feedback": "The 4 counts how many p's are left. Write the p with the 4 above it."
+      "feedback": "The index only counts the copies. The base must still be used."
     }
   ],
   "nudges": [
@@ -5768,8 +5768,8 @@
         "form": null,
         "whys": {
           "POW-9.05/s1": "The index counts copies of 2, and the base is 2.",
-          "POW-9.05/s2": "2^6 ÷ 2^1 = 2^5, because the indices are subtracted.",
-          "POW-9.05/s3": "64 ÷ 2 = 32."
+          "POW-9.05/s2": "2^5 = 2 × 2 × 2 × 2 × 2.",
+          "POW-9.05/s3": "So 2^5 = 32."
         },
         "templateId": "POW-9.05/t-exam-simplify-value",
         "numbers": [
@@ -6683,8 +6683,8 @@
         "form": null,
         "whys": {
           "POW-9.05/s1": "The index counts copies of 2, and the base is 2.",
-          "POW-9.05/s2": "2^5 ÷ 2^3 = 2^2, because the indices are subtracted.",
-          "POW-9.05/s3": "32 ÷ 8 = 4."
+          "POW-9.05/s2": "2^2 = 2 × 2.",
+          "POW-9.05/s3": "So 2^2 = 4."
         },
         "templateId": "POW-9.05/t-exam-simplify-value",
         "numbers": [
@@ -6851,8 +6851,8 @@
         "form": null,
         "whys": {
           "POW-9.05/s1": "The index counts copies of 2, and the base is 2.",
-          "POW-9.05/s2": "2^5 ÷ 2^2 = 2^3, because the indices are subtracted.",
-          "POW-9.05/s3": "32 ÷ 4 = 8."
+          "POW-9.05/s2": "2^3 = 2 × 2 × 2.",
+          "POW-9.05/s3": "So 2^3 = 8."
         },
         "templateId": "POW-9.05/t-exam-simplify-value",
         "numbers": [
@@ -7694,8 +7694,8 @@
         "form": null,
         "whys": {
           "POW-9.05/s1": "The index counts copies of 3, and the base is 3.",
-          "POW-9.05/s2": "3^5 ÷ 3^2 = 3^3, because the indices are subtracted.",
-          "POW-9.05/s3": "243 ÷ 9 = 27."
+          "POW-9.05/s2": "3^3 = 3 × 3 × 3.",
+          "POW-9.05/s3": "So 3^3 = 27."
         },
         "templateId": "POW-9.05/t-exam-simplify-value",
         "numbers": [
@@ -8565,8 +8565,8 @@
         "form": null,
         "whys": {
           "POW-9.05/s1": "The index counts copies of 2, and the base is 2.",
-          "POW-9.05/s2": "2^6 ÷ 2^2 = 2^4, because the indices are subtracted.",
-          "POW-9.05/s3": "64 ÷ 4 = 16."
+          "POW-9.05/s2": "2^4 = 2 × 2 × 2 × 2.",
+          "POW-9.05/s3": "So 2^4 = 16."
         },
         "templateId": "POW-9.05/t-exam-simplify-value",
         "numbers": [
@@ -8986,8 +8986,8 @@
         "form": null,
         "whys": {
           "POW-9.05/s1": "The index counts copies of 2, and the base is 2.",
-          "POW-9.05/s2": "2^6 ÷ 2^3 = 2^3, because the indices are subtracted.",
-          "POW-9.05/s3": "64 ÷ 8 = 8."
+          "POW-9.05/s2": "2^3 = 2 × 2 × 2.",
+          "POW-9.05/s3": "So 2^3 = 8."
         },
         "templateId": "POW-9.05/t-exam-simplify-value",
         "numbers": [
@@ -9151,8 +9151,8 @@
         "form": null,
         "whys": {
           "POW-9.05/s1": "The index counts copies of 2, and the base is 2.",
-          "POW-9.05/s2": "2^6 ÷ 2^3 = 2^3, because the indices are subtracted.",
-          "POW-9.05/s3": "64 ÷ 8 = 8."
+          "POW-9.05/s2": "2^3 = 2 × 2 × 2.",
+          "POW-9.05/s3": "So 2^3 = 8."
         },
         "templateId": "POW-9.05/t-exam-simplify-value",
         "numbers": [

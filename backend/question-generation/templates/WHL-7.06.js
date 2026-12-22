@@ -124,12 +124,12 @@ export default {
   nodeId: N,
   steps: [S(1), S(2), S(3), S(4)],
   mistakes: {
-    [M(1)]: { id: M(1), did: 'mixed up the two cases: added 2 to an odd number (or 1 to an even number)', step: S(4), reveals: ['WHL-7.06', 'ROOT-skip-counting-in-2s'], feedback: 'Adding 2 to an odd number gives another odd number. Check the ones digit of your answer: is it even?' },
-    [M(2)]: { id: M(2), did: 'went to the even number below, not after', step: S(4), reveals: ['WHL-7.06'], feedback: 'Your answer comes before the number in the question. "After" means bigger. Which even number is bigger?' },
+    [M(1)]: { id: M(1), did: 'took the wrong step or left one number out', step: S(4), reveals: ['WHL-7.06', 'ROOT-skip-counting-in-2s'], feedback: 'Check what the question asks for. Do you need an even number, an odd number, or both answers added?' },
+    [M(2)]: { id: M(2), did: 'went to the wrong side of the number', step: S(4), reveals: ['WHL-7.06'], feedback: 'Check which way to go. After or next means bigger. Smaller than means go down.' },
     [M(3)]: { id: M(3), did: 'thought only numbers ending in 0 are even', step: S(2), reveals: ['WHL-7.06', 'ROOT-skip-counting-in-2s'], feedback: 'Even numbers end in 0, 2, 4, 6 or 8. Is there an even number sooner than yours?' },
     [M(4)]: { id: M(4), did: 'halved the number instead of looking at the ones digit', step: S(1), reveals: ['WHL-7.06'], feedback: 'You only need the ones digit. Which digit is in the ones place?' },
-    [M(5)]: { id: M(5), did: 'looked at the first digit, saw it was even, and kept the number', step: S(1), reveals: ['WHL-7.06'], feedback: 'Only the ones digit decides, not the first digit. Which digit is in the ones place?' },
-    [M(6)]: { id: M(6), did: 'used a wrong sum rule, for example odd + odd = odd', step: S(3), reveals: ['WHL-7.06'], feedback: 'Two odd numbers make an even number: each has one left over, and the two left-overs pair up. Try 3 + 5.' },
+    [M(5)]: { id: M(5), did: 'kept a number already given instead of finding a new one', step: S(1), reveals: ['WHL-7.06'], feedback: 'Your answer is a number you already had. Do the step the question asks for, then check the ones digit.' },
+    [M(6)]: { id: M(6), did: 'used a wrong sum rule, for example odd + odd = odd', step: S(3), reveals: ['WHL-7.06'], feedback: 'Two odd numbers make an even number: each has one left over, and the two left-overs pair up. Try two small odd numbers.' },
     [M(7)]: { id: M(7), did: 'mixed up the sum rules and the product rules', step: S(3), reveals: ['WHL-7.06'], feedback: 'A sum is odd only when exactly one number is odd. A product is odd only when both are odd. Test with small numbers.' },
   },
   templates: [
