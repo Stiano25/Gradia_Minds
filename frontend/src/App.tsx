@@ -79,17 +79,6 @@ const AdminStepContent = lazy(() =>
 const LearnerDashboard = lazy(() =>
   import('@/pages/learner/Dashboard').then((m) => ({ default: m.LearnerDashboard }))
 )
-const LearnerRecommendations = lazy(() =>
-  import('@/pages/learner/Recommendations').then((m) => ({
-    default: m.LearnerRecommendations,
-  }))
-)
-const LearnerBadges = lazy(() =>
-  import('@/pages/learner/Badges').then((m) => ({ default: m.LearnerBadges }))
-)
-const LearnerProgress = lazy(() =>
-  import('@/pages/learner/LearnerProgress').then((m) => ({ default: m.LearnerProgress }))
-)
 const LearnPathGate = lazy(() =>
   import('@/pages/learner/LearnPathGate').then((m) => ({ default: m.LearnPathGate }))
 )
@@ -192,11 +181,10 @@ const ProtectedRoute = ({
   )
 }
 
-// Learners no longer have a badges page: send them home. Parents keep the badges page as before.
-const BadgesOrHome = () => {
+// Progress, Recommendations and Badges are hidden (the page files are kept): send people to their own home.
+const RoleHome = () => {
   const role = useAuthStore((s) => s.user?.role)
-  if (role === 'learner') return <Navigate to="/learner" replace />
-  return <LearnerBadges />
+  return <Navigate to={role === 'parent' ? '/parent' : '/learner'} replace />
 }
 
 const AccountRoute = ({ children }: { children: ReactNode }) => {
@@ -451,7 +439,7 @@ function App() {
           path="/learner/recommendations"
           element={
             <ProtectedRoute allowedRoles={['learner', 'parent']}>
-              <LearnerRecommendations />
+              <RoleHome />
             </ProtectedRoute>
           }
         />
@@ -459,7 +447,7 @@ function App() {
           path="/learner/badges"
           element={
             <ProtectedRoute allowedRoles={['learner', 'parent']}>
-              <BadgesOrHome />
+              <RoleHome />
             </ProtectedRoute>
           }
         />
@@ -467,7 +455,7 @@ function App() {
           path="/learner/progress"
           element={
             <ProtectedRoute allowedRoles={['learner', 'parent']}>
-              <LearnerProgress />
+              <RoleHome />
             </ProtectedRoute>
           }
         />
