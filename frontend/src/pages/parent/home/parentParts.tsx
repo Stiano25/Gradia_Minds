@@ -35,6 +35,25 @@ export const Maths = ({ text }: { text: string }) => {
   return <>{parts}</>
 }
 
+/** The child's line with the slipped sign circled, the note above it and the arrow pointing down at it. */
+export const Marked = ({ text, note }: { text: string; note: string }) => {
+  const match = text.match(/^(.*?) ([+×÷−]) (.*)$/)
+  if (!match) return <><Maths text={text} /><span className="ph-note-hand is-after">{note}</span></>
+  return (
+    <>
+      <Maths text={match[1]} />
+      <span className="ph-mark">
+        {match[2]}
+        <span className="ph-note-hand">
+          <svg viewBox="0 0 26 34" aria-hidden="true"><path d="M24 7 C12 7 7 16 9 30 M9 30 l-5 -7 M9 30 l6 -6" fill="none" stroke="#946800" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          <span>{note}</span>
+        </span>
+      </span>
+      <Maths text={match[3]} />
+    </>
+  )
+}
+
 /** The one main button, fixed at the bottom. `to` makes it a link. */
 export const Dock = ({
   label, to, onClick, disabled, arrow = true, ghost, sub, submit, tone,

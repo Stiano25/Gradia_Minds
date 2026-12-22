@@ -3,26 +3,7 @@ import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'reac
 import { ArrowLeft, X } from 'lucide-react'
 import { Avatar } from '@/components/avatars'
 import { isSampleMode, loadWalkthrough, setSelectedChildId, withSample, type WalkthroughData } from './home/parentHomeData'
-import { Dock, LoadError, Maths, Skeleton, Stage, useChildHome } from './home/parentParts'
-
-/** The child's line with the slipped sign circled, the note above it and the arrow pointing down at it. */
-const Marked = ({ text, note }: { text: string; note: string }) => {
-  const match = text.match(/^(.*?) ([+×÷−]) (.*)$/)
-  if (!match) return <><Maths text={text} /><span className="ph-note-hand is-after">{note}</span></>
-  return (
-    <>
-      <Maths text={match[1]} />
-      <span className="ph-mark">
-        {match[2]}
-        <span className="ph-note-hand">
-          <svg viewBox="0 0 26 34" aria-hidden="true"><path d="M24 7 C12 7 7 16 9 30 M9 30 l-5 -7 M9 30 l6 -6" fill="none" stroke="#946800" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-          <span>{note}</span>
-        </span>
-      </span>
-      <Maths text={match[3]} />
-    </>
-  )
-}
+import { Dock, LoadError, Marked, Maths, Skeleton, Stage, useChildHome } from './home/parentParts'
 
 /** The question with the part to do first underlined. */
 const Underlined = ({ text, part }: { text: string; part?: string }) => {
