@@ -20,7 +20,7 @@
       "reveals": [
         "FRAC-7.05"
       ],
-      "feedback": "Is the answer smaller than the fraction you started with? Multiplying by a fraction below 1 gives less, so the bottom is squared too."
+      "feedback": "Square the bottom too, not only the top."
     },
     {
       "id": "POW-7.02/m2",
@@ -38,7 +38,7 @@
       "reveals": [
         "POW-7.01"
       ],
-      "feedback": "The small 2 means bottom × bottom, not bottom × 2."
+      "feedback": "Squaring the bottom means the bottom times itself, not the bottom times two."
     },
     {
       "id": "POW-7.02/m4",
@@ -60,12 +60,12 @@
     },
     {
       "id": "POW-7.02/m6",
-      "did": "squared only the whole part of a mixed number",
+      "did": "did not turn the whole mixed number into one fraction correctly",
       "step": "POW-7.02/s1",
       "reveals": [
         "POW-7.02"
       ],
-      "feedback": "The whole mixed number is squared. Turn it into one improper fraction first."
+      "feedback": "Use the whole mixed number as one fraction: multiply the whole number by the bottom, then add the top."
     },
     {
       "id": "POW-7.02/m7",
@@ -74,7 +74,7 @@
       "reveals": [
         "POW-7.02"
       ],
-      "feedback": "The small 2 means two copies multiplied, not the number added to itself."
+      "feedback": "Squaring means the number times itself. It is not the number added to itself."
     },
     {
       "id": "POW-7.02/m8",
@@ -92,7 +92,7 @@
       "reveals": [
         "POW-7.02"
       ],
-      "feedback": "Thirds and quarters are different sized pieces. Find a common bottom before adding."
+      "feedback": "These fractions have different bottoms. Find a common bottom before adding."
     },
     {
       "id": "POW-7.02/m10",
@@ -128,7 +128,7 @@
       "reveals": [
         "POW-7.02"
       ],
-      "feedback": "Both the length and the width double, so the area is multiplied by 4, not by 2."
+      "feedback": "Both the length and the width double, so the area is four times as big, not two times."
     },
     {
       "id": "POW-7.02/m14",
@@ -833,7 +833,7 @@
             "POW-7.02/s1": "You turned 2 1/4 into 9/4 before squaring.",
             "POW-7.02/s2": "You squared the top: 9 × 9 = 81.",
             "POW-7.02/s3": "You squared the bottom too: 4 × 4 = 16, so the answer is 81/16.",
-            "POW-7.02/s4": "The top 81 and the bottom 16 share no factor, so 81/16 is already simplest."
+            "POW-7.02/s4": "The top 81 and the bottom 16 share no factor, so 81/16 is already simplest. As a mixed number it is 5 1/16."
           },
           "answer": {
             "value": {

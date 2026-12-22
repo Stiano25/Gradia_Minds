@@ -128,8 +128,11 @@ function calc(root, served, { sub, unitWords, full }) {
   } else if (root.s === '÷') {
     res = { n: a.n * b.d, d: a.d * b.n };
     doneSum = `${f(a)} × ${b.d}/${b.n}`;
-    s.push(check('Which fraction flips?', [f(a), f(b)], f(b), 'The one after the ÷.', 'Only the fraction after the ÷ flips.',
-      { step: 2, only: 1, is: f(b), draw: { lines: [`${f(a)} ÷ ${f(b)} = ?`] } }));
+    // When both fractions are the same, the options name the places instead.
+    const alike = f(a) === f(b);
+    s.push(check('Which fraction flips?', alike ? ['The first one', 'The second one'] : [f(a), f(b)], alike ? 'The second one' : f(b),
+      'The one after the ÷.', 'Only the fraction after the ÷ flips.',
+      { step: 2, only: 1, ...(!alike && { is: f(b) }), draw: { lines: [`${f(a)} ÷ ${f(b)} = ?`] } }));
     s.push(work('Flip the second fraction and multiply.', { lines: [`${f(a)} ÷ ${f(b)} = ${doneSum} = ${fracTxt(res)}`] },
       'Tops times tops, bottoms times bottoms.', {
         step: 2,

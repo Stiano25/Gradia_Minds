@@ -171,12 +171,12 @@
             "why": "Yes. 10 needs a 0 at the end."
           },
           {
-            "t": "it is odd",
-            "why": "Odd rules out 2, not 10. 10 needs a 0."
+            "t": "its digits add to 18",
+            "why": "The sum of the digits does not test for 10."
           },
           {
-            "t": "4725 ÷ 10 = 472.5",
-            "why": "True: that shows it is not divisible by 10."
+            "t": "it is bigger than 1,000",
+            "why": "Big numbers can divide by 10. Look at the last digit."
           }
         ]
       },
@@ -319,21 +319,21 @@
       "steps": [
         "s4"
       ],
-      "instruction": "Smallest number bigger than 3862 divisible by 5?",
+      "instruction": "Smallest number bigger than 2742 divisible by 5?",
       "check": {
         "choices": [
           {
-            "t": "3865",
+            "t": "2745",
             "ok": true,
-            "why": "Yes. 3865 ends in 5 and is the first one."
+            "why": "Yes. 2745 ends in 5 and is the first one."
           },
           {
-            "t": "3870",
-            "why": "3865 ends in 5 and is smaller than 3870."
+            "t": "2750",
+            "why": "2745 ends in 5 and is smaller than 2750."
           },
           {
-            "t": "3864",
-            "why": "3864 ends in 4. 5 needs 0 or 5."
+            "t": "2744",
+            "why": "2744 ends in 4. 5 needs 0 or 5."
           }
         ]
       }
@@ -341,7 +341,7 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "Ama wrote 3870. What did she do?",
+        "question": "Find the smallest number bigger than 2742 that 5 divides. Ama wrote 2750. What did she do?",
         "choices": [
           {
             "t": "thought 5 must end in 0",
@@ -350,42 +350,42 @@
           },
           {
             "t": "used the 2 test",
-            "why": "That gives 3864, not 3870."
+            "why": "That gives 2744, not 2750."
           },
           {
             "t": "went down, not up",
-            "why": "That gives 3860, not 3870."
+            "why": "That gives 2740, not 2750."
           }
         ]
       },
       "mistake": {
-        "wrong": "smallest over 3862 divisible by 5 is 3870",
-        "note": "Ending in 5 also passes the 5 test: 3865 is smaller."
+        "wrong": "smallest over 2742 divisible by 5 is 2750",
+        "note": "Ending in 5 also passes the 5 test: 2745 is smaller."
       }
     },
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "Ben wrote 3867 (added 5). What did he do?",
+        "question": "Find the smallest number bigger than 2742 that 5 divides. Ben wrote 2747. What did he do?",
         "choices": [
           {
-            "t": "added 5 to 3862",
+            "t": "added 5 to 2742",
             "ok": true,
             "why": "Yes. Adding 5 does not land on a 0 or 5."
           },
           {
             "t": "took the next even number",
-            "why": "That gives 3864, not 3867."
+            "why": "That gives 2744, not 2747."
           },
           {
             "t": "went down, not up",
-            "why": "That gives 3860, not 3867."
+            "why": "That gives 2740, not 2747."
           }
         ]
       },
       "mistake": {
-        "wrong": "smallest over 3862 divisible by 5 is 3867",
-        "note": "Look for a 0 or 5 at the end: 3865."
+        "wrong": "smallest over 2742 divisible by 5 is 2747",
+        "note": "Look for a 0 or 5 at the end: 2745."
       }
     },
     {
@@ -420,7 +420,7 @@
         ],
         [
           {
-            "t": "3865: ends in 5, divisible by 5",
+            "t": "2745: ends in 5, divisible by 5",
             "id": "res2"
           }
         ]
@@ -523,24 +523,24 @@
   "mistakes": [
     {
       "id": "WHL-7.08/m1",
-      "did": "thought a number divisible by 5 must end in 0, mixing 5 with 10",
+      "did": "mixed up the test for five with the test for ten",
       "stepId": "WHL-7.08/s3",
       "prereqNodeId": null,
-      "feedback": "A 5 at the end passes the test for 5. Only a 0 at the end passes the test for 10."
+      "feedback": "A five at the end passes the test for five. Only a zero at the end passes the test for ten."
     },
     {
       "id": "WHL-7.08/m2",
-      "did": "used the test for 2 when the question asked about 5 or 10",
+      "did": "used the test for two when the question asked about five or ten",
       "stepId": "WHL-7.08/s2",
       "prereqNodeId": "WHL-7.06",
-      "feedback": "Even does not help here. Look for a 0 or a 5 at the end of the number."
+      "feedback": "Even does not help here. For ten, look for a zero at the end. For five, look for a zero or a five."
     },
     {
       "id": "WHL-7.08/m3",
-      "did": "added 5 to the number instead of moving to the next multiple",
+      "did": "added to or took from the number instead of finding the next one that passes",
       "stepId": "WHL-7.08/s3",
       "prereqNodeId": null,
-      "feedback": "Adding 5 does not keep you on the 5 times table. Look for a 0 or 5 at the end."
+      "feedback": "Adding or taking away does not keep you in the times table. For ten, the number ends in zero. For five, zero or five."
     },
     {
       "id": "WHL-7.08/m4",

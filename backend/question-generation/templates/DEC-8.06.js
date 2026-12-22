@@ -141,9 +141,8 @@ function backPart(mant, e, prompt, order, extra = {}) {
 function millionsPart(n0, p0, prompt, order, extra = {}) {
   const { n, p } = fill(n0, p0);
   const answer = rat(n, pow10(p + 6));
+  // Only the point-placing mistakes fit a "millions" question; the others are about powers and zeros.
   const wrong = {
-    1: { value: rat(n, pow10(p)), mistake: M(3) },        // forgot to divide by a million at all
-    2: { value: rat(n, pow10(p + 4)), mistake: M(2) },    // counted the zeros wrong by two places
     4: { value: rat(n, pow10(p + 5)), mistake: M(4) },    // point one place too far right
     5: { value: rat(n, pow10(p + 7)), mistake: M(5) },    // point one place too far left
   };
@@ -153,7 +152,12 @@ function millionsPart(n0, p0, prompt, order, extra = {}) {
     prompt,
     answer,
     check: rat(Math.round(shown * 1e6), 1e6),
-    ...(/^\(/.test(prompt) ? {} : { why: { [S(2)]: 'A million is 10^6, so the point moves 6 places to the left.', [S(4)]: `You wrote the amount with the point ${6} places from the right: ${shown}.` } }),
+    why: {
+      [S(1)]: 'You need millions, not standard form. A million is 1 followed by 6 zeros.',
+      [S(2)]: 'A million is 10^6, so the point moves 6 places to the left.',
+      [S(3)]: 'You divided by a million, so the number of millions is smaller than the amount.',
+      [S(4)]: `You moved the point 6 places to the left: ${shown} million.`,
+    },
     distractors: take(answer, order.map((id) => wrong[id])),
   };
 }
@@ -181,11 +185,11 @@ export default {
   nodeId: N,
   steps: [S(1), S(2), S(3), S(4)],
   mistakes: {
-    [M(1)]: { id: M(1), did: 'kept the first number but used the wrong sign on the power', step: S(3), reveals: [N], feedback: 'A small number below 1 needs a negative power. Check by multiplying back: 5.2 x 10^4 is 52000, which is far too big.' },
+    [M(1)]: { id: M(1), did: 'kept the first number but used the wrong sign on the power', step: S(3), reveals: [N], feedback: 'Check the sign of the power. Numbers below one need a negative power. Big numbers need a positive power.' },
     [M(2)]: { id: M(2), did: 'counted the zeros after the point instead of the places the point moves', step: S(2), reveals: ['DEC-R.01'], feedback: 'Count the places the point moves to get just after the first digit that is not zero, not the zeros.' },
     [M(3)]: { id: M(3), did: 'counted every digit after the point', step: S(2), reveals: ['DEC-R.01'], feedback: 'Count from the point to just after the first digit that is not zero. The digits after it do not count.' },
-    [M(4)]: { id: M(4), did: 'stopped the point too early, so the first number is 10 or more', step: S(1), reveals: [N], feedback: 'The first number must be from 1 up to 10. If it is 52 or 72, move the point one more place and add one to the power.' },
-    [M(5)]: { id: M(5), did: 'stopped the point before the first digit that is not zero', step: S(1), reveals: ['DEC-8.05'], feedback: 'The first number must be 1 or more. 0.52 is below 1, so the point goes right after the 5.' },
+    [M(4)]: { id: M(4), did: 'put the point too far to the right', step: S(1), reveals: [N], feedback: 'Check where the point goes. In standard form the first number is at least 1 and less than 10. For millions, move 6 places.' },
+    [M(5)]: { id: M(5), did: 'put the point too far to the left', step: S(1), reveals: ['DEC-8.05'], feedback: 'Check where the point goes. In standard form the first number cannot be less than 1. For millions, move 6 places.' },
   },
   templates: [
     {
@@ -329,7 +333,7 @@ export default {
           stem: `Imagine ${p.who} reads that a school fund raised ${s.num} shillings.`,
           parts: [
             sfPart(p.n, p.p, 0, '(a) Write the amount in standard form.', [1, 4, 5, 2, 3], { marks: 1 }),
-            millionsPart(s.n, s.p, '(b) Write the amount in millions of shillings.', [4, 5, 2, 1, 3], { marks: 1 }),
+            millionsPart(s.n, s.p, '(b) Write the amount in millions of shillings.', [4, 5, 2, 1, 3], { marks: 1, unit: { want: 'millions of shillings', choices: ['shillings', 'millions of shillings', 'thousands of shillings'] } }),
           ],
         };
       },
@@ -349,7 +353,7 @@ export default {
           stem: 'Imagine one switch inside a phone chip is a rectangle.',
           parts: [
             sfPart(p.n, p.p, 0, `(a) The width of one switch is ${s.num} m. Write this width in standard form.`, [1, 4, 5, 2, 3], { marks: 1 }),
-            sfPart(p.n, p.p, 3, '(b) Hence, work out the width of 1000 of these switches. Give your answer in standard form.', [2, 3, 1, 4, 5], { marks: 1 }),
+            sfPart(p.n, p.p, 3, '(b) Hence, work out the width of 1000 of these switches placed side by side. Give your answer in standard form.', [2, 3, 1, 4, 5], { marks: 1 }),
             backPart(s.mant, E, '(c) Write your answer to part (b) as an ordinary number.', [3, 1, 2], { marks: 1 }),
           ],
         };

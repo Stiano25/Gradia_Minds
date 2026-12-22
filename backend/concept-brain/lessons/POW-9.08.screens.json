@@ -47,7 +47,7 @@
         {"t":"makes the answer negative","why":"The minus is on the index. The answer stays positive."},
         {"t":"does nothing","why":"It changes 8 into 1/8."}
       ]},
-      "rule": {"text":"Negative index?\nFlip: a^-n = 1/a^n.\nThe answer stays positive.","say":"Flip, then make the index positive."}
+      "rule": {"text":"Negative index?\nFlip: a^-n = 1/a^n.\nFor a positive base the answer stays positive.","say":"Flip, then make the index positive."}
     },
     {
       "instruction": "Work out 5^-2.",
@@ -132,7 +132,7 @@
       "check": {"choices": [
         {"t":"1/a^3","ok":true,"why":"Yes. Flip: 1 over a^3."},
         {"t":"a^3","why":"The minus says flip. 1/a^3, not a^3."},
-        {"t":"−a^3","why":"The answer is positive; the minus flips it."}
+        {"t":"−a^3","why":"The minus in the index does not make the answer negative. It means flip."}
       ]}
     },
     {

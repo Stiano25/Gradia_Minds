@@ -1,7 +1,7 @@
 {
   "nodeId": "RATIO-8.07",
   "title": "Percentage change (increase and decrease)",
-  "why": "here the percentage is the answer, not the input. You compare the change with where you started. The famous wrong answer is dividing the change by the new value (50 → 60 called a 20% increase because 10 ÷ 60). It feeds trade and profit and loss (TRADE-9.02).",
+  "why": "here the percentage is the answer, not the input. You compare the change with where you started. The famous wrong answer is dividing the change by the new value (50 → 60 is a 20% increase, 10 ÷ 50; dividing by 60 wrongly gives about 17%). It feeds trade and profit and loss (TRADE-9.02).",
   "prereqNodeId": "RATIO-R.01",
   "prereqTitle": "basic percentages (e.g. 10% of 350, 25% as a fraction)",
   "nextNodeId": "RATIO-8.08",
@@ -283,6 +283,10 @@
     },
     {
       "instruction": "@tap [[Press]] the buttons for the school roll.",
+      "lines": [
+        "A school roll falls from 480 to 408 learners.",
+        "Find the percentage decrease."
+      ],
       "reveal": [
         {
           "button": "Change",
@@ -365,7 +369,7 @@
     {
       "instruction": "@point [[Think]]: which number goes on the bottom?",
       "check": {
-        "question": "Which number always goes on the bottom?",
+        "question": "In percentage change, which number always goes on the bottom?",
         "choices": [
           {
             "t": "The original amount",
@@ -732,21 +736,21 @@
       "did": "divided the new value by the old one and never took the change",
       "stepId": "RATIO-8.07/s1",
       "prereqNodeId": null,
-      "feedback": "That is the whole new amount as a percentage of the old one. The percentage change is only the extra part, so take away the 100% you already had."
+      "feedback": "That is the whole new amount as a percentage of the old one. The percentage change is only how far this is from one hundred per cent."
     },
     {
       "id": "RATIO-8.07/m3",
       "did": "forgot to multiply by 100",
       "stepId": "RATIO-8.07/s3",
       "prereqNodeId": "RATIO-R.01",
-      "feedback": "A percentage is out of 100. Write that fraction with 100 underneath."
+      "feedback": "A percentage is out of a hundred. Multiply your fraction by one hundred."
     },
     {
       "id": "RATIO-8.07/m4",
       "did": "wrote the change itself as the percentage",
       "stepId": "RATIO-8.07/s2",
       "prereqNodeId": "RATIO-R.01",
-      "feedback": "That is the size of the change, not a percentage. Compare the change with the original first, then multiply by 100."
+      "feedback": "That is the size of the change, not a percentage. Compare the change with the original first, then multiply by one hundred."
     },
     {
       "id": "RATIO-8.07/m5",
@@ -7843,11 +7847,11 @@
     "exam": [
       {
         "id": "RATIO-8.07/f1-01.1",
-        "prompt": "Imagine a trader buys a radio for KSh 3,180. He sells it for KSh 3,498. Later he sells an identical radio for KSh 2,862.\n(a) Find the percentage profit on the first radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 3,180. He sells it for KSh 3,498. He buys an identical radio at the same price and sells it for KSh 2,862.\n(a) Find the percentage profit on the first radio. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f1-01",
         "part": 1,
         "parts": 2,
-        "stem": "Imagine a trader buys a radio for KSh 3,180. He sells it for KSh 3,498. Later he sells an identical radio for KSh 2,862.",
+        "stem": "Imagine a trader buys a radio for KSh 3,180. He sells it for KSh 3,498. He buys an identical radio at the same price and sells it for KSh 2,862.",
         "context": "radio-bought-and-sold",
         "answer": "10",
         "accepted": [
@@ -7909,11 +7913,11 @@
       },
       {
         "id": "RATIO-8.07/f1-01.2",
-        "prompt": "Imagine a trader buys a radio for KSh 3,180. He sells it for KSh 3,498. Later he sells an identical radio for KSh 2,862.\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 3,180. He sells it for KSh 3,498. He buys an identical radio at the same price and sells it for KSh 2,862.\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f1-01",
         "part": 2,
         "parts": 2,
-        "stem": "Imagine a trader buys a radio for KSh 3,180. He sells it for KSh 3,498. Later he sells an identical radio for KSh 2,862.",
+        "stem": "Imagine a trader buys a radio for KSh 3,180. He sells it for KSh 3,498. He buys an identical radio at the same price and sells it for KSh 2,862.",
         "earlier": [
           {
             "prompt": "(a) Find the percentage profit on the first radio.",
@@ -8121,7 +8125,7 @@
       },
       {
         "id": "RATIO-8.07/f2-01.3",
-        "prompt": "Imagine the price of a sack of maize rises from KSh 2,700 to KSh 3,240.\n(c) Find the overall percentage change from KSh 2,700 to KSh 2,592. Type the number only, without the % sign.",
+        "prompt": "Imagine the price of a sack of maize rises from KSh 2,700 to KSh 3,240.\n(c) Find the overall percentage decrease from KSh 2,700 to KSh 2,592. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f2-01",
         "part": 3,
         "parts": 3,
@@ -8704,11 +8708,11 @@
       },
       {
         "id": "RATIO-8.07/f6-01.1",
-        "prompt": "Imagine a trader buys a radio for KSh 3,440. He sells it for KSh 4,300. Later he sells an identical radio for KSh 2,924.\n(a) Find the percentage profit on the first radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 3,440. He sells it for KSh 4,300. He buys an identical radio at the same price and sells it for KSh 2,924.\n(a) Find the percentage profit on the first radio. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f6-01",
         "part": 1,
         "parts": 2,
-        "stem": "Imagine a trader buys a radio for KSh 3,440. He sells it for KSh 4,300. Later he sells an identical radio for KSh 2,924.",
+        "stem": "Imagine a trader buys a radio for KSh 3,440. He sells it for KSh 4,300. He buys an identical radio at the same price and sells it for KSh 2,924.",
         "context": "radio-bought-and-sold",
         "answer": "25",
         "accepted": [
@@ -8770,11 +8774,11 @@
       },
       {
         "id": "RATIO-8.07/f6-01.2",
-        "prompt": "Imagine a trader buys a radio for KSh 3,440. He sells it for KSh 4,300. Later he sells an identical radio for KSh 2,924.\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 3,440. He sells it for KSh 4,300. He buys an identical radio at the same price and sells it for KSh 2,924.\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f6-01",
         "part": 2,
         "parts": 2,
-        "stem": "Imagine a trader buys a radio for KSh 3,440. He sells it for KSh 4,300. Later he sells an identical radio for KSh 2,924.",
+        "stem": "Imagine a trader buys a radio for KSh 3,440. He sells it for KSh 4,300. He buys an identical radio at the same price and sells it for KSh 2,924.",
         "earlier": [
           {
             "prompt": "(a) Find the percentage profit on the first radio.",
@@ -9432,7 +9436,7 @@
       },
       {
         "id": "RATIO-8.07/f9-01.3",
-        "prompt": "Imagine the price of a sack of maize rises from KSh 2,900 to KSh 3,480.\n(c) Find the overall percentage change from KSh 2,900 to KSh 2,784. Type the number only, without the % sign.",
+        "prompt": "Imagine the price of a sack of maize rises from KSh 2,900 to KSh 3,480.\n(c) Find the overall percentage decrease from KSh 2,900 to KSh 2,784. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f9-01",
         "part": 3,
         "parts": 3,
@@ -9737,11 +9741,11 @@
       },
       {
         "id": "RATIO-8.07/f11-01.1",
-        "prompt": "Imagine a trader buys a radio for KSh 2,420. He sells it for KSh 2,904. Later he sells an identical radio for KSh 2,178.\n(a) Find the percentage profit on the first radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 2,420. He sells it for KSh 2,904. He buys an identical radio at the same price and sells it for KSh 2,178.\n(a) Find the percentage profit on the first radio. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f11-01",
         "part": 1,
         "parts": 2,
-        "stem": "Imagine a trader buys a radio for KSh 2,420. He sells it for KSh 2,904. Later he sells an identical radio for KSh 2,178.",
+        "stem": "Imagine a trader buys a radio for KSh 2,420. He sells it for KSh 2,904. He buys an identical radio at the same price and sells it for KSh 2,178.",
         "context": "radio-bought-and-sold",
         "answer": "20",
         "accepted": [
@@ -9803,11 +9807,11 @@
       },
       {
         "id": "RATIO-8.07/f11-01.2",
-        "prompt": "Imagine a trader buys a radio for KSh 2,420. He sells it for KSh 2,904. Later he sells an identical radio for KSh 2,178.\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 2,420. He sells it for KSh 2,904. He buys an identical radio at the same price and sells it for KSh 2,178.\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f11-01",
         "part": 2,
         "parts": 2,
-        "stem": "Imagine a trader buys a radio for KSh 2,420. He sells it for KSh 2,904. Later he sells an identical radio for KSh 2,178.",
+        "stem": "Imagine a trader buys a radio for KSh 2,420. He sells it for KSh 2,904. He buys an identical radio at the same price and sells it for KSh 2,178.",
         "earlier": [
           {
             "prompt": "(a) Find the percentage profit on the first radio.",
@@ -10015,11 +10019,11 @@
       },
       {
         "id": "RATIO-8.07/f13-01.1",
-        "prompt": "Imagine a trader buys a radio for KSh 3,300. He sells it for KSh 3,960. Later he sells an identical radio for KSh 2,970.\n(a) Find the percentage profit on the first radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 3,300. He sells it for KSh 3,960. He buys an identical radio at the same price and sells it for KSh 2,970.\n(a) Find the percentage profit on the first radio. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f13-01",
         "part": 1,
         "parts": 2,
-        "stem": "Imagine a trader buys a radio for KSh 3,300. He sells it for KSh 3,960. Later he sells an identical radio for KSh 2,970.",
+        "stem": "Imagine a trader buys a radio for KSh 3,300. He sells it for KSh 3,960. He buys an identical radio at the same price and sells it for KSh 2,970.",
         "context": "radio-bought-and-sold",
         "answer": "20",
         "accepted": [
@@ -10081,11 +10085,11 @@
       },
       {
         "id": "RATIO-8.07/f13-01.2",
-        "prompt": "Imagine a trader buys a radio for KSh 3,300. He sells it for KSh 3,960. Later he sells an identical radio for KSh 2,970.\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 3,300. He sells it for KSh 3,960. He buys an identical radio at the same price and sells it for KSh 2,970.\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f13-01",
         "part": 2,
         "parts": 2,
-        "stem": "Imagine a trader buys a radio for KSh 3,300. He sells it for KSh 3,960. Later he sells an identical radio for KSh 2,970.",
+        "stem": "Imagine a trader buys a radio for KSh 3,300. He sells it for KSh 3,960. He buys an identical radio at the same price and sells it for KSh 2,970.",
         "earlier": [
           {
             "prompt": "(a) Find the percentage profit on the first radio.",
@@ -10293,7 +10297,7 @@
       },
       {
         "id": "RATIO-8.07/f14-01.3",
-        "prompt": "Imagine the price of a sack of maize rises from KSh 2,600 to KSh 3,120.\n(c) Find the overall percentage change from KSh 2,600 to KSh 2,496. Type the number only, without the % sign.",
+        "prompt": "Imagine the price of a sack of maize rises from KSh 2,600 to KSh 3,120.\n(c) Find the overall percentage decrease from KSh 2,600 to KSh 2,496. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f14-01",
         "part": 3,
         "parts": 3,
@@ -10651,7 +10655,7 @@
       },
       {
         "id": "RATIO-8.07/f16-01.3",
-        "prompt": "Imagine the price of a sack of maize rises from KSh 2,100 to KSh 2,520.\n(c) Find the overall percentage change from KSh 2,100 to KSh 2,016. Type the number only, without the % sign.",
+        "prompt": "Imagine the price of a sack of maize rises from KSh 2,100 to KSh 2,520.\n(c) Find the overall percentage decrease from KSh 2,100 to KSh 2,016. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f16-01",
         "part": 3,
         "parts": 3,
@@ -10731,11 +10735,11 @@
       },
       {
         "id": "RATIO-8.07/f17-01.1",
-        "prompt": "Imagine a trader buys a radio for KSh 2,580. He sells it for KSh 2,838. Later he sells an identical radio for KSh 2,064.\n(a) Find the percentage profit on the first radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 2,580. He sells it for KSh 2,838. He buys an identical radio at the same price and sells it for KSh 2,064.\n(a) Find the percentage profit on the first radio. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f17-01",
         "part": 1,
         "parts": 2,
-        "stem": "Imagine a trader buys a radio for KSh 2,580. He sells it for KSh 2,838. Later he sells an identical radio for KSh 2,064.",
+        "stem": "Imagine a trader buys a radio for KSh 2,580. He sells it for KSh 2,838. He buys an identical radio at the same price and sells it for KSh 2,064.",
         "context": "radio-bought-and-sold",
         "answer": "10",
         "accepted": [
@@ -10797,11 +10801,11 @@
       },
       {
         "id": "RATIO-8.07/f17-01.2",
-        "prompt": "Imagine a trader buys a radio for KSh 2,580. He sells it for KSh 2,838. Later he sells an identical radio for KSh 2,064.\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 2,580. He sells it for KSh 2,838. He buys an identical radio at the same price and sells it for KSh 2,064.\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f17-01",
         "part": 2,
         "parts": 2,
-        "stem": "Imagine a trader buys a radio for KSh 2,580. He sells it for KSh 2,838. Later he sells an identical radio for KSh 2,064.",
+        "stem": "Imagine a trader buys a radio for KSh 2,580. He sells it for KSh 2,838. He buys an identical radio at the same price and sells it for KSh 2,064.",
         "earlier": [
           {
             "prompt": "(a) Find the percentage profit on the first radio.",
@@ -11095,11 +11099,11 @@
       },
       {
         "id": "RATIO-8.07/f19-01.1",
-        "prompt": "Imagine a trader buys a radio for KSh 2,940. He sells it for KSh 3,528. Later he sells an identical radio for KSh 2,499.\n(a) Find the percentage profit on the first radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 2,940. He sells it for KSh 3,528. He buys an identical radio at the same price and sells it for KSh 2,499.\n(a) Find the percentage profit on the first radio. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f19-01",
         "part": 1,
         "parts": 2,
-        "stem": "Imagine a trader buys a radio for KSh 2,940. He sells it for KSh 3,528. Later he sells an identical radio for KSh 2,499.",
+        "stem": "Imagine a trader buys a radio for KSh 2,940. He sells it for KSh 3,528. He buys an identical radio at the same price and sells it for KSh 2,499.",
         "context": "radio-bought-and-sold",
         "answer": "20",
         "accepted": [
@@ -11161,11 +11165,11 @@
       },
       {
         "id": "RATIO-8.07/f19-01.2",
-        "prompt": "Imagine a trader buys a radio for KSh 2,940. He sells it for KSh 3,528. Later he sells an identical radio for KSh 2,499.\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 2,940. He sells it for KSh 3,528. He buys an identical radio at the same price and sells it for KSh 2,499.\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f19-01",
         "part": 2,
         "parts": 2,
-        "stem": "Imagine a trader buys a radio for KSh 2,940. He sells it for KSh 3,528. Later he sells an identical radio for KSh 2,499.",
+        "stem": "Imagine a trader buys a radio for KSh 2,940. He sells it for KSh 3,528. He buys an identical radio at the same price and sells it for KSh 2,499.",
         "earlier": [
           {
             "prompt": "(a) Find the percentage profit on the first radio.",
@@ -11512,7 +11516,7 @@
       },
       {
         "id": "RATIO-8.07/f21-01.3",
-        "prompt": "Imagine the price of a sack of maize rises from KSh 2,400 to KSh 2,880.\n(c) Find the overall percentage change from KSh 2,400 to KSh 2,304. Type the number only, without the % sign.",
+        "prompt": "Imagine the price of a sack of maize rises from KSh 2,400 to KSh 2,880.\n(c) Find the overall percentage decrease from KSh 2,400 to KSh 2,304. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f21-01",
         "part": 3,
         "parts": 3,
@@ -11584,11 +11588,11 @@
       },
       {
         "id": "RATIO-8.07/f22-01.1",
-        "prompt": "Imagine a trader buys a radio for KSh 3,840. He sells it for KSh 4,608. Later he sells an identical radio for KSh 3,264.\n(a) Find the percentage profit on the first radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 3,840. He sells it for KSh 4,608. He buys an identical radio at the same price and sells it for KSh 3,264.\n(a) Find the percentage profit on the first radio. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f22-01",
         "part": 1,
         "parts": 2,
-        "stem": "Imagine a trader buys a radio for KSh 3,840. He sells it for KSh 4,608. Later he sells an identical radio for KSh 3,264.",
+        "stem": "Imagine a trader buys a radio for KSh 3,840. He sells it for KSh 4,608. He buys an identical radio at the same price and sells it for KSh 3,264.",
         "context": "radio-bought-and-sold",
         "answer": "20",
         "accepted": [
@@ -11650,11 +11654,11 @@
       },
       {
         "id": "RATIO-8.07/f22-01.2",
-        "prompt": "Imagine a trader buys a radio for KSh 3,840. He sells it for KSh 4,608. Later he sells an identical radio for KSh 3,264.\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 3,840. He sells it for KSh 4,608. He buys an identical radio at the same price and sells it for KSh 3,264.\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f22-01",
         "part": 2,
         "parts": 2,
-        "stem": "Imagine a trader buys a radio for KSh 3,840. He sells it for KSh 4,608. Later he sells an identical radio for KSh 3,264.",
+        "stem": "Imagine a trader buys a radio for KSh 3,840. He sells it for KSh 4,608. He buys an identical radio at the same price and sells it for KSh 3,264.",
         "earlier": [
           {
             "prompt": "(a) Find the percentage profit on the first radio.",
@@ -11723,11 +11727,11 @@
       },
       {
         "id": "RATIO-8.07/f23-01.1",
-        "prompt": "Imagine a trader buys a radio for KSh 1,700. He sells it for KSh 2,040. Later he sells an identical radio for KSh 1,530.\n(a) Find the percentage profit on the first radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 1,700. He sells it for KSh 2,040. He buys an identical radio at the same price and sells it for KSh 1,530.\n(a) Find the percentage profit on the first radio. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f23-01",
         "part": 1,
         "parts": 2,
-        "stem": "Imagine a trader buys a radio for KSh 1,700. He sells it for KSh 2,040. Later he sells an identical radio for KSh 1,530.",
+        "stem": "Imagine a trader buys a radio for KSh 1,700. He sells it for KSh 2,040. He buys an identical radio at the same price and sells it for KSh 1,530.",
         "context": "radio-bought-and-sold",
         "answer": "20",
         "accepted": [
@@ -11789,11 +11793,11 @@
       },
       {
         "id": "RATIO-8.07/f23-01.2",
-        "prompt": "Imagine a trader buys a radio for KSh 1,700. He sells it for KSh 2,040. Later he sells an identical radio for KSh 1,530.\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 1,700. He sells it for KSh 2,040. He buys an identical radio at the same price and sells it for KSh 1,530.\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f23-01",
         "part": 2,
         "parts": 2,
-        "stem": "Imagine a trader buys a radio for KSh 1,700. He sells it for KSh 2,040. Later he sells an identical radio for KSh 1,530.",
+        "stem": "Imagine a trader buys a radio for KSh 1,700. He sells it for KSh 2,040. He buys an identical radio at the same price and sells it for KSh 1,530.",
         "earlier": [
           {
             "prompt": "(a) Find the percentage profit on the first radio.",
@@ -12001,7 +12005,7 @@
       },
       {
         "id": "RATIO-8.07/f24-01.3",
-        "prompt": "Imagine the price of a sack of maize rises from KSh 2,000 to KSh 2,400.\n(c) Find the overall percentage change from KSh 2,000 to KSh 1,920. Type the number only, without the % sign.",
+        "prompt": "Imagine the price of a sack of maize rises from KSh 2,000 to KSh 2,400.\n(c) Find the overall percentage decrease from KSh 2,000 to KSh 1,920. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f24-01",
         "part": 3,
         "parts": 3,
@@ -12081,11 +12085,11 @@
       },
       {
         "id": "RATIO-8.07/f25-01.1",
-        "prompt": "Imagine a trader buys a radio for KSh 1,760. He sells it for KSh 2,112. Later he sells an identical radio for KSh 1,408.\n(a) Find the percentage profit on the first radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 1,760. He sells it for KSh 2,112. He buys an identical radio at the same price and sells it for KSh 1,408.\n(a) Find the percentage profit on the first radio. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f25-01",
         "part": 1,
         "parts": 2,
-        "stem": "Imagine a trader buys a radio for KSh 1,760. He sells it for KSh 2,112. Later he sells an identical radio for KSh 1,408.",
+        "stem": "Imagine a trader buys a radio for KSh 1,760. He sells it for KSh 2,112. He buys an identical radio at the same price and sells it for KSh 1,408.",
         "context": "radio-bought-and-sold",
         "answer": "20",
         "accepted": [
@@ -12153,11 +12157,11 @@
     "exam": [
       {
         "id": "RATIO-8.07/f25-01.2",
-        "prompt": "Imagine a trader buys a radio for KSh 1,760. He sells it for KSh 2,112. Later he sells an identical radio for KSh 1,408.\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 1,760. He sells it for KSh 2,112. He buys an identical radio at the same price and sells it for KSh 1,408.\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f25-01",
         "part": 2,
         "parts": 2,
-        "stem": "Imagine a trader buys a radio for KSh 1,760. He sells it for KSh 2,112. Later he sells an identical radio for KSh 1,408.",
+        "stem": "Imagine a trader buys a radio for KSh 1,760. He sells it for KSh 2,112. He buys an identical radio at the same price and sells it for KSh 1,408.",
         "earlier": [
           {
             "prompt": "(a) Find the percentage profit on the first radio.",

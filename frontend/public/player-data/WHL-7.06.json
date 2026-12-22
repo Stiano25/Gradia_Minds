@@ -179,7 +179,7 @@
       }
     },
     {
-      "instruction": "Sum rules. Press the buttons.",
+      "instruction": "Sum and product rules. Press the buttons.",
       "big": [
         [
           {
@@ -220,6 +220,21 @@
           "lines": [
             "Two odds make an even: the two leftovers pair up."
           ]
+        },
+        {
+          "button": "Times (×)",
+          "rows": [
+            [
+              {
+                "t": "odd × odd = odd"
+              }
+            ],
+            [
+              {
+                "t": "even × any number = even"
+              }
+            ]
+          ]
         }
       ]
     },
@@ -229,7 +244,7 @@
       ],
       "instruction": "Check. Use the sum rule.",
       "rule": {
-        "text": "Only the ones digit decides even or odd.\nEven + odd = odd.\nOdd + odd = even.",
+        "text": "Only the ones digit decides even or odd.\nEven + odd = odd.\nOdd + odd = even.\nOdd × odd = odd. Even × any = even.",
         "say": "Only the ones digit decides even or odd."
       },
       "check": {
@@ -317,20 +332,20 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "David wrote the next even after 4,837 as 4,839. What is wrong?",
+        "question": "David wrote the next even after 5,261 as 5,263. What is wrong?",
         "choices": [
           {
             "t": "Adding 2 to an odd gives another odd",
             "ok": true,
-            "why": "4,839 ends in 9, which is odd. The next even is 4,838."
+            "why": "5,263 ends in 3, which is odd. The next even is 5,262."
           },
           {
             "t": "It is right",
-            "why": "It is not. 4,839 is odd."
+            "why": "It is not. 5,263 is odd."
           },
           {
-            "t": "It should be 4,836",
-            "why": "4,836 is the even before 4,837, not after."
+            "t": "It should be 5,260",
+            "why": "5,260 is the even before 5,261, not after."
           }
         ]
       }
@@ -341,24 +356,24 @@
       ],
       "instruction": "Ready to try alone?",
       "check": {
-        "question": "The next even number after 4,837 is?",
+        "question": "The next even number after 7,415 is?",
         "choices": [
           {
-            "t": "4,838",
+            "t": "7,416",
             "ok": true,
-            "why": "4,837 is odd, so add 1 to get the next even."
+            "why": "7,415 is odd, so add 1 to get the next even."
           },
           {
-            "t": "4,839",
-            "why": "4,839 is odd. Adding 2 to an odd skips the next even."
+            "t": "7,417",
+            "why": "7,417 is odd. Adding 2 to an odd skips the next even."
           },
           {
-            "t": "4,840",
-            "why": "That is two steps too far."
+            "t": "7,418",
+            "why": "That skips 7,416, the first even after 7,415."
           },
           {
-            "t": "4,836",
-            "why": "That is the even before 4,837."
+            "t": "7,414",
+            "why": "That is the even before 7,415."
           }
         ]
       }
@@ -497,17 +512,17 @@
   "mistakes": [
     {
       "id": "WHL-7.06/m1",
-      "did": "mixed up the two cases: added 2 to an odd number (or 1 to an even number)",
+      "did": "took the wrong step or left one number out",
       "stepId": "WHL-7.06/s4",
       "prereqNodeId": "ROOT-skip-counting-in-2s",
-      "feedback": "Adding 2 to an odd number gives another odd number. Check the ones digit of your answer: is it even?"
+      "feedback": "Check what the question asks for. Do you need an even number, an odd number, or both answers added?"
     },
     {
       "id": "WHL-7.06/m2",
-      "did": "went to the even number below, not after",
+      "did": "went to the wrong side of the number",
       "stepId": "WHL-7.06/s4",
       "prereqNodeId": null,
-      "feedback": "Your answer comes before the number in the question. \"After\" means bigger. Which even number is bigger?"
+      "feedback": "Check which way to go. After or next means bigger. Smaller than means go down."
     },
     {
       "id": "WHL-7.06/m3",
@@ -525,17 +540,17 @@
     },
     {
       "id": "WHL-7.06/m5",
-      "did": "looked at the first digit, saw it was even, and kept the number",
+      "did": "kept a number already given instead of finding a new one",
       "stepId": "WHL-7.06/s1",
       "prereqNodeId": null,
-      "feedback": "Only the ones digit decides, not the first digit. Which digit is in the ones place?"
+      "feedback": "Your answer is a number you already had. Do the step the question asks for, then check the ones digit."
     },
     {
       "id": "WHL-7.06/m6",
-      "did": "used a wrong sum rule, for example odd + odd = odd",
+      "did": "used a wrong odd and even rule",
       "stepId": "WHL-7.06/s3",
       "prereqNodeId": null,
-      "feedback": "Two odd numbers make an even number: each has one left over, and the two left-overs pair up. Try 3 + 5."
+      "feedback": "Test the rule with two small odd numbers. Add them if the question is about sums. Multiply them if it is about products."
     },
     {
       "id": "WHL-7.06/m7",

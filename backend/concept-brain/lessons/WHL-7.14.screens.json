@@ -30,7 +30,7 @@
       "check": {"choices": [
         {"t":"it is bigger than 12","ok":true,"why":"Yes. A factor of 12 is 12 or smaller."},
         {"t":"it uses the lowest powers","why":"36 uses the highest powers: that is the LCM."},
-        {"t":"36 is not a factor of 12","why":"Yes: a factor of 12 cannot be bigger than 12."}
+        {"t":"36 is not a prime","why":"A GCD does not have to be a prime."}
       ]},
       "rule": {"text":"Write each number as primes.\nKeep primes in every number.\nTake the lowest power of each, then multiply.","say":"Common primes only, lowest powers, multiply."}
     },
@@ -48,7 +48,7 @@
       "big": [[{"t":"20"},{"t":" and "},{"t":"45"}]],
       "check": {"choices": [
         {"t":"5","ok":true,"why":"Yes. Only 5 is shared: 20 = 2² × 5."},
-        {"t":"90","why":"90 is bigger than 20: that is the LCM."},
+        {"t":"180","why":"180 is bigger than 20: that is the LCM."},
         {"t":"900","why":"900 is 20 × 45. Only 5 is shared."}
       ]}
     },

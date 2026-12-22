@@ -552,7 +552,7 @@
       "did": "kept the first number but used the wrong sign on the power",
       "stepId": "DEC-8.06/s3",
       "prereqNodeId": null,
-      "feedback": "A small number below 1 needs a negative power. Check by multiplying back: 5.2 x 10^4 is 52000, which is far too big."
+      "feedback": "Check the sign of the power. Numbers below one need a negative power. Big numbers need a positive power."
     },
     {
       "id": "DEC-8.06/m2",
@@ -570,17 +570,17 @@
     },
     {
       "id": "DEC-8.06/m4",
-      "did": "stopped the point too early, so the first number is 10 or more",
+      "did": "put the point too far to the right",
       "stepId": "DEC-8.06/s1",
       "prereqNodeId": null,
-      "feedback": "The first number must be from 1 up to 10. If it is 52 or 72, move the point one more place and add one to the power."
+      "feedback": "Check where the point goes. In standard form the first number is at least 1 and less than 10. For millions, move 6 places."
     },
     {
       "id": "DEC-8.06/m5",
-      "did": "stopped the point before the first digit that is not zero",
+      "did": "put the point too far to the left",
       "stepId": "DEC-8.06/s1",
       "prereqNodeId": "DEC-8.05",
-      "feedback": "The first number must be 1 or more. 0.52 is below 1, so the point goes right after the 5."
+      "feedback": "Check where the point goes. In standard form the first number cannot be less than 1. For millions, move 6 places."
     }
   ],
   "nudges": [],
@@ -6848,13 +6848,18 @@
         ],
         "form": null,
         "unit": {
-          "want": "KSh",
+          "want": "millions of shillings",
           "choices": [
-            "litres",
-            "hours",
-            "kg",
-            "KSh"
+            "shillings",
+            "millions of shillings",
+            "thousands of shillings"
           ]
+        },
+        "whys": {
+          "DEC-8.06/s1": "You need millions, not standard form. A million is 1 followed by 6 zeros.",
+          "DEC-8.06/s2": "A million is 10^6, so the point moves 6 places to the left.",
+          "DEC-8.06/s3": "You divided by a million, so the number of millions is smaller than the amount.",
+          "DEC-8.06/s4": "You moved the point 6 places to the left: 220 million."
         },
         "templateId": "x-fund",
         "numbers": [
@@ -6878,14 +6883,6 @@
             "failingStep": "DEC-8.06/s1",
             "reveals": [
               "DEC-8.05"
-            ]
-          },
-          {
-            "value": "22000",
-            "mistakeId": "DEC-8.06/m2",
-            "failingStep": "DEC-8.06/s2",
-            "reveals": [
-              "DEC-R.01"
             ]
           }
         ]
@@ -7102,7 +7099,7 @@
       },
       {
         "id": "DEC-8.06/f6-01.2",
-        "prompt": "Imagine one switch inside a phone chip is a rectangle.\n(b) Hence, work out the width of 1000 of these switches. Give your answer in standard form.",
+        "prompt": "Imagine one switch inside a phone chip is a rectangle.\n(b) Hence, work out the width of 1000 of these switches placed side by side. Give your answer in standard form.",
         "group": "DEC-8.06/f6-01",
         "part": 2,
         "parts": 3,
@@ -7167,7 +7164,7 @@
             "answer": "2 x 10^-5"
           },
           {
-            "prompt": "(b) Hence, work out the width of 1000 of these switches. Give your answer in standard form.",
+            "prompt": "(b) Hence, work out the width of 1000 of these switches placed side by side. Give your answer in standard form.",
             "answer": "2 x 10^-2"
           }
         ],
@@ -7379,13 +7376,18 @@
         ],
         "form": null,
         "unit": {
-          "want": "KSh",
+          "want": "millions of shillings",
           "choices": [
-            "litres",
-            "hours",
-            "kg",
-            "KSh"
+            "shillings",
+            "millions of shillings",
+            "thousands of shillings"
           ]
+        },
+        "whys": {
+          "DEC-8.06/s1": "You need millions, not standard form. A million is 1 followed by 6 zeros.",
+          "DEC-8.06/s2": "A million is 10^6, so the point moves 6 places to the left.",
+          "DEC-8.06/s3": "You divided by a million, so the number of millions is smaller than the amount.",
+          "DEC-8.06/s4": "You moved the point 6 places to the left: 288 million."
         },
         "templateId": "x-fund",
         "numbers": [
@@ -7409,14 +7411,6 @@
             "failingStep": "DEC-8.06/s1",
             "reveals": [
               "DEC-8.05"
-            ]
-          },
-          {
-            "value": "28800",
-            "mistakeId": "DEC-8.06/m2",
-            "failingStep": "DEC-8.06/s2",
-            "reveals": [
-              "DEC-R.01"
             ]
           }
         ]
@@ -7653,13 +7647,18 @@
         ],
         "form": null,
         "unit": {
-          "want": "KSh",
+          "want": "millions of shillings",
           "choices": [
-            "litres",
-            "hours",
-            "kg",
-            "KSh"
+            "shillings",
+            "millions of shillings",
+            "thousands of shillings"
           ]
+        },
+        "whys": {
+          "DEC-8.06/s1": "You need millions, not standard form. A million is 1 followed by 6 zeros.",
+          "DEC-8.06/s2": "A million is 10^6, so the point moves 6 places to the left.",
+          "DEC-8.06/s3": "You divided by a million, so the number of millions is smaller than the amount.",
+          "DEC-8.06/s4": "You moved the point 6 places to the left: 394 million."
         },
         "templateId": "x-fund",
         "numbers": [
@@ -7683,14 +7682,6 @@
             "failingStep": "DEC-8.06/s1",
             "reveals": [
               "DEC-8.05"
-            ]
-          },
-          {
-            "value": "39400",
-            "mistakeId": "DEC-8.06/m2",
-            "failingStep": "DEC-8.06/s2",
-            "reveals": [
-              "DEC-R.01"
             ]
           }
         ]
@@ -7762,13 +7753,18 @@
         ],
         "form": null,
         "unit": {
-          "want": "KSh",
+          "want": "millions of shillings",
           "choices": [
-            "litres",
-            "hours",
-            "kg",
-            "KSh"
+            "shillings",
+            "millions of shillings",
+            "thousands of shillings"
           ]
+        },
+        "whys": {
+          "DEC-8.06/s1": "You need millions, not standard form. A million is 1 followed by 6 zeros.",
+          "DEC-8.06/s2": "A million is 10^6, so the point moves 6 places to the left.",
+          "DEC-8.06/s3": "You divided by a million, so the number of millions is smaller than the amount.",
+          "DEC-8.06/s4": "You moved the point 6 places to the left: 2.47 million."
         },
         "templateId": "x-fund",
         "numbers": [
@@ -7792,14 +7788,6 @@
             "failingStep": "DEC-8.06/s1",
             "reveals": [
               "DEC-8.05"
-            ]
-          },
-          {
-            "value": "247",
-            "mistakeId": "DEC-8.06/m2",
-            "failingStep": "DEC-8.06/s2",
-            "reveals": [
-              "DEC-R.01"
             ]
           }
         ]
@@ -7871,13 +7859,18 @@
         ],
         "form": null,
         "unit": {
-          "want": "KSh",
+          "want": "millions of shillings",
           "choices": [
-            "litres",
-            "hours",
-            "kg",
-            "KSh"
+            "shillings",
+            "millions of shillings",
+            "thousands of shillings"
           ]
+        },
+        "whys": {
+          "DEC-8.06/s1": "You need millions, not standard form. A million is 1 followed by 6 zeros.",
+          "DEC-8.06/s2": "A million is 10^6, so the point moves 6 places to the left.",
+          "DEC-8.06/s3": "You divided by a million, so the number of millions is smaller than the amount.",
+          "DEC-8.06/s4": "You moved the point 6 places to the left: 7.2 million."
         },
         "templateId": "x-fund",
         "numbers": [
@@ -7901,14 +7894,6 @@
             "failingStep": "DEC-8.06/s1",
             "reveals": [
               "DEC-8.05"
-            ]
-          },
-          {
-            "value": "720",
-            "mistakeId": "DEC-8.06/m2",
-            "failingStep": "DEC-8.06/s2",
-            "reveals": [
-              "DEC-R.01"
             ]
           }
         ]
@@ -8603,13 +8588,18 @@
         ],
         "form": null,
         "unit": {
-          "want": "KSh",
+          "want": "millions of shillings",
           "choices": [
-            "litres",
-            "hours",
-            "kg",
-            "KSh"
+            "shillings",
+            "millions of shillings",
+            "thousands of shillings"
           ]
+        },
+        "whys": {
+          "DEC-8.06/s1": "You need millions, not standard form. A million is 1 followed by 6 zeros.",
+          "DEC-8.06/s2": "A million is 10^6, so the point moves 6 places to the left.",
+          "DEC-8.06/s3": "You divided by a million, so the number of millions is smaller than the amount.",
+          "DEC-8.06/s4": "You moved the point 6 places to the left: 530 million."
         },
         "templateId": "x-fund",
         "numbers": [
@@ -8633,14 +8623,6 @@
             "failingStep": "DEC-8.06/s1",
             "reveals": [
               "DEC-8.05"
-            ]
-          },
-          {
-            "value": "53000",
-            "mistakeId": "DEC-8.06/m2",
-            "failingStep": "DEC-8.06/s2",
-            "reveals": [
-              "DEC-R.01"
             ]
           }
         ]
@@ -8790,7 +8772,7 @@
       },
       {
         "id": "DEC-8.06/f20-01.2",
-        "prompt": "Imagine one switch inside a phone chip is a rectangle.\n(b) Hence, work out the width of 1000 of these switches. Give your answer in standard form.",
+        "prompt": "Imagine one switch inside a phone chip is a rectangle.\n(b) Hence, work out the width of 1000 of these switches placed side by side. Give your answer in standard form.",
         "group": "DEC-8.06/f20-01",
         "part": 2,
         "parts": 3,
@@ -8855,7 +8837,7 @@
             "answer": "4 x 10^-6"
           },
           {
-            "prompt": "(b) Hence, work out the width of 1000 of these switches. Give your answer in standard form.",
+            "prompt": "(b) Hence, work out the width of 1000 of these switches placed side by side. Give your answer in standard form.",
             "answer": "4 x 10^-3"
           }
         ],

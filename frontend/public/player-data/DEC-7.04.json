@@ -9,7 +9,7 @@
   "steps": [
     {
       "id": "DEC-7.04/s1",
-      "label": "Put the point in the answer straight above the point in the number",
+      "label": "Put the point in the answer straight above the point in the number (a whole number has its point at the end)",
       "prereq": "DEC-7.01",
       "why": "You put the point in the answer straight above the point."
     },
@@ -134,7 +134,7 @@
           "rows": [
             [
               {
-                "t": "8.4  ->  8.4"
+                "t": "8.4 ÷ 3 = _._"
               }
             ]
           ]
@@ -557,7 +557,7 @@
       "did": "divided the digits and forgot the point",
       "stepId": "DEC-7.04/s1",
       "prereqNodeId": "DEC-7.01",
-      "feedback": "Put the point in the answer straight above the point in the number you are dividing."
+      "feedback": "Put the point in the answer straight above the point in the number you are dividing. A whole number has its point at the end."
     },
     {
       "id": "DEC-7.04/m2",
@@ -575,10 +575,10 @@
     },
     {
       "id": "DEC-7.04/m4",
-      "did": "divided the whole part and the part after the point separately",
+      "did": "did not carry the remainder on to the next digit",
       "stepId": "DEC-7.04/s2",
       "prereqNodeId": "ROOT-long-division",
-      "feedback": "Bring down the remainder. The digits after the point are not a separate number."
+      "feedback": "Do not split the number or stop at a remainder. Bring it down and carry on. Add a point and zeros if you need to."
     }
   ],
   "nudges": [],
@@ -1014,7 +1014,7 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.04/s1": "You put the point in the answer straight above the point in 47.",
+          "DEC-7.04/s1": "You wrote 47 as 47.0, then put the point in the answer straight above that point.",
           "DEC-7.04/s2": "You divided 47 by 5 one digit at a time, bringing down each digit.",
           "DEC-7.04/s3": "You divided until the answer had 1 decimal place.",
           "DEC-7.04/s4": "You checked 9.4 × 5 = 47."
@@ -1266,7 +1266,7 @@
           ]
         },
         "whys": {
-          "DEC-7.04/s1": "You put the point in the answer straight above the point in 76.",
+          "DEC-7.04/s1": "You wrote 76 as 76.0, then put the point in the answer straight above that point.",
           "DEC-7.04/s2": "You divided 76 by 8 one digit at a time, bringing down each digit.",
           "DEC-7.04/s3": "You divided until the answer had 1 decimal place.",
           "DEC-7.04/s4": "You checked 9.5 × 8 = 76."
@@ -1466,7 +1466,7 @@
           ]
         },
         "whys": {
-          "DEC-7.04/s1": "You put the point in the answer straight above the point in 21.",
+          "DEC-7.04/s1": "You wrote 21 as 21.0, then put the point in the answer straight above that point.",
           "DEC-7.04/s2": "You divided 21 by 6 one digit at a time, bringing down each digit.",
           "DEC-7.04/s3": "You divided until the answer had 1 decimal place.",
           "DEC-7.04/s4": "You checked 3.5 × 6 = 21."
@@ -1516,7 +1516,7 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.04/s1": "You put the point in the answer straight above the point in 22.",
+          "DEC-7.04/s1": "You wrote 22 as 22.0, then put the point in the answer straight above that point.",
           "DEC-7.04/s2": "You divided 22 by 4 one digit at a time, bringing down each digit.",
           "DEC-7.04/s3": "You divided until the answer had 1 decimal place.",
           "DEC-7.04/s4": "You checked 5.5 × 4 = 22."
@@ -1707,7 +1707,7 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.04/s1": "You put the point in the answer straight above the point in 22.",
+          "DEC-7.04/s1": "You wrote 22 as 22.0, then put the point in the answer straight above that point.",
           "DEC-7.04/s2": "You divided 22 by 4 one digit at a time, bringing down each digit.",
           "DEC-7.04/s3": "You divided until the answer had 1 decimal place.",
           "DEC-7.04/s4": "You checked 5.5 × 4 = 22."
@@ -2341,7 +2341,7 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.04/s1": "You put the point in the answer straight above the point in 14.",
+          "DEC-7.04/s1": "You wrote 14 as 14.0, then put the point in the answer straight above that point.",
           "DEC-7.04/s2": "You divided 14 by 4 one digit at a time, bringing down each digit.",
           "DEC-7.04/s3": "You divided until the answer had 1 decimal place.",
           "DEC-7.04/s4": "You checked 3.5 × 4 = 14."
@@ -2651,7 +2651,7 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.04/s1": "You put the point in the answer straight above the point in 18.",
+          "DEC-7.04/s1": "You wrote 18 as 18.0, then put the point in the answer straight above that point.",
           "DEC-7.04/s2": "You divided 18 by 4 one digit at a time, bringing down each digit.",
           "DEC-7.04/s3": "You divided until the answer had 1 decimal place.",
           "DEC-7.04/s4": "You checked 4.5 × 4 = 18."
@@ -3950,14 +3950,13 @@
         "unit": {
           "want": "km per day",
           "choices": [
-            "km per day",
-            "km",
             "days per km",
+            "km per day",
             "days"
           ]
         },
         "whys": {
-          "DEC-7.04/s1": "You put the point in the answer straight above the point in 10.",
+          "DEC-7.04/s1": "You wrote 10 as 10.0, then put the point in the answer straight above that point.",
           "DEC-7.04/s2": "You divided 10 by 4 one digit at a time, bringing down each digit.",
           "DEC-7.04/s3": "You divided until the answer had 1 decimal place.",
           "DEC-7.04/s4": "You checked 2.5 × 4 = 10."
@@ -4452,7 +4451,7 @@
           ]
         },
         "whys": {
-          "DEC-7.04/s1": "You put the point in the answer straight above the point in 46.",
+          "DEC-7.04/s1": "You wrote 46 as 46.00, then put the point in the answer straight above that point.",
           "DEC-7.04/s2": "You divided 46 by 8 one digit at a time, bringing down each digit.",
           "DEC-7.04/s3": "You divided until the answer had 2 decimal places.",
           "DEC-7.04/s4": "You checked 5.75 × 8 = 46."
@@ -4504,9 +4503,8 @@
         "unit": {
           "want": "km per day",
           "choices": [
-            "km per day",
-            "km",
             "days per km",
+            "km per day",
             "days"
           ]
         },
@@ -5817,7 +5815,7 @@
           ]
         },
         "whys": {
-          "DEC-7.04/s1": "You put the point in the answer straight above the point in 9.",
+          "DEC-7.04/s1": "You wrote 9 as 9.0, then put the point in the answer straight above that point.",
           "DEC-7.04/s2": "You divided 9 by 6 one digit at a time, bringing down each digit.",
           "DEC-7.04/s3": "You divided until the answer had 1 decimal place.",
           "DEC-7.04/s4": "You checked 1.5 × 6 = 9."
@@ -5919,9 +5917,8 @@
         "unit": {
           "want": "km per day",
           "choices": [
-            "km per day",
-            "km",
             "days per km",
+            "km per day",
             "days"
           ]
         },
@@ -6036,7 +6033,7 @@
           ]
         },
         "whys": {
-          "DEC-7.04/s1": "You put the point in the answer straight above the point in 39.",
+          "DEC-7.04/s1": "You wrote 39 as 39.0, then put the point in the answer straight above that point.",
           "DEC-7.04/s2": "You divided 39 by 6 one digit at a time, bringing down each digit.",
           "DEC-7.04/s3": "You divided until the answer had 1 decimal place.",
           "DEC-7.04/s4": "You checked 6.5 × 6 = 39."
@@ -6306,9 +6303,8 @@
         "unit": {
           "want": "km per day",
           "choices": [
-            "km per day",
-            "km",
             "days per km",
+            "km per day",
             "days"
           ]
         },
@@ -6581,9 +6577,8 @@
         "unit": {
           "want": "km per day",
           "choices": [
-            "km per day",
-            "km",
             "days per km",
+            "km per day",
             "days"
           ]
         },
@@ -6640,9 +6635,8 @@
         "unit": {
           "want": "km per day",
           "choices": [
-            "km per day",
-            "km",
             "days per km",
+            "km per day",
             "days"
           ]
         },
@@ -6808,9 +6802,8 @@
         "unit": {
           "want": "km per day",
           "choices": [
-            "km per day",
-            "km",
             "days per km",
+            "km per day",
             "days"
           ]
         },
@@ -6980,6 +6973,12 @@
           "30.50"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 3.05 × 10 = 30.5.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 3.05 × 10 = 30.5.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 3.05 × 10 = 30.5.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 3.05 × 10 = 30.5."
+        },
         "templateId": "DEC-7.04/t-exam-sessions",
         "numbers": [
           "12.2",
@@ -7089,6 +7088,12 @@
           "6.60"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 0.66 × 10 = 6.6.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 0.66 × 10 = 6.6.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 0.66 × 10 = 6.6.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 0.66 × 10 = 6.6."
+        },
         "templateId": "DEC-7.04/t-exam-sessions",
         "numbers": [
           "3.3",
@@ -7199,6 +7204,12 @@
           "35.50"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 3.55 × 10 = 35.5.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 3.55 × 10 = 35.5.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 3.55 × 10 = 35.5.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 3.55 × 10 = 35.5."
+        },
         "templateId": "DEC-7.04/t-exam-sessions",
         "numbers": [
           "28.4",
@@ -7310,6 +7321,12 @@
           "71.40"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 7.14 × 10 = 71.4.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 7.14 × 10 = 71.4.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 7.14 × 10 = 71.4.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 7.14 × 10 = 71.4."
+        },
         "templateId": "DEC-7.04/t-exam-ten-times",
         "numbers": [
           "42.84",
@@ -7420,6 +7437,12 @@
           "772.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 100: 7.72 × 100 = 772.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 100: 7.72 × 100 = 772.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 100: 7.72 × 100 = 772.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 100: 7.72 × 100 = 772."
+        },
         "templateId": "DEC-7.04/t-exam-hundred-times",
         "numbers": [
           "46.32",
@@ -7529,6 +7552,12 @@
           "31.20"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 3.12 × 10 = 31.2.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 3.12 × 10 = 31.2.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 3.12 × 10 = 31.2.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 3.12 × 10 = 31.2."
+        },
         "templateId": "DEC-7.04/t-exam-sessions",
         "numbers": [
           "15.6",
@@ -7639,6 +7668,12 @@
           "44.60"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 4.46 × 10 = 44.6.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 4.46 × 10 = 44.6.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 4.46 × 10 = 44.6.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 4.46 × 10 = 44.6."
+        },
         "templateId": "DEC-7.04/t-exam-sessions",
         "numbers": [
           "22.3",
@@ -7749,6 +7784,12 @@
           "5.30"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 0.53 × 10 = 5.3.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 0.53 × 10 = 5.3.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 0.53 × 10 = 5.3.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 0.53 × 10 = 5.3."
+        },
         "templateId": "DEC-7.04/t-exam-ten-times",
         "numbers": [
           "4.24",
@@ -7859,6 +7900,12 @@
           "860.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 100: 8.6 × 100 = 860.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 100: 8.6 × 100 = 860.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 100: 8.6 × 100 = 860.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 100: 8.6 × 100 = 860."
+        },
         "templateId": "DEC-7.04/t-exam-hundred-times",
         "numbers": [
           "34.4",
@@ -7969,6 +8016,12 @@
           "61.80"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 6.18 × 10 = 61.8.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 6.18 × 10 = 61.8.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 6.18 × 10 = 61.8.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 6.18 × 10 = 61.8."
+        },
         "templateId": "DEC-7.04/t-exam-ten-times",
         "numbers": [
           "49.44",
@@ -8096,6 +8149,12 @@
             "km"
           ]
         },
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 2: 5.29 × 2 = 10.58.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 2: 5.29 × 2 = 10.58.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 2: 5.29 × 2 = 10.58.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 2: 5.29 × 2 = 10.58."
+        },
         "templateId": "DEC-7.04/t-exam-rope",
         "numbers": [
           "31.74",
@@ -8207,6 +8266,12 @@
           "41.90"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 4.19 × 10 = 41.9.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 4.19 × 10 = 41.9.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 4.19 × 10 = 41.9.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 4.19 × 10 = 41.9."
+        },
         "templateId": "DEC-7.04/t-exam-ten-times",
         "numbers": [
           "29.33",
@@ -8317,6 +8382,12 @@
           "25.50"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 2.55 × 10 = 25.5.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 2.55 × 10 = 25.5.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 2.55 × 10 = 25.5.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 2.55 × 10 = 25.5."
+        },
         "templateId": "DEC-7.04/t-exam-ten-times",
         "numbers": [
           "7.65",
@@ -8426,6 +8497,12 @@
           "42.80"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 4.28 × 10 = 42.8.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 4.28 × 10 = 42.8.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 4.28 × 10 = 42.8.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 4.28 × 10 = 42.8."
+        },
         "templateId": "DEC-7.04/t-exam-sessions",
         "numbers": [
           "21.4",
@@ -8537,6 +8614,12 @@
           "83.30"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 8.33 × 10 = 83.3.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 8.33 × 10 = 83.3.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 8.33 × 10 = 83.3.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 8.33 × 10 = 83.3."
+        },
         "templateId": "DEC-7.04/t-exam-ten-times",
         "numbers": [
           "49.98",
@@ -8587,7 +8670,7 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.04/s1": "You put the point in the answer straight above the point in 14.",
+          "DEC-7.04/s1": "You wrote 14 as 14.0, then put the point in the answer straight above that point.",
           "DEC-7.04/s2": "You divided 14 by 4 one digit at a time, bringing down each digit.",
           "DEC-7.04/s3": "You divided until the answer had 1 decimal place.",
           "DEC-7.04/s4": "You checked 3.5 × 4 = 14."
@@ -8647,6 +8730,12 @@
           "35.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 3.5 × 10 = 35.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 3.5 × 10 = 35.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 3.5 × 10 = 35.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 3.5 × 10 = 35."
+        },
         "templateId": "DEC-7.04/t-exam-ten-times",
         "numbers": [
           "14",
@@ -8757,6 +8846,12 @@
           "35.20"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 3.52 × 10 = 35.2.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 3.52 × 10 = 35.2.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 3.52 × 10 = 35.2.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 3.52 × 10 = 35.2."
+        },
         "templateId": "DEC-7.04/t-exam-ten-times",
         "numbers": [
           "28.16",
@@ -8867,6 +8962,12 @@
           "466.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 100: 4.66 × 100 = 466.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 100: 4.66 × 100 = 466.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 100: 4.66 × 100 = 466.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 100: 4.66 × 100 = 466."
+        },
         "templateId": "DEC-7.04/t-exam-hundred-times",
         "numbers": [
           "13.98",
@@ -8977,6 +9078,12 @@
           "723.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 100: 7.23 × 100 = 723.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 100: 7.23 × 100 = 723.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 100: 7.23 × 100 = 723.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 100: 7.23 × 100 = 723."
+        },
         "templateId": "DEC-7.04/t-exam-hundred-times",
         "numbers": [
           "28.92",
@@ -9087,6 +9194,12 @@
           "35.90"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 3.59 × 10 = 35.9.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 3.59 × 10 = 35.9.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 3.59 × 10 = 35.9.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 3.59 × 10 = 35.9."
+        },
         "templateId": "DEC-7.04/t-exam-ten-times",
         "numbers": [
           "21.54",
@@ -9197,6 +9310,12 @@
           "31.40"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 3.14 × 10 = 31.4.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 3.14 × 10 = 31.4.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 3.14 × 10 = 31.4.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 3.14 × 10 = 31.4."
+        },
         "templateId": "DEC-7.04/t-exam-ten-times",
         "numbers": [
           "25.12",
@@ -9307,6 +9426,12 @@
           "570.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 100: 5.7 × 100 = 570.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 100: 5.7 × 100 = 570.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 100: 5.7 × 100 = 570.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 100: 5.7 × 100 = 570."
+        },
         "templateId": "DEC-7.04/t-exam-hundred-times",
         "numbers": [
           "28.5",
@@ -9416,6 +9541,12 @@
           "31.50"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 3.15 × 10 = 31.5.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 3.15 × 10 = 31.5.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 3.15 × 10 = 31.5.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 3.15 × 10 = 31.5."
+        },
         "templateId": "DEC-7.04/t-exam-sessions",
         "numbers": [
           "12.6",
@@ -9527,6 +9658,12 @@
           "190.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 100: 1.9 × 100 = 190.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 100: 1.9 × 100 = 190.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 100: 1.9 × 100 = 190.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 100: 1.9 × 100 = 190."
+        },
         "templateId": "DEC-7.04/t-exam-hundred-times",
         "numbers": [
           "3.8",
@@ -9637,6 +9774,12 @@
           "230.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 100: 2.3 × 100 = 230.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 100: 2.3 × 100 = 230.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 100: 2.3 × 100 = 230.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 100: 2.3 × 100 = 230."
+        },
         "templateId": "DEC-7.04/t-exam-hundred-times",
         "numbers": [
           "13.8",
@@ -9746,6 +9889,12 @@
           "11.50"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 1.15 × 10 = 11.5.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 1.15 × 10 = 11.5.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 1.15 × 10 = 11.5.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 1.15 × 10 = 11.5."
+        },
         "templateId": "DEC-7.04/t-exam-sessions",
         "numbers": [
           "9.2",
@@ -9857,6 +10006,12 @@
           "34.50"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 3.45 × 10 = 34.5.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 3.45 × 10 = 34.5.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 3.45 × 10 = 34.5.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 3.45 × 10 = 34.5."
+        },
         "templateId": "DEC-7.04/t-exam-ten-times",
         "numbers": [
           "31.05",
@@ -9966,6 +10121,12 @@
           "13.60"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 1.36 × 10 = 13.6.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 1.36 × 10 = 13.6.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 1.36 × 10 = 13.6.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 1.36 × 10 = 13.6."
+        },
         "templateId": "DEC-7.04/t-exam-sessions",
         "numbers": [
           "6.8",
@@ -10077,6 +10238,12 @@
           "879.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 100: 8.79 × 100 = 879.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 100: 8.79 × 100 = 879.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 100: 8.79 × 100 = 879.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 100: 8.79 × 100 = 879."
+        },
         "templateId": "DEC-7.04/t-exam-hundred-times",
         "numbers": [
           "43.95",
@@ -10203,6 +10370,12 @@
             "cm",
             "km"
           ]
+        },
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 2: 2.16 × 2 = 4.32.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 2: 2.16 × 2 = 4.32.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 2: 2.16 × 2 = 4.32.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 2: 2.16 × 2 = 4.32."
         },
         "templateId": "DEC-7.04/t-exam-rope",
         "numbers": [

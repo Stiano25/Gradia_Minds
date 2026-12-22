@@ -31,10 +31,10 @@ const node = {
   ],
   // Mistake map (node level). Every wrong answer below is produced by code from the numbers.
   mistakes: {
-    [M(1)]: { id: M(1), did: 'took a number to the power 0 as 0', step: S(2), reveals: ['POW-9.05'], feedback: 'Try 2³ ÷ 2³. What do you get with plain division? The law gives 2⁰.' },
-    [M(2)]: { id: M(2), did: 'ignored the 0 index and kept the base (3 × 2 + 4)', step: S(2), reveals: ['POW-9.05'], feedback: '2⁰ is not 2. Divide 2 by 2, then write that as a power.' },
-    [M(3)]: { id: M(3), did: 'spread the 0 over 3 × 2, giving (3 × 2)⁰ = 1, and then added 1', step: S(1), reveals: [N], feedback: 'The 0 touches only the 2. Is there a bracket round 3 × 2?' },
-    [M(4)]: { id: M(4), did: 'found 3 × 2⁰ = 3 and dropped the + 4⁰', step: S(3), reveals: [N], feedback: 'There are two parts to add. What is 4⁰?' },
+    [M(1)]: { id: M(1), did: 'took something to the power zero as zero', step: S(2), reveals: ['POW-9.05'], feedback: 'Power zero does not give zero. Divide a power by itself. What do you get?' },
+    [M(2)]: { id: M(2), did: 'ignored the zero index and kept the base', step: S(2), reveals: ['POW-9.05'], feedback: 'Check what power zero gives. It is one, not the number itself.' },
+    [M(3)]: { id: M(3), did: 'let the power zero cover more than it should', step: S(1), reveals: [N], feedback: 'Power zero only touches the one thing directly before it. Is there a bracket?' },
+    [M(4)]: { id: M(4), did: 'left out one part of the sum', step: S(3), reveals: [N], feedback: 'There is more than one part to add. Find each part, then add them all.' },
   },
   templates: [
     // ---------------- easy (4) ----------------

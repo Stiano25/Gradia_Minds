@@ -102,7 +102,7 @@
     {
       "instruction": "Careful. Is 3 3/4 ÷ 2 1/2 smaller than 3 3/4?",
       "check": {"choices": [
-        {"t":"yes: 2 1/2 is more than 1","ok":true,"why":"Yes. Dividing by more than 1 gives 1 1/2."},
+        {"t":"yes: 2 1/2 is more than 1","ok":true,"why":"Yes. Dividing by 2 1/2, more than 1, makes it smaller: 1 1/2."},
         {"t":"no: dividing always gives more","why":"Dividing by more than 1 gives less: 1 1/2."},
         {"t":"same: 3 3/4","why":"15/4 ÷ 5/2 = 3/2, which is smaller."}
       ],"say":"Dividing by more than 1 makes the answer smaller."}

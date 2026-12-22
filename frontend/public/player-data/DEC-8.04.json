@@ -413,7 +413,7 @@
           },
           {
             "t": "rounded down",
-            "why": "The decider 7 rounds 6|9 up: 4.70."
+            "why": "The 7 rounds 4.69 up to 4.70."
           }
         ]
       },
@@ -498,11 +498,12 @@
     "prompt": "Round 4.6973 to 2 decimal places.",
     "answer": "4.70",
     "accepted": [
-      "47/10",
-      "4 7/10",
       "4.7",
       "4.70"
     ],
+    "round": {
+      "places": 2
+    },
     "form": null,
     "distractors": [
       {
@@ -535,7 +536,7 @@
   },
   "weDo": [
     {
-      "prompt": "Round 47.86 (a) to the nearest 10, (b) to 1 d.p",
+      "prompt": "Round 47.86 to 1 decimal place",
       "stepId": "DEC-8.04/s1",
       "answer": "47.9",
       "accepted": [
@@ -544,17 +545,19 @@
         "47.9",
         "47.90"
       ],
-      "instruction": "Round 47.86 to the nearest 10. Type the number."
+      "instruction": "Round 47.86 to 1 decimal place. Type the answer."
     },
     {
       "prompt": "Round 0.0996 to 2 d.p",
       "stepId": "DEC-8.04/s3",
       "answer": "0.10",
       "accepted": [
-        "1/10",
         "0.1",
         "0.10"
       ],
+      "round": {
+        "places": 2
+      },
       "instruction": "Round 0.0996 to 2 decimal places. Type the answer."
     },
     {
@@ -568,6 +571,9 @@
         "4.00",
         "4.000"
       ],
+      "round": {
+        "places": 3
+      },
       "instruction": "Round 3.9996 to 3 decimal places. Type the answer."
     }
   ],
@@ -577,7 +583,7 @@
       "did": "cut off after the wanted places without rounding",
       "stepId": "DEC-8.04/s3",
       "prereqNodeId": null,
-      "feedback": "Look at the next digit. Is it 5 or more? Then the last digit you kept goes up."
+      "feedback": "Look at the next digit. Is it five or more? Then the last digit you kept goes up."
     },
     {
       "id": "DEC-8.04/m2",
@@ -588,10 +594,10 @@
     },
     {
       "id": "DEC-8.04/m3",
-      "did": "wrote 0 for the 9 that became 10 but forgot to carry the 1",
+      "did": "rounded a nine up but did not carry to the next digit",
       "stepId": "DEC-8.04/s3",
       "prereqNodeId": "DEC-7.01",
-      "feedback": "9 + 1 = 10. Write 0 and add the 1 to the digit next to it."
+      "feedback": "When a nine goes up, write a nought and carry to the digit on its left."
     },
     {
       "id": "DEC-8.04/m4",
@@ -4081,8 +4087,6 @@
         "context": null,
         "answer": "85.10",
         "accepted": [
-          "851/10",
-          "85 1/10",
           "85.1",
           "85.10"
         ],
@@ -4512,8 +4516,6 @@
         "context": null,
         "answer": "53.60",
         "accepted": [
-          "268/5",
-          "53 3/5",
           "53.6",
           "53.60"
         ],
@@ -4572,12 +4574,11 @@
         ],
         "form": null,
         "unit": {
-          "want": "km",
+          "want": "million km",
           "choices": [
-            "m",
-            "cm",
-            "hours",
-            "km"
+            "km",
+            "million km",
+            "m"
           ]
         },
         "round": {
@@ -4681,12 +4682,11 @@
         ],
         "form": null,
         "unit": {
-          "want": "km",
+          "want": "million km",
           "choices": [
-            "m",
-            "cm",
-            "hours",
-            "km"
+            "km",
+            "million km",
+            "m"
           ]
         },
         "round": {
@@ -4798,12 +4798,11 @@
         ],
         "form": null,
         "unit": {
-          "want": "km",
+          "want": "million km",
           "choices": [
-            "m",
-            "cm",
-            "hours",
-            "km"
+            "km",
+            "million km",
+            "m"
           ]
         },
         "round": {
@@ -4963,8 +4962,6 @@
         "context": null,
         "answer": "45.30",
         "accepted": [
-          "453/10",
-          "45 3/10",
           "45.3",
           "45.30"
         ],
@@ -5184,12 +5181,11 @@
         ],
         "form": null,
         "unit": {
-          "want": "km",
+          "want": "million km",
           "choices": [
-            "m",
-            "cm",
-            "hours",
-            "km"
+            "km",
+            "million km",
+            "m"
           ]
         },
         "round": {
@@ -5232,8 +5228,6 @@
         "context": null,
         "answer": "50.90",
         "accepted": [
-          "509/10",
-          "50 9/10",
           "50.9",
           "50.90"
         ],
@@ -5904,12 +5898,11 @@
         ],
         "form": null,
         "unit": {
-          "want": "km",
+          "want": "million km",
           "choices": [
-            "m",
-            "cm",
-            "hours",
-            "km"
+            "km",
+            "million km",
+            "m"
           ]
         },
         "round": {
@@ -6030,12 +6023,11 @@
         ],
         "form": null,
         "unit": {
-          "want": "km",
+          "want": "million km",
           "choices": [
-            "m",
-            "cm",
-            "hours",
-            "km"
+            "km",
+            "million km",
+            "m"
           ]
         },
         "round": {
@@ -6093,12 +6085,11 @@
         ],
         "form": null,
         "unit": {
-          "want": "km",
+          "want": "million km",
           "choices": [
-            "m",
-            "cm",
-            "hours",
-            "km"
+            "km",
+            "million km",
+            "m"
           ]
         },
         "round": {
@@ -6257,12 +6248,11 @@
         ],
         "form": null,
         "unit": {
-          "want": "km",
+          "want": "million km",
           "choices": [
-            "m",
-            "cm",
-            "hours",
-            "km"
+            "km",
+            "million km",
+            "m"
           ]
         },
         "round": {
@@ -6367,8 +6357,6 @@
         "context": null,
         "answer": "74.90",
         "accepted": [
-          "749/10",
-          "74 9/10",
           "74.9",
           "74.90"
         ],
@@ -6474,8 +6462,6 @@
         "context": null,
         "answer": "93.70",
         "accepted": [
-          "937/10",
-          "93 7/10",
           "93.7",
           "93.70"
         ],
@@ -6743,8 +6729,6 @@
         "context": null,
         "answer": "71.80",
         "accepted": [
-          "359/5",
-          "71 4/5",
           "71.8",
           "71.80"
         ],
@@ -7019,12 +7003,11 @@
         ],
         "form": null,
         "unit": {
-          "want": "km",
+          "want": "million km",
           "choices": [
-            "m",
-            "cm",
-            "hours",
-            "km"
+            "km",
+            "million km",
+            "m"
           ]
         },
         "round": {
@@ -7208,12 +7191,11 @@
         ],
         "form": null,
         "unit": {
-          "want": "km",
+          "want": "million km",
           "choices": [
-            "m",
-            "cm",
-            "hours",
-            "km"
+            "km",
+            "million km",
+            "m"
           ]
         },
         "round": {
@@ -7505,7 +7487,7 @@
       },
       {
         "id": "DEC-8.04/f2-01.2",
-        "prompt": "Imagine a shop sells rice at KSh 63.8474 per kg.\n(b) Hence estimate the cost of 3 kg.",
+        "prompt": "Imagine a shop sells rice at KSh 63.8474 per kg.\n(b) Hence work out the cost of 3 kg.",
         "group": "DEC-8.04/f2-01",
         "part": 2,
         "parts": 3,
@@ -7580,7 +7562,7 @@
             "answer": "63.85"
           },
           {
-            "prompt": "(b) Hence estimate the cost of 3 kg.",
+            "prompt": "(b) Hence work out the cost of 3 kg.",
             "answer": "191.55"
           }
         ],
@@ -7911,7 +7893,7 @@
       },
       {
         "id": "DEC-8.04/f5-01.2",
-        "prompt": "Imagine a shop sells rice at KSh 13.8363 per kg.\n(b) Hence estimate the cost of 3 kg.",
+        "prompt": "Imagine a shop sells rice at KSh 13.8363 per kg.\n(b) Hence work out the cost of 3 kg.",
         "group": "DEC-8.04/f5-01",
         "part": 2,
         "parts": 3,
@@ -7986,7 +7968,7 @@
             "answer": "13.84"
           },
           {
-            "prompt": "(b) Hence estimate the cost of 3 kg.",
+            "prompt": "(b) Hence work out the cost of 3 kg.",
             "answer": "41.52"
           }
         ],
@@ -8333,7 +8315,7 @@
       },
       {
         "id": "DEC-8.04/f8-01.2",
-        "prompt": "Imagine a shop sells rice at KSh 94.1377 per kg.\n(b) Hence estimate the cost of 3 kg.",
+        "prompt": "Imagine a shop sells rice at KSh 94.1377 per kg.\n(b) Hence work out the cost of 3 kg.",
         "group": "DEC-8.04/f8-01",
         "part": 2,
         "parts": 3,
@@ -8408,7 +8390,7 @@
             "answer": "94.14"
           },
           {
-            "prompt": "(b) Hence estimate the cost of 3 kg.",
+            "prompt": "(b) Hence work out the cost of 3 kg.",
             "answer": "282.42"
           }
         ],
@@ -8529,7 +8511,7 @@
       },
       {
         "id": "DEC-8.04/f9-01.2",
-        "prompt": "Imagine a shop sells rice at KSh 39.0785 per kg.\n(b) Hence estimate the cost of 3 kg.",
+        "prompt": "Imagine a shop sells rice at KSh 39.0785 per kg.\n(b) Hence work out the cost of 3 kg.",
         "group": "DEC-8.04/f9-01",
         "part": 2,
         "parts": 3,
@@ -8604,7 +8586,7 @@
             "answer": "39.08"
           },
           {
-            "prompt": "(b) Hence estimate the cost of 3 kg.",
+            "prompt": "(b) Hence work out the cost of 3 kg.",
             "answer": "117.24"
           }
         ],
@@ -8674,8 +8656,6 @@
         "context": "market",
         "answer": "20.40",
         "accepted": [
-          "102/5",
-          "20 2/5",
           "20.4",
           "20.40"
         ],
@@ -8864,7 +8844,7 @@
       },
       {
         "id": "DEC-8.04/f11-01.2",
-        "prompt": "Imagine a shop sells rice at KSh 98.4764 per kg.\n(b) Hence estimate the cost of 3 kg.",
+        "prompt": "Imagine a shop sells rice at KSh 98.4764 per kg.\n(b) Hence work out the cost of 3 kg.",
         "group": "DEC-8.04/f11-01",
         "part": 2,
         "parts": 3,
@@ -8939,7 +8919,7 @@
             "answer": "98.48"
           },
           {
-            "prompt": "(b) Hence estimate the cost of 3 kg.",
+            "prompt": "(b) Hence work out the cost of 3 kg.",
             "answer": "295.44"
           }
         ],
@@ -9001,8 +8981,6 @@
         "context": "market",
         "answer": "23.90",
         "accepted": [
-          "239/10",
-          "23 9/10",
           "23.9",
           "23.90"
         ],
@@ -9132,8 +9110,6 @@
         "context": "market",
         "answer": "38.60",
         "accepted": [
-          "193/5",
-          "38 3/5",
           "38.6",
           "38.60"
         ],
@@ -9263,8 +9239,6 @@
         "context": "market",
         "answer": "22.90",
         "accepted": [
-          "229/10",
-          "22 9/10",
           "22.9",
           "22.90"
         ],
@@ -9574,7 +9548,7 @@
       },
       {
         "id": "DEC-8.04/f16-01.2",
-        "prompt": "Imagine a shop sells rice at KSh 17.3572 per kg.\n(b) Hence estimate the cost of 3 kg.",
+        "prompt": "Imagine a shop sells rice at KSh 17.3572 per kg.\n(b) Hence work out the cost of 3 kg.",
         "group": "DEC-8.04/f16-01",
         "part": 2,
         "parts": 3,
@@ -9649,7 +9623,7 @@
             "answer": "17.36"
           },
           {
-            "prompt": "(b) Hence estimate the cost of 3 kg.",
+            "prompt": "(b) Hence work out the cost of 3 kg.",
             "answer": "52.08"
           }
         ],
@@ -9711,8 +9685,6 @@
         "context": "market",
         "answer": "21.60",
         "accepted": [
-          "108/5",
-          "21 3/5",
           "21.6",
           "21.60"
         ],
@@ -9963,8 +9935,6 @@
         "context": "market",
         "answer": "32.50",
         "accepted": [
-          "65/2",
-          "32 1/2",
           "32.5",
           "32.50"
         ],
@@ -10094,8 +10064,6 @@
         "context": "market",
         "answer": "38.10",
         "accepted": [
-          "381/10",
-          "38 1/10",
           "38.1",
           "38.10"
         ],
@@ -10284,7 +10252,7 @@
       },
       {
         "id": "DEC-8.04/f21-01.2",
-        "prompt": "Imagine a shop sells rice at KSh 72.3476 per kg.\n(b) Hence estimate the cost of 3 kg.",
+        "prompt": "Imagine a shop sells rice at KSh 72.3476 per kg.\n(b) Hence work out the cost of 3 kg.",
         "group": "DEC-8.04/f21-01",
         "part": 2,
         "parts": 3,
@@ -10359,7 +10327,7 @@
             "answer": "72.35"
           },
           {
-            "prompt": "(b) Hence estimate the cost of 3 kg.",
+            "prompt": "(b) Hence work out the cost of 3 kg.",
             "answer": "217.05"
           }
         ],
@@ -10601,7 +10569,7 @@
       },
       {
         "id": "DEC-8.04/f23-01.2",
-        "prompt": "Imagine a shop sells rice at KSh 55.7178 per kg.\n(b) Hence estimate the cost of 3 kg.",
+        "prompt": "Imagine a shop sells rice at KSh 55.7178 per kg.\n(b) Hence work out the cost of 3 kg.",
         "group": "DEC-8.04/f23-01",
         "part": 2,
         "parts": 3,
@@ -10676,7 +10644,7 @@
             "answer": "55.72"
           },
           {
-            "prompt": "(b) Hence estimate the cost of 3 kg.",
+            "prompt": "(b) Hence work out the cost of 3 kg.",
             "answer": "167.16"
           }
         ],
@@ -10972,8 +10940,6 @@
         "context": "market",
         "answer": "40.90",
         "accepted": [
-          "409/10",
-          "40 9/10",
           "40.9",
           "40.90"
         ],

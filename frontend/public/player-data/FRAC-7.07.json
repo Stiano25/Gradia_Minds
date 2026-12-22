@@ -148,11 +148,11 @@
           {
             "t": "2/3 × 2/3 = 4/9, not 1",
             "ok": true,
-            "why": "Yes. Only 1 has itself as reciprocal."
+            "why": "Yes. Only 1 and -1 are their own reciprocals."
           },
           {
-            "t": "the swap gives 3/2",
-            "why": "True. The swap gives 3/2, not 2/3."
+            "t": "the swap gives 2/3 again",
+            "why": "No. The swap gives 3/2."
           },
           {
             "t": "reciprocal means opposite sign",
@@ -449,12 +449,12 @@
         "failingStep": "FRAC-7.07/s1"
       },
       {
-        "value": "5/8",
+        "value": "-3/8",
         "mistakeId": "FRAC-7.07/m2",
         "failingStep": "FRAC-7.07/s3"
       },
       {
-        "value": "0-3/8",
+        "value": "5/8",
         "mistakeId": "FRAC-7.07/m3",
         "failingStep": "FRAC-7.07/s3"
       },
@@ -504,31 +504,31 @@
   "mistakes": [
     {
       "id": "FRAC-7.07/m1",
-      "did": "did not flip (wrote the same number)",
+      "did": "did not flip (used the same number again)",
       "stepId": "FRAC-7.07/s1",
       "prereqNodeId": null,
-      "feedback": "Multiply the number by your answer. Do you get exactly 1? Swap the top and the bottom."
+      "feedback": "A number times its reciprocal gives exactly one. Swap the top and the bottom to find the reciprocal."
     },
     {
       "id": "FRAC-7.07/m2",
       "did": "changed the sign instead of flipping",
       "stepId": "FRAC-7.07/s3",
       "prereqNodeId": null,
-      "feedback": "A reciprocal keeps the sign. Which number times the one you were given gives 1?"
+      "feedback": "A reciprocal keeps the sign. A number times its reciprocal gives one."
     },
     {
       "id": "FRAC-7.07/m3",
-      "did": "took 1 minus the fraction (the other part of a whole)",
+      "did": "took the fraction away from one (the other part of a whole)",
       "stepId": "FRAC-7.07/s3",
       "prereqNodeId": null,
-      "feedback": "A reciprocal is not \"what is left of 1\". Multiply your answer by the fraction: does it give 1?"
+      "feedback": "A reciprocal is not what is left of one whole. A number times its reciprocal gives one."
     },
     {
       "id": "FRAC-7.07/m4",
-      "did": "put 1 over the top only instead of swapping both numbers",
+      "did": "did not swap both the top and the bottom",
       "stepId": "FRAC-7.07/s1",
       "prereqNodeId": "FRAC-7.05",
-      "feedback": "Both numbers move: the top becomes the bottom and the bottom becomes the top."
+      "feedback": "Both numbers move: the top goes to the bottom and the bottom goes to the top. Write a whole number over one first."
     }
   ],
   "nudges": [],
@@ -4941,7 +4941,7 @@
     "exam": [
       {
         "id": "FRAC-7.07/f1-01.1",
-        "prompt": "Imagine a dairy sells milk in small jugs that hold 1/6 of a litre.\na How many jugs fill exactly 1 litre? Type the answer.",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 1/6 of a litre.\na How many jugfuls make exactly 1 litre? Type the answer.",
         "group": "FRAC-7.07/f1-01",
         "part": 1,
         "parts": 2,
@@ -4955,15 +4955,6 @@
           "6.00"
         ],
         "form": null,
-        "unit": {
-          "want": "jugs",
-          "choices": [
-            "jugs",
-            "KSh",
-            "kg",
-            "litres"
-          ]
-        },
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 1 and the bottom 6 to get 6.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
@@ -5005,14 +4996,14 @@
       },
       {
         "id": "FRAC-7.07/f1-01.2",
-        "prompt": "Imagine a dairy sells milk in small jugs that hold 1/6 of a litre.\nb The reciprocal of a whole number of litres is 1/8. What is the whole number?",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 1/6 of a litre.\nb The reciprocal of a whole number is 1/8. What is the number? Type the answer.",
         "group": "FRAC-7.07/f1-01",
         "part": 2,
         "parts": 2,
         "stem": "Imagine a dairy sells milk in small jugs that hold 1/6 of a litre.",
         "earlier": [
           {
-            "prompt": "a How many jugs fill exactly 1 litre?",
+            "prompt": "a How many jugfuls make exactly 1 litre?",
             "answer": "6"
           }
         ],
@@ -5025,15 +5016,6 @@
           "8.00"
         ],
         "form": null,
-        "unit": {
-          "want": "litres",
-          "choices": [
-            "ml",
-            "KSh",
-            "kg",
-            "litres"
-          ]
-        },
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 1 and the bottom 8 to get 8.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
@@ -5077,44 +5059,35 @@
       },
       {
         "id": "FRAC-7.07/f2-01.1",
-        "prompt": "Imagine a dairy sells milk in small jugs that hold 2/3 of a litre.\na How many jugs fill exactly 1 litre? Type the answer.",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 2/5 of a litre.\na How many jugfuls make exactly 1 litre? Type the answer.",
         "group": "FRAC-7.07/f2-01",
         "part": 1,
         "parts": 2,
-        "stem": "Imagine a dairy sells milk in small jugs that hold 2/3 of a litre.",
-        "context": "milk-2-3-5",
-        "answer": "1 1/2",
+        "stem": "Imagine a dairy sells milk in small jugs that hold 2/5 of a litre.",
+        "context": "milk-2-5-4",
+        "answer": "2 1/2",
         "accepted": [
-          "3/2",
-          "1 1/2",
-          "1.5",
-          "1.50"
+          "5/2",
+          "2 1/2",
+          "2.5",
+          "2.50"
         ],
         "form": null,
-        "unit": {
-          "want": "jugs",
-          "choices": [
-            "jugs",
-            "KSh",
-            "kg",
-            "litres"
-          ]
-        },
         "whys": {
-          "FRAC-7.07/s1": "You swapped the top 2 and the bottom 3 to get 3/2.",
+          "FRAC-7.07/s1": "You swapped the top 2 and the bottom 5 to get 5/2.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 2/3 × 3/2 = 1.",
-          "FRAC-7.07/s4": "You wrote the reciprocal as 3/2, which is 1 1/2 as a mixed number."
+          "FRAC-7.07/s3": "You checked by multiplying: 2/5 × 5/2 = 1.",
+          "FRAC-7.07/s4": "You wrote the reciprocal as 5/2, which is 2 1/2 as a mixed number."
         },
         "templateId": "FRAC-7.07/t-exam-jug-word",
         "numbers": [
           "2",
-          "3",
+          "5",
           "1"
         ],
         "distractors": [
           {
-            "value": "2/3",
+            "value": "2/5",
             "mistakeId": "FRAC-7.07/m1",
             "failingStep": "FRAC-7.07/s1",
             "reveals": [
@@ -5122,7 +5095,7 @@
             ]
           },
           {
-            "value": "-2/3",
+            "value": "-2/5",
             "mistakeId": "FRAC-7.07/m2",
             "failingStep": "FRAC-7.07/s3",
             "reveals": [
@@ -5130,7 +5103,7 @@
             ]
           },
           {
-            "value": "1/3",
+            "value": "3/5",
             "mistakeId": "FRAC-7.07/m3",
             "failingStep": "FRAC-7.07/s3",
             "reveals": [
@@ -5141,205 +5114,18 @@
       },
       {
         "id": "FRAC-7.07/f2-01.2",
-        "prompt": "Imagine a dairy sells milk in small jugs that hold 2/3 of a litre.\nb The reciprocal of a whole number of litres is 1/5. What is the whole number?",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 2/5 of a litre.\nb The reciprocal of a whole number is 1/4. What is the number? Type the answer.",
         "group": "FRAC-7.07/f2-01",
         "part": 2,
         "parts": 2,
-        "stem": "Imagine a dairy sells milk in small jugs that hold 2/3 of a litre.",
+        "stem": "Imagine a dairy sells milk in small jugs that hold 2/5 of a litre.",
         "earlier": [
           {
-            "prompt": "a How many jugs fill exactly 1 litre?",
-            "answer": "1 1/2"
+            "prompt": "a How many jugfuls make exactly 1 litre?",
+            "answer": "2 1/2"
           }
         ],
-        "context": "milk-2-3-5",
-        "answer": "5",
-        "accepted": [
-          "5",
-          "5.0",
-          "+5",
-          "5.00"
-        ],
-        "form": null,
-        "unit": {
-          "want": "litres",
-          "choices": [
-            "ml",
-            "KSh",
-            "kg",
-            "litres"
-          ]
-        },
-        "whys": {
-          "FRAC-7.07/s1": "You swapped the top 1 and the bottom 5 to get 5.",
-          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 1/5 × 5 = 1.",
-          "FRAC-7.07/s4": "The reciprocal of 1/5 is the whole number 5, so no fraction is left."
-        },
-        "templateId": "FRAC-7.07/t-exam-jug-word",
-        "numbers": [
-          "2",
-          "3",
-          "1",
-          "1",
-          "2",
-          "1",
-          "5"
-        ],
-        "distractors": [
-          {
-            "value": "1/5",
-            "mistakeId": "FRAC-7.07/m1",
-            "failingStep": "FRAC-7.07/s1",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "-1/5",
-            "mistakeId": "FRAC-7.07/m2",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "4/5",
-            "mistakeId": "FRAC-7.07/m3",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.07/f3-01.1",
-        "prompt": "Imagine a rope is cut into equal pieces, and each piece is 1/6 of a metre long.\na Write the reciprocal of 1/6 as a mixed number.",
-        "group": "FRAC-7.07/f3-01",
-        "part": 1,
-        "parts": 2,
-        "stem": "Imagine a rope is cut into equal pieces, and each piece is 1/6 of a metre long.",
-        "context": "rope-1-6",
-        "answer": "6",
-        "accepted": [
-          "6",
-          "6.0",
-          "+6",
-          "6.00"
-        ],
-        "form": "mixed",
-        "whys": {
-          "FRAC-7.07/s1": "You swapped the top 1 and the bottom 6 to get 6.",
-          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 1/6 × 6 = 1.",
-          "FRAC-7.07/s4": "The reciprocal of 1/6 is the whole number 6, so no fraction is left."
-        },
-        "templateId": "FRAC-7.07/t-exam-rope-word",
-        "numbers": [
-          "1",
-          "6",
-          "1",
-          "6"
-        ],
-        "distractors": [
-          {
-            "value": "1/6",
-            "mistakeId": "FRAC-7.07/m1",
-            "failingStep": "FRAC-7.07/s1",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "-1/6",
-            "mistakeId": "FRAC-7.07/m2",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "5/6",
-            "mistakeId": "FRAC-7.07/m3",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.07/f3-01.2",
-        "prompt": "Imagine a rope is cut into equal pieces, and each piece is 1/6 of a metre long.\nb Now check: what is 1/6 times its reciprocal? Type the product.",
-        "group": "FRAC-7.07/f3-01",
-        "part": 2,
-        "parts": 2,
-        "stem": "Imagine a rope is cut into equal pieces, and each piece is 1/6 of a metre long.",
-        "earlier": [
-          {
-            "prompt": "a Write the reciprocal of 1/6 as a mixed number.",
-            "answer": "6"
-          }
-        ],
-        "context": "rope-1-6",
-        "answer": "1",
-        "accepted": [
-          "1",
-          "1.0",
-          "+1",
-          "1.00"
-        ],
-        "form": null,
-        "whys": {
-          "FRAC-7.07/s1": "The reciprocal of 1/6 is 6: you swapped the top and the bottom.",
-          "FRAC-7.07/s2": "Both numbers are fractions here, so nothing had to be written over 1.",
-          "FRAC-7.07/s3": "You multiplied 1/6 by its reciprocal 6 and got 1.",
-          "FRAC-7.07/s4": "The product is exactly the whole number 1, which is the test for a reciprocal."
-        },
-        "templateId": "FRAC-7.07/t-exam-rope-word",
-        "numbers": [
-          "1",
-          "6",
-          "6",
-          "1",
-          "6"
-        ],
-        "distractors": [
-          {
-            "value": "1/36",
-            "mistakeId": "FRAC-7.07/m1",
-            "failingStep": "FRAC-7.07/s1",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "-1/36",
-            "mistakeId": "FRAC-7.07/m2",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "5/36",
-            "mistakeId": "FRAC-7.07/m3",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.07/f4-01.1",
-        "prompt": "Imagine a rope is cut into equal pieces, and each piece is 1/4 of a metre long.\na Write the reciprocal of 1/4 as a mixed number.",
-        "group": "FRAC-7.07/f4-01",
-        "part": 1,
-        "parts": 2,
-        "stem": "Imagine a rope is cut into equal pieces, and each piece is 1/4 of a metre long.",
-        "context": "rope-1-4",
+        "context": "milk-2-5-4",
         "answer": "4",
         "accepted": [
           "4",
@@ -5347,17 +5133,20 @@
           "+4",
           "4.00"
         ],
-        "form": "mixed",
+        "form": null,
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 1 and the bottom 4 to get 4.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
           "FRAC-7.07/s3": "You checked by multiplying: 1/4 × 4 = 1.",
           "FRAC-7.07/s4": "The reciprocal of 1/4 is the whole number 4, so no fraction is left."
         },
-        "templateId": "FRAC-7.07/t-exam-rope-word",
+        "templateId": "FRAC-7.07/t-exam-jug-word",
         "numbers": [
+          "2",
+          "5",
+          "2",
           "1",
-          "4",
+          "2",
           "1",
           "4"
         ],
@@ -5389,703 +5178,9 @@
         ]
       },
       {
-        "id": "FRAC-7.07/f4-01.2",
-        "prompt": "Imagine a rope is cut into equal pieces, and each piece is 1/4 of a metre long.\nb Now check: what is 1/4 times its reciprocal? Type the product.",
-        "group": "FRAC-7.07/f4-01",
-        "part": 2,
-        "parts": 2,
-        "stem": "Imagine a rope is cut into equal pieces, and each piece is 1/4 of a metre long.",
-        "earlier": [
-          {
-            "prompt": "a Write the reciprocal of 1/4 as a mixed number.",
-            "answer": "4"
-          }
-        ],
-        "context": "rope-1-4",
-        "answer": "1",
-        "accepted": [
-          "1",
-          "1.0",
-          "+1",
-          "1.00"
-        ],
-        "form": null,
-        "whys": {
-          "FRAC-7.07/s1": "The reciprocal of 1/4 is 4: you swapped the top and the bottom.",
-          "FRAC-7.07/s2": "Both numbers are fractions here, so nothing had to be written over 1.",
-          "FRAC-7.07/s3": "You multiplied 1/4 by its reciprocal 4 and got 1.",
-          "FRAC-7.07/s4": "The product is exactly the whole number 1, which is the test for a reciprocal."
-        },
-        "templateId": "FRAC-7.07/t-exam-rope-word",
-        "numbers": [
-          "1",
-          "4",
-          "4",
-          "1",
-          "4"
-        ],
-        "distractors": [
-          {
-            "value": "1/16",
-            "mistakeId": "FRAC-7.07/m1",
-            "failingStep": "FRAC-7.07/s1",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "-1/16",
-            "mistakeId": "FRAC-7.07/m2",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "3/16",
-            "mistakeId": "FRAC-7.07/m3",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.07/f5-01.1",
-        "prompt": "Imagine a dairy sells milk in small jugs that hold 3/5 of a litre.\na How many jugs fill exactly 1 litre? Type the answer.",
-        "group": "FRAC-7.07/f5-01",
-        "part": 1,
-        "parts": 2,
-        "stem": "Imagine a dairy sells milk in small jugs that hold 3/5 of a litre.",
-        "context": "milk-3-5-6",
-        "answer": "1 2/3",
-        "accepted": [
-          "5/3",
-          "1 2/3"
-        ],
-        "form": null,
-        "unit": {
-          "want": "jugs",
-          "choices": [
-            "jugs",
-            "KSh",
-            "kg",
-            "litres"
-          ]
-        },
-        "whys": {
-          "FRAC-7.07/s1": "You swapped the top 3 and the bottom 5 to get 5/3.",
-          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 3/5 × 5/3 = 1.",
-          "FRAC-7.07/s4": "You wrote the reciprocal as 5/3, which is 1 2/3 as a mixed number."
-        },
-        "templateId": "FRAC-7.07/t-exam-jug-word",
-        "numbers": [
-          "3",
-          "5",
-          "1"
-        ],
-        "distractors": [
-          {
-            "value": "3/5",
-            "mistakeId": "FRAC-7.07/m1",
-            "failingStep": "FRAC-7.07/s1",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "-3/5",
-            "mistakeId": "FRAC-7.07/m2",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "2/5",
-            "mistakeId": "FRAC-7.07/m3",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.07/f5-01.2",
-        "prompt": "Imagine a dairy sells milk in small jugs that hold 3/5 of a litre.\nb The reciprocal of a whole number of litres is 1/6. What is the whole number?",
-        "group": "FRAC-7.07/f5-01",
-        "part": 2,
-        "parts": 2,
-        "stem": "Imagine a dairy sells milk in small jugs that hold 3/5 of a litre.",
-        "earlier": [
-          {
-            "prompt": "a How many jugs fill exactly 1 litre?",
-            "answer": "1 2/3"
-          }
-        ],
-        "context": "milk-3-5-6",
-        "answer": "6",
-        "accepted": [
-          "6",
-          "6.0",
-          "+6",
-          "6.00"
-        ],
-        "form": null,
-        "unit": {
-          "want": "litres",
-          "choices": [
-            "ml",
-            "KSh",
-            "kg",
-            "litres"
-          ]
-        },
-        "whys": {
-          "FRAC-7.07/s1": "You swapped the top 1 and the bottom 6 to get 6.",
-          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 1/6 × 6 = 1.",
-          "FRAC-7.07/s4": "The reciprocal of 1/6 is the whole number 6, so no fraction is left."
-        },
-        "templateId": "FRAC-7.07/t-exam-jug-word",
-        "numbers": [
-          "3",
-          "5",
-          "1",
-          "2",
-          "3",
-          "1",
-          "6"
-        ],
-        "distractors": [
-          {
-            "value": "1/6",
-            "mistakeId": "FRAC-7.07/m1",
-            "failingStep": "FRAC-7.07/s1",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "-1/6",
-            "mistakeId": "FRAC-7.07/m2",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "5/6",
-            "mistakeId": "FRAC-7.07/m3",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.07/f6-01.1",
-        "prompt": "Imagine a tailor uses 1/7 of a roll of cloth for one uniform.\na First check the idea: what is 1/7 times its reciprocal? Type the product.",
-        "group": "FRAC-7.07/f6-01",
-        "part": 1,
-        "parts": 2,
-        "stem": "Imagine a tailor uses 1/7 of a roll of cloth for one uniform.",
-        "context": "cloth-1-7",
-        "answer": "1",
-        "accepted": [
-          "1",
-          "1.0",
-          "+1",
-          "1.00"
-        ],
-        "form": null,
-        "whys": {
-          "FRAC-7.07/s1": "The reciprocal of 1/7 is 7: you swapped the top and the bottom.",
-          "FRAC-7.07/s2": "Both numbers are fractions here, so nothing had to be written over 1.",
-          "FRAC-7.07/s3": "You multiplied 1/7 by its reciprocal 7 and got 1.",
-          "FRAC-7.07/s4": "The product is exactly the whole number 1, which is the test for a reciprocal."
-        },
-        "templateId": "FRAC-7.07/t-exam-cloth-word",
-        "numbers": [
-          "1",
-          "7",
-          "1",
-          "7"
-        ],
-        "distractors": [
-          {
-            "value": "1/49",
-            "mistakeId": "FRAC-7.07/m1",
-            "failingStep": "FRAC-7.07/s1",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "-1/49",
-            "mistakeId": "FRAC-7.07/m2",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "6/49",
-            "mistakeId": "FRAC-7.07/m3",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.07/f6-01.2",
-        "prompt": "Imagine a tailor uses 1/7 of a roll of cloth for one uniform.\nb What is the reciprocal of 1/7? Type the answer as a fraction.",
-        "group": "FRAC-7.07/f6-01",
-        "part": 2,
-        "parts": 2,
-        "stem": "Imagine a tailor uses 1/7 of a roll of cloth for one uniform.",
-        "earlier": [
-          {
-            "prompt": "a First check the idea: what is 1/7 times its reciprocal?",
-            "answer": "1"
-          }
-        ],
-        "context": "cloth-1-7",
-        "answer": "7",
-        "accepted": [
-          "7",
-          "7.0",
-          "+7",
-          "7.00"
-        ],
-        "form": null,
-        "whys": {
-          "FRAC-7.07/s1": "You swapped the top 1 and the bottom 7 to get 7.",
-          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 1/7 × 7 = 1.",
-          "FRAC-7.07/s4": "The reciprocal of 1/7 is the whole number 7, so no fraction is left."
-        },
-        "templateId": "FRAC-7.07/t-exam-cloth-word",
-        "numbers": [
-          "1",
-          "7",
-          "1",
-          "1",
-          "7"
-        ],
-        "distractors": [
-          {
-            "value": "1/7",
-            "mistakeId": "FRAC-7.07/m1",
-            "failingStep": "FRAC-7.07/s1",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "-1/7",
-            "mistakeId": "FRAC-7.07/m2",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "6/7",
-            "mistakeId": "FRAC-7.07/m3",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.07/f8-01.1",
-        "prompt": "Imagine a rope is cut into equal pieces, and each piece is 5/6 of a metre long.\na Write the reciprocal of 5/6 as a mixed number.",
-        "group": "FRAC-7.07/f8-01",
-        "part": 1,
-        "parts": 2,
-        "stem": "Imagine a rope is cut into equal pieces, and each piece is 5/6 of a metre long.",
-        "context": "rope-5-6",
-        "answer": "1 1/5",
-        "accepted": [
-          "6/5",
-          "1 1/5",
-          "1.2",
-          "1.20"
-        ],
-        "form": "mixed",
-        "whys": {
-          "FRAC-7.07/s1": "You swapped the top 5 and the bottom 6 to get 6/5.",
-          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 5/6 × 6/5 = 1.",
-          "FRAC-7.07/s4": "You wrote the reciprocal as 6/5, which is 1 1/5 as a mixed number."
-        },
-        "templateId": "FRAC-7.07/t-exam-rope-word",
-        "numbers": [
-          "5",
-          "6",
-          "5",
-          "6"
-        ],
-        "distractors": [
-          {
-            "value": "5/6",
-            "mistakeId": "FRAC-7.07/m1",
-            "failingStep": "FRAC-7.07/s1",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "-5/6",
-            "mistakeId": "FRAC-7.07/m2",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "1/6",
-            "mistakeId": "FRAC-7.07/m3",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.07/f8-01.2",
-        "prompt": "Imagine a rope is cut into equal pieces, and each piece is 5/6 of a metre long.\nb Now check: what is 5/6 times its reciprocal? Type the product.",
-        "group": "FRAC-7.07/f8-01",
-        "part": 2,
-        "parts": 2,
-        "stem": "Imagine a rope is cut into equal pieces, and each piece is 5/6 of a metre long.",
-        "earlier": [
-          {
-            "prompt": "a Write the reciprocal of 5/6 as a mixed number.",
-            "answer": "1 1/5"
-          }
-        ],
-        "context": "rope-5-6",
-        "answer": "1",
-        "accepted": [
-          "1",
-          "1.0",
-          "+1",
-          "1.00"
-        ],
-        "form": null,
-        "whys": {
-          "FRAC-7.07/s1": "The reciprocal of 5/6 is 6/5: you swapped the top and the bottom.",
-          "FRAC-7.07/s2": "Both numbers are fractions here, so nothing had to be written over 1.",
-          "FRAC-7.07/s3": "You multiplied 5/6 by its reciprocal 6/5 and got 1.",
-          "FRAC-7.07/s4": "The product is exactly the whole number 1, which is the test for a reciprocal."
-        },
-        "templateId": "FRAC-7.07/t-exam-rope-word",
-        "numbers": [
-          "5",
-          "6",
-          "1",
-          "1",
-          "5",
-          "5",
-          "6"
-        ],
-        "distractors": [
-          {
-            "value": "25/36",
-            "mistakeId": "FRAC-7.07/m1",
-            "failingStep": "FRAC-7.07/s1",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "-25/36",
-            "mistakeId": "FRAC-7.07/m2",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "5/36",
-            "mistakeId": "FRAC-7.07/m3",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.07/f9-01.1",
-        "prompt": "Imagine a tailor uses 2/5 of a roll of cloth for one uniform.\na First check the idea: what is 2/5 times its reciprocal? Type the product.",
-        "group": "FRAC-7.07/f9-01",
-        "part": 1,
-        "parts": 2,
-        "stem": "Imagine a tailor uses 2/5 of a roll of cloth for one uniform.",
-        "context": "cloth-2-5",
-        "answer": "1",
-        "accepted": [
-          "1",
-          "1.0",
-          "+1",
-          "1.00"
-        ],
-        "form": null,
-        "whys": {
-          "FRAC-7.07/s1": "The reciprocal of 2/5 is 5/2: you swapped the top and the bottom.",
-          "FRAC-7.07/s2": "Both numbers are fractions here, so nothing had to be written over 1.",
-          "FRAC-7.07/s3": "You multiplied 2/5 by its reciprocal 5/2 and got 1.",
-          "FRAC-7.07/s4": "The product is exactly the whole number 1, which is the test for a reciprocal."
-        },
-        "templateId": "FRAC-7.07/t-exam-cloth-word",
-        "numbers": [
-          "2",
-          "5",
-          "2",
-          "5"
-        ],
-        "distractors": [
-          {
-            "value": "4/25",
-            "mistakeId": "FRAC-7.07/m1",
-            "failingStep": "FRAC-7.07/s1",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "-4/25",
-            "mistakeId": "FRAC-7.07/m2",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "6/25",
-            "mistakeId": "FRAC-7.07/m3",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.07/f9-01.2",
-        "prompt": "Imagine a tailor uses 2/5 of a roll of cloth for one uniform.\nb What is the reciprocal of 2/5? Type the answer as a fraction.",
-        "group": "FRAC-7.07/f9-01",
-        "part": 2,
-        "parts": 2,
-        "stem": "Imagine a tailor uses 2/5 of a roll of cloth for one uniform.",
-        "earlier": [
-          {
-            "prompt": "a First check the idea: what is 2/5 times its reciprocal?",
-            "answer": "1"
-          }
-        ],
-        "context": "cloth-2-5",
-        "answer": "2 1/2",
-        "accepted": [
-          "5/2",
-          "2 1/2",
-          "2.5",
-          "2.50"
-        ],
-        "form": null,
-        "whys": {
-          "FRAC-7.07/s1": "You swapped the top 2 and the bottom 5 to get 5/2.",
-          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 2/5 × 5/2 = 1.",
-          "FRAC-7.07/s4": "You wrote the reciprocal as 5/2, which is 2 1/2 as a mixed number."
-        },
-        "templateId": "FRAC-7.07/t-exam-cloth-word",
-        "numbers": [
-          "2",
-          "5",
-          "1",
-          "2",
-          "5"
-        ],
-        "distractors": [
-          {
-            "value": "2/5",
-            "mistakeId": "FRAC-7.07/m1",
-            "failingStep": "FRAC-7.07/s1",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "-2/5",
-            "mistakeId": "FRAC-7.07/m2",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "3/5",
-            "mistakeId": "FRAC-7.07/m3",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.07/f10-01.1",
-        "prompt": "Imagine a dairy sells milk in small jugs that hold 1/3 of a litre.\na How many jugs fill exactly 1 litre? Type the answer.",
-        "group": "FRAC-7.07/f10-01",
-        "part": 1,
-        "parts": 2,
-        "stem": "Imagine a dairy sells milk in small jugs that hold 1/3 of a litre.",
-        "context": "milk-1-3-5",
-        "answer": "3",
-        "accepted": [
-          "3",
-          "3.0",
-          "+3",
-          "3.00"
-        ],
-        "form": null,
-        "unit": {
-          "want": "jugs",
-          "choices": [
-            "jugs",
-            "KSh",
-            "kg",
-            "litres"
-          ]
-        },
-        "whys": {
-          "FRAC-7.07/s1": "You swapped the top 1 and the bottom 3 to get 3.",
-          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 1/3 × 3 = 1.",
-          "FRAC-7.07/s4": "The reciprocal of 1/3 is the whole number 3, so no fraction is left."
-        },
-        "templateId": "FRAC-7.07/t-exam-jug-word",
-        "numbers": [
-          "1",
-          "3",
-          "1"
-        ],
-        "distractors": [
-          {
-            "value": "1/3",
-            "mistakeId": "FRAC-7.07/m1",
-            "failingStep": "FRAC-7.07/s1",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "-1/3",
-            "mistakeId": "FRAC-7.07/m2",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "2/3",
-            "mistakeId": "FRAC-7.07/m3",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.07/f10-01.2",
-        "prompt": "Imagine a dairy sells milk in small jugs that hold 1/3 of a litre.\nb The reciprocal of a whole number of litres is 1/5. What is the whole number?",
-        "group": "FRAC-7.07/f10-01",
-        "part": 2,
-        "parts": 2,
-        "stem": "Imagine a dairy sells milk in small jugs that hold 1/3 of a litre.",
-        "earlier": [
-          {
-            "prompt": "a How many jugs fill exactly 1 litre?",
-            "answer": "3"
-          }
-        ],
-        "context": "milk-1-3-5",
-        "answer": "5",
-        "accepted": [
-          "5",
-          "5.0",
-          "+5",
-          "5.00"
-        ],
-        "form": null,
-        "unit": {
-          "want": "litres",
-          "choices": [
-            "ml",
-            "KSh",
-            "kg",
-            "litres"
-          ]
-        },
-        "whys": {
-          "FRAC-7.07/s1": "You swapped the top 1 and the bottom 5 to get 5.",
-          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 1/5 × 5 = 1.",
-          "FRAC-7.07/s4": "The reciprocal of 1/5 is the whole number 5, so no fraction is left."
-        },
-        "templateId": "FRAC-7.07/t-exam-jug-word",
-        "numbers": [
-          "1",
-          "3",
-          "3",
-          "1",
-          "5"
-        ],
-        "distractors": [
-          {
-            "value": "1/5",
-            "mistakeId": "FRAC-7.07/m1",
-            "failingStep": "FRAC-7.07/s1",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "-1/5",
-            "mistakeId": "FRAC-7.07/m2",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "4/5",
-            "mistakeId": "FRAC-7.07/m3",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.07/f11-01.1",
+        "id": "FRAC-7.07/f3-01.1",
         "prompt": "Imagine a rope is cut into equal pieces, and each piece is 3/4 of a metre long.\na Write the reciprocal of 3/4 as a mixed number.",
-        "group": "FRAC-7.07/f11-01",
+        "group": "FRAC-7.07/f3-01",
         "part": 1,
         "parts": 2,
         "stem": "Imagine a rope is cut into equal pieces, and each piece is 3/4 of a metre long.",
@@ -6137,9 +5232,9 @@
         ]
       },
       {
-        "id": "FRAC-7.07/f11-01.2",
+        "id": "FRAC-7.07/f3-01.2",
         "prompt": "Imagine a rope is cut into equal pieces, and each piece is 3/4 of a metre long.\nb Now check: what is 3/4 times its reciprocal? Type the product.",
-        "group": "FRAC-7.07/f11-01",
+        "group": "FRAC-7.07/f3-01",
         "part": 2,
         "parts": 2,
         "stem": "Imagine a rope is cut into equal pieces, and each piece is 3/4 of a metre long.",
@@ -6202,132 +5297,13 @@
         ]
       },
       {
-        "id": "FRAC-7.07/f13-01.1",
-        "prompt": "Imagine a rope is cut into equal pieces, and each piece is 1/5 of a metre long.\na Write the reciprocal of 1/5 as a mixed number.",
-        "group": "FRAC-7.07/f13-01",
+        "id": "FRAC-7.07/f4-01.1",
+        "prompt": "Imagine a rope is cut into equal pieces, and each piece is 5/6 of a metre long.\na Write the reciprocal of 5/6 as a mixed number.",
+        "group": "FRAC-7.07/f4-01",
         "part": 1,
         "parts": 2,
-        "stem": "Imagine a rope is cut into equal pieces, and each piece is 1/5 of a metre long.",
-        "context": "rope-1-5",
-        "answer": "5",
-        "accepted": [
-          "5",
-          "5.0",
-          "+5",
-          "5.00"
-        ],
-        "form": "mixed",
-        "whys": {
-          "FRAC-7.07/s1": "You swapped the top 1 and the bottom 5 to get 5.",
-          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 1/5 × 5 = 1.",
-          "FRAC-7.07/s4": "The reciprocal of 1/5 is the whole number 5, so no fraction is left."
-        },
-        "templateId": "FRAC-7.07/t-exam-rope-word",
-        "numbers": [
-          "1",
-          "5",
-          "1",
-          "5"
-        ],
-        "distractors": [
-          {
-            "value": "1/5",
-            "mistakeId": "FRAC-7.07/m1",
-            "failingStep": "FRAC-7.07/s1",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "-1/5",
-            "mistakeId": "FRAC-7.07/m2",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "4/5",
-            "mistakeId": "FRAC-7.07/m3",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.07/f13-01.2",
-        "prompt": "Imagine a rope is cut into equal pieces, and each piece is 1/5 of a metre long.\nb Now check: what is 1/5 times its reciprocal? Type the product.",
-        "group": "FRAC-7.07/f13-01",
-        "part": 2,
-        "parts": 2,
-        "stem": "Imagine a rope is cut into equal pieces, and each piece is 1/5 of a metre long.",
-        "earlier": [
-          {
-            "prompt": "a Write the reciprocal of 1/5 as a mixed number.",
-            "answer": "5"
-          }
-        ],
-        "context": "rope-1-5",
-        "answer": "1",
-        "accepted": [
-          "1",
-          "1.0",
-          "+1",
-          "1.00"
-        ],
-        "form": null,
-        "whys": {
-          "FRAC-7.07/s1": "The reciprocal of 1/5 is 5: you swapped the top and the bottom.",
-          "FRAC-7.07/s2": "Both numbers are fractions here, so nothing had to be written over 1.",
-          "FRAC-7.07/s3": "You multiplied 1/5 by its reciprocal 5 and got 1.",
-          "FRAC-7.07/s4": "The product is exactly the whole number 1, which is the test for a reciprocal."
-        },
-        "templateId": "FRAC-7.07/t-exam-rope-word",
-        "numbers": [
-          "1",
-          "5",
-          "5",
-          "1",
-          "5"
-        ],
-        "distractors": [
-          {
-            "value": "1/25",
-            "mistakeId": "FRAC-7.07/m1",
-            "failingStep": "FRAC-7.07/s1",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "-1/25",
-            "mistakeId": "FRAC-7.07/m2",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "4/25",
-            "mistakeId": "FRAC-7.07/m3",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.07/f14-01.1",
-        "prompt": "Imagine a dairy sells milk in small jugs that hold 5/6 of a litre.\na How many jugs fill exactly 1 litre? Type the answer.",
-        "group": "FRAC-7.07/f14-01",
-        "part": 1,
-        "parts": 2,
-        "stem": "Imagine a dairy sells milk in small jugs that hold 5/6 of a litre.",
-        "context": "milk-5-6-5",
+        "stem": "Imagine a rope is cut into equal pieces, and each piece is 5/6 of a metre long.",
+        "context": "rope-5-6",
         "answer": "1 1/5",
         "accepted": [
           "6/5",
@@ -6335,27 +5311,19 @@
           "1.2",
           "1.20"
         ],
-        "form": null,
-        "unit": {
-          "want": "jugs",
-          "choices": [
-            "jugs",
-            "KSh",
-            "kg",
-            "litres"
-          ]
-        },
+        "form": "mixed",
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 5 and the bottom 6 to get 6/5.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
           "FRAC-7.07/s3": "You checked by multiplying: 5/6 × 6/5 = 1.",
           "FRAC-7.07/s4": "You wrote the reciprocal as 6/5, which is 1 1/5 as a mixed number."
         },
-        "templateId": "FRAC-7.07/t-exam-jug-word",
+        "templateId": "FRAC-7.07/t-exam-rope-word",
         "numbers": [
           "5",
           "6",
-          "1"
+          "5",
+          "6"
         ],
         "distractors": [
           {
@@ -6385,208 +5353,19 @@
         ]
       },
       {
-        "id": "FRAC-7.07/f14-01.2",
-        "prompt": "Imagine a dairy sells milk in small jugs that hold 5/6 of a litre.\nb The reciprocal of a whole number of litres is 1/5. What is the whole number?",
-        "group": "FRAC-7.07/f14-01",
+        "id": "FRAC-7.07/f4-01.2",
+        "prompt": "Imagine a rope is cut into equal pieces, and each piece is 5/6 of a metre long.\nb Now check: what is 5/6 times its reciprocal? Type the product.",
+        "group": "FRAC-7.07/f4-01",
         "part": 2,
         "parts": 2,
-        "stem": "Imagine a dairy sells milk in small jugs that hold 5/6 of a litre.",
+        "stem": "Imagine a rope is cut into equal pieces, and each piece is 5/6 of a metre long.",
         "earlier": [
           {
-            "prompt": "a How many jugs fill exactly 1 litre?",
+            "prompt": "a Write the reciprocal of 5/6 as a mixed number.",
             "answer": "1 1/5"
           }
         ],
-        "context": "milk-5-6-5",
-        "answer": "5",
-        "accepted": [
-          "5",
-          "5.0",
-          "+5",
-          "5.00"
-        ],
-        "form": null,
-        "unit": {
-          "want": "litres",
-          "choices": [
-            "ml",
-            "KSh",
-            "kg",
-            "litres"
-          ]
-        },
-        "whys": {
-          "FRAC-7.07/s1": "You swapped the top 1 and the bottom 5 to get 5.",
-          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 1/5 × 5 = 1.",
-          "FRAC-7.07/s4": "The reciprocal of 1/5 is the whole number 5, so no fraction is left."
-        },
-        "templateId": "FRAC-7.07/t-exam-jug-word",
-        "numbers": [
-          "5",
-          "6",
-          "1",
-          "1",
-          "5",
-          "1",
-          "5"
-        ],
-        "distractors": [
-          {
-            "value": "1/5",
-            "mistakeId": "FRAC-7.07/m1",
-            "failingStep": "FRAC-7.07/s1",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "-1/5",
-            "mistakeId": "FRAC-7.07/m2",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "4/5",
-            "mistakeId": "FRAC-7.07/m3",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.07/f16-01.1",
-        "prompt": "Imagine a small pump fills 2/3 of a water tank in one hour.\na What is the reciprocal of 2/3? Type the answer.",
-        "group": "FRAC-7.07/f16-01",
-        "part": 1,
-        "parts": 2,
-        "stem": "Imagine a small pump fills 2/3 of a water tank in one hour.",
-        "context": "tank-2-3",
-        "answer": "1 1/2",
-        "accepted": [
-          "3/2",
-          "1 1/2",
-          "1.5",
-          "1.50"
-        ],
-        "form": null,
-        "whys": {
-          "FRAC-7.07/s1": "You swapped the top 2 and the bottom 3 to get 3/2.",
-          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 2/3 × 3/2 = 1.",
-          "FRAC-7.07/s4": "You wrote the reciprocal as 3/2, which is 1 1/2 as a mixed number."
-        },
-        "templateId": "FRAC-7.07/t-exam-tank-word",
-        "numbers": [
-          "2",
-          "3",
-          "2",
-          "3"
-        ],
-        "distractors": [
-          {
-            "value": "2/3",
-            "mistakeId": "FRAC-7.07/m1",
-            "failingStep": "FRAC-7.07/s1",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "-2/3",
-            "mistakeId": "FRAC-7.07/m2",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "1/3",
-            "mistakeId": "FRAC-7.07/m3",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.07/f16-01.2",
-        "prompt": "Imagine a small pump fills 2/3 of a water tank in one hour.\nb Check it: what is 2/3 times its reciprocal? Type the product.",
-        "group": "FRAC-7.07/f16-01",
-        "part": 2,
-        "parts": 2,
-        "stem": "Imagine a small pump fills 2/3 of a water tank in one hour.",
-        "earlier": [
-          {
-            "prompt": "a What is the reciprocal of 2/3?",
-            "answer": "1 1/2"
-          }
-        ],
-        "context": "tank-2-3",
-        "answer": "1",
-        "accepted": [
-          "1",
-          "1.0",
-          "+1",
-          "1.00"
-        ],
-        "form": null,
-        "whys": {
-          "FRAC-7.07/s1": "The reciprocal of 2/3 is 3/2: you swapped the top and the bottom.",
-          "FRAC-7.07/s2": "Both numbers are fractions here, so nothing had to be written over 1.",
-          "FRAC-7.07/s3": "You multiplied 2/3 by its reciprocal 3/2 and got 1.",
-          "FRAC-7.07/s4": "The product is exactly the whole number 1, which is the test for a reciprocal."
-        },
-        "templateId": "FRAC-7.07/t-exam-tank-word",
-        "numbers": [
-          "2",
-          "3",
-          "1",
-          "1",
-          "2",
-          "2",
-          "3"
-        ],
-        "distractors": [
-          {
-            "value": "4/9",
-            "mistakeId": "FRAC-7.07/m1",
-            "failingStep": "FRAC-7.07/s1",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "-4/9",
-            "mistakeId": "FRAC-7.07/m2",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "2/9",
-            "mistakeId": "FRAC-7.07/m3",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.07/f17-01.1",
-        "prompt": "Imagine a tailor uses 5/6 of a roll of cloth for one uniform.\na First check the idea: what is 5/6 times its reciprocal? Type the product.",
-        "group": "FRAC-7.07/f17-01",
-        "part": 1,
-        "parts": 2,
-        "stem": "Imagine a tailor uses 5/6 of a roll of cloth for one uniform.",
-        "context": "cloth-5-6",
+        "context": "rope-5-6",
         "answer": "1",
         "accepted": [
           "1",
@@ -6601,10 +5380,13 @@
           "FRAC-7.07/s3": "You multiplied 5/6 by its reciprocal 6/5 and got 1.",
           "FRAC-7.07/s4": "The product is exactly the whole number 1, which is the test for a reciprocal."
         },
-        "templateId": "FRAC-7.07/t-exam-cloth-word",
+        "templateId": "FRAC-7.07/t-exam-rope-word",
         "numbers": [
           "5",
           "6",
+          "1",
+          "1",
+          "5",
           "5",
           "6"
         ],
@@ -6636,339 +5418,13 @@
         ]
       },
       {
-        "id": "FRAC-7.07/f17-01.2",
-        "prompt": "Imagine a tailor uses 5/6 of a roll of cloth for one uniform.\nb What is the reciprocal of 5/6? Type the answer as a fraction.",
-        "group": "FRAC-7.07/f17-01",
-        "part": 2,
-        "parts": 2,
-        "stem": "Imagine a tailor uses 5/6 of a roll of cloth for one uniform.",
-        "earlier": [
-          {
-            "prompt": "a First check the idea: what is 5/6 times its reciprocal?",
-            "answer": "1"
-          }
-        ],
-        "context": "cloth-5-6",
-        "answer": "1 1/5",
-        "accepted": [
-          "6/5",
-          "1 1/5",
-          "1.2",
-          "1.20"
-        ],
-        "form": null,
-        "whys": {
-          "FRAC-7.07/s1": "You swapped the top 5 and the bottom 6 to get 6/5.",
-          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 5/6 × 6/5 = 1.",
-          "FRAC-7.07/s4": "You wrote the reciprocal as 6/5, which is 1 1/5 as a mixed number."
-        },
-        "templateId": "FRAC-7.07/t-exam-cloth-word",
-        "numbers": [
-          "5",
-          "6",
-          "1",
-          "5",
-          "6"
-        ],
-        "distractors": [
-          {
-            "value": "5/6",
-            "mistakeId": "FRAC-7.07/m1",
-            "failingStep": "FRAC-7.07/s1",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "-5/6",
-            "mistakeId": "FRAC-7.07/m2",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "1/6",
-            "mistakeId": "FRAC-7.07/m3",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.07/f18-01.2",
-        "prompt": "Imagine a dairy sells milk in small jugs that hold 2/3 of a litre.\nb The reciprocal of a whole number of litres is 1/6. What is the whole number?",
-        "group": "FRAC-7.07/f18-01",
-        "part": 2,
-        "parts": 2,
-        "stem": "Imagine a dairy sells milk in small jugs that hold 2/3 of a litre.",
-        "earlier": [
-          {
-            "prompt": "a How many jugs fill exactly 1 litre?",
-            "answer": "1 1/2"
-          }
-        ],
-        "context": "milk-2-3-6",
-        "answer": "6",
-        "accepted": [
-          "6",
-          "6.0",
-          "+6",
-          "6.00"
-        ],
-        "form": null,
-        "unit": {
-          "want": "litres",
-          "choices": [
-            "ml",
-            "KSh",
-            "kg",
-            "litres"
-          ]
-        },
-        "whys": {
-          "FRAC-7.07/s1": "You swapped the top 1 and the bottom 6 to get 6.",
-          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 1/6 × 6 = 1.",
-          "FRAC-7.07/s4": "The reciprocal of 1/6 is the whole number 6, so no fraction is left."
-        },
-        "templateId": "FRAC-7.07/t-exam-jug-word",
-        "numbers": [
-          "2",
-          "3",
-          "1",
-          "1",
-          "2",
-          "1",
-          "6"
-        ],
-        "distractors": [
-          {
-            "value": "1/6",
-            "mistakeId": "FRAC-7.07/m1",
-            "failingStep": "FRAC-7.07/s1",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "-1/6",
-            "mistakeId": "FRAC-7.07/m2",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "5/6",
-            "mistakeId": "FRAC-7.07/m3",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.07/f19-01.1",
-        "prompt": "Imagine a tailor uses 4/5 of a roll of cloth for one uniform.\na First check the idea: what is 4/5 times its reciprocal? Type the product.",
-        "group": "FRAC-7.07/f19-01",
+        "id": "FRAC-7.07/f5-01.1",
+        "prompt": "Imagine a small pump fills 1/4 of a water tank in one hour.\na What is the reciprocal of 1/4? Type the answer.",
+        "group": "FRAC-7.07/f5-01",
         "part": 1,
         "parts": 2,
-        "stem": "Imagine a tailor uses 4/5 of a roll of cloth for one uniform.",
-        "context": "cloth-4-5",
-        "answer": "1",
-        "accepted": [
-          "1",
-          "1.0",
-          "+1",
-          "1.00"
-        ],
-        "form": null,
-        "whys": {
-          "FRAC-7.07/s1": "The reciprocal of 4/5 is 5/4: you swapped the top and the bottom.",
-          "FRAC-7.07/s2": "Both numbers are fractions here, so nothing had to be written over 1.",
-          "FRAC-7.07/s3": "You multiplied 4/5 by its reciprocal 5/4 and got 1.",
-          "FRAC-7.07/s4": "The product is exactly the whole number 1, which is the test for a reciprocal."
-        },
-        "templateId": "FRAC-7.07/t-exam-cloth-word",
-        "numbers": [
-          "4",
-          "5",
-          "4",
-          "5"
-        ],
-        "distractors": [
-          {
-            "value": "16/25",
-            "mistakeId": "FRAC-7.07/m1",
-            "failingStep": "FRAC-7.07/s1",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "-16/25",
-            "mistakeId": "FRAC-7.07/m2",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "4/25",
-            "mistakeId": "FRAC-7.07/m3",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.07/f19-01.2",
-        "prompt": "Imagine a tailor uses 4/5 of a roll of cloth for one uniform.\nb What is the reciprocal of 4/5? Type the answer as a fraction.",
-        "group": "FRAC-7.07/f19-01",
-        "part": 2,
-        "parts": 2,
-        "stem": "Imagine a tailor uses 4/5 of a roll of cloth for one uniform.",
-        "earlier": [
-          {
-            "prompt": "a First check the idea: what is 4/5 times its reciprocal?",
-            "answer": "1"
-          }
-        ],
-        "context": "cloth-4-5",
-        "answer": "1 1/4",
-        "accepted": [
-          "5/4",
-          "1 1/4",
-          "1.25",
-          "1.250"
-        ],
-        "form": null,
-        "whys": {
-          "FRAC-7.07/s1": "You swapped the top 4 and the bottom 5 to get 5/4.",
-          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 4/5 × 5/4 = 1.",
-          "FRAC-7.07/s4": "You wrote the reciprocal as 5/4, which is 1 1/4 as a mixed number."
-        },
-        "templateId": "FRAC-7.07/t-exam-cloth-word",
-        "numbers": [
-          "4",
-          "5",
-          "1",
-          "4",
-          "5"
-        ],
-        "distractors": [
-          {
-            "value": "4/5",
-            "mistakeId": "FRAC-7.07/m1",
-            "failingStep": "FRAC-7.07/s1",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "-4/5",
-            "mistakeId": "FRAC-7.07/m2",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "1/5",
-            "mistakeId": "FRAC-7.07/m3",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.07/f21-01.1",
-        "prompt": "Imagine a dairy sells milk in small jugs that hold 4/5 of a litre.\na How many jugs fill exactly 1 litre? Type the answer.",
-        "group": "FRAC-7.07/f21-01",
-        "part": 1,
-        "parts": 2,
-        "stem": "Imagine a dairy sells milk in small jugs that hold 4/5 of a litre.",
-        "context": "milk-4-5-4",
-        "answer": "1 1/4",
-        "accepted": [
-          "5/4",
-          "1 1/4",
-          "1.25",
-          "1.250"
-        ],
-        "form": null,
-        "unit": {
-          "want": "jugs",
-          "choices": [
-            "jugs",
-            "KSh",
-            "kg",
-            "litres"
-          ]
-        },
-        "whys": {
-          "FRAC-7.07/s1": "You swapped the top 4 and the bottom 5 to get 5/4.",
-          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 4/5 × 5/4 = 1.",
-          "FRAC-7.07/s4": "You wrote the reciprocal as 5/4, which is 1 1/4 as a mixed number."
-        },
-        "templateId": "FRAC-7.07/t-exam-jug-word",
-        "numbers": [
-          "4",
-          "5",
-          "1"
-        ],
-        "distractors": [
-          {
-            "value": "4/5",
-            "mistakeId": "FRAC-7.07/m1",
-            "failingStep": "FRAC-7.07/s1",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "-4/5",
-            "mistakeId": "FRAC-7.07/m2",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "1/5",
-            "mistakeId": "FRAC-7.07/m3",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.07/f21-01.2",
-        "prompt": "Imagine a dairy sells milk in small jugs that hold 4/5 of a litre.\nb The reciprocal of a whole number of litres is 1/4. What is the whole number?",
-        "group": "FRAC-7.07/f21-01",
-        "part": 2,
-        "parts": 2,
-        "stem": "Imagine a dairy sells milk in small jugs that hold 4/5 of a litre.",
-        "earlier": [
-          {
-            "prompt": "a How many jugs fill exactly 1 litre?",
-            "answer": "1 1/4"
-          }
-        ],
-        "context": "milk-4-5-4",
+        "stem": "Imagine a small pump fills 1/4 of a water tank in one hour.",
+        "context": "tank-1-4",
         "answer": "4",
         "accepted": [
           "4",
@@ -6977,26 +5433,14 @@
           "4.00"
         ],
         "form": null,
-        "unit": {
-          "want": "litres",
-          "choices": [
-            "ml",
-            "KSh",
-            "kg",
-            "litres"
-          ]
-        },
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 1 and the bottom 4 to get 4.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
           "FRAC-7.07/s3": "You checked by multiplying: 1/4 × 4 = 1.",
           "FRAC-7.07/s4": "The reciprocal of 1/4 is the whole number 4, so no fraction is left."
         },
-        "templateId": "FRAC-7.07/t-exam-jug-word",
+        "templateId": "FRAC-7.07/t-exam-tank-word",
         "numbers": [
-          "4",
-          "5",
-          "1",
           "1",
           "4",
           "1",
@@ -7030,13 +5474,19 @@
         ]
       },
       {
-        "id": "FRAC-7.07/f24-01.1",
-        "prompt": "Imagine a tailor uses 1/5 of a roll of cloth for one uniform.\na First check the idea: what is 1/5 times its reciprocal? Type the product.",
-        "group": "FRAC-7.07/f24-01",
-        "part": 1,
+        "id": "FRAC-7.07/f5-01.2",
+        "prompt": "Imagine a small pump fills 1/4 of a water tank in one hour.\nb Check it: what is 1/4 times its reciprocal? Type the product.",
+        "group": "FRAC-7.07/f5-01",
+        "part": 2,
         "parts": 2,
-        "stem": "Imagine a tailor uses 1/5 of a roll of cloth for one uniform.",
-        "context": "cloth-1-5",
+        "stem": "Imagine a small pump fills 1/4 of a water tank in one hour.",
+        "earlier": [
+          {
+            "prompt": "a What is the reciprocal of 1/4?",
+            "answer": "4"
+          }
+        ],
+        "context": "tank-1-4",
         "answer": "1",
         "accepted": [
           "1",
@@ -7046,282 +5496,12 @@
         ],
         "form": null,
         "whys": {
-          "FRAC-7.07/s1": "The reciprocal of 1/5 is 5: you swapped the top and the bottom.",
+          "FRAC-7.07/s1": "The reciprocal of 1/4 is 4: you swapped the top and the bottom.",
           "FRAC-7.07/s2": "Both numbers are fractions here, so nothing had to be written over 1.",
-          "FRAC-7.07/s3": "You multiplied 1/5 by its reciprocal 5 and got 1.",
+          "FRAC-7.07/s3": "You multiplied 1/4 by its reciprocal 4 and got 1.",
           "FRAC-7.07/s4": "The product is exactly the whole number 1, which is the test for a reciprocal."
         },
-        "templateId": "FRAC-7.07/t-exam-cloth-word",
-        "numbers": [
-          "1",
-          "5",
-          "1",
-          "5"
-        ],
-        "distractors": [
-          {
-            "value": "1/25",
-            "mistakeId": "FRAC-7.07/m1",
-            "failingStep": "FRAC-7.07/s1",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "-1/25",
-            "mistakeId": "FRAC-7.07/m2",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "4/25",
-            "mistakeId": "FRAC-7.07/m3",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.07/f24-01.2",
-        "prompt": "Imagine a tailor uses 1/5 of a roll of cloth for one uniform.\nb What is the reciprocal of 1/5? Type the answer as a fraction.",
-        "group": "FRAC-7.07/f24-01",
-        "part": 2,
-        "parts": 2,
-        "stem": "Imagine a tailor uses 1/5 of a roll of cloth for one uniform.",
-        "earlier": [
-          {
-            "prompt": "a First check the idea: what is 1/5 times its reciprocal?",
-            "answer": "1"
-          }
-        ],
-        "context": "cloth-1-5",
-        "answer": "5",
-        "accepted": [
-          "5",
-          "5.0",
-          "+5",
-          "5.00"
-        ],
-        "form": null,
-        "whys": {
-          "FRAC-7.07/s1": "You swapped the top 1 and the bottom 5 to get 5.",
-          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 1/5 × 5 = 1.",
-          "FRAC-7.07/s4": "The reciprocal of 1/5 is the whole number 5, so no fraction is left."
-        },
-        "templateId": "FRAC-7.07/t-exam-cloth-word",
-        "numbers": [
-          "1",
-          "5",
-          "1",
-          "1",
-          "5"
-        ],
-        "distractors": [
-          {
-            "value": "1/5",
-            "mistakeId": "FRAC-7.07/m1",
-            "failingStep": "FRAC-7.07/s1",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "-1/5",
-            "mistakeId": "FRAC-7.07/m2",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "4/5",
-            "mistakeId": "FRAC-7.07/m3",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.07/f25-01.1",
-        "prompt": "Imagine a dairy sells milk in small jugs that hold 1/4 of a litre.\na How many jugs fill exactly 1 litre? Type the answer.",
-        "group": "FRAC-7.07/f25-01",
-        "part": 1,
-        "parts": 2,
-        "stem": "Imagine a dairy sells milk in small jugs that hold 1/4 of a litre.",
-        "context": "milk-1-4-2",
-        "answer": "4",
-        "accepted": [
-          "4",
-          "4.0",
-          "+4",
-          "4.00"
-        ],
-        "form": null,
-        "unit": {
-          "want": "jugs",
-          "choices": [
-            "jugs",
-            "KSh",
-            "kg",
-            "litres"
-          ]
-        },
-        "whys": {
-          "FRAC-7.07/s1": "You swapped the top 1 and the bottom 4 to get 4.",
-          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 1/4 × 4 = 1.",
-          "FRAC-7.07/s4": "The reciprocal of 1/4 is the whole number 4, so no fraction is left."
-        },
-        "templateId": "FRAC-7.07/t-exam-jug-word",
-        "numbers": [
-          "1",
-          "4",
-          "1"
-        ],
-        "distractors": [
-          {
-            "value": "1/4",
-            "mistakeId": "FRAC-7.07/m1",
-            "failingStep": "FRAC-7.07/s1",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "-1/4",
-            "mistakeId": "FRAC-7.07/m2",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "3/4",
-            "mistakeId": "FRAC-7.07/m3",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.07/f25-01.2",
-        "prompt": "Imagine a dairy sells milk in small jugs that hold 1/4 of a litre.\nb The reciprocal of a whole number of litres is 1/2. What is the whole number?",
-        "group": "FRAC-7.07/f25-01",
-        "part": 2,
-        "parts": 2,
-        "stem": "Imagine a dairy sells milk in small jugs that hold 1/4 of a litre.",
-        "earlier": [
-          {
-            "prompt": "a How many jugs fill exactly 1 litre?",
-            "answer": "4"
-          }
-        ],
-        "context": "milk-1-4-2",
-        "answer": "2",
-        "accepted": [
-          "2",
-          "2.0",
-          "+2",
-          "2.00"
-        ],
-        "form": null,
-        "unit": {
-          "want": "litres",
-          "choices": [
-            "ml",
-            "KSh",
-            "kg",
-            "litres"
-          ]
-        },
-        "whys": {
-          "FRAC-7.07/s1": "You swapped the top 1 and the bottom 2 to get 2.",
-          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 1/2 × 2 = 1.",
-          "FRAC-7.07/s4": "The reciprocal of 1/2 is the whole number 2, so no fraction is left."
-        },
-        "templateId": "FRAC-7.07/t-exam-jug-word",
-        "numbers": [
-          "1",
-          "4",
-          "4",
-          "1",
-          "2"
-        ],
-        "distractors": [
-          {
-            "value": "1/2",
-            "mistakeId": "FRAC-7.07/m1",
-            "failingStep": "FRAC-7.07/s1",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "-1/2",
-            "mistakeId": "FRAC-7.07/m2",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "1",
-            "mistakeId": "FRAC-7.07/m4",
-            "failingStep": "FRAC-7.07/s1",
-            "reveals": [
-              "FRAC-7.05"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.07/f26-01.2",
-        "prompt": "Imagine a dairy sells milk in small jugs that hold 1/4 of a litre.\nb The reciprocal of a whole number of litres is 1/4. What is the whole number?",
-        "group": "FRAC-7.07/f26-01",
-        "part": 2,
-        "parts": 2,
-        "stem": "Imagine a dairy sells milk in small jugs that hold 1/4 of a litre.",
-        "earlier": [
-          {
-            "prompt": "a How many jugs fill exactly 1 litre?",
-            "answer": "4"
-          }
-        ],
-        "context": "milk-1-4-4",
-        "answer": "4",
-        "accepted": [
-          "4",
-          "4.0",
-          "+4",
-          "4.00"
-        ],
-        "form": null,
-        "unit": {
-          "want": "litres",
-          "choices": [
-            "ml",
-            "KSh",
-            "kg",
-            "litres"
-          ]
-        },
-        "whys": {
-          "FRAC-7.07/s1": "You swapped the top 1 and the bottom 4 to get 4.",
-          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 1/4 × 4 = 1.",
-          "FRAC-7.07/s4": "The reciprocal of 1/4 is the whole number 4, so no fraction is left."
-        },
-        "templateId": "FRAC-7.07/t-exam-jug-word",
+        "templateId": "FRAC-7.07/t-exam-tank-word",
         "numbers": [
           "1",
           "4",
@@ -7331,7 +5511,7 @@
         ],
         "distractors": [
           {
-            "value": "1/4",
+            "value": "1/16",
             "mistakeId": "FRAC-7.07/m1",
             "failingStep": "FRAC-7.07/s1",
             "reveals": [
@@ -7339,7 +5519,7 @@
             ]
           },
           {
-            "value": "-1/4",
+            "value": "-1/16",
             "mistakeId": "FRAC-7.07/m2",
             "failingStep": "FRAC-7.07/s3",
             "reveals": [
@@ -7347,7 +5527,7 @@
             ]
           },
           {
-            "value": "3/4",
+            "value": "3/16",
             "mistakeId": "FRAC-7.07/m3",
             "failingStep": "FRAC-7.07/s3",
             "reveals": [
@@ -7357,9 +5537,433 @@
         ]
       },
       {
-        "id": "FRAC-7.07/f27-01.1",
+        "id": "FRAC-7.07/f6-01.1",
+        "prompt": "Imagine a rope is cut into equal pieces, and each piece is 5/7 of a metre long.\na Write the reciprocal of 5/7 as a mixed number.",
+        "group": "FRAC-7.07/f6-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rope is cut into equal pieces, and each piece is 5/7 of a metre long.",
+        "context": "rope-5-7",
+        "answer": "1 2/5",
+        "accepted": [
+          "7/5",
+          "1 2/5",
+          "1.4",
+          "1.40"
+        ],
+        "form": "mixed",
+        "whys": {
+          "FRAC-7.07/s1": "You swapped the top 5 and the bottom 7 to get 7/5.",
+          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
+          "FRAC-7.07/s3": "You checked by multiplying: 5/7 × 7/5 = 1.",
+          "FRAC-7.07/s4": "You wrote the reciprocal as 7/5, which is 1 2/5 as a mixed number."
+        },
+        "templateId": "FRAC-7.07/t-exam-rope-word",
+        "numbers": [
+          "5",
+          "7",
+          "5",
+          "7"
+        ],
+        "distractors": [
+          {
+            "value": "5/7",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-5/7",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "2/7",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.07/f6-01.2",
+        "prompt": "Imagine a rope is cut into equal pieces, and each piece is 5/7 of a metre long.\nb Now check: what is 5/7 times its reciprocal? Type the product.",
+        "group": "FRAC-7.07/f6-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rope is cut into equal pieces, and each piece is 5/7 of a metre long.",
+        "earlier": [
+          {
+            "prompt": "a Write the reciprocal of 5/7 as a mixed number.",
+            "answer": "1 2/5"
+          }
+        ],
+        "context": "rope-5-7",
+        "answer": "1",
+        "accepted": [
+          "1",
+          "1.0",
+          "+1",
+          "1.00"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.07/s1": "The reciprocal of 5/7 is 7/5: you swapped the top and the bottom.",
+          "FRAC-7.07/s2": "Both numbers are fractions here, so nothing had to be written over 1.",
+          "FRAC-7.07/s3": "You multiplied 5/7 by its reciprocal 7/5 and got 1.",
+          "FRAC-7.07/s4": "The product is exactly the whole number 1, which is the test for a reciprocal."
+        },
+        "templateId": "FRAC-7.07/t-exam-rope-word",
+        "numbers": [
+          "5",
+          "7",
+          "1",
+          "2",
+          "5",
+          "5",
+          "7"
+        ],
+        "distractors": [
+          {
+            "value": "25/49",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-25/49",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "10/49",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.07/f7-01.1",
+        "prompt": "Imagine a tailor uses 5/8 of a roll of cloth for one uniform.\na First check the idea: what is 5/8 times its reciprocal? Type the product.",
+        "group": "FRAC-7.07/f7-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a tailor uses 5/8 of a roll of cloth for one uniform.",
+        "context": "cloth-5-8",
+        "answer": "1",
+        "accepted": [
+          "1",
+          "1.0",
+          "+1",
+          "1.00"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.07/s1": "The reciprocal of 5/8 is 8/5: you swapped the top and the bottom.",
+          "FRAC-7.07/s2": "Both numbers are fractions here, so nothing had to be written over 1.",
+          "FRAC-7.07/s3": "You multiplied 5/8 by its reciprocal 8/5 and got 1.",
+          "FRAC-7.07/s4": "The product is exactly the whole number 1, which is the test for a reciprocal."
+        },
+        "templateId": "FRAC-7.07/t-exam-cloth-word",
+        "numbers": [
+          "5",
+          "8",
+          "5",
+          "8"
+        ],
+        "distractors": [
+          {
+            "value": "25/64",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-25/64",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "15/64",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.07/f7-01.2",
+        "prompt": "Imagine a tailor uses 5/8 of a roll of cloth for one uniform.\nb What is the reciprocal of 5/8? Type the answer as a fraction.",
+        "group": "FRAC-7.07/f7-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a tailor uses 5/8 of a roll of cloth for one uniform.",
+        "earlier": [
+          {
+            "prompt": "a First check the idea: what is 5/8 times its reciprocal?",
+            "answer": "1"
+          }
+        ],
+        "context": "cloth-5-8",
+        "answer": "1 3/5",
+        "accepted": [
+          "8/5",
+          "1 3/5",
+          "1.6",
+          "1.60"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.07/s1": "You swapped the top 5 and the bottom 8 to get 8/5.",
+          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
+          "FRAC-7.07/s3": "You checked by multiplying: 5/8 × 8/5 = 1.",
+          "FRAC-7.07/s4": "You wrote the reciprocal as 8/5, which is 1 3/5 as a mixed number."
+        },
+        "templateId": "FRAC-7.07/t-exam-cloth-word",
+        "numbers": [
+          "5",
+          "8",
+          "1",
+          "5",
+          "8"
+        ],
+        "distractors": [
+          {
+            "value": "5/8",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-5/8",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "3/8",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.07/f8-01.1",
+        "prompt": "Imagine a tailor uses 1/8 of a roll of cloth for one uniform.\na First check the idea: what is 1/8 times its reciprocal? Type the product.",
+        "group": "FRAC-7.07/f8-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a tailor uses 1/8 of a roll of cloth for one uniform.",
+        "context": "cloth-1-8",
+        "answer": "1",
+        "accepted": [
+          "1",
+          "1.0",
+          "+1",
+          "1.00"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.07/s1": "The reciprocal of 1/8 is 8: you swapped the top and the bottom.",
+          "FRAC-7.07/s2": "Both numbers are fractions here, so nothing had to be written over 1.",
+          "FRAC-7.07/s3": "You multiplied 1/8 by its reciprocal 8 and got 1.",
+          "FRAC-7.07/s4": "The product is exactly the whole number 1, which is the test for a reciprocal."
+        },
+        "templateId": "FRAC-7.07/t-exam-cloth-word",
+        "numbers": [
+          "1",
+          "8",
+          "1",
+          "8"
+        ],
+        "distractors": [
+          {
+            "value": "1/64",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-1/64",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "7/64",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.07/f8-01.2",
+        "prompt": "Imagine a tailor uses 1/8 of a roll of cloth for one uniform.\nb What is the reciprocal of 1/8? Type the answer.",
+        "group": "FRAC-7.07/f8-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a tailor uses 1/8 of a roll of cloth for one uniform.",
+        "earlier": [
+          {
+            "prompt": "a First check the idea: what is 1/8 times its reciprocal?",
+            "answer": "1"
+          }
+        ],
+        "context": "cloth-1-8",
+        "answer": "8",
+        "accepted": [
+          "8",
+          "8.0",
+          "+8",
+          "8.00"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.07/s1": "You swapped the top 1 and the bottom 8 to get 8.",
+          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
+          "FRAC-7.07/s3": "You checked by multiplying: 1/8 × 8 = 1.",
+          "FRAC-7.07/s4": "The reciprocal of 1/8 is the whole number 8, so no fraction is left."
+        },
+        "templateId": "FRAC-7.07/t-exam-cloth-word",
+        "numbers": [
+          "1",
+          "8",
+          "1",
+          "1",
+          "8"
+        ],
+        "distractors": [
+          {
+            "value": "1/8",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-1/8",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "7/8",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.07/f9-01.2",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 2/5 of a litre.\nb The reciprocal of a whole number is 1/7. What is the number? Type the answer.",
+        "group": "FRAC-7.07/f9-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a dairy sells milk in small jugs that hold 2/5 of a litre.",
+        "earlier": [
+          {
+            "prompt": "a How many jugfuls make exactly 1 litre?",
+            "answer": "2 1/2"
+          }
+        ],
+        "context": "milk-2-5-7",
+        "answer": "7",
+        "accepted": [
+          "7",
+          "7.0",
+          "+7",
+          "7.00"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.07/s1": "You swapped the top 1 and the bottom 7 to get 7.",
+          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
+          "FRAC-7.07/s3": "You checked by multiplying: 1/7 × 7 = 1.",
+          "FRAC-7.07/s4": "The reciprocal of 1/7 is the whole number 7, so no fraction is left."
+        },
+        "templateId": "FRAC-7.07/t-exam-jug-word",
+        "numbers": [
+          "2",
+          "5",
+          "2",
+          "1",
+          "2",
+          "1",
+          "7"
+        ],
+        "distractors": [
+          {
+            "value": "1/7",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-1/7",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "6/7",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.07/f11-01.1",
         "prompt": "Imagine a rope is cut into equal pieces, and each piece is 4/5 of a metre long.\na Write the reciprocal of 4/5 as a mixed number.",
-        "group": "FRAC-7.07/f27-01",
+        "group": "FRAC-7.07/f11-01",
         "part": 1,
         "parts": 2,
         "stem": "Imagine a rope is cut into equal pieces, and each piece is 4/5 of a metre long.",
@@ -7413,9 +6017,9 @@
         ]
       },
       {
-        "id": "FRAC-7.07/f27-01.2",
+        "id": "FRAC-7.07/f11-01.2",
         "prompt": "Imagine a rope is cut into equal pieces, and each piece is 4/5 of a metre long.\nb Now check: what is 4/5 times its reciprocal? Type the product.",
-        "group": "FRAC-7.07/f27-01",
+        "group": "FRAC-7.07/f11-01",
         "part": 2,
         "parts": 2,
         "stem": "Imagine a rope is cut into equal pieces, and each piece is 4/5 of a metre long.",
@@ -7478,128 +6082,9 @@
         ]
       },
       {
-        "id": "FRAC-7.07/f29-01.1",
-        "prompt": "Imagine a tailor uses 1/8 of a roll of cloth for one uniform.\na First check the idea: what is 1/8 times its reciprocal? Type the product.",
-        "group": "FRAC-7.07/f29-01",
-        "part": 1,
-        "parts": 2,
-        "stem": "Imagine a tailor uses 1/8 of a roll of cloth for one uniform.",
-        "context": "cloth-1-8",
-        "answer": "1",
-        "accepted": [
-          "1",
-          "1.0",
-          "+1",
-          "1.00"
-        ],
-        "form": null,
-        "whys": {
-          "FRAC-7.07/s1": "The reciprocal of 1/8 is 8: you swapped the top and the bottom.",
-          "FRAC-7.07/s2": "Both numbers are fractions here, so nothing had to be written over 1.",
-          "FRAC-7.07/s3": "You multiplied 1/8 by its reciprocal 8 and got 1.",
-          "FRAC-7.07/s4": "The product is exactly the whole number 1, which is the test for a reciprocal."
-        },
-        "templateId": "FRAC-7.07/t-exam-cloth-word",
-        "numbers": [
-          "1",
-          "8",
-          "1",
-          "8"
-        ],
-        "distractors": [
-          {
-            "value": "1/64",
-            "mistakeId": "FRAC-7.07/m1",
-            "failingStep": "FRAC-7.07/s1",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "-1/64",
-            "mistakeId": "FRAC-7.07/m2",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "7/64",
-            "mistakeId": "FRAC-7.07/m3",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.07/f29-01.2",
-        "prompt": "Imagine a tailor uses 1/8 of a roll of cloth for one uniform.\nb What is the reciprocal of 1/8? Type the answer as a fraction.",
-        "group": "FRAC-7.07/f29-01",
-        "part": 2,
-        "parts": 2,
-        "stem": "Imagine a tailor uses 1/8 of a roll of cloth for one uniform.",
-        "earlier": [
-          {
-            "prompt": "a First check the idea: what is 1/8 times its reciprocal?",
-            "answer": "1"
-          }
-        ],
-        "context": "cloth-1-8",
-        "answer": "8",
-        "accepted": [
-          "8",
-          "8.0",
-          "+8",
-          "8.00"
-        ],
-        "form": null,
-        "whys": {
-          "FRAC-7.07/s1": "You swapped the top 1 and the bottom 8 to get 8.",
-          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 1/8 × 8 = 1.",
-          "FRAC-7.07/s4": "The reciprocal of 1/8 is the whole number 8, so no fraction is left."
-        },
-        "templateId": "FRAC-7.07/t-exam-cloth-word",
-        "numbers": [
-          "1",
-          "8",
-          "1",
-          "1",
-          "8"
-        ],
-        "distractors": [
-          {
-            "value": "1/8",
-            "mistakeId": "FRAC-7.07/m1",
-            "failingStep": "FRAC-7.07/s1",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "-1/8",
-            "mistakeId": "FRAC-7.07/m2",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "7/8",
-            "mistakeId": "FRAC-7.07/m3",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.07/f31-01.1",
+        "id": "FRAC-7.07/f12-01.1",
         "prompt": "Imagine a small pump fills 3/4 of a water tank in one hour.\na What is the reciprocal of 3/4? Type the answer.",
-        "group": "FRAC-7.07/f31-01",
+        "group": "FRAC-7.07/f12-01",
         "part": 1,
         "parts": 2,
         "stem": "Imagine a small pump fills 3/4 of a water tank in one hour.",
@@ -7651,9 +6136,9 @@
         ]
       },
       {
-        "id": "FRAC-7.07/f31-01.2",
+        "id": "FRAC-7.07/f12-01.2",
         "prompt": "Imagine a small pump fills 3/4 of a water tank in one hour.\nb Check it: what is 3/4 times its reciprocal? Type the product.",
-        "group": "FRAC-7.07/f31-01",
+        "group": "FRAC-7.07/f12-01",
         "part": 2,
         "parts": 2,
         "stem": "Imagine a small pump fills 3/4 of a water tank in one hour.",
@@ -7716,28 +6201,677 @@
         ]
       },
       {
-        "id": "FRAC-7.07/f32-01.1",
-        "prompt": "Imagine a dairy sells milk in small jugs that hold 3/4 of a litre.\na How many jugs fill exactly 1 litre? Type the answer.",
-        "group": "FRAC-7.07/f32-01",
+        "id": "FRAC-7.07/f13-01.2",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 2/5 of a litre.\nb The reciprocal of a whole number is 1/6. What is the number? Type the answer.",
+        "group": "FRAC-7.07/f13-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a dairy sells milk in small jugs that hold 2/5 of a litre.",
+        "earlier": [
+          {
+            "prompt": "a How many jugfuls make exactly 1 litre?",
+            "answer": "2 1/2"
+          }
+        ],
+        "context": "milk-2-5-6",
+        "answer": "6",
+        "accepted": [
+          "6",
+          "6.0",
+          "+6",
+          "6.00"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.07/s1": "You swapped the top 1 and the bottom 6 to get 6.",
+          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
+          "FRAC-7.07/s3": "You checked by multiplying: 1/6 × 6 = 1.",
+          "FRAC-7.07/s4": "The reciprocal of 1/6 is the whole number 6, so no fraction is left."
+        },
+        "templateId": "FRAC-7.07/t-exam-jug-word",
+        "numbers": [
+          "2",
+          "5",
+          "2",
+          "1",
+          "2",
+          "1",
+          "6"
+        ],
+        "distractors": [
+          {
+            "value": "1/6",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-1/6",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "5/6",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.07/f15-01.1",
+        "prompt": "Imagine a rope is cut into equal pieces, and each piece is 7/8 of a metre long.\na Write the reciprocal of 7/8 as a mixed number.",
+        "group": "FRAC-7.07/f15-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rope is cut into equal pieces, and each piece is 7/8 of a metre long.",
+        "context": "rope-7-8",
+        "answer": "1 1/7",
+        "accepted": [
+          "8/7",
+          "1 1/7"
+        ],
+        "form": "mixed",
+        "whys": {
+          "FRAC-7.07/s1": "You swapped the top 7 and the bottom 8 to get 8/7.",
+          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
+          "FRAC-7.07/s3": "You checked by multiplying: 7/8 × 8/7 = 1.",
+          "FRAC-7.07/s4": "You wrote the reciprocal as 8/7, which is 1 1/7 as a mixed number."
+        },
+        "templateId": "FRAC-7.07/t-exam-rope-word",
+        "numbers": [
+          "7",
+          "8",
+          "7",
+          "8"
+        ],
+        "distractors": [
+          {
+            "value": "7/8",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-7/8",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "1/8",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.07/f15-01.2",
+        "prompt": "Imagine a rope is cut into equal pieces, and each piece is 7/8 of a metre long.\nb Now check: what is 7/8 times its reciprocal? Type the product.",
+        "group": "FRAC-7.07/f15-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rope is cut into equal pieces, and each piece is 7/8 of a metre long.",
+        "earlier": [
+          {
+            "prompt": "a Write the reciprocal of 7/8 as a mixed number.",
+            "answer": "1 1/7"
+          }
+        ],
+        "context": "rope-7-8",
+        "answer": "1",
+        "accepted": [
+          "1",
+          "1.0",
+          "+1",
+          "1.00"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.07/s1": "The reciprocal of 7/8 is 8/7: you swapped the top and the bottom.",
+          "FRAC-7.07/s2": "Both numbers are fractions here, so nothing had to be written over 1.",
+          "FRAC-7.07/s3": "You multiplied 7/8 by its reciprocal 8/7 and got 1.",
+          "FRAC-7.07/s4": "The product is exactly the whole number 1, which is the test for a reciprocal."
+        },
+        "templateId": "FRAC-7.07/t-exam-rope-word",
+        "numbers": [
+          "7",
+          "8",
+          "1",
+          "1",
+          "7",
+          "7",
+          "8"
+        ],
+        "distractors": [
+          {
+            "value": "49/64",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-49/64",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "7/64",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.07/f16-01.1",
+        "prompt": "Imagine a tailor uses 1/6 of a roll of cloth for one uniform.\na First check the idea: what is 1/6 times its reciprocal? Type the product.",
+        "group": "FRAC-7.07/f16-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a tailor uses 1/6 of a roll of cloth for one uniform.",
+        "context": "cloth-1-6",
+        "answer": "1",
+        "accepted": [
+          "1",
+          "1.0",
+          "+1",
+          "1.00"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.07/s1": "The reciprocal of 1/6 is 6: you swapped the top and the bottom.",
+          "FRAC-7.07/s2": "Both numbers are fractions here, so nothing had to be written over 1.",
+          "FRAC-7.07/s3": "You multiplied 1/6 by its reciprocal 6 and got 1.",
+          "FRAC-7.07/s4": "The product is exactly the whole number 1, which is the test for a reciprocal."
+        },
+        "templateId": "FRAC-7.07/t-exam-cloth-word",
+        "numbers": [
+          "1",
+          "6",
+          "1",
+          "6"
+        ],
+        "distractors": [
+          {
+            "value": "1/36",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-1/36",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "5/36",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.07/f16-01.2",
+        "prompt": "Imagine a tailor uses 1/6 of a roll of cloth for one uniform.\nb What is the reciprocal of 1/6? Type the answer.",
+        "group": "FRAC-7.07/f16-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a tailor uses 1/6 of a roll of cloth for one uniform.",
+        "earlier": [
+          {
+            "prompt": "a First check the idea: what is 1/6 times its reciprocal?",
+            "answer": "1"
+          }
+        ],
+        "context": "cloth-1-6",
+        "answer": "6",
+        "accepted": [
+          "6",
+          "6.0",
+          "+6",
+          "6.00"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.07/s1": "You swapped the top 1 and the bottom 6 to get 6.",
+          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
+          "FRAC-7.07/s3": "You checked by multiplying: 1/6 × 6 = 1.",
+          "FRAC-7.07/s4": "The reciprocal of 1/6 is the whole number 6, so no fraction is left."
+        },
+        "templateId": "FRAC-7.07/t-exam-cloth-word",
+        "numbers": [
+          "1",
+          "6",
+          "1",
+          "1",
+          "6"
+        ],
+        "distractors": [
+          {
+            "value": "1/6",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-1/6",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "5/6",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.07/f17-01.1",
+        "prompt": "Imagine a tailor uses 3/8 of a roll of cloth for one uniform.\na First check the idea: what is 3/8 times its reciprocal? Type the product.",
+        "group": "FRAC-7.07/f17-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a tailor uses 3/8 of a roll of cloth for one uniform.",
+        "context": "cloth-3-8",
+        "answer": "1",
+        "accepted": [
+          "1",
+          "1.0",
+          "+1",
+          "1.00"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.07/s1": "The reciprocal of 3/8 is 8/3: you swapped the top and the bottom.",
+          "FRAC-7.07/s2": "Both numbers are fractions here, so nothing had to be written over 1.",
+          "FRAC-7.07/s3": "You multiplied 3/8 by its reciprocal 8/3 and got 1.",
+          "FRAC-7.07/s4": "The product is exactly the whole number 1, which is the test for a reciprocal."
+        },
+        "templateId": "FRAC-7.07/t-exam-cloth-word",
+        "numbers": [
+          "3",
+          "8",
+          "3",
+          "8"
+        ],
+        "distractors": [
+          {
+            "value": "9/64",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-9/64",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "15/64",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.07/f17-01.2",
+        "prompt": "Imagine a tailor uses 3/8 of a roll of cloth for one uniform.\nb What is the reciprocal of 3/8? Type the answer as a fraction.",
+        "group": "FRAC-7.07/f17-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a tailor uses 3/8 of a roll of cloth for one uniform.",
+        "earlier": [
+          {
+            "prompt": "a First check the idea: what is 3/8 times its reciprocal?",
+            "answer": "1"
+          }
+        ],
+        "context": "cloth-3-8",
+        "answer": "2 2/3",
+        "accepted": [
+          "8/3",
+          "2 2/3"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.07/s1": "You swapped the top 3 and the bottom 8 to get 8/3.",
+          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
+          "FRAC-7.07/s3": "You checked by multiplying: 3/8 × 8/3 = 1.",
+          "FRAC-7.07/s4": "You wrote the reciprocal as 8/3, which is 2 2/3 as a mixed number."
+        },
+        "templateId": "FRAC-7.07/t-exam-cloth-word",
+        "numbers": [
+          "3",
+          "8",
+          "1",
+          "3",
+          "8"
+        ],
+        "distractors": [
+          {
+            "value": "3/8",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-3/8",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "5/8",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.07/f18-01.1",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 2/3 of a litre.\na How many jugfuls make exactly 1 litre? Type the answer.",
+        "group": "FRAC-7.07/f18-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a dairy sells milk in small jugs that hold 2/3 of a litre.",
+        "context": "milk-2-3-6",
+        "answer": "1 1/2",
+        "accepted": [
+          "3/2",
+          "1 1/2",
+          "1.5",
+          "1.50"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.07/s1": "You swapped the top 2 and the bottom 3 to get 3/2.",
+          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
+          "FRAC-7.07/s3": "You checked by multiplying: 2/3 × 3/2 = 1.",
+          "FRAC-7.07/s4": "You wrote the reciprocal as 3/2, which is 1 1/2 as a mixed number."
+        },
+        "templateId": "FRAC-7.07/t-exam-jug-word",
+        "numbers": [
+          "2",
+          "3",
+          "1"
+        ],
+        "distractors": [
+          {
+            "value": "2/3",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-2/3",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "1/3",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.07/f18-01.2",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 2/3 of a litre.\nb The reciprocal of a whole number is 1/6. What is the number? Type the answer.",
+        "group": "FRAC-7.07/f18-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a dairy sells milk in small jugs that hold 2/3 of a litre.",
+        "earlier": [
+          {
+            "prompt": "a How many jugfuls make exactly 1 litre?",
+            "answer": "1 1/2"
+          }
+        ],
+        "context": "milk-2-3-6",
+        "answer": "6",
+        "accepted": [
+          "6",
+          "6.0",
+          "+6",
+          "6.00"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.07/s1": "You swapped the top 1 and the bottom 6 to get 6.",
+          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
+          "FRAC-7.07/s3": "You checked by multiplying: 1/6 × 6 = 1.",
+          "FRAC-7.07/s4": "The reciprocal of 1/6 is the whole number 6, so no fraction is left."
+        },
+        "templateId": "FRAC-7.07/t-exam-jug-word",
+        "numbers": [
+          "2",
+          "3",
+          "1",
+          "1",
+          "2",
+          "1",
+          "6"
+        ],
+        "distractors": [
+          {
+            "value": "1/6",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-1/6",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "5/6",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.07/f19-01.1",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 1/3 of a litre.\na How many jugfuls make exactly 1 litre? Type the answer.",
+        "group": "FRAC-7.07/f19-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a dairy sells milk in small jugs that hold 1/3 of a litre.",
+        "context": "milk-1-3-4",
+        "answer": "3",
+        "accepted": [
+          "3",
+          "3.0",
+          "+3",
+          "3.00"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.07/s1": "You swapped the top 1 and the bottom 3 to get 3.",
+          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
+          "FRAC-7.07/s3": "You checked by multiplying: 1/3 × 3 = 1.",
+          "FRAC-7.07/s4": "The reciprocal of 1/3 is the whole number 3, so no fraction is left."
+        },
+        "templateId": "FRAC-7.07/t-exam-jug-word",
+        "numbers": [
+          "1",
+          "3",
+          "1"
+        ],
+        "distractors": [
+          {
+            "value": "1/3",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-1/3",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "2/3",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.07/f19-01.2",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 1/3 of a litre.\nb The reciprocal of a whole number is 1/4. What is the number? Type the answer.",
+        "group": "FRAC-7.07/f19-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a dairy sells milk in small jugs that hold 1/3 of a litre.",
+        "earlier": [
+          {
+            "prompt": "a How many jugfuls make exactly 1 litre?",
+            "answer": "3"
+          }
+        ],
+        "context": "milk-1-3-4",
+        "answer": "4",
+        "accepted": [
+          "4",
+          "4.0",
+          "+4",
+          "4.00"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.07/s1": "You swapped the top 1 and the bottom 4 to get 4.",
+          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
+          "FRAC-7.07/s3": "You checked by multiplying: 1/4 × 4 = 1.",
+          "FRAC-7.07/s4": "The reciprocal of 1/4 is the whole number 4, so no fraction is left."
+        },
+        "templateId": "FRAC-7.07/t-exam-jug-word",
+        "numbers": [
+          "1",
+          "3",
+          "3",
+          "1",
+          "4"
+        ],
+        "distractors": [
+          {
+            "value": "1/4",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-1/4",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "3/4",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.07/f21-01.1",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 3/4 of a litre.\na How many jugfuls make exactly 1 litre? Type the answer.",
+        "group": "FRAC-7.07/f21-01",
         "part": 1,
         "parts": 2,
         "stem": "Imagine a dairy sells milk in small jugs that hold 3/4 of a litre.",
-        "context": "milk-3-4-9",
+        "context": "milk-3-4-6",
         "answer": "1 1/3",
         "accepted": [
           "4/3",
           "1 1/3"
         ],
         "form": null,
-        "unit": {
-          "want": "jugs",
-          "choices": [
-            "jugs",
-            "KSh",
-            "kg",
-            "litres"
-          ]
-        },
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 3 and the bottom 4 to get 4/3.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
@@ -7778,41 +6912,32 @@
         ]
       },
       {
-        "id": "FRAC-7.07/f32-01.2",
-        "prompt": "Imagine a dairy sells milk in small jugs that hold 3/4 of a litre.\nb The reciprocal of a whole number of litres is 1/9. What is the whole number?",
-        "group": "FRAC-7.07/f32-01",
+        "id": "FRAC-7.07/f21-01.2",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 3/4 of a litre.\nb The reciprocal of a whole number is 1/6. What is the number? Type the answer.",
+        "group": "FRAC-7.07/f21-01",
         "part": 2,
         "parts": 2,
         "stem": "Imagine a dairy sells milk in small jugs that hold 3/4 of a litre.",
         "earlier": [
           {
-            "prompt": "a How many jugs fill exactly 1 litre?",
+            "prompt": "a How many jugfuls make exactly 1 litre?",
             "answer": "1 1/3"
           }
         ],
-        "context": "milk-3-4-9",
-        "answer": "9",
+        "context": "milk-3-4-6",
+        "answer": "6",
         "accepted": [
-          "9",
-          "9.0",
-          "+9",
-          "9.00"
+          "6",
+          "6.0",
+          "+6",
+          "6.00"
         ],
         "form": null,
-        "unit": {
-          "want": "litres",
-          "choices": [
-            "ml",
-            "KSh",
-            "kg",
-            "litres"
-          ]
-        },
         "whys": {
-          "FRAC-7.07/s1": "You swapped the top 1 and the bottom 9 to get 9.",
+          "FRAC-7.07/s1": "You swapped the top 1 and the bottom 6 to get 6.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 1/9 × 9 = 1.",
-          "FRAC-7.07/s4": "The reciprocal of 1/9 is the whole number 9, so no fraction is left."
+          "FRAC-7.07/s3": "You checked by multiplying: 1/6 × 6 = 1.",
+          "FRAC-7.07/s4": "The reciprocal of 1/6 is the whole number 6, so no fraction is left."
         },
         "templateId": "FRAC-7.07/t-exam-jug-word",
         "numbers": [
@@ -7822,11 +6947,11 @@
           "1",
           "3",
           "1",
-          "9"
+          "6"
         ],
         "distractors": [
           {
-            "value": "1/9",
+            "value": "1/6",
             "mistakeId": "FRAC-7.07/m1",
             "failingStep": "FRAC-7.07/s1",
             "reveals": [
@@ -7834,7 +6959,7 @@
             ]
           },
           {
-            "value": "-1/9",
+            "value": "-1/6",
             "mistakeId": "FRAC-7.07/m2",
             "failingStep": "FRAC-7.07/s3",
             "reveals": [
@@ -7842,7 +6967,7 @@
             ]
           },
           {
-            "value": "8/9",
+            "value": "5/6",
             "mistakeId": "FRAC-7.07/m3",
             "failingStep": "FRAC-7.07/s3",
             "reveals": [
@@ -7852,75 +6977,13 @@
         ]
       },
       {
-        "id": "FRAC-7.07/f34-01.1",
-        "prompt": "Imagine a small pump fills 4/5 of a water tank in one hour.\na What is the reciprocal of 4/5? Type the answer.",
-        "group": "FRAC-7.07/f34-01",
+        "id": "FRAC-7.07/f22-01.1",
+        "prompt": "Imagine a tailor uses 4/5 of a roll of cloth for one uniform.\na First check the idea: what is 4/5 times its reciprocal? Type the product.",
+        "group": "FRAC-7.07/f22-01",
         "part": 1,
         "parts": 2,
-        "stem": "Imagine a small pump fills 4/5 of a water tank in one hour.",
-        "context": "tank-4-5",
-        "answer": "1 1/4",
-        "accepted": [
-          "5/4",
-          "1 1/4",
-          "1.25",
-          "1.250"
-        ],
-        "form": null,
-        "whys": {
-          "FRAC-7.07/s1": "You swapped the top 4 and the bottom 5 to get 5/4.",
-          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 4/5 × 5/4 = 1.",
-          "FRAC-7.07/s4": "You wrote the reciprocal as 5/4, which is 1 1/4 as a mixed number."
-        },
-        "templateId": "FRAC-7.07/t-exam-tank-word",
-        "numbers": [
-          "4",
-          "5",
-          "4",
-          "5"
-        ],
-        "distractors": [
-          {
-            "value": "4/5",
-            "mistakeId": "FRAC-7.07/m1",
-            "failingStep": "FRAC-7.07/s1",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "-4/5",
-            "mistakeId": "FRAC-7.07/m2",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "1/5",
-            "mistakeId": "FRAC-7.07/m3",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.07/f34-01.2",
-        "prompt": "Imagine a small pump fills 4/5 of a water tank in one hour.\nb Check it: what is 4/5 times its reciprocal? Type the product.",
-        "group": "FRAC-7.07/f34-01",
-        "part": 2,
-        "parts": 2,
-        "stem": "Imagine a small pump fills 4/5 of a water tank in one hour.",
-        "earlier": [
-          {
-            "prompt": "a What is the reciprocal of 4/5?",
-            "answer": "1 1/4"
-          }
-        ],
-        "context": "tank-4-5",
+        "stem": "Imagine a tailor uses 4/5 of a roll of cloth for one uniform.",
+        "context": "cloth-4-5",
         "answer": "1",
         "accepted": [
           "1",
@@ -7935,13 +6998,10 @@
           "FRAC-7.07/s3": "You multiplied 4/5 by its reciprocal 5/4 and got 1.",
           "FRAC-7.07/s4": "The product is exactly the whole number 1, which is the test for a reciprocal."
         },
-        "templateId": "FRAC-7.07/t-exam-tank-word",
+        "templateId": "FRAC-7.07/t-exam-cloth-word",
         "numbers": [
           "4",
           "5",
-          "1",
-          "1",
-          "4",
           "4",
           "5"
         ],
@@ -7973,35 +7033,44 @@
         ]
       },
       {
-        "id": "FRAC-7.07/f36-01.1",
-        "prompt": "Imagine a rope is cut into equal pieces, and each piece is 3/5 of a metre long.\na Write the reciprocal of 3/5 as a mixed number.",
-        "group": "FRAC-7.07/f36-01",
-        "part": 1,
+        "id": "FRAC-7.07/f22-01.2",
+        "prompt": "Imagine a tailor uses 4/5 of a roll of cloth for one uniform.\nb What is the reciprocal of 4/5? Type the answer as a fraction.",
+        "group": "FRAC-7.07/f22-01",
+        "part": 2,
         "parts": 2,
-        "stem": "Imagine a rope is cut into equal pieces, and each piece is 3/5 of a metre long.",
-        "context": "rope-3-5",
-        "answer": "1 2/3",
-        "accepted": [
-          "5/3",
-          "1 2/3"
+        "stem": "Imagine a tailor uses 4/5 of a roll of cloth for one uniform.",
+        "earlier": [
+          {
+            "prompt": "a First check the idea: what is 4/5 times its reciprocal?",
+            "answer": "1"
+          }
         ],
-        "form": "mixed",
+        "context": "cloth-4-5",
+        "answer": "1 1/4",
+        "accepted": [
+          "5/4",
+          "1 1/4",
+          "1.25",
+          "1.250"
+        ],
+        "form": null,
         "whys": {
-          "FRAC-7.07/s1": "You swapped the top 3 and the bottom 5 to get 5/3.",
+          "FRAC-7.07/s1": "You swapped the top 4 and the bottom 5 to get 5/4.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 3/5 × 5/3 = 1.",
-          "FRAC-7.07/s4": "You wrote the reciprocal as 5/3, which is 1 2/3 as a mixed number."
+          "FRAC-7.07/s3": "You checked by multiplying: 4/5 × 5/4 = 1.",
+          "FRAC-7.07/s4": "You wrote the reciprocal as 5/4, which is 1 1/4 as a mixed number."
         },
-        "templateId": "FRAC-7.07/t-exam-rope-word",
+        "templateId": "FRAC-7.07/t-exam-cloth-word",
         "numbers": [
-          "3",
+          "4",
           "5",
-          "3",
+          "1",
+          "4",
           "5"
         ],
         "distractors": [
           {
-            "value": "3/5",
+            "value": "4/5",
             "mistakeId": "FRAC-7.07/m1",
             "failingStep": "FRAC-7.07/s1",
             "reveals": [
@@ -8009,7 +7078,7 @@
             ]
           },
           {
-            "value": "-3/5",
+            "value": "-4/5",
             "mistakeId": "FRAC-7.07/m2",
             "failingStep": "FRAC-7.07/s3",
             "reveals": [
@@ -8017,7 +7086,7 @@
             ]
           },
           {
-            "value": "2/5",
+            "value": "1/5",
             "mistakeId": "FRAC-7.07/m3",
             "failingStep": "FRAC-7.07/s3",
             "reveals": [
@@ -8027,19 +7096,138 @@
         ]
       },
       {
-        "id": "FRAC-7.07/f36-01.2",
-        "prompt": "Imagine a rope is cut into equal pieces, and each piece is 3/5 of a metre long.\nb Now check: what is 3/5 times its reciprocal? Type the product.",
-        "group": "FRAC-7.07/f36-01",
+        "id": "FRAC-7.07/f23-01.2",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 1/6 of a litre.\nb The reciprocal of a whole number is 1/3. What is the number? Type the answer.",
+        "group": "FRAC-7.07/f23-01",
         "part": 2,
         "parts": 2,
-        "stem": "Imagine a rope is cut into equal pieces, and each piece is 3/5 of a metre long.",
+        "stem": "Imagine a dairy sells milk in small jugs that hold 1/6 of a litre.",
         "earlier": [
           {
-            "prompt": "a Write the reciprocal of 3/5 as a mixed number.",
-            "answer": "1 2/3"
+            "prompt": "a How many jugfuls make exactly 1 litre?",
+            "answer": "6"
           }
         ],
-        "context": "rope-3-5",
+        "context": "milk-1-6-3",
+        "answer": "3",
+        "accepted": [
+          "3",
+          "3.0",
+          "+3",
+          "3.00"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.07/s1": "You swapped the top 1 and the bottom 3 to get 3.",
+          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
+          "FRAC-7.07/s3": "You checked by multiplying: 1/3 × 3 = 1.",
+          "FRAC-7.07/s4": "The reciprocal of 1/3 is the whole number 3, so no fraction is left."
+        },
+        "templateId": "FRAC-7.07/t-exam-jug-word",
+        "numbers": [
+          "1",
+          "6",
+          "6",
+          "1",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "1/3",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-1/3",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "2/3",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.07/f24-01.1",
+        "prompt": "Imagine a rope is cut into equal pieces, and each piece is 4/7 of a metre long.\na Write the reciprocal of 4/7 as a mixed number.",
+        "group": "FRAC-7.07/f24-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a rope is cut into equal pieces, and each piece is 4/7 of a metre long.",
+        "context": "rope-4-7",
+        "answer": "1 3/4",
+        "accepted": [
+          "7/4",
+          "1 3/4",
+          "1.75",
+          "1.750"
+        ],
+        "form": "mixed",
+        "whys": {
+          "FRAC-7.07/s1": "You swapped the top 4 and the bottom 7 to get 7/4.",
+          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
+          "FRAC-7.07/s3": "You checked by multiplying: 4/7 × 7/4 = 1.",
+          "FRAC-7.07/s4": "You wrote the reciprocal as 7/4, which is 1 3/4 as a mixed number."
+        },
+        "templateId": "FRAC-7.07/t-exam-rope-word",
+        "numbers": [
+          "4",
+          "7",
+          "4",
+          "7"
+        ],
+        "distractors": [
+          {
+            "value": "4/7",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-4/7",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "3/7",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.07/f24-01.2",
+        "prompt": "Imagine a rope is cut into equal pieces, and each piece is 4/7 of a metre long.\nb Now check: what is 4/7 times its reciprocal? Type the product.",
+        "group": "FRAC-7.07/f24-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rope is cut into equal pieces, and each piece is 4/7 of a metre long.",
+        "earlier": [
+          {
+            "prompt": "a Write the reciprocal of 4/7 as a mixed number.",
+            "answer": "1 3/4"
+          }
+        ],
+        "context": "rope-4-7",
         "answer": "1",
         "accepted": [
           "1",
@@ -8049,24 +7237,144 @@
         ],
         "form": null,
         "whys": {
-          "FRAC-7.07/s1": "The reciprocal of 3/5 is 5/3: you swapped the top and the bottom.",
+          "FRAC-7.07/s1": "The reciprocal of 4/7 is 7/4: you swapped the top and the bottom.",
           "FRAC-7.07/s2": "Both numbers are fractions here, so nothing had to be written over 1.",
-          "FRAC-7.07/s3": "You multiplied 3/5 by its reciprocal 5/3 and got 1.",
+          "FRAC-7.07/s3": "You multiplied 4/7 by its reciprocal 7/4 and got 1.",
           "FRAC-7.07/s4": "The product is exactly the whole number 1, which is the test for a reciprocal."
         },
         "templateId": "FRAC-7.07/t-exam-rope-word",
         "numbers": [
+          "4",
+          "7",
+          "1",
           "3",
+          "4",
+          "4",
+          "7"
+        ],
+        "distractors": [
+          {
+            "value": "16/49",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-16/49",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "12/49",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.07/f25-01.1",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 5/6 of a litre.\na How many jugfuls make exactly 1 litre? Type the answer.",
+        "group": "FRAC-7.07/f25-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a dairy sells milk in small jugs that hold 5/6 of a litre.",
+        "context": "milk-5-6-5",
+        "answer": "1 1/5",
+        "accepted": [
+          "6/5",
+          "1 1/5",
+          "1.2",
+          "1.20"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.07/s1": "You swapped the top 5 and the bottom 6 to get 6/5.",
+          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
+          "FRAC-7.07/s3": "You checked by multiplying: 5/6 × 6/5 = 1.",
+          "FRAC-7.07/s4": "You wrote the reciprocal as 6/5, which is 1 1/5 as a mixed number."
+        },
+        "templateId": "FRAC-7.07/t-exam-jug-word",
+        "numbers": [
+          "5",
+          "6",
+          "1"
+        ],
+        "distractors": [
+          {
+            "value": "5/6",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-5/6",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "1/6",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.07/f25-01.2",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 5/6 of a litre.\nb The reciprocal of a whole number is 1/5. What is the number? Type the answer.",
+        "group": "FRAC-7.07/f25-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a dairy sells milk in small jugs that hold 5/6 of a litre.",
+        "earlier": [
+          {
+            "prompt": "a How many jugfuls make exactly 1 litre?",
+            "answer": "1 1/5"
+          }
+        ],
+        "context": "milk-5-6-5",
+        "answer": "5",
+        "accepted": [
+          "5",
+          "5.0",
+          "+5",
+          "5.00"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.07/s1": "You swapped the top 1 and the bottom 5 to get 5.",
+          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
+          "FRAC-7.07/s3": "You checked by multiplying: 1/5 × 5 = 1.",
+          "FRAC-7.07/s4": "The reciprocal of 1/5 is the whole number 5, so no fraction is left."
+        },
+        "templateId": "FRAC-7.07/t-exam-jug-word",
+        "numbers": [
+          "5",
+          "6",
+          "1",
+          "1",
           "5",
           "1",
-          "2",
-          "3",
-          "3",
           "5"
         ],
         "distractors": [
           {
-            "value": "9/25",
+            "value": "1/5",
             "mistakeId": "FRAC-7.07/m1",
             "failingStep": "FRAC-7.07/s1",
             "reveals": [
@@ -8074,7 +7382,7 @@
             ]
           },
           {
-            "value": "-9/25",
+            "value": "-1/5",
             "mistakeId": "FRAC-7.07/m2",
             "failingStep": "FRAC-7.07/s3",
             "reveals": [
@@ -8082,7 +7390,7 @@
             ]
           },
           {
-            "value": "6/25",
+            "value": "4/5",
             "mistakeId": "FRAC-7.07/m3",
             "failingStep": "FRAC-7.07/s3",
             "reveals": [
@@ -8092,55 +7400,37 @@
         ]
       },
       {
-        "id": "FRAC-7.07/f37-01.2",
-        "prompt": "Imagine a dairy sells milk in small jugs that hold 3/4 of a litre.\nb The reciprocal of a whole number of litres is 1/4. What is the whole number?",
-        "group": "FRAC-7.07/f37-01",
-        "part": 2,
+        "id": "FRAC-7.07/f27-01.1",
+        "prompt": "Imagine a tailor uses 5/6 of a roll of cloth for one uniform.\na First check the idea: what is 5/6 times its reciprocal? Type the product.",
+        "group": "FRAC-7.07/f27-01",
+        "part": 1,
         "parts": 2,
-        "stem": "Imagine a dairy sells milk in small jugs that hold 3/4 of a litre.",
-        "earlier": [
-          {
-            "prompt": "a How many jugs fill exactly 1 litre?",
-            "answer": "1 1/3"
-          }
-        ],
-        "context": "milk-3-4-4",
-        "answer": "4",
+        "stem": "Imagine a tailor uses 5/6 of a roll of cloth for one uniform.",
+        "context": "cloth-5-6",
+        "answer": "1",
         "accepted": [
-          "4",
-          "4.0",
-          "+4",
-          "4.00"
+          "1",
+          "1.0",
+          "+1",
+          "1.00"
         ],
         "form": null,
-        "unit": {
-          "want": "litres",
-          "choices": [
-            "ml",
-            "KSh",
-            "kg",
-            "litres"
-          ]
-        },
         "whys": {
-          "FRAC-7.07/s1": "You swapped the top 1 and the bottom 4 to get 4.",
-          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 1/4 × 4 = 1.",
-          "FRAC-7.07/s4": "The reciprocal of 1/4 is the whole number 4, so no fraction is left."
+          "FRAC-7.07/s1": "The reciprocal of 5/6 is 6/5: you swapped the top and the bottom.",
+          "FRAC-7.07/s2": "Both numbers are fractions here, so nothing had to be written over 1.",
+          "FRAC-7.07/s3": "You multiplied 5/6 by its reciprocal 6/5 and got 1.",
+          "FRAC-7.07/s4": "The product is exactly the whole number 1, which is the test for a reciprocal."
         },
-        "templateId": "FRAC-7.07/t-exam-jug-word",
+        "templateId": "FRAC-7.07/t-exam-cloth-word",
         "numbers": [
-          "3",
-          "4",
-          "1",
-          "1",
-          "3",
-          "1",
-          "4"
+          "5",
+          "6",
+          "5",
+          "6"
         ],
         "distractors": [
           {
-            "value": "1/4",
+            "value": "25/36",
             "mistakeId": "FRAC-7.07/m1",
             "failingStep": "FRAC-7.07/s1",
             "reveals": [
@@ -8148,7 +7438,7 @@
             ]
           },
           {
-            "value": "-1/4",
+            "value": "-25/36",
             "mistakeId": "FRAC-7.07/m2",
             "failingStep": "FRAC-7.07/s3",
             "reveals": [
@@ -8156,7 +7446,7 @@
             ]
           },
           {
-            "value": "3/4",
+            "value": "5/36",
             "mistakeId": "FRAC-7.07/m3",
             "failingStep": "FRAC-7.07/s3",
             "reveals": [
@@ -8166,15 +7456,141 @@
         ]
       },
       {
-        "id": "FRAC-7.07/f38-01.2",
-        "prompt": "Imagine a dairy sells milk in small jugs that hold 3/4 of a litre.\nb The reciprocal of a whole number of litres is 1/3. What is the whole number?",
-        "group": "FRAC-7.07/f38-01",
+        "id": "FRAC-7.07/f27-01.2",
+        "prompt": "Imagine a tailor uses 5/6 of a roll of cloth for one uniform.\nb What is the reciprocal of 5/6? Type the answer as a fraction.",
+        "group": "FRAC-7.07/f27-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a tailor uses 5/6 of a roll of cloth for one uniform.",
+        "earlier": [
+          {
+            "prompt": "a First check the idea: what is 5/6 times its reciprocal?",
+            "answer": "1"
+          }
+        ],
+        "context": "cloth-5-6",
+        "answer": "1 1/5",
+        "accepted": [
+          "6/5",
+          "1 1/5",
+          "1.2",
+          "1.20"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.07/s1": "You swapped the top 5 and the bottom 6 to get 6/5.",
+          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
+          "FRAC-7.07/s3": "You checked by multiplying: 5/6 × 6/5 = 1.",
+          "FRAC-7.07/s4": "You wrote the reciprocal as 6/5, which is 1 1/5 as a mixed number."
+        },
+        "templateId": "FRAC-7.07/t-exam-cloth-word",
+        "numbers": [
+          "5",
+          "6",
+          "1",
+          "5",
+          "6"
+        ],
+        "distractors": [
+          {
+            "value": "5/6",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-5/6",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "1/6",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.07/f29-01.2",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 1/6 of a litre.\nb The reciprocal of a whole number is 1/6. What is the number? Type the answer.",
+        "group": "FRAC-7.07/f29-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a dairy sells milk in small jugs that hold 1/6 of a litre.",
+        "earlier": [
+          {
+            "prompt": "a How many jugfuls make exactly 1 litre?",
+            "answer": "6"
+          }
+        ],
+        "context": "milk-1-6-6",
+        "answer": "6",
+        "accepted": [
+          "6",
+          "6.0",
+          "+6",
+          "6.00"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.07/s1": "You swapped the top 1 and the bottom 6 to get 6.",
+          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
+          "FRAC-7.07/s3": "You checked by multiplying: 1/6 × 6 = 1.",
+          "FRAC-7.07/s4": "The reciprocal of 1/6 is the whole number 6, so no fraction is left."
+        },
+        "templateId": "FRAC-7.07/t-exam-jug-word",
+        "numbers": [
+          "1",
+          "6",
+          "6",
+          "1",
+          "6"
+        ],
+        "distractors": [
+          {
+            "value": "1/6",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-1/6",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "5/6",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.07/f32-01.2",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 3/4 of a litre.\nb The reciprocal of a whole number is 1/3. What is the number? Type the answer.",
+        "group": "FRAC-7.07/f32-01",
         "part": 2,
         "parts": 2,
         "stem": "Imagine a dairy sells milk in small jugs that hold 3/4 of a litre.",
         "earlier": [
           {
-            "prompt": "a How many jugs fill exactly 1 litre?",
+            "prompt": "a How many jugfuls make exactly 1 litre?",
             "answer": "1 1/3"
           }
         ],
@@ -8187,15 +7603,6 @@
           "3.00"
         ],
         "form": null,
-        "unit": {
-          "want": "litres",
-          "choices": [
-            "ml",
-            "KSh",
-            "kg",
-            "litres"
-          ]
-        },
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 1 and the bottom 3 to get 3.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
@@ -8240,37 +7647,37 @@
         ]
       },
       {
-        "id": "FRAC-7.07/f39-01.1",
-        "prompt": "Imagine a small pump fills 2/5 of a water tank in one hour.\na What is the reciprocal of 2/5? Type the answer.",
-        "group": "FRAC-7.07/f39-01",
+        "id": "FRAC-7.07/f42-01.1",
+        "prompt": "Imagine a rope is cut into equal pieces, and each piece is 2/7 of a metre long.\na Write the reciprocal of 2/7 as a mixed number.",
+        "group": "FRAC-7.07/f42-01",
         "part": 1,
         "parts": 2,
-        "stem": "Imagine a small pump fills 2/5 of a water tank in one hour.",
-        "context": "tank-2-5",
-        "answer": "2 1/2",
+        "stem": "Imagine a rope is cut into equal pieces, and each piece is 2/7 of a metre long.",
+        "context": "rope-2-7",
+        "answer": "3 1/2",
         "accepted": [
-          "5/2",
-          "2 1/2",
-          "2.5",
-          "2.50"
+          "7/2",
+          "3 1/2",
+          "3.5",
+          "3.50"
         ],
-        "form": null,
+        "form": "mixed",
         "whys": {
-          "FRAC-7.07/s1": "You swapped the top 2 and the bottom 5 to get 5/2.",
+          "FRAC-7.07/s1": "You swapped the top 2 and the bottom 7 to get 7/2.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 2/5 × 5/2 = 1.",
-          "FRAC-7.07/s4": "You wrote the reciprocal as 5/2, which is 2 1/2 as a mixed number."
+          "FRAC-7.07/s3": "You checked by multiplying: 2/7 × 7/2 = 1.",
+          "FRAC-7.07/s4": "You wrote the reciprocal as 7/2, which is 3 1/2 as a mixed number."
         },
-        "templateId": "FRAC-7.07/t-exam-tank-word",
+        "templateId": "FRAC-7.07/t-exam-rope-word",
         "numbers": [
           "2",
-          "5",
+          "7",
           "2",
-          "5"
+          "7"
         ],
         "distractors": [
           {
-            "value": "2/5",
+            "value": "2/7",
             "mistakeId": "FRAC-7.07/m1",
             "failingStep": "FRAC-7.07/s1",
             "reveals": [
@@ -8278,7 +7685,7 @@
             ]
           },
           {
-            "value": "-2/5",
+            "value": "-2/7",
             "mistakeId": "FRAC-7.07/m2",
             "failingStep": "FRAC-7.07/s3",
             "reveals": [
@@ -8286,7 +7693,7 @@
             ]
           },
           {
-            "value": "3/5",
+            "value": "5/7",
             "mistakeId": "FRAC-7.07/m3",
             "failingStep": "FRAC-7.07/s3",
             "reveals": [
@@ -8296,19 +7703,19 @@
         ]
       },
       {
-        "id": "FRAC-7.07/f39-01.2",
-        "prompt": "Imagine a small pump fills 2/5 of a water tank in one hour.\nb Check it: what is 2/5 times its reciprocal? Type the product.",
-        "group": "FRAC-7.07/f39-01",
+        "id": "FRAC-7.07/f42-01.2",
+        "prompt": "Imagine a rope is cut into equal pieces, and each piece is 2/7 of a metre long.\nb Now check: what is 2/7 times its reciprocal? Type the product.",
+        "group": "FRAC-7.07/f42-01",
         "part": 2,
         "parts": 2,
-        "stem": "Imagine a small pump fills 2/5 of a water tank in one hour.",
+        "stem": "Imagine a rope is cut into equal pieces, and each piece is 2/7 of a metre long.",
         "earlier": [
           {
-            "prompt": "a What is the reciprocal of 2/5?",
-            "answer": "2 1/2"
+            "prompt": "a Write the reciprocal of 2/7 as a mixed number.",
+            "answer": "3 1/2"
           }
         ],
-        "context": "tank-2-5",
+        "context": "rope-2-7",
         "answer": "1",
         "accepted": [
           "1",
@@ -8318,24 +7725,24 @@
         ],
         "form": null,
         "whys": {
-          "FRAC-7.07/s1": "The reciprocal of 2/5 is 5/2: you swapped the top and the bottom.",
+          "FRAC-7.07/s1": "The reciprocal of 2/7 is 7/2: you swapped the top and the bottom.",
           "FRAC-7.07/s2": "Both numbers are fractions here, so nothing had to be written over 1.",
-          "FRAC-7.07/s3": "You multiplied 2/5 by its reciprocal 5/2 and got 1.",
+          "FRAC-7.07/s3": "You multiplied 2/7 by its reciprocal 7/2 and got 1.",
           "FRAC-7.07/s4": "The product is exactly the whole number 1, which is the test for a reciprocal."
         },
-        "templateId": "FRAC-7.07/t-exam-tank-word",
+        "templateId": "FRAC-7.07/t-exam-rope-word",
         "numbers": [
           "2",
-          "5",
-          "2",
+          "7",
+          "3",
           "1",
           "2",
           "2",
-          "5"
+          "7"
         ],
         "distractors": [
           {
-            "value": "4/25",
+            "value": "4/49",
             "mistakeId": "FRAC-7.07/m1",
             "failingStep": "FRAC-7.07/s1",
             "reveals": [
@@ -8343,7 +7750,7 @@
             ]
           },
           {
-            "value": "-4/25",
+            "value": "-4/49",
             "mistakeId": "FRAC-7.07/m2",
             "failingStep": "FRAC-7.07/s3",
             "reveals": [
@@ -8351,124 +7758,7 @@
             ]
           },
           {
-            "value": "6/25",
-            "mistakeId": "FRAC-7.07/m3",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.07/f40-01.1",
-        "prompt": "Imagine a tailor uses 3/5 of a roll of cloth for one uniform.\na First check the idea: what is 3/5 times its reciprocal? Type the product.",
-        "group": "FRAC-7.07/f40-01",
-        "part": 1,
-        "parts": 2,
-        "stem": "Imagine a tailor uses 3/5 of a roll of cloth for one uniform.",
-        "context": "cloth-3-5",
-        "answer": "1",
-        "accepted": [
-          "1",
-          "1.0",
-          "+1",
-          "1.00"
-        ],
-        "form": null,
-        "whys": {
-          "FRAC-7.07/s1": "The reciprocal of 3/5 is 5/3: you swapped the top and the bottom.",
-          "FRAC-7.07/s2": "Both numbers are fractions here, so nothing had to be written over 1.",
-          "FRAC-7.07/s3": "You multiplied 3/5 by its reciprocal 5/3 and got 1.",
-          "FRAC-7.07/s4": "The product is exactly the whole number 1, which is the test for a reciprocal."
-        },
-        "templateId": "FRAC-7.07/t-exam-cloth-word",
-        "numbers": [
-          "3",
-          "5",
-          "3",
-          "5"
-        ],
-        "distractors": [
-          {
-            "value": "9/25",
-            "mistakeId": "FRAC-7.07/m1",
-            "failingStep": "FRAC-7.07/s1",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "-9/25",
-            "mistakeId": "FRAC-7.07/m2",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "6/25",
-            "mistakeId": "FRAC-7.07/m3",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.07/f40-01.2",
-        "prompt": "Imagine a tailor uses 3/5 of a roll of cloth for one uniform.\nb What is the reciprocal of 3/5? Type the answer as a fraction.",
-        "group": "FRAC-7.07/f40-01",
-        "part": 2,
-        "parts": 2,
-        "stem": "Imagine a tailor uses 3/5 of a roll of cloth for one uniform.",
-        "earlier": [
-          {
-            "prompt": "a First check the idea: what is 3/5 times its reciprocal?",
-            "answer": "1"
-          }
-        ],
-        "context": "cloth-3-5",
-        "answer": "1 2/3",
-        "accepted": [
-          "5/3",
-          "1 2/3"
-        ],
-        "form": null,
-        "whys": {
-          "FRAC-7.07/s1": "You swapped the top 3 and the bottom 5 to get 5/3.",
-          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 3/5 × 5/3 = 1.",
-          "FRAC-7.07/s4": "You wrote the reciprocal as 5/3, which is 1 2/3 as a mixed number."
-        },
-        "templateId": "FRAC-7.07/t-exam-cloth-word",
-        "numbers": [
-          "3",
-          "5",
-          "1",
-          "3",
-          "5"
-        ],
-        "distractors": [
-          {
-            "value": "3/5",
-            "mistakeId": "FRAC-7.07/m1",
-            "failingStep": "FRAC-7.07/s1",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "-3/5",
-            "mistakeId": "FRAC-7.07/m2",
-            "failingStep": "FRAC-7.07/s3",
-            "reveals": [
-              "FRAC-7.07"
-            ]
-          },
-          {
-            "value": "2/5",
+            "value": "10/49",
             "mistakeId": "FRAC-7.07/m3",
             "failingStep": "FRAC-7.07/s3",
             "reveals": [
@@ -8479,8 +7769,128 @@
       },
       {
         "id": "FRAC-7.07/f43-01.1",
-        "prompt": "Imagine a small pump fills 1/3 of a water tank in one hour.\na What is the reciprocal of 1/3? Type the answer.",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 4/5 of a litre.\na How many jugfuls make exactly 1 litre? Type the answer.",
         "group": "FRAC-7.07/f43-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a dairy sells milk in small jugs that hold 4/5 of a litre.",
+        "context": "milk-4-5-8",
+        "answer": "1 1/4",
+        "accepted": [
+          "5/4",
+          "1 1/4",
+          "1.25",
+          "1.250"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.07/s1": "You swapped the top 4 and the bottom 5 to get 5/4.",
+          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
+          "FRAC-7.07/s3": "You checked by multiplying: 4/5 × 5/4 = 1.",
+          "FRAC-7.07/s4": "You wrote the reciprocal as 5/4, which is 1 1/4 as a mixed number."
+        },
+        "templateId": "FRAC-7.07/t-exam-jug-word",
+        "numbers": [
+          "4",
+          "5",
+          "1"
+        ],
+        "distractors": [
+          {
+            "value": "4/5",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-4/5",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "1/5",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.07/f43-01.2",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 4/5 of a litre.\nb The reciprocal of a whole number is 1/8. What is the number? Type the answer.",
+        "group": "FRAC-7.07/f43-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a dairy sells milk in small jugs that hold 4/5 of a litre.",
+        "earlier": [
+          {
+            "prompt": "a How many jugfuls make exactly 1 litre?",
+            "answer": "1 1/4"
+          }
+        ],
+        "context": "milk-4-5-8",
+        "answer": "8",
+        "accepted": [
+          "8",
+          "8.0",
+          "+8",
+          "8.00"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.07/s1": "You swapped the top 1 and the bottom 8 to get 8.",
+          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
+          "FRAC-7.07/s3": "You checked by multiplying: 1/8 × 8 = 1.",
+          "FRAC-7.07/s4": "The reciprocal of 1/8 is the whole number 8, so no fraction is left."
+        },
+        "templateId": "FRAC-7.07/t-exam-jug-word",
+        "numbers": [
+          "4",
+          "5",
+          "1",
+          "1",
+          "4",
+          "1",
+          "8"
+        ],
+        "distractors": [
+          {
+            "value": "1/8",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-1/8",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "7/8",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.07/f45-01.1",
+        "prompt": "Imagine a small pump fills 1/3 of a water tank in one hour.\na What is the reciprocal of 1/3? Type the answer.",
+        "group": "FRAC-7.07/f45-01",
         "part": 1,
         "parts": 2,
         "stem": "Imagine a small pump fills 1/3 of a water tank in one hour.",
@@ -8534,9 +7944,9 @@
         ]
       },
       {
-        "id": "FRAC-7.07/f43-01.2",
+        "id": "FRAC-7.07/f45-01.2",
         "prompt": "Imagine a small pump fills 1/3 of a water tank in one hour.\nb Check it: what is 1/3 times its reciprocal? Type the product.",
-        "group": "FRAC-7.07/f43-01",
+        "group": "FRAC-7.07/f45-01",
         "part": 2,
         "parts": 2,
         "stem": "Imagine a small pump fills 1/3 of a water tank in one hour.",
@@ -8597,37 +8007,44 @@
         ]
       },
       {
-        "id": "FRAC-7.07/f44-01.1",
-        "prompt": "Imagine a tailor uses 3/8 of a roll of cloth for one uniform.\na First check the idea: what is 3/8 times its reciprocal? Type the product.",
-        "group": "FRAC-7.07/f44-01",
-        "part": 1,
+        "id": "FRAC-7.07/f46-01.2",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 1/6 of a litre.\nb The reciprocal of a whole number is 1/5. What is the number? Type the answer.",
+        "group": "FRAC-7.07/f46-01",
+        "part": 2,
         "parts": 2,
-        "stem": "Imagine a tailor uses 3/8 of a roll of cloth for one uniform.",
-        "context": "cloth-3-8",
-        "answer": "1",
+        "stem": "Imagine a dairy sells milk in small jugs that hold 1/6 of a litre.",
+        "earlier": [
+          {
+            "prompt": "a How many jugfuls make exactly 1 litre?",
+            "answer": "6"
+          }
+        ],
+        "context": "milk-1-6-5",
+        "answer": "5",
         "accepted": [
-          "1",
-          "1.0",
-          "+1",
-          "1.00"
+          "5",
+          "5.0",
+          "+5",
+          "5.00"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.07/s1": "The reciprocal of 3/8 is 8/3: you swapped the top and the bottom.",
-          "FRAC-7.07/s2": "Both numbers are fractions here, so nothing had to be written over 1.",
-          "FRAC-7.07/s3": "You multiplied 3/8 by its reciprocal 8/3 and got 1.",
-          "FRAC-7.07/s4": "The product is exactly the whole number 1, which is the test for a reciprocal."
+          "FRAC-7.07/s1": "You swapped the top 1 and the bottom 5 to get 5.",
+          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
+          "FRAC-7.07/s3": "You checked by multiplying: 1/5 × 5 = 1.",
+          "FRAC-7.07/s4": "The reciprocal of 1/5 is the whole number 5, so no fraction is left."
         },
-        "templateId": "FRAC-7.07/t-exam-cloth-word",
+        "templateId": "FRAC-7.07/t-exam-jug-word",
         "numbers": [
-          "3",
-          "8",
-          "3",
-          "8"
+          "1",
+          "6",
+          "6",
+          "1",
+          "5"
         ],
         "distractors": [
           {
-            "value": "9/64",
+            "value": "1/5",
             "mistakeId": "FRAC-7.07/m1",
             "failingStep": "FRAC-7.07/s1",
             "reveals": [
@@ -8635,7 +8052,7 @@
             ]
           },
           {
-            "value": "-9/64",
+            "value": "-1/5",
             "mistakeId": "FRAC-7.07/m2",
             "failingStep": "FRAC-7.07/s3",
             "reveals": [
@@ -8643,7 +8060,7 @@
             ]
           },
           {
-            "value": "15/64",
+            "value": "4/5",
             "mistakeId": "FRAC-7.07/m3",
             "failingStep": "FRAC-7.07/s3",
             "reveals": [
@@ -8653,42 +8070,37 @@
         ]
       },
       {
-        "id": "FRAC-7.07/f44-01.2",
-        "prompt": "Imagine a tailor uses 3/8 of a roll of cloth for one uniform.\nb What is the reciprocal of 3/8? Type the answer as a fraction.",
-        "group": "FRAC-7.07/f44-01",
-        "part": 2,
+        "id": "FRAC-7.07/f48-01.1",
+        "prompt": "Imagine a rope is cut into equal pieces, and each piece is 2/5 of a metre long.\na Write the reciprocal of 2/5 as a mixed number.",
+        "group": "FRAC-7.07/f48-01",
+        "part": 1,
         "parts": 2,
-        "stem": "Imagine a tailor uses 3/8 of a roll of cloth for one uniform.",
-        "earlier": [
-          {
-            "prompt": "a First check the idea: what is 3/8 times its reciprocal?",
-            "answer": "1"
-          }
-        ],
-        "context": "cloth-3-8",
-        "answer": "2 2/3",
+        "stem": "Imagine a rope is cut into equal pieces, and each piece is 2/5 of a metre long.",
+        "context": "rope-2-5",
+        "answer": "2 1/2",
         "accepted": [
-          "8/3",
-          "2 2/3"
+          "5/2",
+          "2 1/2",
+          "2.5",
+          "2.50"
         ],
-        "form": null,
+        "form": "mixed",
         "whys": {
-          "FRAC-7.07/s1": "You swapped the top 3 and the bottom 8 to get 8/3.",
+          "FRAC-7.07/s1": "You swapped the top 2 and the bottom 5 to get 5/2.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 3/8 × 8/3 = 1.",
-          "FRAC-7.07/s4": "You wrote the reciprocal as 8/3, which is 2 2/3 as a mixed number."
+          "FRAC-7.07/s3": "You checked by multiplying: 2/5 × 5/2 = 1.",
+          "FRAC-7.07/s4": "You wrote the reciprocal as 5/2, which is 2 1/2 as a mixed number."
         },
-        "templateId": "FRAC-7.07/t-exam-cloth-word",
+        "templateId": "FRAC-7.07/t-exam-rope-word",
         "numbers": [
-          "3",
-          "8",
-          "1",
-          "3",
-          "8"
+          "2",
+          "5",
+          "2",
+          "5"
         ],
         "distractors": [
           {
-            "value": "3/8",
+            "value": "2/5",
             "mistakeId": "FRAC-7.07/m1",
             "failingStep": "FRAC-7.07/s1",
             "reveals": [
@@ -8696,7 +8108,7 @@
             ]
           },
           {
-            "value": "-3/8",
+            "value": "-2/5",
             "mistakeId": "FRAC-7.07/m2",
             "failingStep": "FRAC-7.07/s3",
             "reveals": [
@@ -8704,7 +8116,427 @@
             ]
           },
           {
-            "value": "5/8",
+            "value": "3/5",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.07/f48-01.2",
+        "prompt": "Imagine a rope is cut into equal pieces, and each piece is 2/5 of a metre long.\nb Now check: what is 2/5 times its reciprocal? Type the product.",
+        "group": "FRAC-7.07/f48-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a rope is cut into equal pieces, and each piece is 2/5 of a metre long.",
+        "earlier": [
+          {
+            "prompt": "a Write the reciprocal of 2/5 as a mixed number.",
+            "answer": "2 1/2"
+          }
+        ],
+        "context": "rope-2-5",
+        "answer": "1",
+        "accepted": [
+          "1",
+          "1.0",
+          "+1",
+          "1.00"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.07/s1": "The reciprocal of 2/5 is 5/2: you swapped the top and the bottom.",
+          "FRAC-7.07/s2": "Both numbers are fractions here, so nothing had to be written over 1.",
+          "FRAC-7.07/s3": "You multiplied 2/5 by its reciprocal 5/2 and got 1.",
+          "FRAC-7.07/s4": "The product is exactly the whole number 1, which is the test for a reciprocal."
+        },
+        "templateId": "FRAC-7.07/t-exam-rope-word",
+        "numbers": [
+          "2",
+          "5",
+          "2",
+          "1",
+          "2",
+          "2",
+          "5"
+        ],
+        "distractors": [
+          {
+            "value": "4/25",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-4/25",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "6/25",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.07/f49-01.1",
+        "prompt": "Imagine a tailor uses 1/5 of a roll of cloth for one uniform.\na First check the idea: what is 1/5 times its reciprocal? Type the product.",
+        "group": "FRAC-7.07/f49-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a tailor uses 1/5 of a roll of cloth for one uniform.",
+        "context": "cloth-1-5",
+        "answer": "1",
+        "accepted": [
+          "1",
+          "1.0",
+          "+1",
+          "1.00"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.07/s1": "The reciprocal of 1/5 is 5: you swapped the top and the bottom.",
+          "FRAC-7.07/s2": "Both numbers are fractions here, so nothing had to be written over 1.",
+          "FRAC-7.07/s3": "You multiplied 1/5 by its reciprocal 5 and got 1.",
+          "FRAC-7.07/s4": "The product is exactly the whole number 1, which is the test for a reciprocal."
+        },
+        "templateId": "FRAC-7.07/t-exam-cloth-word",
+        "numbers": [
+          "1",
+          "5",
+          "1",
+          "5"
+        ],
+        "distractors": [
+          {
+            "value": "1/25",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-1/25",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "4/25",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.07/f49-01.2",
+        "prompt": "Imagine a tailor uses 1/5 of a roll of cloth for one uniform.\nb What is the reciprocal of 1/5? Type the answer.",
+        "group": "FRAC-7.07/f49-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a tailor uses 1/5 of a roll of cloth for one uniform.",
+        "earlier": [
+          {
+            "prompt": "a First check the idea: what is 1/5 times its reciprocal?",
+            "answer": "1"
+          }
+        ],
+        "context": "cloth-1-5",
+        "answer": "5",
+        "accepted": [
+          "5",
+          "5.0",
+          "+5",
+          "5.00"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.07/s1": "You swapped the top 1 and the bottom 5 to get 5.",
+          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
+          "FRAC-7.07/s3": "You checked by multiplying: 1/5 × 5 = 1.",
+          "FRAC-7.07/s4": "The reciprocal of 1/5 is the whole number 5, so no fraction is left."
+        },
+        "templateId": "FRAC-7.07/t-exam-cloth-word",
+        "numbers": [
+          "1",
+          "5",
+          "1",
+          "1",
+          "5"
+        ],
+        "distractors": [
+          {
+            "value": "1/5",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-1/5",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "4/5",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.07/f50-01.2",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 1/3 of a litre.\nb The reciprocal of a whole number is 1/8. What is the number? Type the answer.",
+        "group": "FRAC-7.07/f50-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a dairy sells milk in small jugs that hold 1/3 of a litre.",
+        "earlier": [
+          {
+            "prompt": "a How many jugfuls make exactly 1 litre?",
+            "answer": "3"
+          }
+        ],
+        "context": "milk-1-3-8",
+        "answer": "8",
+        "accepted": [
+          "8",
+          "8.0",
+          "+8",
+          "8.00"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.07/s1": "You swapped the top 1 and the bottom 8 to get 8.",
+          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
+          "FRAC-7.07/s3": "You checked by multiplying: 1/8 × 8 = 1.",
+          "FRAC-7.07/s4": "The reciprocal of 1/8 is the whole number 8, so no fraction is left."
+        },
+        "templateId": "FRAC-7.07/t-exam-jug-word",
+        "numbers": [
+          "1",
+          "3",
+          "3",
+          "1",
+          "8"
+        ],
+        "distractors": [
+          {
+            "value": "1/8",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-1/8",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "7/8",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.07/f52-01.1",
+        "prompt": "Imagine a tailor uses 6/7 of a roll of cloth for one uniform.\na First check the idea: what is 6/7 times its reciprocal? Type the product.",
+        "group": "FRAC-7.07/f52-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a tailor uses 6/7 of a roll of cloth for one uniform.",
+        "context": "cloth-6-7",
+        "answer": "1",
+        "accepted": [
+          "1",
+          "1.0",
+          "+1",
+          "1.00"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.07/s1": "The reciprocal of 6/7 is 7/6: you swapped the top and the bottom.",
+          "FRAC-7.07/s2": "Both numbers are fractions here, so nothing had to be written over 1.",
+          "FRAC-7.07/s3": "You multiplied 6/7 by its reciprocal 7/6 and got 1.",
+          "FRAC-7.07/s4": "The product is exactly the whole number 1, which is the test for a reciprocal."
+        },
+        "templateId": "FRAC-7.07/t-exam-cloth-word",
+        "numbers": [
+          "6",
+          "7",
+          "6",
+          "7"
+        ],
+        "distractors": [
+          {
+            "value": "36/49",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-36/49",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "6/49",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.07/f52-01.2",
+        "prompt": "Imagine a tailor uses 6/7 of a roll of cloth for one uniform.\nb What is the reciprocal of 6/7? Type the answer as a fraction.",
+        "group": "FRAC-7.07/f52-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a tailor uses 6/7 of a roll of cloth for one uniform.",
+        "earlier": [
+          {
+            "prompt": "a First check the idea: what is 6/7 times its reciprocal?",
+            "answer": "1"
+          }
+        ],
+        "context": "cloth-6-7",
+        "answer": "1 1/6",
+        "accepted": [
+          "7/6",
+          "1 1/6"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.07/s1": "You swapped the top 6 and the bottom 7 to get 7/6.",
+          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
+          "FRAC-7.07/s3": "You checked by multiplying: 6/7 × 7/6 = 1.",
+          "FRAC-7.07/s4": "You wrote the reciprocal as 7/6, which is 1 1/6 as a mixed number."
+        },
+        "templateId": "FRAC-7.07/t-exam-cloth-word",
+        "numbers": [
+          "6",
+          "7",
+          "1",
+          "6",
+          "7"
+        ],
+        "distractors": [
+          {
+            "value": "6/7",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-6/7",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "1/7",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.07/f53-01.1",
+        "prompt": "Imagine a small pump fills 4/5 of a water tank in one hour.\na What is the reciprocal of 4/5? Type the answer.",
+        "group": "FRAC-7.07/f53-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a small pump fills 4/5 of a water tank in one hour.",
+        "context": "tank-4-5",
+        "answer": "1 1/4",
+        "accepted": [
+          "5/4",
+          "1 1/4",
+          "1.25",
+          "1.250"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.07/s1": "You swapped the top 4 and the bottom 5 to get 5/4.",
+          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
+          "FRAC-7.07/s3": "You checked by multiplying: 4/5 × 5/4 = 1.",
+          "FRAC-7.07/s4": "You wrote the reciprocal as 5/4, which is 1 1/4 as a mixed number."
+        },
+        "templateId": "FRAC-7.07/t-exam-tank-word",
+        "numbers": [
+          "4",
+          "5",
+          "4",
+          "5"
+        ],
+        "distractors": [
+          {
+            "value": "4/5",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-4/5",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "1/5",
             "mistakeId": "FRAC-7.07/m3",
             "failingStep": "FRAC-7.07/s3",
             "reveals": [
@@ -8720,45 +8552,36 @@
     "standard": [],
     "exam": [
       {
-        "id": "FRAC-7.07/f18-01.1",
-        "prompt": "Imagine a dairy sells milk in small jugs that hold 2/3 of a litre.\na How many jugs fill exactly 1 litre? Type the answer.",
-        "group": "FRAC-7.07/f18-01",
+        "id": "FRAC-7.07/f9-01.1",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 2/5 of a litre.\na How many jugfuls make exactly 1 litre? Type the answer.",
+        "group": "FRAC-7.07/f9-01",
         "part": 1,
         "parts": 2,
-        "stem": "Imagine a dairy sells milk in small jugs that hold 2/3 of a litre.",
-        "context": "milk-2-3-6",
-        "answer": "1 1/2",
+        "stem": "Imagine a dairy sells milk in small jugs that hold 2/5 of a litre.",
+        "context": "milk-2-5-7",
+        "answer": "2 1/2",
         "accepted": [
-          "3/2",
-          "1 1/2",
-          "1.5",
-          "1.50"
+          "5/2",
+          "2 1/2",
+          "2.5",
+          "2.50"
         ],
         "form": null,
-        "unit": {
-          "want": "jugs",
-          "choices": [
-            "jugs",
-            "KSh",
-            "kg",
-            "litres"
-          ]
-        },
         "whys": {
-          "FRAC-7.07/s1": "You swapped the top 2 and the bottom 3 to get 3/2.",
+          "FRAC-7.07/s1": "You swapped the top 2 and the bottom 5 to get 5/2.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 2/3 × 3/2 = 1.",
-          "FRAC-7.07/s4": "You wrote the reciprocal as 3/2, which is 1 1/2 as a mixed number."
+          "FRAC-7.07/s3": "You checked by multiplying: 2/5 × 5/2 = 1.",
+          "FRAC-7.07/s4": "You wrote the reciprocal as 5/2, which is 2 1/2 as a mixed number."
         },
         "templateId": "FRAC-7.07/t-exam-jug-word",
         "numbers": [
           "2",
-          "3",
+          "5",
           "1"
         ],
         "distractors": [
           {
-            "value": "2/3",
+            "value": "2/5",
             "mistakeId": "FRAC-7.07/m1",
             "failingStep": "FRAC-7.07/s1",
             "reveals": [
@@ -8766,7 +8589,7 @@
             ]
           },
           {
-            "value": "-2/3",
+            "value": "-2/5",
             "mistakeId": "FRAC-7.07/m2",
             "failingStep": "FRAC-7.07/s3",
             "reveals": [
@@ -8774,7 +8597,7 @@
             ]
           },
           {
-            "value": "1/3",
+            "value": "3/5",
             "mistakeId": "FRAC-7.07/m3",
             "failingStep": "FRAC-7.07/s3",
             "reveals": [
@@ -8784,45 +8607,91 @@
         ]
       },
       {
-        "id": "FRAC-7.07/f26-01.1",
-        "prompt": "Imagine a dairy sells milk in small jugs that hold 1/4 of a litre.\na How many jugs fill exactly 1 litre? Type the answer.",
-        "group": "FRAC-7.07/f26-01",
+        "id": "FRAC-7.07/f13-01.1",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 2/5 of a litre.\na How many jugfuls make exactly 1 litre? Type the answer.",
+        "group": "FRAC-7.07/f13-01",
         "part": 1,
         "parts": 2,
-        "stem": "Imagine a dairy sells milk in small jugs that hold 1/4 of a litre.",
-        "context": "milk-1-4-4",
-        "answer": "4",
+        "stem": "Imagine a dairy sells milk in small jugs that hold 2/5 of a litre.",
+        "context": "milk-2-5-6",
+        "answer": "2 1/2",
         "accepted": [
-          "4",
-          "4.0",
-          "+4",
-          "4.00"
+          "5/2",
+          "2 1/2",
+          "2.5",
+          "2.50"
         ],
         "form": null,
-        "unit": {
-          "want": "jugs",
-          "choices": [
-            "jugs",
-            "KSh",
-            "kg",
-            "litres"
-          ]
-        },
         "whys": {
-          "FRAC-7.07/s1": "You swapped the top 1 and the bottom 4 to get 4.",
+          "FRAC-7.07/s1": "You swapped the top 2 and the bottom 5 to get 5/2.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 1/4 × 4 = 1.",
-          "FRAC-7.07/s4": "The reciprocal of 1/4 is the whole number 4, so no fraction is left."
+          "FRAC-7.07/s3": "You checked by multiplying: 2/5 × 5/2 = 1.",
+          "FRAC-7.07/s4": "You wrote the reciprocal as 5/2, which is 2 1/2 as a mixed number."
+        },
+        "templateId": "FRAC-7.07/t-exam-jug-word",
+        "numbers": [
+          "2",
+          "5",
+          "1"
+        ],
+        "distractors": [
+          {
+            "value": "2/5",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-2/5",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "3/5",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.07/f23-01.1",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 1/6 of a litre.\na How many jugfuls make exactly 1 litre? Type the answer.",
+        "group": "FRAC-7.07/f23-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a dairy sells milk in small jugs that hold 1/6 of a litre.",
+        "context": "milk-1-6-3",
+        "answer": "6",
+        "accepted": [
+          "6",
+          "6.0",
+          "+6",
+          "6.00"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.07/s1": "You swapped the top 1 and the bottom 6 to get 6.",
+          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
+          "FRAC-7.07/s3": "You checked by multiplying: 1/6 × 6 = 1.",
+          "FRAC-7.07/s4": "The reciprocal of 1/6 is the whole number 6, so no fraction is left."
         },
         "templateId": "FRAC-7.07/t-exam-jug-word",
         "numbers": [
           "1",
-          "4",
+          "6",
           "1"
         ],
         "distractors": [
           {
-            "value": "1/4",
+            "value": "1/6",
             "mistakeId": "FRAC-7.07/m1",
             "failingStep": "FRAC-7.07/s1",
             "reveals": [
@@ -8830,7 +8699,7 @@
             ]
           },
           {
-            "value": "-1/4",
+            "value": "-1/6",
             "mistakeId": "FRAC-7.07/m2",
             "failingStep": "FRAC-7.07/s3",
             "reveals": [
@@ -8838,7 +8707,7 @@
             ]
           },
           {
-            "value": "3/4",
+            "value": "5/6",
             "mistakeId": "FRAC-7.07/m3",
             "failingStep": "FRAC-7.07/s3",
             "reveals": [
@@ -8848,43 +8717,36 @@
         ]
       },
       {
-        "id": "FRAC-7.07/f37-01.1",
-        "prompt": "Imagine a dairy sells milk in small jugs that hold 3/4 of a litre.\na How many jugs fill exactly 1 litre? Type the answer.",
-        "group": "FRAC-7.07/f37-01",
+        "id": "FRAC-7.07/f29-01.1",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 1/6 of a litre.\na How many jugfuls make exactly 1 litre? Type the answer.",
+        "group": "FRAC-7.07/f29-01",
         "part": 1,
         "parts": 2,
-        "stem": "Imagine a dairy sells milk in small jugs that hold 3/4 of a litre.",
-        "context": "milk-3-4-4",
-        "answer": "1 1/3",
+        "stem": "Imagine a dairy sells milk in small jugs that hold 1/6 of a litre.",
+        "context": "milk-1-6-6",
+        "answer": "6",
         "accepted": [
-          "4/3",
-          "1 1/3"
+          "6",
+          "6.0",
+          "+6",
+          "6.00"
         ],
         "form": null,
-        "unit": {
-          "want": "jugs",
-          "choices": [
-            "jugs",
-            "KSh",
-            "kg",
-            "litres"
-          ]
-        },
         "whys": {
-          "FRAC-7.07/s1": "You swapped the top 3 and the bottom 4 to get 4/3.",
+          "FRAC-7.07/s1": "You swapped the top 1 and the bottom 6 to get 6.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 3/4 × 4/3 = 1.",
-          "FRAC-7.07/s4": "You wrote the reciprocal as 4/3, which is 1 1/3 as a mixed number."
+          "FRAC-7.07/s3": "You checked by multiplying: 1/6 × 6 = 1.",
+          "FRAC-7.07/s4": "The reciprocal of 1/6 is the whole number 6, so no fraction is left."
         },
         "templateId": "FRAC-7.07/t-exam-jug-word",
         "numbers": [
-          "3",
-          "4",
+          "1",
+          "6",
           "1"
         ],
         "distractors": [
           {
-            "value": "3/4",
+            "value": "1/6",
             "mistakeId": "FRAC-7.07/m1",
             "failingStep": "FRAC-7.07/s1",
             "reveals": [
@@ -8892,7 +8754,7 @@
             ]
           },
           {
-            "value": "-3/4",
+            "value": "-1/6",
             "mistakeId": "FRAC-7.07/m2",
             "failingStep": "FRAC-7.07/s3",
             "reveals": [
@@ -8900,7 +8762,7 @@
             ]
           },
           {
-            "value": "1/4",
+            "value": "5/6",
             "mistakeId": "FRAC-7.07/m3",
             "failingStep": "FRAC-7.07/s3",
             "reveals": [
@@ -8910,9 +8772,9 @@
         ]
       },
       {
-        "id": "FRAC-7.07/f38-01.1",
-        "prompt": "Imagine a dairy sells milk in small jugs that hold 3/4 of a litre.\na How many jugs fill exactly 1 litre? Type the answer.",
-        "group": "FRAC-7.07/f38-01",
+        "id": "FRAC-7.07/f32-01.1",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 3/4 of a litre.\na How many jugfuls make exactly 1 litre? Type the answer.",
+        "group": "FRAC-7.07/f32-01",
         "part": 1,
         "parts": 2,
         "stem": "Imagine a dairy sells milk in small jugs that hold 3/4 of a litre.",
@@ -8923,15 +8785,6 @@
           "1 1/3"
         ],
         "form": null,
-        "unit": {
-          "want": "jugs",
-          "choices": [
-            "jugs",
-            "KSh",
-            "kg",
-            "litres"
-          ]
-        },
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 3 and the bottom 4 to get 4/3.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
@@ -8963,6 +8816,181 @@
           },
           {
             "value": "1/4",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.07/f46-01.1",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 1/6 of a litre.\na How many jugfuls make exactly 1 litre? Type the answer.",
+        "group": "FRAC-7.07/f46-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a dairy sells milk in small jugs that hold 1/6 of a litre.",
+        "context": "milk-1-6-5",
+        "answer": "6",
+        "accepted": [
+          "6",
+          "6.0",
+          "+6",
+          "6.00"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.07/s1": "You swapped the top 1 and the bottom 6 to get 6.",
+          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
+          "FRAC-7.07/s3": "You checked by multiplying: 1/6 × 6 = 1.",
+          "FRAC-7.07/s4": "The reciprocal of 1/6 is the whole number 6, so no fraction is left."
+        },
+        "templateId": "FRAC-7.07/t-exam-jug-word",
+        "numbers": [
+          "1",
+          "6",
+          "1"
+        ],
+        "distractors": [
+          {
+            "value": "1/6",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-1/6",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "5/6",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.07/f50-01.1",
+        "prompt": "Imagine a dairy sells milk in small jugs that hold 1/3 of a litre.\na How many jugfuls make exactly 1 litre? Type the answer.",
+        "group": "FRAC-7.07/f50-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine a dairy sells milk in small jugs that hold 1/3 of a litre.",
+        "context": "milk-1-3-8",
+        "answer": "3",
+        "accepted": [
+          "3",
+          "3.0",
+          "+3",
+          "3.00"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.07/s1": "You swapped the top 1 and the bottom 3 to get 3.",
+          "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
+          "FRAC-7.07/s3": "You checked by multiplying: 1/3 × 3 = 1.",
+          "FRAC-7.07/s4": "The reciprocal of 1/3 is the whole number 3, so no fraction is left."
+        },
+        "templateId": "FRAC-7.07/t-exam-jug-word",
+        "numbers": [
+          "1",
+          "3",
+          "1"
+        ],
+        "distractors": [
+          {
+            "value": "1/3",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-1/3",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "2/3",
+            "mistakeId": "FRAC-7.07/m3",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.07/f53-01.2",
+        "prompt": "Imagine a small pump fills 4/5 of a water tank in one hour.\nb Check it: what is 4/5 times its reciprocal? Type the product.",
+        "group": "FRAC-7.07/f53-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a small pump fills 4/5 of a water tank in one hour.",
+        "earlier": [
+          {
+            "prompt": "a What is the reciprocal of 4/5?",
+            "answer": "1 1/4"
+          }
+        ],
+        "context": "tank-4-5",
+        "answer": "1",
+        "accepted": [
+          "1",
+          "1.0",
+          "+1",
+          "1.00"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.07/s1": "The reciprocal of 4/5 is 5/4: you swapped the top and the bottom.",
+          "FRAC-7.07/s2": "Both numbers are fractions here, so nothing had to be written over 1.",
+          "FRAC-7.07/s3": "You multiplied 4/5 by its reciprocal 5/4 and got 1.",
+          "FRAC-7.07/s4": "The product is exactly the whole number 1, which is the test for a reciprocal."
+        },
+        "templateId": "FRAC-7.07/t-exam-tank-word",
+        "numbers": [
+          "4",
+          "5",
+          "1",
+          "1",
+          "4",
+          "4",
+          "5"
+        ],
+        "distractors": [
+          {
+            "value": "16/25",
+            "mistakeId": "FRAC-7.07/m1",
+            "failingStep": "FRAC-7.07/s1",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "-16/25",
+            "mistakeId": "FRAC-7.07/m2",
+            "failingStep": "FRAC-7.07/s3",
+            "reveals": [
+              "FRAC-7.07"
+            ]
+          },
+          {
+            "value": "4/25",
             "mistakeId": "FRAC-7.07/m3",
             "failingStep": "FRAC-7.07/s3",
             "reveals": [

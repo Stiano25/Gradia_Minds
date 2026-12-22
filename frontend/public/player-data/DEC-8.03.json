@@ -226,7 +226,7 @@
       }
     },
     {
-      "instruction": "Write 0.(63) as a fraction.",
+      "instruction": "Write 0.(63) as a fraction in its simplest form.",
       "big": [
         [
           {
@@ -559,21 +559,21 @@
       "did": "treated the recurring decimal as if it stopped after the digits shown",
       "stepId": "DEC-8.03/s2",
       "prereqNodeId": "DEC-7.01",
-      "feedback": "A decimal that stops is over 100 (or over 10). This one goes on for ever, so it is bigger than that. Multiply by 100 and subtract."
+      "feedback": "This decimal goes on for ever, so it is bigger than one that stops. Give it a letter name, multiply, then subtract."
     },
     {
       "id": "DEC-8.03/m2",
       "did": "divided by 9 whatever the length of the repeating block",
       "stepId": "DEC-8.03/s2",
       "prereqNodeId": null,
-      "feedback": "Count the digits in the block. One digit gives 10 − 1 = 9, two digits give 100 − 1 = 99, not 9."
+      "feedback": "Count the digits that repeat. The number of nines must match."
     },
     {
       "id": "DEC-8.03/m3",
       "did": "used one nine too many for the block",
       "stepId": "DEC-8.03/s3",
       "prereqNodeId": null,
-      "feedback": "How many x are left after the subtraction? 100x − x = 99x, whatever the digits in the block."
+      "feedback": "You used too many nines. Use one nine for each digit that repeats."
     },
     {
       "id": "DEC-8.03/m4",
@@ -587,7 +587,7 @@
       "did": "turned the fraction upside down",
       "stepId": "DEC-8.03/s4",
       "prereqNodeId": "LINEQ-7.02",
-      "feedback": "That fraction is bigger than 1, but a proper recurring decimal is less than 1. Solve the line properly: x = the number left over ÷ the nines."
+      "feedback": "You turned the fraction upside down. The number left after you subtract goes on the top."
     },
     {
       "id": "DEC-8.03/m6",
@@ -2316,8 +2316,7 @@
         "context": null,
         "answer": "37/11",
         "accepted": [
-          "37/11",
-          "3 4/11"
+          "37/11"
         ],
         "form": "improper",
         "whys": {
@@ -2554,8 +2553,7 @@
         "context": null,
         "answer": "19/11",
         "accepted": [
-          "19/11",
-          "1 8/11"
+          "19/11"
         ],
         "form": "improper",
         "whys": {
@@ -2817,8 +2815,7 @@
         "context": null,
         "answer": "15/11",
         "accepted": [
-          "15/11",
-          "1 4/11"
+          "15/11"
         ],
         "form": "improper",
         "whys": {
@@ -2865,8 +2862,7 @@
         "context": null,
         "answer": "27/11",
         "accepted": [
-          "27/11",
-          "2 5/11"
+          "27/11"
         ],
         "form": "improper",
         "whys": {
@@ -2913,8 +2909,7 @@
         "context": null,
         "answer": "35/11",
         "accepted": [
-          "35/11",
-          "3 2/11"
+          "35/11"
         ],
         "form": "improper",
         "whys": {
@@ -3008,8 +3003,7 @@
         "context": null,
         "answer": "14/11",
         "accepted": [
-          "14/11",
-          "1 3/11"
+          "14/11"
         ],
         "form": "improper",
         "whys": {
@@ -3304,8 +3298,7 @@
         "context": null,
         "answer": "29/11",
         "accepted": [
-          "29/11",
-          "2 7/11"
+          "29/11"
         ],
         "form": "improper",
         "whys": {
@@ -3450,8 +3443,7 @@
         "context": null,
         "answer": "18/11",
         "accepted": [
-          "18/11",
-          "1 7/11"
+          "18/11"
         ],
         "form": "improper",
         "whys": {
@@ -3798,8 +3790,7 @@
         "context": null,
         "answer": "36/11",
         "accepted": [
-          "36/11",
-          "3 3/11"
+          "36/11"
         ],
         "form": "improper",
         "whys": {
@@ -3893,8 +3884,7 @@
         "context": null,
         "answer": "38/11",
         "accepted": [
-          "38/11",
-          "3 5/11"
+          "38/11"
         ],
         "form": "improper",
         "whys": {
@@ -4039,8 +4029,7 @@
         "context": null,
         "answer": "30/11",
         "accepted": [
-          "30/11",
-          "2 8/11"
+          "30/11"
         ],
         "form": "improper",
         "whys": {
@@ -4311,8 +4300,7 @@
         "context": null,
         "answer": "16/11",
         "accepted": [
-          "16/11",
-          "1 5/11"
+          "16/11"
         ],
         "form": "improper",
         "whys": {
@@ -4736,8 +4724,7 @@
         "context": null,
         "answer": "25/11",
         "accepted": [
-          "25/11",
-          "2 3/11"
+          "25/11"
         ],
         "form": "improper",
         "whys": {
@@ -4784,8 +4771,7 @@
         "context": null,
         "answer": "41/11",
         "accepted": [
-          "41/11",
-          "3 8/11"
+          "41/11"
         ],
         "form": "improper",
         "whys": {
@@ -5026,8 +5012,7 @@
         "context": null,
         "answer": "24/11",
         "accepted": [
-          "24/11",
-          "2 2/11"
+          "24/11"
         ],
         "form": "improper",
         "whys": {
@@ -5369,8 +5354,7 @@
         "context": null,
         "answer": "37/33",
         "accepted": [
-          "37/33",
-          "1 4/33"
+          "37/33"
         ],
         "form": "improper",
         "whys": {
@@ -5426,8 +5410,7 @@
         "context": null,
         "answer": "113/33",
         "accepted": [
-          "113/33",
-          "3 14/33"
+          "113/33"
         ],
         "form": "improper",
         "whys": {
@@ -5479,8 +5462,7 @@
         "context": null,
         "answer": "27/11",
         "accepted": [
-          "27/11",
-          "2 5/11"
+          "27/11"
         ],
         "form": "improper",
         "whys": {
@@ -5536,8 +5518,7 @@
         "context": null,
         "answer": "71/33",
         "accepted": [
-          "71/33",
-          "2 5/33"
+          "71/33"
         ],
         "form": "improper",
         "whys": {
@@ -5754,11 +5735,11 @@
       },
       {
         "id": "DEC-8.03/f4-01.1",
-        "prompt": "Imagine Baraka runs the same stretch of track again and again, so the fraction of a lap he has run grows 0.27, 0.2727, ...\n(a) Write 0.(27) as a fraction in its simplest form.",
+        "prompt": "Imagine a timer app shows 0.272727... of a lap.\n(a) Write 0.(27) as a fraction in its simplest form.",
         "group": "DEC-8.03/f4-01",
         "part": 1,
         "parts": 2,
-        "stem": "Imagine Baraka runs the same stretch of track again and again, so the fraction of a lap he has run grows 0.27, 0.2727, ...",
+        "stem": "Imagine a timer app shows 0.272727... of a lap.",
         "context": "laps",
         "answer": "3/11",
         "accepted": [
@@ -5773,8 +5754,7 @@
         },
         "templateId": "x-word-laps",
         "numbers": [
-          "0.27",
-          "0.2727",
+          "0.272727",
           "0",
           "27"
         ],
@@ -5807,11 +5787,11 @@
       },
       {
         "id": "DEC-8.03/f4-01.2",
-        "prompt": "Imagine Baraka runs the same stretch of track again and again, so the fraction of a lap he has run grows 0.27, 0.2727, ...\n(b) On the next lap Baraka has covered 0.2 of a lap and then the 7 repeats from there, giving 0.2(7). Write 0.2(7) as a fraction in its simplest form.",
+        "prompt": "Imagine a timer app shows 0.272727... of a lap.\n(b) Later the app shows 0.2(7) of a lap. Only the 7 repeats. Write 0.2(7) as a fraction in its simplest form.",
         "group": "DEC-8.03/f4-01",
         "part": 2,
         "parts": 2,
-        "stem": "Imagine Baraka runs the same stretch of track again and again, so the fraction of a lap he has run grows 0.27, 0.2727, ...",
+        "stem": "Imagine a timer app shows 0.272727... of a lap.",
         "earlier": [
           {
             "prompt": "(a) Write 0.(27) as a fraction in its simplest form.",
@@ -5832,13 +5812,11 @@
         },
         "templateId": "x-word-laps",
         "numbers": [
-          "0.27",
-          "0.2727",
+          "0.272727",
           "3",
           "11",
           "0.2",
           "7",
-          "0.2",
           "7",
           "0.2",
           "7"
@@ -6095,8 +6073,7 @@
         "context": null,
         "answer": "18/11",
         "accepted": [
-          "18/11",
-          "1 7/11"
+          "18/11"
         ],
         "form": "improper",
         "whys": {
@@ -6152,8 +6129,7 @@
         "context": null,
         "answer": "118/33",
         "accepted": [
-          "118/33",
-          "3 19/33"
+          "118/33"
         ],
         "form": "improper",
         "whys": {
@@ -6198,11 +6174,11 @@
       },
       {
         "id": "DEC-8.03/f8-01.1",
-        "prompt": "Imagine Baraka runs the same stretch of track again and again, so the fraction of a lap he has run grows 0.18, 0.1818, ...\n(a) Write 0.(18) as a fraction in its simplest form.",
+        "prompt": "Imagine a timer app shows 0.181818... of a lap.\n(a) Write 0.(18) as a fraction in its simplest form.",
         "group": "DEC-8.03/f8-01",
         "part": 1,
         "parts": 2,
-        "stem": "Imagine Baraka runs the same stretch of track again and again, so the fraction of a lap he has run grows 0.18, 0.1818, ...",
+        "stem": "Imagine a timer app shows 0.181818... of a lap.",
         "context": "laps",
         "answer": "2/11",
         "accepted": [
@@ -6217,8 +6193,7 @@
         },
         "templateId": "x-word-laps",
         "numbers": [
-          "0.18",
-          "0.1818",
+          "0.181818",
           "0",
           "18"
         ],
@@ -6251,11 +6226,11 @@
       },
       {
         "id": "DEC-8.03/f8-01.2",
-        "prompt": "Imagine Baraka runs the same stretch of track again and again, so the fraction of a lap he has run grows 0.18, 0.1818, ...\n(b) On the next lap Baraka has covered 0.1 of a lap and then the 8 repeats from there, giving 0.1(8). Write 0.1(8) as a fraction in its simplest form.",
+        "prompt": "Imagine a timer app shows 0.181818... of a lap.\n(b) Later the app shows 0.1(8) of a lap. Only the 8 repeats. Write 0.1(8) as a fraction in its simplest form.",
         "group": "DEC-8.03/f8-01",
         "part": 2,
         "parts": 2,
-        "stem": "Imagine Baraka runs the same stretch of track again and again, so the fraction of a lap he has run grows 0.18, 0.1818, ...",
+        "stem": "Imagine a timer app shows 0.181818... of a lap.",
         "earlier": [
           {
             "prompt": "(a) Write 0.(18) as a fraction in its simplest form.",
@@ -6276,13 +6251,11 @@
         },
         "templateId": "x-word-laps",
         "numbers": [
-          "0.18",
-          "0.1818",
+          "0.181818",
           "2",
           "11",
           "0.1",
           "8",
-          "0.1",
           "8",
           "0.1",
           "8"
@@ -6711,8 +6684,7 @@
         "context": null,
         "answer": "21/11",
         "accepted": [
-          "21/11",
-          "1 10/11"
+          "21/11"
         ],
         "form": "improper",
         "whys": {
@@ -6768,8 +6740,7 @@
         "context": null,
         "answer": "37/11",
         "accepted": [
-          "37/11",
-          "3 4/11"
+          "37/11"
         ],
         "form": "improper",
         "whys": {
@@ -6986,11 +6957,11 @@
       },
       {
         "id": "DEC-8.03/f18-01.1",
-        "prompt": "Imagine Baraka runs the same stretch of track again and again, so the fraction of a lap he has run grows 0.45, 0.4545, ...\n(a) Write 0.(45) as a fraction in its simplest form.",
+        "prompt": "Imagine a timer app shows 0.454545... of a lap.\n(a) Write 0.(45) as a fraction in its simplest form.",
         "group": "DEC-8.03/f18-01",
         "part": 1,
         "parts": 2,
-        "stem": "Imagine Baraka runs the same stretch of track again and again, so the fraction of a lap he has run grows 0.45, 0.4545, ...",
+        "stem": "Imagine a timer app shows 0.454545... of a lap.",
         "context": "laps",
         "answer": "5/11",
         "accepted": [
@@ -7005,8 +6976,7 @@
         },
         "templateId": "x-word-laps",
         "numbers": [
-          "0.45",
-          "0.4545",
+          "0.454545",
           "0",
           "45"
         ],
@@ -7039,11 +7009,11 @@
       },
       {
         "id": "DEC-8.03/f18-01.2",
-        "prompt": "Imagine Baraka runs the same stretch of track again and again, so the fraction of a lap he has run grows 0.45, 0.4545, ...\n(b) On the next lap Baraka has covered 0.4 of a lap and then the 5 repeats from there, giving 0.4(5). Write 0.4(5) as a fraction in its simplest form.",
+        "prompt": "Imagine a timer app shows 0.454545... of a lap.\n(b) Later the app shows 0.4(5) of a lap. Only the 5 repeats. Write 0.4(5) as a fraction in its simplest form.",
         "group": "DEC-8.03/f18-01",
         "part": 2,
         "parts": 2,
-        "stem": "Imagine Baraka runs the same stretch of track again and again, so the fraction of a lap he has run grows 0.45, 0.4545, ...",
+        "stem": "Imagine a timer app shows 0.454545... of a lap.",
         "earlier": [
           {
             "prompt": "(a) Write 0.(45) as a fraction in its simplest form.",
@@ -7064,13 +7034,11 @@
         },
         "templateId": "x-word-laps",
         "numbers": [
-          "0.45",
-          "0.4545",
+          "0.454545",
           "5",
           "11",
           "0.4",
           "5",
-          "0.4",
           "5",
           "0.4",
           "5"
@@ -7162,11 +7130,11 @@
       },
       {
         "id": "DEC-8.03/f25-01.1",
-        "prompt": "Imagine Baraka runs the same stretch of track again and again, so the fraction of a lap he has run grows 0.36, 0.3636, ...\n(a) Write 0.(36) as a fraction in its simplest form.",
+        "prompt": "Imagine a timer app shows 0.363636... of a lap.\n(a) Write 0.(36) as a fraction in its simplest form.",
         "group": "DEC-8.03/f25-01",
         "part": 1,
         "parts": 2,
-        "stem": "Imagine Baraka runs the same stretch of track again and again, so the fraction of a lap he has run grows 0.36, 0.3636, ...",
+        "stem": "Imagine a timer app shows 0.363636... of a lap.",
         "context": "laps",
         "answer": "4/11",
         "accepted": [
@@ -7181,8 +7149,7 @@
         },
         "templateId": "x-word-laps",
         "numbers": [
-          "0.36",
-          "0.3636",
+          "0.363636",
           "0",
           "36"
         ],
@@ -7215,11 +7182,11 @@
       },
       {
         "id": "DEC-8.03/f25-01.2",
-        "prompt": "Imagine Baraka runs the same stretch of track again and again, so the fraction of a lap he has run grows 0.36, 0.3636, ...\n(b) On the next lap Baraka has covered 0.3 of a lap and then the 6 repeats from there, giving 0.3(6). Write 0.3(6) as a fraction in its simplest form.",
+        "prompt": "Imagine a timer app shows 0.363636... of a lap.\n(b) Later the app shows 0.3(6) of a lap. Only the 6 repeats. Write 0.3(6) as a fraction in its simplest form.",
         "group": "DEC-8.03/f25-01",
         "part": 2,
         "parts": 2,
-        "stem": "Imagine Baraka runs the same stretch of track again and again, so the fraction of a lap he has run grows 0.36, 0.3636, ...",
+        "stem": "Imagine a timer app shows 0.363636... of a lap.",
         "earlier": [
           {
             "prompt": "(a) Write 0.(36) as a fraction in its simplest form.",
@@ -7240,13 +7207,11 @@
         },
         "templateId": "x-word-laps",
         "numbers": [
-          "0.36",
-          "0.3636",
+          "0.363636",
           "4",
           "11",
           "0.3",
           "6",
-          "0.3",
           "6",
           "0.3",
           "6"
@@ -7287,8 +7252,7 @@
         "context": null,
         "answer": "12/11",
         "accepted": [
-          "12/11",
-          "1 1/11"
+          "12/11"
         ],
         "form": "improper",
         "whys": {
@@ -7344,8 +7308,7 @@
         "context": null,
         "answer": "82/33",
         "accepted": [
-          "82/33",
-          "2 16/33"
+          "82/33"
         ],
         "form": "improper",
         "whys": {
@@ -7455,8 +7418,7 @@
         "context": null,
         "answer": "28/11",
         "accepted": [
-          "28/11",
-          "2 6/11"
+          "28/11"
         ],
         "form": "improper",
         "whys": {
@@ -7512,8 +7474,7 @@
         "context": null,
         "answer": "127/33",
         "accepted": [
-          "127/33",
-          "3 28/33"
+          "127/33"
         ],
         "form": "improper",
         "whys": {
@@ -7571,8 +7532,7 @@
         "context": null,
         "answer": "43/11",
         "accepted": [
-          "43/11",
-          "3 10/11"
+          "43/11"
         ],
         "form": "improper",
         "whys": {
@@ -7790,8 +7750,7 @@
         "context": null,
         "answer": "30/11",
         "accepted": [
-          "30/11",
-          "2 8/11"
+          "30/11"
         ],
         "form": "improper",
         "whys": {
@@ -7847,8 +7806,7 @@
         "context": null,
         "answer": "74/33",
         "accepted": [
-          "74/33",
-          "2 8/33"
+          "74/33"
         ],
         "form": "improper",
         "whys": {
@@ -8008,8 +7966,7 @@
         "context": null,
         "answer": "26/11",
         "accepted": [
-          "26/11",
-          "2 4/11"
+          "26/11"
         ],
         "form": "improper",
         "whys": {
@@ -8065,8 +8022,7 @@
         "context": null,
         "answer": "36/11",
         "accepted": [
-          "36/11",
-          "3 3/11"
+          "36/11"
         ],
         "form": "improper",
         "whys": {
@@ -8348,8 +8304,7 @@
         "context": null,
         "answer": "23/11",
         "accepted": [
-          "23/11",
-          "2 1/11"
+          "23/11"
         ],
         "form": "improper",
         "whys": {
@@ -8405,8 +8360,7 @@
         "context": null,
         "answer": "27/11",
         "accepted": [
-          "27/11",
-          "2 5/11"
+          "27/11"
         ],
         "form": "improper",
         "whys": {
@@ -8458,8 +8412,7 @@
         "context": null,
         "answer": "47/33",
         "accepted": [
-          "47/33",
-          "1 14/33"
+          "47/33"
         ],
         "form": "improper",
         "whys": {
@@ -8515,8 +8468,7 @@
         "context": null,
         "answer": "38/11",
         "accepted": [
-          "38/11",
-          "3 5/11"
+          "38/11"
         ],
         "form": "improper",
         "whys": {
@@ -8568,8 +8520,7 @@
         "context": null,
         "answer": "70/33",
         "accepted": [
-          "70/33",
-          "2 4/33"
+          "70/33"
         ],
         "form": "improper",
         "whys": {
@@ -8625,8 +8576,7 @@
         "context": null,
         "answer": "94/33",
         "accepted": [
-          "94/33",
-          "2 28/33"
+          "94/33"
         ],
         "form": "improper",
         "whys": {
@@ -8678,8 +8628,7 @@
         "context": null,
         "answer": "31/11",
         "accepted": [
-          "31/11",
-          "2 9/11"
+          "31/11"
         ],
         "form": "improper",
         "whys": {
@@ -9486,8 +9435,7 @@
         "context": null,
         "answer": "28/11",
         "accepted": [
-          "28/11",
-          "2 6/11"
+          "28/11"
         ],
         "form": "improper",
         "whys": {
@@ -9643,8 +9591,7 @@
         "context": null,
         "answer": "82/33",
         "accepted": [
-          "82/33",
-          "2 16/33"
+          "82/33"
         ],
         "form": "improper",
         "whys": {

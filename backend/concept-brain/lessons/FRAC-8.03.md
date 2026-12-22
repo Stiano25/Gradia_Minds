@@ -52,6 +52,7 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 | FRAC-8.03/m2 | 27/16 | worked the bracket (9/4) but multiplied by 3/4 instead of flipping it | s3 | FRAC-7.10 | "The sign is ÷. Flip the second fraction and multiply. Is 27/16 bigger than 9/4?" |
 | FRAC-8.03/m3 | 1/3 | flipped the wrong fraction: 4/9 × 3/4 | s3 | FRAC-7.10 | "Only the fraction after the ÷ flips. Which one is that?" |
 | FRAC-8.03/m4 | 1 | changed 3 1/2 to 4/2 (whole + top over bottom), so the bracket became 4/2 - 5/4 = 3/4 | s1 | ROOT-mixed-numbers-to-improper-fractions | "3 1/2 is 3 wholes and a half. How many halves is that? Multiply the whole by the bottom first." |
+| FRAC-8.03/m5 | 2 4/5 (full plots) | did not round down to full plots | s5 | FRAC-8.03 | "Only full plots count. A part of a plot is not a full plot, so round down." |
 
 ## Wording variations
 "Work out", "Evaluate", "Find the value of", "Calculate, giving your answer as a mixed number", "How many ... can be made", "How much is left", "Hence, or otherwise, find ...".

@@ -744,38 +744,38 @@
   "mistakes": [
     {
       "id": "INT-8.02/m1",
-      "did": "thought −5 is bigger than −2 because 5 is bigger than 2",
+      "did": "thought a number below zero is bigger because its size is bigger",
       "stepId": "INT-8.02/s3",
       "prereqNodeId": null,
-      "feedback": "Which is further left, −5 or −2? Which is colder?"
+      "feedback": "Which is further left on the line? Further left is smaller."
     },
     {
       "id": "INT-8.02/m2",
-      "did": "picked the number with the smallest size, ignoring signs",
+      "did": "looked at the sizes and ignored the signs",
       "stepId": "INT-8.02/s3",
       "prereqNodeId": null,
-      "feedback": "Is any number on your line to the left of 0?"
+      "feedback": "Which numbers are below zero? They go to the left of zero."
     },
     {
       "id": "INT-8.02/m3",
-      "did": "read the line from the right and chose the largest",
+      "did": "read the line from the wrong end, or moved the wrong way",
       "stepId": "INT-8.02/s3",
       "prereqNodeId": null,
-      "feedback": "Smallest is on the left. Which end did you read from?"
+      "feedback": "Left is smaller and right is bigger. Which way does this question need?"
     },
     {
       "id": "INT-8.02/m4",
-      "did": "dropped the minus sign on −5 and wrote it as 5",
+      "did": "dropped or ignored a minus sign",
       "stepId": "INT-8.02/s2",
       "prereqNodeId": "INT-8.01",
-      "feedback": "Is −5 above zero or below zero? Which side does it go?"
+      "feedback": "Is the number above zero or below zero? Keep its sign."
     },
     {
       "id": "INT-8.02/m5",
-      "did": "combined the sizes the wrong way: added them when both numbers are on the same side of 0, or gave only one of the sizes",
+      "did": "added or took away the sizes the wrong way, or gave only one size",
       "stepId": "INT-8.02/s2",
       "prereqNodeId": null,
-      "feedback": "Count the steps from the first number to the second, not from 0. Are they on the same side of 0?"
+      "feedback": "Count the steps from one number to the other, not from zero. Are they on the same side of zero?"
     }
   ],
   "nudges": [],

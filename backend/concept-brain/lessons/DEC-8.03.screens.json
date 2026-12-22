@@ -45,7 +45,7 @@
       ]}
     },
     {
-      "instruction": "Write 0.(63) as a fraction.",
+      "instruction": "Write 0.(63) as a fraction in its simplest form.",
       "big": [[{"t":"0.(63)"}]],
       "check": {"choices": [
         {"t":"7/11","ok":true,"why":"Yes. 99x = 63, and 63/99 = 7/11."},

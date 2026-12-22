@@ -69,16 +69,16 @@
       ]}
     },
     {
-      "instruction": "72 red, 108 blue beads: how many bracelets?",
-      "check": {"choices": [
+      "instruction": "Most identical bracelets, no beads left over.",
+      "check": {"question":"72 red and 108 blue beads. How many bracelets?","choices": [
         {"t":"36","ok":true,"why":"Yes. GCD of 72 and 108 is 36."},
         {"t":"216","why":"216 bracelets needs 216 red beads. GCD is 36."},
-        {"t":"2","why":"2 is the beads in each bracelet, not the count."}
+        {"t":"2","why":"2 is the red beads in each bracelet, not the count."}
       ]}
     },
     {
       "instruction": "Spot the mistake.",
-      "check": {"question":"Ama wrote 216 bracelets. What did she do?","choices": [
+      "check": {"question":"72 red, 108 blue beads in equal bracelets. Ama wrote 216 bracelets. What did she do?","choices": [
         {"t":"used the LCM","ok":true,"why":"Yes. She found the LCM, not the GCD."},
         {"t":"added the beads","why":"That gives 180, not 216."},
         {"t":"multiplied the beads","why":"That gives 7776, not 216."}
@@ -87,10 +87,10 @@
     },
     {
       "instruction": "Spot the mistake.",
-      "check": {"question":"Ben wrote 12 bracelets. What went wrong?","choices": [
+      "check": {"question":"72 red, 108 blue beads in equal bracelets. Ben wrote 12 bracelets. What went wrong?","choices": [
         {"t":"lost a shared 3","ok":true,"why":"Yes. He kept 2² × 3 only."},
         {"t":"used the LCM","why":"That gives 216, not 12."},
-        {"t":"gave beads per bracelet","why":"That gives 2, not 12."}
+        {"t":"gave red beads per bracelet","why":"That gives 2, not 12."}
       ]},
       "mistake": {"wrong":"72 red and 108 blue: 12 bracelets","note":"Both divide by 3 twice: GCD = 2² × 3² = 36."}
     },

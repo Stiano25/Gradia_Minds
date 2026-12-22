@@ -32,6 +32,8 @@ function show(v) {
   return (neg ? '-' : '') + (fp ? `${ip}.${fp}` : `${ip}`);
 }
 const ratOf = (v) => rat(v, K);
+// a rounded value written with its k decimal places (3.6 to 2 places is 3.60)
+const showDp = (v, k) => (k > 0 ? (v / K).toFixed(k) : show(v));
 
 // Thousandths arithmetic that refuses to be inexact: every decimal step stays whole.
 function mul(x, y) {
@@ -233,7 +235,7 @@ function roundPart(a, b, c, sf, prompt, order, extra = {}) {
   const why = {
     [S(2)]: `You multiplied first: ${show(a)} x ${show(b)} = ${show(prod)}.`,
     [S(3)]: `${show(a)} x ${show(b)} = ${show(prod)}, then ${show(prod)} - ${show(c)} = ${show(exactK)}.`,
-    [S(4)]: `${show(a)} x ${show(b)} - ${show(c)} = ${show(exactK)}. Round only at the end: ${show(r)}.`,
+    [S(4)]: `${show(a)} x ${show(b)} - ${show(c)} = ${show(exactK)}. Round only at the end: ${showDp(r, k)}.`,
   };
   return part(r, ratOf(r), wrong, prompt, order, why, {
     round: { nearest: step / K },
@@ -276,7 +278,7 @@ function roundToPart(v, sf, prompt, order, extra = {}) {
     4: r !== 0 && Number.isInteger(r / 10) ? { value: ratOf(r / 10), mistake: M(3) } : null,
   };
   const why = {
-    [S(4)]: `You rounded ${show(v)} to ${sf} significant figure${sf === 1 ? '' : 's'}: ${show(r)}.`,
+    [S(4)]: `You rounded ${show(v)} to ${sf} significant figure${sf === 1 ? '' : 's'}: ${showDp(r, k)}.`,
   };
   return part(r, ratOf(r), wrong, prompt, order, why, {
     round: { nearest: step / K },
@@ -328,16 +330,16 @@ export default {
   steps: [S(1), S(2), S(3), S(4)],
   mistakes: {
     [M(1)]: {
-      id: M(1), did: 'worked left to right instead of multiplying first', step: S(2), reveals: [N],
-      feedback: 'Multiply comes before adding or subtracting. Do the product on its own first.',
+      id: M(1), did: 'did the steps in the wrong order', step: S(2), reveals: [N],
+      feedback: 'Check the order: brackets first, then × and ÷, then + and −.',
     },
     [M(2)]: {
-      id: M(2), did: 'forgot the point in the product', step: S(2), reveals: ['DEC-7.03'],
-      feedback: 'Count the decimal places in both numbers, then put that many back in the product.',
+      id: M(2), did: 'got a place value wrong, often by losing the point', step: S(2), reveals: ['DEC-7.03'],
+      feedback: 'Estimate the size of the answer. Then check the point and the places.',
     },
     [M(3)]: {
-      id: M(3), did: 'counted too few decimal places in the product', step: S(2), reveals: ['DEC-7.03'],
-      feedback: 'Add the decimal places of the two numbers you multiplied. Every place has to come back.',
+      id: M(3), did: 'put the point or the rounding in the wrong place', step: S(2), reveals: ['DEC-7.03'],
+      feedback: 'Check how big the answer should be. Then check the point and any rounding.',
     },
     [M(4)]: {
       id: M(4), did: 'subtracted the wrong way round', step: S(3), reveals: [N],

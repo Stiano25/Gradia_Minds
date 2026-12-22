@@ -305,6 +305,11 @@
     },
     {
       "instruction": "@tap [[Press]] the buttons for the road workers.",
+      "lines": [
+        "12 workers build 900 m of road in 15 days.",
+        "After 5 days, 6 workers leave.",
+        "How many more days for the rest?"
+      ],
       "reveal": [
         {
           "button": "One worker, one day",
@@ -399,7 +404,7 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "A learner wrote 960 ÷ 15 = 64 days for the trench. What went wrong?",
+        "question": "5 workers dig 300 m in 4 days. 8 workers must dig 960 m. A learner wrote 960 ÷ 15 = 64 days. What went wrong?",
         "choices": [
           {
             "t": "Forgot the 8 workers",
@@ -702,42 +707,42 @@
       "did": "divided by the work one worker does in a day and never multiplied by the new group",
       "stepId": "RATIO-9.02/s2",
       "prereqNodeId": null,
-      "feedback": "That is what ONE worker does. Your new group has more hands than that, so multiply by the size of the group first."
+      "feedback": "This is about ONE worker or machine only. Now think about the whole group."
     },
     {
       "id": "RATIO-9.02/m2",
       "did": "worked out the one-worker rate with the workers only and forgot the days",
       "stepId": "RATIO-9.02/s1",
       "prereqNodeId": null,
-      "feedback": "The job did not take one day. Divide the job by the workers AND by the days to get one worker’s day."
+      "feedback": "Check your working. Work depends on the workers AND the days together. If some work is already done, take it off."
     },
     {
       "id": "RATIO-9.02/m3",
       "did": "used worker-days and ignored that the size of the job changed",
       "stepId": "RATIO-9.02/s3",
       "prereqNodeId": "RATIO-9.01",
-      "feedback": "The job is a different size now. Did your answer use the new job size at all?"
+      "feedback": "Check that you used the job and the number of workers that this question asks about."
     },
     {
       "id": "RATIO-9.02/m4",
       "did": "stopped at how much the group gets through in one day",
       "stepId": "RATIO-9.02/s3",
       "prereqNodeId": null,
-      "feedback": "That is one day of work. How many of those days fit into the job? Divide by it."
+      "feedback": "You stopped too soon. That number is only a step on the way. Read what the question asks for."
     },
     {
       "id": "RATIO-9.02/m5",
       "did": "divided the other way round, per day over the job",
       "stepId": "RATIO-9.02/s3",
       "prereqNodeId": null,
-      "feedback": "Days = job ÷ job per day. Dividing the other way gives a sliver of a day, which cannot be right for a whole job."
+      "feedback": "You divided the wrong way round. Check what must be divided by what. Does the size of your answer make sense?"
     },
     {
       "id": "RATIO-9.02/m6",
       "did": "scaled the old days by the change in the job and ignored the change in the group",
       "stepId": "RATIO-9.02/s2",
       "prereqNodeId": "RATIO-9.01",
-      "feedback": "A bigger group works faster. Did your answer use the new group at all?"
+      "feedback": "The group changed as well. Did your answer use the new number of workers or machines?"
     }
   ],
   "nudges": [],
@@ -8552,7 +8557,7 @@
         },
         "whys": {
           "RATIO-9.02/s1": "You kept the one-day rate of 4 m of road per worker.",
-          "RATIO-9.02/s2": "Every day of the deadline adds one more worker's share, so the group must clear 4 × 9 = 36 m of road a day.",
+          "RATIO-9.02/s2": "One worker does 4 × 9 = 36 m of road in 9 days, so divide the 396 by 36.",
           "RATIO-9.02/s3": "396 ÷ (4 × 9) = 11 workers.",
           "RATIO-9.02/s4": "You checked it: 11 × 4 × 9 = 396 m of road."
         },
@@ -8949,7 +8954,7 @@
         },
         "whys": {
           "RATIO-9.02/s1": "You kept the one-day rate of 35 seedlings per drone.",
-          "RATIO-9.02/s2": "Every day of the deadline adds one more worker's share, so the group must clear 35 × 3 = 105 seedlings a day.",
+          "RATIO-9.02/s2": "One drone does 35 × 3 = 105 seedlings in 3 days, so divide the 525 by 105.",
           "RATIO-9.02/s3": "525 ÷ (35 × 3) = 5 drones.",
           "RATIO-9.02/s4": "You checked it: 5 × 35 × 3 = 525 seedlings."
         },
@@ -9155,7 +9160,7 @@
         },
         "whys": {
           "RATIO-9.02/s1": "You kept the one-day rate of 9 desks per carpenter.",
-          "RATIO-9.02/s2": "Every day of the deadline adds one more worker's share, so the group must clear 9 × 9 = 81 desks a day.",
+          "RATIO-9.02/s2": "One carpenter does 9 × 9 = 81 desks in 9 days, so divide the 324 by 81.",
           "RATIO-9.02/s3": "324 ÷ (9 × 9) = 4 carpenters.",
           "RATIO-9.02/s4": "You checked it: 4 × 9 × 9 = 324 desks."
         },
@@ -9353,7 +9358,7 @@
         },
         "whys": {
           "RATIO-9.02/s1": "You kept the one-day rate of 8 desks per carpenter.",
-          "RATIO-9.02/s2": "Every day of the deadline adds one more worker's share, so the group must clear 8 × 2 = 16 desks a day.",
+          "RATIO-9.02/s2": "One carpenter does 8 × 2 = 16 desks in 2 days, so divide the 512 by 16.",
           "RATIO-9.02/s3": "512 ÷ (8 × 2) = 32 carpenters.",
           "RATIO-9.02/s4": "You checked it: 32 × 8 × 2 = 512 desks."
         },
@@ -9559,7 +9564,7 @@
         },
         "whys": {
           "RATIO-9.02/s1": "You kept the one-day rate of 29 seedlings per drone.",
-          "RATIO-9.02/s2": "Every day of the deadline adds one more worker's share, so the group must clear 29 × 4 = 116 seedlings a day.",
+          "RATIO-9.02/s2": "One drone does 29 × 4 = 116 seedlings in 4 days, so divide the 580 by 116.",
           "RATIO-9.02/s3": "580 ÷ (29 × 4) = 5 drones.",
           "RATIO-9.02/s4": "You checked it: 5 × 29 × 4 = 580 seedlings."
         },
@@ -9765,7 +9770,7 @@
         },
         "whys": {
           "RATIO-9.02/s1": "You kept the one-day rate of 4 m of road per worker.",
-          "RATIO-9.02/s2": "Every day of the deadline adds one more worker's share, so the group must clear 4 × 16 = 64 m of road a day.",
+          "RATIO-9.02/s2": "One worker does 4 × 16 = 64 m of road in 16 days, so divide the 576 by 64.",
           "RATIO-9.02/s3": "576 ÷ (4 × 16) = 9 workers.",
           "RATIO-9.02/s4": "You checked it: 9 × 4 × 16 = 576 m of road."
         },
@@ -9970,7 +9975,7 @@
         },
         "whys": {
           "RATIO-9.02/s1": "You kept the one-day rate of 26 seedlings per drone.",
-          "RATIO-9.02/s2": "Every day of the deadline adds one more worker's share, so the group must clear 26 × 3 = 78 seedlings a day.",
+          "RATIO-9.02/s2": "One drone does 26 × 3 = 78 seedlings in 3 days, so divide the 546 by 78.",
           "RATIO-9.02/s3": "546 ÷ (26 × 3) = 7 drones.",
           "RATIO-9.02/s4": "You checked it: 7 × 26 × 3 = 546 seedlings."
         },
@@ -10176,7 +10181,7 @@
         },
         "whys": {
           "RATIO-9.02/s1": "You kept the one-day rate of 6 desks per carpenter.",
-          "RATIO-9.02/s2": "Every day of the deadline adds one more worker's share, so the group must clear 6 × 5 = 30 desks a day.",
+          "RATIO-9.02/s2": "One carpenter does 6 × 5 = 30 desks in 5 days, so divide the 240 by 30.",
           "RATIO-9.02/s3": "240 ÷ (6 × 5) = 8 carpenters.",
           "RATIO-9.02/s4": "You checked it: 8 × 6 × 5 = 240 desks."
         },
@@ -10766,7 +10771,7 @@
         },
         "whys": {
           "RATIO-9.02/s1": "You kept the one-day rate of 11 desks per carpenter.",
-          "RATIO-9.02/s2": "Every day of the deadline adds one more worker's share, so the group must clear 11 × 4 = 44 desks a day.",
+          "RATIO-9.02/s2": "One carpenter does 11 × 4 = 44 desks in 4 days, so divide the 528 by 44.",
           "RATIO-9.02/s3": "528 ÷ (11 × 4) = 12 carpenters.",
           "RATIO-9.02/s4": "You checked it: 12 × 11 × 4 = 528 desks."
         },
@@ -10972,7 +10977,7 @@
         },
         "whys": {
           "RATIO-9.02/s1": "You kept the one-day rate of 3 m of road per worker.",
-          "RATIO-9.02/s2": "Every day of the deadline adds one more worker's share, so the group must clear 3 × 16 = 48 m of road a day.",
+          "RATIO-9.02/s2": "One worker does 3 × 16 = 48 m of road in 16 days, so divide the 432 by 48.",
           "RATIO-9.02/s3": "432 ÷ (3 × 16) = 9 workers.",
           "RATIO-9.02/s4": "You checked it: 9 × 3 × 16 = 432 m of road."
         },
@@ -11177,7 +11182,7 @@
         },
         "whys": {
           "RATIO-9.02/s1": "You kept the one-day rate of 8 desks per carpenter.",
-          "RATIO-9.02/s2": "Every day of the deadline adds one more worker's share, so the group must clear 8 × 2 = 16 desks a day.",
+          "RATIO-9.02/s2": "One carpenter does 8 × 2 = 16 desks in 2 days, so divide the 320 by 16.",
           "RATIO-9.02/s3": "320 ÷ (8 × 2) = 20 carpenters.",
           "RATIO-9.02/s4": "You checked it: 20 × 8 × 2 = 320 desks."
         },
@@ -11383,7 +11388,7 @@
         },
         "whys": {
           "RATIO-9.02/s1": "You kept the one-day rate of 6 m of road per worker.",
-          "RATIO-9.02/s2": "Every day of the deadline adds one more worker's share, so the group must clear 6 × 8 = 48 m of road a day.",
+          "RATIO-9.02/s2": "One worker does 6 × 8 = 48 m of road in 8 days, so divide the 720 by 48.",
           "RATIO-9.02/s3": "720 ÷ (6 × 8) = 15 workers.",
           "RATIO-9.02/s4": "You checked it: 15 × 6 × 8 = 720 m of road."
         },
@@ -11588,7 +11593,7 @@
         },
         "whys": {
           "RATIO-9.02/s1": "You kept the one-day rate of 7 desks per carpenter.",
-          "RATIO-9.02/s2": "Every day of the deadline adds one more worker's share, so the group must clear 7 × 2 = 14 desks a day.",
+          "RATIO-9.02/s2": "One carpenter does 7 × 2 = 14 desks in 2 days, so divide the 224 by 14.",
           "RATIO-9.02/s3": "224 ÷ (7 × 2) = 16 carpenters.",
           "RATIO-9.02/s4": "You checked it: 16 × 7 × 2 = 224 desks."
         },
@@ -11794,7 +11799,7 @@
         },
         "whys": {
           "RATIO-9.02/s1": "You kept the one-day rate of 6 m of road per worker.",
-          "RATIO-9.02/s2": "Every day of the deadline adds one more worker's share, so the group must clear 6 × 16 = 96 m of road a day.",
+          "RATIO-9.02/s2": "One worker does 6 × 16 = 96 m of road in 16 days, so divide the 1920 by 96.",
           "RATIO-9.02/s3": "1920 ÷ (6 × 16) = 20 workers.",
           "RATIO-9.02/s4": "You checked it: 20 × 6 × 16 = 1920 m of road."
         },
@@ -11999,7 +12004,7 @@
         },
         "whys": {
           "RATIO-9.02/s1": "You kept the one-day rate of 37 seedlings per drone.",
-          "RATIO-9.02/s2": "Every day of the deadline adds one more worker's share, so the group must clear 37 × 5 = 185 seedlings a day.",
+          "RATIO-9.02/s2": "One drone does 37 × 5 = 185 seedlings in 5 days, so divide the 1110 by 185.",
           "RATIO-9.02/s3": "1110 ÷ (37 × 5) = 6 drones.",
           "RATIO-9.02/s4": "You checked it: 6 × 37 × 5 = 1110 seedlings."
         },
@@ -12205,7 +12210,7 @@
         },
         "whys": {
           "RATIO-9.02/s1": "You kept the one-day rate of 5 m of road per worker.",
-          "RATIO-9.02/s2": "Every day of the deadline adds one more worker's share, so the group must clear 5 × 15 = 75 m of road a day.",
+          "RATIO-9.02/s2": "One worker does 5 × 15 = 75 m of road in 15 days, so divide the 900 by 75.",
           "RATIO-9.02/s3": "900 ÷ (5 × 15) = 12 workers.",
           "RATIO-9.02/s4": "You checked it: 12 × 5 × 15 = 900 m of road."
         },

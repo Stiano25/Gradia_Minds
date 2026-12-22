@@ -14,39 +14,39 @@
   "mistakes": [
     {
       "id": "POW-9.06/m1",
-      "did": "added the indices (2 + 5)",
+      "did": "added the indices",
       "step": "POW-9.06/s2",
       "reveals": [
         "POW-9.04"
       ],
-      "feedback": "(p²)⁵ is p² written five times. How many p's is that in total?"
+      "feedback": "For a power of a power, the indices are multiplied, not added."
     },
     {
       "id": "POW-9.06/m2",
-      "did": "worked out 2⁵ instead of 2 × 5",
+      "did": "raised the inside index to the outside index",
       "step": "POW-9.06/s2",
       "reveals": [
         "POW-9.03"
       ],
-      "feedback": "The indices are multiplied: 2 × 5. They are not a power of each other."
+      "feedback": "The indices are multiplied. They are not a power of each other."
     },
     {
       "id": "POW-9.06/m3",
-      "did": "worked out 5² instead of 2 × 5",
+      "did": "raised the outside index to the inside index",
       "step": "POW-9.06/s2",
       "reveals": [
         "POW-9.03"
       ],
-      "feedback": "Do not raise one index to the other. Two groups of five is 2 × 5."
+      "feedback": "Do not raise one index to the other. The indices are multiplied."
     },
     {
       "id": "POW-9.06/m4",
-      "did": "multiplied the indices but wrote the answer as a coefficient",
+      "did": "multiplied the indices but did not finish the answer",
       "step": "POW-9.06/s2",
       "reveals": [
         "POW-9.03"
       ],
-      "feedback": "The 10 counts how many p's, so it is a small number above p."
+      "feedback": "Check that every part is still in your answer. An index is a small number above its base."
     }
   ],
   "questions": [
@@ -243,7 +243,7 @@
           "label": null,
           "prompt": "Express (x^12)^2 with one index.",
           "why": {
-            "POW-9.06/s1": "The 2 outside means the bracket is written twice.",
+            "POW-9.06/s1": "The 2 outside means the bracket is written 2 times.",
             "POW-9.06/s2": "Multiply the indices: 12 × 2 = 24.",
             "POW-9.06/s3": "The base stays x, so the answer is x^24."
           },
@@ -1494,7 +1494,7 @@
         "base": 3,
         "inside": 4
       },
-      "stem": "A square tile has sides of 3^4 cm. A second square tile has sides as long as the area of the first tile.",
+      "stem": "A square tile has sides of 3^4 cm. For a second square tile, the side in cm is the same number as the first area in cm^2.",
       "parts": [
         {
           "label": "(a)",

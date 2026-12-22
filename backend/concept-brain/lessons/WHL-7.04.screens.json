@@ -49,7 +49,7 @@
    "steps": ["s4"],
    "instruction": "Check by rounding.",
    "check": {
-    "question": "About how big should the answer be?",
+    "question": "2,350 × 30: about how big should the answer be?",
     "choices": [
      { "t": "About 60,000", "ok": true, "why": "2,350 is near 2,000, and 2,000 × 30 = 60,000. 70,500 is close." },
      { "t": "About 6,000", "why": "That is far too small. Even one day is 2,350." },
@@ -90,7 +90,7 @@
   {
    "instruction": "Order the steps.",
    "check": {
-    "question": "Why multiply before you subtract here?",
+    "question": "A school needs 8 books for each of 1,250 learners. It has 3,400. Why multiply before you subtract?",
     "choices": [
      { "t": "You need the total before taking away", "ok": true, "why": "First find all the books needed, then take off the ones already in the store." },
      { "t": "Multiply is always first", "why": "Not always. It is first here because the total must be found before subtracting." },

@@ -413,11 +413,11 @@
           {
             "t": "No: start at the first non-zero digit",
             "ok": true,
-            "why": "Yes. 0.0456 has 2 s.f., not 5."
+            "why": "Yes. 0.0456 has 3 s.f. (4, 5, 6), not 5."
           },
           {
             "t": "Yes: every zero counts",
-            "why": "0.0456 has 2 s.f., not 5."
+            "why": "0.0456 has 3 s.f. (4, 5, 6), not 5."
           },
           {
             "t": "Only the last zero counts",
@@ -563,7 +563,7 @@
       "did": "kept the right figures but cut off without rounding up",
       "stepId": "DEC-8.05/s3",
       "prereqNodeId": null,
-      "feedback": "Look at the next digit. Is it 5 or more? Then the last figure you kept goes up."
+      "feedback": "Look at the next digit. Is it five or more? Then the last figure you kept goes up."
     },
     {
       "id": "DEC-8.05/m3",

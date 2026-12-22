@@ -9,6 +9,9 @@
   {
    "steps": ["s1"],
    "instruction": "Split at the words. Press the buttons.",
+   "big": [
+    [ { "t": "three million, two hundred and five thousand, six hundred" } ]
+   ],
    "reveal": [
     { "button": "Millions part", "rows": [ [ { "t": "3 million" } ] ] },
     { "button": "Thousands part", "rows": [ [ { "t": "205 thousand" } ] ] },
@@ -29,7 +32,10 @@
   },
   {
    "steps": ["s2"],
-   "instruction": "Each part becomes three digits. Press the buttons.",
+   "instruction": "Every group after the first takes three digits. Press the buttons.",
+   "big": [
+    [ { "t": "three million, two hundred and five thousand, six hundred" } ]
+   ],
    "reveal": [
     { "button": "Millions", "rows": [ [ { "t": "3" } ] ] },
     { "button": "Thousands", "rows": [ [ { "t": "205" } ] ] },
@@ -69,10 +75,10 @@
   {
    "instruction": "Spot the mistake.",
    "check": {
-    "question": "Grace wrote 3,000,805. What went wrong?",
+    "question": "Grace had to write three million, two hundred and five thousand, six hundred in numerals. She wrote 3,000,805. What went wrong?",
     "choices": [
      { "t": "She added 205 instead of 205 thousand", "ok": true, "why": "Thousand means times 1,000, so it is 205,000, not 205." },
-     { "t": "It is right", "why": "It is not. Check the number of digits: a millions number has seven digits." },
+     { "t": "It is right", "why": "It is not. 205 thousand is 205,000, so the answer is 3,205,600." },
      { "t": "She used too many zeros", "why": "The problem is the thousand group, not extra zeros." }
     ]
    }
@@ -102,11 +108,11 @@
   },
   {
    "instruction": "State the rule.",
-   "rule": {"text":"Split the words at million and thousand.\nWrite each group in three digits.\nJoin the groups with commas.","say":"Split the words at million and thousand."},
+   "rule": {"text":"Split the words at million and thousand.\nEvery group after the first takes three digits.\nJoin the groups with commas.","say":"Split the words at million and thousand."},
    "check": {
     "question": "How do you turn words into digits?",
     "choices": [
-     { "t": "Split at million and thousand, write each part, join", "ok": true, "why": "Each part fills a group of three digits, then they join from left to right." },
+     { "t": "Split at million and thousand, write each part, join", "ok": true, "why": "Every group after the first has three digits. Then they join from left to right." },
      { "t": "Write the numbers in order with no groups", "why": "Without groups, empty places lose their zeros and the value changes." },
      { "t": "Add the numbers together", "why": "Adding ignores thousand and million, which mean times 1,000 and 1,000,000." }
     ]
@@ -116,7 +122,7 @@
    "steps": ["s2"],
    "instruction": "Ready to try alone?",
    "check": {
-    "question": "Four million, twenty-six thousand and eight. The thousands group is?",
+    "question": "Four million, twenty-six thousand and eight. Which three digits go in the thousands group?",
     "choices": [
      { "t": "026", "ok": true, "why": "Twenty-six thousand is 26, written as three digits: 026." },
      { "t": "26", "why": "It must fill three digits, so the 0 holds the hundred thousands place." },
@@ -126,7 +132,7 @@
    }
   }
 ,
-  {"instruction":"Stage done. Here is what you found.","big":[[{"t":"three million, two hundred five thousand, six hundred"},{"t":" = 3,205,600","id":"r1"}],[{"t":"40,507,060"},{"t":" = 40 | 507 | 060","id":"r2"}]],"recap":[{"text":"split the words at million and thousand","targets":["r1"],"side":"above","tilt":-3},{"text":"each group takes three digits","targets":["r1","r2"],"tone":"green","side":"below","tilt":2},{"text":"join the groups with commas","targets":["r2"],"tone":"green","side":"below","tilt":-2,"show":1}]}
+  {"instruction":"Stage done. Here is what you found.","big":[[{"t":"three million, two hundred five thousand, six hundred"},{"t":" = 3,205,600","id":"r1"}],[{"t":"40,507,060"},{"t":" = 40 | 507 | 060","id":"r2"}]],"recap":[{"text":"split the words at million and thousand","targets":["r1"],"side":"above","tilt":-3},{"text":"groups after the first take three digits","targets":["r1","r2"],"tone":"green","side":"below","tilt":2},{"text":"join the groups with commas","targets":["r2"],"tone":"green","side":"below","tilt":-2,"show":1}]}
  ],
  "youDoInstruction": "Write the number in numerals.",
  "weDoInstructions": [

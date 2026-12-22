@@ -664,7 +664,7 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "What did Grace do wrong?",
+        "question": "Grace wrote a^3 × a^2 = a^6. What did she do wrong?",
         "choices": [
           {
             "t": "She multiplied 3 × 2 instead of adding",
@@ -677,7 +677,7 @@
           },
           {
             "t": "a^6 is too small",
-            "why": "It is actually too big: the row has 5 a's."
+            "why": "It is actually too big: there are only 5 a's."
           }
         ]
       }

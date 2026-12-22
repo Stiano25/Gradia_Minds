@@ -85,19 +85,19 @@ const node = {
   steps: [S(1), S(2), S(3)],
   mistakes: {
     [M(1)]: { id: M(1), did: 'the root covered only the first square, and the second was added outside it', step: S(2), reveals: ['POW-7.04'], feedback: 'Everything under the root sign goes inside the bracket. Did the second square go inside?' },
-    [M(2)]: { id: M(2), did: 'worked out the number under the root and never pressed the root key', step: S(1), reveals: ['POW-7.04'], feedback: 'That is the square of the answer. Which key takes you back to the side?' },
-    [M(3)]: { id: M(3), did: 'pressed x² where the root key was wanted', step: S(1), reveals: ['POW-7.04'], feedback: 'The answer should be smaller than the number under the root. Which key makes a number smaller here?' },
+    [M(2)]: { id: M(2), did: 'worked out the number under the root and never pressed the root key', step: S(1), reveals: ['POW-7.04'], feedback: 'That is the number before the root. Press the square root key to finish.' },
+    [M(3)]: { id: M(3), did: 'pressed the square key where the root key was wanted', step: S(1), reveals: ['POW-7.04'], feedback: 'The answer should be smaller than the number under the root. Which key makes a number smaller here?' },
     [M(4)]: { id: M(4), did: 'took a root of each term separately and joined the two roots', step: S(2), reveals: ['POW-7.04'], feedback: 'A root does not split over a plus or minus sign. Work out the bracket first, then take one root.' },
     [M(5)]: { id: M(5), did: 'rounded a square before taking the root', step: S(3), reveals: [N], feedback: 'Round only at the end, as the question says. The number under the root is not the answer to round.' },
     [M(6)]: { id: M(6), did: 'did not round at all, and copied the whole display', step: S(3), reveals: ['DEC-8.04'], feedback: 'The question says how many places to keep. Count them from the point and stop there.' },
     [M(7)]: { id: M(7), did: 'rounded to one place fewer than the question asked', step: S(3), reveals: ['DEC-8.04'], feedback: 'Count the places the question asks for. One place short is not what was asked.' },
-    [M(8)]: { id: M(8), did: 'pressed the root key where the square key was wanted', step: S(1), reveals: ['POW-7.04'], feedback: 'The little 2 above the number says square it, so the answer must be bigger than the number you started with.' },
+    [M(8)]: { id: M(8), did: 'pressed the root key where the square key was wanted', step: S(1), reveals: ['POW-7.04'], feedback: 'This question asks you to square, so press the square key. Do not take a root.' },
     [M(9)]: { id: M(9), did: 'costed one side of the plot instead of the whole way round', step: S(3), reveals: [N], feedback: 'Fencing goes right round the square, so it needs four sides.' },
     [M(10)]: { id: M(10), did: 'used the area of the plot where the distance round was needed', step: S(3), reveals: [N], feedback: 'A fence is measured in metres along the edge, not in square metres of area.' },
     [M(11)]: { id: M(11), did: 'added the two lengths where the question asked how much longer', step: S(3), reveals: [N], feedback: '"How much longer" is a subtraction: the longer length take away the shorter one.' },
     [M(12)]: { id: M(12), did: 'carried the unrounded display into the next part', step: S(3), reveals: [N], feedback: 'The next part starts from the answer you wrote down, which was already rounded.' },
-    [M(13)]: { id: M(13), did: 'doubled the number instead of squaring it', step: S(1), reveals: ['POW-7.01'], feedback: 'Squaring means the number times itself, not the number times 2.' },
-    [M(14)]: { id: M(14), did: 'ignored the decimal point when keying the number', step: S(2), reveals: [N], feedback: 'Key the point as well as the digits. 13.4 is not 134.' },
+    [M(13)]: { id: M(13), did: 'doubled the number instead of squaring it', step: S(1), reveals: ['POW-7.01'], feedback: 'Squaring means the number times itself, not the number times two.' },
+    [M(14)]: { id: M(14), did: 'ignored the decimal point when keying the number', step: S(2), reveals: [N], feedback: 'Key the decimal point as well as the digits.' },
     [M(15)]: { id: M(15), did: 'used the distance the foot of the ladder moved as the distance the top moved', step: S(3), reveals: [N], feedback: 'The ladder slides, so the top rises by a different amount. Work out both heights and subtract.' },
   },
   templates: [
@@ -376,7 +376,7 @@ const node = {
               ]),
             },
             {
-              prompt: 'How many metres longer is the side of the second field than the side of the first field? (Leave out the units when you type.)',
+              prompt: 'How many metres longer is the side of the second field than the side of the first field? Give your answer correct to 1 decimal place. (Leave out the units when you type.)',
               marks: 1,
               answer: diff, check: rat(gap(sideT, b), 10),
               why: {
@@ -479,7 +479,7 @@ const node = {
               ]),
             },
             {
-              prompt: 'Find the distance right round the plot in m. (Leave out the units when you type.)',
+              prompt: 'Use the side of the plot correct to 2 decimal places. Find the distance right round the plot in m. (Leave out the units when you type.)',
               marks: 2,
               answer: perim, check: rat(gap(0, 4 * sideT), pow10(k)),
               why: {
@@ -494,7 +494,7 @@ const node = {
               ]),
             },
             {
-              prompt: 'Find the cost of the fence, in KSh.',
+              prompt: 'Use the side of the plot correct to 2 decimal places. Find the cost of the fence right round the plot, in KSh.',
               marks: 2,
               answer: cost, check: rat(perim.n * c, perim.d),
               why: {
@@ -565,7 +565,7 @@ const node = {
               ]),
             },
             {
-              prompt: 'How much further up the wall does the ladder reach now than it did before? Give your answer in m, correct to 2 decimal places.',
+              prompt: 'The foot of the ladder was pulled 0.5 m closer to the wall. Find the old and new heights correct to 2 decimal places. How much further up the wall does the ladder reach now? Give your answer in m.',
               marks: 2,
               dp: k,
               answer: rat(t2 - t1, pow10(k)), check: rat(gap(t1, t2), pow10(k)),

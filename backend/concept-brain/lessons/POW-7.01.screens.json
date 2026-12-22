@@ -98,7 +98,7 @@
       "instruction": "Spot the mistake.",
       "check": {"question":"Ama wrote 6² = 12. What did she do?","choices": [
         {"t":"multiplied by 2","ok":true,"why":"Yes. 6² is 6 × 6 = 36."},
-        {"t":"added 6 + 6","why":"6 + 6 is 12 too, but that is doubling, not squaring."},
+        {"t":"added 6 + 2","why":"6 + 2 is 8, not 12."},
         {"t":"used 6 × 6","why":"6 × 6 is 36, not 12."}
       ]},
       "mistake": {"wrong":"6² = 12","note":"Two copies of 6 multiplied: 6 × 6 = 36."}

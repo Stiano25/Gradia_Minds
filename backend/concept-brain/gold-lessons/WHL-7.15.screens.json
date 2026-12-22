@@ -192,7 +192,7 @@
    "steps": ["s3"],
    "instruction": "Now the 3s.",
    "check": {
-    "question": "At least how many 3s?",
+    "question": "A multiple of both 12 = 2 × 2 × 3 and 18 = 2 × 3 × 3 needs at least how many 3s?",
     "choices": [
      {
       "t": "Two",
@@ -345,7 +345,7 @@
  "youDoInstruction": "Find the LCM. Type your answer as one number.",
  "weDoInstructions": [
   "Find the LCM. Type one number.",
-  "Find the LCM of the three numbers. Type one number.",
-  "Find the LCM. Type one number."
+  "Find the LCM. Type one number.",
+  "Find the LCM of the three numbers. Type one number."
  ]
 }

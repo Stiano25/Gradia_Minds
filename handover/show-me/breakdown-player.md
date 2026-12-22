@@ -34,7 +34,7 @@ The step labels in `screens.json` are left as they were.
 ## Keeping breakdowns right when questions change
 
 Run `npm run breakdowns:build` then `npm run breakdowns:check` in `backend/` after any change to question data.
-`fix/lesson-mistakes` is merged into this branch and the three lessons are rebuilt against it. Until they are rebuilt then the player compares the
+`fix/lesson-mistakes` and `fix/deeper-lesson-check` are merged into this branch and the three lessons are rebuilt against them. Until they are rebuilt then the player compares the
 stored answer and hides the button for a question whose answer changed.
 
 ## Done so far

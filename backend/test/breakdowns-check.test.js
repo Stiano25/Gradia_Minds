@@ -63,7 +63,6 @@ for (const [node, extra] of Object.entries(ONLY)) {
   }
 }
 
-// No served farmer question leaves a part plot yet, so this one is built here.
 test('a part plot is left out of the full plots, and wrong copies are rejected', () => {
   const template = fractions.templates.find((t) => t.id.endsWith('t-exam-farmer'));
   const params = { total: { w: 9, n: 1, d: 2 }, u1: { w: 3, n: 3, d: 4 }, u2: { w: 1, n: 3, d: 4 }, plot: { w: 1, n: 1, d: 4 } };

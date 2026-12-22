@@ -15,16 +15,16 @@
   "mistakes": [
     {
       "id": "WHL-7.05/m1",
-      "did": "kept adding the first term, 4",
+      "did": "used the first term instead of the gap",
       "step": "WHL-7.05/s1",
       "reveals": [
         "ROOT-number-patterns"
       ],
-      "feedback": "Adding the first term again is a guess. Work out the gap between neighbours and check it is the same each time."
+      "feedback": "The first term is not the gap. Work out the gap between neighbours and check it is the same each time."
     },
     {
       "id": "WHL-7.05/m2",
-      "did": "guessed doubling without testing it",
+      "did": "used a rule without testing it, such as doubling",
       "step": "WHL-7.05/s2",
       "reveals": [
         "WHL-7.05"
@@ -33,7 +33,7 @@
     },
     {
       "id": "WHL-7.05/m3",
-      "did": "let the gap grow each time (8, then 9)",
+      "did": "let the gap grow each time",
       "step": "WHL-7.05/s3",
       "reveals": [
         "ROOT-number-patterns"
@@ -42,12 +42,12 @@
     },
     {
       "id": "WHL-7.05/m4",
-      "did": "jumped a whole gap twice, skipping a term",
+      "did": "counted one step too many or too few",
       "step": "WHL-7.05/s4",
       "reveals": [
         "WHL-7.05"
       ],
-      "feedback": "The next term is one step after the last term shown. How many steps did you take?"
+      "feedback": "Count your steps again. Each term is one step after the one before. Did you take one too many or too few?"
     }
   ],
   "questions": [

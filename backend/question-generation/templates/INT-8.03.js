@@ -55,10 +55,10 @@ export default {
   nodeId: N,
   steps: [S(1), S(2), S(3), S(4)],
   mistakes: {
-    [M(1)]: { id: M(1), did: 'ignored the minus and started at +5', step: S(1), reveals: ['INT-8.02'], feedback: 'Where is −5 on the line, left or right of 0?' },
-    [M(2)]: { id: M(2), did: 'moved left for the 3, so both moves went left', step: S(2), reveals: [N], feedback: 'You are adding +3. Which way does a plus move you?' },
-    [M(3)]: { id: M(3), did: 'found the gap 5 − 3 = 2 and wrote it without the sign', step: S(4), reveals: ['INT-8.02'], feedback: 'Did you finish left or right of 0? Check your landing point.' },
-    [M(4)]: { id: M(4), did: 'counted the starting dot as step 1, so moved only 2 steps', step: S(3), reveals: ['ROOT-whole-number-line'], feedback: 'Count jumps, not dots. 3 jumps from −5 is where?' },
+    [M(1)]: { id: M(1), did: 'ignored the minus sign on the first number', step: S(1), reveals: ['INT-8.02'], feedback: 'Is the first number left or right of zero? Start there.' },
+    [M(2)]: { id: M(2), did: 'moved the wrong way for the number you add', step: S(2), reveals: [N], feedback: 'Look at the sign of the number you add. Plus goes right and minus goes left.' },
+    [M(3)]: { id: M(3), did: 'found the size but left off the minus sign', step: S(4), reveals: ['INT-8.02'], feedback: 'Did you finish left or right of zero? Check your landing point.' },
+    [M(4)]: { id: M(4), did: 'counted the starting dot as a step, so moved one step too few', step: S(3), reveals: ['ROOT-whole-number-line'], feedback: 'Count the jumps, not the dots. Do not count where you start.' },
   },
   templates: [
     // ---------------- easy (4) ----------------
@@ -117,7 +117,7 @@ export default {
     },
     {
       id: `${N}/t-std-submarine`, band: 'standard', kind: 'word', wording: 'Find the new depth',
-      sample: (rng) => { const a = rng.int(10, 40); return { a, b: rng.int(5, a + 15) }; },
+      sample: (rng) => { const a = rng.int(10, 40); return { a, b: rng.int(5, a - 1) }; },
       build({ a, b }) {
         return {
           wording: 'Find the new depth', context: 'submarine',
@@ -164,7 +164,7 @@ export default {
           parts: [
             part(-n, r, 'Find the midday temperature. Leave out the units when you type.', [1, 2, 4], { label: '(a)', marks: 1 }),
             part(mid, -f, 'Find the evening temperature. Use your answer to (a). Leave out the units when you type.', [2, 3, 4, 1], { label: '(b)', marks: 2 }),
-            part(r, -f, `Find the total change in temperature from midday to evening, that is ${r} + ${br(-f)}. Leave out the units when you type.`, [2, 3, 4], { label: '(c)', marks: 1 }),
+            part(r, -f, `Find the total change in temperature from night to evening, that is ${r} + ${br(-f)}. Leave out the units when you type.`, [2, 3, 4], { label: '(c)', marks: 1 }),
           ],
         };
       },

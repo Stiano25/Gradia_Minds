@@ -215,7 +215,7 @@
      },
      {
       "t": "Nowhere",
-      "why": "You still move 4 steps."
+      "why": "You still move. Only the direction changes."
      }
     ]
    }
@@ -283,7 +283,7 @@
     ]
    }
   },
-  {"instruction":"[[Make]] 2 plus and 6 minus counters. Then Done.","counters":{"mode":"check","groups":4,"size":1,"sign":"neg","done":"2 − 6 = −4."}},
+  {"instruction":"[[Make]] the answer to 2 − 6 with counters. Then Done.","counters":{"mode":"check","groups":4,"size":1,"sign":"neg","done":"2 − 6 = −4."}},
   {
    "instruction": "Here is the rule. Press the buttons.",
    "rule": {"text":"Start on the first number.\nTake away a positive: move left.\nTake away a negative: move right.","say":"Taking away a negative moves you right."},

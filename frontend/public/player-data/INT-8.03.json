@@ -266,7 +266,7 @@
       }
     },
     {
-      "instruction": "[[Make]] 2 plus and 5 minus counters. Then Done.",
+      "instruction": "[[Make]] the answer to 2 + (−5) with counters. Then Done.",
       "counters": {
         "mode": "check",
         "groups": 3,
@@ -601,31 +601,31 @@
   "mistakes": [
     {
       "id": "INT-8.03/m1",
-      "did": "ignored the minus and started at +5",
+      "did": "ignored the minus sign on the first number",
       "stepId": "INT-8.03/s1",
       "prereqNodeId": "INT-8.02",
-      "feedback": "Where is −5 on the line, left or right of 0?"
+      "feedback": "Is the first number left or right of zero? Start there."
     },
     {
       "id": "INT-8.03/m2",
-      "did": "moved left for the 3, so both moves went left",
+      "did": "moved the wrong way for the number you add",
       "stepId": "INT-8.03/s2",
       "prereqNodeId": null,
-      "feedback": "You are adding +3. Which way does a plus move you?"
+      "feedback": "Look at the sign of the number you add. Plus goes right and minus goes left."
     },
     {
       "id": "INT-8.03/m3",
-      "did": "found the gap 5 − 3 = 2 and wrote it without the sign",
+      "did": "found the size but left off the minus sign",
       "stepId": "INT-8.03/s4",
       "prereqNodeId": "INT-8.02",
-      "feedback": "Did you finish left or right of 0? Check your landing point."
+      "feedback": "Did you finish left or right of zero? Check your landing point."
     },
     {
       "id": "INT-8.03/m4",
-      "did": "counted the starting dot as step 1, so moved only 2 steps",
+      "did": "counted the starting dot as a step, so moved one step too few",
       "stepId": "INT-8.03/s3",
       "prereqNodeId": "ROOT-whole-number-line",
-      "feedback": "Count jumps, not dots. 3 jumps from −5 is where?"
+      "feedback": "Count the jumps, not the dots. Do not count where you start."
     }
   ],
   "nudges": [],
@@ -4126,16 +4126,16 @@
       },
       {
         "id": "INT-8.03/f8-01",
-        "prompt": "A submarine is at −13 m, which is 13 m below sea level. It rises 10 m. Find its new position as an integer. Leave out the units when you type.",
+        "prompt": "A submarine is at −13 m, which is 13 m below sea level. It rises 6 m. Find its new position as an integer. Leave out the units when you type.",
         "context": "submarine",
-        "answer": "-3",
+        "answer": "-7",
         "accepted": [
-          "-3",
-          "−3",
-          "-3.0",
-          "−3.0",
-          "-3.00",
-          "−3.00"
+          "-7",
+          "−7",
+          "-7.0",
+          "−7.0",
+          "-7.00",
+          "−7.00"
         ],
         "form": null,
         "unit": {
@@ -4149,19 +4149,19 @@
         },
         "whys": {
           "INT-8.03/s1": "You put the dot at −13, on the left side of zero.",
-          "INT-8.03/s2": "Adding 10 moved you right, because a plus moves right.",
-          "INT-8.03/s3": "You counted 10 jumps along the line.",
-          "INT-8.03/s4": "You landed on −3 and read its sign there."
+          "INT-8.03/s2": "Adding 6 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 6 jumps along the line.",
+          "INT-8.03/s4": "You landed on −7 and read its sign there."
         },
         "templateId": "INT-8.03/t-std-submarine",
         "numbers": [
           "13",
           "13",
-          "10"
+          "6"
         ],
         "distractors": [
           {
-            "value": "23",
+            "value": "19",
             "mistakeId": "INT-8.03/m1",
             "failingStep": "INT-8.03/s1",
             "reveals": [
@@ -4169,7 +4169,7 @@
             ]
           },
           {
-            "value": "-4",
+            "value": "-8",
             "mistakeId": "INT-8.03/m4",
             "failingStep": "INT-8.03/s3",
             "reveals": [
@@ -4177,7 +4177,7 @@
             ]
           },
           {
-            "value": "-23",
+            "value": "-19",
             "mistakeId": "INT-8.03/m2",
             "failingStep": "INT-8.03/s2",
             "reveals": [
@@ -4672,14 +4672,16 @@
       },
       {
         "id": "INT-8.03/f18-01",
-        "prompt": "A submarine is at −39 m, which is 39 m below sea level. It rises 52 m. Find its new position as an integer. Leave out the units when you type.",
+        "prompt": "A submarine is at −39 m, which is 39 m below sea level. It rises 37 m. Find its new position as an integer. Leave out the units when you type.",
         "context": "submarine",
-        "answer": "13",
+        "answer": "-2",
         "accepted": [
-          "13",
-          "13.0",
-          "+13",
-          "13.00"
+          "-2",
+          "−2",
+          "-2.0",
+          "−2.0",
+          "-2.00",
+          "−2.00"
         ],
         "form": null,
         "unit": {
@@ -4693,19 +4695,19 @@
         },
         "whys": {
           "INT-8.03/s1": "You put the dot at −39, on the left side of zero.",
-          "INT-8.03/s2": "Adding 52 moved you right, because a plus moves right.",
-          "INT-8.03/s3": "You counted 52 jumps along the line.",
-          "INT-8.03/s4": "You landed on 13 and read its sign there."
+          "INT-8.03/s2": "Adding 37 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 37 jumps along the line.",
+          "INT-8.03/s4": "You landed on −2 and read its sign there."
         },
         "templateId": "INT-8.03/t-std-submarine",
         "numbers": [
           "39",
           "39",
-          "52"
+          "37"
         ],
         "distractors": [
           {
-            "value": "91",
+            "value": "76",
             "mistakeId": "INT-8.03/m1",
             "failingStep": "INT-8.03/s1",
             "reveals": [
@@ -4713,7 +4715,7 @@
             ]
           },
           {
-            "value": "12",
+            "value": "-3",
             "mistakeId": "INT-8.03/m4",
             "failingStep": "INT-8.03/s3",
             "reveals": [
@@ -4721,7 +4723,7 @@
             ]
           },
           {
-            "value": "-91",
+            "value": "-76",
             "mistakeId": "INT-8.03/m2",
             "failingStep": "INT-8.03/s2",
             "reveals": [
@@ -5215,14 +5217,16 @@
       },
       {
         "id": "INT-8.03/f30-01",
-        "prompt": "A submarine is at −21 m, which is 21 m below sea level. It rises 26 m. Find its new position as an integer. Leave out the units when you type.",
+        "prompt": "A submarine is at −21 m, which is 21 m below sea level. It rises 15 m. Find its new position as an integer. Leave out the units when you type.",
         "context": "submarine",
-        "answer": "5",
+        "answer": "-6",
         "accepted": [
-          "5",
-          "5.0",
-          "+5",
-          "5.00"
+          "-6",
+          "−6",
+          "-6.0",
+          "−6.0",
+          "-6.00",
+          "−6.00"
         ],
         "form": null,
         "unit": {
@@ -5236,19 +5240,19 @@
         },
         "whys": {
           "INT-8.03/s1": "You put the dot at −21, on the left side of zero.",
-          "INT-8.03/s2": "Adding 26 moved you right, because a plus moves right.",
-          "INT-8.03/s3": "You counted 26 jumps along the line.",
-          "INT-8.03/s4": "You landed on 5 and read its sign there."
+          "INT-8.03/s2": "Adding 15 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 15 jumps along the line.",
+          "INT-8.03/s4": "You landed on −6 and read its sign there."
         },
         "templateId": "INT-8.03/t-std-submarine",
         "numbers": [
           "21",
           "21",
-          "26"
+          "15"
         ],
         "distractors": [
           {
-            "value": "47",
+            "value": "36",
             "mistakeId": "INT-8.03/m1",
             "failingStep": "INT-8.03/s1",
             "reveals": [
@@ -5256,7 +5260,7 @@
             ]
           },
           {
-            "value": "4",
+            "value": "-7",
             "mistakeId": "INT-8.03/m4",
             "failingStep": "INT-8.03/s3",
             "reveals": [
@@ -5264,7 +5268,7 @@
             ]
           },
           {
-            "value": "-47",
+            "value": "-36",
             "mistakeId": "INT-8.03/m2",
             "failingStep": "INT-8.03/s2",
             "reveals": [
@@ -5385,14 +5389,16 @@
       },
       {
         "id": "INT-8.03/f33-01",
-        "prompt": "A submarine is at −20 m, which is 20 m below sea level. It rises 23 m. Find its new position as an integer. Leave out the units when you type.",
+        "prompt": "A submarine is at −20 m, which is 20 m below sea level. It rises 14 m. Find its new position as an integer. Leave out the units when you type.",
         "context": "submarine",
-        "answer": "3",
+        "answer": "-6",
         "accepted": [
-          "3",
-          "3.0",
-          "+3",
-          "3.00"
+          "-6",
+          "−6",
+          "-6.0",
+          "−6.0",
+          "-6.00",
+          "−6.00"
         ],
         "form": null,
         "unit": {
@@ -5406,19 +5412,19 @@
         },
         "whys": {
           "INT-8.03/s1": "You put the dot at −20, on the left side of zero.",
-          "INT-8.03/s2": "Adding 23 moved you right, because a plus moves right.",
-          "INT-8.03/s3": "You counted 23 jumps along the line.",
-          "INT-8.03/s4": "You landed on 3 and read its sign there."
+          "INT-8.03/s2": "Adding 14 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 14 jumps along the line.",
+          "INT-8.03/s4": "You landed on −6 and read its sign there."
         },
         "templateId": "INT-8.03/t-std-submarine",
         "numbers": [
           "20",
           "20",
-          "23"
+          "14"
         ],
         "distractors": [
           {
-            "value": "43",
+            "value": "34",
             "mistakeId": "INT-8.03/m1",
             "failingStep": "INT-8.03/s1",
             "reveals": [
@@ -5426,7 +5432,7 @@
             ]
           },
           {
-            "value": "2",
+            "value": "-7",
             "mistakeId": "INT-8.03/m4",
             "failingStep": "INT-8.03/s3",
             "reveals": [
@@ -5434,7 +5440,7 @@
             ]
           },
           {
-            "value": "-43",
+            "value": "-34",
             "mistakeId": "INT-8.03/m2",
             "failingStep": "INT-8.03/s2",
             "reveals": [
@@ -5497,14 +5503,16 @@
       },
       {
         "id": "INT-8.03/f36-01",
-        "prompt": "A submarine is at −28 m, which is 28 m below sea level. It rises 42 m. Find its new position as an integer. Leave out the units when you type.",
+        "prompt": "A submarine is at −28 m, which is 28 m below sea level. It rises 27 m. Find its new position as an integer. Leave out the units when you type.",
         "context": "submarine",
-        "answer": "14",
+        "answer": "-1",
         "accepted": [
-          "14",
-          "14.0",
-          "+14",
-          "14.00"
+          "-1",
+          "−1",
+          "-1.0",
+          "−1.0",
+          "-1.00",
+          "−1.00"
         ],
         "form": null,
         "unit": {
@@ -5518,19 +5526,19 @@
         },
         "whys": {
           "INT-8.03/s1": "You put the dot at −28, on the left side of zero.",
-          "INT-8.03/s2": "Adding 42 moved you right, because a plus moves right.",
-          "INT-8.03/s3": "You counted 42 jumps along the line.",
-          "INT-8.03/s4": "You landed on 14 and read its sign there."
+          "INT-8.03/s2": "Adding 27 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 27 jumps along the line.",
+          "INT-8.03/s4": "You landed on −1 and read its sign there."
         },
         "templateId": "INT-8.03/t-std-submarine",
         "numbers": [
           "28",
           "28",
-          "42"
+          "27"
         ],
         "distractors": [
           {
-            "value": "70",
+            "value": "55",
             "mistakeId": "INT-8.03/m1",
             "failingStep": "INT-8.03/s1",
             "reveals": [
@@ -5538,7 +5546,7 @@
             ]
           },
           {
-            "value": "13",
+            "value": "-2",
             "mistakeId": "INT-8.03/m4",
             "failingStep": "INT-8.03/s3",
             "reveals": [
@@ -5546,7 +5554,7 @@
             ]
           },
           {
-            "value": "-70",
+            "value": "-55",
             "mistakeId": "INT-8.03/m2",
             "failingStep": "INT-8.03/s2",
             "reveals": [
@@ -5953,14 +5961,16 @@
       },
       {
         "id": "INT-8.03/f45-01",
-        "prompt": "A submarine is at −38 m, which is 38 m below sea level. It rises 53 m. Find its new position as an integer. Leave out the units when you type.",
+        "prompt": "A submarine is at −38 m, which is 38 m below sea level. It rises 37 m. Find its new position as an integer. Leave out the units when you type.",
         "context": "submarine",
-        "answer": "15",
+        "answer": "-1",
         "accepted": [
-          "15",
-          "15.0",
-          "+15",
-          "15.00"
+          "-1",
+          "−1",
+          "-1.0",
+          "−1.0",
+          "-1.00",
+          "−1.00"
         ],
         "form": null,
         "unit": {
@@ -5974,19 +5984,19 @@
         },
         "whys": {
           "INT-8.03/s1": "You put the dot at −38, on the left side of zero.",
-          "INT-8.03/s2": "Adding 53 moved you right, because a plus moves right.",
-          "INT-8.03/s3": "You counted 53 jumps along the line.",
-          "INT-8.03/s4": "You landed on 15 and read its sign there."
+          "INT-8.03/s2": "Adding 37 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 37 jumps along the line.",
+          "INT-8.03/s4": "You landed on −1 and read its sign there."
         },
         "templateId": "INT-8.03/t-std-submarine",
         "numbers": [
           "38",
           "38",
-          "53"
+          "37"
         ],
         "distractors": [
           {
-            "value": "91",
+            "value": "75",
             "mistakeId": "INT-8.03/m1",
             "failingStep": "INT-8.03/s1",
             "reveals": [
@@ -5994,7 +6004,7 @@
             ]
           },
           {
-            "value": "14",
+            "value": "-2",
             "mistakeId": "INT-8.03/m4",
             "failingStep": "INT-8.03/s3",
             "reveals": [
@@ -6002,7 +6012,7 @@
             ]
           },
           {
-            "value": "-91",
+            "value": "-75",
             "mistakeId": "INT-8.03/m2",
             "failingStep": "INT-8.03/s2",
             "reveals": [
@@ -6445,129 +6455,7 @@
       },
       {
         "id": "INT-8.03/f55-01",
-        "prompt": "A submarine is at −32 m, which is 32 m below sea level. It rises 33 m. Find its new position as an integer. Leave out the units when you type.",
-        "context": "submarine",
-        "answer": "1",
-        "accepted": [
-          "1",
-          "1.0",
-          "+1",
-          "1.00"
-        ],
-        "form": null,
-        "unit": {
-          "want": "m",
-          "choices": [
-            "cm",
-            "m",
-            "km",
-            "mm"
-          ]
-        },
-        "whys": {
-          "INT-8.03/s1": "You put the dot at −32, on the left side of zero.",
-          "INT-8.03/s2": "Adding 33 moved you right, because a plus moves right.",
-          "INT-8.03/s3": "You counted 33 jumps along the line.",
-          "INT-8.03/s4": "You landed on 1 and read its sign there."
-        },
-        "templateId": "INT-8.03/t-std-submarine",
-        "numbers": [
-          "32",
-          "32",
-          "33"
-        ],
-        "distractors": [
-          {
-            "value": "65",
-            "mistakeId": "INT-8.03/m1",
-            "failingStep": "INT-8.03/s1",
-            "reveals": [
-              "INT-8.02"
-            ]
-          },
-          {
-            "value": "0",
-            "mistakeId": "INT-8.03/m4",
-            "failingStep": "INT-8.03/s3",
-            "reveals": [
-              "ROOT-whole-number-line"
-            ]
-          },
-          {
-            "value": "-65",
-            "mistakeId": "INT-8.03/m2",
-            "failingStep": "INT-8.03/s2",
-            "reveals": [
-              "INT-8.03"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "INT-8.03/f56-01",
-        "prompt": "A submarine is at −16 m, which is 16 m below sea level. It rises 10 m. Find its new position as an integer. Leave out the units when you type.",
-        "context": "submarine",
-        "answer": "-6",
-        "accepted": [
-          "-6",
-          "−6",
-          "-6.0",
-          "−6.0",
-          "-6.00",
-          "−6.00"
-        ],
-        "form": null,
-        "unit": {
-          "want": "m",
-          "choices": [
-            "cm",
-            "m",
-            "km",
-            "mm"
-          ]
-        },
-        "whys": {
-          "INT-8.03/s1": "You put the dot at −16, on the left side of zero.",
-          "INT-8.03/s2": "Adding 10 moved you right, because a plus moves right.",
-          "INT-8.03/s3": "You counted 10 jumps along the line.",
-          "INT-8.03/s4": "You landed on −6 and read its sign there."
-        },
-        "templateId": "INT-8.03/t-std-submarine",
-        "numbers": [
-          "16",
-          "16",
-          "10"
-        ],
-        "distractors": [
-          {
-            "value": "26",
-            "mistakeId": "INT-8.03/m1",
-            "failingStep": "INT-8.03/s1",
-            "reveals": [
-              "INT-8.02"
-            ]
-          },
-          {
-            "value": "-7",
-            "mistakeId": "INT-8.03/m4",
-            "failingStep": "INT-8.03/s3",
-            "reveals": [
-              "ROOT-whole-number-line"
-            ]
-          },
-          {
-            "value": "-26",
-            "mistakeId": "INT-8.03/m2",
-            "failingStep": "INT-8.03/s2",
-            "reveals": [
-              "INT-8.03"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "INT-8.03/f57-01",
-        "prompt": "A submarine is at −31 m, which is 31 m below sea level. It rises 22 m. Find its new position as an integer. Leave out the units when you type.",
+        "prompt": "A submarine is at −32 m, which is 32 m below sea level. It rises 23 m. Find its new position as an integer. Leave out the units when you type.",
         "context": "submarine",
         "answer": "-9",
         "accepted": [
@@ -6589,20 +6477,20 @@
           ]
         },
         "whys": {
-          "INT-8.03/s1": "You put the dot at −31, on the left side of zero.",
-          "INT-8.03/s2": "Adding 22 moved you right, because a plus moves right.",
-          "INT-8.03/s3": "You counted 22 jumps along the line.",
+          "INT-8.03/s1": "You put the dot at −32, on the left side of zero.",
+          "INT-8.03/s2": "Adding 23 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 23 jumps along the line.",
           "INT-8.03/s4": "You landed on −9 and read its sign there."
         },
         "templateId": "INT-8.03/t-std-submarine",
         "numbers": [
-          "31",
-          "31",
-          "22"
+          "32",
+          "32",
+          "23"
         ],
         "distractors": [
           {
-            "value": "53",
+            "value": "55",
             "mistakeId": "INT-8.03/m1",
             "failingStep": "INT-8.03/s1",
             "reveals": [
@@ -6618,7 +6506,131 @@
             ]
           },
           {
-            "value": "-53",
+            "value": "-55",
+            "mistakeId": "INT-8.03/m2",
+            "failingStep": "INT-8.03/s2",
+            "reveals": [
+              "INT-8.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "INT-8.03/f56-01",
+        "prompt": "A submarine is at −16 m, which is 16 m below sea level. It rises 7 m. Find its new position as an integer. Leave out the units when you type.",
+        "context": "submarine",
+        "answer": "-9",
+        "accepted": [
+          "-9",
+          "−9",
+          "-9.0",
+          "−9.0",
+          "-9.00",
+          "−9.00"
+        ],
+        "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −16, on the left side of zero.",
+          "INT-8.03/s2": "Adding 7 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 7 jumps along the line.",
+          "INT-8.03/s4": "You landed on −9 and read its sign there."
+        },
+        "templateId": "INT-8.03/t-std-submarine",
+        "numbers": [
+          "16",
+          "16",
+          "7"
+        ],
+        "distractors": [
+          {
+            "value": "23",
+            "mistakeId": "INT-8.03/m1",
+            "failingStep": "INT-8.03/s1",
+            "reveals": [
+              "INT-8.02"
+            ]
+          },
+          {
+            "value": "-10",
+            "mistakeId": "INT-8.03/m4",
+            "failingStep": "INT-8.03/s3",
+            "reveals": [
+              "ROOT-whole-number-line"
+            ]
+          },
+          {
+            "value": "-23",
+            "mistakeId": "INT-8.03/m2",
+            "failingStep": "INT-8.03/s2",
+            "reveals": [
+              "INT-8.03"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "INT-8.03/f57-01",
+        "prompt": "A submarine is at −31 m, which is 31 m below sea level. It rises 15 m. Find its new position as an integer. Leave out the units when you type.",
+        "context": "submarine",
+        "answer": "-16",
+        "accepted": [
+          "-16",
+          "−16",
+          "-16.0",
+          "−16.0",
+          "-16.00",
+          "−16.00"
+        ],
+        "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "cm",
+            "m",
+            "km",
+            "mm"
+          ]
+        },
+        "whys": {
+          "INT-8.03/s1": "You put the dot at −31, on the left side of zero.",
+          "INT-8.03/s2": "Adding 15 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 15 jumps along the line.",
+          "INT-8.03/s4": "You landed on −16 and read its sign there."
+        },
+        "templateId": "INT-8.03/t-std-submarine",
+        "numbers": [
+          "31",
+          "31",
+          "15"
+        ],
+        "distractors": [
+          {
+            "value": "46",
+            "mistakeId": "INT-8.03/m1",
+            "failingStep": "INT-8.03/s1",
+            "reveals": [
+              "INT-8.02"
+            ]
+          },
+          {
+            "value": "-17",
+            "mistakeId": "INT-8.03/m4",
+            "failingStep": "INT-8.03/s3",
+            "reveals": [
+              "ROOT-whole-number-line"
+            ]
+          },
+          {
+            "value": "-46",
             "mistakeId": "INT-8.03/m2",
             "failingStep": "INT-8.03/s2",
             "reveals": [
@@ -6956,13 +6968,16 @@
       },
       {
         "id": "INT-8.03/f66-01",
-        "prompt": "A submarine is at −11 m, which is 11 m below sea level. It rises 11 m. Find its new position as an integer. Leave out the units when you type.",
+        "prompt": "A submarine is at −11 m, which is 11 m below sea level. It rises 6 m. Find its new position as an integer. Leave out the units when you type.",
         "context": "submarine",
-        "answer": "0",
+        "answer": "-5",
         "accepted": [
-          "0",
-          "0.0",
-          "0.00"
+          "-5",
+          "−5",
+          "-5.0",
+          "−5.0",
+          "-5.00",
+          "−5.00"
         ],
         "form": null,
         "unit": {
@@ -6976,19 +6991,19 @@
         },
         "whys": {
           "INT-8.03/s1": "You put the dot at −11, on the left side of zero.",
-          "INT-8.03/s2": "Adding 11 moved you right, because a plus moves right.",
-          "INT-8.03/s3": "You counted 11 jumps along the line.",
-          "INT-8.03/s4": "You landed on 0 and read its sign there."
+          "INT-8.03/s2": "Adding 6 moved you right, because a plus moves right.",
+          "INT-8.03/s3": "You counted 6 jumps along the line.",
+          "INT-8.03/s4": "You landed on −5 and read its sign there."
         },
         "templateId": "INT-8.03/t-std-submarine",
         "numbers": [
           "11",
           "11",
-          "11"
+          "6"
         ],
         "distractors": [
           {
-            "value": "22",
+            "value": "17",
             "mistakeId": "INT-8.03/m1",
             "failingStep": "INT-8.03/s1",
             "reveals": [
@@ -6996,7 +7011,7 @@
             ]
           },
           {
-            "value": "-1",
+            "value": "-6",
             "mistakeId": "INT-8.03/m4",
             "failingStep": "INT-8.03/s3",
             "reveals": [
@@ -7004,7 +7019,7 @@
             ]
           },
           {
-            "value": "-22",
+            "value": "-17",
             "mistakeId": "INT-8.03/m2",
             "failingStep": "INT-8.03/s2",
             "reveals": [
@@ -7430,7 +7445,7 @@
       },
       {
         "id": "INT-8.03/f3-01.3",
-        "prompt": "The temperature at night is −8 °C. By midday it rises by 14 degrees. In the evening it falls by 7 degrees.\n(c) Find the total change in temperature from midday to evening, that is 14 + (−7). Leave out the units when you type.",
+        "prompt": "The temperature at night is −8 °C. By midday it rises by 14 degrees. In the evening it falls by 7 degrees.\n(c) Find the total change in temperature from night to evening, that is 14 + (−7). Leave out the units when you type.",
         "group": "INT-8.03/f3-01",
         "part": 3,
         "parts": 3,
@@ -7882,7 +7897,7 @@
       },
       {
         "id": "INT-8.03/f6-01.3",
-        "prompt": "The temperature at night is −5 °C. By midday it rises by 7 degrees. In the evening it falls by 2 degrees.\n(c) Find the total change in temperature from midday to evening, that is 7 + (−2). Leave out the units when you type.",
+        "prompt": "The temperature at night is −5 °C. By midday it rises by 7 degrees. In the evening it falls by 2 degrees.\n(c) Find the total change in temperature from night to evening, that is 7 + (−2). Leave out the units when you type.",
         "group": "INT-8.03/f6-01",
         "part": 3,
         "parts": 3,
@@ -8196,7 +8211,7 @@
       },
       {
         "id": "INT-8.03/f8-01.3",
-        "prompt": "The temperature at night is −6 °C. By midday it rises by 11 degrees. In the evening it falls by 4 degrees.\n(c) Find the total change in temperature from midday to evening, that is 11 + (−4). Leave out the units when you type.",
+        "prompt": "The temperature at night is −6 °C. By midday it rises by 11 degrees. In the evening it falls by 4 degrees.\n(c) Find the total change in temperature from night to evening, that is 11 + (−4). Leave out the units when you type.",
         "group": "INT-8.03/f8-01",
         "part": 3,
         "parts": 3,
@@ -9028,7 +9043,7 @@
       },
       {
         "id": "INT-8.03/f14-01.3",
-        "prompt": "The temperature at night is −8 °C. By midday it rises by 12 degrees. In the evening it falls by 9 degrees.\n(c) Find the total change in temperature from midday to evening, that is 12 + (−9). Leave out the units when you type.",
+        "prompt": "The temperature at night is −8 °C. By midday it rises by 12 degrees. In the evening it falls by 9 degrees.\n(c) Find the total change in temperature from night to evening, that is 12 + (−9). Leave out the units when you type.",
         "group": "INT-8.03/f14-01",
         "part": 3,
         "parts": 3,
@@ -9690,7 +9705,7 @@
       },
       {
         "id": "INT-8.03/f20-01.3",
-        "prompt": "The temperature at night is −7 °C. By midday it rises by 13 degrees. In the evening it falls by 3 degrees.\n(c) Find the total change in temperature from midday to evening, that is 13 + (−3). Leave out the units when you type.",
+        "prompt": "The temperature at night is −7 °C. By midday it rises by 13 degrees. In the evening it falls by 3 degrees.\n(c) Find the total change in temperature from night to evening, that is 13 + (−3). Leave out the units when you type.",
         "group": "INT-8.03/f20-01",
         "part": 3,
         "parts": 3,
@@ -9887,7 +9902,7 @@
       },
       {
         "id": "INT-8.03/f21-01.3",
-        "prompt": "The temperature at night is −7 °C. By midday it rises by 12 degrees. In the evening it falls by 3 degrees.\n(c) Find the total change in temperature from midday to evening, that is 12 + (−3). Leave out the units when you type.",
+        "prompt": "The temperature at night is −7 °C. By midday it rises by 12 degrees. In the evening it falls by 3 degrees.\n(c) Find the total change in temperature from night to evening, that is 12 + (−3). Leave out the units when you type.",
         "group": "INT-8.03/f21-01",
         "part": 3,
         "parts": 3,
@@ -10769,7 +10784,7 @@
       },
       {
         "id": "INT-8.03/f28-01.3",
-        "prompt": "The temperature at night is −5 °C. By midday it rises by 12 degrees. In the evening it falls by 5 degrees.\n(c) Find the total change in temperature from midday to evening, that is 12 + (−5). Leave out the units when you type.",
+        "prompt": "The temperature at night is −5 °C. By midday it rises by 12 degrees. In the evening it falls by 5 degrees.\n(c) Find the total change in temperature from night to evening, that is 12 + (−5). Leave out the units when you type.",
         "group": "INT-8.03/f28-01",
         "part": 3,
         "parts": 3,

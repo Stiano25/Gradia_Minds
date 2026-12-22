@@ -49,6 +49,15 @@
         "ROOT-mixed-numbers-to-improper-fractions"
       ],
       "feedback": "Multiply the whole number by the bottom, then add the top. How many pieces are in the whole number?"
+    },
+    {
+      "id": "FRAC-8.03/m5",
+      "did": "did not round down to full plots",
+      "step": "FRAC-8.03/s5",
+      "reveals": [
+        "FRAC-8.03"
+      ],
+      "feedback": "Only full plots count. A part of a plot is not a full plot, so round down."
     }
   ],
   "questions": [
@@ -87,7 +96,7 @@
             "FRAC-8.03/s2": "You worked the bracket 1 2/3 + 1/3 out first and got 2.",
             "FRAC-8.03/s3": "You multiplied by the number sitting next to the bracket.",
             "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-            "FRAC-8.03/s5": "Your answer came out as the whole number 4, in simplest form with the units put back."
+            "FRAC-8.03/s5": "Your answer came out as the whole number 4, in simplest form."
           },
           "answer": {
             "value": {
@@ -170,7 +179,7 @@
             "FRAC-8.03/s2": "You worked the bracket 1 2/3 − 1/3 out first and got 1 1/3.",
             "FRAC-8.03/s3": "You multiplied by the number sitting next to the bracket.",
             "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-            "FRAC-8.03/s5": "Your answer came out as the whole number 4, in simplest form with the units put back."
+            "FRAC-8.03/s5": "Your answer came out as the whole number 4, in simplest form."
           },
           "answer": {
             "value": {
@@ -253,7 +262,7 @@
             "FRAC-8.03/s2": "You worked the bracket 1/3 + 1/8 out first and got 11/24.",
             "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
             "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-            "FRAC-8.03/s5": "In simplest form the answer is 1 3/8, with the units put back."
+            "FRAC-8.03/s5": "In simplest form the answer is 1 3/8."
           },
           "answer": {
             "value": {
@@ -354,7 +363,7 @@
             "FRAC-8.03/s2": "You worked the bracket 1 1/2 − (1/4 + 1/4) out first and got 1.",
             "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
             "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-            "FRAC-8.03/s5": "Your answer came out as the whole number 3, in simplest form with the units put back."
+            "FRAC-8.03/s5": "Your answer came out as the whole number 3, in simplest form."
           },
           "unit": {
             "want": "pieces",
@@ -459,7 +468,7 @@
             "FRAC-8.03/s2": "You worked the bracket 1 3/4 + 1 1/3 out first and got 3 1/12.",
             "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
             "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-            "FRAC-8.03/s5": "In simplest form the answer is 4 1/9, with the units put back."
+            "FRAC-8.03/s5": "In simplest form the answer is 4 1/9."
           },
           "answer": {
             "value": {
@@ -567,7 +576,7 @@
             "FRAC-8.03/s2": "You worked the bracket 3 1/3 − 1/4 out first and got 3 1/12.",
             "FRAC-8.03/s3": "You multiplied by the number sitting next to the bracket.",
             "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-            "FRAC-8.03/s5": "In simplest form the answer is 4 1/9, with the units put back."
+            "FRAC-8.03/s5": "In simplest form the answer is 4 1/9."
           },
           "answer": {
             "value": {
@@ -648,7 +657,7 @@
             "FRAC-8.03/s2": "You worked the bracket 1 1/2 + 5/8 out first and got 2 1/8.",
             "FRAC-8.03/s3": "There was no × or ÷ outside the brackets, so you moved straight on.",
             "FRAC-8.03/s4": "You finished with the add and subtract, left to right, on a common bottom.",
-            "FRAC-8.03/s5": "In simplest form the answer is 1 7/8, with the units put back."
+            "FRAC-8.03/s5": "In simplest form the answer is 1 7/8."
           },
           "answer": {
             "value": {
@@ -731,7 +740,7 @@
             "FRAC-8.03/s2": "You worked the bracket 3 1/2 − 1 2/5 out first and got 2 1/10.",
             "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
             "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-            "FRAC-8.03/s5": "In simplest form the answer is 3 3/20, with the units put back."
+            "FRAC-8.03/s5": "In simplest form the answer is 3 3/20."
           },
           "answer": {
             "value": {
@@ -832,7 +841,7 @@
             "FRAC-8.03/s2": "You worked the bracket 14 − (1 1/4 + 1/4) out first and got 12 1/2.",
             "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
             "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-            "FRAC-8.03/s5": "In simplest form the answer is 6 1/4, with the units put back."
+            "FRAC-8.03/s5": "In simplest form the answer is 6 1/4."
           },
           "unit": {
             "want": "litres",
@@ -922,10 +931,10 @@
       "templateId": "FRAC-8.03/t-exam-farmer",
       "kind": "word",
       "wording": "Farmer with plots",
-      "context": "farmer-9-3-1-2",
+      "context": "farmer-8-3-1-2",
       "params": {
         "total": {
-          "w": 9,
+          "w": 8,
           "n": 1,
           "d": 2
         },
@@ -945,7 +954,7 @@
           "d": 2
         }
       },
-      "stem": "Imagine a farmer has 9 1/2 hectares. He plants maize on 3 3/4 hectares and beans on 1 1/4 hectares. The rest is divided into plots of 1 1/2 hectares each.",
+      "stem": "Imagine a farmer has 8 1/2 hectares. He plants maize on 3 3/4 hectares and beans on 1 1/4 hectares. The rest is divided into plots of 1 1/2 hectares each.",
       "parts": [
         {
           "label": "a",
@@ -956,31 +965,31 @@
             "FRAC-8.03/s2": "You worked the bracket 3 3/4 + 1 1/4 out first and got 5.",
             "FRAC-8.03/s3": "There was no × or ÷ outside the brackets, so you moved straight on.",
             "FRAC-8.03/s4": "You finished with the add and subtract, left to right, on a common bottom.",
-            "FRAC-8.03/s5": "In simplest form the answer is 4 1/2, with the units put back."
+            "FRAC-8.03/s5": "In simplest form the answer is 3 1/2."
           },
           "answer": {
             "value": {
               "t": "rat",
-              "n": 9,
+              "n": 7,
               "d": 2
             },
-            "display": "4 1/2",
-            "display_sup": "4 1/2"
+            "display": "3 1/2",
+            "display_sup": "3 1/2"
           },
           "accepted": [
-            "9/2",
-            "4 1/2",
-            "4.5",
-            "4.50"
+            "7/2",
+            "3 1/2",
+            "3.5",
+            "3.50"
           ],
           "distractors": [
             {
               "value": {
                 "t": "rat",
-                "n": 3,
-                "d": 1
+                "n": 5,
+                "d": 2
               },
-              "display": "3",
+              "display": "2 1/2",
               "mistakeId": "FRAC-8.03/m4",
               "reveals": [
                 "ROOT-mixed-numbers-to-improper-fractions"
@@ -990,10 +999,10 @@
             {
               "value": {
                 "t": "rat",
-                "n": 7,
+                "n": 6,
                 "d": 1
               },
-              "display": "7",
+              "display": "6",
               "mistakeId": "FRAC-8.03/m1",
               "reveals": [
                 "FRAC-8.02"
@@ -1008,10 +1017,10 @@
           "marks": 2,
           "why": {
             "FRAC-8.03/s1": "You changed every mixed number to an improper fraction before working anything out.",
-            "FRAC-8.03/s2": "You worked the bracket 9 1/2 − (3 3/4 + 1 1/4) out first and got 4 1/2.",
+            "FRAC-8.03/s2": "You worked the bracket 8 1/2 − (3 3/4 + 1 1/4) out first and got 3 1/2.",
             "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
             "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-            "FRAC-8.03/s5": "The division gives 3 exactly, so that is 3 full plots."
+            "FRAC-8.03/s5": "The division gives 2 1/3. Only full plots count, so the answer is 2."
           },
           "unit": {
             "want": "plots",
@@ -1025,39 +1034,52 @@
           "answer": {
             "value": {
               "t": "rat",
-              "n": 3,
+              "n": 2,
               "d": 1
             },
-            "display": "3",
-            "display_sup": "3"
+            "display": "2",
+            "display_sup": "2"
           },
           "accepted": [
-            "3",
-            "3.0",
-            "+3",
-            "3.00"
+            "2",
+            "2.0",
+            "+2",
+            "2.00"
           ],
           "distractors": [
             {
               "value": {
                 "t": "rat",
-                "n": 79,
-                "d": 12
+                "n": 7,
+                "d": 3
               },
-              "display": "6 7/12",
-              "mistakeId": "FRAC-8.03/m1",
+              "display": "2 1/3",
+              "mistakeId": "FRAC-8.03/m5",
               "reveals": [
-                "FRAC-8.02"
+                "FRAC-8.03"
               ],
-              "failingStep": "FRAC-8.03/s2"
+              "failingStep": "FRAC-8.03/s5"
             },
             {
               "value": {
                 "t": "rat",
-                "n": 27,
+                "n": 3,
+                "d": 1
+              },
+              "display": "3",
+              "mistakeId": "FRAC-8.03/m5",
+              "reveals": [
+                "FRAC-8.03"
+              ],
+              "failingStep": "FRAC-8.03/s5"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 21,
                 "d": 4
               },
-              "display": "6 3/4",
+              "display": "5 1/4",
               "mistakeId": "FRAC-8.03/m2",
               "reveals": [
                 "FRAC-7.10"
@@ -1067,10 +1089,10 @@
             {
               "value": {
                 "t": "rat",
-                "n": 1,
-                "d": 3
+                "n": 3,
+                "d": 7
               },
-              "display": "1/3",
+              "display": "3/7",
               "mistakeId": "FRAC-8.03/m3",
               "reveals": [
                 "FRAC-7.10"
@@ -1089,30 +1111,30 @@
       "templateId": "FRAC-8.03/t-exam-ribbon",
       "kind": "word",
       "wording": "Ribbon for gifts",
-      "context": "ribbon-gift-5-1-8-2",
+      "context": "ribbon-gift-6-1-4-4",
       "params": {
         "total": {
-          "w": 5,
+          "w": 6,
           "n": 1,
           "d": 2
         },
         "u1": {
           "w": 1,
-          "n": 1,
+          "n": 3,
           "d": 4
         },
         "u2": {
           "w": 1,
-          "n": 7,
-          "d": 8
+          "n": 1,
+          "d": 4
         },
         "piece": {
           "w": 0,
           "n": 1,
-          "d": 2
+          "d": 4
         }
       },
-      "stem": "Imagine Wanjiru has 5 1/2 m of ribbon. She uses 1 1/4 m for one gift and 1 7/8 m for another. The rest is cut into pieces of 1/2 m.",
+      "stem": "Imagine Wanjiru has 6 1/2 m of ribbon. She uses 1 3/4 m for one gift and 1 1/4 m for another. The rest is cut into pieces of 1/4 m.",
       "parts": [
         {
           "label": "a",
@@ -1120,10 +1142,10 @@
           "marks": 2,
           "why": {
             "FRAC-8.03/s1": "You changed every mixed number to an improper fraction before working anything out.",
-            "FRAC-8.03/s2": "You worked the bracket 1 1/4 + 1 7/8 out first and got 3 1/8.",
+            "FRAC-8.03/s2": "You worked the bracket 1 3/4 + 1 1/4 out first and got 3.",
             "FRAC-8.03/s3": "There was no × or ÷ outside the brackets, so you moved straight on.",
             "FRAC-8.03/s4": "You finished with the add and subtract, left to right, on a common bottom.",
-            "FRAC-8.03/s5": "In simplest form the answer is 2 3/8, with the units put back."
+            "FRAC-8.03/s5": "In simplest form the answer is 3 1/2."
           },
           "unit": {
             "want": "m",
@@ -1137,26 +1159,26 @@
           "answer": {
             "value": {
               "t": "rat",
-              "n": 19,
-              "d": 8
+              "n": 7,
+              "d": 2
             },
-            "display": "2 3/8",
-            "display_sup": "2 3/8"
+            "display": "3 1/2",
+            "display_sup": "3 1/2"
           },
           "accepted": [
-            "19/8",
-            "2 3/8",
-            "2.375",
-            "2.3750"
+            "7/2",
+            "3 1/2",
+            "3.5",
+            "3.50"
           ],
           "distractors": [
             {
               "value": {
                 "t": "rat",
-                "n": 3,
-                "d": 2
+                "n": 2,
+                "d": 1
               },
-              "display": "1 1/2",
+              "display": "2",
               "mistakeId": "FRAC-8.03/m4",
               "reveals": [
                 "ROOT-mixed-numbers-to-improper-fractions"
@@ -1166,10 +1188,10 @@
             {
               "value": {
                 "t": "rat",
-                "n": 49,
-                "d": 8
+                "n": 6,
+                "d": 1
               },
-              "display": "6 1/8",
+              "display": "6",
               "mistakeId": "FRAC-8.03/m1",
               "reveals": [
                 "FRAC-8.02"
@@ -1184,10 +1206,10 @@
           "marks": 2,
           "why": {
             "FRAC-8.03/s1": "You changed every mixed number to an improper fraction before working anything out.",
-            "FRAC-8.03/s2": "You worked the bracket 5 1/2 − (1 1/4 + 1 7/8) out first and got 2 3/8.",
+            "FRAC-8.03/s2": "You worked the bracket 6 1/2 − (1 3/4 + 1 1/4) out first and got 3 1/2.",
             "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
             "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-            "FRAC-8.03/s5": "In simplest form the answer is 4 3/4, with the units put back."
+            "FRAC-8.03/s5": "Your answer came out as the whole number 14, in simplest form."
           },
           "unit": {
             "want": "pieces",
@@ -1201,26 +1223,26 @@
           "answer": {
             "value": {
               "t": "rat",
-              "n": 19,
-              "d": 4
+              "n": 14,
+              "d": 1
             },
-            "display": "4 3/4",
-            "display_sup": "4 3/4"
+            "display": "14",
+            "display_sup": "14"
           },
           "accepted": [
-            "19/4",
-            "4 3/4",
-            "4.75",
-            "4.750"
+            "14",
+            "14.0",
+            "+14",
+            "14.00"
           ],
           "distractors": [
             {
               "value": {
                 "t": "rat",
-                "n": 4,
-                "d": 19
+                "n": 1,
+                "d": 14
               },
-              "display": "4/19",
+              "display": "1/14",
               "mistakeId": "FRAC-8.03/m3",
               "reveals": [
                 "FRAC-7.10"
@@ -1230,10 +1252,10 @@
             {
               "value": {
                 "t": "rat",
-                "n": 3,
+                "n": 8,
                 "d": 1
               },
-              "display": "3",
+              "display": "8",
               "mistakeId": "FRAC-8.03/m4",
               "reveals": [
                 "ROOT-mixed-numbers-to-improper-fractions"
@@ -1243,10 +1265,10 @@
             {
               "value": {
                 "t": "rat",
-                "n": 8,
-                "d": 1
+                "n": 39,
+                "d": 4
               },
-              "display": "8",
+              "display": "9 3/4",
               "mistakeId": "FRAC-8.03/m1",
               "reveals": [
                 "FRAC-8.02"
@@ -1256,10 +1278,10 @@
             {
               "value": {
                 "t": "rat",
-                "n": 19,
-                "d": 16
+                "n": 7,
+                "d": 8
               },
-              "display": "1 3/16",
+              "display": "7/8",
               "mistakeId": "FRAC-8.03/m2",
               "reveals": [
                 "FRAC-7.10"
@@ -1278,16 +1300,16 @@
       "templateId": "FRAC-8.03/t-exam-buckets",
       "kind": "word",
       "wording": "Water into buckets",
-      "context": "buckets-10-3-3",
+      "context": "buckets-13-2-3",
       "params": {
         "total": {
-          "w": 10,
+          "w": 13,
           "n": 0,
           "d": 1
         },
         "u1": {
-          "w": 3,
-          "n": 3,
+          "w": 2,
+          "n": 1,
           "d": 4
         },
         "u2": {
@@ -1301,7 +1323,7 @@
           "d": 1
         }
       },
-      "stem": "Imagine a tank holds 10 litres of water. A family uses 3 3/4 litres for washing and 1 1/4 litres for cooking. The rest is shared equally into 3 buckets.",
+      "stem": "Imagine a tank holds 13 litres of water. A family uses 2 1/4 litres for washing and 1 1/4 litres for cooking. The rest is shared equally into 3 buckets.",
       "parts": [
         {
           "label": "a",
@@ -1309,10 +1331,10 @@
           "marks": 2,
           "why": {
             "FRAC-8.03/s1": "You changed every mixed number to an improper fraction before working anything out.",
-            "FRAC-8.03/s2": "You worked the bracket 3 3/4 + 1 1/4 out first and got 5.",
+            "FRAC-8.03/s2": "You worked the bracket 2 1/4 + 1 1/4 out first and got 3 1/2.",
             "FRAC-8.03/s3": "There was no × or ÷ outside the brackets, so you moved straight on.",
             "FRAC-8.03/s4": "You finished with the add and subtract, left to right, on a common bottom.",
-            "FRAC-8.03/s5": "Your answer came out as the whole number 5, in simplest form with the units put back."
+            "FRAC-8.03/s5": "In simplest form the answer is 9 1/2."
           },
           "unit": {
             "want": "litres",
@@ -1321,6 +1343,193 @@
               "KSh",
               "litres",
               "ml"
+            ]
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 19,
+              "d": 2
+            },
+            "display": "9 1/2",
+            "display_sup": "9 1/2"
+          },
+          "accepted": [
+            "19/2",
+            "9 1/2",
+            "9.5",
+            "9.50"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 47,
+                "d": 4
+              },
+              "display": "11 3/4",
+              "mistakeId": "FRAC-8.03/m4",
+              "reveals": [
+                "ROOT-mixed-numbers-to-improper-fractions"
+              ],
+              "failingStep": "FRAC-8.03/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 12,
+                "d": 1
+              },
+              "display": "12",
+              "mistakeId": "FRAC-8.03/m1",
+              "reveals": [
+                "FRAC-8.02"
+              ],
+              "failingStep": "FRAC-8.03/s2"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "prompt": "How many litres go into each bucket?",
+          "marks": 2,
+          "why": {
+            "FRAC-8.03/s1": "You changed every mixed number to an improper fraction before working anything out.",
+            "FRAC-8.03/s2": "You worked the bracket 13 − (2 1/4 + 1 1/4) out first and got 9 1/2.",
+            "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
+            "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
+            "FRAC-8.03/s5": "In simplest form the answer is 3 1/6."
+          },
+          "unit": {
+            "want": "litres",
+            "choices": [
+              "kg",
+              "KSh",
+              "ml",
+              "litres"
+            ]
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 19,
+              "d": 6
+            },
+            "display": "3 1/6",
+            "display_sup": "3 1/6"
+          },
+          "accepted": [
+            "19/6",
+            "3 1/6"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 67,
+                "d": 6
+              },
+              "display": "11 1/6",
+              "mistakeId": "FRAC-8.03/m1",
+              "reveals": [
+                "FRAC-8.02"
+              ],
+              "failingStep": "FRAC-8.03/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 57,
+                "d": 2
+              },
+              "display": "28 1/2",
+              "mistakeId": "FRAC-8.03/m2",
+              "reveals": [
+                "FRAC-7.10"
+              ],
+              "failingStep": "FRAC-8.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 19
+              },
+              "display": "6/19",
+              "mistakeId": "FRAC-8.03/m3",
+              "reveals": [
+                "FRAC-7.10"
+              ],
+              "failingStep": "FRAC-8.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 47,
+                "d": 12
+              },
+              "display": "3 11/12",
+              "mistakeId": "FRAC-8.03/m4",
+              "reveals": [
+                "ROOT-mixed-numbers-to-improper-fractions"
+              ],
+              "failingStep": "FRAC-8.03/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "FRAC-8.03/q13",
+      "nodeId": "FRAC-8.03",
+      "band": "exam",
+      "templateId": "FRAC-8.03/t-exam-rover",
+      "kind": "word",
+      "wording": "Rover battery",
+      "context": "rover-bat-8-2-4",
+      "params": {
+        "total": {
+          "w": 8,
+          "n": 1,
+          "d": 2
+        },
+        "u1": {
+          "w": 2,
+          "n": 1,
+          "d": 4
+        },
+        "u2": {
+          "w": 1,
+          "n": 1,
+          "d": 4
+        },
+        "piece": {
+          "w": 0,
+          "n": 1,
+          "d": 4
+        }
+      },
+      "stem": "Imagine a rover battery holds 8 1/2 hours of charge. One mission uses 2 1/4 hours and another uses 1 1/4 hours. The rest is shared equally among tools that each need 1/4 hours.",
+      "parts": [
+        {
+          "label": "a",
+          "prompt": "How many hours of charge are left? Type the answer.",
+          "marks": 2,
+          "why": {
+            "FRAC-8.03/s1": "You changed every mixed number to an improper fraction before working anything out.",
+            "FRAC-8.03/s2": "You worked the bracket 2 1/4 + 1 1/4 out first and got 3 1/2.",
+            "FRAC-8.03/s3": "There was no × or ÷ outside the brackets, so you moved straight on.",
+            "FRAC-8.03/s4": "You finished with the add and subtract, left to right, on a common bottom.",
+            "FRAC-8.03/s5": "Your answer came out as the whole number 5, in simplest form."
+          },
+          "unit": {
+            "want": "hours",
+            "choices": [
+              "minutes",
+              "seconds",
+              "days",
+              "hours"
             ]
           },
           "answer": {
@@ -1355,202 +1564,15 @@
             {
               "value": {
                 "t": "rat",
-                "n": 8,
-                "d": 1
-              },
-              "display": "8",
-              "mistakeId": "FRAC-8.03/m4",
-              "reveals": [
-                "ROOT-mixed-numbers-to-improper-fractions"
-              ],
-              "failingStep": "FRAC-8.03/s1"
-            }
-          ]
-        },
-        {
-          "label": "b",
-          "prompt": "How many litres go into each bucket?",
-          "marks": 2,
-          "why": {
-            "FRAC-8.03/s1": "You changed every mixed number to an improper fraction before working anything out.",
-            "FRAC-8.03/s2": "You worked the bracket 10 − (3 3/4 + 1 1/4) out first and got 5.",
-            "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
-            "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-            "FRAC-8.03/s5": "In simplest form the answer is 1 2/3, with the units put back."
-          },
-          "unit": {
-            "want": "litres",
-            "choices": [
-              "kg",
-              "KSh",
-              "ml",
-              "litres"
-            ]
-          },
-          "answer": {
-            "value": {
-              "t": "rat",
-              "n": 5,
-              "d": 3
-            },
-            "display": "1 2/3",
-            "display_sup": "1 2/3"
-          },
-          "accepted": [
-            "5/3",
-            "1 2/3"
-          ],
-          "distractors": [
-            {
-              "value": {
-                "t": "rat",
-                "n": 8,
-                "d": 3
-              },
-              "display": "2 2/3",
-              "mistakeId": "FRAC-8.03/m4",
-              "reveals": [
-                "ROOT-mixed-numbers-to-improper-fractions"
-              ],
-              "failingStep": "FRAC-8.03/s1"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 20,
-                "d": 3
-              },
-              "display": "6 2/3",
-              "mistakeId": "FRAC-8.03/m1",
-              "reveals": [
-                "FRAC-8.02"
-              ],
-              "failingStep": "FRAC-8.03/s2"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 15,
-                "d": 1
-              },
-              "display": "15",
-              "mistakeId": "FRAC-8.03/m2",
-              "reveals": [
-                "FRAC-7.10"
-              ],
-              "failingStep": "FRAC-8.03/s3"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 3,
-                "d": 5
-              },
-              "display": "3/5",
-              "mistakeId": "FRAC-8.03/m3",
-              "reveals": [
-                "FRAC-7.10"
-              ],
-              "failingStep": "FRAC-8.03/s3"
-            }
-          ]
-        }
-      ],
-      "marksTotal": 4
-    },
-    {
-      "id": "FRAC-8.03/q13",
-      "nodeId": "FRAC-8.03",
-      "band": "exam",
-      "templateId": "FRAC-8.03/t-exam-rover",
-      "kind": "word",
-      "wording": "Rover battery",
-      "context": "rover-bat-8-2-4",
-      "params": {
-        "total": {
-          "w": 8,
-          "n": 1,
-          "d": 2
-        },
-        "u1": {
-          "w": 2,
-          "n": 3,
-          "d": 4
-        },
-        "u2": {
-          "w": 1,
-          "n": 1,
-          "d": 4
-        },
-        "piece": {
-          "w": 0,
-          "n": 1,
-          "d": 4
-        }
-      },
-      "stem": "Imagine a rover battery holds 8 1/2 hours of charge. One mission uses 2 3/4 hours and another uses 1 1/4 hours. The rest is shared equally among tools that each need 1/4 hours.",
-      "parts": [
-        {
-          "label": "a",
-          "prompt": "How many hours of charge are left? Type the answer.",
-          "marks": 2,
-          "why": {
-            "FRAC-8.03/s1": "You changed every mixed number to an improper fraction before working anything out.",
-            "FRAC-8.03/s2": "You worked the bracket 2 3/4 + 1 1/4 out first and got 4.",
-            "FRAC-8.03/s3": "There was no × or ÷ outside the brackets, so you moved straight on.",
-            "FRAC-8.03/s4": "You finished with the add and subtract, left to right, on a common bottom.",
-            "FRAC-8.03/s5": "In simplest form the answer is 4 1/2, with the units put back."
-          },
-          "unit": {
-            "want": "hours",
-            "choices": [
-              "minutes",
-              "seconds",
-              "days",
-              "hours"
-            ]
-          },
-          "answer": {
-            "value": {
-              "t": "rat",
-              "n": 9,
-              "d": 2
-            },
-            "display": "4 1/2",
-            "display_sup": "4 1/2"
-          },
-          "accepted": [
-            "9/2",
-            "4 1/2",
-            "4.5",
-            "4.50"
-          ],
-          "distractors": [
-            {
-              "value": {
-                "t": "rat",
-                "n": 11,
+                "n": 13,
                 "d": 4
               },
-              "display": "2 3/4",
+              "display": "3 1/4",
               "mistakeId": "FRAC-8.03/m4",
               "reveals": [
                 "ROOT-mixed-numbers-to-improper-fractions"
               ],
               "failingStep": "FRAC-8.03/s1"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 7,
-                "d": 1
-              },
-              "display": "7",
-              "mistakeId": "FRAC-8.03/m1",
-              "reveals": [
-                "FRAC-8.02"
-              ],
-              "failingStep": "FRAC-8.03/s2"
             }
           ]
         },
@@ -1560,10 +1582,10 @@
           "marks": 2,
           "why": {
             "FRAC-8.03/s1": "You changed every mixed number to an improper fraction before working anything out.",
-            "FRAC-8.03/s2": "You worked the bracket 8 1/2 − (2 3/4 + 1 1/4) out first and got 4 1/2.",
+            "FRAC-8.03/s2": "You worked the bracket 8 1/2 − (2 1/4 + 1 1/4) out first and got 5.",
             "FRAC-8.03/s3": "You flipped the fraction after the ÷ and multiplied, instead of dividing by it.",
             "FRAC-8.03/s4": "There was no add or subtract left outside the brackets.",
-            "FRAC-8.03/s5": "Your answer came out as the whole number 18, in simplest form with the units put back."
+            "FRAC-8.03/s5": "Your answer came out as the whole number 20, in simplest form."
           },
           "unit": {
             "want": "tools",
@@ -1577,52 +1599,26 @@
           "answer": {
             "value": {
               "t": "rat",
-              "n": 18,
+              "n": 20,
               "d": 1
             },
-            "display": "18",
-            "display_sup": "18"
+            "display": "20",
+            "display_sup": "20"
           },
           "accepted": [
-            "18",
-            "18.0",
-            "+18",
-            "18.00"
+            "20",
+            "20.0",
+            "+20",
+            "20.00"
           ],
           "distractors": [
             {
               "value": {
                 "t": "rat",
-                "n": 1,
-                "d": 18
-              },
-              "display": "1/18",
-              "mistakeId": "FRAC-8.03/m3",
-              "reveals": [
-                "FRAC-7.10"
-              ],
-              "failingStep": "FRAC-8.03/s3"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 11,
-                "d": 1
-              },
-              "display": "11",
-              "mistakeId": "FRAC-8.03/m4",
-              "reveals": [
-                "ROOT-mixed-numbers-to-improper-fractions"
-              ],
-              "failingStep": "FRAC-8.03/s1"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 43,
+                "n": 45,
                 "d": 4
               },
-              "display": "10 3/4",
+              "display": "11 1/4",
               "mistakeId": "FRAC-8.03/m1",
               "reveals": [
                 "FRAC-8.02"
@@ -1632,15 +1628,41 @@
             {
               "value": {
                 "t": "rat",
-                "n": 9,
-                "d": 8
+                "n": 5,
+                "d": 4
               },
-              "display": "1 1/8",
+              "display": "1 1/4",
               "mistakeId": "FRAC-8.03/m2",
               "reveals": [
                 "FRAC-7.10"
               ],
               "failingStep": "FRAC-8.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 20
+              },
+              "display": "1/20",
+              "mistakeId": "FRAC-8.03/m3",
+              "reveals": [
+                "FRAC-7.10"
+              ],
+              "failingStep": "FRAC-8.03/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 13,
+                "d": 1
+              },
+              "display": "13",
+              "mistakeId": "FRAC-8.03/m4",
+              "reveals": [
+                "ROOT-mixed-numbers-to-improper-fractions"
+              ],
+              "failingStep": "FRAC-8.03/s1"
             }
           ]
         }

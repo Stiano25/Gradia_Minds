@@ -42,18 +42,18 @@ const node = {
   nodeId: N,
   steps: [S(1), S(2), S(3)],
   mistakes: {
-    [M(1)]: { id: M(1), did: 'multiplied the number by the index (7 × 2)', step: S(1), reveals: [N], feedback: 'The small 2 says how many 7s to multiply. 7 × 7 is a square of 7 rows of 7.' },
-    [M(2)]: { id: M(2), did: 'added the number and the index (7 + 2)', step: S(1), reveals: [N], feedback: 'The small 2 is not added. It means two copies of 7 are multiplied.' },
-    [M(3)]: { id: M(3), did: 'wrote the index next to the number', step: S(2), reveals: [N], feedback: '7^2 is not 7 and 2 side by side. Write 7 × 7 first.' },
-    [M(4)]: { id: M(4), did: 'used the multiplication fact one row down (7 × 6)', step: S(3), reveals: ['ROOT-multiplication-facts'], feedback: 'Check 7 × 7 on the table. 7 × 6 is the one before.' },
-    [M(5)]: { id: M(5), did: 'added the two numbers before squaring', step: S(2), reveals: [N], feedback: 'Each number is squared on its own: work out a^2 and b^2, then add the two squares.' },
+    [M(1)]: { id: M(1), did: 'multiplied the number by the index', step: S(1), reveals: [N], feedback: 'Squaring means the number times itself. Do not multiply it by the small raised figure.' },
+    [M(2)]: { id: M(2), did: 'added the number and the index', step: S(1), reveals: [N], feedback: 'Squaring is not adding. Multiply the number by itself.' },
+    [M(3)]: { id: M(3), did: 'wrote the index next to the number', step: S(2), reveals: [N], feedback: 'Squaring does not put two figures side by side. Multiply the number by itself first.' },
+    [M(4)]: { id: M(4), did: 'used the multiplication fact one row down', step: S(3), reveals: ['ROOT-multiplication-facts'], feedback: 'Check the times table. You may have used the fact just before the one you need.' },
+    [M(5)]: { id: M(5), did: 'added the two numbers before squaring', step: S(2), reveals: [N], feedback: 'Do not add the numbers first. Square each number on its own, then add the two squares.' },
     [M(6)]: { id: M(6), did: 'added the squares when the question asked how many more', step: S(3), reveals: [N], feedback: 'How many more means the difference. Take the smaller square away from the bigger one.' },
     [M(7)]: { id: M(7), did: 'added the cost of one square metre instead of multiplying by it', step: S(3), reveals: ['ROOT-multiplication-facts'], feedback: 'Every square metre costs money, so multiply the area by the cost of one square metre.' },
-    [M(8)]: { id: M(8), did: 'squared only the first number and left the second as it was', step: S(2), reveals: [N], feedback: 'Both numbers carry a small 2. Square each one before adding.' },
+    [M(8)]: { id: M(8), did: 'squared only the first number and left the second as it was', step: S(2), reveals: [N], feedback: 'Both numbers are squared. Square each one before adding.' },
     [M(9)]: { id: M(9), did: 'squared the difference instead of subtracting the squares', step: S(3), reveals: [N], feedback: 'Square each number first, then subtract one square from the other.' },
-    [M(10)]: { id: M(10), did: 'subtracted the sides instead of the squares', step: S(3), reveals: [N], feedback: 'Both answers are areas. Subtract the two areas, not the two sides.' },
+    [M(10)]: { id: M(10), did: 'subtracted the sides instead of the squares', step: S(3), reveals: [N], feedback: 'Square each number first. Then take the smaller square away from the bigger one.' },
     [M(11)]: { id: M(11), did: 'subtracted the areas instead of dividing them', step: S(3), reveals: [N], feedback: 'How many fit on means how many times the small area goes into the big one. Divide.' },
-    [M(12)]: { id: M(12), did: 'thought doubling the side doubles the area', step: S(3), reveals: [N], feedback: 'Double the side gives four times the area, because the length and the width both double.' },
+    [M(12)]: { id: M(12), did: 'thought doubling the side doubles the area', step: S(3), reveals: [N], feedback: 'When the side is doubled, the area is four times as big, because the length and the width both double.' },
     [M(13)]: { id: M(13), did: 'subtracted the smaller square instead of adding the two squares', step: S(3), reveals: [N], feedback: 'The question asks for the sum, so add the two squares after working them out.' },
   },
   templates: [
@@ -319,7 +319,7 @@ const node = {
             },
             {
               label: '(c)', marks: 1,
-              prompt: 'What is the difference between the exact area and your estimate?',
+              prompt: `The estimate was ${r} × ${r}. What is the difference between the exact area and this estimate?`,
               answer: rat(Math.abs(n * n - r * r)), check: rat(Math.max(times(n, 2), times(r, 2)) - Math.min(times(n, 2), times(r, 2))),
               why: {
                 [S(1)]: `Each area is a side used twice: the ${n} and the ${r} each squared.`,
@@ -371,7 +371,6 @@ const node = {
               distractors: take(rat(4), [
                 { value: rat(k * k - n * n), mistake: M(11) },
                 { value: rat(2), mistake: M(12) },
-                { value: rat(8), mistake: M(12) },
               ]),
             },
           ],

@@ -291,6 +291,10 @@
         "s4"
       ],
       "instruction": "@tap [[Press]] the buttons for shop A and shop B.",
+      "lines": [
+        "Shop A: 2 kg for KSh 300. Shop B: 5 kg for KSh 700.",
+        "Which is cheaper? What do 8 kg cost there?"
+      ],
       "reveal": [
         {
           "button": "Shop A",
@@ -401,7 +405,7 @@
       }
     },
     {
-      "instruction": "@tap [[Tap]] the litres after the word per.",
+      "instruction": "@tap [[Tap]] the amount of litres.",
       "big": [
         [
           {
@@ -443,7 +447,7 @@
       ],
       "instruction": "Quick check.",
       "check": {
-        "question": "How many km per litre? Which division gives the rate?",
+        "question": "A car travels 100 km on 8 litres. Which division gives km per litre?",
         "choices": [
           {
             "t": "100 ÷ 8",
@@ -707,7 +711,7 @@
       "did": "divided and threw the remainder away",
       "stepId": "RATIO-8.04/s2",
       "prereqNodeId": "ROOT-long-division",
-      "feedback": "The division does not come out whole. 8 × 12 = 96 leaves 4 over, and 4 out of 8 is a half."
+      "feedback": "The division does not come out whole. Share the remainder too, and write it as a decimal."
     },
     {
       "id": "RATIO-8.04/m4",
@@ -749,7 +753,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 11.",
+          "RATIO-8.04/s1": "You want the price of one egg, so you divided by 11.",
           "RATIO-8.04/s2": "You divided 385 by 11: 385 ÷ 11 = 35.",
           "RATIO-8.04/s3": "You wrote both units: KSh 35 per egg."
         },
@@ -973,7 +977,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the kilograms go on the bottom, so you divided by 4.",
+          "RATIO-8.04/s1": "You want the price of 1 kg, so you divided by 4.",
           "RATIO-8.04/s2": "You divided 160 by 4: 160 ÷ 4 = 40.",
           "RATIO-8.04/s3": "You wrote both units: KSh 40 per kilogram."
         },
@@ -1032,7 +1036,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 4.",
+          "RATIO-8.04/s1": "You want the price of one egg, so you divided by 4.",
           "RATIO-8.04/s2": "You divided 60 by 4: 60 ÷ 4 = 15.",
           "RATIO-8.04/s3": "You wrote both units: KSh 15 per egg."
         },
@@ -1090,7 +1094,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 8.",
+          "RATIO-8.04/s1": "You want the price of one egg, so you divided by 8.",
           "RATIO-8.04/s2": "You divided 320 by 8: 320 ÷ 8 = 40.",
           "RATIO-8.04/s3": "You wrote both units: KSh 40 per egg."
         },
@@ -1148,7 +1152,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the kilograms go on the bottom, so you divided by 2.",
+          "RATIO-8.04/s1": "You want the price of 1 kg, so you divided by 2.",
           "RATIO-8.04/s2": "You divided 80 by 2: 80 ÷ 2 = 40.",
           "RATIO-8.04/s3": "You wrote both units: KSh 40 per kilogram."
         },
@@ -1207,7 +1211,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 4.",
+          "RATIO-8.04/s1": "You want the price of one egg, so you divided by 4.",
           "RATIO-8.04/s2": "You divided 80 by 4: 80 ÷ 4 = 20.",
           "RATIO-8.04/s3": "You wrote both units: KSh 20 per egg."
         },
@@ -1265,7 +1269,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 8.",
+          "RATIO-8.04/s1": "You want the price of one egg, so you divided by 8.",
           "RATIO-8.04/s2": "You divided 240 by 8: 240 ÷ 8 = 30.",
           "RATIO-8.04/s3": "You wrote both units: KSh 30 per egg."
         },
@@ -1323,7 +1327,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the kilograms go on the bottom, so you divided by 3.",
+          "RATIO-8.04/s1": "You want the price of 1 kg, so you divided by 3.",
           "RATIO-8.04/s2": "You divided 270 by 3: 270 ÷ 3 = 90.",
           "RATIO-8.04/s3": "You wrote both units: KSh 90 per kilogram."
         },
@@ -1382,7 +1386,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 7.",
+          "RATIO-8.04/s1": "You want the price of one egg, so you divided by 7.",
           "RATIO-8.04/s2": "You divided 140 by 7: 140 ÷ 7 = 20.",
           "RATIO-8.04/s3": "You wrote both units: KSh 20 per egg."
         },
@@ -1440,7 +1444,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 5.",
+          "RATIO-8.04/s1": "You want the price of one egg, so you divided by 5.",
           "RATIO-8.04/s2": "You divided 100 by 5: 100 ÷ 5 = 20.",
           "RATIO-8.04/s3": "You wrote both units: KSh 20 per egg."
         },
@@ -1556,7 +1560,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 10.",
+          "RATIO-8.04/s1": "You want the price of one egg, so you divided by 10.",
           "RATIO-8.04/s2": "You divided 300 by 10: 300 ÷ 10 = 30.",
           "RATIO-8.04/s3": "You wrote both units: KSh 30 per egg."
         },
@@ -1614,7 +1618,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 5.",
+          "RATIO-8.04/s1": "You want the price of one egg, so you divided by 5.",
           "RATIO-8.04/s2": "You divided 150 by 5: 150 ÷ 5 = 30.",
           "RATIO-8.04/s3": "You wrote both units: KSh 30 per egg."
         },
@@ -1672,7 +1676,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the kilograms go on the bottom, so you divided by 5.",
+          "RATIO-8.04/s1": "You want the price of 1 kg, so you divided by 5.",
           "RATIO-8.04/s2": "You divided 350 by 5: 350 ÷ 5 = 70.",
           "RATIO-8.04/s3": "You wrote both units: KSh 70 per kilogram."
         },
@@ -1731,7 +1735,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the kilograms go on the bottom, so you divided by 3.",
+          "RATIO-8.04/s1": "You want the price of 1 kg, so you divided by 3.",
           "RATIO-8.04/s2": "You divided 180 by 3: 180 ÷ 3 = 60.",
           "RATIO-8.04/s3": "You wrote both units: KSh 60 per kilogram."
         },
@@ -1906,7 +1910,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 5.",
+          "RATIO-8.04/s1": "You want the price of one egg, so you divided by 5.",
           "RATIO-8.04/s2": "You divided 75 by 5: 75 ÷ 5 = 15.",
           "RATIO-8.04/s3": "You wrote both units: KSh 15 per egg."
         },
@@ -2080,7 +2084,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the kilograms go on the bottom, so you divided by 6.",
+          "RATIO-8.04/s1": "You want the price of 1 kg, so you divided by 6.",
           "RATIO-8.04/s2": "You divided 360 by 6: 360 ÷ 6 = 60.",
           "RATIO-8.04/s3": "You wrote both units: KSh 60 per kilogram."
         },
@@ -2139,7 +2143,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 12.",
+          "RATIO-8.04/s1": "You want the price of one egg, so you divided by 12.",
           "RATIO-8.04/s2": "You divided 480 by 12: 480 ÷ 12 = 40.",
           "RATIO-8.04/s3": "You wrote both units: KSh 40 per egg."
         },
@@ -2371,7 +2375,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the kilograms go on the bottom, so you divided by 3.",
+          "RATIO-8.04/s1": "You want the price of 1 kg, so you divided by 3.",
           "RATIO-8.04/s2": "You divided 150 by 3: 150 ÷ 3 = 50.",
           "RATIO-8.04/s3": "You wrote both units: KSh 50 per kilogram."
         },
@@ -2546,7 +2550,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 9.",
+          "RATIO-8.04/s1": "You want the price of one egg, so you divided by 9.",
           "RATIO-8.04/s2": "You divided 270 by 9: 270 ÷ 9 = 30.",
           "RATIO-8.04/s3": "You wrote both units: KSh 30 per egg."
         },
@@ -2720,7 +2724,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the kilograms go on the bottom, so you divided by 2.",
+          "RATIO-8.04/s1": "You want the price of 1 kg, so you divided by 2.",
           "RATIO-8.04/s2": "You divided 160 by 2: 160 ÷ 2 = 80.",
           "RATIO-8.04/s3": "You wrote both units: KSh 80 per kilogram."
         },
@@ -2895,7 +2899,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 4.",
+          "RATIO-8.04/s1": "You want the price of one egg, so you divided by 4.",
           "RATIO-8.04/s2": "You divided 40 by 4: 40 ÷ 4 = 10.",
           "RATIO-8.04/s3": "You wrote both units: KSh 10 per egg."
         },
@@ -3011,7 +3015,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 11.",
+          "RATIO-8.04/s1": "You want the price of one egg, so you divided by 11.",
           "RATIO-8.04/s2": "You divided 220 by 11: 220 ÷ 11 = 20.",
           "RATIO-8.04/s3": "You wrote both units: KSh 20 per egg."
         },
@@ -3127,7 +3131,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the kilograms go on the bottom, so you divided by 5.",
+          "RATIO-8.04/s1": "You want the price of 1 kg, so you divided by 5.",
           "RATIO-8.04/s2": "You divided 100 by 5: 100 ÷ 5 = 20.",
           "RATIO-8.04/s3": "You wrote both units: KSh 20 per kilogram."
         },
@@ -3186,7 +3190,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 10.",
+          "RATIO-8.04/s1": "You want the price of one egg, so you divided by 10.",
           "RATIO-8.04/s2": "You divided 200 by 10: 200 ÷ 10 = 20.",
           "RATIO-8.04/s3": "You wrote both units: KSh 20 per egg."
         },
@@ -3244,7 +3248,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 9.",
+          "RATIO-8.04/s1": "You want the price of one egg, so you divided by 9.",
           "RATIO-8.04/s2": "You divided 90 by 9: 90 ÷ 9 = 10.",
           "RATIO-8.04/s3": "You wrote both units: KSh 10 per egg."
         },
@@ -3302,7 +3306,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the kilograms go on the bottom, so you divided by 4.",
+          "RATIO-8.04/s1": "You want the price of 1 kg, so you divided by 4.",
           "RATIO-8.04/s2": "You divided 280 by 4: 280 ÷ 4 = 70.",
           "RATIO-8.04/s3": "You wrote both units: KSh 70 per kilogram."
         },
@@ -3361,7 +3365,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the kilograms go on the bottom, so you divided by 5.",
+          "RATIO-8.04/s1": "You want the price of 1 kg, so you divided by 5.",
           "RATIO-8.04/s2": "You divided 450 by 5: 450 ÷ 5 = 90.",
           "RATIO-8.04/s3": "You wrote both units: KSh 90 per kilogram."
         },
@@ -3420,7 +3424,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 6.",
+          "RATIO-8.04/s1": "You want the price of one egg, so you divided by 6.",
           "RATIO-8.04/s2": "You divided 210 by 6: 210 ÷ 6 = 35.",
           "RATIO-8.04/s3": "You wrote both units: KSh 35 per egg."
         },
@@ -3710,7 +3714,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 4.",
+          "RATIO-8.04/s1": "You want the price of one egg, so you divided by 4.",
           "RATIO-8.04/s2": "You divided 140 by 4: 140 ÷ 4 = 35.",
           "RATIO-8.04/s3": "You wrote both units: KSh 35 per egg."
         },
@@ -3768,7 +3772,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the kilograms go on the bottom, so you divided by 6.",
+          "RATIO-8.04/s1": "You want the price of 1 kg, so you divided by 6.",
           "RATIO-8.04/s2": "You divided 300 by 6: 300 ÷ 6 = 50.",
           "RATIO-8.04/s3": "You wrote both units: KSh 50 per kilogram."
         },
@@ -3827,7 +3831,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 11.",
+          "RATIO-8.04/s1": "You want the price of one egg, so you divided by 11.",
           "RATIO-8.04/s2": "You divided 495 by 11: 495 ÷ 11 = 45.",
           "RATIO-8.04/s3": "You wrote both units: KSh 45 per egg."
         },
@@ -4175,7 +4179,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 8.",
+          "RATIO-8.04/s1": "You want the price of one egg, so you divided by 8.",
           "RATIO-8.04/s2": "You divided 80 by 8: 80 ÷ 8 = 10.",
           "RATIO-8.04/s3": "You wrote both units: KSh 10 per egg."
         },

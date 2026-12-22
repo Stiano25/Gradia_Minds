@@ -19,7 +19,7 @@
       "reveals": [
         "POW-9.03"
       ],
-      "feedback": "p^4 is p·p·p·p. Count how many p's there are in total."
+      "feedback": "When the same base is multiplied, count all the copies. Add the indices."
     },
     {
       "id": "POW-9.04/m2",
@@ -28,16 +28,16 @@
       "reveals": [
         "POW-9.03"
       ],
-      "feedback": "Count the letters: some here, some more there. Add the counts."
+      "feedback": "Count the copies of the base in each power. Add the counts."
     },
     {
       "id": "POW-9.04/m3",
-      "did": "turned the added index into a coefficient",
+      "did": "turned the added index into a number in front",
       "step": "POW-9.04/s3",
       "reveals": [
         "POW-9.03"
       ],
-      "feedback": "The number of letters is a small raised number above the letter, not a number in front."
+      "feedback": "The total count of copies is a small raised number, not a number in front."
     },
     {
       "id": "POW-9.04/m4",
@@ -50,12 +50,12 @@
     },
     {
       "id": "POW-9.04/m5",
-      "did": "read a power as base × index",
+      "did": "read a power as base times index",
       "step": "POW-9.04/s3",
       "reveals": [
         "POW-9.03"
       ],
-      "feedback": "2^5 means five 2s multiplied together, not 2 × 5."
+      "feedback": "The index says how many copies of the base to multiply together. It is not base times index."
     },
     {
       "id": "POW-9.04/m6",
@@ -73,16 +73,16 @@
       "reveals": [
         "ROOT-multiplication-facts"
       ],
-      "feedback": "The numbers in front are multiplied: 3 × 4, not 3 + 4."
+      "feedback": "The numbers in front are multiplied, not added."
     },
     {
       "id": "POW-9.04/m8",
-      "did": "forgot a letter on its own has index 1",
+      "did": "forgot that a letter on its own has index one",
       "step": "POW-9.04/s2",
       "reveals": [
         "POW-9.03"
       ],
-      "feedback": "a on its own is a^1. Count it."
+      "feedback": "A letter on its own has index one. Count it too."
     },
     {
       "id": "POW-9.04/m9",
@@ -95,12 +95,12 @@
     },
     {
       "id": "POW-9.04/m10",
-      "did": "used the total index as the missing one",
+      "did": "used only one of the indices as the answer",
       "step": "POW-9.04/s2",
       "reveals": [
         "POW-9.04"
       ],
-      "feedback": "The known index also counts. How many are still missing?"
+      "feedback": "Think about every index in the question. Is your answer only one of them?"
     },
     {
       "id": "POW-9.04/m11",
@@ -136,7 +136,7 @@
       "reveals": [
         "POW-9.03"
       ],
-      "feedback": "Only x is raised to the power. Work out x^k first, then multiply by the number in front."
+      "feedback": "Only the letter is raised to the power, not the number in front. Work out the power first, then multiply."
     },
     {
       "id": "POW-9.04/m15",
@@ -145,7 +145,7 @@
       "reveals": [
         "POW-9.04"
       ],
-      "feedback": "Each letter has its own count. Do x and y separately."
+      "feedback": "Each letter has its own count. Add the indices for each letter on its own."
     }
   ],
   "questions": [

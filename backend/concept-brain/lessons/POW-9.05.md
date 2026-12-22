@@ -47,7 +47,7 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 | ID | Wrong answer (for p⁷ ÷ p³) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
 | POW-9.05/m1 | p^10 | added the indices (used the multiply law) | s2 | POW-9.03 | "Dividing cancels p's. Should there be more p's than the p⁷ you started with?" |
-| POW-9.05/m2 | p^(7/3) | divided the indices | s2 | POW-9.03 | "Cancel three p's from seven p's. How many are left?" |
+| POW-9.05/m2 | p^(7/3) (indices divided) | divided the indices | s2 | POW-9.03 | "Cancel three p's from seven p's. How many are left?" |
 | POW-9.05/m3 | p^-4 | subtracted the other way round (3 − 7) | s2 | INT-9.01 | "There are more p's on top than on the bottom. Top index minus bottom index." |
 | POW-9.05/m4 | 4 | subtracted correctly but dropped the base | s3 | POW-9.05 | "The 4 counts how many p's are left. Write the p with the 4 above it." |
 

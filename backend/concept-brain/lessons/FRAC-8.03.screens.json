@@ -28,8 +28,8 @@
       "instruction": "Why is 2/3 × (1/2 + 1/4) not 7/12?",
       "check": {"choices": [
         {"t":"the brackets were ignored","ok":true,"why":"Yes. 7/12 works out 2/3 × 1/2 + 1/4."},
-        {"t":"7/12 came from 1/3 + 1/4","why":"True. The brackets say add first, giving 3/4."},
-        {"t":"1/2 + 1/4 is 3/4","why":"True: 2/3 of 3/4 is 1/2, not 7/12."}
+        {"t":"the 2/3 should be flipped","why":"The sign is ×, so nothing flips."},
+        {"t":"1/2 + 1/4 is 2/6","why":"No. 1/2 + 1/4 = 2/4 + 1/4 = 3/4."}
       ]},
       "rule": {"text":"Mixed numbers: change to improper first.\nBrackets first.\nThen × and ÷. Then + and −.","say":"Brackets first, then multiply or divide, then add."}
     },
@@ -63,8 +63,8 @@
       ]
     },
     {
-      "instruction": "Ribbon 5 1/2 m; uses 1 1/4 and 3/4. Pieces left?",
-      "check": {"choices": [
+      "instruction": "Cut the ribbon that is left.",
+      "check": {"question":"You have 5 1/2 m of ribbon. You use 1 1/4 m and 3/4 m. How many 1/2 m pieces can you cut from the rest?","choices": [
         {"t":"7 pieces","ok":true,"why":"Yes. 3 1/2 m left, cut into halves."},
         {"t":"4 pieces","why":"The bracket leaves 3 1/2 m: 3 1/2 ÷ 1/2 = 7."},
         {"t":"11 pieces","why":"11 is all the ribbon. 2 m was used."}
@@ -101,7 +101,7 @@
       "instruction": "Careful. Is 2/3 × (1/2 + 1/4) the same as 7/12?",
       "check": {"choices": [
         {"t":"No: brackets first gives 1/2","ok":true,"why":"Yes. The bracket answer is 1/2, not 7/12."},
-        {"t":"Yes: multiply through","why":"Multiplying through gives 1/3 + 1/4 = 7/12, which differs."},
+        {"t":"Yes: ignore the brackets","why":"Ignoring them gives 7/12. With the brackets it is 1/2."},
         {"t":"Yes: sums are the same","why":"1/2 is not 7/12, so they differ."}
       ],"say":"Brackets change the answer: work inside first."}
     },

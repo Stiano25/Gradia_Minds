@@ -16,9 +16,9 @@
     },
     {
       "steps": ["s1"],
-      "instruction": "[[Build]] 4² to get the digits. Tap the 4 tile.",
-      "big": [[{"t":"4","role":"base","id":"a-base"},{"t":"^2","role":"index","id":"a-idx"}]],
-      "build": {"base":"4","count":2,"slots":true,"counter":true,"color":"green","done":"Two 4s: 4² = 16.","note":{"text":"digits: 16","targets":["a-idx"],"side":"right","tone":"green","tilt":4,"dist":34},"full":"Full! 4² = 16. Now place the point."}
+      "instruction": "[[Build]] 3² to get the digits. Tap the 3 tile.",
+      "big": [[{"t":"3","role":"base","id":"a-base"},{"t":"^2","role":"index","id":"a-idx"}]],
+      "build": {"base":"3","count":2,"slots":true,"counter":true,"color":"green","done":"Two 3s: 3² = 9.","note":{"text":"digits: 9","targets":["a-idx"],"side":"right","tone":"green","tilt":4,"dist":34},"full":"Full! 3² = 9. Now place the point."}
     },
     {
       "instruction": "Square the digits. [[Press]] the buttons.",
@@ -101,7 +101,7 @@
       "check": {"question":"Ama wrote 0.4² = 16. What did she forget?","choices": [
         {"t":"the decimal point","ok":true,"why":"Yes. 4² = 16, but the answer needs 2 places: 0.16."},
         {"t":"to square 4","why":"She did square 4. The point is missing."},
-        {"t":"to double the places","why":"She forgot the point; two places gives 0.16."}
+        {"t":"to multiply 4 by 4","why":"She did multiply 4 by 4 and got 16."}
       ]},
       "mistake": {"wrong":"0.4² = 16","note":"0.4 × 0.4 is 4 tenths of 4 tenths: 0.16."}
     },

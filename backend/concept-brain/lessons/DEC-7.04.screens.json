@@ -20,7 +20,7 @@
       "instruction": "Divide 8.4 by 3. [[Press]] the buttons.",
       "big": [[{"t":"8.4 ÷ 3"}]],
       "reveal": [
-        {"button":"Point straight up","rows":[[{"t":"8.4  ->  8.4"}]]},
+        {"button":"Point straight up","rows":[[{"t":"8.4 ÷ 3 = _._"}]]},
         {"button":"Divide digit by digit","rows":[[{"t":"8 ÷ 3 = 2 remainder 2"}]]},
         {"button":"Bring down the 4","rows":[[{"t":"24 ÷ 3 = 8"}]]},
         {"button":"Answer","rows":[[{"t":"8.4 ÷ 3 = 2.8"}]]}

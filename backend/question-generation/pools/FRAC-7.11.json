@@ -20,7 +20,7 @@
       "reveals": [
         "ROOT-mixed-numbers-to-improper-fractions"
       ],
-      "feedback": "Turn both mixed numbers into improper fractions first, then divide those."
+      "feedback": "Turn every mixed number into an improper fraction first, then divide."
     },
     {
       "id": "FRAC-7.11/m2",
@@ -191,7 +191,7 @@
           "why": {
             "FRAC-7.11/s1": "As improper fractions: 1 1/2 = 3/2 and 2 = 2/1.",
             "FRAC-7.11/s2": "1 1/2 = 3/2. Keep 3/2, flip 2 to 1/2, and multiply.",
-            "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+            "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
             "FRAC-7.11/s4": "Your answer 3/4 is less than 1, so it stays a fraction."
           },
           "answer": {
@@ -293,7 +293,7 @@
           "why": {
             "FRAC-7.11/s1": "As improper fractions: 2 1/2 = 5/2 and 3 = 3/1.",
             "FRAC-7.11/s2": "2 1/2 = 5/2. Keep 5/2, flip 3 to 1/3, and multiply.",
-            "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+            "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
             "FRAC-7.11/s4": "Your answer 5/6 is less than 1, so it stays a fraction."
           },
           "answer": {
@@ -608,7 +608,7 @@
           "why": {
             "FRAC-7.11/s1": "As improper fractions: 1 1/2 = 3/2 and 1 2/3 = 5/3.",
             "FRAC-7.11/s2": "1 1/2 = 3/2. Keep 3/2, flip 1 2/3 to 3/5, and multiply.",
-            "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+            "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
             "FRAC-7.11/s4": "Your answer 9/10 is less than 1, so it stays a fraction."
           },
           "answer": {
@@ -813,7 +813,7 @@
           "why": {
             "FRAC-7.11/s1": "As improper fractions: 1 1/2 = 3/2 and 2/3.",
             "FRAC-7.11/s2": "1 1/2 = 3/2. Keep 3/2, flip 2/3 to 3/2, and multiply.",
-            "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+            "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
             "FRAC-7.11/s4": "1 1/2 ÷ 2/3 = 9/4, which is the mixed number 2 1/4."
           },
           "answer": {
@@ -1021,7 +1021,7 @@
           "why": {
             "FRAC-7.11/s1": "As improper fractions: 1 1/4 = 5/4 and 2/3.",
             "FRAC-7.11/s2": "1 1/4 = 5/4. Keep 5/4, flip 2/3 to 3/2, and multiply.",
-            "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+            "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
             "FRAC-7.11/s4": "1 1/4 ÷ 2/3 = 1 7/8. Only full ones count, so the answer is 1."
           },
           "unit": {
@@ -1318,7 +1318,7 @@
           "why": {
             "FRAC-7.11/s1": "As improper fractions: 6 2/5 = 32/5 and 1 1/2 = 3/2.",
             "FRAC-7.11/s2": "6 2/5 = 32/5. Keep 32/5, flip 1 1/2 to 2/3, and multiply.",
-            "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+            "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
             "FRAC-7.11/s4": "6 2/5 ÷ 1 1/2 = 4 4/15. Only full ones count, so the answer is 4."
           },
           "unit": {
@@ -1437,7 +1437,7 @@
           "why": {
             "FRAC-7.11/s1": "As improper fractions: 1 1/4 = 5/4 and 2/3.",
             "FRAC-7.11/s2": "1 1/4 = 5/4. Keep 5/4, flip 2/3 to 3/2, and multiply.",
-            "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+            "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
             "FRAC-7.11/s4": "1 1/4 ÷ 2/3 = 1 7/8. Only full ones count, so the answer is 1."
           },
           "unit": {

@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadModules } from './build.js';
 import { freshQuestions } from './lib/engine.js';
-import { acceptedForms, parseRat, parseMono, parsePrimes } from './lib/answers.js';
+import { acceptedForms, formsAsked, parseRat, parseMono, parsePrimes } from './lib/answers.js';
 import { unitAnswerOk, unitErrors, unitFor } from './lib/units.js';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -195,7 +195,8 @@ function parseCheck(body, nodeId = '') {
   if (nm) nudges.push({ match: nm[1], text: nm[2] });
   const text = unquote(strip(prompt[1]));
   const unit = unitAnswerOk(answer) ? unitFor(`${nodeId}/check`, 0, { prompt: text, nodeId }) : null;
-  return { youDoCheck: { prompt: text, answer, accepted, form, ...(unit ? { unit } : {}) }, nudges };
+  const asked = formsAsked(text, answer, accepted);
+  return { youDoCheck: { prompt: text, answer, accepted: asked.accepted, ...(asked.round ? { round: asked.round } : {}), form, ...(unit ? { unit } : {}) }, nudges };
 }
 
 function parseWeDo(body, nodeId = '') {
@@ -218,7 +219,8 @@ function parseWeDo(body, nodeId = '') {
     if (accepted) { answer = ansRaw.replace(/^KES\s*/i, '').replace(/\s+more$/i, '').replace(/\.$/, '').split(/\s+or\s+/)[0].trim(); if (!accepted.includes(answer)) accepted.unshift(answer); }
     const n = out.length + 1;
     const unit = answer && unitAnswerOk(answer) ? unitFor(`${nodeId}/we${n}`, 0, { prompt, nodeId }) : null;
-    out.push({ prompt, stepId: null, aimed: aimed ? aimed[1] : null, answer, accepted: accepted || [], ...(unit ? { unit } : {}) });
+    const asked = answer ? formsAsked(prompt, answer, accepted) : { accepted: [] };
+    out.push({ prompt, stepId: null, aimed: aimed ? aimed[1] : null, answer, accepted: asked.accepted, ...(asked.round ? { round: asked.round } : {}), ...(unit ? { unit } : {}) });
   }
   return out;
 }
@@ -269,6 +271,7 @@ function flatten(q) {
     const prompt = [...(stem ? [stem] : []), onceLabelled(bits.at(-1))].join('\n');
     const accepted = withVariants(flattenAccepted(p.accepted));
     if (!accepted.includes(p.answer.display)) accepted.unshift(p.answer.display);
+    const asked = formsAsked(p.prompt, p.answer.display, accepted, p.round);
     out.push({
       id: q.parts.length > 1 ? `${q.id}.${i + 1}` : q.id,
       prompt,
@@ -282,10 +285,11 @@ function flatten(q) {
       dedupeKey: bits.join('\n'),
       context: q.context ?? null,
       answer: p.answer.display,
-      accepted,
+      accepted: asked.accepted,
       form: p.form ?? null,
       ...(p.unit ? { unit: p.unit } : {}),
-      ...(p.round ? { round: p.round, exact: p.exact } : {}),
+      ...(asked.round ? { round: asked.round } : {}),
+      ...(p.round ? { exact: p.exact } : {}),
       ...(p.why ? { whys: p.why } : {}),
       templateId: q.templateId ?? null,
       numbers: numbersOf(bits.join(' ')),
@@ -679,7 +683,9 @@ function buildNode(mod, node, byId, edges, warnings, nodes) {
   return bundle;
 }
 
-export async function exportAll() {
+// With node ids, only those nodes' JSON files are written: index.json and the mistake prerequisites
+// cover every node, so a partial run leaves them alone.
+export async function exportAll(only = []) {
   const nodes = JSON.parse(fs.readFileSync(path.join(BRAIN, 'nodes.json'), 'utf8'));
   const edges = JSON.parse(fs.readFileSync(path.join(BRAIN, 'edges.json'), 'utf8'));
   const byId = new Map(nodes.map((n) => [n.id, n]));
@@ -688,11 +694,14 @@ export async function exportAll() {
   // Build and validate every bundle first: a broken lesson fails the export before any file is written.
   for (const mod of await loadModules()) {
     if (mod.pending) continue;
+    if (only.length && !only.includes(mod.nodeId)) continue;
     if (!fs.existsSync(path.join(DIR, 'pools', `${mod.nodeId}.json`))) continue;
     const node = byId.get(mod.nodeId);
     if (!node) throw new Error(`${mod.nodeId} is not in nodes.json`);
     bundles.push(buildNode(mod, node, byId, edges, warnings, nodes));
   }
+  const missing = only.filter((id) => !bundles.some((b) => b.nodeId === id));
+  if (missing.length) throw new Error(`no exportable node: ${missing.join(', ')}`);
   for (const bundle of bundles) {
     fs.writeFileSync(path.join(OUT, `${bundle.nodeId}.json`), JSON.stringify(bundle, null, 2) + '\n');
     index.push({ nodeId: bundle.nodeId, title: bundle.title, prereqNodeId: bundle.prereqNodeId, prereqTitle: bundle.prereqTitle });
@@ -701,6 +710,10 @@ export async function exportAll() {
     }
     const c = BAND_NAMES.map((b) => `${b} ${bundle.bands[b].length}`).join(', ');
     console.log(`${bundle.nodeId}: ${c}; keys [${bundle.keys.join(', ')}]; nudges ${bundle.nudges.length}`);
+  }
+  if (only.length) {
+    for (const w of warnings) console.warn(`warning: ${w}`);
+    return index;
   }
   fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify(index, null, 2) + '\n');
   const MISTAKE_PREREQS_OUT = path.join(DIR, '..', 'learner', 'data', 'mistake-prereqs.json');
@@ -713,4 +726,4 @@ export async function exportAll() {
   return index;
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) await exportAll();
+if (process.argv[1] === fileURLToPath(import.meta.url)) await exportAll(process.argv.slice(2));

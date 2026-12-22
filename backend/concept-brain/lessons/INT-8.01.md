@@ -32,7 +32,7 @@ Family: Integers (INT) · Level 8.01 · Hard prerequisites: ROOT-whole-number-li
 
 ## We do
 1. A shop cellar is 2 floors below the ground floor. Write its floor as an integer (s1) → zero is the ground floor, size 2, below → **−2**.
-2. Imagine Peter has KSh 500 and owes KSh 800. Write his money position as an integer (s2) → size is 800 − 500 = 300, and he owes more than he has, so below zero → **−300**.
+2. Imagine Peter has KSh 500 and owes KSh 800. Money position means money he has minus money he owes. Write his money position as an integer (s2) → size is 800 − 500 = 300, and he owes more than he has, so below zero → **−300**.
 3. Imagine a kite flies 25 m above the ground. Write its height as an integer (s3) → above zero, so the sign is plus → **+25** (or just 25).
 
 ## You do — rounds of 5 (illustration)

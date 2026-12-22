@@ -10,7 +10,7 @@ Every served question in the other 79 lessons gets the approved rich breakdown, 
 Approved pictures: `/mnt/project-files/app-concepts/finishing-moments/round3/`. Our renders: `/mnt/project-files/handover/show-me/renders-breakdown-v1/`.
 
 ## Where things are
-Branch `feat/show-me-breakdown` (contains `fix/lesson-mistakes` up to 10639b6; not merged anywhere). Last commit: see `git log`.
+Branch `feat/show-me-breakdown` (contains `fix/lesson-mistakes` and `fix/deeper-lesson-check` up to 3fd2589; not merged anywhere). Last commit: see `git log`.
 | What | Where |
 |---|---|
 | Data format | `handover/show-me/breakdown-format.md` |
@@ -56,5 +56,4 @@ and `node sh.js <PREFIX> <OUT.png> 290` (440 for 1280 wide). API calls are mocke
 
 ## Open
 - Not tested on a real phone.
-- INT-8.03 "so moved only 2 steps" is being fixed in "Find every mistake in the lessons".
-- FRAC-8.03 farmer question: versions with a part plot are silently dropped (content-errors.md). The recipe is ready for them; rebuild after the fix.
+- If either question-fix branch gets more commits, merge them and rebuild before building more. Merging them clashes with the step labels in `*.screens.json`: keep our `steps` / `stepsInExample` line and take their text, then run `npm run player:export`.

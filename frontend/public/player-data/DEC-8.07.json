@@ -49,12 +49,12 @@
       },
       {
         "kind": "say",
-        "text": "Sense check: 2.4 ÷ 0.4 is about 2 ÷ 0.5 = 4, or a bit more, so 3.6 + 6 is about 9 or 10. 9.6 fits."
+        "text": "Sense check: 2.4 ÷ 0.4 = 6, and 3.6 is about 4, so the total is about 4 + 6 = 10. 9.6 fits."
       }
     ],
     "mistake": {
       "wrong": "(3.6 + 2.4) ÷ 0.4 = 6 ÷ 0.4 = 15",
-      "note": "That adds first. 15 is much too big: the sum is about 4 + 4 = 8, not 15. Divide before you add."
+      "note": "That adds first. 2.4 ÷ 0.4 = 6, so the total is about 4 + 6 = 10, not 15. Divide before you add."
     }
   },
   "iDoScreens": [
@@ -181,12 +181,12 @@
             "why": "Yes. 0.6 × 2.5 goes first."
           },
           {
-            "t": "19.5 came from left to right",
-            "why": "Left to right gives 7.8 × 2.5, which is wrong here."
+            "t": "subtract comes before multiply",
+            "why": "No. Multiply comes first."
           },
           {
-            "t": "0.6 × 2.5 is 1.5",
-            "why": "True: 8.4 − 1.5 = 6.9, not 19.5."
+            "t": "0.6 × 2.5 is 15",
+            "why": "0.6 × 2.5 is 1.5, not 15."
           }
         ]
       },
@@ -359,7 +359,7 @@
           {
             "t": "used 0.15 for 0.6 × 2.5",
             "ok": true,
-            "why": "Yes. 6 × 25 = 150, so 2 places: 1.50."
+            "why": "Yes. 8.4 − 0.15 = 8.25. But 0.6 × 2.5 = 1.50."
           },
           {
             "t": "worked left to right",
@@ -550,24 +550,24 @@
   "mistakes": [
     {
       "id": "DEC-8.07/m1",
-      "did": "worked left to right instead of multiplying first",
+      "did": "did the steps in the wrong order",
       "stepId": "DEC-8.07/s2",
       "prereqNodeId": null,
-      "feedback": "Multiply comes before adding or subtracting. Do the product on its own first."
+      "feedback": "Check the order: brackets first, then × and ÷, then + and −."
     },
     {
       "id": "DEC-8.07/m2",
-      "did": "forgot the point in the product",
+      "did": "got a place value wrong, often by losing the point",
       "stepId": "DEC-8.07/s2",
       "prereqNodeId": "DEC-7.03",
-      "feedback": "Count the decimal places in both numbers, then put that many back in the product."
+      "feedback": "Estimate the size of the answer. Then check the point and the places."
     },
     {
       "id": "DEC-8.07/m3",
-      "did": "counted too few decimal places in the product",
+      "did": "put the point or the rounding in the wrong place",
       "stepId": "DEC-8.07/s2",
       "prereqNodeId": "DEC-7.03",
-      "feedback": "Add the decimal places of the two numbers you multiplied. Every place has to come back."
+      "feedback": "Check how big the answer should be. Then check the point and any rounding."
     },
     {
       "id": "DEC-8.07/m4",
@@ -3811,20 +3811,19 @@
         "context": null,
         "answer": "8.50",
         "accepted": [
-          "17/2",
-          "8 1/2",
           "8.5",
           "8.50"
         ],
         "form": null,
         "round": {
-          "nearest": 0.01
+          "nearest": 0.01,
+          "places": 2
         },
         "exact": "8.496",
         "whys": {
           "DEC-8.07/s2": "You multiplied first: 2.22 x 6.8 = 15.096.",
           "DEC-8.07/s3": "2.22 x 6.8 = 15.096, then 15.096 - 6.6 = 8.496.",
-          "DEC-8.07/s4": "2.22 x 6.8 - 6.6 = 8.496. Round only at the end: 8.5."
+          "DEC-8.07/s4": "2.22 x 6.8 - 6.6 = 8.496. Round only at the end: 8.50."
         },
         "templateId": "DEC-8.07/s-round-sf",
         "numbers": [
@@ -5405,20 +5404,19 @@
         "context": null,
         "answer": "3.60",
         "accepted": [
-          "18/5",
-          "3 3/5",
           "3.6",
           "3.60"
         ],
         "form": null,
         "round": {
-          "nearest": 0.01
+          "nearest": 0.01,
+          "places": 2
         },
         "exact": "3.604",
         "whys": {
           "DEC-8.07/s2": "You multiplied first: 9.54 x 2.6 = 24.804.",
           "DEC-8.07/s3": "9.54 x 2.6 = 24.804, then 24.804 - 21.2 = 3.604.",
-          "DEC-8.07/s4": "9.54 x 2.6 - 21.2 = 3.604. Round only at the end: 3.6."
+          "DEC-8.07/s4": "9.54 x 2.6 - 21.2 = 3.604. Round only at the end: 3.60."
         },
         "templateId": "DEC-8.07/s-round-sf",
         "numbers": [

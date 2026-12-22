@@ -114,7 +114,7 @@
       "check": {"question":"Ben wrote (3/5)² = 6/10. What did he do?","choices": [
         {"t":"doubled top and bottom","ok":true,"why":"Yes. Squared is 9/25."},
         {"t":"squared top and bottom","why":"That gives 9/25, not 6/10."},
-        {"t":"added 3 + 3","why":"He doubled both numbers instead of squaring."}
+        {"t":"squared only the top","why":"That gives 9/5, not 6/10."}
       ]},
       "mistake": {"wrong":"(3/5)² = 6/10","note":"The small 2 means 3 × 3 over 5 × 5, not doubling."}
     },

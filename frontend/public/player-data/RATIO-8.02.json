@@ -273,7 +273,11 @@
         "s3",
         "s4"
       ],
-      "instruction": "@tap [[Press]] the buttons to turn 4/10 into a ratio.",
+      "instruction": "@tap [[Press]] the buttons to find the ratio.",
+      "lines": [
+        "4/10 of a class are girls.",
+        "Find girls : boys."
+      ],
       "reveal": [
         {
           "button": "Find the rest",
@@ -351,22 +355,22 @@
       }
     },
     {
-      "instruction": "@point [[Think]]: when is the bottom the whole?",
+      "instruction": "@point [[Think]]: what goes on the bottom?",
       "check": {
-        "question": "When is the bottom of the fraction the whole?",
+        "question": "A ratio compares part with part. What goes on the bottom of the fraction of the whole class?",
         "choices": [
           {
-            "t": "When the ratio compares part with part",
+            "t": "All the parts added",
             "ok": true,
             "why": "Add the ratio parts to get the whole class."
           },
           {
-            "t": "When one part is bigger than the whole",
-            "why": "No part can be bigger than the whole."
+            "t": "The other part",
+            "why": "The other part is only one group. The whole is both groups."
           },
           {
-            "t": "Never; always use the second number",
-            "why": "3 : 5 compares boys to girls. The whole is 3 + 5."
+            "t": "The bigger part",
+            "why": "The bigger part is only one group. Add both parts."
           }
         ]
       }
@@ -706,17 +710,17 @@
   "mistakes": [
     {
       "id": "RATIO-8.02/m1",
-      "did": "wrote the part over the other part instead of over the whole",
+      "did": "mixed up one part out of the whole group with one part compared to the other part",
       "stepId": "RATIO-8.02/s2",
       "prereqNodeId": "ROOT-fractions-write-one-number-as-a-fraction-of-another",
-      "feedback": "A fraction of the group is part over the whole group, not part over part. Add the parts first."
+      "feedback": "Check what each number stands for: one part or the whole group. A fraction is a part out of the whole. A ratio of two groups is part to part."
     },
     {
       "id": "RATIO-8.02/m2",
       "did": "picked the other part instead of the part the question named",
       "stepId": "RATIO-8.02/s2",
       "prereqNodeId": null,
-      "feedback": "Read again which group the question asks about, and put that number on top."
+      "feedback": "Read again which group the question asks about. Use that group's number. In a ratio, keep the order of the names."
     },
     {
       "id": "RATIO-8.02/m3",
@@ -727,10 +731,10 @@
     },
     {
       "id": "RATIO-8.02/m4",
-      "did": "put the whole on top instead of the part",
+      "did": "put the whole group where one part belongs",
       "stepId": "RATIO-8.02/s2",
       "prereqNodeId": "ROOT-fractions-write-one-number-as-a-fraction-of-another",
-      "feedback": "The part goes on top and the whole on the bottom. A part is less than the whole."
+      "feedback": "Check where the whole belongs. A fraction has the part on top and the whole below. A ratio of two groups uses only the two parts."
     }
   ],
   "nudges": [],
@@ -738,7 +742,7 @@
     "easy": [
       {
         "id": "RATIO-8.02/f1-01",
-        "prompt": "At a shelter the ratio of cats to dogs is 8 : 5.\nWhat fraction of the animals are cats? Type the fraction only, like 5/8.",
+        "prompt": "At a shelter the ratio of cats to dogs is 8 : 5.\nWhat fraction of the animals are cats? Type the fraction only, like 3/100.",
         "context": "cats-and-dogs",
         "answer": "8/13",
         "accepted": [
@@ -754,8 +758,8 @@
         "numbers": [
           "8",
           "5",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -786,7 +790,7 @@
       },
       {
         "id": "RATIO-8.02/f2-01",
-        "prompt": "At a shelter the ratio of cats to dogs is 1 : 4.\nWhat fraction of the animals are cats? Type the fraction only, like 5/8.",
+        "prompt": "At a shelter the ratio of cats to dogs is 1 : 4.\nWhat fraction of the animals are cats? Type the fraction only, like 3/100.",
         "context": "cats-and-dogs",
         "answer": "1/5",
         "accepted": [
@@ -804,8 +808,8 @@
         "numbers": [
           "1",
           "4",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -836,7 +840,7 @@
       },
       {
         "id": "RATIO-8.02/f3-01",
-        "prompt": "In a class the ratio of boys to girls is 2 : 5.\nWhat fraction of the class are girls? Type the fraction only, like 5/8.",
+        "prompt": "In a class the ratio of boys to girls is 2 : 5.\nWhat fraction of the class are girls? Type the fraction only, like 3/100.",
         "context": "class-of-learners",
         "answer": "5/7",
         "accepted": [
@@ -852,8 +856,8 @@
         "numbers": [
           "2",
           "5",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -976,7 +980,7 @@
       },
       {
         "id": "RATIO-8.02/f5-01",
-        "prompt": "In a vase the ratio of red flowers to white flowers is 6 : 7.\nWhat fraction of the flowers are red? Type the fraction only, like 5/8.",
+        "prompt": "In a vase the ratio of red flowers to white flowers is 6 : 7.\nWhat fraction of the flowers are red? Type the fraction only, like 3/100.",
         "context": "flowers-in-a-vase",
         "answer": "6/13",
         "accepted": [
@@ -992,8 +996,8 @@
         "numbers": [
           "6",
           "7",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -1024,7 +1028,7 @@
       },
       {
         "id": "RATIO-8.02/f6-01",
-        "prompt": "In a class the ratio of boys to girls is 6 : 7.\nWhat fraction of the class are girls? Type the fraction only, like 5/8.",
+        "prompt": "In a class the ratio of boys to girls is 6 : 7.\nWhat fraction of the class are girls? Type the fraction only, like 3/100.",
         "context": "class-of-learners",
         "answer": "7/13",
         "accepted": [
@@ -1040,8 +1044,8 @@
         "numbers": [
           "6",
           "7",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -1072,7 +1076,7 @@
       },
       {
         "id": "RATIO-8.02/f7-01",
-        "prompt": "In a class the ratio of boys to girls is 7 : 1.\nWhat fraction of the class are girls? Type the fraction only, like 5/8.",
+        "prompt": "In a class the ratio of boys to girls is 7 : 1.\nWhat fraction of the class are girls? Type the fraction only, like 3/100.",
         "context": "class-of-learners",
         "answer": "1/8",
         "accepted": [
@@ -1090,8 +1094,8 @@
         "numbers": [
           "7",
           "1",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -1122,7 +1126,7 @@
       },
       {
         "id": "RATIO-8.02/f8-01",
-        "prompt": "In a vase the ratio of red flowers to white flowers is 2 : 1.\nWhat fraction of the flowers are red? Type the fraction only, like 5/8.",
+        "prompt": "In a vase the ratio of red flowers to white flowers is 2 : 1.\nWhat fraction of the flowers are red? Type the fraction only, like 3/100.",
         "context": "flowers-in-a-vase",
         "answer": "2/3",
         "accepted": [
@@ -1138,8 +1142,8 @@
         "numbers": [
           "2",
           "1",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -1354,7 +1358,7 @@
       },
       {
         "id": "RATIO-8.02/f11-01",
-        "prompt": "In a vase the ratio of red flowers to white flowers is 4 : 3.\nWhat fraction of the flowers are red? Type the fraction only, like 5/8.",
+        "prompt": "In a vase the ratio of red flowers to white flowers is 4 : 3.\nWhat fraction of the flowers are red? Type the fraction only, like 3/100.",
         "context": "flowers-in-a-vase",
         "answer": "4/7",
         "accepted": [
@@ -1370,8 +1374,8 @@
         "numbers": [
           "4",
           "3",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -1402,7 +1406,7 @@
       },
       {
         "id": "RATIO-8.02/f12-01",
-        "prompt": "At a shelter the ratio of cats to dogs is 4 : 3.\nWhat fraction of the animals are cats? Type the fraction only, like 5/8.",
+        "prompt": "At a shelter the ratio of cats to dogs is 4 : 3.\nWhat fraction of the animals are cats? Type the fraction only, like 3/100.",
         "context": "cats-and-dogs",
         "answer": "4/7",
         "accepted": [
@@ -1418,8 +1422,8 @@
         "numbers": [
           "4",
           "3",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -1450,7 +1454,7 @@
       },
       {
         "id": "RATIO-8.02/f13-01",
-        "prompt": "In a vase the ratio of red flowers to white flowers is 7 : 4.\nWhat fraction of the flowers are red? Type the fraction only, like 5/8.",
+        "prompt": "In a vase the ratio of red flowers to white flowers is 7 : 4.\nWhat fraction of the flowers are red? Type the fraction only, like 3/100.",
         "context": "flowers-in-a-vase",
         "answer": "7/11",
         "accepted": [
@@ -1466,8 +1470,8 @@
         "numbers": [
           "7",
           "4",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -1498,7 +1502,7 @@
       },
       {
         "id": "RATIO-8.02/f14-01",
-        "prompt": "At a shelter the ratio of cats to dogs is 7 : 4.\nWhat fraction of the animals are cats? Type the fraction only, like 5/8.",
+        "prompt": "At a shelter the ratio of cats to dogs is 7 : 4.\nWhat fraction of the animals are cats? Type the fraction only, like 3/100.",
         "context": "cats-and-dogs",
         "answer": "7/11",
         "accepted": [
@@ -1514,8 +1518,8 @@
         "numbers": [
           "7",
           "4",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -1546,7 +1550,7 @@
       },
       {
         "id": "RATIO-8.02/f16-01",
-        "prompt": "In a class the ratio of boys to girls is 7 : 5.\nWhat fraction of the class are girls? Type the fraction only, like 5/8.",
+        "prompt": "In a class the ratio of boys to girls is 7 : 5.\nWhat fraction of the class are girls? Type the fraction only, like 3/100.",
         "context": "class-of-learners",
         "answer": "5/12",
         "accepted": [
@@ -1562,8 +1566,8 @@
         "numbers": [
           "7",
           "5",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -1594,7 +1598,7 @@
       },
       {
         "id": "RATIO-8.02/f17-01",
-        "prompt": "In a vase the ratio of red flowers to white flowers is 5 : 3.\nWhat fraction of the flowers are red? Type the fraction only, like 5/8.",
+        "prompt": "In a vase the ratio of red flowers to white flowers is 5 : 3.\nWhat fraction of the flowers are red? Type the fraction only, like 3/100.",
         "context": "flowers-in-a-vase",
         "answer": "5/8",
         "accepted": [
@@ -1612,8 +1616,8 @@
         "numbers": [
           "5",
           "3",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -1644,7 +1648,7 @@
       },
       {
         "id": "RATIO-8.02/f18-01",
-        "prompt": "In a class the ratio of boys to girls is 4 : 5.\nWhat fraction of the class are girls? Type the fraction only, like 5/8.",
+        "prompt": "In a class the ratio of boys to girls is 4 : 5.\nWhat fraction of the class are girls? Type the fraction only, like 3/100.",
         "context": "class-of-learners",
         "answer": "5/9",
         "accepted": [
@@ -1660,8 +1664,8 @@
         "numbers": [
           "4",
           "5",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -1692,7 +1696,7 @@
       },
       {
         "id": "RATIO-8.02/f19-01",
-        "prompt": "In a vase the ratio of red flowers to white flowers is 8 : 7.\nWhat fraction of the flowers are red? Type the fraction only, like 5/8.",
+        "prompt": "In a vase the ratio of red flowers to white flowers is 8 : 7.\nWhat fraction of the flowers are red? Type the fraction only, like 3/100.",
         "context": "flowers-in-a-vase",
         "answer": "8/15",
         "accepted": [
@@ -1708,8 +1712,8 @@
         "numbers": [
           "8",
           "7",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -1832,7 +1836,7 @@
       },
       {
         "id": "RATIO-8.02/f22-01",
-        "prompt": "In a vase the ratio of red flowers to white flowers is 2 : 5.\nWhat fraction of the flowers are red? Type the fraction only, like 5/8.",
+        "prompt": "In a vase the ratio of red flowers to white flowers is 2 : 5.\nWhat fraction of the flowers are red? Type the fraction only, like 3/100.",
         "context": "flowers-in-a-vase",
         "answer": "2/7",
         "accepted": [
@@ -1848,8 +1852,8 @@
         "numbers": [
           "2",
           "5",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -1880,7 +1884,7 @@
       },
       {
         "id": "RATIO-8.02/f23-01",
-        "prompt": "At a shelter the ratio of cats to dogs is 8 : 7.\nWhat fraction of the animals are cats? Type the fraction only, like 5/8.",
+        "prompt": "At a shelter the ratio of cats to dogs is 8 : 7.\nWhat fraction of the animals are cats? Type the fraction only, like 3/100.",
         "context": "cats-and-dogs",
         "answer": "8/15",
         "accepted": [
@@ -1896,8 +1900,8 @@
         "numbers": [
           "8",
           "7",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -1928,7 +1932,7 @@
       },
       {
         "id": "RATIO-8.02/f25-01",
-        "prompt": "In a class the ratio of boys to girls is 5 : 6.\nWhat fraction of the class are girls? Type the fraction only, like 5/8.",
+        "prompt": "In a class the ratio of boys to girls is 5 : 6.\nWhat fraction of the class are girls? Type the fraction only, like 3/100.",
         "context": "class-of-learners",
         "answer": "6/11",
         "accepted": [
@@ -1944,8 +1948,8 @@
         "numbers": [
           "5",
           "6",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -1976,7 +1980,7 @@
       },
       {
         "id": "RATIO-8.02/f27-01",
-        "prompt": "At a shelter the ratio of cats to dogs is 3 : 1.\nWhat fraction of the animals are cats? Type the fraction only, like 5/8.",
+        "prompt": "At a shelter the ratio of cats to dogs is 3 : 1.\nWhat fraction of the animals are cats? Type the fraction only, like 3/100.",
         "context": "cats-and-dogs",
         "answer": "3/4",
         "accepted": [
@@ -1994,8 +1998,8 @@
         "numbers": [
           "3",
           "1",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -2026,7 +2030,7 @@
       },
       {
         "id": "RATIO-8.02/f28-01",
-        "prompt": "At a shelter the ratio of cats to dogs is 4 : 5.\nWhat fraction of the animals are cats? Type the fraction only, like 5/8.",
+        "prompt": "At a shelter the ratio of cats to dogs is 4 : 5.\nWhat fraction of the animals are cats? Type the fraction only, like 3/100.",
         "context": "cats-and-dogs",
         "answer": "4/9",
         "accepted": [
@@ -2042,8 +2046,8 @@
         "numbers": [
           "4",
           "5",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -2074,7 +2078,7 @@
       },
       {
         "id": "RATIO-8.02/f29-01",
-        "prompt": "In a class the ratio of boys to girls is 2 : 7.\nWhat fraction of the class are girls? Type the fraction only, like 5/8.",
+        "prompt": "In a class the ratio of boys to girls is 2 : 7.\nWhat fraction of the class are girls? Type the fraction only, like 3/100.",
         "context": "class-of-learners",
         "answer": "7/9",
         "accepted": [
@@ -2090,8 +2094,8 @@
         "numbers": [
           "2",
           "7",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -2122,7 +2126,7 @@
       },
       {
         "id": "RATIO-8.02/f30-01",
-        "prompt": "In a class the ratio of boys to girls is 4 : 3.\nWhat fraction of the class are girls? Type the fraction only, like 5/8.",
+        "prompt": "In a class the ratio of boys to girls is 4 : 3.\nWhat fraction of the class are girls? Type the fraction only, like 3/100.",
         "context": "class-of-learners",
         "answer": "3/7",
         "accepted": [
@@ -2138,8 +2142,8 @@
         "numbers": [
           "4",
           "3",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -2170,7 +2174,7 @@
       },
       {
         "id": "RATIO-8.02/f31-01",
-        "prompt": "At a shelter the ratio of cats to dogs is 1 : 5.\nWhat fraction of the animals are cats? Type the fraction only, like 5/8.",
+        "prompt": "At a shelter the ratio of cats to dogs is 1 : 5.\nWhat fraction of the animals are cats? Type the fraction only, like 3/100.",
         "context": "cats-and-dogs",
         "answer": "1/6",
         "accepted": [
@@ -2186,8 +2190,8 @@
         "numbers": [
           "1",
           "5",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -2218,7 +2222,7 @@
       },
       {
         "id": "RATIO-8.02/f32-01",
-        "prompt": "In a class the ratio of boys to girls is 3 : 7.\nWhat fraction of the class are girls? Type the fraction only, like 5/8.",
+        "prompt": "In a class the ratio of boys to girls is 3 : 7.\nWhat fraction of the class are girls? Type the fraction only, like 3/100.",
         "context": "class-of-learners",
         "answer": "7/10",
         "accepted": [
@@ -2236,8 +2240,8 @@
         "numbers": [
           "3",
           "7",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -2360,7 +2364,7 @@
       },
       {
         "id": "RATIO-8.02/f38-01",
-        "prompt": "At a shelter the ratio of cats to dogs is 7 : 6.\nWhat fraction of the animals are cats? Type the fraction only, like 5/8.",
+        "prompt": "At a shelter the ratio of cats to dogs is 7 : 6.\nWhat fraction of the animals are cats? Type the fraction only, like 3/100.",
         "context": "cats-and-dogs",
         "answer": "7/13",
         "accepted": [
@@ -2376,8 +2380,8 @@
         "numbers": [
           "7",
           "6",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -2408,7 +2412,7 @@
       },
       {
         "id": "RATIO-8.02/f39-01",
-        "prompt": "At a shelter the ratio of cats to dogs is 7 : 5.\nWhat fraction of the animals are cats? Type the fraction only, like 5/8.",
+        "prompt": "At a shelter the ratio of cats to dogs is 7 : 5.\nWhat fraction of the animals are cats? Type the fraction only, like 3/100.",
         "context": "cats-and-dogs",
         "answer": "7/12",
         "accepted": [
@@ -2424,8 +2428,8 @@
         "numbers": [
           "7",
           "5",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -2456,7 +2460,7 @@
       },
       {
         "id": "RATIO-8.02/f40-01",
-        "prompt": "In a vase the ratio of red flowers to white flowers is 1 : 6.\nWhat fraction of the flowers are red? Type the fraction only, like 5/8.",
+        "prompt": "In a vase the ratio of red flowers to white flowers is 1 : 6.\nWhat fraction of the flowers are red? Type the fraction only, like 3/100.",
         "context": "flowers-in-a-vase",
         "answer": "1/7",
         "accepted": [
@@ -2472,8 +2476,8 @@
         "numbers": [
           "1",
           "6",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -2504,7 +2508,7 @@
       },
       {
         "id": "RATIO-8.02/f41-01",
-        "prompt": "In a vase the ratio of red flowers to white flowers is 4 : 1.\nWhat fraction of the flowers are red? Type the fraction only, like 5/8.",
+        "prompt": "In a vase the ratio of red flowers to white flowers is 4 : 1.\nWhat fraction of the flowers are red? Type the fraction only, like 3/100.",
         "context": "flowers-in-a-vase",
         "answer": "4/5",
         "accepted": [
@@ -2522,8 +2526,8 @@
         "numbers": [
           "4",
           "1",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -2830,7 +2834,7 @@
       },
       {
         "id": "RATIO-8.02/f47-01",
-        "prompt": "In a class the ratio of boys to girls is 4 : 7.\nWhat fraction of the class are girls? Type the fraction only, like 5/8.",
+        "prompt": "In a class the ratio of boys to girls is 4 : 7.\nWhat fraction of the class are girls? Type the fraction only, like 3/100.",
         "context": "class-of-learners",
         "answer": "7/11",
         "accepted": [
@@ -2846,8 +2850,8 @@
         "numbers": [
           "4",
           "7",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -3062,7 +3066,7 @@
       },
       {
         "id": "RATIO-8.02/f56-01",
-        "prompt": "In a vase the ratio of red flowers to white flowers is 1 : 5.\nWhat fraction of the flowers are red? Type the fraction only, like 5/8.",
+        "prompt": "In a vase the ratio of red flowers to white flowers is 1 : 5.\nWhat fraction of the flowers are red? Type the fraction only, like 3/100.",
         "context": "flowers-in-a-vase",
         "answer": "1/6",
         "accepted": [
@@ -3078,8 +3082,8 @@
         "numbers": [
           "1",
           "5",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -3386,7 +3390,7 @@
       },
       {
         "id": "RATIO-8.02/f64-01",
-        "prompt": "In a vase the ratio of red flowers to white flowers is 7 : 3.\nWhat fraction of the flowers are red? Type the fraction only, like 5/8.",
+        "prompt": "In a vase the ratio of red flowers to white flowers is 7 : 3.\nWhat fraction of the flowers are red? Type the fraction only, like 3/100.",
         "context": "flowers-in-a-vase",
         "answer": "7/10",
         "accepted": [
@@ -3404,8 +3408,8 @@
         "numbers": [
           "7",
           "3",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -3436,7 +3440,7 @@
       },
       {
         "id": "RATIO-8.02/f68-01",
-        "prompt": "At a shelter the ratio of cats to dogs is 7 : 9.\nWhat fraction of the animals are cats? Type the fraction only, like 5/8.",
+        "prompt": "At a shelter the ratio of cats to dogs is 7 : 9.\nWhat fraction of the animals are cats? Type the fraction only, like 3/100.",
         "context": "cats-and-dogs",
         "answer": "7/16",
         "accepted": [
@@ -3454,8 +3458,8 @@
         "numbers": [
           "7",
           "9",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -3762,7 +3766,7 @@
       },
       {
         "id": "RATIO-8.02/f77-01",
-        "prompt": "In a vase the ratio of red flowers to white flowers is 1 : 3.\nWhat fraction of the flowers are red? Type the fraction only, like 5/8.",
+        "prompt": "In a vase the ratio of red flowers to white flowers is 1 : 3.\nWhat fraction of the flowers are red? Type the fraction only, like 3/100.",
         "context": "flowers-in-a-vase",
         "answer": "1/4",
         "accepted": [
@@ -3780,8 +3784,8 @@
         "numbers": [
           "1",
           "3",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -3812,7 +3816,7 @@
       },
       {
         "id": "RATIO-8.02/f82-01",
-        "prompt": "In a class the ratio of boys to girls is 1 : 6.\nWhat fraction of the class are girls? Type the fraction only, like 5/8.",
+        "prompt": "In a class the ratio of boys to girls is 1 : 6.\nWhat fraction of the class are girls? Type the fraction only, like 3/100.",
         "context": "class-of-learners",
         "answer": "6/7",
         "accepted": [
@@ -3828,8 +3832,8 @@
         "numbers": [
           "1",
           "6",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -3860,7 +3864,7 @@
       },
       {
         "id": "RATIO-8.02/f85-01",
-        "prompt": "In a class the ratio of boys to girls is 2 : 3.\nWhat fraction of the class are girls? Type the fraction only, like 5/8.",
+        "prompt": "In a class the ratio of boys to girls is 2 : 3.\nWhat fraction of the class are girls? Type the fraction only, like 3/100.",
         "context": "class-of-learners",
         "answer": "3/5",
         "accepted": [
@@ -3878,8 +3882,8 @@
         "numbers": [
           "2",
           "3",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -3910,7 +3914,7 @@
       },
       {
         "id": "RATIO-8.02/f89-01",
-        "prompt": "In a vase the ratio of red flowers to white flowers is 4 : 5.\nWhat fraction of the flowers are red? Type the fraction only, like 5/8.",
+        "prompt": "In a vase the ratio of red flowers to white flowers is 4 : 5.\nWhat fraction of the flowers are red? Type the fraction only, like 3/100.",
         "context": "flowers-in-a-vase",
         "answer": "4/9",
         "accepted": [
@@ -3926,8 +3930,8 @@
         "numbers": [
           "4",
           "5",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -3958,7 +3962,7 @@
       },
       {
         "id": "RATIO-8.02/f90-01",
-        "prompt": "At a shelter the ratio of cats to dogs is 1 : 2.\nWhat fraction of the animals are cats? Type the fraction only, like 5/8.",
+        "prompt": "At a shelter the ratio of cats to dogs is 1 : 2.\nWhat fraction of the animals are cats? Type the fraction only, like 3/100.",
         "context": "cats-and-dogs",
         "answer": "1/3",
         "accepted": [
@@ -3974,8 +3978,8 @@
         "numbers": [
           "1",
           "2",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -4006,7 +4010,7 @@
       },
       {
         "id": "RATIO-8.02/f93-01",
-        "prompt": "In a class the ratio of boys to girls is 1 : 3.\nWhat fraction of the class are girls? Type the fraction only, like 5/8.",
+        "prompt": "In a class the ratio of boys to girls is 1 : 3.\nWhat fraction of the class are girls? Type the fraction only, like 3/100.",
         "context": "class-of-learners",
         "answer": "3/4",
         "accepted": [
@@ -4024,8 +4028,8 @@
         "numbers": [
           "1",
           "3",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -4056,7 +4060,7 @@
       },
       {
         "id": "RATIO-8.02/f94-01",
-        "prompt": "In a class the ratio of boys to girls is 5 : 3.\nWhat fraction of the class are girls? Type the fraction only, like 5/8.",
+        "prompt": "In a class the ratio of boys to girls is 5 : 3.\nWhat fraction of the class are girls? Type the fraction only, like 3/100.",
         "context": "class-of-learners",
         "answer": "3/8",
         "accepted": [
@@ -4074,8 +4078,8 @@
         "numbers": [
           "5",
           "3",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -4290,7 +4294,7 @@
       },
       {
         "id": "RATIO-8.02/f103-01",
-        "prompt": "At a shelter the ratio of cats to dogs is 3 : 8.\nWhat fraction of the animals are cats? Type the fraction only, like 5/8.",
+        "prompt": "At a shelter the ratio of cats to dogs is 3 : 8.\nWhat fraction of the animals are cats? Type the fraction only, like 3/100.",
         "context": "cats-and-dogs",
         "answer": "3/11",
         "accepted": [
@@ -4306,8 +4310,8 @@
         "numbers": [
           "3",
           "8",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -4338,7 +4342,7 @@
       },
       {
         "id": "RATIO-8.02/f104-01",
-        "prompt": "In a vase the ratio of red flowers to white flowers is 7 : 2.\nWhat fraction of the flowers are red? Type the fraction only, like 5/8.",
+        "prompt": "In a vase the ratio of red flowers to white flowers is 7 : 2.\nWhat fraction of the flowers are red? Type the fraction only, like 3/100.",
         "context": "flowers-in-a-vase",
         "answer": "7/9",
         "accepted": [
@@ -4354,8 +4358,8 @@
         "numbers": [
           "7",
           "2",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -4386,7 +4390,7 @@
       },
       {
         "id": "RATIO-8.02/f113-01",
-        "prompt": "In a class the ratio of boys to girls is 4 : 1.\nWhat fraction of the class are girls? Type the fraction only, like 5/8.",
+        "prompt": "In a class the ratio of boys to girls is 4 : 1.\nWhat fraction of the class are girls? Type the fraction only, like 3/100.",
         "context": "class-of-learners",
         "answer": "1/5",
         "accepted": [
@@ -4404,8 +4408,8 @@
         "numbers": [
           "4",
           "1",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -4622,7 +4626,7 @@
       },
       {
         "id": "RATIO-8.02/f3-01",
-        "prompt": "A club has boys and girls in the ratio 1 : 6.\nWhat fraction of the members are boys? Type the fraction only, like 5/8.",
+        "prompt": "A club has boys and girls in the ratio 1 : 6.\nWhat fraction of the members are boys? Type the fraction only, like 3/100.",
         "context": "club-members",
         "answer": "1/7",
         "accepted": [
@@ -4638,8 +4642,8 @@
         "numbers": [
           "1",
           "6",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -5222,7 +5226,7 @@
       },
       {
         "id": "RATIO-8.02/f10-01",
-        "prompt": "A club has boys and girls in the ratio 7 : 5.\nWhat fraction of the members are boys? Type the fraction only, like 5/8.",
+        "prompt": "A club has boys and girls in the ratio 7 : 5.\nWhat fraction of the members are boys? Type the fraction only, like 3/100.",
         "context": "club-members",
         "answer": "7/12",
         "accepted": [
@@ -5238,8 +5242,8 @@
         "numbers": [
           "7",
           "5",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -5270,7 +5274,7 @@
       },
       {
         "id": "RATIO-8.02/f11-01",
-        "prompt": "A ribbon is cut into red, blue and green parts in the ratio 2 : 3 : 4.\nWhat fraction of the ribbon is green? Give it in its simplest form. Type the fraction only, like 5/8.",
+        "prompt": "A ribbon is cut into red, blue and green parts in the ratio 2 : 3 : 4.\nWhat fraction of the ribbon is green? Give it in its simplest form. Type the fraction only, like 3/100.",
         "context": "ribbon-in-three-colours",
         "answer": "4/9",
         "accepted": [
@@ -5287,8 +5291,8 @@
           "2",
           "3",
           "4",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -5503,7 +5507,7 @@
       },
       {
         "id": "RATIO-8.02/f14-01",
-        "prompt": "A ribbon is cut into red, blue and green parts in the ratio 1 : 3 : 5.\nWhat fraction of the ribbon is green? Give it in its simplest form. Type the fraction only, like 5/8.",
+        "prompt": "A ribbon is cut into red, blue and green parts in the ratio 1 : 3 : 5.\nWhat fraction of the ribbon is green? Give it in its simplest form. Type the fraction only, like 3/100.",
         "context": "ribbon-in-three-colours",
         "answer": "5/9",
         "accepted": [
@@ -5520,8 +5524,8 @@
           "1",
           "3",
           "5",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -5736,7 +5740,7 @@
       },
       {
         "id": "RATIO-8.02/f17-01",
-        "prompt": "A ribbon is cut into red, blue and green parts in the ratio 3 : 4 : 5.\nWhat fraction of the ribbon is green? Give it in its simplest form. Type the fraction only, like 5/8.",
+        "prompt": "A ribbon is cut into red, blue and green parts in the ratio 3 : 4 : 5.\nWhat fraction of the ribbon is green? Give it in its simplest form. Type the fraction only, like 3/100.",
         "context": "ribbon-in-three-colours",
         "answer": "5/12",
         "accepted": [
@@ -5753,8 +5757,8 @@
           "3",
           "4",
           "5",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -6061,7 +6065,7 @@
       },
       {
         "id": "RATIO-8.02/f22-01",
-        "prompt": "A ribbon is cut into red, blue and green parts in the ratio 1 : 2 : 5.\nWhat fraction of the ribbon is green? Give it in its simplest form. Type the fraction only, like 5/8.",
+        "prompt": "A ribbon is cut into red, blue and green parts in the ratio 1 : 2 : 5.\nWhat fraction of the ribbon is green? Give it in its simplest form. Type the fraction only, like 3/100.",
         "context": "ribbon-in-three-colours",
         "answer": "5/8",
         "accepted": [
@@ -6080,8 +6084,8 @@
           "1",
           "2",
           "5",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -6112,7 +6116,7 @@
       },
       {
         "id": "RATIO-8.02/f23-01",
-        "prompt": "A club has boys and girls in the ratio 6 : 5.\nWhat fraction of the members are boys? Type the fraction only, like 5/8.",
+        "prompt": "A club has boys and girls in the ratio 6 : 5.\nWhat fraction of the members are boys? Type the fraction only, like 3/100.",
         "context": "club-members",
         "answer": "6/11",
         "accepted": [
@@ -6128,8 +6132,8 @@
         "numbers": [
           "6",
           "5",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -6344,7 +6348,7 @@
       },
       {
         "id": "RATIO-8.02/f27-01",
-        "prompt": "A ribbon is cut into red, blue and green parts in the ratio 2 : 4 : 5.\nWhat fraction of the ribbon is green? Give it in its simplest form. Type the fraction only, like 5/8.",
+        "prompt": "A ribbon is cut into red, blue and green parts in the ratio 2 : 4 : 5.\nWhat fraction of the ribbon is green? Give it in its simplest form. Type the fraction only, like 3/100.",
         "context": "ribbon-in-three-colours",
         "answer": "5/11",
         "accepted": [
@@ -6361,8 +6365,8 @@
           "2",
           "4",
           "5",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -6485,7 +6489,7 @@
       },
       {
         "id": "RATIO-8.02/f30-01",
-        "prompt": "A ribbon is cut into red, blue and green parts in the ratio 1 : 2 : 3.\nWhat fraction of the ribbon is green? Give it in its simplest form. Type the fraction only, like 5/8.",
+        "prompt": "A ribbon is cut into red, blue and green parts in the ratio 1 : 2 : 3.\nWhat fraction of the ribbon is green? Give it in its simplest form. Type the fraction only, like 3/100.",
         "context": "ribbon-in-three-colours",
         "answer": "1/2",
         "accepted": [
@@ -6504,8 +6508,8 @@
           "1",
           "2",
           "3",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -6720,7 +6724,7 @@
       },
       {
         "id": "RATIO-8.02/f33-01",
-        "prompt": "A club has boys and girls in the ratio 1 : 10.\nWhat fraction of the members are boys? Type the fraction only, like 5/8.",
+        "prompt": "A club has boys and girls in the ratio 1 : 10.\nWhat fraction of the members are boys? Type the fraction only, like 3/100.",
         "context": "club-members",
         "answer": "1/11",
         "accepted": [
@@ -6736,8 +6740,8 @@
         "numbers": [
           "1",
           "10",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -7320,7 +7324,7 @@
       },
       {
         "id": "RATIO-8.02/f40-01",
-        "prompt": "A ribbon is cut into red, blue and green parts in the ratio 1 : 2 : 4.\nWhat fraction of the ribbon is green? Give it in its simplest form. Type the fraction only, like 5/8.",
+        "prompt": "A ribbon is cut into red, blue and green parts in the ratio 1 : 2 : 4.\nWhat fraction of the ribbon is green? Give it in its simplest form. Type the fraction only, like 3/100.",
         "context": "ribbon-in-three-colours",
         "answer": "4/7",
         "accepted": [
@@ -7337,8 +7341,8 @@
           "1",
           "2",
           "4",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -7369,7 +7373,7 @@
       },
       {
         "id": "RATIO-8.02/f42-01",
-        "prompt": "A club has boys and girls in the ratio 7 : 10.\nWhat fraction of the members are boys? Type the fraction only, like 5/8.",
+        "prompt": "A club has boys and girls in the ratio 7 : 10.\nWhat fraction of the members are boys? Type the fraction only, like 3/100.",
         "context": "club-members",
         "answer": "7/17",
         "accepted": [
@@ -7385,8 +7389,8 @@
         "numbers": [
           "7",
           "10",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -7417,7 +7421,7 @@
       },
       {
         "id": "RATIO-8.02/f43-01",
-        "prompt": "A club has boys and girls in the ratio 9 : 10.\nWhat fraction of the members are boys? Type the fraction only, like 5/8.",
+        "prompt": "A club has boys and girls in the ratio 9 : 10.\nWhat fraction of the members are boys? Type the fraction only, like 3/100.",
         "context": "club-members",
         "answer": "9/19",
         "accepted": [
@@ -7433,8 +7437,8 @@
         "numbers": [
           "9",
           "10",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -7557,7 +7561,7 @@
       },
       {
         "id": "RATIO-8.02/f45-01",
-        "prompt": "A club has boys and girls in the ratio 11 : 9.\nWhat fraction of the members are boys? Type the fraction only, like 5/8.",
+        "prompt": "A club has boys and girls in the ratio 11 : 9.\nWhat fraction of the members are boys? Type the fraction only, like 3/100.",
         "context": "club-members",
         "answer": "11/20",
         "accepted": [
@@ -7575,8 +7579,8 @@
         "numbers": [
           "11",
           "9",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -7607,7 +7611,7 @@
       },
       {
         "id": "RATIO-8.02/f47-01",
-        "prompt": "A ribbon is cut into red, blue and green parts in the ratio 2 : 3 : 5.\nWhat fraction of the ribbon is green? Give it in its simplest form. Type the fraction only, like 5/8.",
+        "prompt": "A ribbon is cut into red, blue and green parts in the ratio 2 : 3 : 5.\nWhat fraction of the ribbon is green? Give it in its simplest form. Type the fraction only, like 3/100.",
         "context": "ribbon-in-three-colours",
         "answer": "1/2",
         "accepted": [
@@ -7626,8 +7630,8 @@
           "2",
           "3",
           "5",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -7750,7 +7754,7 @@
       },
       {
         "id": "RATIO-8.02/f49-01",
-        "prompt": "A club has boys and girls in the ratio 4 : 1.\nWhat fraction of the members are boys? Type the fraction only, like 5/8.",
+        "prompt": "A club has boys and girls in the ratio 4 : 1.\nWhat fraction of the members are boys? Type the fraction only, like 3/100.",
         "context": "club-members",
         "answer": "4/5",
         "accepted": [
@@ -7768,8 +7772,8 @@
         "numbers": [
           "4",
           "1",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -7984,7 +7988,7 @@
       },
       {
         "id": "RATIO-8.02/f53-01",
-        "prompt": "A club has boys and girls in the ratio 8 : 9.\nWhat fraction of the members are boys? Type the fraction only, like 5/8.",
+        "prompt": "A club has boys and girls in the ratio 8 : 9.\nWhat fraction of the members are boys? Type the fraction only, like 3/100.",
         "context": "club-members",
         "answer": "8/17",
         "accepted": [
@@ -8000,8 +8004,8 @@
         "numbers": [
           "8",
           "9",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -8032,7 +8036,7 @@
       },
       {
         "id": "RATIO-8.02/f55-01",
-        "prompt": "A ribbon is cut into red, blue and green parts in the ratio 1 : 4 : 5.\nWhat fraction of the ribbon is green? Give it in its simplest form. Type the fraction only, like 5/8.",
+        "prompt": "A ribbon is cut into red, blue and green parts in the ratio 1 : 4 : 5.\nWhat fraction of the ribbon is green? Give it in its simplest form. Type the fraction only, like 3/100.",
         "context": "ribbon-in-three-colours",
         "answer": "1/2",
         "accepted": [
@@ -8051,8 +8055,8 @@
           "1",
           "4",
           "5",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -8083,7 +8087,7 @@
       },
       {
         "id": "RATIO-8.02/f56-01",
-        "prompt": "A club has boys and girls in the ratio 11 : 2.\nWhat fraction of the members are boys? Type the fraction only, like 5/8.",
+        "prompt": "A club has boys and girls in the ratio 11 : 2.\nWhat fraction of the members are boys? Type the fraction only, like 3/100.",
         "context": "club-members",
         "answer": "11/13",
         "accepted": [
@@ -8099,8 +8103,8 @@
         "numbers": [
           "11",
           "2",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -8499,7 +8503,7 @@
       },
       {
         "id": "RATIO-8.02/f65-01",
-        "prompt": "A club has boys and girls in the ratio 1 : 5.\nWhat fraction of the members are boys? Type the fraction only, like 5/8.",
+        "prompt": "A club has boys and girls in the ratio 1 : 5.\nWhat fraction of the members are boys? Type the fraction only, like 3/100.",
         "context": "club-members",
         "answer": "1/6",
         "accepted": [
@@ -8515,8 +8519,8 @@
         "numbers": [
           "1",
           "5",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -9101,7 +9105,7 @@
     "exam": [
       {
         "id": "RATIO-8.02/f1-01.1",
-        "prompt": "A bag holds red, yellow and blue marbles in the ratio 3 : 5 : 6.\n(a) What fraction of the marbles are red? Give it in its simplest form. Type the fraction only, like 5/8.",
+        "prompt": "A bag holds red, yellow and blue marbles in the ratio 3 : 5 : 6.\n(a) What fraction of the marbles are red? Give it in its simplest form. Type the fraction only, like 3/100.",
         "group": "RATIO-8.02/f1-01",
         "part": 1,
         "parts": 2,
@@ -9122,8 +9126,8 @@
           "3",
           "5",
           "6",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -9154,7 +9158,7 @@
       },
       {
         "id": "RATIO-8.02/f1-01.2",
-        "prompt": "A bag holds red, yellow and blue marbles in the ratio 3 : 5 : 6.\n(b) What fraction of the marbles are not red? Give it in its simplest form. Type the fraction only, like 5/8.",
+        "prompt": "A bag holds red, yellow and blue marbles in the ratio 3 : 5 : 6.\n(b) What fraction of the marbles are not red? Give it in its simplest form. Type the fraction only, like 3/100.",
         "group": "RATIO-8.02/f1-01",
         "part": 2,
         "parts": 2,
@@ -9183,8 +9187,8 @@
           "6",
           "3",
           "14",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -9415,7 +9419,7 @@
       },
       {
         "id": "RATIO-8.02/f3-01.1",
-        "prompt": "Paint is mixed so that 1/12 of it is white and the rest is blue.\n(a) What fraction of the paint is blue? Type the fraction only, like 5/8.",
+        "prompt": "Paint is mixed so that 1/12 of it is white and the rest is blue.\n(a) What fraction of the paint is blue? Type the fraction only, like 3/100.",
         "group": "RATIO-8.02/f3-01",
         "part": 1,
         "parts": 2,
@@ -9435,8 +9439,8 @@
         "numbers": [
           "1",
           "12",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -9571,7 +9575,7 @@
       },
       {
         "id": "RATIO-8.02/f4-01.1",
-        "prompt": "In a class the ratio of boys to girls is 7 : 5.\n(a) What fraction of the class are girls? Type the fraction only, like 5/8.",
+        "prompt": "In a class the ratio of boys to girls is 7 : 5.\n(a) What fraction of the class are girls? Type the fraction only, like 3/100.",
         "group": "RATIO-8.02/f4-01",
         "part": 1,
         "parts": 2,
@@ -9591,8 +9595,8 @@
         "numbers": [
           "7",
           "5",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -9623,7 +9627,7 @@
       },
       {
         "id": "RATIO-8.02/f4-01.2",
-        "prompt": "In a class the ratio of boys to girls is 7 : 5.\n(b) What fraction of the class are boys? Type the fraction only, like 5/8.",
+        "prompt": "In a class the ratio of boys to girls is 7 : 5.\n(b) What fraction of the class are boys? Type the fraction only, like 3/100.",
         "group": "RATIO-8.02/f4-01",
         "part": 2,
         "parts": 2,
@@ -9651,8 +9655,8 @@
           "5",
           "5",
           "12",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -9683,7 +9687,7 @@
       },
       {
         "id": "RATIO-8.02/f5-01.1",
-        "prompt": "A bag holds red, yellow and blue marbles in the ratio 1 : 3 : 5.\n(a) What fraction of the marbles are red? Give it in its simplest form. Type the fraction only, like 5/8.",
+        "prompt": "A bag holds red, yellow and blue marbles in the ratio 1 : 3 : 5.\n(a) What fraction of the marbles are red? Give it in its simplest form. Type the fraction only, like 3/100.",
         "group": "RATIO-8.02/f5-01",
         "part": 1,
         "parts": 2,
@@ -9704,8 +9708,8 @@
           "1",
           "3",
           "5",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -9736,7 +9740,7 @@
       },
       {
         "id": "RATIO-8.02/f5-01.2",
-        "prompt": "A bag holds red, yellow and blue marbles in the ratio 1 : 3 : 5.\n(b) What fraction of the marbles are not red? Give it in its simplest form. Type the fraction only, like 5/8.",
+        "prompt": "A bag holds red, yellow and blue marbles in the ratio 1 : 3 : 5.\n(b) What fraction of the marbles are not red? Give it in its simplest form. Type the fraction only, like 3/100.",
         "group": "RATIO-8.02/f5-01",
         "part": 2,
         "parts": 2,
@@ -9765,8 +9769,8 @@
           "5",
           "1",
           "9",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -9997,7 +10001,7 @@
       },
       {
         "id": "RATIO-8.02/f7-01.1",
-        "prompt": "Paint is mixed so that 2/10 of it is white and the rest is blue.\n(a) What fraction of the paint is blue? Type the fraction only, like 5/8.",
+        "prompt": "Paint is mixed so that 2/10 of it is white and the rest is blue.\n(a) What fraction of the paint is blue? Type the fraction only, like 3/100.",
         "group": "RATIO-8.02/f7-01",
         "part": 1,
         "parts": 2,
@@ -10019,8 +10023,8 @@
         "numbers": [
           "2",
           "10",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -10355,7 +10359,7 @@
       },
       {
         "id": "RATIO-8.02/f9-01.1",
-        "prompt": "A bag holds red, yellow and blue marbles in the ratio 1 : 2 : 6.\n(a) What fraction of the marbles are red? Give it in its simplest form. Type the fraction only, like 5/8.",
+        "prompt": "A bag holds red, yellow and blue marbles in the ratio 1 : 2 : 6.\n(a) What fraction of the marbles are red? Give it in its simplest form. Type the fraction only, like 3/100.",
         "group": "RATIO-8.02/f9-01",
         "part": 1,
         "parts": 2,
@@ -10376,8 +10380,8 @@
           "1",
           "2",
           "6",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -10408,7 +10412,7 @@
       },
       {
         "id": "RATIO-8.02/f9-01.2",
-        "prompt": "A bag holds red, yellow and blue marbles in the ratio 1 : 2 : 6.\n(b) What fraction of the marbles are not red? Give it in its simplest form. Type the fraction only, like 5/8.",
+        "prompt": "A bag holds red, yellow and blue marbles in the ratio 1 : 2 : 6.\n(b) What fraction of the marbles are not red? Give it in its simplest form. Type the fraction only, like 3/100.",
         "group": "RATIO-8.02/f9-01",
         "part": 2,
         "parts": 2,
@@ -10437,8 +10441,8 @@
           "6",
           "1",
           "9",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -10469,7 +10473,7 @@
       },
       {
         "id": "RATIO-8.02/f10-01.1",
-        "prompt": "A bag holds red, yellow and blue marbles in the ratio 3 : 4 : 5.\n(a) What fraction of the marbles are red? Give it in its simplest form. Type the fraction only, like 5/8.",
+        "prompt": "A bag holds red, yellow and blue marbles in the ratio 3 : 4 : 5.\n(a) What fraction of the marbles are red? Give it in its simplest form. Type the fraction only, like 3/100.",
         "group": "RATIO-8.02/f10-01",
         "part": 1,
         "parts": 2,
@@ -10492,8 +10496,8 @@
           "3",
           "4",
           "5",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -10524,7 +10528,7 @@
       },
       {
         "id": "RATIO-8.02/f10-01.2",
-        "prompt": "A bag holds red, yellow and blue marbles in the ratio 3 : 4 : 5.\n(b) What fraction of the marbles are not red? Give it in its simplest form. Type the fraction only, like 5/8.",
+        "prompt": "A bag holds red, yellow and blue marbles in the ratio 3 : 4 : 5.\n(b) What fraction of the marbles are not red? Give it in its simplest form. Type the fraction only, like 3/100.",
         "group": "RATIO-8.02/f10-01",
         "part": 2,
         "parts": 2,
@@ -10555,8 +10559,8 @@
           "5",
           "1",
           "4",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -10587,7 +10591,7 @@
       },
       {
         "id": "RATIO-8.02/f11-01.1",
-        "prompt": "A bag holds red, yellow and blue marbles in the ratio 1 : 2 : 4.\n(a) What fraction of the marbles are red? Give it in its simplest form. Type the fraction only, like 5/8.",
+        "prompt": "A bag holds red, yellow and blue marbles in the ratio 1 : 2 : 4.\n(a) What fraction of the marbles are red? Give it in its simplest form. Type the fraction only, like 3/100.",
         "group": "RATIO-8.02/f11-01",
         "part": 1,
         "parts": 2,
@@ -10608,8 +10612,8 @@
           "1",
           "2",
           "4",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -10640,7 +10644,7 @@
       },
       {
         "id": "RATIO-8.02/f11-01.2",
-        "prompt": "A bag holds red, yellow and blue marbles in the ratio 1 : 2 : 4.\n(b) What fraction of the marbles are not red? Give it in its simplest form. Type the fraction only, like 5/8.",
+        "prompt": "A bag holds red, yellow and blue marbles in the ratio 1 : 2 : 4.\n(b) What fraction of the marbles are not red? Give it in its simplest form. Type the fraction only, like 3/100.",
         "group": "RATIO-8.02/f11-01",
         "part": 2,
         "parts": 2,
@@ -10669,8 +10673,8 @@
           "4",
           "1",
           "7",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -10701,7 +10705,7 @@
       },
       {
         "id": "RATIO-8.02/f12-01.1",
-        "prompt": "A bag holds red, yellow and blue marbles in the ratio 2 : 3 : 4.\n(a) What fraction of the marbles are red? Give it in its simplest form. Type the fraction only, like 5/8.",
+        "prompt": "A bag holds red, yellow and blue marbles in the ratio 2 : 3 : 4.\n(a) What fraction of the marbles are red? Give it in its simplest form. Type the fraction only, like 3/100.",
         "group": "RATIO-8.02/f12-01",
         "part": 1,
         "parts": 2,
@@ -10722,8 +10726,8 @@
           "2",
           "3",
           "4",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -10754,7 +10758,7 @@
       },
       {
         "id": "RATIO-8.02/f12-01.2",
-        "prompt": "A bag holds red, yellow and blue marbles in the ratio 2 : 3 : 4.\n(b) What fraction of the marbles are not red? Give it in its simplest form. Type the fraction only, like 5/8.",
+        "prompt": "A bag holds red, yellow and blue marbles in the ratio 2 : 3 : 4.\n(b) What fraction of the marbles are not red? Give it in its simplest form. Type the fraction only, like 3/100.",
         "group": "RATIO-8.02/f12-01",
         "part": 2,
         "parts": 2,
@@ -10783,8 +10787,8 @@
           "4",
           "2",
           "9",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -10815,7 +10819,7 @@
       },
       {
         "id": "RATIO-8.02/f13-01.1",
-        "prompt": "A bag holds red, yellow and blue marbles in the ratio 1 : 3 : 6.\n(a) What fraction of the marbles are red? Give it in its simplest form. Type the fraction only, like 5/8.",
+        "prompt": "A bag holds red, yellow and blue marbles in the ratio 1 : 3 : 6.\n(a) What fraction of the marbles are red? Give it in its simplest form. Type the fraction only, like 3/100.",
         "group": "RATIO-8.02/f13-01",
         "part": 1,
         "parts": 2,
@@ -10838,8 +10842,8 @@
           "1",
           "3",
           "6",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -10870,7 +10874,7 @@
       },
       {
         "id": "RATIO-8.02/f13-01.2",
-        "prompt": "A bag holds red, yellow and blue marbles in the ratio 1 : 3 : 6.\n(b) What fraction of the marbles are not red? Give it in its simplest form. Type the fraction only, like 5/8.",
+        "prompt": "A bag holds red, yellow and blue marbles in the ratio 1 : 3 : 6.\n(b) What fraction of the marbles are not red? Give it in its simplest form. Type the fraction only, like 3/100.",
         "group": "RATIO-8.02/f13-01",
         "part": 2,
         "parts": 2,
@@ -10901,8 +10905,8 @@
           "6",
           "1",
           "10",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -10933,7 +10937,7 @@
       },
       {
         "id": "RATIO-8.02/f14-01.1",
-        "prompt": "In a class the ratio of boys to girls is 1 : 5.\n(a) What fraction of the class are girls? Type the fraction only, like 5/8.",
+        "prompt": "In a class the ratio of boys to girls is 1 : 5.\n(a) What fraction of the class are girls? Type the fraction only, like 3/100.",
         "group": "RATIO-8.02/f14-01",
         "part": 1,
         "parts": 2,
@@ -10953,8 +10957,8 @@
         "numbers": [
           "1",
           "5",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -10985,7 +10989,7 @@
       },
       {
         "id": "RATIO-8.02/f14-01.2",
-        "prompt": "In a class the ratio of boys to girls is 1 : 5.\n(b) What fraction of the class are boys? Type the fraction only, like 5/8.",
+        "prompt": "In a class the ratio of boys to girls is 1 : 5.\n(b) What fraction of the class are boys? Type the fraction only, like 3/100.",
         "group": "RATIO-8.02/f14-01",
         "part": 2,
         "parts": 2,
@@ -11013,8 +11017,8 @@
           "5",
           "5",
           "6",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -11045,7 +11049,7 @@
       },
       {
         "id": "RATIO-8.02/f15-01.1",
-        "prompt": "Paint is mixed so that 6/8 of it is white and the rest is blue.\n(a) What fraction of the paint is blue? Type the fraction only, like 5/8.",
+        "prompt": "Paint is mixed so that 6/8 of it is white and the rest is blue.\n(a) What fraction of the paint is blue? Type the fraction only, like 3/100.",
         "group": "RATIO-8.02/f15-01",
         "part": 1,
         "parts": 2,
@@ -11067,8 +11071,8 @@
         "numbers": [
           "6",
           "8",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -11203,7 +11207,7 @@
       },
       {
         "id": "RATIO-8.02/f16-01.1",
-        "prompt": "In a class the ratio of boys to girls is 7 : 1.\n(a) What fraction of the class are girls? Type the fraction only, like 5/8.",
+        "prompt": "In a class the ratio of boys to girls is 7 : 1.\n(a) What fraction of the class are girls? Type the fraction only, like 3/100.",
         "group": "RATIO-8.02/f16-01",
         "part": 1,
         "parts": 2,
@@ -11225,8 +11229,8 @@
         "numbers": [
           "7",
           "1",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -11257,7 +11261,7 @@
       },
       {
         "id": "RATIO-8.02/f16-01.2",
-        "prompt": "In a class the ratio of boys to girls is 7 : 1.\n(b) What fraction of the class are boys? Type the fraction only, like 5/8.",
+        "prompt": "In a class the ratio of boys to girls is 7 : 1.\n(b) What fraction of the class are boys? Type the fraction only, like 3/100.",
         "group": "RATIO-8.02/f16-01",
         "part": 2,
         "parts": 2,
@@ -11287,8 +11291,8 @@
           "1",
           "1",
           "8",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -11319,7 +11323,7 @@
       },
       {
         "id": "RATIO-8.02/f17-01.1",
-        "prompt": "In a class the ratio of boys to girls is 5 : 6.\n(a) What fraction of the class are girls? Type the fraction only, like 5/8.",
+        "prompt": "In a class the ratio of boys to girls is 5 : 6.\n(a) What fraction of the class are girls? Type the fraction only, like 3/100.",
         "group": "RATIO-8.02/f17-01",
         "part": 1,
         "parts": 2,
@@ -11339,8 +11343,8 @@
         "numbers": [
           "5",
           "6",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -11371,7 +11375,7 @@
       },
       {
         "id": "RATIO-8.02/f17-01.2",
-        "prompt": "In a class the ratio of boys to girls is 5 : 6.\n(b) What fraction of the class are boys? Type the fraction only, like 5/8.",
+        "prompt": "In a class the ratio of boys to girls is 5 : 6.\n(b) What fraction of the class are boys? Type the fraction only, like 3/100.",
         "group": "RATIO-8.02/f17-01",
         "part": 2,
         "parts": 2,
@@ -11399,8 +11403,8 @@
           "6",
           "6",
           "11",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -11431,7 +11435,7 @@
       },
       {
         "id": "RATIO-8.02/f18-01.1",
-        "prompt": "Paint is mixed so that 10/16 of it is white and the rest is blue.\n(a) What fraction of the paint is blue? Type the fraction only, like 5/8.",
+        "prompt": "Paint is mixed so that 10/16 of it is white and the rest is blue.\n(a) What fraction of the paint is blue? Type the fraction only, like 3/100.",
         "group": "RATIO-8.02/f18-01",
         "part": 1,
         "parts": 2,
@@ -11453,8 +11457,8 @@
         "numbers": [
           "10",
           "16",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -11589,7 +11593,7 @@
       },
       {
         "id": "RATIO-8.02/f19-01.1",
-        "prompt": "A bag holds red, yellow and blue marbles in the ratio 2 : 4 : 5.\n(a) What fraction of the marbles are red? Give it in its simplest form. Type the fraction only, like 5/8.",
+        "prompt": "A bag holds red, yellow and blue marbles in the ratio 2 : 4 : 5.\n(a) What fraction of the marbles are red? Give it in its simplest form. Type the fraction only, like 3/100.",
         "group": "RATIO-8.02/f19-01",
         "part": 1,
         "parts": 2,
@@ -11610,8 +11614,8 @@
           "2",
           "4",
           "5",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -11642,7 +11646,7 @@
       },
       {
         "id": "RATIO-8.02/f19-01.2",
-        "prompt": "A bag holds red, yellow and blue marbles in the ratio 2 : 4 : 5.\n(b) What fraction of the marbles are not red? Give it in its simplest form. Type the fraction only, like 5/8.",
+        "prompt": "A bag holds red, yellow and blue marbles in the ratio 2 : 4 : 5.\n(b) What fraction of the marbles are not red? Give it in its simplest form. Type the fraction only, like 3/100.",
         "group": "RATIO-8.02/f19-01",
         "part": 2,
         "parts": 2,
@@ -11671,8 +11675,8 @@
           "5",
           "2",
           "11",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -12103,7 +12107,7 @@
       },
       {
         "id": "RATIO-8.02/f22-01.1",
-        "prompt": "A bag holds red, yellow and blue marbles in the ratio 4 : 5 : 6.\n(a) What fraction of the marbles are red? Give it in its simplest form. Type the fraction only, like 5/8.",
+        "prompt": "A bag holds red, yellow and blue marbles in the ratio 4 : 5 : 6.\n(a) What fraction of the marbles are red? Give it in its simplest form. Type the fraction only, like 3/100.",
         "group": "RATIO-8.02/f22-01",
         "part": 1,
         "parts": 2,
@@ -12124,8 +12128,8 @@
           "4",
           "5",
           "6",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -12156,7 +12160,7 @@
       },
       {
         "id": "RATIO-8.02/f22-01.2",
-        "prompt": "A bag holds red, yellow and blue marbles in the ratio 4 : 5 : 6.\n(b) What fraction of the marbles are not red? Give it in its simplest form. Type the fraction only, like 5/8.",
+        "prompt": "A bag holds red, yellow and blue marbles in the ratio 4 : 5 : 6.\n(b) What fraction of the marbles are not red? Give it in its simplest form. Type the fraction only, like 3/100.",
         "group": "RATIO-8.02/f22-01",
         "part": 2,
         "parts": 2,
@@ -12185,8 +12189,8 @@
           "6",
           "4",
           "15",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -12417,7 +12421,7 @@
       },
       {
         "id": "RATIO-8.02/f24-01.1",
-        "prompt": "Paint is mixed so that 2/16 of it is white and the rest is blue.\n(a) What fraction of the paint is blue? Type the fraction only, like 5/8.",
+        "prompt": "Paint is mixed so that 2/16 of it is white and the rest is blue.\n(a) What fraction of the paint is blue? Type the fraction only, like 3/100.",
         "group": "RATIO-8.02/f24-01",
         "part": 1,
         "parts": 2,
@@ -12439,8 +12443,8 @@
         "numbers": [
           "2",
           "16",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -12775,7 +12779,7 @@
       },
       {
         "id": "RATIO-8.02/f27-01.1",
-        "prompt": "A bag holds red, yellow and blue marbles in the ratio 1 : 4 : 6.\n(a) What fraction of the marbles are red? Give it in its simplest form. Type the fraction only, like 5/8.",
+        "prompt": "A bag holds red, yellow and blue marbles in the ratio 1 : 4 : 6.\n(a) What fraction of the marbles are red? Give it in its simplest form. Type the fraction only, like 3/100.",
         "group": "RATIO-8.02/f27-01",
         "part": 1,
         "parts": 2,
@@ -12796,8 +12800,8 @@
           "1",
           "4",
           "6",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -12828,7 +12832,7 @@
       },
       {
         "id": "RATIO-8.02/f27-01.2",
-        "prompt": "A bag holds red, yellow and blue marbles in the ratio 1 : 4 : 6.\n(b) What fraction of the marbles are not red? Give it in its simplest form. Type the fraction only, like 5/8.",
+        "prompt": "A bag holds red, yellow and blue marbles in the ratio 1 : 4 : 6.\n(b) What fraction of the marbles are not red? Give it in its simplest form. Type the fraction only, like 3/100.",
         "group": "RATIO-8.02/f27-01",
         "part": 2,
         "parts": 2,
@@ -12857,8 +12861,8 @@
           "6",
           "1",
           "11",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -12889,7 +12893,7 @@
       },
       {
         "id": "RATIO-8.02/f28-01.1",
-        "prompt": "Paint is mixed so that 8/20 of it is white and the rest is blue.\n(a) What fraction of the paint is blue? Type the fraction only, like 5/8.",
+        "prompt": "Paint is mixed so that 8/20 of it is white and the rest is blue.\n(a) What fraction of the paint is blue? Type the fraction only, like 3/100.",
         "group": "RATIO-8.02/f28-01",
         "part": 1,
         "parts": 2,
@@ -12911,8 +12915,8 @@
         "numbers": [
           "8",
           "20",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -13047,7 +13051,7 @@
       },
       {
         "id": "RATIO-8.02/f30-01.1",
-        "prompt": "In a class the ratio of boys to girls is 5 : 2.\n(a) What fraction of the class are girls? Type the fraction only, like 5/8.",
+        "prompt": "In a class the ratio of boys to girls is 5 : 2.\n(a) What fraction of the class are girls? Type the fraction only, like 3/100.",
         "group": "RATIO-8.02/f30-01",
         "part": 1,
         "parts": 2,
@@ -13067,8 +13071,8 @@
         "numbers": [
           "5",
           "2",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -13099,7 +13103,7 @@
       },
       {
         "id": "RATIO-8.02/f30-01.2",
-        "prompt": "In a class the ratio of boys to girls is 5 : 2.\n(b) What fraction of the class are boys? Type the fraction only, like 5/8.",
+        "prompt": "In a class the ratio of boys to girls is 5 : 2.\n(b) What fraction of the class are boys? Type the fraction only, like 3/100.",
         "group": "RATIO-8.02/f30-01",
         "part": 2,
         "parts": 2,
@@ -13127,8 +13131,8 @@
           "2",
           "2",
           "7",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {
@@ -13359,7 +13363,7 @@
       },
       {
         "id": "RATIO-8.02/f32-01.1",
-        "prompt": "Paint is mixed so that 3/16 of it is white and the rest is blue.\n(a) What fraction of the paint is blue? Type the fraction only, like 5/8.",
+        "prompt": "Paint is mixed so that 3/16 of it is white and the rest is blue.\n(a) What fraction of the paint is blue? Type the fraction only, like 3/100.",
         "group": "RATIO-8.02/f32-01",
         "part": 1,
         "parts": 2,
@@ -13381,8 +13385,8 @@
         "numbers": [
           "3",
           "16",
-          "5",
-          "8"
+          "3",
+          "100"
         ],
         "distractors": [
           {

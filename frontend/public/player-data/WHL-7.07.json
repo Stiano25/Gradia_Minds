@@ -315,21 +315,21 @@
       "steps": [
         "s4"
       ],
-      "instruction": "Smallest prime bigger than 90?",
+      "instruction": "Smallest prime bigger than 48?",
       "check": {
         "choices": [
           {
-            "t": "97",
+            "t": "53",
             "ok": true,
-            "why": "Yes. 91, 93 and 95 are composite."
+            "why": "Yes. 49, 50, 51 and 52 are composite."
           },
           {
-            "t": "91",
-            "why": "91 = 7 × 13, so it is composite."
+            "t": "49",
+            "why": "49 = 7 × 7, so it is composite."
           },
           {
-            "t": "93",
-            "why": "93 = 3 × 31: its digits add to 12."
+            "t": "51",
+            "why": "51 = 3 × 17: its digits add to 6."
           }
         ]
       }
@@ -340,17 +340,17 @@
         "question": "Ama said 91 is prime. What did she miss?",
         "choices": [
           {
-            "t": "stopped at 2, 3 and 5 only",
+            "t": "she did not test 7",
             "ok": true,
-            "why": "Yes. 7 divides 91."
+            "why": "Yes. 7 × 13 = 91."
           },
           {
-            "t": "added 5 to 90",
-            "why": "That gives 95, not 91."
+            "t": "she did not test 2",
+            "why": "91 is odd, so 2 does not divide it."
           },
           {
-            "t": "went below 90",
-            "why": "That gives 89, not 91."
+            "t": "she did not test 5",
+            "why": "91 does not end in 0 or 5."
           }
         ]
       },
@@ -362,26 +362,26 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "Ben said the smallest prime over 90 is 93. What went wrong?",
+        "question": "Ben said the smallest prime over 48 is 51. What went wrong?",
         "choices": [
           {
-            "t": "took the next odd number",
+            "t": "took an odd number without testing 3",
             "ok": true,
-            "why": "Yes. 93 = 3 × 31."
+            "why": "Yes. 51 = 3 × 17."
           },
           {
-            "t": "forgot 5",
-            "why": "95 fails 5. He chose 93, which fails 3."
+            "t": "forgot to test 5",
+            "why": "51 does not end in 0 or 5. It fails the test for 3."
           },
           {
             "t": "went down, not up",
-            "why": "89 is prime but below 90."
+            "why": "51 is above 48, so he went up."
           }
         ]
       },
       "mistake": {
-        "wrong": "the smallest prime over 90 is 93",
-        "note": "93 = 3 × 31. Keep going: 97 is the first prime."
+        "wrong": "the smallest prime over 48 is 51",
+        "note": "51 = 3 × 17. Keep going: 53 is the first prime."
       }
     },
     {
@@ -532,14 +532,14 @@
       "did": "took every odd number for a prime",
       "stepId": "WHL-7.07/s2",
       "prereqNodeId": null,
-      "feedback": "Odd does not mean prime. Add the digits and test for 3 as well."
+      "feedback": "Odd does not mean prime. Test for 3, 5 and 7."
     },
     {
       "id": "WHL-7.07/m3",
       "did": "forgot to test for 5",
       "stepId": "WHL-7.07/s2",
       "prereqNodeId": null,
-      "feedback": "A number that ends in 0 or 5 is in the 5 times table. Say the 5 times table and check."
+      "feedback": "A number that ends in zero or five is in the five times table. Say the five times table and check."
     },
     {
       "id": "WHL-7.07/m4",
@@ -710,8 +710,8 @@
         "form": null,
         "whys": {
           "WHL-7.07/s1": "You ruled out the 10 even numbers from 44 to 62: an even number bigger than 2 is composite.",
-          "WHL-7.07/s3": "You kept 4 numbers, from 47 up to 61.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s2": "You tested the numbers left with 2, 3, 5 and 7: 4 passed.",
+          "WHL-7.07/s3": "You kept the 4 that passed, from 47 up to 61.",
           "WHL-7.07/s4": "You moved up one number at a time from 44 and kept every prime: 47, 53, 59 and 61."
         },
         "templateId": "WHL-7.07/t-easy-list",
@@ -1031,8 +1031,8 @@
         "form": null,
         "whys": {
           "WHL-7.07/s1": "You ruled out the 8 even numbers from 14 to 28: an even number bigger than 2 is composite.",
-          "WHL-7.07/s3": "You kept 3 numbers, from 17 up to 23.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s2": "You tested the numbers left with 2, 3, 5 and 7: 3 passed.",
+          "WHL-7.07/s3": "You kept the 3 that passed, from 17 up to 23.",
           "WHL-7.07/s4": "You moved up one number at a time from 14 and kept every prime: 17, 19 and 23."
         },
         "templateId": "WHL-7.07/t-easy-list",
@@ -1359,8 +1359,8 @@
         "form": null,
         "whys": {
           "WHL-7.07/s1": "You ruled out the 14 even numbers from 54 to 80: an even number bigger than 2 is composite.",
-          "WHL-7.07/s3": "You kept 6 numbers, from 59 up to 79.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s2": "You tested the numbers left with 2, 3, 5 and 7: 6 passed.",
+          "WHL-7.07/s3": "You kept the 6 that passed, from 59 up to 79.",
           "WHL-7.07/s4": "You moved up one number at a time from 54 and kept every prime: 59, 61, 67, 71, 73 and 79."
         },
         "templateId": "WHL-7.07/t-easy-list",
@@ -1429,8 +1429,8 @@
         "form": null,
         "whys": {
           "WHL-7.07/s1": "You ruled out the 9 even numbers from 82 to 98: an even number bigger than 2 is composite.",
-          "WHL-7.07/s3": "You kept 3 numbers, from 83 up to 97.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s2": "You tested the numbers left with 2, 3, 5 and 7: 3 passed.",
+          "WHL-7.07/s3": "You kept the 3 that passed, from 83 up to 97.",
           "WHL-7.07/s4": "You moved up one number at a time from 82 and kept every prime: 83, 89 and 97."
         },
         "templateId": "WHL-7.07/t-easy-list",
@@ -1661,8 +1661,8 @@
         "form": null,
         "whys": {
           "WHL-7.07/s1": "You ruled out the 12 even numbers from 38 to 60: an even number bigger than 2 is composite.",
-          "WHL-7.07/s3": "You kept 5 numbers, from 41 up to 59.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s2": "You tested the numbers left with 2, 3, 5 and 7: 5 passed.",
+          "WHL-7.07/s3": "You kept the 5 that passed, from 41 up to 59.",
           "WHL-7.07/s4": "You moved up one number at a time from 38 and kept every prime: 41, 43, 47, 53 and 59."
         },
         "templateId": "WHL-7.07/t-easy-list",
@@ -2053,8 +2053,8 @@
         "form": null,
         "whys": {
           "WHL-7.07/s1": "You ruled out the 13 even numbers from 76 to 100: an even number bigger than 2 is composite.",
-          "WHL-7.07/s3": "You kept 4 numbers, from 79 up to 97.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s2": "You tested the numbers left with 2, 3, 5 and 7: 4 passed.",
+          "WHL-7.07/s3": "You kept the 4 that passed, from 79 up to 97.",
           "WHL-7.07/s4": "You moved up one number at a time from 76 and kept every prime: 79, 83, 89 and 97."
         },
         "templateId": "WHL-7.07/t-easy-list",
@@ -2295,8 +2295,8 @@
         "form": null,
         "whys": {
           "WHL-7.07/s1": "You ruled out the 10 even numbers from 30 to 48: an even number bigger than 2 is composite.",
-          "WHL-7.07/s3": "You kept 5 numbers, from 31 up to 47.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s2": "You tested the numbers left with 2, 3, 5 and 7: 5 passed.",
+          "WHL-7.07/s3": "You kept the 5 that passed, from 31 up to 47.",
           "WHL-7.07/s4": "You moved up one number at a time from 30 and kept every prime: 31, 37, 41, 43 and 47."
         },
         "templateId": "WHL-7.07/t-easy-list",
@@ -2381,8 +2381,8 @@
         "form": null,
         "whys": {
           "WHL-7.07/s1": "You ruled out the 9 even numbers from 32 to 48: an even number bigger than 2 is composite.",
-          "WHL-7.07/s3": "You kept 4 numbers, from 37 up to 47.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s2": "You tested the numbers left with 2, 3, 5 and 7: 4 passed.",
+          "WHL-7.07/s3": "You kept the 4 that passed, from 37 up to 47.",
           "WHL-7.07/s4": "You moved up one number at a time from 32 and kept every prime: 37, 41, 43 and 47."
         },
         "templateId": "WHL-7.07/t-easy-list",
@@ -2518,8 +2518,8 @@
         "form": null,
         "whys": {
           "WHL-7.07/s1": "You ruled out the 11 even numbers from 32 to 52: an even number bigger than 2 is composite.",
-          "WHL-7.07/s3": "You kept 4 numbers, from 37 up to 47.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s2": "You tested the numbers left with 2, 3, 5 and 7: 4 passed.",
+          "WHL-7.07/s3": "You kept the 4 that passed, from 37 up to 47.",
           "WHL-7.07/s4": "You moved up one number at a time from 32 and kept every prime: 37, 41, 43 and 47."
         },
         "templateId": "WHL-7.07/t-easy-list",
@@ -3058,8 +3058,8 @@
         "form": null,
         "whys": {
           "WHL-7.07/s1": "You ruled out the 10 even numbers from 14 to 32: an even number bigger than 2 is composite.",
-          "WHL-7.07/s3": "You kept 5 numbers, from 17 up to 31.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s2": "You tested the numbers left with 2, 3, 5 and 7: 5 passed.",
+          "WHL-7.07/s3": "You kept the 5 that passed, from 17 up to 31.",
           "WHL-7.07/s4": "You moved up one number at a time from 14 and kept every prime: 17, 19, 23, 29 and 31."
         },
         "templateId": "WHL-7.07/t-easy-list",
@@ -3288,8 +3288,8 @@
         "form": null,
         "whys": {
           "WHL-7.07/s1": "You ruled out the 12 even numbers from 52 to 74: an even number bigger than 2 is composite.",
-          "WHL-7.07/s3": "You kept 6 numbers, from 53 up to 73.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s2": "You tested the numbers left with 2, 3, 5 and 7: 6 passed.",
+          "WHL-7.07/s3": "You kept the 6 that passed, from 53 up to 73.",
           "WHL-7.07/s4": "You moved up one number at a time from 52 and kept every prime: 53, 59, 61, 67, 71 and 73."
         },
         "templateId": "WHL-7.07/t-easy-list",
@@ -3471,8 +3471,8 @@
         "form": null,
         "whys": {
           "WHL-7.07/s1": "You ruled out the 11 even numbers from 24 to 44: an even number bigger than 2 is composite.",
-          "WHL-7.07/s3": "You kept 5 numbers, from 29 up to 43.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s2": "You tested the numbers left with 2, 3, 5 and 7: 5 passed.",
+          "WHL-7.07/s3": "You kept the 5 that passed, from 29 up to 43.",
           "WHL-7.07/s4": "You moved up one number at a time from 24 and kept every prime: 29, 31, 37, 41 and 43."
         },
         "templateId": "WHL-7.07/t-easy-list",
@@ -3803,8 +3803,8 @@
         "form": null,
         "whys": {
           "WHL-7.07/s1": "You ruled out the 13 even numbers from 48 to 72: an even number bigger than 2 is composite.",
-          "WHL-7.07/s3": "You kept 5 numbers, from 53 up to 71.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s2": "You tested the numbers left with 2, 3, 5 and 7: 5 passed.",
+          "WHL-7.07/s3": "You kept the 5 that passed, from 53 up to 71.",
           "WHL-7.07/s4": "You moved up one number at a time from 48 and kept every prime: 53, 59, 61, 67 and 71."
         },
         "templateId": "WHL-7.07/t-easy-list",
@@ -3997,8 +3997,8 @@
         "form": null,
         "whys": {
           "WHL-7.07/s1": "You ruled out the 9 even numbers from 60 to 76: an even number bigger than 2 is composite.",
-          "WHL-7.07/s3": "You kept 4 numbers, from 61 up to 73.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s2": "You tested the numbers left with 2, 3, 5 and 7: 4 passed.",
+          "WHL-7.07/s3": "You kept the 4 that passed, from 61 up to 73.",
           "WHL-7.07/s4": "You moved up one number at a time from 60 and kept every prime: 61, 67, 71 and 73."
         },
         "templateId": "WHL-7.07/t-easy-list",
@@ -4361,8 +4361,8 @@
         "form": null,
         "whys": {
           "WHL-7.07/s1": "You ruled out the 11 even numbers from 80 to 100: an even number bigger than 2 is composite.",
-          "WHL-7.07/s3": "You kept 3 numbers, from 83 up to 97.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s2": "You tested the numbers left with 2, 3, 5 and 7: 3 passed.",
+          "WHL-7.07/s3": "You kept the 3 that passed, from 83 up to 97.",
           "WHL-7.07/s4": "You moved up one number at a time from 80 and kept every prime: 83, 89 and 97."
         },
         "templateId": "WHL-7.07/t-easy-list",
@@ -4648,8 +4648,8 @@
         "form": null,
         "whys": {
           "WHL-7.07/s1": "You ruled out the 14 even numbers from 34 to 60: an even number bigger than 2 is composite.",
-          "WHL-7.07/s3": "You kept 6 numbers, from 37 up to 59.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s2": "You tested the numbers left with 2, 3, 5 and 7: 6 passed.",
+          "WHL-7.07/s3": "You kept the 6 that passed, from 37 up to 59.",
           "WHL-7.07/s4": "You moved up one number at a time from 34 and kept every prime: 37, 41, 43, 47, 53 and 59."
         },
         "templateId": "WHL-7.07/t-easy-list",
@@ -4790,8 +4790,8 @@
         "form": null,
         "whys": {
           "WHL-7.07/s1": "You ruled out the 12 even numbers from 36 to 58: an even number bigger than 2 is composite.",
-          "WHL-7.07/s3": "You kept 5 numbers, from 37 up to 53.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s2": "You tested the numbers left with 2, 3, 5 and 7: 5 passed.",
+          "WHL-7.07/s3": "You kept the 5 that passed, from 37 up to 53.",
           "WHL-7.07/s4": "You moved up one number at a time from 36 and kept every prime: 37, 41, 43, 47 and 53."
         },
         "templateId": "WHL-7.07/t-easy-list",
@@ -4932,8 +4932,8 @@
         "form": null,
         "whys": {
           "WHL-7.07/s1": "You ruled out the 11 even numbers from 52 to 72: an even number bigger than 2 is composite.",
-          "WHL-7.07/s3": "You kept 5 numbers, from 53 up to 71.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s2": "You tested the numbers left with 2, 3, 5 and 7: 5 passed.",
+          "WHL-7.07/s3": "You kept the 5 that passed, from 53 up to 71.",
           "WHL-7.07/s4": "You moved up one number at a time from 52 and kept every prime: 53, 59, 61, 67 and 71."
         },
         "templateId": "WHL-7.07/t-easy-list",
@@ -5495,7 +5495,7 @@
       },
       {
         "id": "WHL-7.07/f12-01",
-        "prompt": "Samuel writes down every prime number between 34 and 54. Which numbers does Samuel write?",
+        "prompt": "Samuel writes down every prime number between 34 and 54, smallest first. Which numbers does Samuel write?",
         "context": "notebook",
         "answer": "37 and 41 and 43 and 47 and 53",
         "accepted": [
@@ -5599,8 +5599,8 @@
         "form": null,
         "whys": {
           "WHL-7.07/s1": "You ruled out the 11 even numbers from 34 to 54: an even number bigger than 2 is composite.",
-          "WHL-7.07/s3": "You kept 5 numbers, from 37 up to 53.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s2": "You tested the numbers left with 2, 3, 5 and 7: 5 passed.",
+          "WHL-7.07/s3": "You kept the 5 that passed, from 37 up to 53.",
           "WHL-7.07/s4": "You moved up one number at a time from 34 and kept every prime: 37, 41, 43, 47 and 53."
         },
         "templateId": "WHL-7.07/t-std-list-word",
@@ -6317,7 +6317,7 @@
       },
       {
         "id": "WHL-7.07/f28-01",
-        "prompt": "Samuel writes down every prime number between 18 and 30. Which numbers does Samuel write?",
+        "prompt": "Samuel writes down every prime number between 18 and 30, smallest first. Which numbers does Samuel write?",
         "context": "notebook",
         "answer": "19 and 23 and 29",
         "accepted": [
@@ -6349,8 +6349,8 @@
         "form": null,
         "whys": {
           "WHL-7.07/s1": "You ruled out the 7 even numbers from 18 to 30: an even number bigger than 2 is composite.",
-          "WHL-7.07/s3": "You kept 3 numbers, from 19 up to 29.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s2": "You tested the numbers left with 2, 3, 5 and 7: 3 passed.",
+          "WHL-7.07/s3": "You kept the 3 that passed, from 19 up to 29.",
           "WHL-7.07/s4": "You moved up one number at a time from 18 and kept every prime: 19, 23 and 29."
         },
         "templateId": "WHL-7.07/t-std-list-word",
@@ -6430,7 +6430,7 @@
       },
       {
         "id": "WHL-7.07/f31-01",
-        "prompt": "Grace writes down every prime number between 24 and 46. Which numbers does Grace write?",
+        "prompt": "Grace writes down every prime number between 24 and 46, smallest first. Which numbers does Grace write?",
         "context": "notebook",
         "answer": "29 and 31 and 37 and 41 and 43",
         "accepted": [
@@ -6534,8 +6534,8 @@
         "form": null,
         "whys": {
           "WHL-7.07/s1": "You ruled out the 12 even numbers from 24 to 46: an even number bigger than 2 is composite.",
-          "WHL-7.07/s3": "You kept 5 numbers, from 29 up to 43.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s2": "You tested the numbers left with 2, 3, 5 and 7: 5 passed.",
+          "WHL-7.07/s3": "You kept the 5 that passed, from 29 up to 43.",
           "WHL-7.07/s4": "You moved up one number at a time from 24 and kept every prime: 29, 31, 37, 41 and 43."
         },
         "templateId": "WHL-7.07/t-std-list-word",
@@ -7051,7 +7051,7 @@
       },
       {
         "id": "WHL-7.07/f42-01",
-        "prompt": "James writes down every prime number between 16 and 28. Which numbers does James write?",
+        "prompt": "James writes down every prime number between 16 and 28, smallest first. Which numbers does James write?",
         "context": "notebook",
         "answer": "17 and 19 and 23",
         "accepted": [
@@ -7083,8 +7083,8 @@
         "form": null,
         "whys": {
           "WHL-7.07/s1": "You ruled out the 7 even numbers from 16 to 28: an even number bigger than 2 is composite.",
-          "WHL-7.07/s3": "You kept 3 numbers, from 17 up to 23.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s2": "You tested the numbers left with 2, 3, 5 and 7: 3 passed.",
+          "WHL-7.07/s3": "You kept the 3 that passed, from 17 up to 23.",
           "WHL-7.07/s4": "You moved up one number at a time from 16 and kept every prime: 17, 19 and 23."
         },
         "templateId": "WHL-7.07/t-std-list-word",
@@ -7205,7 +7205,7 @@
       },
       {
         "id": "WHL-7.07/f45-01",
-        "prompt": "David writes down every prime number between 44 and 64. Which numbers does David write?",
+        "prompt": "David writes down every prime number between 44 and 64, smallest first. Which numbers does David write?",
         "context": "notebook",
         "answer": "47 and 53 and 59 and 61",
         "accepted": [
@@ -7261,8 +7261,8 @@
         "form": null,
         "whys": {
           "WHL-7.07/s1": "You ruled out the 11 even numbers from 44 to 64: an even number bigger than 2 is composite.",
-          "WHL-7.07/s3": "You kept 4 numbers, from 47 up to 61.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s2": "You tested the numbers left with 2, 3, 5 and 7: 4 passed.",
+          "WHL-7.07/s3": "You kept the 4 that passed, from 47 up to 61.",
           "WHL-7.07/s4": "You moved up one number at a time from 44 and kept every prime: 47, 53, 59 and 61."
         },
         "templateId": "WHL-7.07/t-std-list-word",
@@ -7349,7 +7349,7 @@
       },
       {
         "id": "WHL-7.07/f47-01",
-        "prompt": "Grace writes down every prime number between 76 and 94. Which numbers does Grace write?",
+        "prompt": "Grace writes down every prime number between 76 and 94, smallest first. Which numbers does Grace write?",
         "context": "notebook",
         "answer": "79 and 83 and 89",
         "accepted": [
@@ -7381,8 +7381,8 @@
         "form": null,
         "whys": {
           "WHL-7.07/s1": "You ruled out the 10 even numbers from 76 to 94: an even number bigger than 2 is composite.",
-          "WHL-7.07/s3": "You kept 3 numbers, from 79 up to 89.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s2": "You tested the numbers left with 2, 3, 5 and 7: 3 passed.",
+          "WHL-7.07/s3": "You kept the 3 that passed, from 79 up to 89.",
           "WHL-7.07/s4": "You moved up one number at a time from 76 and kept every prime: 79, 83 and 89."
         },
         "templateId": "WHL-7.07/t-std-list-word",
@@ -7611,7 +7611,7 @@
       },
       {
         "id": "WHL-7.07/f54-01",
-        "prompt": "James writes down every prime number between 24 and 40. Which numbers does James write?",
+        "prompt": "James writes down every prime number between 24 and 40, smallest first. Which numbers does James write?",
         "context": "notebook",
         "answer": "29 and 31 and 37",
         "accepted": [
@@ -7643,8 +7643,8 @@
         "form": null,
         "whys": {
           "WHL-7.07/s1": "You ruled out the 9 even numbers from 24 to 40: an even number bigger than 2 is composite.",
-          "WHL-7.07/s3": "You kept 3 numbers, from 29 up to 37.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s2": "You tested the numbers left with 2, 3, 5 and 7: 3 passed.",
+          "WHL-7.07/s3": "You kept the 3 that passed, from 29 up to 37.",
           "WHL-7.07/s4": "You moved up one number at a time from 24 and kept every prime: 29, 31 and 37."
         },
         "templateId": "WHL-7.07/t-std-list-word",
@@ -7774,7 +7774,7 @@
       },
       {
         "id": "WHL-7.07/f57-01",
-        "prompt": "James writes down every prime number between 62 and 78. Which numbers does James write?",
+        "prompt": "James writes down every prime number between 62 and 78, smallest first. Which numbers does James write?",
         "context": "notebook",
         "answer": "67 and 71 and 73",
         "accepted": [
@@ -7806,8 +7806,8 @@
         "form": null,
         "whys": {
           "WHL-7.07/s1": "You ruled out the 9 even numbers from 62 to 78: an even number bigger than 2 is composite.",
-          "WHL-7.07/s3": "You kept 3 numbers, from 67 up to 73.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s2": "You tested the numbers left with 2, 3, 5 and 7: 3 passed.",
+          "WHL-7.07/s3": "You kept the 3 that passed, from 67 up to 73.",
           "WHL-7.07/s4": "You moved up one number at a time from 62 and kept every prime: 67, 71 and 73."
         },
         "templateId": "WHL-7.07/t-std-list-word",
@@ -8422,8 +8422,8 @@
         "form": null,
         "whys": {
           "WHL-7.07/s1": "You ruled out the 13 even numbers from 76 to 100: an even number bigger than 2 is composite.",
-          "WHL-7.07/s3": "You kept 4 numbers, from 79 up to 97.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s2": "You tested the numbers left with 2, 3, 5 and 7: 4 passed.",
+          "WHL-7.07/s3": "You kept the 4 that passed, from 79 up to 97.",
           "WHL-7.07/s4": "You moved up one number at a time from 76 and kept every prime: 79, 83, 89 and 97."
         },
         "templateId": "WHL-7.07/t-exam-list-sum",
@@ -8556,8 +8556,8 @@
         "form": null,
         "whys": {
           "WHL-7.07/s1": "You ruled out the 7 even numbers from 62 to 74: an even number bigger than 2 is composite.",
-          "WHL-7.07/s3": "You kept 3 numbers, from 67 up to 73.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s2": "You tested the numbers left with 2, 3, 5 and 7: 3 passed.",
+          "WHL-7.07/s3": "You kept the 3 that passed, from 67 up to 73.",
           "WHL-7.07/s4": "You moved up one number at a time from 62 and kept every prime: 67, 71 and 73."
         },
         "templateId": "WHL-7.07/t-exam-list-sum",
@@ -9163,8 +9163,8 @@
         "form": null,
         "whys": {
           "WHL-7.07/s1": "You ruled out the 14 even numbers from 46 to 72: an even number bigger than 2 is composite.",
-          "WHL-7.07/s3": "You kept 6 numbers, from 47 up to 71.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s2": "You tested the numbers left with 2, 3, 5 and 7: 6 passed.",
+          "WHL-7.07/s3": "You kept the 6 that passed, from 47 up to 71.",
           "WHL-7.07/s4": "You moved up one number at a time from 46 and kept every prime: 47, 53, 59, 61, 67 and 71."
         },
         "templateId": "WHL-7.07/t-exam-list-sum",
@@ -10096,8 +10096,8 @@
         "form": null,
         "whys": {
           "WHL-7.07/s1": "You ruled out the 13 even numbers from 36 to 60: an even number bigger than 2 is composite.",
-          "WHL-7.07/s3": "You kept 6 numbers, from 37 up to 59.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s2": "You tested the numbers left with 2, 3, 5 and 7: 6 passed.",
+          "WHL-7.07/s3": "You kept the 6 that passed, from 37 up to 59.",
           "WHL-7.07/s4": "You moved up one number at a time from 36 and kept every prime: 37, 41, 43, 47, 53 and 59."
         },
         "templateId": "WHL-7.07/t-exam-list-sum",
@@ -10752,8 +10752,8 @@
         "form": null,
         "whys": {
           "WHL-7.07/s1": "You ruled out the 10 even numbers from 58 to 76: an even number bigger than 2 is composite.",
-          "WHL-7.07/s3": "You kept 5 numbers, from 59 up to 73.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s2": "You tested the numbers left with 2, 3, 5 and 7: 5 passed.",
+          "WHL-7.07/s3": "You kept the 5 that passed, from 59 up to 73.",
           "WHL-7.07/s4": "You moved up one number at a time from 58 and kept every prime: 59, 61, 67, 71 and 73."
         },
         "templateId": "WHL-7.07/t-exam-list-sum",
@@ -11383,8 +11383,8 @@
         "form": null,
         "whys": {
           "WHL-7.07/s1": "You ruled out the 7 even numbers from 66 to 78: an even number bigger than 2 is composite.",
-          "WHL-7.07/s3": "You kept 3 numbers, from 67 up to 73.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s2": "You tested the numbers left with 2, 3, 5 and 7: 3 passed.",
+          "WHL-7.07/s3": "You kept the 3 that passed, from 67 up to 73.",
           "WHL-7.07/s4": "You moved up one number at a time from 66 and kept every prime: 67, 71 and 73."
         },
         "templateId": "WHL-7.07/t-exam-list-sum",
@@ -11624,8 +11624,8 @@
         "form": null,
         "whys": {
           "WHL-7.07/s1": "You ruled out the 13 even numbers from 38 to 62: an even number bigger than 2 is composite.",
-          "WHL-7.07/s3": "You kept 6 numbers, from 41 up to 61.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s2": "You tested the numbers left with 2, 3, 5 and 7: 6 passed.",
+          "WHL-7.07/s3": "You kept the 6 that passed, from 41 up to 61.",
           "WHL-7.07/s4": "You moved up one number at a time from 38 and kept every prime: 41, 43, 47, 53, 59 and 61."
         },
         "templateId": "WHL-7.07/t-exam-list-sum",
@@ -11784,8 +11784,8 @@
         "form": null,
         "whys": {
           "WHL-7.07/s1": "You ruled out the 13 even numbers from 74 to 98: an even number bigger than 2 is composite.",
-          "WHL-7.07/s3": "You kept 4 numbers, from 79 up to 97.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s2": "You tested the numbers left with 2, 3, 5 and 7: 4 passed.",
+          "WHL-7.07/s3": "You kept the 4 that passed, from 79 up to 97.",
           "WHL-7.07/s4": "You moved up one number at a time from 74 and kept every prime: 79, 83, 89 and 97."
         },
         "templateId": "WHL-7.07/t-exam-list-sum",
@@ -12022,8 +12022,8 @@
         "form": null,
         "whys": {
           "WHL-7.07/s1": "You ruled out the 7 even numbers from 52 to 64: an even number bigger than 2 is composite.",
-          "WHL-7.07/s3": "You kept 3 numbers, from 53 up to 61.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s2": "You tested the numbers left with 2, 3, 5 and 7: 3 passed.",
+          "WHL-7.07/s3": "You kept the 3 that passed, from 53 up to 61.",
           "WHL-7.07/s4": "You moved up one number at a time from 52 and kept every prime: 53, 59 and 61."
         },
         "templateId": "WHL-7.07/t-exam-list-sum",
@@ -12211,8 +12211,8 @@
         "form": null,
         "whys": {
           "WHL-7.07/s1": "You ruled out the 10 even numbers from 36 to 54: an even number bigger than 2 is composite.",
-          "WHL-7.07/s3": "You kept 5 numbers, from 37 up to 53.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s2": "You tested the numbers left with 2, 3, 5 and 7: 5 passed.",
+          "WHL-7.07/s3": "You kept the 5 that passed, from 37 up to 53.",
           "WHL-7.07/s4": "You moved up one number at a time from 36 and kept every prime: 37, 41, 43, 47 and 53."
         },
         "templateId": "WHL-7.07/t-exam-list-sum",
@@ -12514,8 +12514,8 @@
         "form": null,
         "whys": {
           "WHL-7.07/s1": "You ruled out the 14 even numbers from 54 to 80: an even number bigger than 2 is composite.",
-          "WHL-7.07/s3": "You kept 6 numbers, from 59 up to 79.",
-          "WHL-7.07/s2": "You tested each number with 2, 3, 5 and 7.",
+          "WHL-7.07/s2": "You tested the numbers left with 2, 3, 5 and 7: 6 passed.",
+          "WHL-7.07/s3": "You kept the 6 that passed, from 59 up to 79.",
           "WHL-7.07/s4": "You moved up one number at a time from 54 and kept every prime: 59, 61, 67, 71, 73 and 79."
         },
         "templateId": "WHL-7.07/t-exam-list-sum",

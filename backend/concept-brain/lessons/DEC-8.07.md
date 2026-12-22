@@ -15,8 +15,8 @@ Family: Decimals (DEC) · Level 8.07 · Hard prerequisites: DEC-7.03 (multiply d
 1. No brackets. Division comes before adding, so do 2.4 ÷ 0.4 first.
 2. Multiply both by 10: 24 ÷ 4 = 6
 3. Now add: 3.6 + 6 = **9.6**
-4. Sense check: 2.4 ÷ 0.4 is about 2 ÷ 0.5 = 4, or a bit more, so 3.6 + 6 is about 9 or 10. 9.6 fits.
-5. ~~(3.6 + 2.4) ÷ 0.4 = 6 ÷ 0.4 = 15~~ (margin note: "That adds first. 15 is much too big: the sum is about 4 + 4 = 8, not 15. Divide before you add.")
+4. Sense check: 2.4 ÷ 0.4 = 6, and 3.6 is about 4, so the total is about 4 + 6 = 10. 9.6 fits.
+5. ~~(3.6 + 2.4) ÷ 0.4 = 6 ÷ 0.4 = 15~~ (margin note: "That adds first. 2.4 ÷ 0.4 = 6, so the total is about 4 + 6 = 10, not 15. Divide before you add.")
 
 **Example B (word, colour marks): "Imagine a pencil costs KSh 12.50 and an eraser costs KSh 8.75. Grace buys 4 pencils and 2 erasers and pays with KSh 100. Find her change."**
 - Marks, one at a time: "change" circled (Asked), "KSh 12.50" and "KSh 8.75" double underline (Rate, price for one), "4 pencils", "2 erasers" and "KSh 100" solid underline (Given amount), "pays with" wavy underline (Connecting words), "Grace" greyed (Not useful).

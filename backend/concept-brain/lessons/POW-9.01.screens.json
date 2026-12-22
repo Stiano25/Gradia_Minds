@@ -451,7 +451,7 @@
    }
   }
 ,
-  {"instruction":"Stage done. Here is what you found.","big":[[{"t":"2^3"},{"t":" = 2 × 2 × 2 = 8","id":"r1"}],[{"t":"4^3"},{"t":" = 4 × 4 × 4 = 64","id":"r2"}]],"recap":[{"text":"the index counts the copies","targets":["r1"],"side":"above","tilt":-3},{"text":"multiply the copies, do not multiply by the index","targets":["r1","r2"],"tone":"green","side":"below","tilt":2},{"text":"5^3 means three 5s: 125","targets":["r2"],"tone":"green","side":"below","tilt":-2,"show":1}]}
+  {"instruction":"Stage done. Here is what you found.","big":[[{"t":"2^3"},{"t":" = 2 × 2 × 2 = 8","id":"r1"}],[{"t":"4^3"},{"t":" = 4 × 4 × 4 = 64","id":"r2"}]],"recap":[{"text":"the index counts the copies","targets":["r1"],"side":"above","tilt":-3},{"text":"multiply the copies, do not multiply by the index","targets":["r1","r2"],"tone":"green","side":"below","tilt":2},{"text":"4^3 means three 4s: 64","targets":["r2"],"tone":"green","side":"below","tilt":-2,"show":1}]}
  ],
  "youDoInstruction": "Work out. Write the answer as a number.",
  "weDoInstructions": [

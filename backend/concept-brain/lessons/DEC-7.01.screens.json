@@ -40,7 +40,7 @@
       "big": [[{"t":"0.0"},{"t":"9","id":"a-d"},{"t":"3"}]],
       "check": {"choices": [
         {"t":"0.09","ok":true,"why":"Yes. 0 tenths, then 9 hundredths: 9 × 0.01."},
-        {"t":"0.9","why":"0.9 is tenths. Skip the zero and count again."},
+        {"t":"0.9","why":"0.9 is tenths. Count the zero: the 9 is second, so hundredths."},
         {"t":"0.009","why":"Two places in: hundredths, so 0.09."}
       ]}
     },
@@ -67,7 +67,7 @@
     },
     {
       "steps": ["s3"],
-      "instruction": "Write 2.35 as a sum of its digits.",
+      "instruction": "Write 2.35 as a sum of the values of its digits.",
       "check": {"choices": [
         {"t":"2 + 0.3 + 0.05","ok":true,"why":"Yes. 2 ones, 3 tenths, 5 hundredths."},
         {"t":"2 + 3 + 5","why":"That is the digits, not their values."},
@@ -86,8 +86,8 @@
     {
       "instruction": "Spot the mistake.",
       "check": {"question":"Ben says the 3 in 4.0753 is worth 0.003. What did he do?","choices": [
-        {"t":"counted from the right end","ok":true,"why":"Yes. Start at the point: the 3 is fourth place."},
-        {"t":"skipped the zero","why":"Skipping the zero gives 0.07, not 0.003."},
+        {"t":"counted from the right end","why":"That gives 0.3, not 0.003."},
+        {"t":"skipped the zero","ok":true,"why":"Yes. He left out the 0, so he called the 3 third. It is fourth: 0.0003."},
         {"t":"gave the digit itself","why":"That would be 3, not 0.003."}
       ]},
       "mistake": {"wrong":"4.0753: the 3 is worth 0.003","note":"Count from the point: tenths, hundredths, thousandths, ten-thousandths: 0.0003."}

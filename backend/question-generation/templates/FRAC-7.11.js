@@ -1,7 +1,7 @@
 // FRAC-7.11 Divide mixed numbers.
 // answer = both numbers as improper fractions, then keep-flip-multiply; check = common bottom, divide the tops.
 import { rat } from '../lib/answers.js';
-import { top, show, pair, mixedTxt, take, proper, frac, whole, unit, lcm2, R } from '../lib/qkit.js';
+import { top, show, pair, mixedTxt, take, proper, frac, whole, unit, gcd, lcm2, R } from '../lib/qkit.js';
 
 const N = 'FRAC-7.11';
 const M = (n) => `${N}/m${n}`;
@@ -14,10 +14,13 @@ function divMix(a, b, prompt, extra = {}) {
   // second route: same-size pieces (common bottom), then divide the tops
   const L = lcm2(a.d, b.d);
   const check = rat((top(a) * L) / a.d, (top(b) * L) / b.d);
+  const cancels = gcd(top(a), top(b)) > 1 || gcd(a.d, b.d) > 1;
   const why = {
     [S(1)]: `As improper fractions: ${[a, b].map((o) => (show(o) === `${top(o)}/${o.d}` ? show(o) : `${show(o)} = ${top(o)}/${o.d}`)).join(' and ')}.`,
     [S(2)]: `${show(a) === `${top(a)}/${a.d}` ? '' : `${show(a)} = ${top(a)}/${a.d}. `}Keep ${top(a)}/${a.d}, flip ${show(b)} to ${b.d}/${top(b)}, and multiply.`,
-    [S(3)]: `You cancelled, then multiplied the tops and the bottoms.`,
+    [S(3)]: cancels
+      ? `You cancelled, then multiplied the tops and the bottoms.`
+      : `Nothing cancels, so you multiplied the tops and the bottoms.`,
     [S(4)]:
       ans.d === 1
         ? `Your answer came out as the whole number ${pair(ans)}, so no mixed number was needed.`
@@ -83,7 +86,7 @@ export default {
       did: 'split the mixed numbers into whole parts and fraction parts',
       step: S(1),
       reveals: ['ROOT-mixed-numbers-to-improper-fractions'],
-      feedback: 'Turn both mixed numbers into improper fractions first, then divide those.',
+      feedback: 'Turn every mixed number into an improper fraction first, then divide.',
     },
     [M(2)]: {
       id: M(2),
@@ -220,7 +223,7 @@ export default {
           const a = frac(rng, [2, 3, 4], 1);
           const b = proper(rng, [3, 4, 5, 6]);
           const ans = rat(top(a) * b.d, a.d * b.n);
-          if (ans.n <= ans.d) continue; // keep answers bigger than 1 so a mixed number makes sense
+          if (ans.n <= ans.d || ans.d === 1) continue; // bigger than 1 and not whole, so a mixed number makes sense
           return { a, b };
         }
         return { a: { w: 2, n: 1, d: 2 }, b: { w: 0, n: 3, d: 4 } };

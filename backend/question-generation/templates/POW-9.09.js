@@ -37,9 +37,9 @@ const node = {
   // Mistake map (node level). Every wrong answer below is produced by code from the numbers.
   mistakes: {
     [M(1)]: { id: M(1), did: 'took the root and forgot the top power', step: S(3), reveals: [N], feedback: 'The index has two jobs. You did the bottom job. What about the top number?' },
-    [M(2)]: { id: M(2), did: 'raised the number to the top power and forgot the root', step: S(2), reveals: ['POW-9.02'], feedback: 'That is a huge number. The bottom of the index says to take a root first.' },
-    [M(3)]: { id: M(3), did: 'swapped top and bottom: square root first, then cubed', step: S(1), reveals: [N], feedback: 'The bottom is the root. A 3 on the bottom means cube root, not cube.' },
-    [M(4)]: { id: M(4), did: 'read the fraction index as "two thirds of" the number', step: S(1), reveals: ['POW-9.06'], feedback: 'An index is not a number to multiply by. Multiply your answer by itself: do you get the number back?' },
+    [M(2)]: { id: M(2), did: 'raised the number to the top power and forgot the root', step: S(2), reveals: ['POW-9.02'], feedback: 'You have not taken the root. The bottom of the index says which root to find. Take the root first.' },
+    [M(3)]: { id: M(3), did: 'mixed up the top and the bottom of the index', step: S(1), reveals: [N], feedback: 'The bottom of the index is the root. The top of the index is the power.' },
+    [M(4)]: { id: M(4), did: 'read the fraction index as a fraction of the number', step: S(1), reveals: ['POW-9.06'], feedback: 'An index is not a number to multiply by. The bottom of the index says which root to find.' },
   },
   templates: [
     // ---------------- easy (4) ----------------

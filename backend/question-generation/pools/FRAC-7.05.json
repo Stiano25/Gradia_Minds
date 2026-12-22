@@ -20,7 +20,7 @@
       "reveals": [
         "FRAC-7.04"
       ],
-      "feedback": "A part of a fraction must be smaller than the fraction you started with. Did you add or multiply? Times does not need a common bottom."
+      "feedback": "Multiply two fractions below 1 and the answer is smaller than each. Did you add or multiply? Times needs no common bottom."
     },
     {
       "id": "FRAC-7.05/m2",
@@ -29,7 +29,7 @@
       "reveals": [
         "FRAC-7.05"
       ],
-      "feedback": "Quarters and fifths together make smaller pieces, not quarters. What do you do with both bottoms?"
+      "feedback": "Both bottoms count, because the pieces get smaller. What do you do with both bottoms?"
     },
     {
       "id": "FRAC-7.05/m3",
@@ -38,7 +38,7 @@
       "reveals": [
         "FRAC-7.05"
       ],
-      "feedback": "Picture the grid: 4 columns and 5 rows make how many small boxes? Adding the bottoms gives the wrong count."
+      "feedback": "Picture a grid of columns and rows. You multiply to count the small boxes. Multiply the bottoms, do not add them."
     },
     {
       "id": "FRAC-7.05/m4",
@@ -47,7 +47,7 @@
       "reveals": [
         "FRAC-7.05"
       ],
-      "feedback": "Flipping is for dividing. The sign here is times, so the second fraction stays as it is."
+      "feedback": "Flipping is for dividing. This question needs multiplying, so do not flip the second fraction."
     }
   ],
   "questions": [
@@ -373,11 +373,11 @@
           "d": 3
         }
       },
-      "stem": "Imagine 1/2 of a class walks to school and 1/3 of those walkers are in Form 1.",
+      "stem": "Imagine 1/2 of a class walks to school and 1/3 of those walkers are girls.",
       "parts": [
         {
           "label": null,
-          "prompt": "What fraction of the whole class are Form 1 learners who walk? Type the answer.",
+          "prompt": "What fraction of the whole class are girls who walk? Type the answer.",
           "why": {
             "FRAC-7.05/s1": "You multiplied the tops: 1 × 1 = 1.",
             "FRAC-7.05/s2": "You multiplied the bottoms as well: 2 × 3 = 6, so the new pieces are 6ths of a whole.",
@@ -1074,7 +1074,7 @@
         },
         {
           "label": "(b)",
-          "prompt": "Then 5/12 of the harvested maize is sold. What fraction of the whole farm is sold?",
+          "prompt": "Then 5/12 of the harvested maize is sold. The maize that is sold grew on what fraction of the whole farm?",
           "marks": 2,
           "why": {
             "FRAC-7.05/s1": "You multiplied the tops: 1 × 5 = 5.",
@@ -1442,7 +1442,7 @@
         },
         {
           "label": "(b)",
-          "prompt": "2/3 of the maize is sold at the market. What fraction of the whole plot is sold?",
+          "prompt": "2/3 of the maize is sold at the market. The maize that is sold grew on what fraction of the whole plot?",
           "marks": 2,
           "why": {
             "FRAC-7.05/s1": "You multiplied the tops: 7 × 2 = 14.",

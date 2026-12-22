@@ -65,14 +65,14 @@ export default {
       did: 'added the whole number to the top instead of multiplying',
       step: S(1),
       reveals: ['ROOT-fraction-of-a-quantity'],
-      feedback: 'Four lots of a fraction is not one extra piece. Write it as the fraction added to itself four times.',
+      feedback: 'Adding the whole number to the top is not the same as taking that many lots. Add the fraction to itself that many times.',
     },
     [M(4)]: {
       id: M(4),
       did: 'put the whole number beside the fraction as a mixed number',
       step: S(1),
       reveals: ['ROOT-fraction-of-a-quantity'],
-      feedback: 'A mixed number means "and". The times sign means "lots of". How many lots does the question ask for?',
+      feedback: 'A mixed number means the whole number and the fraction added together. This question needs many lots of the fraction. How many lots?',
     },
   },
   templates: [
@@ -122,7 +122,7 @@ export default {
         for (let i = 0; i < 200; i++) {
           const f = proper(rng, [3, 4, 5, 6]);
           const k = rng.int(3, 7);
-          if (k * f.n <= f.d) continue;
+          if (k * f.n <= f.d || (k * f.n) % f.d === 0) continue; // a mixed number is asked for
           return { k, f };
         }
         return { k: 5, f: { w: 0, n: 2, d: 9 } };
@@ -188,7 +188,7 @@ export default {
         for (let i = 0; i < 400; i++) {
           const f = proper(rng, [3, 4, 5, 6, 8]);
           const k = rng.int(6, 9);
-          if (k * top(f) <= f.d) continue;
+          if (k * top(f) <= f.d || (k * top(f)) % f.d === 0) continue; // a mixed number is asked for
           return { k, f };
         }
         return { k: 8, f: { w: 0, n: 5, d: 6 } };

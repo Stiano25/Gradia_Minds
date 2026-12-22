@@ -138,7 +138,7 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "A learner wrote days = 4 × 9/6 × 3 = 18. What went wrong?",
+        "question": "6 workers pack 120 boxes in 4 days. How many days for 9 workers to pack 360? A learner wrote 4 × 9/6 × 3 = 18. What went wrong?",
         "choices": [
           { "t": "The workers factor is upside down", "ok": true, "why": "Yes. More workers means fewer days, so the factor is 6/9." },
           { "t": "The boxes factor is upside down", "why": "More boxes need more days, so 360/120 = 3 is right." },

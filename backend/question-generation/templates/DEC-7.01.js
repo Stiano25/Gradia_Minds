@@ -31,6 +31,10 @@ const COLUMNS = ['tenths', 'hundredths', 'thousandths', 'ten-thousandths'];
 const column = (k) => COLUMNS[k - 1];
 // the digit in place k (k = 1 is the tenths place, k = 2 the hundredths place)
 const digitAt = (n, p, k) => Number(digitsOf(n, p)[digitsOf(n, p).length - p + k - 1]);
+// 0.020 is written 0.02, and 2.0 is written 2
+const trimDec = (s) => (s.includes('.') ? s.replace(/0+$/, '').replace(/\.$/, '') : s);
+// one line for every step of a part that carries on from earlier answers
+const sameWhy = (line) => Object.fromEntries([1, 2, 3, 4].map((i) => [S(i), line]));
 // place k written as a decimal: 1 -> 0.1, 2 -> 0.01, 4 -> 0.0001
 const placeText = (k) => `0.${'0'.repeat(k - 1)}1`;
 // a total value (always smaller than 1) written as a decimal: the digit 7 in place 2 is 0.07
@@ -88,6 +92,7 @@ function timesPart(n, p, k, f, prompt, extra = {}) {
     prompt,
     answer,
     check: rat(f * Math.round(d * 10 ** -k * pow10(k)), pow10(k)),
+    why: sameWhy(`You multiplied your answer to (a) by ${f}: ${valueText(d, k)} × ${f} = ${trimDec(dec(f * d, k))}.`),
     distractors: take(answer, timesAll(f, [1, 2, 3, 4].map((id) => wrongPlace(n, p, k)[id]))),
   };
 }
@@ -104,11 +109,10 @@ function diffPart(n, p, pk, qk, prompt, extra = {}) {
     prompt,
     answer,
     check: rat(Math.round(Math.abs(d1 * 10 ** -pk - d2 * 10 ** -qk) * pow10(K)), pow10(K)),
-    ...(/^Hence\b/.test(prompt) ? {} : { why: placeWhy(n, p, pk) }),
+    why: sameWhy(`You took the smaller value from the bigger one: ${trimDec(dec(Math.max(t1, t2), K))} − ${trimDec(dec(Math.min(t1, t2), K))} = ${trimDec(dec(Math.abs(t1 - t2), K))}.`),
     distractors: take(answer, [
       { value: rat(Math.abs(d1 - d2)), mistake: M(3) },                        // subtracted the digits
       { value: rat(Math.abs(d1 - d2), 10), mistake: M(1) },                    // called both digits tenths
-      { value: rat(t1 + t2, pow10(K)), mistake: M(4) },                        // added the two values
     ]),
   };
 }
@@ -158,31 +162,31 @@ export default {
   mistakes: {
     [M(1)]: {
       id: M(1),
-      did: 'jumped to the first place after the point instead of counting to the digit',
+      did: 'used the wrong column for a digit',
       step: S(2),
       reveals: [N],
-      feedback: 'Count the places from the decimal point one at a time, and stop at the digit you were asked about. A zero after the point still holds a place, so count it.',
+      feedback: 'Check the column of each digit. Count from the decimal point, zeros too. If you also had to multiply, check that step.',
     },
     [M(2)]: {
       id: M(2),
       did: 'counted places from the right end of the number',
       step: S(2),
       reveals: [N],
-      feedback: 'Start counting from the decimal point, not from the last digit.',
+      feedback: 'Count the columns from the decimal point, not from the last digit. If you also had to multiply, check that step.',
     },
     [M(3)]: {
       id: M(3),
-      did: 'gave the digit instead of its total value',
+      did: 'used the digit itself, not its total value',
       step: S(3),
       reveals: ['ROOT-place-value-of-4-6-digit-numbers'],
-      feedback: 'That is only the digit. Which column does it sit in, and what is that one column worth?',
+      feedback: 'A digit is not worth just itself. Which column is it in, and what is that column worth?',
     },
     [M(4)]: {
       id: M(4),
       did: 'read the place after the point as hundreds instead of hundredths',
       step: S(1),
       reveals: ['ROOT-decimals-to-hundredths'],
-      feedback: 'Hundredths are parts of 1, not lots of 100. A column after the point makes the value smaller, not bigger.',
+      feedback: 'Hundredths are small parts of a whole, not big hundreds. A column after the point makes the value smaller.',
     },
   },
   templates: [

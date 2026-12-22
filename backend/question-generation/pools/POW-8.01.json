@@ -14,12 +14,12 @@
   "mistakes": [
     {
       "id": "POW-8.01/m1",
-      "did": "squared the table number but multiplied by 10 only",
+      "did": "squared the table number but multiplied by ten only",
       "step": "POW-8.01/s3",
       "reveals": [
         "DEC-R.01"
       ],
-      "feedback": "43.7² is about 40 × 40 = 1600. Squaring a number also squares its 10. How many times 10 is that?"
+      "feedback": "Squaring a number also squares its power of ten. Square the ten part too."
     },
     {
       "id": "POW-8.01/m2",
@@ -28,16 +28,16 @@
       "reveals": [
         "DEC-8.06"
       ],
-      "feedback": "19.1 is the square of 4.37. 43.7 is ten times bigger, so the answer is much bigger than 19.1."
+      "feedback": "That is only the table value. Put back the power of ten, squared for a square."
     },
     {
       "id": "POW-8.01/m3",
-      "did": "read row 4.7 and column 3 instead of row 4.3 and column 7",
+      "did": "read the wrong row and column, with two digits swapped",
       "step": "POW-8.01/s2",
       "reveals": [
         "POW-8.01"
       ],
-      "feedback": "43.7 starts with 4.3. The first two digits give the row, the third digit gives the column."
+      "feedback": "The first two digits of the table number give the row. The third digit gives the column."
     },
     {
       "id": "POW-8.01/m4",
@@ -46,7 +46,7 @@
       "reveals": [
         "POW-7.01"
       ],
-      "feedback": "43.7² means 43.7 times itself, not 43.7 times 2. Estimate: 40 × 40."
+      "feedback": "Squaring means the number times itself, not the number times two."
     },
     {
       "id": "POW-8.01/m5",
@@ -55,7 +55,7 @@
       "reveals": [
         "DEC-R.01"
       ],
-      "feedback": "Squaring 43.7 makes a number much bigger than 43.7. Does 0.191 look bigger?"
+      "feedback": "Check the size. Round the number and square it, then put the decimal point to match."
     },
     {
       "id": "POW-8.01/m6",
@@ -64,7 +64,7 @@
       "reveals": [
         "POW-8.01"
       ],
-      "feedback": "4.37 is row 4.3, column 7. The column is the third digit itself, not the next one along."
+      "feedback": "The column is the third digit of the table number, not the next column along."
     },
     {
       "id": "POW-8.01/m7",
@@ -73,7 +73,7 @@
       "reveals": [
         "POW-8.01"
       ],
-      "feedback": "The row comes from the first two digits: 4.37 sits in row 4.3, not in row 4.4."
+      "feedback": "The row comes from the first two digits of the table number. Do not go to the next row."
     },
     {
       "id": "POW-8.01/m8",
@@ -82,7 +82,7 @@
       "reveals": [
         "DEC-R.01"
       ],
-      "feedback": "The root of 100 is 10, not 100. A root halves the power of ten, so 437 is ten times the table value, not a hundred times it."
+      "feedback": "A square root halves the power of ten. Halve it, then scale the table value."
     },
     {
       "id": "POW-8.01/m9",
@@ -113,7 +113,7 @@
     },
     {
       "id": "POW-8.01/m12",
-      "did": "said 10 times because the side is 10 times longer",
+      "did": "said ten times because the side is ten times longer",
       "step": "POW-8.01/s3",
       "reveals": [
         "POW-8.01"
@@ -1016,9 +1016,9 @@
           "prompt": "Hence find 738^2.",
           "marks": 2,
           "why": {
-            "POW-8.01/s1": "738 = 7.38 × 10, so the table number is 7.38.",
+            "POW-8.01/s1": "738 = 7.38 × 10^2, so the table number is 7.38.",
             "POW-8.01/s2": "Row 7.3, column 8: 7.38² = 54.46.",
-            "POW-8.01/s3": "The power of ten is squared as well: 10 becomes 100, so 54.46 × 100 = 544600."
+            "POW-8.01/s3": "The power of ten is squared as well: 10^2 becomes 10^4, so 54.46 × 10^4 = 544600."
           },
           "answer": {
             "value": {

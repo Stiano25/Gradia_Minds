@@ -133,7 +133,7 @@ export default {
       did: 'treated every changing quantity as direct, so each factor was new ÷ old',
       step: S(2),
       reveals: ['RATIO-8.09'],
-      feedback: 'Not every quantity pulls the same way. More hands on the same job finish it sooner, so that factor must turn the answer down.',
+      feedback: 'Not every quantity pulls the same way. Check each one: when it goes up, does the answer go up or down?',
     },
     [M(2)]: {
       id: M(2),
@@ -161,7 +161,7 @@ export default {
       did: 'got the first quantity right but treated the second one as direct',
       step: S(2),
       reveals: ['RATIO-8.09'],
-      feedback: 'Longer hours each day finish the job in fewer days. That quantity is indirect, so its factor is old ÷ new.',
+      feedback: 'Check the second quantity on its own. If it goes up and the answer goes down, its factor is old ÷ new.',
     },
     [M(6)]: {
       id: M(6),

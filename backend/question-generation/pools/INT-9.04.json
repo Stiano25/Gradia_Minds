@@ -15,39 +15,39 @@
   "mistakes": [
     {
       "id": "INT-9.04/m1",
-      "did": "wrong order: worked left to right (3 + 2 = 5, then 5 × (−4)), or ignored the brackets",
+      "did": "did the steps in the wrong order, or ignored the brackets",
       "step": "INT-9.04/s1",
       "reveals": [
         "INT-9.04"
       ],
-      "feedback": "Brackets first, then × and ÷, then + and −. What is 2 × (−4) on its own?"
+      "feedback": "Brackets first, then times and divide, then add and take away. What comes first?"
     },
     {
       "id": "INT-9.04/m2",
-      "did": "got the sign of the × or ÷ answer wrong: 2 × (−4) came out as +8, so 3 + 8",
+      "did": "used the wrong sign on one number or one part",
       "step": "INT-9.04/s2",
       "reveals": [
         "INT-9.02"
       ],
-      "feedback": "Different signs give a negative, same signs give a positive. What is 2 × (−4)?"
+      "feedback": "Check each sign again, one part at a time."
     },
     {
       "id": "INT-9.04/m3",
-      "did": "got −8, then did 8 − 3 and dropped the sign",
+      "did": "dropped the minus sign on the last step",
       "step": "INT-9.04/s4",
       "reveals": [
         "INT-9.01"
       ],
-      "feedback": "3 + (−8): which size is bigger, and is it positive or negative?"
+      "feedback": "Should your answer be above zero or below zero? Check its sign."
     },
     {
       "id": "INT-9.04/m4",
-      "did": "got −8, then added the sizes, 3 + 8, and kept minus",
+      "did": "added the sizes and put a minus sign on the total",
       "step": "INT-9.04/s4",
       "reveals": [
         "INT-9.01"
       ],
-      "feedback": "3 and −8 have different signs. Add sizes only when the signs match."
+      "feedback": "Are both numbers on the last step negative? If not, do not just add the sizes."
     }
   ],
   "questions": [
@@ -880,23 +880,10 @@
             {
               "value": {
                 "t": "rat",
-                "n": -52,
+                "n": 6,
                 "d": 1
               },
-              "display": "-52",
-              "mistakeId": "INT-9.04/m1",
-              "reveals": [
-                "INT-9.04"
-              ],
-              "failingStep": "INT-9.04/s1"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 4,
-                "d": 1
-              },
-              "display": "4",
+              "display": "6",
               "mistakeId": "INT-9.04/m2",
               "reveals": [
                 "INT-9.02"
@@ -906,10 +893,10 @@
             {
               "value": {
                 "t": "rat",
-                "n": -6,
+                "n": 32,
                 "d": 1
               },
-              "display": "-6",
+              "display": "32",
               "mistakeId": "INT-9.04/m3",
               "reveals": [
                 "INT-9.01"
@@ -955,23 +942,10 @@
             {
               "value": {
                 "t": "rat",
-                "n": 57,
+                "n": -27,
                 "d": 1
               },
-              "display": "57",
-              "mistakeId": "INT-9.04/m1",
-              "reveals": [
-                "INT-9.04"
-              ],
-              "failingStep": "INT-9.04/s1"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 1,
-                "d": 1
-              },
-              "display": "1",
+              "display": "-27",
               "mistakeId": "INT-9.04/m2",
               "reveals": [
                 "INT-9.02"
@@ -981,10 +955,23 @@
             {
               "value": {
                 "t": "rat",
-                "n": 11,
+                "n": -37,
                 "d": 1
               },
-              "display": "11",
+              "display": "-37",
+              "mistakeId": "INT-9.04/m4",
+              "reveals": [
+                "INT-9.01"
+              ],
+              "failingStep": "INT-9.04/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 27,
+                "d": 1
+              },
+              "display": "27",
               "mistakeId": "INT-9.04/m3",
               "reveals": [
                 "INT-9.01"
@@ -1113,28 +1100,28 @@
             {
               "value": {
                 "t": "rat",
-                "n": 141,
+                "n": 451,
                 "d": 1
               },
-              "display": "141",
-              "mistakeId": "INT-9.04/m1",
-              "reveals": [
-                "INT-9.04"
-              ],
-              "failingStep": "INT-9.04/s1"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 381,
-                "d": 1
-              },
-              "display": "381",
+              "display": "451",
               "mistakeId": "INT-9.04/m2",
               "reveals": [
                 "INT-9.02"
               ],
               "failingStep": "INT-9.04/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": -451,
+                "d": 1
+              },
+              "display": "-451",
+              "mistakeId": "INT-9.04/m4",
+              "reveals": [
+                "INT-9.01"
+              ],
+              "failingStep": "INT-9.04/s4"
             }
           ]
         }
@@ -1365,7 +1352,7 @@
           "why": {
             "INT-9.04/s1": "No × or ÷ here: start from the depth in (a), (-6).",
             "INT-9.04/s2": "Just one step: he went 2 m further down, so take 2 away.",
-            "INT-9.04/s4": "You dived 2 m further down: (-6) - 2 = (-8)."
+            "INT-9.04/s4": "He dived 2 m further down: (-6) - 2 = (-8)."
           },
           "unit": {
             "want": "m",
@@ -1394,23 +1381,10 @@
             {
               "value": {
                 "t": "rat",
-                "n": -32,
+                "n": -4,
                 "d": 1
               },
-              "display": "-32",
-              "mistakeId": "INT-9.04/m1",
-              "reveals": [
-                "INT-9.04"
-              ],
-              "failingStep": "INT-9.04/s1"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": -20,
-                "d": 1
-              },
-              "display": "-20",
+              "display": "-4",
               "mistakeId": "INT-9.04/m2",
               "reveals": [
                 "INT-9.02"
@@ -1420,10 +1394,10 @@
             {
               "value": {
                 "t": "rat",
-                "n": 4,
+                "n": 8,
                 "d": 1
               },
-              "display": "4",
+              "display": "8",
               "mistakeId": "INT-9.04/m3",
               "reveals": [
                 "INT-9.01"

@@ -289,6 +289,10 @@
     },
     {
       "instruction": "@tap [[Press]] the buttons for the shoe price.",
+      "lines": [
+        "Shoes cost KSh 840. The price is reduced in the ratio 5 : 7.",
+        "Find the new price."
+      ],
       "reveal": [
         {
           "button": "Read the ratio",
@@ -668,7 +672,7 @@
       "did": "flipped the fraction, multiplying by old/new",
       "stepId": "RATIO-8.06/s2",
       "prereqNodeId": null,
-      "feedback": "It says increase. Is the answer bigger than the old amount? Put the new number on top of the fraction."
+      "feedback": "Check the direction: should the new amount be bigger or smaller? Multiply by new over old."
     },
     {
       "id": "RATIO-8.06/m2",
@@ -7503,7 +7507,7 @@
     "exam": [
       {
         "id": "RATIO-8.06/f1-01",
-        "prompt": "Imagine a solar battery pack stores 252 units of charge. A new pack stores the same charge increased in the ratio 7 : 4.\nHow many units of charge does the new pack store? Type the number only.",
+        "prompt": "Imagine a solar battery pack stores 252 units of charge. A new pack stores more: the old amount increased in the ratio 7 : 4.\nHow many units of charge does the new pack store? Type the number only.",
         "context": "solar-battery-upgraded",
         "answer": "441",
         "accepted": [
@@ -7554,7 +7558,7 @@
       },
       {
         "id": "RATIO-8.06/f2-01",
-        "prompt": "Imagine a solar battery pack stores 210 units of charge. A new pack stores the same charge increased in the ratio 7 : 5.\nHow many units of charge does the new pack store? Type the number only.",
+        "prompt": "Imagine a solar battery pack stores 210 units of charge. A new pack stores more: the old amount increased in the ratio 7 : 5.\nHow many units of charge does the new pack store? Type the number only.",
         "context": "solar-battery-upgraded",
         "answer": "294",
         "accepted": [
@@ -7605,7 +7609,7 @@
       },
       {
         "id": "RATIO-8.06/f3-01",
-        "prompt": "Imagine a solar battery pack stores 240 units of charge. A new pack stores the same charge increased in the ratio 6 : 5.\nHow many units of charge does the new pack store? Type the number only.",
+        "prompt": "Imagine a solar battery pack stores 240 units of charge. A new pack stores more: the old amount increased in the ratio 6 : 5.\nHow many units of charge does the new pack store? Type the number only.",
         "context": "solar-battery-upgraded",
         "answer": "288",
         "accepted": [
@@ -8424,7 +8428,7 @@
       },
       {
         "id": "RATIO-8.06/f12-01",
-        "prompt": "Imagine a solar battery pack stores 200 units of charge. A new pack stores the same charge increased in the ratio 8 : 5.\nHow many units of charge does the new pack store? Type the number only.",
+        "prompt": "Imagine a solar battery pack stores 200 units of charge. A new pack stores more: the old amount increased in the ratio 8 : 5.\nHow many units of charge does the new pack store? Type the number only.",
         "context": "solar-battery-upgraded",
         "answer": "320",
         "accepted": [
@@ -9397,7 +9401,7 @@
       },
       {
         "id": "RATIO-8.06/f22-01",
-        "prompt": "Imagine a solar battery pack stores 315 units of charge. A new pack stores the same charge increased in the ratio 7 : 5.\nHow many units of charge does the new pack store? Type the number only.",
+        "prompt": "Imagine a solar battery pack stores 315 units of charge. A new pack stores more: the old amount increased in the ratio 7 : 5.\nHow many units of charge does the new pack store? Type the number only.",
         "context": "solar-battery-upgraded",
         "answer": "441",
         "accepted": [
@@ -9645,7 +9649,7 @@
       },
       {
         "id": "RATIO-8.06/f25-01",
-        "prompt": "Imagine a solar battery pack stores 120 units of charge. A new pack stores the same charge increased in the ratio 6 : 5.\nHow many units of charge does the new pack store? Type the number only.",
+        "prompt": "Imagine a solar battery pack stores 120 units of charge. A new pack stores more: the old amount increased in the ratio 6 : 5.\nHow many units of charge does the new pack store? Type the number only.",
         "context": "solar-battery-upgraded",
         "answer": "144",
         "accepted": [
@@ -10802,7 +10806,7 @@
       },
       {
         "id": "RATIO-8.06/f38-01",
-        "prompt": "Imagine a solar battery pack stores 112 units of charge. A new pack stores the same charge increased in the ratio 7 : 4.\nHow many units of charge does the new pack store? Type the number only.",
+        "prompt": "Imagine a solar battery pack stores 112 units of charge. A new pack stores more: the old amount increased in the ratio 7 : 4.\nHow many units of charge does the new pack store? Type the number only.",
         "context": "solar-battery-upgraded",
         "answer": "196",
         "accepted": [

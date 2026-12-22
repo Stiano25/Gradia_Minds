@@ -56,24 +56,24 @@ export default {
   mistakes: {
     [M(1)]: {
       id: M(1),
-      did: 'multiplied the whole parts and left the fractions out',
+      did: 'multiplied the whole parts on their own, not together with the fractions',
       step: S(1),
       reveals: [N],
-      feedback: 'The answer must be bigger than either number you started with. Did yours grow? Change both to improper fractions first.',
+      feedback: 'Change every mixed number to an improper fraction first, then multiply.',
     },
     [M(2)]: {
       id: M(2),
       did: 'added the whole number to the top when converting',
       step: S(1),
       reveals: ['ROOT-mixed-numbers-to-improper-fractions'],
-      feedback: 'A mixed number counts pieces of the same size. How many halves are in 2 wholes? Whole × bottom + top gives the count.',
+      feedback: 'A mixed number counts pieces of the same size. Multiply the whole by the bottom to count its pieces. Then add the top.',
     },
     [M(3)]: {
       id: M(3),
       did: 'dropped the whole part of the second number',
       step: S(1),
       reveals: [N],
-      feedback: 'Both numbers must be changed, not just the first. How many thirds are in the second number?',
+      feedback: 'Each mixed number keeps its whole part when you change it. Check both numbers.',
     },
     [M(4)]: {
       id: M(4),

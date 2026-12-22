@@ -7,8 +7,15 @@ const N = 'FRAC-7.10';
 const M = (n) => `${N}/m${n}`;
 const S = (n) => `${N}/s${n}`;
 
+// The portion that goes into a exactly k times.
+const share = (a, k) => {
+  const r = rat(a.n, a.d * k);
+  return { w: 0, n: r.n, d: r.d };
+};
+
 // One "fraction ÷ fraction" question. a and b are proper fractions.
-function divFF(a, b, prompt, extra = {}) {
+// cancel: true when the question tells the learner to cancel before multiplying.
+function divFF(a, b, prompt, extra = {}, { cancel = false } = {}) {
   const A = rat(a.n, a.d), B = rat(b.n, b.d);
   const ans = R.mul(A, R.inv(B));
   // second route: same-size pieces (common bottom), then divide the tops
@@ -20,7 +27,7 @@ function divFF(a, b, prompt, extra = {}) {
     [S(1)]: `You kept ${pair(A)} exactly as it was.`,
     [S(2)]: `You flipped only ${pair(B)} to ${b.d}/${b.n} and changed ÷ to ×.`,
     [S(3)]: `You multiplied the tops (${a.n} × ${b.d} = ${tn}) and the bottoms (${a.d} × ${b.n} = ${bt}).`,
-    [S(4)]: `You simplified to ${pair(ans)}${ans.d > 1 && ans.n > ans.d ? `, which is ${mixedTxt(ans)} as a mixed number` : ''}.`,
+    [S(4)]: `${ans.n === tn && ans.d === bt ? `Nothing simplifies: your answer is` : `You simplified to`} ${pair(ans)}${ans.d > 1 && ans.n > ans.d ? `, which is ${mixedTxt(ans)} as a mixed number` : ''}.`,
   };
   const cands = [
     // did not flip (multiplied the two fractions)
@@ -32,6 +39,13 @@ function divFF(a, b, prompt, extra = {}) {
     // multiplied the tops but added the bottoms
     { value: rat(tn, a.d + b.d), mistake: M(4) },
   ];
+  if (cancel) {
+    const g1 = gcd(a.n, b.n), g2 = gcd(b.d, a.d);
+    const pairs = [g1 > 1 && `${a.n} and ${b.n} by ${g1}`, g2 > 1 && `${b.d} and ${a.d} by ${g2}`].filter(Boolean);
+    const t1 = a.n / g1, t2 = b.d / g2, u1 = a.d / g2, u2 = b.n / g1;
+    why[S(3)] = `You cancelled ${pairs.join(', and ')}. Then you multiplied the tops (${t1} × ${t2} = ${t1 * t2}) and the bottoms (${u1} × ${u2} = ${u1 * u2}).`;
+    why[S(4)] = `Your answer is ${pair(ans)}${ans.d > 1 && ans.n > ans.d ? `, which is ${mixedTxt(ans)} as a mixed number` : ''}.`;
+  }
   return { ...extra, prompt, answer: ans, check, why, distractors: take(ans, cands, 4) };
 }
 
@@ -45,7 +59,7 @@ export default {
       did: 'did not flip (multiplied the two fractions)',
       step: S(2),
       reveals: [N],
-      feedback: 'Your answer came out smaller than the first fraction. Pieces smaller than 1 fit in more than once, so flip the second fraction.',
+      feedback: 'The sign is ÷, so flip the second fraction before you multiply.',
     },
     [M(2)]: {
       id: M(2),
@@ -148,12 +162,19 @@ export default {
       band: 'standard',
       kind: 'plain',
       wording: 'Cancel first',
-      sample: (rng) => ({ a: proper(rng, [6, 8, 10, 12, 16, 21]), b: proper(rng, [4, 6, 8, 9, 10, 14]) }),
+      sample: (rng) => {
+        for (let i = 0; i < 200; i++) {
+          const a = proper(rng, [6, 8, 10, 12, 16, 21]);
+          const b = proper(rng, [4, 6, 8, 9, 10, 14]);
+          if (gcd(a.n, b.n) > 1 || gcd(a.d, b.d) > 1) return { a, b }; // there must be something to cancel
+        }
+        return { a: { w: 0, n: 5, d: 6 }, b: { w: 0, n: 5, d: 8 } };
+      },
       build({ a, b }) {
         return {
           wording: 'Cancel first',
           parts: [
-            divFF(a, b, `Work out ${show(a)} ÷ ${show(b)}. Cancel common factors before you multiply.`),
+            divFF(a, b, `Work out ${show(a)} ÷ ${show(b)}. Cancel common factors before you multiply.`, {}, { cancel: true }),
           ],
         };
       },
@@ -168,7 +189,7 @@ export default {
           const a = proper(rng, [3, 4, 5, 7]);
           const b = proper(rng, [3, 4, 5, 6]);
           const ans = rat(a.n * b.d, a.d * b.n);
-          if (ans.n <= ans.d) continue; // keep the ones bigger than 1 so a mixed number makes sense
+          if (ans.n <= ans.d || ans.d === 1) continue; // bigger than 1 and not whole, so a mixed number makes sense
           return { a, b };
         }
         return { a: { w: 0, n: 3, d: 4 }, b: { w: 0, n: 2, d: 5 } };
@@ -185,7 +206,14 @@ export default {
       band: 'standard',
       kind: 'word',
       wording: 'How many bags',
-      sample: (rng) => ({ a: proper(rng, [3, 4, 5, 6]), b: unit(rng.pick([8, 10, 12])) }),
+      sample: (rng) => {
+        for (let i = 0; i < 200; i++) {
+          const a = proper(rng, [3, 4, 5, 6]);
+          const b = unit(rng.pick([8, 10, 12]));
+          if (b.d % a.d === 0) return { a, b }; // bags are counted in wholes
+        }
+        return { a: { w: 0, n: 3, d: 4 }, b: { w: 0, n: 1, d: 8 } };
+      },
       build({ a, b }) {
         return {
           wording: 'How many bags',
@@ -224,12 +252,13 @@ export default {
       kind: 'word',
       wording: 'Sugar into bags',
       sample: (rng) => {
-        // The sack must hold more than one bag, or the story makes no sense.
-        for (let i = 0; i < 120; i++) {
+        // Both answers are whole bags, and the sack holds more than one bag.
+        for (let i = 0; i < 200; i++) {
           const a = proper(rng, [3, 4, 5, 6]);
           const b = unit(rng.pick([8, 10, 12]));
-          const b2 = proper(rng, [3, 4, 5, 6]);
-          if (a.n * b2.d <= b2.n * a.d) continue;
+          const b2 = share(a, rng.int(2, 5));
+          if (b.d % a.d !== 0) continue;
+          if (b2.d > 12 || (b2.n === b.n && b2.d === b.d)) continue;
           return { a, b, b2 };
         }
         return { a: { w: 0, n: 3, d: 4 }, b: { w: 0, n: 1, d: 8 }, b2: { w: 0, n: 1, d: 4 } };
@@ -255,16 +284,15 @@ export default {
       kind: 'word',
       wording: 'Cake portions',
       sample: (rng) => {
-        // The plate must hold more cake than one portion, or the story makes no sense.
-        for (let i = 0; i < 80; i++) {
+        // Both answers are whole numbers of two or more, and the two sizes differ.
+        for (let i = 0; i < 200; i++) {
           const a = proper(rng, [3, 4, 5, 7]);
-          const b = proper(rng, [3, 4, 6, 8]);
-          const b2 = proper(rng, [5, 6, 9, 10]);
-          if (a.n * b.d <= b.n * a.d) continue;
-          if (a.n * b2.d <= b2.n * a.d) continue;
+          const k = rng.int(2, 6), k2 = rng.int(2, 6);
+          const b = share(a, k), b2 = share(a, k2);
+          if (k === k2 || b.d > 18 || b2.d > 18) continue;
           return { a, b, b2 };
         }
-        return { a: { w: 0, n: 3, d: 4 }, b: { w: 0, n: 3, d: 8 }, b2: { w: 0, n: 3, d: 10 } };
+        return { a: { w: 0, n: 3, d: 4 }, b: { w: 0, n: 3, d: 8 }, b2: { w: 0, n: 1, d: 4 } };
       },
       build({ a, b, b2 }) {
         return {
@@ -287,17 +315,15 @@ export default {
       kind: 'word',
       wording: 'Rover tasks',
       sample: (rng) => {
-        // The charge must cover more than one task, or the story makes no sense.
-        for (let i = 0; i < 120; i++) {
+        // Both answers are whole numbers of two or more, and the two sizes differ.
+        for (let i = 0; i < 200; i++) {
           const a = proper(rng, [3, 4, 5, 6]);
-          const b = proper(rng, [3, 4, 5]);
-          const b2 = proper(rng, [4, 6, 8, 9]);
-          if (b2.n === b.n && b2.d === b.d) continue;
-          if (a.n * b.d <= b.n * a.d) continue;
-          if (a.n * b2.d <= b2.n * a.d) continue;
+          const k = rng.int(2, 6), k2 = rng.int(2, 6);
+          const b = share(a, k), b2 = share(a, k2);
+          if (k === k2 || b.d > 18 || b2.d > 18) continue;
           return { a, b, b2 };
         }
-        return { a: { w: 0, n: 5, d: 6 }, b: { w: 0, n: 1, d: 2 }, b2: { w: 0, n: 1, d: 4 } };
+        return { a: { w: 0, n: 5, d: 6 }, b: { w: 0, n: 5, d: 12 }, b2: { w: 0, n: 5, d: 18 } };
       },
       build({ a, b, b2 }) {
         return {
@@ -320,15 +346,15 @@ export default {
       kind: 'word',
       wording: 'Cups from a jug',
       sample: (rng) => {
-        const a = proper(rng, [3, 4, 5, 6]);
-        const b = proper(rng, [3, 4, 5]);
-        for (let i = 0; i < 120; i++) {
-          const b2 = proper(rng, [6, 8, 9, 10]);
-          if (a.n * b.d <= b.n * a.d) continue;
-          if (a.n * b2.d <= b2.n * a.d) continue;
+        // Both answers are whole numbers of two or more, and the two sizes differ.
+        for (let i = 0; i < 200; i++) {
+          const a = proper(rng, [3, 4, 5, 6]);
+          const k = rng.int(2, 6), k2 = rng.int(2, 6);
+          const b = share(a, k), b2 = share(a, k2);
+          if (k === k2 || b.d > 18 || b2.d > 18) continue;
           return { a, b, b2 };
         }
-        return { a: { w: 0, n: 5, d: 6 }, b: { w: 0, n: 2, d: 3 }, b2: { w: 0, n: 1, d: 6 } };
+        return { a: { w: 0, n: 5, d: 6 }, b: { w: 0, n: 5, d: 12 }, b2: { w: 0, n: 1, d: 6 } };
       },
       build({ a, b, b2 }) {
         return {

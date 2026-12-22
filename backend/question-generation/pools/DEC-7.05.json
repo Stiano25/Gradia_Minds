@@ -47,7 +47,7 @@
       "reveals": [
         "DEC-7.03"
       ],
-      "feedback": "The question says divide. The divisor is less than 1, so many of them fit."
+      "feedback": "The question says divide. The number you divide by is less than one, so many of them fit."
     }
   ],
   "questions": [
@@ -932,6 +932,12 @@
           "label": "(b)",
           "prompt": "Hence, find the money from selling all the cups in (a), in KSh.",
           "marks": 1,
+          "why": {
+            "DEC-7.05/s1": "You multiplied your answer to (a) by 22: 28 × 22 = 616.",
+            "DEC-7.05/s2": "You multiplied your answer to (a) by 22: 28 × 22 = 616.",
+            "DEC-7.05/s3": "You multiplied your answer to (a) by 22: 28 × 22 = 616.",
+            "DEC-7.05/s4": "You multiplied your answer to (a) by 22: 28 × 22 = 616."
+          },
           "unit": {
             "want": "KSh",
             "choices": [
@@ -1002,6 +1008,12 @@
           "label": "(c)",
           "prompt": "Cups that hold twice as much are used instead. Use your answer to (a) to find how many are filled.",
           "marks": 1,
+          "why": {
+            "DEC-7.05/s1": "Cups twice as big fill half as many: 28 ÷ 2 = 14.",
+            "DEC-7.05/s2": "Cups twice as big fill half as many: 28 ÷ 2 = 14.",
+            "DEC-7.05/s3": "Cups twice as big fill half as many: 28 ÷ 2 = 14.",
+            "DEC-7.05/s4": "Cups twice as big fill half as many: 28 ÷ 2 = 14."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1149,6 +1161,12 @@
           "label": "(b)",
           "prompt": "Hence, work out 10 × your answer to (a).",
           "marks": 1,
+          "why": {
+            "DEC-7.05/s1": "You multiplied your answer to (a) by 10: 7 × 10 = 70.",
+            "DEC-7.05/s2": "You multiplied your answer to (a) by 10: 7 × 10 = 70.",
+            "DEC-7.05/s3": "You multiplied your answer to (a) by 10: 7 × 10 = 70.",
+            "DEC-7.05/s4": "You multiplied your answer to (a) by 10: 7 × 10 = 70."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1296,6 +1314,12 @@
           "label": "(b)",
           "prompt": "Hence, find the number of steps in 100 times as long.",
           "marks": 1,
+          "why": {
+            "DEC-7.05/s1": "You multiplied your answer to (a) by 100: 5 × 100 = 500.",
+            "DEC-7.05/s2": "You multiplied your answer to (a) by 100: 5 × 100 = 500.",
+            "DEC-7.05/s3": "You multiplied your answer to (a) by 100: 5 × 100 = 500.",
+            "DEC-7.05/s4": "You multiplied your answer to (a) by 100: 5 × 100 = 500."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1453,6 +1477,12 @@
           "label": "(b)",
           "prompt": "Hence, find the total cost of the tiles, in KSh.",
           "marks": 1,
+          "why": {
+            "DEC-7.05/s1": "You multiplied your answer to (a) by 90: 34 × 90 = 3060.",
+            "DEC-7.05/s2": "You multiplied your answer to (a) by 90: 34 × 90 = 3060.",
+            "DEC-7.05/s3": "You multiplied your answer to (a) by 90: 34 × 90 = 3060.",
+            "DEC-7.05/s4": "You multiplied your answer to (a) by 90: 34 × 90 = 3060."
+          },
           "unit": {
             "want": "KSh",
             "choices": [

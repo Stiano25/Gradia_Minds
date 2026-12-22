@@ -36,6 +36,8 @@ export interface MarkTarget {
   form?: string
   round?: RoundSpec | null
   exact?: string | null
+  /** The question's wording, so a product is only reordered when no order is asked for. */
+  prompt?: string
 }
 
 /** What the unit chips say about an answer: no chips, right chip, wrong chip, or none picked. */
@@ -94,10 +96,71 @@ function key(raw: string, form?: string, list = false): string {
 }
 
 function toNumber(k: string): number | null {
+  const mixed = /^(-?)(\d+) (\d+)\/(\d+)$/.exec(k)
+  if (mixed && Number(mixed[4]) !== 0) return (mixed[1] ? -1 : 1) * (Number(mixed[2]) + Number(mixed[3]) / Number(mixed[4]))
   if (/^-?\d+(\.\d+)?$/.test(k)) return Number(k)
   const m = /^(-?\d+)\/(\d+)$/.exec(k)
   if (m && Number(m[2]) !== 0) return Number(m[1]) / Number(m[2])
   return null
+}
+
+const ORDER_ASKED = /\bin (?:this |that |the same |ascending |descending |alphabetical )?order\b|\bascending\b|\bdescending\b|\b(?:smallest|largest|biggest)(?: prime)? first\b/i
+
+/**
+ * The factors of a product ("2^2 × 3", "8a^6x^7"), sorted; null when the text is anything else
+ * (a sum, a difference, a fraction, a decimal). "x" means times unless it is one of the letters.
+ */
+function factorsOf(text: string, xIsLetter: boolean): string[] | null {
+  const s = normalise(text).replace(xIsLetter ? /[*·]/g : /[*·xX]/g, '×')
+  const out: string[] = []
+  for (const chunk of s.split('×').map((c) => c.trim())) {
+    if (!/^(?:(?:\d+|[a-z])(?:\^-?\d+)?\s*)+$/.test(chunk)) return null
+    const found = chunk.match(/(?:\d+|[a-z])(?:\^-?\d+)?/g) ?? []
+    // A number can only lead its chunk: "2 3" and "a8" are not products.
+    if (found.slice(1).some((f) => /^\d/.test(f))) return null
+    out.push(...found)
+  }
+  return out.sort()
+}
+
+const hasLetterX = (answer: string) => /x/.test(answer.replace(/\s+[x*]\s+/g, ' × '))
+/** Stored answers that are products or powers; standard form (…×10^…) keeps its own shape. */
+const isProduct = (answer: string) => /[×^⁰¹²³⁴⁵⁶⁷⁸⁹]|\s[x*]\s/.test(answer) && !/[x×*]\s*10\s*(?:\^|[⁻⁰¹²³⁴⁵⁶⁷⁸⁹])/.test(answer)
+
+/** The same factors in another order. */
+function reordered(input: string, target: MarkTarget): boolean {
+  if (!isProduct(target.answer) || ORDER_ASKED.test(target.prompt ?? '')) return false
+  const xl = hasLetterX(target.answer)
+  const want = factorsOf(target.answer, xl)
+  return !!want && want.length > 1 && factorsOf(input, xl)?.join(' ') === want.join(' ')
+}
+
+const isPrime = (n: number): boolean => {
+  for (let d = 2; d * d <= n; d++) if (n % d === 0) return false
+  return n > 1
+}
+
+/** Equal value written another way, where the answer is a product of numbers or a negative power. */
+function sameValueOtherShape(input: string, answer: string): boolean {
+  if (!isProduct(answer)) return false
+  const neg = /^([a-z])\^-(\d+)$/.exec(key(answer))
+  if (neg) {
+    const k = key(input)
+    return k === `1/${neg[1]}^${neg[2]}` || (neg[2] === '1' && k === `1/${neg[1]}`)
+  }
+  const terms = (text: string): number[][] | null => {
+    const f = factorsOf(text, false)
+    if (!f || f.some((t) => /[a-z]/.test(t))) return null
+    return f.map((t) => [Number(t.split('^')[0]), Number(t.split('^')[1] ?? 1)])
+  }
+  const value = (t: number[][]) => t.reduce((v, [base, power]) => v * base ** power, 1)
+  // Only a typed product or power: typing the question's own number back is not another form.
+  if (!/[×*xX^⁰¹²³⁴⁵⁶⁷⁸⁹]/.test(input)) return false
+  const want = terms(answer)
+  const typed = terms(input)
+  if (!want || !typed || value(typed) !== value(want)) return false
+  // A composite factor left in (3 × 231) is a mistake with its own feedback, not another form.
+  return typed.every(([base]) => isPrime(base) || want.some(([b]) => b === base))
 }
 
 export function markAnswer(
@@ -109,7 +172,7 @@ export function markAnswer(
   const list = isList(target.answer)
   const k = key(input, target.form, list)
   const accepted = [target.answer, ...(target.accepted ?? [])].map((a) => key(a, target.form, list))
-  if (accepted.includes(k)) {
+  if (accepted.includes(k) || (!list && reordered(input, target))) {
     const places = target.round?.places
     const plain = /^-?\d*\.?\d+$/.exec(input.trim().replace(/,/g, ''))
     if (typeof places === 'number' && places >= 0 && plain) {
@@ -137,6 +200,9 @@ export function markAnswer(
   const val = toNumber(k)
   const ansVal = toNumber(key(target.answer, target.form))
   if (val !== null && ansVal !== null && Math.abs(val - ansVal) < 1e-9) {
+    return { status: 'nudge', text: 'That is the right value. Write it in the form the question asks for.' }
+  }
+  if (!list && sameValueOtherShape(input, target.answer)) {
     return { status: 'nudge', text: 'That is the right value. Write it in the form the question asks for.' }
   }
   const close = closeSlip(input, target)

@@ -673,21 +673,21 @@
       "did": "raised the number to the top power and forgot the root",
       "stepId": "POW-9.09/s2",
       "prereqNodeId": "POW-9.02",
-      "feedback": "That is a huge number. The bottom of the index says to take a root first."
+      "feedback": "You have not taken the root. The bottom of the index says which root to find. Take the root first."
     },
     {
       "id": "POW-9.09/m3",
-      "did": "swapped top and bottom: square root first, then cubed",
+      "did": "mixed up the top and the bottom of the index",
       "stepId": "POW-9.09/s1",
       "prereqNodeId": null,
-      "feedback": "The bottom is the root. A 3 on the bottom means cube root, not cube."
+      "feedback": "The bottom of the index is the root. The top of the index is the power."
     },
     {
       "id": "POW-9.09/m4",
-      "did": "read the fraction index as \"two thirds of\" the number",
+      "did": "read the fraction index as a fraction of the number",
       "stepId": "POW-9.09/s1",
       "prereqNodeId": "POW-9.06",
-      "feedback": "An index is not a number to multiply by. Multiply your answer by itself: do you get the number back?"
+      "feedback": "An index is not a number to multiply by. The bottom of the index says which root to find."
     }
   ],
   "nudges": [],

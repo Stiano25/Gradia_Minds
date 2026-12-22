@@ -854,59 +854,59 @@
   "mistakes": [
     {
       "id": "POW-9.02/m1",
-      "did": "divided the number by 3",
+      "did": "divided the number by three",
       "stepId": "POW-9.02/s2",
       "prereqNodeId": "POW-9.01",
-      "feedback": "∛1728 is the number that, multiplied by itself three times, makes 1728. Is 576 × 576 × 576 close?"
+      "feedback": "A cube root is not dividing by three. Find the number that, used three times in a multiplication, makes this number."
     },
     {
       "id": "POW-9.02/m2",
-      "did": "kept each prime once and ignored the indices (2 × 3)",
+      "did": "kept each prime once and ignored the indices",
       "stepId": "POW-9.02/s2",
       "prereqNodeId": "WHL-7.13",
-      "feedback": "2⁶ has six 2s, so more than one 2 goes in each group. Divide the index by 3."
+      "feedback": "Count the copies of each prime. For a cube root, take one from every group of three."
     },
     {
       "id": "POW-9.02/m3",
-      "did": "halved the indices, as for a square root (2³ × 3)",
+      "did": "halved the indices, as for a square root",
       "stepId": "POW-9.02/s2",
       "prereqNodeId": "POW-9.01",
-      "feedback": "For a cube root the indices are divided by 3, not 2. Try 24 × 24 × 24."
+      "feedback": "For a cube root, divide each index by three, not by two."
     },
     {
       "id": "POW-9.02/m4",
-      "did": "worked out 2² and dropped the 3",
+      "did": "left out the last prime",
       "stepId": "POW-9.02/s3",
       "prereqNodeId": null,
-      "feedback": "3³ also gives a group: one 3. Multiply every prime you kept."
+      "feedback": "Every prime gives part of the root. Multiply all the primes you kept."
     },
     {
       "id": "POW-9.02/m5",
-      "did": "squared the 2 and the 3 instead of dividing the indices (2² × 3²)",
+      "did": "gave each prime the index two",
       "stepId": "POW-9.02/s2",
       "prereqNodeId": "POW-9.01",
-      "feedback": "Divide each index by 3. 3³ becomes 3¹, not 3²."
+      "feedback": "Check the indices. Count the copies of each prime. For a cube root, divide each count by three."
     },
     {
       "id": "POW-9.02/m6",
-      "did": "forgot that 1 litre is 1000 cm³, so the edge is in the wrong unit",
+      "did": "did not change the litres into cubic centimetres, so the edge is in the wrong unit",
       "stepId": "POW-9.02/s3",
       "prereqNodeId": "ROOT-measure-length-in-cm-and-m",
-      "feedback": "Change the litres into cm³ first (× 1000). Then take the cube root."
+      "feedback": "Change the litres into cubic centimetres first. Then take the cube root."
     },
     {
       "id": "POW-9.02/m7",
-      "did": "changed litres to cm³ but stopped before the cube root",
+      "did": "changed the litres into cubic centimetres but stopped before the cube root",
       "stepId": "POW-9.02/s2",
       "prereqNodeId": null,
-      "feedback": "The edge is the cube root of the volume. Take the cube root of the cm³."
+      "feedback": "The edge is the cube root of the volume. Take the cube root of the volume."
     },
     {
       "id": "POW-9.02/m8",
       "did": "multiplied the root by the extra factor itself instead of its cube root",
       "stepId": "POW-9.02/s3",
       "prereqNodeId": null,
-      "feedback": "The extra factor also needs its own cube root. For 1000 that is 10, not 1000."
+      "feedback": "The extra factor also needs its own cube root. Take that cube root first, then multiply."
     },
     {
       "id": "POW-9.02/m9",
@@ -920,14 +920,14 @@
       "did": "added the extra length to the volume instead of to the edge",
       "stepId": "POW-9.02/s3",
       "prereqNodeId": "POW-9.01",
-      "feedback": "The edge grows by 1 m. Add 1 to the edge first, then cube it."
+      "feedback": "The edge gets longer, not the volume. Add the extra length to the edge first, then cube it."
     },
     {
       "id": "POW-9.02/m11",
-      "did": "multiplied the new edge by 3 instead of cubing it",
+      "did": "multiplied the new edge by three instead of cubing it",
       "stepId": "POW-9.02/s3",
       "prereqNodeId": "POW-9.01",
-      "feedback": "Volume of a cube is edge × edge × edge, not edge × 3."
+      "feedback": "The volume of a cube is edge × edge × edge, not three times the edge."
     },
     {
       "id": "POW-9.02/m12",
@@ -5263,7 +5263,7 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 2744 in index form: 2^3 × 7^3.",
-          "POW-9.02/s2": "You stopped at the index form: the indices of 2744 are not divided by 3 yet."
+          "POW-9.02/s2": "The question asks for index form, so stop at 2^3 × 7^3."
         },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
@@ -5564,7 +5564,7 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 4096 in index form: 2^12.",
-          "POW-9.02/s2": "You stopped at the index form: the indices of 4096 are not divided by 3 yet."
+          "POW-9.02/s2": "The question asks for index form, so stop at 2^12."
         },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
@@ -5988,7 +5988,7 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 10648 in index form: 2^3 × 11^3.",
-          "POW-9.02/s2": "You stopped at the index form: the indices of 10648 are not divided by 3 yet."
+          "POW-9.02/s2": "The question asks for index form, so stop at 2^3 × 11^3."
         },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
@@ -6635,7 +6635,7 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 8000 in index form: 2^6 × 5^3.",
-          "POW-9.02/s2": "You stopped at the index form: the indices of 8000 are not divided by 3 yet."
+          "POW-9.02/s2": "The question asks for index form, so stop at 2^6 × 5^3."
         },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
@@ -7016,7 +7016,7 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 13824 in index form: 2^9 × 3^3.",
-          "POW-9.02/s2": "You stopped at the index form: the indices of 13824 are not divided by 3 yet."
+          "POW-9.02/s2": "The question asks for index form, so stop at 2^9 × 3^3."
         },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
@@ -7427,7 +7427,7 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 9261 in index form: 3^3 × 7^3.",
-          "POW-9.02/s2": "You stopped at the index form: the indices of 9261 are not divided by 3 yet."
+          "POW-9.02/s2": "The question asks for index form, so stop at 3^3 × 7^3."
         },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
@@ -7605,7 +7605,7 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 15625 in index form: 5^6.",
-          "POW-9.02/s2": "You stopped at the index form: the indices of 15625 are not divided by 3 yet."
+          "POW-9.02/s2": "The question asks for index form, so stop at 5^6."
         },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [
@@ -8258,7 +8258,7 @@
         "form": null,
         "whys": {
           "POW-9.02/s1": "You wrote 3375 in index form: 3^3 × 5^3.",
-          "POW-9.02/s2": "You stopped at the index form: the indices of 3375 are not divided by 3 yet."
+          "POW-9.02/s2": "The question asks for index form, so stop at 3^3 × 5^3."
         },
         "templateId": "POW-9.02/t-exam-litres-word",
         "numbers": [

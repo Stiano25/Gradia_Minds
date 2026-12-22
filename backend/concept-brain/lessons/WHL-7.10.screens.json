@@ -81,19 +81,19 @@
     },
     {
       "instruction": "Spot the mistake.",
-      "check": {"question":"Ama said ■ = 0 for 5 ■ 1 2, since 12 passes 4. What went wrong?","choices": [
+      "check": {"question":"5 ■ 1 2 is divisible by 8. Ama said ■ = 0, since 12 passes 4. What went wrong?","choices": [
         {"t":"passed 4 and stopped","ok":true,"why":"Yes. For 8 the last three digits are 012."},
-        {"t":"wanted an even digit only","why":"That gives 2. 5212 fails the 8 test."},
+        {"t":"looked only at the last digit","why":"The last digit is 2 for every ■."},
         {"t":"put the digit 8 itself","why":"That gives 5812, which also fails."}
       ]},
       "mistake": {"wrong":"5 0 1 2 is divisible by 8","note":"5012 passes 4, but 012 ÷ 8 leaves 4. Try 5112."}
     },
     {
       "instruction": "Spot the mistake.",
-      "check": {"question":"Ben said ■ = 8 for 5 ■ 1 2. What did he do?","choices": [
+      "check": {"question":"5 ■ 1 2 is divisible by 8. Ben said ■ = 8. What did he do?","choices": [
         {"t":"used the 8 from the question","ok":true,"why":"Yes. 5812 ÷ 8 leaves a remainder."},
         {"t":"passed 4 and stopped","why":"That gives 0, not 8."},
-        {"t":"wanted an even digit","why":"That gives 2, not 8."}
+        {"t":"looked only at the last digit","why":"The last digit is 2, whatever ■ is."}
       ]},
       "mistake": {"wrong":"5 8 1 2 is divisible by 8","note":"812 ÷ 8 leaves a remainder. The smallest digit is 1: 5112."}
     },

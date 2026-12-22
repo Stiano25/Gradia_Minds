@@ -101,7 +101,7 @@
       "instruction": "Careful. Is 1/2 ÷ 3/4 bigger or smaller than 1?",
       "check": {"choices": [
         {"t":"smaller: 2/3","ok":true,"why":"Yes. 1/2 × 4/3 = 2/3, which is less than 1."},
-        {"t":"bigger: 1 1/2","why":"1 1/2 is 3/4 ÷ 1/2. The second number was bigger."},
+        {"t":"bigger: 1 1/2","why":"1 1/2 is 3/4 ÷ 1/2, the other way round. Here 3/4 is bigger than 1/2, so the answer is below 1."},
         {"t":"same: 1","why":"3/4 fits into 1/2 only part of a time."}
       ],"say":"A big second fraction gives an answer below 1."}
     },
