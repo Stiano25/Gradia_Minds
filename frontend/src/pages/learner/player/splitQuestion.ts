@@ -81,7 +81,11 @@ export function splitQuestion(prompt: string, instruction: string): SplitQuestio
 
   // A lone verb left over ("Simplify.") goes on top.
   const verb = kept.findIndex((s) => LEADS.test(trimEnd(plain(s))))
-  if (!lead && verb >= 0) lead = trimEnd(plain(kept.splice(verb, 1)[0]))
+  if (!lead && verb >= 0) {
+    // Over a bare sum it reads as the heading; over a sentence it only repeats it.
+    if (EXPRESSION.test(trimEnd(big))) lead = trimEnd(plain(kept.splice(verb, 1)[0]))
+    else if (/^simplify/i.test(plain(kept[verb])) && /simplest/i.test(big)) kept.splice(verb, 1)
+  }
 
   // "Simplify 8 : 20" becomes a small "Simplify" over a big "8 : 20".
   const own = trimEnd(big).match(/^(Simplify|Work out|Find|Calculate)\s+(.+)$/)
