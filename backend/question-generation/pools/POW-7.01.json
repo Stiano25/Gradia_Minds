@@ -14,21 +14,21 @@
   "mistakes": [
     {
       "id": "POW-7.01/m1",
-      "did": "multiplied the number by the index (7 × 2)",
+      "did": "multiplied the number by the index",
       "step": "POW-7.01/s1",
       "reveals": [
         "POW-7.01"
       ],
-      "feedback": "The small 2 says how many 7s to multiply. 7 × 7 is a square of 7 rows of 7."
+      "feedback": "Squaring means the number times itself. Do not multiply it by the small raised figure."
     },
     {
       "id": "POW-7.01/m2",
-      "did": "added the number and the index (7 + 2)",
+      "did": "added the number and the index",
       "step": "POW-7.01/s1",
       "reveals": [
         "POW-7.01"
       ],
-      "feedback": "The small 2 is not added. It means two copies of 7 are multiplied."
+      "feedback": "Squaring is not adding. Multiply the number by itself."
     },
     {
       "id": "POW-7.01/m3",
@@ -37,16 +37,16 @@
       "reveals": [
         "POW-7.01"
       ],
-      "feedback": "7^2 is not 7 and 2 side by side. Write 7 × 7 first."
+      "feedback": "Squaring does not put two figures side by side. Multiply the number by itself first."
     },
     {
       "id": "POW-7.01/m4",
-      "did": "used the multiplication fact one row down (7 × 6)",
+      "did": "used the multiplication fact one row down",
       "step": "POW-7.01/s3",
       "reveals": [
         "ROOT-multiplication-facts"
       ],
-      "feedback": "Check 7 × 7 on the table. 7 × 6 is the one before."
+      "feedback": "Check the times table. You may have used the fact just before the one you need."
     },
     {
       "id": "POW-7.01/m5",
@@ -55,7 +55,7 @@
       "reveals": [
         "POW-7.01"
       ],
-      "feedback": "Each number is squared on its own: work out a^2 and b^2, then add the two squares."
+      "feedback": "Do not add the numbers first. Square each number on its own, then add the two squares."
     },
     {
       "id": "POW-7.01/m6",
@@ -82,7 +82,7 @@
       "reveals": [
         "POW-7.01"
       ],
-      "feedback": "Both numbers carry a small 2. Square each one before adding."
+      "feedback": "Both numbers are squared. Square each one before adding."
     },
     {
       "id": "POW-7.01/m9",
@@ -100,7 +100,7 @@
       "reveals": [
         "POW-7.01"
       ],
-      "feedback": "Both answers are areas. Subtract the two areas, not the two sides."
+      "feedback": "Square each number first. Then take the smaller square away from the bigger one."
     },
     {
       "id": "POW-7.01/m11",
@@ -118,7 +118,7 @@
       "reveals": [
         "POW-7.01"
       ],
-      "feedback": "Double the side gives four times the area, because the length and the width both double."
+      "feedback": "When the side is doubled, the area is four times as big, because the length and the width both double."
     },
     {
       "id": "POW-7.01/m13",
@@ -1493,7 +1493,7 @@
         },
         {
           "label": "(c)",
-          "prompt": "How much bigger is the exact area than your estimate?",
+          "prompt": "The estimate was 30 × 30. What is the difference between the exact area and this estimate?",
           "marks": 1,
           "why": {
             "POW-7.01/s1": "Each area is a side used twice: the 32 and the 30 each squared.",
@@ -1778,19 +1778,6 @@
                 "d": 1
               },
               "display": "2",
-              "mistakeId": "POW-7.01/m12",
-              "reveals": [
-                "POW-7.01"
-              ],
-              "failingStep": "POW-7.01/s3"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 8,
-                "d": 1
-              },
-              "display": "8",
               "mistakeId": "POW-7.01/m12",
               "reveals": [
                 "POW-7.01"

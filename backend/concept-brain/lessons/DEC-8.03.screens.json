@@ -6,6 +6,7 @@
       "tap": {"role":"repeat","done":"One digit repeats, so multiply by 10.","notes":["1 digit"],"say":"Count the digits inside the bracket.","wrong":"Tap the 7 inside the bracket."}
     },
     {
+      "steps": ["s1"],
       "instruction": "How many digits repeat in 0.(7)?",
       "check": {"choices": [
         {"t":"1","ok":true,"why":"Yes. The 7 is inside the bracket."},
@@ -14,6 +15,7 @@
       ]}
     },
     {
+      "stepsInExample": ["s3"],
       "instruction": "Change 0.(7) to a fraction. [[Press]] the buttons.",
       "big": [[{"t":"0.(7)"}]],
       "reveal": [
@@ -43,7 +45,7 @@
       ]}
     },
     {
-      "instruction": "Write 0.(63) as a fraction.",
+      "instruction": "Write 0.(63) as a fraction in its simplest form.",
       "big": [[{"t":"0.(63)"}]],
       "check": {"choices": [
         {"t":"7/11","ok":true,"why":"Yes. 99x = 63, and 63/99 = 7/11."},
@@ -89,6 +91,7 @@
       "mistake": {"wrong":"0.(45) = 9/20","note":"45/100 stops at 0.45. Multiply by 100 and subtract."}
     },
     {
+      "steps": ["s4"],
       "instruction": "Spot the mistake.",
       "check": {"question":"Ben wrote 0.(45) = 45/99. What is still to do?","choices": [
         {"t":"simplify by 9 to 5/11","ok":true,"why":"Yes. Divide top and bottom by 9."},
@@ -98,6 +101,7 @@
       "mistake": {"wrong":"0.(45) = 45/99","note":"The fraction is right but not simplified: 45/99 = 5/11."}
     },
     {
+      "steps": ["s2"],
       "instruction": "Careful. Which block needs multiplying by 100?",
       "check": {"choices": [
         {"t":"two digits: 0.(27)","ok":true,"why":"Yes. Two digits repeat, so ×100."},

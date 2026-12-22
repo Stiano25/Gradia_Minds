@@ -159,6 +159,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "6 workers become 9 workers. Do the days go up or down?",
@@ -180,6 +183,10 @@
       }
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "@tap [[Press]] the button. More workers, fewer days.",
       "reveal": [
         {
@@ -203,6 +210,10 @@
       ]
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "@tap [[Press]] the button. More boxes, more days.",
       "reveal": [
         {
@@ -276,6 +287,10 @@
       }
     },
     {
+      "steps": [
+        "s3",
+        "s4"
+      ],
       "instruction": "@tap [[Press]] the buttons. Cancel before you multiply.",
       "reveal": [
         {
@@ -340,19 +355,19 @@
     {
       "instruction": "@point [[Think]]: when is every quantity direct?",
       "check": {
-        "question": "Which job has MORE of both quantities and gets more of the answer?",
+        "question": "Which answer goes up when each of its numbers goes up?",
         "choices": [
           {
-            "t": "80 chairs: 4 workers in 5 days to 6 workers in 10 days",
+            "t": "Chairs made: workers 4 to 6, days 5 to 10",
             "ok": true,
             "why": "More workers and more days both push the chairs up. Both direct."
           },
           {
-            "t": "120 boxes: 6 workers in 4 days to 9 workers packing 360 boxes",
+            "t": "Days needed: workers 6 to 9, boxes 120 to 360",
             "why": "More workers shorten the days. That quantity is indirect."
           },
           {
-            "t": "A tank: 8 taps to 12 taps",
+            "t": "Hours to fill a tank: taps 8 to 12",
             "why": "More taps shorten the time. That quantity is indirect."
           }
         ]
@@ -361,7 +376,7 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "A learner wrote days = 4 × 9/6 × 3 = 18. What went wrong?",
+        "question": "6 workers pack 120 boxes in 4 days. How many days for 9 workers to pack 360? A learner wrote 4 × 9/6 × 3 = 18. What went wrong?",
         "choices": [
           {
             "t": "The workers factor is upside down",
@@ -436,6 +451,10 @@
       }
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "More tractors than 5 plough the same field. Which way do the days go?",
@@ -457,6 +476,10 @@
       }
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "@point [[Pick]] the factor for the hours.",
       "check": {
         "question": "Hours go from 8 to 10 every day. What does that do to the days?",
@@ -478,6 +501,9 @@
       }
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "Days = 12 × 5/6 × 8/10. What is the answer?",
@@ -757,7 +783,7 @@
       "did": "treated every changing quantity as direct, so each factor was new ÷ old",
       "stepId": "RATIO-9.01/s2",
       "prereqNodeId": "RATIO-8.09",
-      "feedback": "Not every quantity pulls the same way. More hands on the same job finish it sooner, so that factor must turn the answer down."
+      "feedback": "Not every quantity pulls the same way. Check each one: when it goes up, does the answer go up or down?"
     },
     {
       "id": "RATIO-9.01/m2",
@@ -785,7 +811,7 @@
       "did": "got the first quantity right but treated the second one as direct",
       "stepId": "RATIO-9.01/s2",
       "prereqNodeId": "RATIO-8.09",
-      "feedback": "Longer hours each day finish the job in fewer days. That quantity is indirect, so its factor is old ÷ new."
+      "feedback": "Check the second quantity on its own. If it goes up and the answer goes down, its factor is old ÷ new."
     },
     {
       "id": "RATIO-9.01/m6",

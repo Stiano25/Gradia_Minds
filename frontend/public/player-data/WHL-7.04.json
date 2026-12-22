@@ -100,6 +100,9 @@
       ]
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Decide the operation.",
       "check": {
         "question": "2,350 a day for 30 days. Which operation finds the total?",
@@ -121,6 +124,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Multiply. Press the buttons.",
       "reveal": [
         {
@@ -146,9 +152,12 @@
       ]
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "Check by rounding.",
       "check": {
-        "question": "About how big should the answer be?",
+        "question": "2,350 × 30: about how big should the answer be?",
         "choices": [
           {
             "t": "About 60,000",
@@ -202,6 +211,10 @@
       }
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "Two steps. Press the buttons.",
       "big": [
         [
@@ -246,7 +259,7 @@
     {
       "instruction": "Order the steps.",
       "check": {
-        "question": "Why multiply before you subtract here?",
+        "question": "A school needs 8 books for each of 1,250 learners. It has 3,400. Why multiply before you subtract?",
         "choices": [
           {
             "t": "You need the total before taking away",
@@ -290,6 +303,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Sometimes you subtract. Press the buttons.",
       "big": [
         [
@@ -322,6 +338,9 @@
       ]
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Ready to try alone?",
       "check": {
         "question": "The next question collects 4,500 kg a day for 18 days, then packs into 90 kg bags. What is the first step?",
@@ -512,38 +531,38 @@
   "mistakes": [
     {
       "id": "WHL-7.04/m1",
-      "did": "stopped after the total and never did the last step (here: dividing into bags)",
+      "did": "stopped early and did not do the last step",
       "stepId": "WHL-7.04/s3",
       "prereqNodeId": "ROOT-long-division",
-      "feedback": "That is only the first step. Read the last sentence again: what does the question ask you to find?"
+      "feedback": "That is only part of the work. Read the last sentence again. What does the question ask you to find?"
     },
     {
       "id": "WHL-7.04/m2",
-      "did": "left out one of the numbers (here: the 18 days) and divided one day by 90",
+      "did": "left out one of the numbers or one of the steps",
       "stepId": "WHL-7.04/s1",
       "prereqNodeId": null,
       "feedback": "Underline every number in the question. Did your calculation use all of them?"
     },
     {
       "id": "WHL-7.04/m3",
-      "did": "used the wrong operation: divided 4,500 by 18 (or added) instead of multiplying",
+      "did": "used the wrong operation",
       "stepId": "WHL-7.04/s1",
       "prereqNodeId": null,
-      "feedback": "Each day gives the same amount, and we want all the days together. Is the total bigger or smaller than one day?"
+      "feedback": "Do you need to add, take away, multiply or divide here? Should the answer get bigger or smaller?"
     },
     {
       "id": "WHL-7.04/m4",
-      "did": "divided by 9 instead of 90, losing a zero",
+      "did": "made a mistake with the zeros when dividing",
       "stepId": "WHL-7.04/s3",
       "prereqNodeId": "ROOT-long-division",
       "feedback": "Round to check: is your answer about the size you expect? Count the zeros in the number you divide by."
     },
     {
       "id": "WHL-7.04/m5",
-      "did": "multiplied by the size of one bag instead of dividing into bags",
+      "did": "multiplied instead of dividing",
       "stepId": "WHL-7.04/s1",
       "prereqNodeId": null,
-      "feedback": "Putting things into bags makes fewer bags than kilograms. Should the answer be bigger or smaller than the total?"
+      "feedback": "Sharing or making equal groups means divide. Should your answer be bigger or smaller than the amount you split?"
     }
   ],
   "nudges": [],
@@ -669,7 +688,7 @@
       },
       {
         "id": "WHL-7.04/f3-01",
-        "prompt": "A hall has 8,000 seats and every seat is used in each of 19 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 8,000 seats. Every seat is filled at each of 19 matches. How many people attend altogether? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "152000",
         "accepted": [
@@ -680,12 +699,12 @@
         ],
         "form": null,
         "unit": {
-          "want": "seats",
+          "want": "people",
           "choices": [
             "kg",
             "hours",
             "KSh",
-            "seats"
+            "people"
           ]
         },
         "whys": {
@@ -728,7 +747,7 @@
       },
       {
         "id": "WHL-7.04/f4-01",
-        "prompt": "A hall has 5,000 seats and every seat is used in each of 11 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 5,000 seats. Every seat is filled at each of 11 matches. How many people attend altogether? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "55000",
         "accepted": [
@@ -739,12 +758,12 @@
         ],
         "form": null,
         "unit": {
-          "want": "seats",
+          "want": "people",
           "choices": [
             "kg",
             "hours",
             "KSh",
-            "seats"
+            "people"
           ]
         },
         "whys": {
@@ -887,7 +906,7 @@
       },
       {
         "id": "WHL-7.04/f7-01",
-        "prompt": "A hall has 8,000 seats and every seat is used in each of 14 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 8,000 seats. Every seat is filled at each of 14 matches. How many people attend altogether? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "112000",
         "accepted": [
@@ -898,12 +917,12 @@
         ],
         "form": null,
         "unit": {
-          "want": "seats",
+          "want": "people",
           "choices": [
             "kg",
             "hours",
             "KSh",
-            "seats"
+            "people"
           ]
         },
         "whys": {
@@ -1068,7 +1087,7 @@
         "whys": {
           "WHL-7.04/s1": "You underlined 9,600 and 20 and multiplied.",
           "WHL-7.04/s2": "You multiplied first to get the total: 9,600 × 20 = 192,000.",
-          "WHL-7.04/s4": "You checked the size: 9,000 × 20 = 180,000, so 192,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 10,000 × 20 = 200,000, so 192,000 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-easy-multiply",
         "numbers": [
@@ -1373,7 +1392,7 @@
       },
       {
         "id": "WHL-7.04/f17-01",
-        "prompt": "A hall has 2,000 seats and every seat is used in each of 12 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 2,000 seats. Every seat is filled at each of 12 matches. How many people attend altogether? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "24000",
         "accepted": [
@@ -1384,12 +1403,12 @@
         ],
         "form": null,
         "unit": {
-          "want": "seats",
+          "want": "people",
           "choices": [
             "kg",
             "hours",
             "KSh",
-            "seats"
+            "people"
           ]
         },
         "whys": {
@@ -1709,7 +1728,7 @@
       },
       {
         "id": "WHL-7.04/f23-01",
-        "prompt": "A hall has 8,000 seats and every seat is used in each of 6 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 8,000 seats. Every seat is filled at each of 6 matches. How many people attend altogether? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "48000",
         "accepted": [
@@ -1720,12 +1739,12 @@
         ],
         "form": null,
         "unit": {
-          "want": "seats",
+          "want": "people",
           "choices": [
             "kg",
             "hours",
             "KSh",
-            "seats"
+            "people"
           ]
         },
         "whys": {
@@ -1827,7 +1846,7 @@
       },
       {
         "id": "WHL-7.04/f25-01",
-        "prompt": "A hall has 6,000 seats and every seat is used in each of 7 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 6,000 seats. Every seat is filled at each of 7 matches. How many people attend altogether? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "42000",
         "accepted": [
@@ -1838,12 +1857,12 @@
         ],
         "form": null,
         "unit": {
-          "want": "seats",
+          "want": "people",
           "choices": [
             "kg",
             "hours",
             "KSh",
-            "seats"
+            "people"
           ]
         },
         "whys": {
@@ -1886,7 +1905,7 @@
       },
       {
         "id": "WHL-7.04/f26-01",
-        "prompt": "A hall has 4,000 seats and every seat is used in each of 8 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 4,000 seats. Every seat is filled at each of 8 matches. How many people attend altogether? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "32000",
         "accepted": [
@@ -1897,12 +1916,12 @@
         ],
         "form": null,
         "unit": {
-          "want": "seats",
+          "want": "people",
           "choices": [
             "kg",
             "hours",
             "KSh",
-            "seats"
+            "people"
           ]
         },
         "whys": {
@@ -2008,7 +2027,7 @@
         "whys": {
           "WHL-7.04/s1": "You underlined 9,600 and 12 and multiplied.",
           "WHL-7.04/s2": "You multiplied first to get the total: 9,600 × 12 = 115,200.",
-          "WHL-7.04/s4": "You checked the size: 9,000 × 12 = 108,000, so 115,200 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 10,000 × 12 = 120,000, so 115,200 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-easy-multiply",
         "numbers": [
@@ -2095,7 +2114,7 @@
       },
       {
         "id": "WHL-7.04/f34-01",
-        "prompt": "A hall has 2,000 seats and every seat is used in each of 6 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 2,000 seats. Every seat is filled at each of 6 matches. How many people attend altogether? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "12000",
         "accepted": [
@@ -2106,12 +2125,12 @@
         ],
         "form": null,
         "unit": {
-          "want": "seats",
+          "want": "people",
           "choices": [
             "kg",
             "hours",
             "KSh",
-            "seats"
+            "people"
           ]
         },
         "whys": {
@@ -2285,7 +2304,7 @@
         "whys": {
           "WHL-7.04/s1": "You underlined 9,600 and 15 and multiplied.",
           "WHL-7.04/s2": "You multiplied first to get the total: 9,600 × 15 = 144,000.",
-          "WHL-7.04/s4": "You checked the size: 9,000 × 15 = 135,000, so 144,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 10,000 × 15 = 150,000, so 144,000 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-easy-multiply",
         "numbers": [
@@ -2444,7 +2463,7 @@
         "whys": {
           "WHL-7.04/s1": "You underlined 9,600 and 30 and multiplied.",
           "WHL-7.04/s2": "You multiplied first to get the total: 9,600 × 30 = 288,000.",
-          "WHL-7.04/s4": "You checked the size: 9,000 × 30 = 270,000, so 288,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 10,000 × 30 = 300,000, so 288,000 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-easy-multiply",
         "numbers": [
@@ -2481,7 +2500,7 @@
       },
       {
         "id": "WHL-7.04/f43-01",
-        "prompt": "A hall has 5,000 seats and every seat is used in each of 20 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 5,000 seats. Every seat is filled at each of 20 matches. How many people attend altogether? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "100000",
         "accepted": [
@@ -2492,12 +2511,12 @@
         ],
         "form": null,
         "unit": {
-          "want": "seats",
+          "want": "people",
           "choices": [
             "kg",
             "hours",
             "KSh",
-            "seats"
+            "people"
           ]
         },
         "whys": {
@@ -2590,7 +2609,7 @@
       },
       {
         "id": "WHL-7.04/f45-01",
-        "prompt": "A hall has 2,000 seats and every seat is used in each of 17 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 2,000 seats. Every seat is filled at each of 17 matches. How many people attend altogether? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "34000",
         "accepted": [
@@ -2601,12 +2620,12 @@
         ],
         "form": null,
         "unit": {
-          "want": "seats",
+          "want": "people",
           "choices": [
             "kg",
             "hours",
             "KSh",
-            "seats"
+            "people"
           ]
         },
         "whys": {
@@ -2767,7 +2786,7 @@
       },
       {
         "id": "WHL-7.04/f49-01",
-        "prompt": "A hall has 6,000 seats and every seat is used in each of 19 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 6,000 seats. Every seat is filled at each of 19 matches. How many people attend altogether? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "114000",
         "accepted": [
@@ -2778,12 +2797,12 @@
         ],
         "form": null,
         "unit": {
-          "want": "seats",
+          "want": "people",
           "choices": [
             "kg",
             "hours",
             "KSh",
-            "seats"
+            "people"
           ]
         },
         "whys": {
@@ -2826,7 +2845,7 @@
       },
       {
         "id": "WHL-7.04/f50-01",
-        "prompt": "A hall has 6,000 seats and every seat is used in each of 14 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 6,000 seats. Every seat is filled at each of 14 matches. How many people attend altogether? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "84000",
         "accepted": [
@@ -2837,12 +2856,12 @@
         ],
         "form": null,
         "unit": {
-          "want": "seats",
+          "want": "people",
           "choices": [
             "kg",
             "hours",
             "KSh",
-            "seats"
+            "people"
           ]
         },
         "whys": {
@@ -2885,7 +2904,7 @@
       },
       {
         "id": "WHL-7.04/f52-01",
-        "prompt": "A hall has 3,000 seats and every seat is used in each of 7 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 3,000 seats. Every seat is filled at each of 7 matches. How many people attend altogether? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "21000",
         "accepted": [
@@ -2896,12 +2915,12 @@
         ],
         "form": null,
         "unit": {
-          "want": "seats",
+          "want": "people",
           "choices": [
             "kg",
             "hours",
             "KSh",
-            "seats"
+            "people"
           ]
         },
         "whys": {
@@ -2944,7 +2963,7 @@
       },
       {
         "id": "WHL-7.04/f54-01",
-        "prompt": "A hall has 6,000 seats and every seat is used in each of 16 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 6,000 seats. Every seat is filled at each of 16 matches. How many people attend altogether? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "96000",
         "accepted": [
@@ -2955,12 +2974,12 @@
         ],
         "form": null,
         "unit": {
-          "want": "seats",
+          "want": "people",
           "choices": [
             "kg",
             "hours",
             "KSh",
-            "seats"
+            "people"
           ]
         },
         "whys": {
@@ -3116,7 +3135,7 @@
         "whys": {
           "WHL-7.04/s1": "You underlined 4,500 and 30 and multiplied.",
           "WHL-7.04/s2": "You multiplied first to get the total: 4,500 × 30 = 135,000.",
-          "WHL-7.04/s4": "You checked the size: 4,000 × 30 = 120,000, so 135,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 5,000 × 30 = 150,000, so 135,000 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-easy-multiply",
         "numbers": [
@@ -3153,7 +3172,7 @@
       },
       {
         "id": "WHL-7.04/f59-01",
-        "prompt": "A hall has 4,000 seats and every seat is used in each of 7 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 4,000 seats. Every seat is filled at each of 7 matches. How many people attend altogether? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "28000",
         "accepted": [
@@ -3164,12 +3183,12 @@
         ],
         "form": null,
         "unit": {
-          "want": "seats",
+          "want": "people",
           "choices": [
             "kg",
             "hours",
             "KSh",
-            "seats"
+            "people"
           ]
         },
         "whys": {
@@ -3371,7 +3390,7 @@
       },
       {
         "id": "WHL-7.04/f65-01",
-        "prompt": "A hall has 4,000 seats and every seat is used in each of 11 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 4,000 seats. Every seat is filled at each of 11 matches. How many people attend altogether? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "44000",
         "accepted": [
@@ -3382,12 +3401,12 @@
         ],
         "form": null,
         "unit": {
-          "want": "seats",
+          "want": "people",
           "choices": [
             "kg",
             "hours",
             "KSh",
-            "seats"
+            "people"
           ]
         },
         "whys": {
@@ -3530,7 +3549,7 @@
       },
       {
         "id": "WHL-7.04/f69-01",
-        "prompt": "A hall has 6,000 seats and every seat is used in each of 6 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 6,000 seats. Every seat is filled at each of 6 matches. How many people attend altogether? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "36000",
         "accepted": [
@@ -3541,12 +3560,12 @@
         ],
         "form": null,
         "unit": {
-          "want": "seats",
+          "want": "people",
           "choices": [
             "kg",
             "hours",
             "KSh",
-            "seats"
+            "people"
           ]
         },
         "whys": {
@@ -3689,7 +3708,7 @@
       },
       {
         "id": "WHL-7.04/f74-01",
-        "prompt": "A hall has 6,000 seats and every seat is used in each of 11 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 6,000 seats. Every seat is filled at each of 11 matches. How many people attend altogether? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "66000",
         "accepted": [
@@ -3700,12 +3719,12 @@
         ],
         "form": null,
         "unit": {
-          "want": "seats",
+          "want": "people",
           "choices": [
             "kg",
             "hours",
             "KSh",
-            "seats"
+            "people"
           ]
         },
         "whys": {
@@ -3882,7 +3901,7 @@
           "WHL-7.04/s1": "You multiplied 18,000 by 21, then took away 150,000.",
           "WHL-7.04/s2": "You multiplied first to get the total: 18,000 × 21 = 378,000.",
           "WHL-7.04/s3": "You did not stop at 378,000: the 150,000 for fuel and repairs came off.",
-          "WHL-7.04/s4": "You checked the size: 10,000 × 21 − 150,000 = 60,000, so 228,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked by adding back: 228,000 + 150,000 = 378,000."
         },
         "templateId": "WHL-7.04/t-std-matatu",
         "numbers": [
@@ -3944,7 +3963,7 @@
           "WHL-7.04/s1": "You multiplied 16,000 by 30, then took away 80,000.",
           "WHL-7.04/s2": "You multiplied first to get the total: 16,000 × 30 = 480,000.",
           "WHL-7.04/s3": "You did not stop at 480,000: the 80,000 for fuel and repairs came off.",
-          "WHL-7.04/s4": "You checked the size: 10,000 × 30 − 80,000 = 220,000, so 400,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked by adding back: 400,000 + 80,000 = 480,000."
         },
         "templateId": "WHL-7.04/t-std-matatu",
         "numbers": [
@@ -4006,7 +4025,7 @@
           "WHL-7.04/s1": "You multiplied 16,000 by 27, then took away 150,000.",
           "WHL-7.04/s2": "You multiplied first to get the total: 16,000 × 27 = 432,000.",
           "WHL-7.04/s3": "You did not stop at 432,000: the 150,000 for fuel and repairs came off.",
-          "WHL-7.04/s4": "You checked the size: 10,000 × 27 − 150,000 = 120,000, so 282,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked by adding back: 282,000 + 150,000 = 432,000."
         },
         "templateId": "WHL-7.04/t-std-matatu",
         "numbers": [
@@ -4068,7 +4087,7 @@
           "WHL-7.04/s1": "You multiplied 21,000 by 23, then took away 100,000.",
           "WHL-7.04/s2": "You multiplied first to get the total: 21,000 × 23 = 483,000.",
           "WHL-7.04/s3": "You did not stop at 483,000: the 100,000 for fuel and repairs came off.",
-          "WHL-7.04/s4": "You checked the size: 20,000 × 23 − 100,000 = 360,000, so 383,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked by adding back: 383,000 + 100,000 = 483,000."
         },
         "templateId": "WHL-7.04/t-std-matatu",
         "numbers": [
@@ -4489,7 +4508,7 @@
           "WHL-7.04/s1": "You multiplied 14,500 by 20, then took away 80,000.",
           "WHL-7.04/s2": "You multiplied first to get the total: 14,500 × 20 = 290,000.",
           "WHL-7.04/s3": "You did not stop at 290,000: the 80,000 for fuel and repairs came off.",
-          "WHL-7.04/s4": "You checked the size: 10,000 × 20 − 80,000 = 120,000, so 210,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked by adding back: 210,000 + 80,000 = 290,000."
         },
         "templateId": "WHL-7.04/t-std-matatu",
         "numbers": [
@@ -4994,7 +5013,7 @@
           "WHL-7.04/s1": "You multiplied 21,000 by 25, then took away 150,000.",
           "WHL-7.04/s2": "You multiplied first to get the total: 21,000 × 25 = 525,000.",
           "WHL-7.04/s3": "You did not stop at 525,000: the 150,000 for fuel and repairs came off.",
-          "WHL-7.04/s4": "You checked the size: 20,000 × 25 − 150,000 = 350,000, so 375,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked by adding back: 375,000 + 150,000 = 525,000."
         },
         "templateId": "WHL-7.04/t-std-matatu",
         "numbers": [
@@ -5056,7 +5075,7 @@
           "WHL-7.04/s1": "You multiplied 16,000 by 28, then took away 100,000.",
           "WHL-7.04/s2": "You multiplied first to get the total: 16,000 × 28 = 448,000.",
           "WHL-7.04/s3": "You did not stop at 448,000: the 100,000 for fuel and repairs came off.",
-          "WHL-7.04/s4": "You checked the size: 10,000 × 28 − 100,000 = 180,000, so 348,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked by adding back: 348,000 + 100,000 = 448,000."
         },
         "templateId": "WHL-7.04/t-std-matatu",
         "numbers": [
@@ -5353,7 +5372,7 @@
           "WHL-7.04/s1": "You multiplied 16,000 by 24, then took away 150,000.",
           "WHL-7.04/s2": "You multiplied first to get the total: 16,000 × 24 = 384,000.",
           "WHL-7.04/s3": "You did not stop at 384,000: the 150,000 for fuel and repairs came off.",
-          "WHL-7.04/s4": "You checked the size: 10,000 × 24 − 150,000 = 90,000, so 234,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked by adding back: 234,000 + 150,000 = 384,000."
         },
         "templateId": "WHL-7.04/t-std-matatu",
         "numbers": [
@@ -5467,7 +5486,7 @@
           "WHL-7.04/s1": "You multiplied 14,500 by 22, then took away 60,000.",
           "WHL-7.04/s2": "You multiplied first to get the total: 14,500 × 22 = 319,000.",
           "WHL-7.04/s3": "You did not stop at 319,000: the 60,000 for fuel and repairs came off.",
-          "WHL-7.04/s4": "You checked the size: 10,000 × 22 − 60,000 = 160,000, so 259,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked by adding back: 259,000 + 60,000 = 319,000."
         },
         "templateId": "WHL-7.04/t-std-matatu",
         "numbers": [
@@ -5765,7 +5784,7 @@
           "WHL-7.04/s1": "You multiplied 14,500 by 28, then took away 60,000.",
           "WHL-7.04/s2": "You multiplied first to get the total: 14,500 × 28 = 406,000.",
           "WHL-7.04/s3": "You did not stop at 406,000: the 60,000 for fuel and repairs came off.",
-          "WHL-7.04/s4": "You checked the size: 10,000 × 28 − 60,000 = 220,000, so 346,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked by adding back: 346,000 + 60,000 = 406,000."
         },
         "templateId": "WHL-7.04/t-std-matatu",
         "numbers": [
@@ -6065,7 +6084,7 @@
           "WHL-7.04/s1": "You multiplied 16,000 by 22, then took away 120,000.",
           "WHL-7.04/s2": "You multiplied first to get the total: 16,000 × 22 = 352,000.",
           "WHL-7.04/s3": "You did not stop at 352,000: the 120,000 for fuel and repairs came off.",
-          "WHL-7.04/s4": "You checked the size: 10,000 × 22 − 120,000 = 100,000, so 232,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked by adding back: 232,000 + 120,000 = 352,000."
         },
         "templateId": "WHL-7.04/t-std-matatu",
         "numbers": [
@@ -6309,7 +6328,7 @@
           "WHL-7.04/s1": "You multiplied 12,500 by 21, then took away 100,000.",
           "WHL-7.04/s2": "You multiplied first to get the total: 12,500 × 21 = 262,500.",
           "WHL-7.04/s3": "You did not stop at 262,500: the 100,000 for fuel and repairs came off.",
-          "WHL-7.04/s4": "You checked the size: 10,000 × 21 − 100,000 = 110,000, so 162,500 is about the size you expect."
+          "WHL-7.04/s4": "You checked by adding back: 162,500 + 100,000 = 262,500."
         },
         "templateId": "WHL-7.04/t-std-matatu",
         "numbers": [
@@ -6671,7 +6690,7 @@
           "WHL-7.04/s1": "You multiplied 18,000 by 22, then took away 60,000.",
           "WHL-7.04/s2": "You multiplied first to get the total: 18,000 × 22 = 396,000.",
           "WHL-7.04/s3": "You did not stop at 396,000: the 60,000 for fuel and repairs came off.",
-          "WHL-7.04/s4": "You checked the size: 10,000 × 22 − 60,000 = 160,000, so 336,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked by adding back: 336,000 + 60,000 = 396,000."
         },
         "templateId": "WHL-7.04/t-std-matatu",
         "numbers": [
@@ -7570,7 +7589,7 @@
         "whys": {
           "WHL-7.04/s1": "You underlined 1,800 and 26 and multiplied.",
           "WHL-7.04/s2": "You multiplied first to get the total: 1,800 × 26 = 46,800.",
-          "WHL-7.04/s4": "You checked the size: 1,000 × 26 = 26,000, so 46,800 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 2,000 × 26 = 52,000, so 46,800 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-exam-bus",
         "numbers": [
@@ -7641,7 +7660,7 @@
           "WHL-7.04/s1": "You multiplied 46,800 passengers by KSh 50: KSh 2,340,000.",
           "WHL-7.04/s2": "You multiplied first to get the total: 46,800 × 50 = 2,340,000.",
           "WHL-7.04/s3": "You did not stop at one day's money: you multiplied by all 26 days.",
-          "WHL-7.04/s4": "You checked the size: 40,000 × 50 = 2,000,000, so 2,340,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 50,000 × 50 = 2,500,000, so 2,340,000 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-exam-bus",
         "numbers": [
@@ -7784,7 +7803,7 @@
           "WHL-7.04/s1": "You took 300 from 1,800 and multiplied by 12: 18,000.",
           "WHL-7.04/s2": "You multiplied first to get the total: 1,800 × 12 = 21,600.",
           "WHL-7.04/s3": "You did not stop at 21,600 kWh: you took away the village's 300 each day.",
-          "WHL-7.04/s4": "You checked the size: 1,000 × 12 = 12,000, so 18,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 2,000 × 12 = 24,000, so 18,000 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-exam-solar",
         "numbers": [
@@ -8483,7 +8502,7 @@
         "whys": {
           "WHL-7.04/s1": "You underlined 1,800 and 26 and multiplied.",
           "WHL-7.04/s2": "You multiplied first to get the total: 1,800 × 26 = 46,800.",
-          "WHL-7.04/s4": "You checked the size: 1,000 × 26 = 26,000, so 46,800 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 2,000 × 26 = 52,000, so 46,800 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-exam-bus",
         "numbers": [
@@ -8554,7 +8573,7 @@
           "WHL-7.04/s1": "You multiplied 46,800 passengers by KSh 60: KSh 2,808,000.",
           "WHL-7.04/s2": "You multiplied first to get the total: 46,800 × 60 = 2,808,000.",
           "WHL-7.04/s3": "You did not stop at one day's money: you multiplied by all 26 days.",
-          "WHL-7.04/s4": "You checked the size: 40,000 × 60 = 2,400,000, so 2,808,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 50,000 × 60 = 3,000,000, so 2,808,000 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-exam-bus",
         "numbers": [
@@ -8756,7 +8775,7 @@
           "WHL-7.04/s1": "You took 6,000 away from 20,000: 14,000.",
           "WHL-7.04/s2": "You multiplied first to get the total: 800 × 25 = 20,000.",
           "WHL-7.04/s3": "You did not stop at 20,000: you took away the 6,000 that died.",
-          "WHL-7.04/s4": "You checked the size: 20,000 − 6,000 = 14,000, the same as the answer."
+          "WHL-7.04/s4": "You checked by adding back: 14,000 + 6,000 = 20,000."
         },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
@@ -8897,7 +8916,7 @@
         "whys": {
           "WHL-7.04/s1": "You underlined 1,500 and 17 and multiplied.",
           "WHL-7.04/s2": "You multiplied first to get the total: 1,500 × 17 = 25,500.",
-          "WHL-7.04/s4": "You checked the size: 1,000 × 17 = 17,000, so 25,500 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 2,000 × 17 = 34,000, so 25,500 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
@@ -8958,7 +8977,7 @@
           "WHL-7.04/s1": "You took 6,120 away from 25,500: 19,380.",
           "WHL-7.04/s2": "You multiplied first to get the total: 1,500 × 17 = 25,500.",
           "WHL-7.04/s3": "You did not stop at 25,500: you took away the 6,120 that died.",
-          "WHL-7.04/s4": "You checked the size: 20,000 − 6,120 = 13,880, so 19,380 is about the size you expect."
+          "WHL-7.04/s4": "You checked by adding back: 19,380 + 6,120 = 25,500."
         },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
@@ -9244,7 +9263,7 @@
           "WHL-7.04/s1": "You multiplied 48,400 passengers by KSh 60: KSh 2,904,000.",
           "WHL-7.04/s2": "You multiplied first to get the total: 48,400 × 60 = 2,904,000.",
           "WHL-7.04/s3": "You did not stop at one day's money: you multiplied by all 22 days.",
-          "WHL-7.04/s4": "You checked the size: 40,000 × 60 = 2,400,000, so 2,904,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 50,000 × 60 = 3,000,000, so 2,904,000 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-exam-bus",
         "numbers": [
@@ -9379,7 +9398,7 @@
           "WHL-7.04/s1": "You took 200 from 3,000 and multiplied by 11: 30,800.",
           "WHL-7.04/s2": "You multiplied first to get the total: 3,000 × 11 = 33,000.",
           "WHL-7.04/s3": "You did not stop at 33,000 kWh: you took away the village's 200 each day.",
-          "WHL-7.04/s4": "You checked the size: 2,000 × 11 = 22,000, so 30,800 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 3,000 × 11 = 33,000, so 30,800 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-exam-solar",
         "numbers": [
@@ -9515,7 +9534,7 @@
         "whys": {
           "WHL-7.04/s1": "You underlined 1,500 and 13 and multiplied.",
           "WHL-7.04/s2": "You multiplied first to get the total: 1,500 × 13 = 19,500.",
-          "WHL-7.04/s4": "You checked the size: 1,000 × 13 = 13,000, so 19,500 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 2,000 × 13 = 26,000, so 19,500 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
@@ -9576,7 +9595,7 @@
           "WHL-7.04/s1": "You took 8,650 away from 19,500: 10,850.",
           "WHL-7.04/s2": "You multiplied first to get the total: 1,500 × 13 = 19,500.",
           "WHL-7.04/s3": "You did not stop at 19,500: you took away the 8,650 that died.",
-          "WHL-7.04/s4": "You checked the size: 10,000 − 8,650 = 1,350, so 10,850 is about the size you expect."
+          "WHL-7.04/s4": "You checked by adding back: 10,850 + 8,650 = 19,500."
         },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
@@ -9720,7 +9739,7 @@
           "WHL-7.04/s1": "You took 400 from 3,000 and multiplied by 24: 62,400.",
           "WHL-7.04/s2": "You multiplied first to get the total: 3,000 × 24 = 72,000.",
           "WHL-7.04/s3": "You did not stop at 72,000 kWh: you took away the village's 400 each day.",
-          "WHL-7.04/s4": "You checked the size: 2,000 × 24 = 48,000, so 62,400 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 3,000 × 24 = 72,000, so 62,400 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-exam-solar",
         "numbers": [
@@ -9856,7 +9875,7 @@
         "whys": {
           "WHL-7.04/s1": "You underlined 1,500 and 22 and multiplied.",
           "WHL-7.04/s2": "You multiplied first to get the total: 1,500 × 22 = 33,000.",
-          "WHL-7.04/s4": "You checked the size: 1,000 × 22 = 22,000, so 33,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 2,000 × 22 = 44,000, so 33,000 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
@@ -9917,7 +9936,7 @@
           "WHL-7.04/s1": "You took 2,880 away from 33,000: 30,120.",
           "WHL-7.04/s2": "You multiplied first to get the total: 1,500 × 22 = 33,000.",
           "WHL-7.04/s3": "You did not stop at 33,000: you took away the 2,880 that died.",
-          "WHL-7.04/s4": "You checked the size: 30,000 − 2,880 = 27,120, so 30,120 is about the size you expect."
+          "WHL-7.04/s4": "You checked by adding back: 30,120 + 2,880 = 33,000."
         },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
@@ -10258,7 +10277,7 @@
           "WHL-7.04/s1": "You took 4,500 away from 30,000: 25,500.",
           "WHL-7.04/s2": "You multiplied first to get the total: 1,250 × 24 = 30,000.",
           "WHL-7.04/s3": "You did not stop at 30,000: you took away the 4,500 that died.",
-          "WHL-7.04/s4": "You checked the size: 30,000 − 4,500 = 25,500, the same as the answer."
+          "WHL-7.04/s4": "You checked by adding back: 25,500 + 4,500 = 30,000."
         },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
@@ -10738,7 +10757,7 @@
         "whys": {
           "WHL-7.04/s1": "You underlined 150 and 14 and multiplied.",
           "WHL-7.04/s2": "You multiplied first to get the total: 150 × 14 = 2,100.",
-          "WHL-7.04/s4": "You checked the size: 100 × 14 = 1,400, so 2,100 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 200 × 14 = 2,800, so 2,100 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-exam-port",
         "numbers": [
@@ -10863,7 +10882,7 @@
           "WHL-7.04/s1": "You took 300 from 3,000 and multiplied by 22: 59,400.",
           "WHL-7.04/s2": "You multiplied first to get the total: 3,000 × 22 = 66,000.",
           "WHL-7.04/s3": "You did not stop at 66,000 kWh: you took away the village's 300 each day.",
-          "WHL-7.04/s4": "You checked the size: 2,000 × 22 = 44,000, so 59,400 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 3,000 × 22 = 66,000, so 59,400 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-exam-solar",
         "numbers": [
@@ -10999,7 +11018,7 @@
         "whys": {
           "WHL-7.04/s1": "You underlined 1,500 and 20 and multiplied.",
           "WHL-7.04/s2": "You multiplied first to get the total: 1,500 × 20 = 30,000.",
-          "WHL-7.04/s4": "You checked the size: 1,000 × 20 = 20,000, so 30,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 2,000 × 20 = 40,000, so 30,000 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
@@ -11060,7 +11079,7 @@
           "WHL-7.04/s1": "You took 11,280 away from 30,000: 18,720.",
           "WHL-7.04/s2": "You multiplied first to get the total: 1,500 × 20 = 30,000.",
           "WHL-7.04/s3": "You did not stop at 30,000: you took away the 11,280 that died.",
-          "WHL-7.04/s4": "You checked the size: 30,000 − 11,280 = 18,720, the same as the answer."
+          "WHL-7.04/s4": "You checked by adding back: 18,720 + 11,280 = 30,000."
         },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
@@ -11204,7 +11223,7 @@
           "WHL-7.04/s1": "You took 200 from 3,000 and multiplied by 21: 58,800.",
           "WHL-7.04/s2": "You multiplied first to get the total: 3,000 × 21 = 63,000.",
           "WHL-7.04/s3": "You did not stop at 63,000 kWh: you took away the village's 200 each day.",
-          "WHL-7.04/s4": "You checked the size: 2,000 × 21 = 42,000, so 58,800 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 3,000 × 21 = 63,000, so 58,800 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-exam-solar",
         "numbers": [
@@ -11340,7 +11359,7 @@
         "whys": {
           "WHL-7.04/s1": "You underlined 1,500 and 34 and multiplied.",
           "WHL-7.04/s2": "You multiplied first to get the total: 1,500 × 34 = 51,000.",
-          "WHL-7.04/s4": "You checked the size: 1,000 × 34 = 34,000, so 51,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 2,000 × 34 = 68,000, so 51,000 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
@@ -11401,7 +11420,7 @@
           "WHL-7.04/s1": "You took 17,050 away from 51,000: 33,950.",
           "WHL-7.04/s2": "You multiplied first to get the total: 1,500 × 34 = 51,000.",
           "WHL-7.04/s3": "You did not stop at 51,000: you took away the 17,050 that died.",
-          "WHL-7.04/s4": "You checked the size: 50,000 − 17,050 = 32,950, so 33,950 is about the size you expect."
+          "WHL-7.04/s4": "You checked by adding back: 33,950 + 17,050 = 51,000."
         },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [

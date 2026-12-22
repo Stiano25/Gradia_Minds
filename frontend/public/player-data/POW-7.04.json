@@ -114,6 +114,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "[[Build]] 81 as two 9s. Tap the 9 tile.",
       "big": [
         [
@@ -147,6 +150,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "9 × 9 = 81. So what is √81?",
       "big": [
         [
@@ -178,6 +184,10 @@
       }
     },
     {
+      "steps": [
+        "s1",
+        "s4"
+      ],
       "instruction": "Ask, root, then check. [[Press]] the buttons.",
       "big": [
         [
@@ -279,6 +289,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Find √144.",
       "big": [
         [
@@ -310,6 +323,10 @@
       }
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "What is √144 from these prime factors?",
       "big": [
         [
@@ -337,6 +354,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Find √64.",
       "big": [
         [
@@ -424,7 +444,7 @@
           },
           {
             "t": "3",
-            "why": "That is one from each pair? 2, 3 and 5: 30."
+            "why": "900 has pairs of 2s, 3s and 5s. Take one from each: 2 × 3 × 5 = 30."
           }
         ]
       }
@@ -465,8 +485,8 @@
             "why": "One 3 was taken from each pair; there are two pairs."
           },
           {
-            "t": "square 3",
-            "why": "3² = 9 too, but he should multiply the two 3s."
+            "t": "add both 3s: 6",
+            "why": "6² = 36, not 81. Multiply: 3 × 3 = 9."
           }
         ]
       },
@@ -656,7 +676,7 @@
       "did": "squared the number instead of taking its root",
       "stepId": "POW-7.04/s1",
       "prereqNodeId": "POW-7.01",
-      "feedback": "√ goes the other way from squaring. The root of a number above 1 is smaller than the number."
+      "feedback": "A square root goes the other way from squaring. The root of a big number is smaller than the number."
     },
     {
       "id": "POW-7.04/m3",

@@ -20,7 +20,7 @@
       "reveals": [
         "DEC-8.06"
       ],
-      "feedback": "A small number below 1 needs a negative power. Check by multiplying back: 5.2 x 10^4 is 52000, which is far too big."
+      "feedback": "Check the sign of the power. Numbers below one need a negative power. Big numbers need a positive power."
     },
     {
       "id": "DEC-8.06/m2",
@@ -42,21 +42,21 @@
     },
     {
       "id": "DEC-8.06/m4",
-      "did": "stopped the point too early, so the first number is 10 or more",
+      "did": "put the point too far to the right",
       "step": "DEC-8.06/s1",
       "reveals": [
         "DEC-8.06"
       ],
-      "feedback": "The first number must be from 1 up to 10. If it is 52 or 72, move the point one more place and add one to the power."
+      "feedback": "Check where the point goes. In standard form the first number is at least 1 and less than 10. For millions, move 6 places."
     },
     {
       "id": "DEC-8.06/m5",
-      "did": "stopped the point before the first digit that is not zero",
+      "did": "put the point too far to the left",
       "step": "DEC-8.06/s1",
       "reveals": [
         "DEC-8.05"
       ],
-      "feedback": "The first number must be 1 or more. 0.52 is below 1, so the point goes right after the 5."
+      "feedback": "Check where the point goes. In standard form the first number cannot be less than 1. For millions, move 6 places."
     }
   ],
   "questions": [
@@ -1129,13 +1129,18 @@
           "label": null,
           "prompt": "(b) Write the amount in millions of shillings.",
           "marks": 1,
+          "why": {
+            "DEC-8.06/s1": "You need millions, not standard form. A million is 1 followed by 6 zeros.",
+            "DEC-8.06/s2": "A million is 10^6, so the point moves 6 places to the left.",
+            "DEC-8.06/s3": "You divided by a million, so the number of millions is smaller than the amount.",
+            "DEC-8.06/s4": "You moved the point 6 places to the left: 604 million."
+          },
           "unit": {
-            "want": "KSh",
+            "want": "millions of shillings",
             "choices": [
-              "litres",
-              "hours",
-              "kg",
-              "KSh"
+              "shillings",
+              "millions of shillings",
+              "thousands of shillings"
             ]
           },
           "answer": {
@@ -1179,19 +1184,6 @@
                 "DEC-8.05"
               ],
               "failingStep": "DEC-8.06/s1"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 60400,
-                "d": 1
-              },
-              "display": "60400",
-              "mistakeId": "DEC-8.06/m2",
-              "reveals": [
-                "DEC-R.01"
-              ],
-              "failingStep": "DEC-8.06/s2"
             }
           ]
         }
@@ -1269,7 +1261,7 @@
         },
         {
           "label": null,
-          "prompt": "(b) Hence, work out the width of 1000 of these switches. Give your answer in standard form.",
+          "prompt": "(b) Hence, work out the width of 1000 of these switches placed side by side. Give your answer in standard form.",
           "marks": 1,
           "answer": {
             "value": {

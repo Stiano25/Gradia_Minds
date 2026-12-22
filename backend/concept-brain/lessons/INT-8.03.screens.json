@@ -49,6 +49,7 @@
    }
   },
   {
+   "steps": ["s2"],
    "instruction": "Quick check.",
    "check": {
     "question": "The move is (−5). Which way do you go?",
@@ -94,6 +95,7 @@
    }
   },
   {
+   "steps": ["s3", "s4"],
    "instruction": "Press the buttons to jump along the line.",
    "reveal": [
     {
@@ -152,6 +154,7 @@
    ]
   },
   {
+   "steps": ["s3"],
    "instruction": "Count jumps, not dots.",
    "check": {
     "question": "We started on 2 and ended on −3. How many jumps were there?",
@@ -193,7 +196,7 @@
     ]
    }
   },
-  {"instruction":"[[Make]] 2 plus and 5 minus counters. Then Done.","counters":{"mode":"check","groups":3,"size":1,"sign":"neg","done":"2 + (−5) = −3."}},
+  {"instruction":"[[Make]] the answer to 2 + (−5) with counters. Then Done.","counters":{"mode":"check","groups":3,"size":1,"sign":"neg","done":"2 + (−5) = −3."}},
   {
    "instruction": "Here is the rule. Press the buttons.",
    "rule": {"text":"Start on the first number.\nPlus a positive: move right.\nAdd a negative: move left.","say":"Adding a negative moves you left."},
@@ -273,6 +276,7 @@
    }
   },
   {
+   "steps": ["s1"],
    "instruction": "Work out (−5) + 3. Press the buttons.",
    "reveal": [
     {

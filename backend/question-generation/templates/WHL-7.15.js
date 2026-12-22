@@ -65,7 +65,10 @@ function lcmWrong(nums, L) {
 }
 // Number-filled why line for step s4 (multiply the kept powers to get the LCM), written from the question's own numbers.
 const listWords = (xs) => (xs.length <= 2 ? xs.join(' and ') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
-const lcmWhy = (nums, L) => ({ [S(4)]: `The LCM of ${listWords(nums)} is ${L}.` });
+const lcmWhy = (nums, L) => ({
+  [S(1)]: `${listWords(nums.map((x) => `${x} = ${showIndex(factorise(x))}`))}.`,
+  [S(4)]: `Highest powers: ${showIndex(lcmFactors(nums))} = ${L}, so the LCM of ${listWords(nums)} is ${L}.`,
+});
 const lcmPart = (nums, prompt, extra = {}, order = [1, 2, 3, 5]) => {
   const L = valueOf(lcmFactors(nums));
   const w = lcmWrong(nums, L);
@@ -114,7 +117,7 @@ export default {
   mistakes: {
     [M(1)]: { id: M(1), did: 'multiplied the numbers', step: S(3), reveals: ['WHL-7.15'], feedback: 'Shared primes are counted once. Is there a smaller number both divide into?' },
     [M(2)]: { id: M(2), did: 'took the lowest powers or only the common primes (the GCD)', step: S(3), reveals: ['WHL-7.15'], feedback: 'An LCM must be a multiple of both numbers. Is your answer a multiple of the bigger one?' },
-    [M(3)]: { id: M(3), did: 'lost a prime', step: S(2), reveals: ['WHL-7.13'], feedback: 'An LCM is never smaller than the bigger number. Check that every prime is still there.' },
+    [M(3)]: { id: M(3), did: 'lost a prime', step: S(2), reveals: ['WHL-7.13'], feedback: 'A prime is missing. Check that every prime is still there, with its power.' },
     [M(4)]: { id: M(4), did: 'stopped factorising early', step: S(1), reveals: ['WHL-7.13', 'WHL-7.07'], feedback: 'Some of your factors can still be split. Keep going until every factor is prime.' },
     [M(5)]: { id: M(5), did: 'slipped in the final multiplication', step: S(4), reveals: ['WHL-7.15'], feedback: 'Recheck the multiplication of the kept powers.' },
   },

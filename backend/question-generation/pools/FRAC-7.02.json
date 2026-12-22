@@ -20,7 +20,7 @@
       "reveals": [
         "FRAC-7.02"
       ],
-      "feedback": "Pieces of different sizes cannot just be counted together. Is your answer even bigger than the first fraction?"
+      "feedback": "Pieces of different sizes cannot just be counted together. Do not add the bottoms. Make the bottoms the same first."
     },
     {
       "id": "FRAC-7.02/m2",
@@ -33,12 +33,12 @@
     },
     {
       "id": "FRAC-7.02/m3",
-      "did": "rescaled one fraction but left the other with its old top",
+      "did": "rescaled one fraction but left another with its old top",
       "step": "FRAC-7.02/s2",
       "reveals": [
         "FRAC-7.01"
       ],
-      "feedback": "Both fractions need the same bottom. Rewrite the other one too."
+      "feedback": "Every fraction needs the same bottom. Change the other tops too."
     },
     {
       "id": "FRAC-7.02/m4",

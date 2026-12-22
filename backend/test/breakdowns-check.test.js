@@ -1,0 +1,81 @@
+// The "Show me" checker must reject a broken breakdown. Uses the real written files.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { checkBreakdown, servedQuestions, shownText, PLAYER, OUT } from '../question-generation/breakdowns-check.js';
+import fractions from '../question-generation/templates/FRAC-8.03.js';
+import fractionsRecipe from '../question-generation/breakdowns/FRAC-8.03.js';
+import { stripTypingInstructions } from '../question-generation/export-player.js';
+
+const read = (dir, node) => JSON.parse(fs.readFileSync(path.join(dir, `${node}.json`), 'utf8'));
+
+// The first breakdown of a lesson that has what the corruption needs.
+function sample(node, has) {
+  const file = read(OUT, node);
+  for (const { band, question } of servedQuestions(read(PLAYER, node))) {
+    const bd = file.q[`${band}|${question.id}`];
+    if (bd && has(bd)) return { bd, facts: { text: shownText(stripTypingInstructions(question.prompt)), answer: question.answer, earlier: question.earlier } };
+  }
+  throw new Error(`${node}: no sample`);
+}
+
+const works = (bd) => bd.s.filter((s) => s.t === 'work');
+const numericCheck = (bd) => bd.s.find((s) => s.t === 'check' && s.is !== undefined);
+const barDraw = (bd) => bd.s.map((s) => s.draw).find((d) => d?.bars);
+const landing = (bd) => bd.s.map((s) => s.draw).find((d) => d?.line?.land);
+const sumLine = (bd) => works(bd).find((s) => s.draw.cap?.includes('=') || s.draw.lines?.some((l) => l.includes('=')));
+const bump = (s) => s.replace(/(\d+)(?=\D*$)/, (n) => String(Number(n) + 1));
+
+const CORRUPTIONS = {
+  'a number in a worked line': [() => true, (bd) => {
+    const { draw } = sumLine(bd);
+    if (draw.cap) draw.cap = bump(draw.cap);
+    else { const i = draw.lines.findIndex((l) => l.includes('=')); draw.lines[i] = bump(draw.lines[i]); }
+  }],
+  'a number in a spoken line': [(bd) => bd.s.some((s) => s.t === 'work' && /\d/.test(s.after)), (bd) => {
+    const s = works(bd).find((x) => /\d/.test(x.after));
+    s.after = s.after.replace(/\d+/, '987');
+  }],
+  'the wrong option index': [numericCheck, (bd) => { const c = numericCheck(bd); c.r = (c.r + 1) % c.o.length; }],
+  'a missing tap key': [() => true, (bd) => { const i = bd.text.findIndex((x) => typeof x !== 'string' && x.k === bd.s.find((s) => s.t === 'tap').k); bd.text[i] = bd.text[i].t; }],
+  'the wrong final answer': [() => true, (bd) => { bd.ans = `${bd.ans}1`; }],
+  'a generic tap line': [() => true, (bd) => { bd.s.find((s) => s.t === 'tap').after = 'That is what you must find.'; }],
+  'a wrong number in the short question': [(bd) => bd.short, (bd) => { bd.short.push(' 987'); }],
+  'a long question with no short one': [(bd) => bd.short, (bd) => { delete bd.short; }],
+  'a changed question': [() => true, (bd) => { bd.text.push(' Really?'); }],
+};
+const ONLY = {
+  'RATIO-8.05': { 'a wrong bar count': [barDraw, (bd) => { barDraw(bd).bars[0].n += 1; }] },
+  'INT-8.03': { 'a wrong landing number': [landing, (bd) => { landing(bd).line.jumps += 1; }] },
+  'FRAC-8.03': {},
+};
+
+for (const [node, extra] of Object.entries(ONLY)) {
+  for (const [name, [has, corrupt]] of Object.entries({ ...CORRUPTIONS, ...extra })) {
+    test(`${node}: the checker rejects ${name}`, () => {
+      const { bd, facts } = sample(node, has);
+      assert.deepEqual(checkBreakdown(bd, facts), [], 'the untouched breakdown passes');
+      const broken = structuredClone(bd);
+      corrupt(broken);
+      assert.notDeepEqual(checkBreakdown(broken, facts), []);
+    });
+  }
+}
+
+test('a part plot is left out of the full plots, and wrong copies are rejected', () => {
+  const template = fractions.templates.find((t) => t.id.endsWith('t-exam-farmer'));
+  const params = { total: { w: 9, n: 1, d: 2 }, u1: { w: 3, n: 3, d: 4 }, u2: { w: 1, n: 3, d: 4 }, plot: { w: 1, n: 1, d: 4 } };
+  const { stem, parts } = template.build(params);
+  const text = shownText(`${stem} (b) ${parts[1].prompt.replace(/^\(b\) /, '')}`);
+  const build = () => fractionsRecipe.build({ template, params, part: { answer: '3', distractors: [] }, index: 1, text });
+  const facts = { text, answer: '3' };
+  assert.deepEqual(checkBreakdown(build(), facts), []);
+  const wrong = [
+    (bd) => { bd.s.at(-1).draw.bars[0].n = 4; },
+    (bd) => { bd.s.at(-1).draw.bars[1].l = '2/5'; },
+    (bd) => { bd.s.at(-2).r = bd.s.at(-2).o.indexOf('4'); },
+    (bd) => { bd.ans = '4'; },
+  ];
+  for (const change of wrong) { const bd = build(); change(bd); assert.notDeepEqual(checkBreakdown(bd, facts), []); }
+});

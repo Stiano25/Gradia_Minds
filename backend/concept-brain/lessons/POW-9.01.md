@@ -14,7 +14,7 @@ Family: Powers and roots (POW) · Level 9.01 · Hard prerequisites: POW-7.01 (sq
 1. 4³ = 4 × 4 × 4
 2. 4 × 4 = 16
 3. 16 × 4 = **64**
-4. Check: 4² = 16 and 5² = 25 are squares. A cube of 4 must be bigger than 4², so bigger than 16. 64 is. ✓
+4. Check: one layer is 4² = 16. A cube must be bigger. 64 is. ✓
 5. ~~4³ = 4 × 3 = 12~~ (margin note: "4³ is a box 4 by 4 by 4. One layer alone is 16 blocks, so 12 is too small.")
 
 **Example B (a decimal): Work out 1.5³.**

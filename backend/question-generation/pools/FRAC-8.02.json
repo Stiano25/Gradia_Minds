@@ -15,34 +15,34 @@
   "mistakes": [
     {
       "id": "FRAC-8.02/m1",
-      "did": "did the + before the ×: worked left to right, (2/3 + 1/2) × 3/4",
+      "did": "did an add or take away before the times or divide",
       "step": "FRAC-8.02/s1",
       "reveals": [
         "FRAC-8.02"
       ],
-      "feedback": "Multiply goes before add. Which part of the sum is the multiplication?"
+      "feedback": "Times and divide go before add and take away. Which part must be done first?"
     },
     {
       "id": "FRAC-8.02/m2",
-      "did": "worked 1/2 × 3/4 correctly, then added 2/3 + 3/8 by adding tops and adding bottoms",
+      "did": "added two fractions by adding the tops and adding the bottoms",
       "step": "FRAC-8.02/s3",
       "reveals": [
         "FRAC-7.02"
       ],
-      "feedback": "Is 5/11 more than 2/3? Adding can't make a number smaller. Use a common bottom."
+      "feedback": "Adding cannot make a number smaller. Use a common bottom, then add only the tops."
     },
     {
       "id": "FRAC-8.02/m3",
-      "did": "turned the × into a ÷, or divided the wrong way round: did 3/4 ÷ 1/2 instead of 1/2 × 3/4",
+      "did": "turned a times into a divide, or divided the wrong way round",
       "step": "FRAC-8.02/s2",
       "reveals": [
         "FRAC-7.05"
       ],
-      "feedback": "Check the sign. For × there is nothing to flip: multiply the tops and the bottoms. For ÷, flip only the second fraction."
+      "feedback": "Check the sign. For times, flip nothing: multiply the tops and the bottoms. For divide, flip only the second fraction."
     },
     {
       "id": "FRAC-8.02/m4",
-      "did": "multiplied 1/2 × 3/4 and stopped, forgetting to add 2/3",
+      "did": "did the times or divide part and stopped",
       "step": "FRAC-8.02/s3",
       "reveals": [
         "FRAC-8.02"
@@ -51,30 +51,30 @@
     },
     {
       "id": "FRAC-8.02/m5",
-      "did": "grouped a - b + c as a - (b + c): took away 2 and 1/4 together",
+      "did": "took away the last two amounts together",
       "step": "FRAC-8.02/s3",
       "reveals": [
         "FRAC-8.02"
       ],
-      "feedback": "Subtract and add go left to right. Take away the 2 first, then add the 1/4."
+      "feedback": "Add and take away go from left to right. Take away first, then add the last number."
     },
     {
       "id": "FRAC-8.02/m6",
-      "did": "did the ÷ as a ×: forgot to flip the second fraction",
+      "did": "did the divide as a times: did not flip the second fraction",
       "step": "FRAC-8.02/s2",
       "reveals": [
         "FRAC-7.10"
       ],
-      "feedback": "The sign is ÷, so flip the second fraction and multiply. 3/4 ÷ 3/8 is 2, not 9/32."
+      "feedback": "The sign is ÷, so flip the second fraction and multiply."
     },
     {
       "id": "FRAC-8.02/m7",
-      "did": "found the common bottom 24 but did not rescale the tops: (2 + 3)/24",
+      "did": "found the common bottom but did not change the tops",
       "step": "FRAC-8.02/s3",
       "reveals": [
         "FRAC-7.02"
       ],
-      "feedback": "2/3 is not 2/24. Rewrite both fractions in 24ths before you add the tops."
+      "feedback": "When you change the bottom, change the top too. Do this to both fractions before you add or take away."
     }
   ],
   "questions": [

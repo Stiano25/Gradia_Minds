@@ -251,6 +251,9 @@
       ]
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "So what is 7^0?",
       "big": [
         [
@@ -289,6 +292,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Which part does the 0 touch in 4x^0?",
       "big": [
         [
@@ -371,6 +377,9 @@
       }
     },
     {
+      "stepsInExample": [
+        "s3"
+      ],
       "instruction": "Bracket or no bracket? [[Press]] the buttons.",
       "big": [
         [
@@ -600,7 +609,7 @@
             "why": "The bracket is one thing: 1."
           }
         ],
-        "say": "The base cannot be 0: 0^5 = 0."
+        "say": "The power is 5, not 0. So 0^5 = 0."
       }
     },
     {
@@ -856,31 +865,31 @@
   "mistakes": [
     {
       "id": "POW-9.07/m1",
-      "did": "took a number to the power 0 as 0",
+      "did": "took something to the power zero as zero",
       "stepId": "POW-9.07/s2",
       "prereqNodeId": "POW-9.05",
-      "feedback": "Try 2³ ÷ 2³. What do you get with plain division? The law gives 2⁰."
+      "feedback": "Power zero does not give zero. Divide a power by itself. What do you get?"
     },
     {
       "id": "POW-9.07/m2",
-      "did": "ignored the 0 index and kept the base (3 × 2 + 4)",
+      "did": "ignored the zero index and kept the base",
       "stepId": "POW-9.07/s2",
       "prereqNodeId": "POW-9.05",
-      "feedback": "2⁰ is not 2. Divide 2 by 2, then write that as a power."
+      "feedback": "Check what power zero gives. It is one, not the number itself."
     },
     {
       "id": "POW-9.07/m3",
-      "did": "spread the 0 over 3 × 2, giving (3 × 2)⁰ = 1, and then added 1",
+      "did": "let the power zero cover more than it should",
       "stepId": "POW-9.07/s1",
       "prereqNodeId": null,
-      "feedback": "The 0 touches only the 2. Is there a bracket round 3 × 2?"
+      "feedback": "Power zero only touches the one thing directly before it. Is there a bracket?"
     },
     {
       "id": "POW-9.07/m4",
-      "did": "found 3 × 2⁰ = 3 and dropped the + 4⁰",
+      "did": "left out one part of the sum",
       "stepId": "POW-9.07/s3",
       "prereqNodeId": null,
-      "feedback": "There are two parts to add. What is 4⁰?"
+      "feedback": "There is more than one part to add. Find each part, then add them all."
     }
   ],
   "nudges": [],

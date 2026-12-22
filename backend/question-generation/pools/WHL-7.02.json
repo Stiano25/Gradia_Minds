@@ -15,39 +15,39 @@
   "mistakes": [
     {
       "id": "WHL-7.02/m1",
-      "did": "left out the zero that holds the hundred thousands place",
+      "did": "missed a zero or a part of the number",
       "step": "WHL-7.02/s2",
       "reveals": [
         "WHL-7.01"
       ],
-      "feedback": "Count the digits. A number with millions has seven digits. Is there a hundreds-of-thousands digit?"
+      "feedback": "Check each group of the number. Is a zero or a part missing?"
     },
     {
       "id": "WHL-7.02/m2",
-      "did": "wrote 26 thousand as 260 thousand",
+      "did": "put an extra zero in the number",
       "step": "WHL-7.02/s2",
       "reveals": [
         "WHL-7.01"
       ],
-      "feedback": "Twenty-six thousand is 26 in the thousands group, which is 026. Not 260."
+      "feedback": "Check your zeros. Is each digit in its correct place?"
     },
     {
       "id": "WHL-7.02/m3",
-      "did": "added 26 and 8 as plain numbers, ignoring thousand",
+      "did": "lost the value of a group, or used the wrong group",
       "step": "WHL-7.02/s1",
       "reveals": [
         "WHL-7.02"
       ],
-      "feedback": "Thousand means times 1,000. Is 26 as big as twenty-six thousand?"
+      "feedback": "Check which group the question needs. Thousand and million change what a group is worth."
     },
     {
       "id": "WHL-7.02/m4",
-      "did": "put the 8 in the tens place instead of the ones",
+      "did": "put digits in the wrong places in the last group",
       "step": "WHL-7.02/s3",
       "reveals": [
         "WHL-7.02"
       ],
-      "feedback": "The last group is 008 (eight ones), not 080. Read your number back."
+      "feedback": "Check the last group of three digits. Is each digit in its correct place?"
     }
   ],
   "questions": [
@@ -153,7 +153,7 @@
           "prompt": "Write in numerals: two million, ninety eight thousand and fifty five.",
           "why": {
             "WHL-7.02/s1": "You kept the thousand separate: ninety eight thousand is 98,000.",
-            "WHL-7.02/s2": "You wrote every group with three digits: 2 | 098 | 055.",
+            "WHL-7.02/s2": "You wrote every group after the first with three digits: 2 | 098 | 055.",
             "WHL-7.02/s3": "You joined the three groups in order: 2,098,055."
           },
           "answer": {
@@ -317,7 +317,7 @@
           "prompt": "Write in figures: one million, seventy seven thousand and eighty eight.",
           "why": {
             "WHL-7.02/s1": "You kept the thousand separate: seventy seven thousand is 77,000.",
-            "WHL-7.02/s2": "You wrote every group with three digits: 1 | 077 | 088.",
+            "WHL-7.02/s2": "You wrote every group after the first with three digits: 1 | 077 | 088.",
             "WHL-7.02/s3": "You joined the three groups in order: 1,077,088."
           },
           "answer": {
@@ -481,7 +481,7 @@
           "prompt": "Write in numerals: forty seven million, sixty thousand and twenty seven.",
           "why": {
             "WHL-7.02/s1": "You kept the thousand separate: sixty thousand is 60,000.",
-            "WHL-7.02/s2": "You wrote every group with three digits: 47 | 060 | 027.",
+            "WHL-7.02/s2": "You wrote every group after the first with three digits: 47 | 060 | 027.",
             "WHL-7.02/s3": "You joined the three groups in order: 47,060,027."
           },
           "answer": {
@@ -726,7 +726,7 @@
           "prompt": "Imagine a town has sixty million, forty one thousand and sixty four people. Write that number in numerals.",
           "why": {
             "WHL-7.02/s1": "You kept the thousand separate: forty one thousand is 41,000.",
-            "WHL-7.02/s2": "You wrote every group with three digits: 60 | 041 | 064.",
+            "WHL-7.02/s2": "You wrote every group after the first with three digits: 60 | 041 | 064.",
             "WHL-7.02/s3": "You joined the three groups in order: 60,041,064."
           },
           "answer": {
@@ -1024,7 +1024,7 @@
           "marks": 2,
           "why": {
             "WHL-7.02/s1": "You kept the thousand separate: thirty five thousand is 35,000.",
-            "WHL-7.02/s2": "You wrote every group with three digits: 6 | 035 | 099.",
+            "WHL-7.02/s2": "You wrote every group after the first with three digits: 6 | 035 | 099.",
             "WHL-7.02/s3": "You joined the three groups in order: 6,035,099."
           },
           "answer": {
@@ -1173,7 +1173,7 @@
           "marks": 1,
           "why": {
             "WHL-7.02/s1": "You kept the thousand separate: sixty thousand is 60,000.",
-            "WHL-7.02/s2": "You wrote every group with three digits: 80 | 060 | 026.",
+            "WHL-7.02/s2": "You wrote every group after the first with three digits: 80 | 060 | 026.",
             "WHL-7.02/s3": "You joined the three groups in order: 80,060,026."
           },
           "answer": {

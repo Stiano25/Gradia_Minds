@@ -19,7 +19,7 @@
       "reveals": [
         "INT-8.01"
       ],
-      "feedback": "Does Esther have more than she owes, or less? Which side of zero is that?"
+      "feedback": "Is your answer above zero or below zero? Check its sign."
     },
     {
       "id": "INT-8.01/m2",
@@ -28,34 +28,34 @@
       "reveals": [
         "ROOT-whole-number-line-and-subtraction"
       ],
-      "feedback": "Her KSh 200 pays back part of the debt. How much is left to pay?"
+      "feedback": "Do not add here. Find the gap between the two amounts."
     },
     {
       "id": "INT-8.01/m3",
-      "did": "added the amounts, then put a minus on the total",
+      "did": "added the two amounts, then put a minus sign on the total",
       "step": "INT-8.01/s2",
       "reveals": [
         "ROOT-whole-number-line-and-subtraction"
       ],
-      "feedback": "Her KSh 200 is not extra debt. It cancels part of it."
+      "feedback": "Do not add here. Find the gap between the amounts, then choose the sign."
     },
     {
       "id": "INT-8.01/m4",
-      "did": "used only the debt and forgot the money she has",
+      "did": "used only one of the two amounts",
       "step": "INT-8.01/s2",
       "reveals": [
         "INT-8.01"
       ],
-      "feedback": "She has KSh 200 too. Use both amounts."
+      "feedback": "There are two amounts in the question. Use both of them."
     },
     {
       "id": "INT-8.01/m5",
-      "did": "used only the money she has and forgot the debt",
+      "did": "used only one amount and left out what happens next",
       "step": "INT-8.01/s1",
       "reveals": [
         "INT-8.01"
       ],
-      "feedback": "Zero means no money and no debt. Where is she compared with that?"
+      "feedback": "There is a second amount. What does it do to the first?"
     }
   ],
   "questions": [
@@ -334,7 +334,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Faith has KSh 90 in her purse and owes John KSh 60. What number shows her money position? Leave out the units when you type.",
+          "prompt": "Faith has KSh 90 in her purse and owes John KSh 60. Money position means the money she has minus the money she owes. What number shows her money position? Leave out the units when you type.",
           "why": {
             "INT-8.01/s2": "You took the smaller amount from the bigger: 90 − 60 = 30.",
             "INT-8.01/s3": "It was above zero, so the number kept a plus sign: 30."
@@ -1082,7 +1082,7 @@
         "owes": 170,
         "G": 90
       },
-      "stem": "Faith runs a kiosk. She has KSh 90 in the till and owes her supplier KSh 170.",
+      "stem": "Faith runs a kiosk. She has KSh 90 in the till and owes her supplier KSh 170. Money position means the money she has minus the money she owes.",
       "parts": [
         {
           "label": "(a)",

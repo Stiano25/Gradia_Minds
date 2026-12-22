@@ -29,7 +29,7 @@
       "reveals": [
         "RATIO-8.08"
       ],
-      "feedback": "That is the value of ONE unit. The question asks for several units, so multiply it."
+      "feedback": "That is the value of ONE unit, so you are not finished. For the value of several units, multiply. For how many units, divide."
     },
     {
       "id": "RATIO-8.08/m3",
@@ -38,7 +38,7 @@
       "reveals": [
         "RATIO-8.04"
       ],
-      "feedback": "A few more units do not cost a few more shillings. Work out the value of one unit first, then multiply."
+      "feedback": "Do not just add or take away the difference. Find the value of one unit first, then scale it."
     },
     {
       "id": "RATIO-8.08/m4",
@@ -47,7 +47,7 @@
       "reveals": [
         "RATIO-8.08"
       ],
-      "feedback": "The known amount already pays for several units. Find the value of one unit before you multiply."
+      "feedback": "The known amount is for several units. Find the value of one unit first."
     }
   ],
   "questions": [

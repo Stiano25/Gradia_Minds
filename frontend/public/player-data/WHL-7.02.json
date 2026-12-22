@@ -69,7 +69,17 @@
       ]
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Split at the words. Press the buttons.",
+      "big": [
+        [
+          {
+            "t": "three million, two hundred and five thousand, six hundred"
+          }
+        ]
+      ],
       "reveal": [
         {
           "button": "Millions part",
@@ -107,6 +117,9 @@
       ]
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Check. Which word marks the thousands part?",
       "check": {
         "question": "Which word marks the thousands part?",
@@ -128,7 +141,17 @@
       }
     },
     {
-      "instruction": "Each part becomes three digits. Press the buttons.",
+      "steps": [
+        "s2"
+      ],
+      "instruction": "Every group after the first takes three digits. Press the buttons.",
+      "big": [
+        [
+          {
+            "t": "three million, two hundred and five thousand, six hundred"
+          }
+        ]
+      ],
       "reveal": [
         {
           "button": "Millions",
@@ -166,6 +189,9 @@
       ]
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Check. Why 205?",
       "check": {
         "question": "Two hundred and five thousand. What goes in the thousands group?",
@@ -187,6 +213,9 @@
       }
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "Join the groups. Press the buttons.",
       "reveal": [
         {
@@ -221,7 +250,7 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "Grace wrote 3,000,805. What went wrong?",
+        "question": "Grace had to write three million, two hundred and five thousand, six hundred in numerals. She wrote 3,000,805. What went wrong?",
         "choices": [
           {
             "t": "She added 205 instead of 205 thousand",
@@ -230,7 +259,7 @@
           },
           {
             "t": "It is right",
-            "why": "It is not. Check the number of digits: a millions number has seven digits."
+            "why": "It is not. 205 thousand is 205,000, so the answer is 3,205,600."
           },
           {
             "t": "She used too many zeros",
@@ -240,6 +269,9 @@
       }
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "Other way: digits to words. Press the buttons.",
       "big": [
         [
@@ -272,6 +304,9 @@
       ]
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "Check. Read a group.",
       "check": {
         "question": "In 40,507,060, what does the 507 say?",
@@ -295,7 +330,7 @@
     {
       "instruction": "State the rule.",
       "rule": {
-        "text": "Split the words at million and thousand.\nWrite each group in three digits.\nJoin the groups with commas.",
+        "text": "Split the words at million and thousand.\nEvery group after the first takes three digits.\nJoin the groups with commas.",
         "say": "Split the words at million and thousand."
       },
       "check": {
@@ -304,7 +339,7 @@
           {
             "t": "Split at million and thousand, write each part, join",
             "ok": true,
-            "why": "Each part fills a group of three digits, then they join from left to right."
+            "why": "Every group after the first has three digits. Then they join from left to right."
           },
           {
             "t": "Write the numbers in order with no groups",
@@ -318,9 +353,12 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Ready to try alone?",
       "check": {
-        "question": "Four million, twenty-six thousand and eight. The thousands group is?",
+        "question": "Four million, twenty-six thousand and eight. Which three digits go in the thousands group?",
         "choices": [
           {
             "t": "026",
@@ -374,7 +412,7 @@
           "tilt": -3
         },
         {
-          "text": "each group takes three digits",
+          "text": "groups after the first take three digits",
           "targets": [
             "r1",
             "r2"
@@ -471,31 +509,31 @@
   "mistakes": [
     {
       "id": "WHL-7.02/m1",
-      "did": "left out the zero that holds the hundred thousands place",
+      "did": "missed a zero or a part of the number",
       "stepId": "WHL-7.02/s2",
       "prereqNodeId": "WHL-7.01",
-      "feedback": "Count the digits. A number with millions has seven digits. Is there a hundreds-of-thousands digit?"
+      "feedback": "Check each group of the number. Is a zero or a part missing?"
     },
     {
       "id": "WHL-7.02/m2",
-      "did": "wrote 26 thousand as 260 thousand",
+      "did": "put an extra zero in the number",
       "stepId": "WHL-7.02/s2",
       "prereqNodeId": "WHL-7.01",
-      "feedback": "Twenty-six thousand is 26 in the thousands group, which is 026. Not 260."
+      "feedback": "Check your zeros. Is each digit in its correct place?"
     },
     {
       "id": "WHL-7.02/m3",
-      "did": "added 26 and 8 as plain numbers, ignoring thousand",
+      "did": "lost the value of a group, or used the wrong group",
       "stepId": "WHL-7.02/s1",
       "prereqNodeId": null,
-      "feedback": "Thousand means times 1,000. Is 26 as big as twenty-six thousand?"
+      "feedback": "Check which group the question needs. Thousand and million change what a group is worth."
     },
     {
       "id": "WHL-7.02/m4",
-      "did": "put the 8 in the tens place instead of the ones",
+      "did": "put digits in the wrong places in the last group",
       "stepId": "WHL-7.02/s3",
       "prereqNodeId": null,
-      "feedback": "The last group is 008 (eight ones), not 080. Read your number back."
+      "feedback": "Check the last group of three digits. Is each digit in its correct place?"
     }
   ],
   "nudges": [],
@@ -565,7 +603,7 @@
         "form": null,
         "whys": {
           "WHL-7.02/s1": "You kept the thousand separate: fifty four thousand is 54,000.",
-          "WHL-7.02/s2": "You wrote every group with three digits: 8 | 054 | 039.",
+          "WHL-7.02/s2": "You wrote every group after the first with three digits: 8 | 054 | 039.",
           "WHL-7.02/s3": "You joined the three groups in order: 8,054,039."
         },
         "templateId": "WHL-7.02/t-easy-figures",
@@ -611,7 +649,7 @@
         "form": null,
         "whys": {
           "WHL-7.02/s1": "You kept the thousand separate: twenty three thousand is 23,000.",
-          "WHL-7.02/s2": "You wrote every group with three digits: 4 | 023 | 043.",
+          "WHL-7.02/s2": "You wrote every group after the first with three digits: 4 | 023 | 043.",
           "WHL-7.02/s3": "You joined the three groups in order: 4,023,043."
         },
         "templateId": "WHL-7.02/t-easy-numerals",
@@ -3501,7 +3539,7 @@
         "form": null,
         "whys": {
           "WHL-7.02/s1": "You kept the thousand separate: sixty six thousand is 66,000.",
-          "WHL-7.02/s2": "You wrote every group with three digits: 69 | 066 | 094.",
+          "WHL-7.02/s2": "You wrote every group after the first with three digits: 69 | 066 | 094.",
           "WHL-7.02/s3": "You joined the three groups in order: 69,066,094."
         },
         "templateId": "WHL-7.02/t-std-town",
@@ -4100,7 +4138,7 @@
         "form": null,
         "whys": {
           "WHL-7.02/s1": "You kept the thousand separate: ninety four thousand is 94,000.",
-          "WHL-7.02/s2": "You wrote every group with three digits: 43 | 094 | 007.",
+          "WHL-7.02/s2": "You wrote every group after the first with three digits: 43 | 094 | 007.",
           "WHL-7.02/s3": "You joined the three groups in order: 43,094,007."
         },
         "templateId": "WHL-7.02/t-std-numerals",
@@ -6502,7 +6540,7 @@
         "form": null,
         "whys": {
           "WHL-7.02/s1": "You kept the thousand separate: sixty six thousand is 66,000.",
-          "WHL-7.02/s2": "You wrote every group with three digits: 41 | 066 | 017.",
+          "WHL-7.02/s2": "You wrote every group after the first with three digits: 41 | 066 | 017.",
           "WHL-7.02/s3": "You joined the three groups in order: 41,066,017."
         },
         "templateId": "WHL-7.02/t-exam-county",
@@ -6852,7 +6890,7 @@
         "form": null,
         "whys": {
           "WHL-7.02/s1": "You kept the thousand separate: twenty three thousand is 23,000.",
-          "WHL-7.02/s2": "You wrote every group with three digits: 4 | 023 | 043.",
+          "WHL-7.02/s2": "You wrote every group after the first with three digits: 4 | 023 | 043.",
           "WHL-7.02/s3": "You joined the three groups in order: 4,023,043."
         },
         "templateId": "WHL-7.02/t-exam-numerals",
@@ -10108,7 +10146,7 @@
         "form": null,
         "whys": {
           "WHL-7.02/s1": "You kept the thousand separate: eighty four thousand is 84,000.",
-          "WHL-7.02/s2": "You wrote every group with three digits: 57 | 084 | 007.",
+          "WHL-7.02/s2": "You wrote every group after the first with three digits: 57 | 084 | 007.",
           "WHL-7.02/s3": "You joined the three groups in order: 57,084,007."
         },
         "templateId": "WHL-7.02/t-exam-county",
@@ -10158,7 +10196,7 @@
         "form": null,
         "whys": {
           "WHL-7.02/s1": "You kept the thousand separate: fifty thousand is 50,000.",
-          "WHL-7.02/s2": "You wrote every group with three digits: 8 | 050 | 071.",
+          "WHL-7.02/s2": "You wrote every group after the first with three digits: 8 | 050 | 071.",
           "WHL-7.02/s3": "You joined the three groups in order: 8,050,071."
         },
         "templateId": "WHL-7.02/t-exam-numerals",
@@ -10208,7 +10246,7 @@
         "form": null,
         "whys": {
           "WHL-7.02/s1": "You kept the thousand separate: forty seven thousand is 47,000.",
-          "WHL-7.02/s2": "You wrote every group with three digits: 43 | 047 | 050.",
+          "WHL-7.02/s2": "You wrote every group after the first with three digits: 43 | 047 | 050.",
           "WHL-7.02/s3": "You joined the three groups in order: 43,047,050."
         },
         "templateId": "WHL-7.02/t-exam-county",
@@ -10258,7 +10296,7 @@
         "form": null,
         "whys": {
           "WHL-7.02/s1": "You kept the thousand separate: eighty four thousand is 84,000.",
-          "WHL-7.02/s2": "You wrote every group with three digits: 31 | 084 | 058.",
+          "WHL-7.02/s2": "You wrote every group after the first with three digits: 31 | 084 | 058.",
           "WHL-7.02/s3": "You joined the three groups in order: 31,084,058."
         },
         "templateId": "WHL-7.02/t-exam-county",
@@ -10308,7 +10346,7 @@
         "form": null,
         "whys": {
           "WHL-7.02/s1": "You kept the thousand separate: fifty eight thousand is 58,000.",
-          "WHL-7.02/s2": "You wrote every group with three digits: 37 | 058 | 012.",
+          "WHL-7.02/s2": "You wrote every group after the first with three digits: 37 | 058 | 012.",
           "WHL-7.02/s3": "You joined the three groups in order: 37,058,012."
         },
         "templateId": "WHL-7.02/t-exam-county",
@@ -10358,7 +10396,7 @@
         "form": null,
         "whys": {
           "WHL-7.02/s1": "You kept the thousand separate: twelve thousand is 12,000.",
-          "WHL-7.02/s2": "You wrote every group with three digits: 16 | 012 | 097.",
+          "WHL-7.02/s2": "You wrote every group after the first with three digits: 16 | 012 | 097.",
           "WHL-7.02/s3": "You joined the three groups in order: 16,012,097."
         },
         "templateId": "WHL-7.02/t-exam-county",
@@ -10408,7 +10446,7 @@
         "form": null,
         "whys": {
           "WHL-7.02/s1": "You kept the thousand separate: eighty one thousand is 81,000.",
-          "WHL-7.02/s2": "You wrote every group with three digits: 75 | 081 | 067.",
+          "WHL-7.02/s2": "You wrote every group after the first with three digits: 75 | 081 | 067.",
           "WHL-7.02/s3": "You joined the three groups in order: 75,081,067."
         },
         "templateId": "WHL-7.02/t-exam-county",
@@ -10458,7 +10496,7 @@
         "form": null,
         "whys": {
           "WHL-7.02/s1": "You kept the thousand separate: forty three thousand is 43,000.",
-          "WHL-7.02/s2": "You wrote every group with three digits: 8 | 043 | 004.",
+          "WHL-7.02/s2": "You wrote every group after the first with three digits: 8 | 043 | 004.",
           "WHL-7.02/s3": "You joined the three groups in order: 8,043,004."
         },
         "templateId": "WHL-7.02/t-exam-numerals",
@@ -10508,7 +10546,7 @@
         "form": null,
         "whys": {
           "WHL-7.02/s1": "You kept the thousand separate: sixty eight thousand is 68,000.",
-          "WHL-7.02/s2": "You wrote every group with three digits: 2 | 068 | 074.",
+          "WHL-7.02/s2": "You wrote every group after the first with three digits: 2 | 068 | 074.",
           "WHL-7.02/s3": "You joined the three groups in order: 2,068,074."
         },
         "templateId": "WHL-7.02/t-exam-numerals",
@@ -10558,7 +10596,7 @@
         "form": null,
         "whys": {
           "WHL-7.02/s1": "You kept the thousand separate: sixty three thousand is 63,000.",
-          "WHL-7.02/s2": "You wrote every group with three digits: 36 | 063 | 019.",
+          "WHL-7.02/s2": "You wrote every group after the first with three digits: 36 | 063 | 019.",
           "WHL-7.02/s3": "You joined the three groups in order: 36,063,019."
         },
         "templateId": "WHL-7.02/t-exam-county",

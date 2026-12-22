@@ -190,6 +190,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "@tap Your turn. [[Build]] −2 − 3.",
       "big": [
         [
@@ -224,6 +227,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "@point Look at the sizes. [[Pick]] the rule.",
       "size": "sm",
       "big": [
@@ -418,6 +424,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "@point So what is it? [[Pick]] the answer.",
       "size": "sm",
       "big": [
@@ -460,6 +469,9 @@
     },
     {
       "instruction": "@point Times now. [[Pick]] the answer.",
+      "lines": [
+        "In times, two minus signs give plus."
+      ],
       "big": [
         [
           {
@@ -878,31 +890,31 @@
   "mistakes": [
     {
       "id": "INT-9.01/m1",
-      "did": "read − (−3) as −3, so 4 − 9 − 3",
+      "did": "read taking away a negative as plain take away",
       "stepId": "INT-9.01/s1",
       "prereqNodeId": "INT-8.04",
-      "feedback": "Taking away a negative makes the answer go up. Is −8 lower than where 4 − 9 already is?"
+      "feedback": "Taking away a negative makes the answer go up. Check that sign."
     },
     {
       "id": "INT-9.01/m2",
-      "did": "added all the sizes, 4 + 9 + 3",
+      "did": "added all the sizes and ignored the signs",
       "stepId": "INT-9.01/s3",
       "prereqNodeId": "INT-8.03",
-      "feedback": "4 and 9 have different signs. Add only when the signs match."
+      "feedback": "Do not just add all the sizes. Look at each sign first."
     },
     {
       "id": "INT-9.01/m3",
-      "did": "swapped 4 − 9 to 9 − 4 = 5, then took away 3",
+      "did": "found the gap between the first two sizes and ignored their signs",
       "stepId": "INT-9.01/s4",
       "prereqNodeId": "INT-8.04",
-      "feedback": "4 − 9: you owe more than you have. Is the result above zero?"
+      "feedback": "Check the first two numbers. Do you add them or take one away? What sign do you get?"
     },
     {
       "id": "INT-9.01/m4",
-      "did": "swapped 4 − 9 to 9 − 4 = 5, then added 3",
+      "did": "found the gap between the first two sizes, ignored their signs, then carried on",
       "stepId": "INT-9.01/s4",
       "prereqNodeId": "INT-8.04",
-      "feedback": "The bigger size in 4 − 9 is 9, and it is the minus one. What sign does the answer get?"
+      "feedback": "Look at the first two numbers again. Which has the bigger size, and what is its sign?"
     }
   ],
   "nudges": [],
@@ -1007,9 +1019,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 2. Above zero: 5. 5 - 2 = 3, so 3.",
-          "INT-9.01/s3": "Below zero: 2. Above zero: 5. 5 - 2 = 3, so 3.",
-          "INT-9.01/s4": "Below zero: 2. Above zero: 5. 5 - 2 = 3, so 3.",
+          "INT-9.01/s2": "Taking away (-5) is adding 5: -2 + 5 = 3.",
+          "INT-9.01/s3": "Taking away (-5) is adding 5: -2 + 5 = 3.",
+          "INT-9.01/s4": "Taking away (-5) is adding 5: -2 + 5 = 3.",
           "INT-9.01/s1": "Taking away a negative adds: - (-5) is + 5."
         },
         "templateId": "INT-9.01/t-easy-minus-negative",
@@ -1135,9 +1147,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Both are above zero: 5 + 11 = 16, so 16.",
-          "INT-9.01/s3": "Both are above zero: 5 + 11 = 16, so 16.",
-          "INT-9.01/s4": "Both are above zero: 5 + 11 = 16, so 16.",
+          "INT-9.01/s2": "Taking away (-11) is adding 11: 5 + 11 = 16.",
+          "INT-9.01/s3": "Taking away (-11) is adding 11: 5 + 11 = 16.",
+          "INT-9.01/s4": "Taking away (-11) is adding 11: 5 + 11 = 16.",
           "INT-9.01/s1": "Taking away a negative adds: - (-11) is + 11."
         },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
@@ -1306,9 +1318,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 5. Above zero: 7. 7 - 5 = 2, so 2.",
-          "INT-9.01/s3": "Below zero: 5. Above zero: 7. 7 - 5 = 2, so 2.",
-          "INT-9.01/s4": "Below zero: 5. Above zero: 7. 7 - 5 = 2, so 2.",
+          "INT-9.01/s2": "Taking away (-7) is adding 7: -5 + 7 = 2.",
+          "INT-9.01/s3": "Taking away (-7) is adding 7: -5 + 7 = 2.",
+          "INT-9.01/s4": "Taking away (-7) is adding 7: -5 + 7 = 2.",
           "INT-9.01/s1": "Taking away a negative adds: - (-7) is + 7."
         },
         "templateId": "INT-9.01/t-easy-minus-negative",
@@ -1348,9 +1360,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 4. Above zero: 8. 8 - 4 = 4, so 4.",
-          "INT-9.01/s3": "Below zero: 4. Above zero: 8. 8 - 4 = 4, so 4.",
-          "INT-9.01/s4": "Below zero: 4. Above zero: 8. 8 - 4 = 4, so 4.",
+          "INT-9.01/s2": "Taking away (-8) is adding 8: -4 + 8 = 4.",
+          "INT-9.01/s3": "Taking away (-8) is adding 8: -4 + 8 = 4.",
+          "INT-9.01/s4": "Taking away (-8) is adding 8: -4 + 8 = 4.",
           "INT-9.01/s1": "Taking away a negative adds: - (-8) is + 8."
         },
         "templateId": "INT-9.01/t-easy-minus-negative",
@@ -1390,9 +1402,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Both are above zero: 4 + 7 = 11, so 11.",
-          "INT-9.01/s3": "Both are above zero: 4 + 7 = 11, so 11.",
-          "INT-9.01/s4": "Both are above zero: 4 + 7 = 11, so 11.",
+          "INT-9.01/s2": "Taking away (-7) is adding 7: 4 + 7 = 11.",
+          "INT-9.01/s3": "Taking away (-7) is adding 7: 4 + 7 = 11.",
+          "INT-9.01/s4": "Taking away (-7) is adding 7: 4 + 7 = 11.",
           "INT-9.01/s1": "Taking away a negative adds: - (-7) is + 7."
         },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
@@ -1518,9 +1530,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Both are above zero: 6 + 11 = 17, so 17.",
-          "INT-9.01/s3": "Both are above zero: 6 + 11 = 17, so 17.",
-          "INT-9.01/s4": "Both are above zero: 6 + 11 = 17, so 17.",
+          "INT-9.01/s2": "Taking away (-11) is adding 11: 6 + 11 = 17.",
+          "INT-9.01/s3": "Taking away (-11) is adding 11: 6 + 11 = 17.",
+          "INT-9.01/s4": "Taking away (-11) is adding 11: 6 + 11 = 17.",
           "INT-9.01/s1": "Taking away a negative adds: - (-11) is + 11."
         },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
@@ -1646,9 +1658,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Both are above zero: 2 + 11 = 13, so 13.",
-          "INT-9.01/s3": "Both are above zero: 2 + 11 = 13, so 13.",
-          "INT-9.01/s4": "Both are above zero: 2 + 11 = 13, so 13.",
+          "INT-9.01/s2": "Taking away (-11) is adding 11: 2 + 11 = 13.",
+          "INT-9.01/s3": "Taking away (-11) is adding 11: 2 + 11 = 13.",
+          "INT-9.01/s4": "Taking away (-11) is adding 11: 2 + 11 = 13.",
           "INT-9.01/s1": "Taking away a negative adds: - (-11) is + 11."
         },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
@@ -1731,9 +1743,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 3. Above zero: 8. 8 - 3 = 5, so 5.",
-          "INT-9.01/s3": "Below zero: 3. Above zero: 8. 8 - 3 = 5, so 5.",
-          "INT-9.01/s4": "Below zero: 3. Above zero: 8. 8 - 3 = 5, so 5.",
+          "INT-9.01/s2": "Taking away (-8) is adding 8: -3 + 8 = 5.",
+          "INT-9.01/s3": "Taking away (-8) is adding 8: -3 + 8 = 5.",
+          "INT-9.01/s4": "Taking away (-8) is adding 8: -3 + 8 = 5.",
           "INT-9.01/s1": "Taking away a negative adds: - (-8) is + 8."
         },
         "templateId": "INT-9.01/t-easy-minus-negative",
@@ -1773,9 +1785,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 4. Above zero: 5. 5 - 4 = 1, so 1.",
-          "INT-9.01/s3": "Below zero: 4. Above zero: 5. 5 - 4 = 1, so 1.",
-          "INT-9.01/s4": "Below zero: 4. Above zero: 5. 5 - 4 = 1, so 1.",
+          "INT-9.01/s2": "Taking away (-5) is adding 5: -4 + 5 = 1.",
+          "INT-9.01/s3": "Taking away (-5) is adding 5: -4 + 5 = 1.",
+          "INT-9.01/s4": "Taking away (-5) is adding 5: -4 + 5 = 1.",
           "INT-9.01/s1": "Taking away a negative adds: - (-5) is + 5."
         },
         "templateId": "INT-9.01/t-easy-minus-negative",
@@ -1815,9 +1827,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 2. Above zero: 8. 8 - 2 = 6, so 6.",
-          "INT-9.01/s3": "Below zero: 2. Above zero: 8. 8 - 2 = 6, so 6.",
-          "INT-9.01/s4": "Below zero: 2. Above zero: 8. 8 - 2 = 6, so 6.",
+          "INT-9.01/s2": "Taking away (-8) is adding 8: -2 + 8 = 6.",
+          "INT-9.01/s3": "Taking away (-8) is adding 8: -2 + 8 = 6.",
+          "INT-9.01/s4": "Taking away (-8) is adding 8: -2 + 8 = 6.",
           "INT-9.01/s1": "Taking away a negative adds: - (-8) is + 8."
         },
         "templateId": "INT-9.01/t-easy-minus-negative",
@@ -1943,9 +1955,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Both are above zero: 3 + 11 = 14, so 14.",
-          "INT-9.01/s3": "Both are above zero: 3 + 11 = 14, so 14.",
-          "INT-9.01/s4": "Both are above zero: 3 + 11 = 14, so 14.",
+          "INT-9.01/s2": "Taking away (-11) is adding 11: 3 + 11 = 14.",
+          "INT-9.01/s3": "Taking away (-11) is adding 11: 3 + 11 = 14.",
+          "INT-9.01/s4": "Taking away (-11) is adding 11: 3 + 11 = 14.",
           "INT-9.01/s1": "Taking away a negative adds: - (-11) is + 11."
         },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
@@ -1985,9 +1997,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 2. Above zero: 9. 9 - 2 = 7, so 7.",
-          "INT-9.01/s3": "Below zero: 2. Above zero: 9. 9 - 2 = 7, so 7.",
-          "INT-9.01/s4": "Below zero: 2. Above zero: 9. 9 - 2 = 7, so 7.",
+          "INT-9.01/s2": "Taking away (-9) is adding 9: -2 + 9 = 7.",
+          "INT-9.01/s3": "Taking away (-9) is adding 9: -2 + 9 = 7.",
+          "INT-9.01/s4": "Taking away (-9) is adding 9: -2 + 9 = 7.",
           "INT-9.01/s1": "Taking away a negative adds: - (-9) is + 9."
         },
         "templateId": "INT-9.01/t-easy-minus-negative",
@@ -2199,9 +2211,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 4. Above zero: 7. 7 - 4 = 3, so 3.",
-          "INT-9.01/s3": "Below zero: 4. Above zero: 7. 7 - 4 = 3, so 3.",
-          "INT-9.01/s4": "Below zero: 4. Above zero: 7. 7 - 4 = 3, so 3.",
+          "INT-9.01/s2": "Taking away (-7) is adding 7: -4 + 7 = 3.",
+          "INT-9.01/s3": "Taking away (-7) is adding 7: -4 + 7 = 3.",
+          "INT-9.01/s4": "Taking away (-7) is adding 7: -4 + 7 = 3.",
           "INT-9.01/s1": "Taking away a negative adds: - (-7) is + 7."
         },
         "templateId": "INT-9.01/t-easy-minus-negative",
@@ -2241,9 +2253,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 5. Above zero: 9. 9 - 5 = 4, so 4.",
-          "INT-9.01/s3": "Below zero: 5. Above zero: 9. 9 - 5 = 4, so 4.",
-          "INT-9.01/s4": "Below zero: 5. Above zero: 9. 9 - 5 = 4, so 4.",
+          "INT-9.01/s2": "Taking away (-9) is adding 9: -5 + 9 = 4.",
+          "INT-9.01/s3": "Taking away (-9) is adding 9: -5 + 9 = 4.",
+          "INT-9.01/s4": "Taking away (-9) is adding 9: -5 + 9 = 4.",
           "INT-9.01/s1": "Taking away a negative adds: - (-9) is + 9."
         },
         "templateId": "INT-9.01/t-easy-minus-negative",
@@ -2326,9 +2338,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 6. Above zero: 9. 9 - 6 = 3, so 3.",
-          "INT-9.01/s3": "Below zero: 6. Above zero: 9. 9 - 6 = 3, so 3.",
-          "INT-9.01/s4": "Below zero: 6. Above zero: 9. 9 - 6 = 3, so 3.",
+          "INT-9.01/s2": "Taking away (-9) is adding 9: -6 + 9 = 3.",
+          "INT-9.01/s3": "Taking away (-9) is adding 9: -6 + 9 = 3.",
+          "INT-9.01/s4": "Taking away (-9) is adding 9: -6 + 9 = 3.",
           "INT-9.01/s1": "Taking away a negative adds: - (-9) is + 9."
         },
         "templateId": "INT-9.01/t-easy-minus-negative",
@@ -2368,9 +2380,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 4. Above zero: 6. 6 - 4 = 2, so 2.",
-          "INT-9.01/s3": "Below zero: 4. Above zero: 6. 6 - 4 = 2, so 2.",
-          "INT-9.01/s4": "Below zero: 4. Above zero: 6. 6 - 4 = 2, so 2.",
+          "INT-9.01/s2": "Taking away (-6) is adding 6: -4 + 6 = 2.",
+          "INT-9.01/s3": "Taking away (-6) is adding 6: -4 + 6 = 2.",
+          "INT-9.01/s4": "Taking away (-6) is adding 6: -4 + 6 = 2.",
           "INT-9.01/s1": "Taking away a negative adds: - (-6) is + 6."
         },
         "templateId": "INT-9.01/t-easy-minus-negative",
@@ -2496,9 +2508,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Both are above zero: 5 + 6 = 11, so 11.",
-          "INT-9.01/s3": "Both are above zero: 5 + 6 = 11, so 11.",
-          "INT-9.01/s4": "Both are above zero: 5 + 6 = 11, so 11.",
+          "INT-9.01/s2": "Taking away (-6) is adding 6: 5 + 6 = 11.",
+          "INT-9.01/s3": "Taking away (-6) is adding 6: 5 + 6 = 11.",
+          "INT-9.01/s4": "Taking away (-6) is adding 6: 5 + 6 = 11.",
           "INT-9.01/s1": "Taking away a negative adds: - (-6) is + 6."
         },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
@@ -2581,9 +2593,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 6. Above zero: 7. 7 - 6 = 1, so 1.",
-          "INT-9.01/s3": "Below zero: 6. Above zero: 7. 7 - 6 = 1, so 1.",
-          "INT-9.01/s4": "Below zero: 6. Above zero: 7. 7 - 6 = 1, so 1.",
+          "INT-9.01/s2": "Taking away (-7) is adding 7: -6 + 7 = 1.",
+          "INT-9.01/s3": "Taking away (-7) is adding 7: -6 + 7 = 1.",
+          "INT-9.01/s4": "Taking away (-7) is adding 7: -6 + 7 = 1.",
           "INT-9.01/s1": "Taking away a negative adds: - (-7) is + 7."
         },
         "templateId": "INT-9.01/t-easy-minus-negative",
@@ -2666,9 +2678,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Both are above zero: 5 + 8 = 13, so 13.",
-          "INT-9.01/s3": "Both are above zero: 5 + 8 = 13, so 13.",
-          "INT-9.01/s4": "Both are above zero: 5 + 8 = 13, so 13.",
+          "INT-9.01/s2": "Taking away (-8) is adding 8: 5 + 8 = 13.",
+          "INT-9.01/s3": "Taking away (-8) is adding 8: 5 + 8 = 13.",
+          "INT-9.01/s4": "Taking away (-8) is adding 8: 5 + 8 = 13.",
           "INT-9.01/s1": "Taking away a negative adds: - (-8) is + 8."
         },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
@@ -2708,9 +2720,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Both are above zero: 3 + 12 = 15, so 15.",
-          "INT-9.01/s3": "Both are above zero: 3 + 12 = 15, so 15.",
-          "INT-9.01/s4": "Both are above zero: 3 + 12 = 15, so 15.",
+          "INT-9.01/s2": "Taking away (-12) is adding 12: 3 + 12 = 15.",
+          "INT-9.01/s3": "Taking away (-12) is adding 12: 3 + 12 = 15.",
+          "INT-9.01/s4": "Taking away (-12) is adding 12: 3 + 12 = 15.",
           "INT-9.01/s1": "Taking away a negative adds: - (-12) is + 12."
         },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
@@ -2750,9 +2762,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 3. Above zero: 6. 6 - 3 = 3, so 3.",
-          "INT-9.01/s3": "Below zero: 3. Above zero: 6. 6 - 3 = 3, so 3.",
-          "INT-9.01/s4": "Below zero: 3. Above zero: 6. 6 - 3 = 3, so 3.",
+          "INT-9.01/s2": "Taking away (-6) is adding 6: -3 + 6 = 3.",
+          "INT-9.01/s3": "Taking away (-6) is adding 6: -3 + 6 = 3.",
+          "INT-9.01/s4": "Taking away (-6) is adding 6: -3 + 6 = 3.",
           "INT-9.01/s1": "Taking away a negative adds: - (-6) is + 6."
         },
         "templateId": "INT-9.01/t-easy-minus-negative",
@@ -2792,9 +2804,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Both are above zero: 3 + 7 = 10, so 10.",
-          "INT-9.01/s3": "Both are above zero: 3 + 7 = 10, so 10.",
-          "INT-9.01/s4": "Both are above zero: 3 + 7 = 10, so 10.",
+          "INT-9.01/s2": "Taking away (-7) is adding 7: 3 + 7 = 10.",
+          "INT-9.01/s3": "Taking away (-7) is adding 7: 3 + 7 = 10.",
+          "INT-9.01/s4": "Taking away (-7) is adding 7: 3 + 7 = 10.",
           "INT-9.01/s1": "Taking away a negative adds: - (-7) is + 7."
         },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
@@ -2834,9 +2846,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Both are above zero: 5 + 12 = 17, so 17.",
-          "INT-9.01/s3": "Both are above zero: 5 + 12 = 17, so 17.",
-          "INT-9.01/s4": "Both are above zero: 5 + 12 = 17, so 17.",
+          "INT-9.01/s2": "Taking away (-12) is adding 12: 5 + 12 = 17.",
+          "INT-9.01/s3": "Taking away (-12) is adding 12: 5 + 12 = 17.",
+          "INT-9.01/s4": "Taking away (-12) is adding 12: 5 + 12 = 17.",
           "INT-9.01/s1": "Taking away a negative adds: - (-12) is + 12."
         },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
@@ -2876,9 +2888,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 2. Above zero: 4. 4 - 2 = 2, so 2.",
-          "INT-9.01/s3": "Below zero: 2. Above zero: 4. 4 - 2 = 2, so 2.",
-          "INT-9.01/s4": "Below zero: 2. Above zero: 4. 4 - 2 = 2, so 2.",
+          "INT-9.01/s2": "Taking away (-4) is adding 4: -2 + 4 = 2.",
+          "INT-9.01/s3": "Taking away (-4) is adding 4: -2 + 4 = 2.",
+          "INT-9.01/s4": "Taking away (-4) is adding 4: -2 + 4 = 2.",
           "INT-9.01/s1": "Taking away a negative adds: - (-4) is + 4."
         },
         "templateId": "INT-9.01/t-easy-minus-negative",
@@ -2918,9 +2930,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 6. Above zero: 8. 8 - 6 = 2, so 2.",
-          "INT-9.01/s3": "Below zero: 6. Above zero: 8. 8 - 6 = 2, so 2.",
-          "INT-9.01/s4": "Below zero: 6. Above zero: 8. 8 - 6 = 2, so 2.",
+          "INT-9.01/s2": "Taking away (-8) is adding 8: -6 + 8 = 2.",
+          "INT-9.01/s3": "Taking away (-8) is adding 8: -6 + 8 = 2.",
+          "INT-9.01/s4": "Taking away (-8) is adding 8: -6 + 8 = 2.",
           "INT-9.01/s1": "Taking away a negative adds: - (-8) is + 8."
         },
         "templateId": "INT-9.01/t-easy-minus-negative",
@@ -3003,9 +3015,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Both are above zero: 4 + 12 = 16, so 16.",
-          "INT-9.01/s3": "Both are above zero: 4 + 12 = 16, so 16.",
-          "INT-9.01/s4": "Both are above zero: 4 + 12 = 16, so 16.",
+          "INT-9.01/s2": "Taking away (-12) is adding 12: 4 + 12 = 16.",
+          "INT-9.01/s3": "Taking away (-12) is adding 12: 4 + 12 = 16.",
+          "INT-9.01/s4": "Taking away (-12) is adding 12: 4 + 12 = 16.",
           "INT-9.01/s1": "Taking away a negative adds: - (-12) is + 12."
         },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
@@ -3045,9 +3057,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 3. Above zero: 7. 7 - 3 = 4, so 4.",
-          "INT-9.01/s3": "Below zero: 3. Above zero: 7. 7 - 3 = 4, so 4.",
-          "INT-9.01/s4": "Below zero: 3. Above zero: 7. 7 - 3 = 4, so 4.",
+          "INT-9.01/s2": "Taking away (-7) is adding 7: -3 + 7 = 4.",
+          "INT-9.01/s3": "Taking away (-7) is adding 7: -3 + 7 = 4.",
+          "INT-9.01/s4": "Taking away (-7) is adding 7: -3 + 7 = 4.",
           "INT-9.01/s1": "Taking away a negative adds: - (-7) is + 7."
         },
         "templateId": "INT-9.01/t-easy-minus-negative",
@@ -3173,9 +3185,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Both are above zero: 4 + 9 = 13, so 13.",
-          "INT-9.01/s3": "Both are above zero: 4 + 9 = 13, so 13.",
-          "INT-9.01/s4": "Both are above zero: 4 + 9 = 13, so 13.",
+          "INT-9.01/s2": "Taking away (-9) is adding 9: 4 + 9 = 13.",
+          "INT-9.01/s3": "Taking away (-9) is adding 9: 4 + 9 = 13.",
+          "INT-9.01/s4": "Taking away (-9) is adding 9: 4 + 9 = 13.",
           "INT-9.01/s1": "Taking away a negative adds: - (-9) is + 9."
         },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
@@ -3258,9 +3270,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Both are above zero: 2 + 8 = 10, so 10.",
-          "INT-9.01/s3": "Both are above zero: 2 + 8 = 10, so 10.",
-          "INT-9.01/s4": "Both are above zero: 2 + 8 = 10, so 10.",
+          "INT-9.01/s2": "Taking away (-8) is adding 8: 2 + 8 = 10.",
+          "INT-9.01/s3": "Taking away (-8) is adding 8: 2 + 8 = 10.",
+          "INT-9.01/s4": "Taking away (-8) is adding 8: 2 + 8 = 10.",
           "INT-9.01/s1": "Taking away a negative adds: - (-8) is + 8."
         },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
@@ -3300,9 +3312,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Both are above zero: 4 + 10 = 14, so 14.",
-          "INT-9.01/s3": "Both are above zero: 4 + 10 = 14, so 14.",
-          "INT-9.01/s4": "Both are above zero: 4 + 10 = 14, so 14.",
+          "INT-9.01/s2": "Taking away (-10) is adding 10: 4 + 10 = 14.",
+          "INT-9.01/s3": "Taking away (-10) is adding 10: 4 + 10 = 14.",
+          "INT-9.01/s4": "Taking away (-10) is adding 10: 4 + 10 = 14.",
           "INT-9.01/s1": "Taking away a negative adds: - (-10) is + 10."
         },
         "templateId": "INT-9.01/t-easy-take-away-bigger",
@@ -3344,9 +3356,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 5. Above zero: 3. 5 - 3 = 2, so -2.",
-          "INT-9.01/s3": "Below zero: 5. Above zero: 3. 5 - 3 = 2, so -2.",
-          "INT-9.01/s4": "Below zero: 5. Above zero: 3. 5 - 3 = 2, so -2.",
+          "INT-9.01/s2": "Taking away (-3) is adding 3: -5 + 3 = -2.",
+          "INT-9.01/s3": "Taking away (-3) is adding 3: -5 + 3 = -2.",
+          "INT-9.01/s4": "Taking away (-3) is adding 3: -5 + 3 = -2.",
           "INT-9.01/s1": "Taking away a negative adds: - (-3) is + 3."
         },
         "templateId": "INT-9.01/t-easy-minus-negative",
@@ -3482,9 +3494,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 10. Above zero: 8 + 7 = 15. 15 - 10 = 5, so 5.",
-          "INT-9.01/s3": "Below zero: 10. Above zero: 8 + 7 = 15. 15 - 10 = 5, so 5.",
-          "INT-9.01/s4": "Below zero: 10. Above zero: 8 + 7 = 15. 15 - 10 = 5, so 5.",
+          "INT-9.01/s2": "Taking away (-7) is adding 7: 8 - 10 + 7 = 5.",
+          "INT-9.01/s3": "Taking away (-7) is adding 7: 8 - 10 + 7 = 5.",
+          "INT-9.01/s4": "Taking away (-7) is adding 7: 8 - 10 + 7 = 5.",
           "INT-9.01/s1": "Taking away a negative adds: - (-7) is + 7."
         },
         "templateId": "INT-9.01/t-std-three-numbers",
@@ -3667,9 +3679,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 10. Above zero: 2 + 2 = 4. 10 - 4 = 6, so -6.",
-          "INT-9.01/s3": "Below zero: 10. Above zero: 2 + 2 = 4. 10 - 4 = 6, so -6.",
-          "INT-9.01/s4": "Below zero: 10. Above zero: 2 + 2 = 4. 10 - 4 = 6, so -6.",
+          "INT-9.01/s2": "Taking away (-2) is adding 2: 2 - 10 + 2 = -6.",
+          "INT-9.01/s3": "Taking away (-2) is adding 2: 2 - 10 + 2 = -6.",
+          "INT-9.01/s4": "Taking away (-2) is adding 2: 2 - 10 + 2 = -6.",
           "INT-9.01/s1": "Taking away a negative adds: - (-2) is + 2."
         },
         "templateId": "INT-9.01/t-std-three-numbers",
@@ -3729,9 +3741,9 @@
           ]
         },
         "whys": {
-          "INT-9.01/s2": "Below zero: 21 + 29 = 50. Above zero: 18. 50 - 18 = 32, so -32.",
-          "INT-9.01/s3": "Below zero: 21 + 29 = 50. Above zero: 18. 50 - 18 = 32, so -32.",
-          "INT-9.01/s4": "Below zero: 21 + 29 = 50. Above zero: 18. 50 - 18 = 32, so -32.",
+          "INT-9.01/s2": "Taking away (-18) is adding 18: -21 + 18 - 29 = -32.",
+          "INT-9.01/s3": "Taking away (-18) is adding 18: -21 + 18 - 29 = -32.",
+          "INT-9.01/s4": "Taking away (-18) is adding 18: -21 + 18 - 29 = -32.",
           "INT-9.01/s1": "Taking away a negative adds: - (-18) is + 18."
         },
         "templateId": "INT-9.01/t-std-cancelled-debt",
@@ -3884,9 +3896,9 @@
           ]
         },
         "whys": {
-          "INT-9.01/s2": "Below zero: 26 + 47 = 73. Above zero: 16. 73 - 16 = 57, so -57.",
-          "INT-9.01/s3": "Below zero: 26 + 47 = 73. Above zero: 16. 73 - 16 = 57, so -57.",
-          "INT-9.01/s4": "Below zero: 26 + 47 = 73. Above zero: 16. 73 - 16 = 57, so -57.",
+          "INT-9.01/s2": "Taking away (-16) is adding 16: -26 + 16 - 47 = -57.",
+          "INT-9.01/s3": "Taking away (-16) is adding 16: -26 + 16 - 47 = -57.",
+          "INT-9.01/s4": "Taking away (-16) is adding 16: -26 + 16 - 47 = -57.",
           "INT-9.01/s1": "Taking away a negative adds: - (-16) is + 16."
         },
         "templateId": "INT-9.01/t-std-cancelled-debt",
@@ -3942,9 +3954,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 18. Above zero: 3. 18 - 3 = 15, so -15.",
-          "INT-9.01/s3": "Below zero: 18. Above zero: 3. 18 - 3 = 15, so -15.",
-          "INT-9.01/s4": "Below zero: 18. Above zero: 3. 18 - 3 = 15, so -15.",
+          "INT-9.01/s2": "Taking away (-3) is adding 3: -18 + 3 = -15.",
+          "INT-9.01/s3": "Taking away (-3) is adding 3: -18 + 3 = -15.",
+          "INT-9.01/s4": "Taking away (-3) is adding 3: -18 + 3 = -15.",
           "INT-9.01/s1": "Taking away a negative adds: - (-3) is + 3."
         },
         "templateId": "INT-9.01/t-std-subtract-from",
@@ -3994,9 +4006,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 15. Above zero: 3. 15 - 3 = 12, so -12.",
-          "INT-9.01/s3": "Below zero: 15. Above zero: 3. 15 - 3 = 12, so -12.",
-          "INT-9.01/s4": "Below zero: 15. Above zero: 3. 15 - 3 = 12, so -12.",
+          "INT-9.01/s2": "Taking away (-3) is adding 3: -15 + 3 = -12.",
+          "INT-9.01/s3": "Taking away (-3) is adding 3: -15 + 3 = -12.",
+          "INT-9.01/s4": "Taking away (-3) is adding 3: -15 + 3 = -12.",
           "INT-9.01/s1": "Taking away a negative adds: - (-3) is + 3."
         },
         "templateId": "INT-9.01/t-std-subtract-from",
@@ -4088,9 +4100,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 8. Above zero: 3 + 7 = 10. 10 - 8 = 2, so 2.",
-          "INT-9.01/s3": "Below zero: 8. Above zero: 3 + 7 = 10. 10 - 8 = 2, so 2.",
-          "INT-9.01/s4": "Below zero: 8. Above zero: 3 + 7 = 10. 10 - 8 = 2, so 2.",
+          "INT-9.01/s2": "Taking away (-7) is adding 7: 3 - 8 + 7 = 2.",
+          "INT-9.01/s3": "Taking away (-7) is adding 7: 3 - 8 + 7 = 2.",
+          "INT-9.01/s4": "Taking away (-7) is adding 7: 3 - 8 + 7 = 2.",
           "INT-9.01/s1": "Taking away a negative adds: - (-7) is + 7."
         },
         "templateId": "INT-9.01/t-std-three-numbers",
@@ -4185,9 +4197,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 20. Above zero: 6. 20 - 6 = 14, so -14.",
-          "INT-9.01/s3": "Below zero: 20. Above zero: 6. 20 - 6 = 14, so -14.",
-          "INT-9.01/s4": "Below zero: 20. Above zero: 6. 20 - 6 = 14, so -14.",
+          "INT-9.01/s2": "Taking away (-6) is adding 6: -20 + 6 = -14.",
+          "INT-9.01/s3": "Taking away (-6) is adding 6: -20 + 6 = -14.",
+          "INT-9.01/s4": "Taking away (-6) is adding 6: -20 + 6 = -14.",
           "INT-9.01/s1": "Taking away a negative adds: - (-6) is + 6."
         },
         "templateId": "INT-9.01/t-std-subtract-from",
@@ -4334,9 +4346,9 @@
           ]
         },
         "whys": {
-          "INT-9.01/s2": "Below zero: 29 + 41 = 70. Above zero: 9. 70 - 9 = 61, so -61.",
-          "INT-9.01/s3": "Below zero: 29 + 41 = 70. Above zero: 9. 70 - 9 = 61, so -61.",
-          "INT-9.01/s4": "Below zero: 29 + 41 = 70. Above zero: 9. 70 - 9 = 61, so -61.",
+          "INT-9.01/s2": "Taking away (-9) is adding 9: -29 + 9 - 41 = -61.",
+          "INT-9.01/s3": "Taking away (-9) is adding 9: -29 + 9 - 41 = -61.",
+          "INT-9.01/s4": "Taking away (-9) is adding 9: -29 + 9 - 41 = -61.",
           "INT-9.01/s1": "Taking away a negative adds: - (-9) is + 9."
         },
         "templateId": "INT-9.01/t-std-cancelled-debt",
@@ -4401,9 +4413,9 @@
           ]
         },
         "whys": {
-          "INT-9.01/s2": "Below zero: 25 + 29 = 54. Above zero: 18. 54 - 18 = 36, so -36.",
-          "INT-9.01/s3": "Below zero: 25 + 29 = 54. Above zero: 18. 54 - 18 = 36, so -36.",
-          "INT-9.01/s4": "Below zero: 25 + 29 = 54. Above zero: 18. 54 - 18 = 36, so -36.",
+          "INT-9.01/s2": "Taking away (-18) is adding 18: -25 + 18 - 29 = -36.",
+          "INT-9.01/s3": "Taking away (-18) is adding 18: -25 + 18 - 29 = -36.",
+          "INT-9.01/s4": "Taking away (-18) is adding 18: -25 + 18 - 29 = -36.",
           "INT-9.01/s1": "Taking away a negative adds: - (-18) is + 18."
         },
         "templateId": "INT-9.01/t-std-cancelled-debt",
@@ -4545,9 +4557,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 7. Above zero: 2 + 6 = 8. 8 - 7 = 1, so 1.",
-          "INT-9.01/s3": "Below zero: 7. Above zero: 2 + 6 = 8. 8 - 7 = 1, so 1.",
-          "INT-9.01/s4": "Below zero: 7. Above zero: 2 + 6 = 8. 8 - 7 = 1, so 1.",
+          "INT-9.01/s2": "Taking away (-6) is adding 6: 2 - 7 + 6 = 1.",
+          "INT-9.01/s3": "Taking away (-6) is adding 6: 2 - 7 + 6 = 1.",
+          "INT-9.01/s4": "Taking away (-6) is adding 6: 2 - 7 + 6 = 1.",
           "INT-9.01/s1": "Taking away a negative adds: - (-6) is + 6."
         },
         "templateId": "INT-9.01/t-std-three-numbers",
@@ -4596,9 +4608,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 12. Above zero: 8 + 8 = 16. 16 - 12 = 4, so 4.",
-          "INT-9.01/s3": "Below zero: 12. Above zero: 8 + 8 = 16. 16 - 12 = 4, so 4.",
-          "INT-9.01/s4": "Below zero: 12. Above zero: 8 + 8 = 16. 16 - 12 = 4, so 4.",
+          "INT-9.01/s2": "Taking away (-8) is adding 8: 8 - 12 + 8 = 4.",
+          "INT-9.01/s3": "Taking away (-8) is adding 8: 8 - 12 + 8 = 4.",
+          "INT-9.01/s4": "Taking away (-8) is adding 8: 8 - 12 + 8 = 4.",
           "INT-9.01/s1": "Taking away a negative adds: - (-8) is + 8."
         },
         "templateId": "INT-9.01/t-std-three-numbers",
@@ -4658,9 +4670,9 @@
           ]
         },
         "whys": {
-          "INT-9.01/s2": "Below zero: 38 + 55 = 93. Above zero: 12. 93 - 12 = 81, so -81.",
-          "INT-9.01/s3": "Below zero: 38 + 55 = 93. Above zero: 12. 93 - 12 = 81, so -81.",
-          "INT-9.01/s4": "Below zero: 38 + 55 = 93. Above zero: 12. 93 - 12 = 81, so -81.",
+          "INT-9.01/s2": "Taking away (-12) is adding 12: -38 + 12 - 55 = -81.",
+          "INT-9.01/s3": "Taking away (-12) is adding 12: -38 + 12 - 55 = -81.",
+          "INT-9.01/s4": "Taking away (-12) is adding 12: -38 + 12 - 55 = -81.",
           "INT-9.01/s1": "Taking away a negative adds: - (-12) is + 12."
         },
         "templateId": "INT-9.01/t-std-cancelled-debt",
@@ -4725,9 +4737,9 @@
           ]
         },
         "whys": {
-          "INT-9.01/s2": "Below zero: 45 + 54 = 99. Above zero: 8. 99 - 8 = 91, so -91.",
-          "INT-9.01/s3": "Below zero: 45 + 54 = 99. Above zero: 8. 99 - 8 = 91, so -91.",
-          "INT-9.01/s4": "Below zero: 45 + 54 = 99. Above zero: 8. 99 - 8 = 91, so -91.",
+          "INT-9.01/s2": "Taking away (-8) is adding 8: -45 + 8 - 54 = -91.",
+          "INT-9.01/s3": "Taking away (-8) is adding 8: -45 + 8 - 54 = -91.",
+          "INT-9.01/s4": "Taking away (-8) is adding 8: -45 + 8 - 54 = -91.",
           "INT-9.01/s1": "Taking away a negative adds: - (-8) is + 8."
         },
         "templateId": "INT-9.01/t-std-cancelled-debt",
@@ -4827,9 +4839,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 16. Above zero: 9. 16 - 9 = 7, so -7.",
-          "INT-9.01/s3": "Below zero: 16. Above zero: 9. 16 - 9 = 7, so -7.",
-          "INT-9.01/s4": "Below zero: 16. Above zero: 9. 16 - 9 = 7, so -7.",
+          "INT-9.01/s2": "Taking away (-9) is adding 9: -16 + 9 = -7.",
+          "INT-9.01/s3": "Taking away (-9) is adding 9: -16 + 9 = -7.",
+          "INT-9.01/s4": "Taking away (-9) is adding 9: -16 + 9 = -7.",
           "INT-9.01/s1": "Taking away a negative adds: - (-9) is + 9."
         },
         "templateId": "INT-9.01/t-std-subtract-from",
@@ -4888,9 +4900,9 @@
           ]
         },
         "whys": {
-          "INT-9.01/s2": "Below zero: 27 + 17 = 44. Above zero: 9. 44 - 9 = 35, so -35.",
-          "INT-9.01/s3": "Below zero: 27 + 17 = 44. Above zero: 9. 44 - 9 = 35, so -35.",
-          "INT-9.01/s4": "Below zero: 27 + 17 = 44. Above zero: 9. 44 - 9 = 35, so -35.",
+          "INT-9.01/s2": "Taking away (-9) is adding 9: -27 + 9 - 17 = -35.",
+          "INT-9.01/s3": "Taking away (-9) is adding 9: -27 + 9 - 17 = -35.",
+          "INT-9.01/s4": "Taking away (-9) is adding 9: -27 + 9 - 17 = -35.",
           "INT-9.01/s1": "Taking away a negative adds: - (-9) is + 9."
         },
         "templateId": "INT-9.01/t-std-cancelled-debt",
@@ -4955,9 +4967,9 @@
           ]
         },
         "whys": {
-          "INT-9.01/s2": "Below zero: 45 + 63 = 108. Above zero: 8. 108 - 8 = 100, so -100.",
-          "INT-9.01/s3": "Below zero: 45 + 63 = 108. Above zero: 8. 108 - 8 = 100, so -100.",
-          "INT-9.01/s4": "Below zero: 45 + 63 = 108. Above zero: 8. 108 - 8 = 100, so -100.",
+          "INT-9.01/s2": "Taking away (-8) is adding 8: -45 + 8 - 63 = -100.",
+          "INT-9.01/s3": "Taking away (-8) is adding 8: -45 + 8 - 63 = -100.",
+          "INT-9.01/s4": "Taking away (-8) is adding 8: -45 + 8 - 63 = -100.",
           "INT-9.01/s1": "Taking away a negative adds: - (-8) is + 8."
         },
         "templateId": "INT-9.01/t-std-cancelled-debt",
@@ -5013,9 +5025,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 10. Above zero: 5. 10 - 5 = 5, so -5.",
-          "INT-9.01/s3": "Below zero: 10. Above zero: 5. 10 - 5 = 5, so -5.",
-          "INT-9.01/s4": "Below zero: 10. Above zero: 5. 10 - 5 = 5, so -5.",
+          "INT-9.01/s2": "Taking away (-5) is adding 5: -10 + 5 = -5.",
+          "INT-9.01/s3": "Taking away (-5) is adding 5: -10 + 5 = -5.",
+          "INT-9.01/s4": "Taking away (-5) is adding 5: -10 + 5 = -5.",
           "INT-9.01/s1": "Taking away a negative adds: - (-5) is + 5."
         },
         "templateId": "INT-9.01/t-std-subtract-from",
@@ -5063,9 +5075,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 9. Above zero: 5 + 5 = 10. 10 - 9 = 1, so 1.",
-          "INT-9.01/s3": "Below zero: 9. Above zero: 5 + 5 = 10. 10 - 9 = 1, so 1.",
-          "INT-9.01/s4": "Below zero: 9. Above zero: 5 + 5 = 10. 10 - 9 = 1, so 1.",
+          "INT-9.01/s2": "Taking away (-5) is adding 5: 5 - 9 + 5 = 1.",
+          "INT-9.01/s3": "Taking away (-5) is adding 5: 5 - 9 + 5 = 1.",
+          "INT-9.01/s4": "Taking away (-5) is adding 5: 5 - 9 + 5 = 1.",
           "INT-9.01/s1": "Taking away a negative adds: - (-5) is + 5."
         },
         "templateId": "INT-9.01/t-std-three-numbers",
@@ -5125,9 +5137,9 @@
           ]
         },
         "whys": {
-          "INT-9.01/s2": "Below zero: 44 + 45 = 89. Above zero: 7. 89 - 7 = 82, so -82.",
-          "INT-9.01/s3": "Below zero: 44 + 45 = 89. Above zero: 7. 89 - 7 = 82, so -82.",
-          "INT-9.01/s4": "Below zero: 44 + 45 = 89. Above zero: 7. 89 - 7 = 82, so -82.",
+          "INT-9.01/s2": "Taking away (-7) is adding 7: -44 + 7 - 45 = -82.",
+          "INT-9.01/s3": "Taking away (-7) is adding 7: -44 + 7 - 45 = -82.",
+          "INT-9.01/s4": "Taking away (-7) is adding 7: -44 + 7 - 45 = -82.",
           "INT-9.01/s1": "Taking away a negative adds: - (-7) is + 7."
         },
         "templateId": "INT-9.01/t-std-cancelled-debt",
@@ -5192,9 +5204,9 @@
           ]
         },
         "whys": {
-          "INT-9.01/s2": "Below zero: 39 + 50 = 89. Above zero: 18. 89 - 18 = 71, so -71.",
-          "INT-9.01/s3": "Below zero: 39 + 50 = 89. Above zero: 18. 89 - 18 = 71, so -71.",
-          "INT-9.01/s4": "Below zero: 39 + 50 = 89. Above zero: 18. 89 - 18 = 71, so -71.",
+          "INT-9.01/s2": "Taking away (-18) is adding 18: -39 + 18 - 50 = -71.",
+          "INT-9.01/s3": "Taking away (-18) is adding 18: -39 + 18 - 50 = -71.",
+          "INT-9.01/s4": "Taking away (-18) is adding 18: -39 + 18 - 50 = -71.",
           "INT-9.01/s1": "Taking away a negative adds: - (-18) is + 18."
         },
         "templateId": "INT-9.01/t-std-cancelled-debt",
@@ -5248,9 +5260,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 11. Above zero: 7 + 7 = 14. 14 - 11 = 3, so 3.",
-          "INT-9.01/s3": "Below zero: 11. Above zero: 7 + 7 = 14. 14 - 11 = 3, so 3.",
-          "INT-9.01/s4": "Below zero: 11. Above zero: 7 + 7 = 14. 14 - 11 = 3, so 3.",
+          "INT-9.01/s2": "Taking away (-7) is adding 7: 7 - 11 + 7 = 3.",
+          "INT-9.01/s3": "Taking away (-7) is adding 7: 7 - 11 + 7 = 3.",
+          "INT-9.01/s4": "Taking away (-7) is adding 7: 7 - 11 + 7 = 3.",
           "INT-9.01/s1": "Taking away a negative adds: - (-7) is + 7."
         },
         "templateId": "INT-9.01/t-std-three-numbers",
@@ -5398,9 +5410,9 @@
           ]
         },
         "whys": {
-          "INT-9.01/s2": "Below zero: 26 + 37 = 63. Above zero: 13. 63 - 13 = 50, so -50.",
-          "INT-9.01/s3": "Below zero: 26 + 37 = 63. Above zero: 13. 63 - 13 = 50, so -50.",
-          "INT-9.01/s4": "Below zero: 26 + 37 = 63. Above zero: 13. 63 - 13 = 50, so -50.",
+          "INT-9.01/s2": "Taking away (-13) is adding 13: -26 + 13 - 37 = -50.",
+          "INT-9.01/s3": "Taking away (-13) is adding 13: -26 + 13 - 37 = -50.",
+          "INT-9.01/s4": "Taking away (-13) is adding 13: -26 + 13 - 37 = -50.",
           "INT-9.01/s1": "Taking away a negative adds: - (-13) is + 13."
         },
         "templateId": "INT-9.01/t-std-cancelled-debt",
@@ -5456,9 +5468,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 8. Above zero: 4 + 3 = 7. 8 - 7 = 1, so -1.",
-          "INT-9.01/s3": "Below zero: 8. Above zero: 4 + 3 = 7. 8 - 7 = 1, so -1.",
-          "INT-9.01/s4": "Below zero: 8. Above zero: 4 + 3 = 7. 8 - 7 = 1, so -1.",
+          "INT-9.01/s2": "Taking away (-3) is adding 3: 4 - 8 + 3 = -1.",
+          "INT-9.01/s3": "Taking away (-3) is adding 3: 4 - 8 + 3 = -1.",
+          "INT-9.01/s4": "Taking away (-3) is adding 3: 4 - 8 + 3 = -1.",
           "INT-9.01/s1": "Taking away a negative adds: - (-3) is + 3."
         },
         "templateId": "INT-9.01/t-std-three-numbers",
@@ -5509,9 +5521,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 19. Above zero: 3. 19 - 3 = 16, so -16.",
-          "INT-9.01/s3": "Below zero: 19. Above zero: 3. 19 - 3 = 16, so -16.",
-          "INT-9.01/s4": "Below zero: 19. Above zero: 3. 19 - 3 = 16, so -16.",
+          "INT-9.01/s2": "Taking away (-3) is adding 3: -19 + 3 = -16.",
+          "INT-9.01/s3": "Taking away (-3) is adding 3: -19 + 3 = -16.",
+          "INT-9.01/s4": "Taking away (-3) is adding 3: -19 + 3 = -16.",
           "INT-9.01/s1": "Taking away a negative adds: - (-3) is + 3."
         },
         "templateId": "INT-9.01/t-std-subtract-from",
@@ -5570,9 +5582,9 @@
           ]
         },
         "whys": {
-          "INT-9.01/s2": "Below zero: 34 + 33 = 67. Above zero: 16. 67 - 16 = 51, so -51.",
-          "INT-9.01/s3": "Below zero: 34 + 33 = 67. Above zero: 16. 67 - 16 = 51, so -51.",
-          "INT-9.01/s4": "Below zero: 34 + 33 = 67. Above zero: 16. 67 - 16 = 51, so -51.",
+          "INT-9.01/s2": "Taking away (-16) is adding 16: -34 + 16 - 33 = -51.",
+          "INT-9.01/s3": "Taking away (-16) is adding 16: -34 + 16 - 33 = -51.",
+          "INT-9.01/s4": "Taking away (-16) is adding 16: -34 + 16 - 33 = -51.",
           "INT-9.01/s1": "Taking away a negative adds: - (-16) is + 16."
         },
         "templateId": "INT-9.01/t-std-cancelled-debt",
@@ -5758,9 +5770,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 8. Above zero: 6 + 6 = 12. 12 - 8 = 4, so 4.",
-          "INT-9.01/s3": "Below zero: 8. Above zero: 6 + 6 = 12. 12 - 8 = 4, so 4.",
-          "INT-9.01/s4": "Below zero: 8. Above zero: 6 + 6 = 12. 12 - 8 = 4, so 4.",
+          "INT-9.01/s2": "Taking away (-6) is adding 6: 6 - 8 + 6 = 4.",
+          "INT-9.01/s3": "Taking away (-6) is adding 6: 6 - 8 + 6 = 4.",
+          "INT-9.01/s4": "Taking away (-6) is adding 6: 6 - 8 + 6 = 4.",
           "INT-9.01/s1": "Taking away a negative adds: - (-6) is + 6."
         },
         "templateId": "INT-9.01/t-std-three-numbers",
@@ -5811,9 +5823,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 11. Above zero: 4 + 3 = 7. 11 - 7 = 4, so -4.",
-          "INT-9.01/s3": "Below zero: 11. Above zero: 4 + 3 = 7. 11 - 7 = 4, so -4.",
-          "INT-9.01/s4": "Below zero: 11. Above zero: 4 + 3 = 7. 11 - 7 = 4, so -4.",
+          "INT-9.01/s2": "Taking away (-3) is adding 3: 4 - 11 + 3 = -4.",
+          "INT-9.01/s3": "Taking away (-3) is adding 3: 4 - 11 + 3 = -4.",
+          "INT-9.01/s4": "Taking away (-3) is adding 3: 4 - 11 + 3 = -4.",
           "INT-9.01/s1": "Taking away a negative adds: - (-3) is + 3."
         },
         "templateId": "INT-9.01/t-std-three-numbers",
@@ -5862,9 +5874,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 7. Above zero: 4 + 8 = 12. 12 - 7 = 5, so 5.",
-          "INT-9.01/s3": "Below zero: 7. Above zero: 4 + 8 = 12. 12 - 7 = 5, so 5.",
-          "INT-9.01/s4": "Below zero: 7. Above zero: 4 + 8 = 12. 12 - 7 = 5, so 5.",
+          "INT-9.01/s2": "Taking away (-8) is adding 8: 4 - 7 + 8 = 5.",
+          "INT-9.01/s3": "Taking away (-8) is adding 8: 4 - 7 + 8 = 5.",
+          "INT-9.01/s4": "Taking away (-8) is adding 8: 4 - 7 + 8 = 5.",
           "INT-9.01/s1": "Taking away a negative adds: - (-8) is + 8."
         },
         "templateId": "INT-9.01/t-std-three-numbers",
@@ -5924,9 +5936,9 @@
           ]
         },
         "whys": {
-          "INT-9.01/s2": "Below zero: 25 + 29 = 54. Above zero: 7. 54 - 7 = 47, so -47.",
-          "INT-9.01/s3": "Below zero: 25 + 29 = 54. Above zero: 7. 54 - 7 = 47, so -47.",
-          "INT-9.01/s4": "Below zero: 25 + 29 = 54. Above zero: 7. 54 - 7 = 47, so -47.",
+          "INT-9.01/s2": "Taking away (-7) is adding 7: -25 + 7 - 29 = -47.",
+          "INT-9.01/s3": "Taking away (-7) is adding 7: -25 + 7 - 29 = -47.",
+          "INT-9.01/s4": "Taking away (-7) is adding 7: -25 + 7 - 29 = -47.",
           "INT-9.01/s1": "Taking away a negative adds: - (-7) is + 7."
         },
         "templateId": "INT-9.01/t-std-cancelled-debt",
@@ -6026,9 +6038,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 11. Above zero: 7. 11 - 7 = 4, so -4.",
-          "INT-9.01/s3": "Below zero: 11. Above zero: 7. 11 - 7 = 4, so -4.",
-          "INT-9.01/s4": "Below zero: 11. Above zero: 7. 11 - 7 = 4, so -4.",
+          "INT-9.01/s2": "Taking away (-7) is adding 7: -11 + 7 = -4.",
+          "INT-9.01/s3": "Taking away (-7) is adding 7: -11 + 7 = -4.",
+          "INT-9.01/s4": "Taking away (-7) is adding 7: -11 + 7 = -4.",
           "INT-9.01/s1": "Taking away a negative adds: - (-7) is + 7."
         },
         "templateId": "INT-9.01/t-std-subtract-from",
@@ -6087,9 +6099,9 @@
           ]
         },
         "whys": {
-          "INT-9.01/s2": "Below zero: 31 + 31 = 62. Above zero: 8. 62 - 8 = 54, so -54.",
-          "INT-9.01/s3": "Below zero: 31 + 31 = 62. Above zero: 8. 62 - 8 = 54, so -54.",
-          "INT-9.01/s4": "Below zero: 31 + 31 = 62. Above zero: 8. 62 - 8 = 54, so -54.",
+          "INT-9.01/s2": "Taking away (-8) is adding 8: -31 + 8 - 31 = -54.",
+          "INT-9.01/s3": "Taking away (-8) is adding 8: -31 + 8 - 31 = -54.",
+          "INT-9.01/s4": "Taking away (-8) is adding 8: -31 + 8 - 31 = -54.",
           "INT-9.01/s1": "Taking away a negative adds: - (-8) is + 8."
         },
         "templateId": "INT-9.01/t-std-cancelled-debt",
@@ -6154,9 +6166,9 @@
           ]
         },
         "whys": {
-          "INT-9.01/s2": "Below zero: 33 + 56 = 89. Above zero: 13. 89 - 13 = 76, so -76.",
-          "INT-9.01/s3": "Below zero: 33 + 56 = 89. Above zero: 13. 89 - 13 = 76, so -76.",
-          "INT-9.01/s4": "Below zero: 33 + 56 = 89. Above zero: 13. 89 - 13 = 76, so -76.",
+          "INT-9.01/s2": "Taking away (-13) is adding 13: -33 + 13 - 56 = -76.",
+          "INT-9.01/s3": "Taking away (-13) is adding 13: -33 + 13 - 56 = -76.",
+          "INT-9.01/s4": "Taking away (-13) is adding 13: -33 + 13 - 56 = -76.",
           "INT-9.01/s1": "Taking away a negative adds: - (-13) is + 13."
         },
         "templateId": "INT-9.01/t-std-cancelled-debt",
@@ -6221,9 +6233,9 @@
           ]
         },
         "whys": {
-          "INT-9.01/s2": "Below zero: 45 + 36 = 81. Above zero: 5. 81 - 5 = 76, so -76.",
-          "INT-9.01/s3": "Below zero: 45 + 36 = 81. Above zero: 5. 81 - 5 = 76, so -76.",
-          "INT-9.01/s4": "Below zero: 45 + 36 = 81. Above zero: 5. 81 - 5 = 76, so -76.",
+          "INT-9.01/s2": "Taking away (-5) is adding 5: -45 + 5 - 36 = -76.",
+          "INT-9.01/s3": "Taking away (-5) is adding 5: -45 + 5 - 36 = -76.",
+          "INT-9.01/s4": "Taking away (-5) is adding 5: -45 + 5 - 36 = -76.",
           "INT-9.01/s1": "Taking away a negative adds: - (-5) is + 5."
         },
         "templateId": "INT-9.01/t-std-cancelled-debt",
@@ -6277,9 +6289,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 5. Above zero: 2 + 6 = 8. 8 - 5 = 3, so 3.",
-          "INT-9.01/s3": "Below zero: 5. Above zero: 2 + 6 = 8. 8 - 5 = 3, so 3.",
-          "INT-9.01/s4": "Below zero: 5. Above zero: 2 + 6 = 8. 8 - 5 = 3, so 3.",
+          "INT-9.01/s2": "Taking away (-6) is adding 6: 2 - 5 + 6 = 3.",
+          "INT-9.01/s3": "Taking away (-6) is adding 6: 2 - 5 + 6 = 3.",
+          "INT-9.01/s4": "Taking away (-6) is adding 6: 2 - 5 + 6 = 3.",
           "INT-9.01/s1": "Taking away a negative adds: - (-6) is + 6."
         },
         "templateId": "INT-9.01/t-std-three-numbers",
@@ -6330,9 +6342,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 12. Above zero: 9. 12 - 9 = 3, so -3.",
-          "INT-9.01/s3": "Below zero: 12. Above zero: 9. 12 - 9 = 3, so -3.",
-          "INT-9.01/s4": "Below zero: 12. Above zero: 9. 12 - 9 = 3, so -3.",
+          "INT-9.01/s2": "Taking away (-9) is adding 9: -12 + 9 = -3.",
+          "INT-9.01/s3": "Taking away (-9) is adding 9: -12 + 9 = -3.",
+          "INT-9.01/s4": "Taking away (-9) is adding 9: -12 + 9 = -3.",
           "INT-9.01/s1": "Taking away a negative adds: - (-9) is + 9."
         },
         "templateId": "INT-9.01/t-std-subtract-from",
@@ -6382,9 +6394,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 14. Above zero: 9. 14 - 9 = 5, so -5.",
-          "INT-9.01/s3": "Below zero: 14. Above zero: 9. 14 - 9 = 5, so -5.",
-          "INT-9.01/s4": "Below zero: 14. Above zero: 9. 14 - 9 = 5, so -5.",
+          "INT-9.01/s2": "Taking away (-9) is adding 9: -14 + 9 = -5.",
+          "INT-9.01/s3": "Taking away (-9) is adding 9: -14 + 9 = -5.",
+          "INT-9.01/s4": "Taking away (-9) is adding 9: -14 + 9 = -5.",
           "INT-9.01/s1": "Taking away a negative adds: - (-9) is + 9."
         },
         "templateId": "INT-9.01/t-std-subtract-from",
@@ -6443,9 +6455,9 @@
           ]
         },
         "whys": {
-          "INT-9.01/s2": "Below zero: 39 + 59 = 98. Above zero: 11. 98 - 11 = 87, so -87.",
-          "INT-9.01/s3": "Below zero: 39 + 59 = 98. Above zero: 11. 98 - 11 = 87, so -87.",
-          "INT-9.01/s4": "Below zero: 39 + 59 = 98. Above zero: 11. 98 - 11 = 87, so -87.",
+          "INT-9.01/s2": "Taking away (-11) is adding 11: -39 + 11 - 59 = -87.",
+          "INT-9.01/s3": "Taking away (-11) is adding 11: -39 + 11 - 59 = -87.",
+          "INT-9.01/s4": "Taking away (-11) is adding 11: -39 + 11 - 59 = -87.",
           "INT-9.01/s1": "Taking away a negative adds: - (-11) is + 11."
         },
         "templateId": "INT-9.01/t-std-cancelled-debt",
@@ -6510,9 +6522,9 @@
           ]
         },
         "whys": {
-          "INT-9.01/s2": "Below zero: 36 + 56 = 92. Above zero: 14. 92 - 14 = 78, so -78.",
-          "INT-9.01/s3": "Below zero: 36 + 56 = 92. Above zero: 14. 92 - 14 = 78, so -78.",
-          "INT-9.01/s4": "Below zero: 36 + 56 = 92. Above zero: 14. 92 - 14 = 78, so -78.",
+          "INT-9.01/s2": "Taking away (-14) is adding 14: -36 + 14 - 56 = -78.",
+          "INT-9.01/s3": "Taking away (-14) is adding 14: -36 + 14 - 56 = -78.",
+          "INT-9.01/s4": "Taking away (-14) is adding 14: -36 + 14 - 56 = -78.",
           "INT-9.01/s1": "Taking away a negative adds: - (-14) is + 14."
         },
         "templateId": "INT-9.01/t-std-cancelled-debt",
@@ -6577,9 +6589,9 @@
           ]
         },
         "whys": {
-          "INT-9.01/s2": "Below zero: 23 + 29 = 52. Above zero: 8. 52 - 8 = 44, so -44.",
-          "INT-9.01/s3": "Below zero: 23 + 29 = 52. Above zero: 8. 52 - 8 = 44, so -44.",
-          "INT-9.01/s4": "Below zero: 23 + 29 = 52. Above zero: 8. 52 - 8 = 44, so -44.",
+          "INT-9.01/s2": "Taking away (-8) is adding 8: -23 + 8 - 29 = -44.",
+          "INT-9.01/s3": "Taking away (-8) is adding 8: -23 + 8 - 29 = -44.",
+          "INT-9.01/s4": "Taking away (-8) is adding 8: -23 + 8 - 29 = -44.",
           "INT-9.01/s1": "Taking away a negative adds: - (-8) is + 8."
         },
         "templateId": "INT-9.01/t-std-cancelled-debt",
@@ -6688,9 +6700,9 @@
           ]
         },
         "whys": {
-          "INT-9.01/s2": "Below zero: 29 + 50 = 79. Above zero: 5. 79 - 5 = 74, so -74.",
-          "INT-9.01/s3": "Below zero: 29 + 50 = 79. Above zero: 5. 79 - 5 = 74, so -74.",
-          "INT-9.01/s4": "Below zero: 29 + 50 = 79. Above zero: 5. 79 - 5 = 74, so -74.",
+          "INT-9.01/s2": "Taking away (-5) is adding 5: -29 + 5 - 50 = -74.",
+          "INT-9.01/s3": "Taking away (-5) is adding 5: -29 + 5 - 50 = -74.",
+          "INT-9.01/s4": "Taking away (-5) is adding 5: -29 + 5 - 50 = -74.",
           "INT-9.01/s1": "Taking away a negative adds: - (-5) is + 5."
         },
         "templateId": "INT-9.01/t-std-cancelled-debt",
@@ -6888,9 +6900,9 @@
           ]
         },
         "whys": {
-          "INT-9.01/s2": "Both are above zero: 1 + 7 = 8, so 8.",
-          "INT-9.01/s3": "Both are above zero: 1 + 7 = 8, so 8.",
-          "INT-9.01/s4": "Both are above zero: 1 + 7 = 8, so 8.",
+          "INT-9.01/s2": "Taking away (-7) is adding 7: 1 + 7 = 8.",
+          "INT-9.01/s3": "Taking away (-7) is adding 7: 1 + 7 = 8.",
+          "INT-9.01/s4": "Taking away (-7) is adding 7: 1 + 7 = 8.",
           "INT-9.01/s1": "Taking away a negative adds: - (-7) is + 7."
         },
         "templateId": "INT-9.01/t-exam-temperature",
@@ -6994,9 +7006,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 6. Above zero: 4 + 4 = 8. 8 - 6 = 2, so 2.",
-          "INT-9.01/s3": "Below zero: 6. Above zero: 4 + 4 = 8. 8 - 6 = 2, so 2.",
-          "INT-9.01/s4": "Below zero: 6. Above zero: 4 + 4 = 8. 8 - 6 = 2, so 2.",
+          "INT-9.01/s2": "Taking away (-4) is adding 4: -6 + 4 + 4 = 2.",
+          "INT-9.01/s3": "Taking away (-4) is adding 4: -6 + 4 + 4 = 2.",
+          "INT-9.01/s4": "Taking away (-4) is adding 4: -6 + 4 + 4 = 2.",
           "INT-9.01/s1": "Taking away a negative adds: - (-4) is + 4."
         },
         "templateId": "INT-9.01/t-exam-two-steps",
@@ -7245,9 +7257,9 @@
           ]
         },
         "whys": {
-          "INT-9.01/s2": "Both are above zero: 4 + 3 = 7, so 7.",
-          "INT-9.01/s3": "Both are above zero: 4 + 3 = 7, so 7.",
-          "INT-9.01/s4": "Both are above zero: 4 + 3 = 7, so 7.",
+          "INT-9.01/s2": "Taking away (-3) is adding 3: 4 + 3 = 7.",
+          "INT-9.01/s3": "Taking away (-3) is adding 3: 4 + 3 = 7.",
+          "INT-9.01/s4": "Taking away (-3) is adding 3: 4 + 3 = 7.",
           "INT-9.01/s1": "Taking away a negative adds: - (-3) is + 3."
         },
         "templateId": "INT-9.01/t-exam-temperature",
@@ -7364,9 +7376,9 @@
           ]
         },
         "whys": {
-          "INT-9.01/s2": "Below zero: 4. Above zero: 22. 22 - 4 = 18, so 18.",
-          "INT-9.01/s3": "Below zero: 4. Above zero: 22. 22 - 4 = 18, so 18.",
-          "INT-9.01/s4": "Below zero: 4. Above zero: 22. 22 - 4 = 18, so 18.",
+          "INT-9.01/s2": "Taking away (-22) is adding 22: -4 + 22 = 18.",
+          "INT-9.01/s3": "Taking away (-22) is adding 22: -4 + 22 = 18.",
+          "INT-9.01/s4": "Taking away (-22) is adding 22: -4 + 22 = 18.",
           "INT-9.01/s1": "Taking away a negative adds: - (-22) is + 22."
         },
         "templateId": "INT-9.01/t-exam-robot",
@@ -7410,9 +7422,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 4. Above zero: 2 + 5 = 7. 7 - 4 = 3, so 3.",
-          "INT-9.01/s3": "Below zero: 4. Above zero: 2 + 5 = 7. 7 - 4 = 3, so 3.",
-          "INT-9.01/s4": "Below zero: 4. Above zero: 2 + 5 = 7. 7 - 4 = 3, so 3.",
+          "INT-9.01/s2": "Taking away (-5) is adding 5: 2 - 4 + 5 = 3.",
+          "INT-9.01/s3": "Taking away (-5) is adding 5: 2 - 4 + 5 = 3.",
+          "INT-9.01/s4": "Taking away (-5) is adding 5: 2 - 4 + 5 = 3.",
           "INT-9.01/s1": "Taking away a negative adds: - (-5) is + 5."
         },
         "templateId": "INT-9.01/t-exam-chain",
@@ -7472,9 +7484,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 4 + 8 = 12. Above zero: 2 + 5 = 7. 12 - 7 = 5, so -5.",
-          "INT-9.01/s3": "Below zero: 4 + 8 = 12. Above zero: 2 + 5 = 7. 12 - 7 = 5, so -5.",
-          "INT-9.01/s4": "Below zero: 4 + 8 = 12. Above zero: 2 + 5 = 7. 12 - 7 = 5, so -5.",
+          "INT-9.01/s2": "Taking away (-5) is adding 5: 2 - 4 + 5 - 8 = -5.",
+          "INT-9.01/s3": "Taking away (-5) is adding 5: 2 - 4 + 5 - 8 = -5.",
+          "INT-9.01/s4": "Taking away (-5) is adding 5: 2 - 4 + 5 - 8 = -5.",
           "INT-9.01/s1": "Taking away a negative adds: - (-5) is + 5."
         },
         "templateId": "INT-9.01/t-exam-chain",
@@ -7667,9 +7679,9 @@
           ]
         },
         "whys": {
-          "INT-9.01/s2": "Both are above zero: 6 + 3 = 9, so 9.",
-          "INT-9.01/s3": "Both are above zero: 6 + 3 = 9, so 9.",
-          "INT-9.01/s4": "Both are above zero: 6 + 3 = 9, so 9.",
+          "INT-9.01/s2": "Taking away (-3) is adding 3: 6 + 3 = 9.",
+          "INT-9.01/s3": "Taking away (-3) is adding 3: 6 + 3 = 9.",
+          "INT-9.01/s4": "Taking away (-3) is adding 3: 6 + 3 = 9.",
           "INT-9.01/s1": "Taking away a negative adds: - (-3) is + 3."
         },
         "templateId": "INT-9.01/t-exam-temperature",
@@ -7713,9 +7725,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 7. Above zero: 5 + 3 = 8. 8 - 7 = 1, so 1.",
-          "INT-9.01/s3": "Below zero: 7. Above zero: 5 + 3 = 8. 8 - 7 = 1, so 1.",
-          "INT-9.01/s4": "Below zero: 7. Above zero: 5 + 3 = 8. 8 - 7 = 1, so 1.",
+          "INT-9.01/s2": "Taking away (-3) is adding 3: 5 - 7 + 3 = 1.",
+          "INT-9.01/s3": "Taking away (-3) is adding 3: 5 - 7 + 3 = 1.",
+          "INT-9.01/s4": "Taking away (-3) is adding 3: 5 - 7 + 3 = 1.",
           "INT-9.01/s1": "Taking away a negative adds: - (-3) is + 3."
         },
         "templateId": "INT-9.01/t-exam-chain",
@@ -7775,9 +7787,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 7 + 9 = 16. Above zero: 5 + 3 = 8. 16 - 8 = 8, so -8.",
-          "INT-9.01/s3": "Below zero: 7 + 9 = 16. Above zero: 5 + 3 = 8. 16 - 8 = 8, so -8.",
-          "INT-9.01/s4": "Below zero: 7 + 9 = 16. Above zero: 5 + 3 = 8. 16 - 8 = 8, so -8.",
+          "INT-9.01/s2": "Taking away (-3) is adding 3: 5 - 7 + 3 - 9 = -8.",
+          "INT-9.01/s3": "Taking away (-3) is adding 3: 5 - 7 + 3 - 9 = -8.",
+          "INT-9.01/s4": "Taking away (-3) is adding 3: 5 - 7 + 3 - 9 = -8.",
           "INT-9.01/s1": "Taking away a negative adds: - (-3) is + 3."
         },
         "templateId": "INT-9.01/t-exam-chain",
@@ -7831,9 +7843,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 8. Above zero: 5 + 8 = 13. 13 - 8 = 5, so 5.",
-          "INT-9.01/s3": "Below zero: 8. Above zero: 5 + 8 = 13. 13 - 8 = 5, so 5.",
-          "INT-9.01/s4": "Below zero: 8. Above zero: 5 + 8 = 13. 13 - 8 = 5, so 5.",
+          "INT-9.01/s2": "Taking away (-8) is adding 8: 5 - 8 + 8 = 5.",
+          "INT-9.01/s3": "Taking away (-8) is adding 8: 5 - 8 + 8 = 5.",
+          "INT-9.01/s4": "Taking away (-8) is adding 8: 5 - 8 + 8 = 5.",
           "INT-9.01/s1": "Taking away a negative adds: - (-8) is + 8."
         },
         "templateId": "INT-9.01/t-exam-chain",
@@ -7893,9 +7905,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 8 + 9 = 17. Above zero: 5 + 8 = 13. 17 - 13 = 4, so -4.",
-          "INT-9.01/s3": "Below zero: 8 + 9 = 17. Above zero: 5 + 8 = 13. 17 - 13 = 4, so -4.",
-          "INT-9.01/s4": "Below zero: 8 + 9 = 17. Above zero: 5 + 8 = 13. 17 - 13 = 4, so -4.",
+          "INT-9.01/s2": "Taking away (-8) is adding 8: 5 - 8 + 8 - 9 = -4.",
+          "INT-9.01/s3": "Taking away (-8) is adding 8: 5 - 8 + 8 - 9 = -4.",
+          "INT-9.01/s4": "Taking away (-8) is adding 8: 5 - 8 + 8 - 9 = -4.",
           "INT-9.01/s1": "Taking away a negative adds: - (-8) is + 8."
         },
         "templateId": "INT-9.01/t-exam-chain",
@@ -7951,9 +7963,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 11. Above zero: 7 + 2 = 9. 11 - 9 = 2, so -2.",
-          "INT-9.01/s3": "Below zero: 11. Above zero: 7 + 2 = 9. 11 - 9 = 2, so -2.",
-          "INT-9.01/s4": "Below zero: 11. Above zero: 7 + 2 = 9. 11 - 9 = 2, so -2.",
+          "INT-9.01/s2": "Taking away (-2) is adding 2: 7 - 11 + 2 = -2.",
+          "INT-9.01/s3": "Taking away (-2) is adding 2: 7 - 11 + 2 = -2.",
+          "INT-9.01/s4": "Taking away (-2) is adding 2: 7 - 11 + 2 = -2.",
           "INT-9.01/s1": "Taking away a negative adds: - (-2) is + 2."
         },
         "templateId": "INT-9.01/t-exam-chain",
@@ -8013,9 +8025,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 11 + 7 = 18. Above zero: 7 + 2 = 9. 18 - 9 = 9, so -9.",
-          "INT-9.01/s3": "Below zero: 11 + 7 = 18. Above zero: 7 + 2 = 9. 18 - 9 = 9, so -9.",
-          "INT-9.01/s4": "Below zero: 11 + 7 = 18. Above zero: 7 + 2 = 9. 18 - 9 = 9, so -9.",
+          "INT-9.01/s2": "Taking away (-2) is adding 2: 7 - 11 + 2 - 7 = -9.",
+          "INT-9.01/s3": "Taking away (-2) is adding 2: 7 - 11 + 2 - 7 = -9.",
+          "INT-9.01/s4": "Taking away (-2) is adding 2: 7 - 11 + 2 - 7 = -9.",
           "INT-9.01/s1": "Taking away a negative adds: - (-2) is + 2."
         },
         "templateId": "INT-9.01/t-exam-chain",
@@ -8208,9 +8220,9 @@
           ]
         },
         "whys": {
-          "INT-9.01/s2": "Both are above zero: 7 + 4 = 11, so 11.",
-          "INT-9.01/s3": "Both are above zero: 7 + 4 = 11, so 11.",
-          "INT-9.01/s4": "Both are above zero: 7 + 4 = 11, so 11.",
+          "INT-9.01/s2": "Taking away (-4) is adding 4: 7 + 4 = 11.",
+          "INT-9.01/s3": "Taking away (-4) is adding 4: 7 + 4 = 11.",
+          "INT-9.01/s4": "Taking away (-4) is adding 4: 7 + 4 = 11.",
           "INT-9.01/s1": "Taking away a negative adds: - (-4) is + 4."
         },
         "templateId": "INT-9.01/t-exam-temperature",
@@ -8327,9 +8339,9 @@
           ]
         },
         "whys": {
-          "INT-9.01/s2": "Below zero: 13. Above zero: 25. 25 - 13 = 12, so 12.",
-          "INT-9.01/s3": "Below zero: 13. Above zero: 25. 25 - 13 = 12, so 12.",
-          "INT-9.01/s4": "Below zero: 13. Above zero: 25. 25 - 13 = 12, so 12.",
+          "INT-9.01/s2": "Taking away (-25) is adding 25: -13 + 25 = 12.",
+          "INT-9.01/s3": "Taking away (-25) is adding 25: -13 + 25 = 12.",
+          "INT-9.01/s4": "Taking away (-25) is adding 25: -13 + 25 = 12.",
           "INT-9.01/s1": "Taking away a negative adds: - (-25) is + 25."
         },
         "templateId": "INT-9.01/t-exam-robot",
@@ -8425,9 +8437,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 11. Above zero: 9 + 8 = 17. 17 - 11 = 6, so 6.",
-          "INT-9.01/s3": "Below zero: 11. Above zero: 9 + 8 = 17. 17 - 11 = 6, so 6.",
-          "INT-9.01/s4": "Below zero: 11. Above zero: 9 + 8 = 17. 17 - 11 = 6, so 6.",
+          "INT-9.01/s2": "Taking away (-8) is adding 8: -11 + 9 + 8 = 6.",
+          "INT-9.01/s3": "Taking away (-8) is adding 8: -11 + 9 + 8 = 6.",
+          "INT-9.01/s4": "Taking away (-8) is adding 8: -11 + 9 + 8 = 6.",
           "INT-9.01/s1": "Taking away a negative adds: - (-8) is + 8."
         },
         "templateId": "INT-9.01/t-exam-two-steps",
@@ -8482,9 +8494,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 10. Above zero: 4 + 3 = 7. 10 - 7 = 3, so -3.",
-          "INT-9.01/s3": "Below zero: 10. Above zero: 4 + 3 = 7. 10 - 7 = 3, so -3.",
-          "INT-9.01/s4": "Below zero: 10. Above zero: 4 + 3 = 7. 10 - 7 = 3, so -3.",
+          "INT-9.01/s2": "Taking away (-3) is adding 3: 4 - 10 + 3 = -3.",
+          "INT-9.01/s3": "Taking away (-3) is adding 3: 4 - 10 + 3 = -3.",
+          "INT-9.01/s4": "Taking away (-3) is adding 3: 4 - 10 + 3 = -3.",
           "INT-9.01/s1": "Taking away a negative adds: - (-3) is + 3."
         },
         "templateId": "INT-9.01/t-exam-chain",
@@ -8544,9 +8556,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 10 + 7 = 17. Above zero: 4 + 3 = 7. 17 - 7 = 10, so -10.",
-          "INT-9.01/s3": "Below zero: 10 + 7 = 17. Above zero: 4 + 3 = 7. 17 - 7 = 10, so -10.",
-          "INT-9.01/s4": "Below zero: 10 + 7 = 17. Above zero: 4 + 3 = 7. 17 - 7 = 10, so -10.",
+          "INT-9.01/s2": "Taking away (-3) is adding 3: 4 - 10 + 3 - 7 = -10.",
+          "INT-9.01/s3": "Taking away (-3) is adding 3: 4 - 10 + 3 - 7 = -10.",
+          "INT-9.01/s4": "Taking away (-3) is adding 3: 4 - 10 + 3 - 7 = -10.",
           "INT-9.01/s1": "Taking away a negative adds: - (-3) is + 3."
         },
         "templateId": "INT-9.01/t-exam-chain",
@@ -8681,9 +8693,9 @@
           ]
         },
         "whys": {
-          "INT-9.01/s2": "Both are above zero: 3 + 3 = 6, so 6.",
-          "INT-9.01/s3": "Both are above zero: 3 + 3 = 6, so 6.",
-          "INT-9.01/s4": "Both are above zero: 3 + 3 = 6, so 6.",
+          "INT-9.01/s2": "Taking away (-3) is adding 3: 3 + 3 = 6.",
+          "INT-9.01/s3": "Taking away (-3) is adding 3: 3 + 3 = 6.",
+          "INT-9.01/s4": "Taking away (-3) is adding 3: 3 + 3 = 6.",
           "INT-9.01/s1": "Taking away a negative adds: - (-3) is + 3."
         },
         "templateId": "INT-9.01/t-exam-temperature",
@@ -8729,9 +8741,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 10. Above zero: 2 + 2 = 4. 10 - 4 = 6, so -6.",
-          "INT-9.01/s3": "Below zero: 10. Above zero: 2 + 2 = 4. 10 - 4 = 6, so -6.",
-          "INT-9.01/s4": "Below zero: 10. Above zero: 2 + 2 = 4. 10 - 4 = 6, so -6.",
+          "INT-9.01/s2": "Taking away (-2) is adding 2: 2 - 10 + 2 = -6.",
+          "INT-9.01/s3": "Taking away (-2) is adding 2: 2 - 10 + 2 = -6.",
+          "INT-9.01/s4": "Taking away (-2) is adding 2: 2 - 10 + 2 = -6.",
           "INT-9.01/s1": "Taking away a negative adds: - (-2) is + 2."
         },
         "templateId": "INT-9.01/t-exam-chain",
@@ -8791,9 +8803,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 10 + 6 = 16. Above zero: 2 + 2 = 4. 16 - 4 = 12, so -12.",
-          "INT-9.01/s3": "Below zero: 10 + 6 = 16. Above zero: 2 + 2 = 4. 16 - 4 = 12, so -12.",
-          "INT-9.01/s4": "Below zero: 10 + 6 = 16. Above zero: 2 + 2 = 4. 16 - 4 = 12, so -12.",
+          "INT-9.01/s2": "Taking away (-2) is adding 2: 2 - 10 + 2 - 6 = -12.",
+          "INT-9.01/s3": "Taking away (-2) is adding 2: 2 - 10 + 2 - 6 = -12.",
+          "INT-9.01/s4": "Taking away (-2) is adding 2: 2 - 10 + 2 - 6 = -12.",
           "INT-9.01/s1": "Taking away a negative adds: - (-2) is + 2."
         },
         "templateId": "INT-9.01/t-exam-chain",
@@ -8986,9 +8998,9 @@
           ]
         },
         "whys": {
-          "INT-9.01/s2": "Both are above zero: 8 + 2 = 10, so 10.",
-          "INT-9.01/s3": "Both are above zero: 8 + 2 = 10, so 10.",
-          "INT-9.01/s4": "Both are above zero: 8 + 2 = 10, so 10.",
+          "INT-9.01/s2": "Taking away (-2) is adding 2: 8 + 2 = 10.",
+          "INT-9.01/s3": "Taking away (-2) is adding 2: 8 + 2 = 10.",
+          "INT-9.01/s4": "Taking away (-2) is adding 2: 8 + 2 = 10.",
           "INT-9.01/s1": "Taking away a negative adds: - (-2) is + 2."
         },
         "templateId": "INT-9.01/t-exam-temperature",
@@ -9034,9 +9046,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 9. Above zero: 3 + 5 = 8. 9 - 8 = 1, so -1.",
-          "INT-9.01/s3": "Below zero: 9. Above zero: 3 + 5 = 8. 9 - 8 = 1, so -1.",
-          "INT-9.01/s4": "Below zero: 9. Above zero: 3 + 5 = 8. 9 - 8 = 1, so -1.",
+          "INT-9.01/s2": "Taking away (-5) is adding 5: 3 - 9 + 5 = -1.",
+          "INT-9.01/s3": "Taking away (-5) is adding 5: 3 - 9 + 5 = -1.",
+          "INT-9.01/s4": "Taking away (-5) is adding 5: 3 - 9 + 5 = -1.",
           "INT-9.01/s1": "Taking away a negative adds: - (-5) is + 5."
         },
         "templateId": "INT-9.01/t-exam-chain",
@@ -9096,9 +9108,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 9 + 3 = 12. Above zero: 3 + 5 = 8. 12 - 8 = 4, so -4.",
-          "INT-9.01/s3": "Below zero: 9 + 3 = 12. Above zero: 3 + 5 = 8. 12 - 8 = 4, so -4.",
-          "INT-9.01/s4": "Below zero: 9 + 3 = 12. Above zero: 3 + 5 = 8. 12 - 8 = 4, so -4.",
+          "INT-9.01/s2": "Taking away (-5) is adding 5: 3 - 9 + 5 - 3 = -4.",
+          "INT-9.01/s3": "Taking away (-5) is adding 5: 3 - 9 + 5 - 3 = -4.",
+          "INT-9.01/s4": "Taking away (-5) is adding 5: 3 - 9 + 5 - 3 = -4.",
           "INT-9.01/s1": "Taking away a negative adds: - (-5) is + 5."
         },
         "templateId": "INT-9.01/t-exam-chain",
@@ -9204,9 +9216,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 9. Above zero: 6 + 4 = 10. 10 - 9 = 1, so 1.",
-          "INT-9.01/s3": "Below zero: 9. Above zero: 6 + 4 = 10. 10 - 9 = 1, so 1.",
-          "INT-9.01/s4": "Below zero: 9. Above zero: 6 + 4 = 10. 10 - 9 = 1, so 1.",
+          "INT-9.01/s2": "Taking away (-4) is adding 4: -9 + 6 + 4 = 1.",
+          "INT-9.01/s3": "Taking away (-4) is adding 4: -9 + 6 + 4 = 1.",
+          "INT-9.01/s4": "Taking away (-4) is adding 4: -9 + 6 + 4 = 1.",
           "INT-9.01/s1": "Taking away a negative adds: - (-4) is + 4."
         },
         "templateId": "INT-9.01/t-exam-two-steps",
@@ -9311,9 +9323,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 11. Above zero: 8 + 4 = 12. 12 - 11 = 1, so 1.",
-          "INT-9.01/s3": "Below zero: 11. Above zero: 8 + 4 = 12. 12 - 11 = 1, so 1.",
-          "INT-9.01/s4": "Below zero: 11. Above zero: 8 + 4 = 12. 12 - 11 = 1, so 1.",
+          "INT-9.01/s2": "Taking away (-4) is adding 4: -11 + 8 + 4 = 1.",
+          "INT-9.01/s3": "Taking away (-4) is adding 4: -11 + 8 + 4 = 1.",
+          "INT-9.01/s4": "Taking away (-4) is adding 4: -11 + 8 + 4 = 1.",
           "INT-9.01/s1": "Taking away a negative adds: - (-4) is + 4."
         },
         "templateId": "INT-9.01/t-exam-two-steps",
@@ -9418,9 +9430,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 9. Above zero: 2 + 8 = 10. 10 - 9 = 1, so 1.",
-          "INT-9.01/s3": "Below zero: 9. Above zero: 2 + 8 = 10. 10 - 9 = 1, so 1.",
-          "INT-9.01/s4": "Below zero: 9. Above zero: 2 + 8 = 10. 10 - 9 = 1, so 1.",
+          "INT-9.01/s2": "Taking away (-8) is adding 8: -9 + 2 + 8 = 1.",
+          "INT-9.01/s3": "Taking away (-8) is adding 8: -9 + 2 + 8 = 1.",
+          "INT-9.01/s4": "Taking away (-8) is adding 8: -9 + 2 + 8 = 1.",
           "INT-9.01/s1": "Taking away a negative adds: - (-8) is + 8."
         },
         "templateId": "INT-9.01/t-exam-two-steps",
@@ -9546,9 +9558,9 @@
           ]
         },
         "whys": {
-          "INT-9.01/s2": "Below zero: 5. Above zero: 14. 14 - 5 = 9, so 9.",
-          "INT-9.01/s3": "Below zero: 5. Above zero: 14. 14 - 5 = 9, so 9.",
-          "INT-9.01/s4": "Below zero: 5. Above zero: 14. 14 - 5 = 9, so 9.",
+          "INT-9.01/s2": "Taking away (-14) is adding 14: -5 + 14 = 9.",
+          "INT-9.01/s3": "Taking away (-14) is adding 14: -5 + 14 = 9.",
+          "INT-9.01/s4": "Taking away (-14) is adding 14: -5 + 14 = 9.",
           "INT-9.01/s1": "Taking away a negative adds: - (-14) is + 14."
         },
         "templateId": "INT-9.01/t-exam-robot",
@@ -9665,9 +9677,9 @@
           ]
         },
         "whys": {
-          "INT-9.01/s2": "Below zero: 6. Above zero: 24. 24 - 6 = 18, so 18.",
-          "INT-9.01/s3": "Below zero: 6. Above zero: 24. 24 - 6 = 18, so 18.",
-          "INT-9.01/s4": "Below zero: 6. Above zero: 24. 24 - 6 = 18, so 18.",
+          "INT-9.01/s2": "Taking away (-24) is adding 24: -6 + 24 = 18.",
+          "INT-9.01/s3": "Taking away (-24) is adding 24: -6 + 24 = 18.",
+          "INT-9.01/s4": "Taking away (-24) is adding 24: -6 + 24 = 18.",
           "INT-9.01/s1": "Taking away a negative adds: - (-24) is + 24."
         },
         "templateId": "INT-9.01/t-exam-robot",
@@ -9763,9 +9775,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 8. Above zero: 6 + 5 = 11. 11 - 8 = 3, so 3.",
-          "INT-9.01/s3": "Below zero: 8. Above zero: 6 + 5 = 11. 11 - 8 = 3, so 3.",
-          "INT-9.01/s4": "Below zero: 8. Above zero: 6 + 5 = 11. 11 - 8 = 3, so 3.",
+          "INT-9.01/s2": "Taking away (-5) is adding 5: -8 + 6 + 5 = 3.",
+          "INT-9.01/s3": "Taking away (-5) is adding 5: -8 + 6 + 5 = 3.",
+          "INT-9.01/s4": "Taking away (-5) is adding 5: -8 + 6 + 5 = 3.",
           "INT-9.01/s1": "Taking away a negative adds: - (-5) is + 5."
         },
         "templateId": "INT-9.01/t-exam-two-steps",
@@ -9909,9 +9921,9 @@
           ]
         },
         "whys": {
-          "INT-9.01/s2": "Below zero: 1. Above zero: 5. 5 - 1 = 4, so 4.",
-          "INT-9.01/s3": "Below zero: 1. Above zero: 5. 5 - 1 = 4, so 4.",
-          "INT-9.01/s4": "Below zero: 1. Above zero: 5. 5 - 1 = 4, so 4.",
+          "INT-9.01/s2": "Taking away (-5) is adding 5: -1 + 5 = 4.",
+          "INT-9.01/s3": "Taking away (-5) is adding 5: -1 + 5 = 4.",
+          "INT-9.01/s4": "Taking away (-5) is adding 5: -1 + 5 = 4.",
           "INT-9.01/s1": "Taking away a negative adds: - (-5) is + 5."
         },
         "templateId": "INT-9.01/t-exam-temperature",
@@ -9963,9 +9975,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 12. Above zero: 7 + 7 = 14. 14 - 12 = 2, so 2.",
-          "INT-9.01/s3": "Below zero: 12. Above zero: 7 + 7 = 14. 14 - 12 = 2, so 2.",
-          "INT-9.01/s4": "Below zero: 12. Above zero: 7 + 7 = 14. 14 - 12 = 2, so 2.",
+          "INT-9.01/s2": "Taking away (-7) is adding 7: 7 - 12 + 7 = 2.",
+          "INT-9.01/s3": "Taking away (-7) is adding 7: 7 - 12 + 7 = 2.",
+          "INT-9.01/s4": "Taking away (-7) is adding 7: 7 - 12 + 7 = 2.",
           "INT-9.01/s1": "Taking away a negative adds: - (-7) is + 7."
         },
         "templateId": "INT-9.01/t-exam-chain",
@@ -10025,9 +10037,9 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.01/s2": "Below zero: 12 + 9 = 21. Above zero: 7 + 7 = 14. 21 - 14 = 7, so -7.",
-          "INT-9.01/s3": "Below zero: 12 + 9 = 21. Above zero: 7 + 7 = 14. 21 - 14 = 7, so -7.",
-          "INT-9.01/s4": "Below zero: 12 + 9 = 21. Above zero: 7 + 7 = 14. 21 - 14 = 7, so -7.",
+          "INT-9.01/s2": "Taking away (-7) is adding 7: 7 - 12 + 7 - 9 = -7.",
+          "INT-9.01/s3": "Taking away (-7) is adding 7: 7 - 12 + 7 - 9 = -7.",
+          "INT-9.01/s4": "Taking away (-7) is adding 7: 7 - 12 + 7 - 9 = -7.",
           "INT-9.01/s1": "Taking away a negative adds: - (-7) is + 7."
         },
         "templateId": "INT-9.01/t-exam-chain",
@@ -10162,9 +10174,9 @@
           ]
         },
         "whys": {
-          "INT-9.01/s2": "Both are above zero: 5 + 2 = 7, so 7.",
-          "INT-9.01/s3": "Both are above zero: 5 + 2 = 7, so 7.",
-          "INT-9.01/s4": "Both are above zero: 5 + 2 = 7, so 7.",
+          "INT-9.01/s2": "Taking away (-2) is adding 2: 5 + 2 = 7.",
+          "INT-9.01/s3": "Taking away (-2) is adding 2: 5 + 2 = 7.",
+          "INT-9.01/s4": "Taking away (-2) is adding 2: 5 + 2 = 7.",
           "INT-9.01/s1": "Taking away a negative adds: - (-2) is + 2."
         },
         "templateId": "INT-9.01/t-exam-temperature",
@@ -10289,9 +10301,9 @@
           ]
         },
         "whys": {
-          "INT-9.01/s2": "Both are above zero: 4 + 4 = 8, so 8.",
-          "INT-9.01/s3": "Both are above zero: 4 + 4 = 8, so 8.",
-          "INT-9.01/s4": "Both are above zero: 4 + 4 = 8, so 8.",
+          "INT-9.01/s2": "Taking away (-4) is adding 4: 4 + 4 = 8.",
+          "INT-9.01/s3": "Taking away (-4) is adding 4: 4 + 4 = 8.",
+          "INT-9.01/s4": "Taking away (-4) is adding 4: 4 + 4 = 8.",
           "INT-9.01/s1": "Taking away a negative adds: - (-4) is + 4."
         },
         "templateId": "INT-9.01/t-exam-temperature",
@@ -10357,9 +10369,9 @@
           ]
         },
         "whys": {
-          "INT-9.01/s2": "Below zero: 5. Above zero: 17. 17 - 5 = 12, so 12.",
-          "INT-9.01/s3": "Below zero: 5. Above zero: 17. 17 - 5 = 12, so 12.",
-          "INT-9.01/s4": "Below zero: 5. Above zero: 17. 17 - 5 = 12, so 12.",
+          "INT-9.01/s2": "Taking away (-17) is adding 17: -5 + 17 = 12.",
+          "INT-9.01/s3": "Taking away (-17) is adding 17: -5 + 17 = 12.",
+          "INT-9.01/s4": "Taking away (-17) is adding 17: -5 + 17 = 12.",
           "INT-9.01/s1": "Taking away a negative adds: - (-17) is + 17."
         },
         "templateId": "INT-9.01/t-exam-robot",

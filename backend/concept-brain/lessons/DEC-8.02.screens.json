@@ -14,6 +14,7 @@
       ]}
     },
     {
+      "stepsInExample": ["s1", "s3"],
       "instruction": "Write 2/3 as a decimal. [[Press]] the buttons.",
       "big": [[{"t":"2/3"}]],
       "reveal": [
@@ -24,6 +25,7 @@
       ]
     },
     {
+      "steps": ["s2"],
       "instruction": "The remainder 2 keeps coming back. What does that mean?",
       "check": {"choices": [
         {"t":"the 6 repeats for ever","ok":true,"why":"Yes. The same remainder gives the same digit."},

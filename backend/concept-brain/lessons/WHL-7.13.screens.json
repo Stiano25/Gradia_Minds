@@ -2,10 +2,11 @@
   "iDoScreens": [
     {
       "instruction": "Don't solve it yet. [[Tap]] the smallest prime that divides 132.",
-      "big": [[{"t":"1"},{"t":"3","role":"digit","id":"d3"},{"t":"2","role":"prime","id":"d2"}]],
+      "big": [[{"t":"132"}],[{"t":"2","role":"prime","id":"d2"},{"t":"   "},{"t":"3","role":"digit","id":"d3"},{"t":"   "},{"t":"11","role":"digit","id":"d11"}]],
       "tap": {"role":"prime","done":"132 is even, so start by dividing by 2.","notes":["start with 2"],"say":"Start with the smallest prime that divides the number.","wrong":"Tap the 2: 132 is even."}
     },
     {
+      "steps": ["s1"],
       "instruction": "Which prime do you try first on 132?",
       "check": {"choices": [
         {"t":"2","ok":true,"why":"Yes. 132 is even and 2 is the smallest prime."},
@@ -14,6 +15,7 @@
       ]}
     },
     {
+      "stepsInExample": ["s2", "s4"],
       "instruction": "Write 132 as a product of primes. [[Press]] the buttons.",
       "big": [[{"t":"132"}]],
       "reveal": [
@@ -24,6 +26,7 @@
       ]
     },
     {
+      "steps": ["s3"],
       "instruction": "Why is 132 = 2 × 66 not the answer?",
       "check": {"choices": [
         {"t":"66 is not prime","ok":true,"why":"Yes. 66 is even: 66 = 2 × 33."},
@@ -119,8 +122,8 @@
   ],
   "youDoInstruction": "Write 132 as a product of prime factors in index form.",
   "weDoInstructions": [
-    "Write 60 as a product of prime factors.",
-    "Write 98 as a product of prime factors.",
+    "Write 60 as a product of prime factors, in index form.",
+    "Write 98 as a product of prime factors, in index form.",
     "Write 330 as a product of prime factors."
   ]
 }

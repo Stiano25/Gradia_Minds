@@ -15,11 +15,13 @@
       ]}
     },
     {
+      "steps": ["s3"],
       "instruction": "[[Build]] the bottom: 2^3. Tap the 2 tile.",
       "big": [[{"t":"2","role":"base","id":"a-base"},{"t":"^−3","role":"index","id":"a-idx"}]],
       "build": {"base":"2","count":3,"slots":true,"counter":false,"color":"plum","done":"Three 2s on the bottom: 8.","note":{"text":"1 over 2^3","targets":["a-idx"],"side":"right","tone":"plum","tilt":4,"dist":30}}
     },
     {
+      "steps": ["s2"],
       "instruction": "2^-3 means 1 over what?",
       "big": [[{"t":"2","role":"base","id":"a-base"},{"t":"^−3","role":"index","id":"a-idx"}]],
       "check": {"choices": [
@@ -45,7 +47,7 @@
         {"t":"makes the answer negative","why":"The minus is on the index. The answer stays positive."},
         {"t":"does nothing","why":"It changes 8 into 1/8."}
       ]},
-      "rule": {"text":"Negative index?\nFlip: a^-n = 1/a^n.\nThe answer stays positive.","say":"Flip, then make the index positive."}
+      "rule": {"text":"Negative index?\nFlip: a^-n = 1/a^n.\nFor a positive base the answer stays positive.","say":"Flip, then make the index positive."}
     },
     {
       "instruction": "Work out 5^-2.",
@@ -124,12 +126,13 @@
       "mistake": {"wrong":"2^-4 = 16","note":"A negative index means flip. 2^-4 = 1/2^4 = 1/16."}
     },
     {
+      "steps": ["s2"],
       "instruction": "Write a^-3 with a positive index.",
       "big": [[{"t":"a","role":"base","id":"a-base"},{"t":"^−3","role":"index","id":"a-idx"}]],
       "check": {"choices": [
         {"t":"1/a^3","ok":true,"why":"Yes. Flip: 1 over a^3."},
         {"t":"a^3","why":"The minus says flip. 1/a^3, not a^3."},
-        {"t":"−a^3","why":"The answer is positive; the minus flips it."}
+        {"t":"−a^3","why":"The minus in the index does not make the answer negative. It means flip."}
       ]}
     },
     {

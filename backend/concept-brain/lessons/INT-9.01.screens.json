@@ -132,6 +132,7 @@
    }
   },
   {
+   "steps": ["s2"],
    "instruction": "@tap Your turn. [[Build]] −2 − 3.",
    "big": [
     [
@@ -166,6 +167,7 @@
    }
   },
   {
+   "steps": ["s2"],
    "instruction": "@point Look at the sizes. [[Pick]] the rule.",
    "size": "sm",
    "big": [
@@ -360,6 +362,7 @@
    }
   },
   {
+   "steps": ["s1"],
    "instruction": "@point So what is it? [[Pick]] the answer.",
    "size": "sm",
    "big": [
@@ -402,6 +405,7 @@
   },
   {
    "instruction": "@point Times now. [[Pick]] the answer.",
+   "lines": ["In times, two minus signs give plus."],
    "big": [
     [
      {

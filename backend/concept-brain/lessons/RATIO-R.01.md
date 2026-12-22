@@ -31,7 +31,7 @@ Family: Ratio, rates, proportion, percentages (RATIO) · Level R.1 · Hard prere
 
 ## We do
 1. Find 20% of 150 (s1, s2) → 20/100 = 1/5; 150 ÷ 5 = 30 → **30**.
-2. Write 60% as a fraction in simplest form (s1) → 60/100 = 3/5 → **3/5**. (Also 25% = 25/100 = **1/4**.)
+2. Write 25% as a fraction in simplest form (s1) → 25/100 = 1/4 → **1/4**.
 3. Find 75% of 80 (s2, s3, s4) → 75/100 = 3/4; 80 ÷ 4 = 20; 20 × 3 = **60**. Sense check: 50% of 80 is 40 and 75% must be more.
 
 ## You do — rounds of 5 (illustration)

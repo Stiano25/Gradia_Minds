@@ -32,6 +32,9 @@ const intWhy = (xs, withSign = true) => {
   return w;
 };
 
+// A part that only adds the change on: every step shows that addition, not a multiplication.
+const addWhy = (line) => ({ [`${N}/s1`]: line, [`${N}/s2`]: line, [`${N}/s3`]: line });
+
 // Wrong answers from named mistakes, in the order given; keeps the first three that are different values.
 function wrongs(xs, order, base = 0, carry = (v) => v) {
   const ans = prod(xs);
@@ -65,9 +68,9 @@ export default {
   nodeId: N,
   steps: [`${N}/s1`, `${N}/s2`, `${N}/s3`],
   mistakes: {
-    [M(1)]: { id: M(1), did: 'two negatives stay negative', step: `${N}/s2`, reveals: [N], feedback: 'Look at the pattern: the answers were going up. Two negatives make a positive.' },
-    [M(2)]: { id: M(2), did: 'added instead of multiplied', step: `${N}/s1`, reveals: ['INT-9.01', 'ROOT-multiplication-as-repeated-addition'], feedback: 'The question says multiply, not add.' },
-    [M(3)]: { id: M(3), did: 'subtracted instead of multiplied', step: `${N}/s1`, reveals: ['INT-9.01'], feedback: 'The question says multiply, not subtract.' },
+    [M(1)]: { id: M(1), did: 'two negatives stay negative', step: `${N}/s2`, reveals: [N], feedback: 'Two minus signs multiplied together give a positive answer.' },
+    [M(2)]: { id: M(2), did: 'added instead of multiplied', step: `${N}/s1`, reveals: ['INT-9.01', 'ROOT-multiplication-as-repeated-addition'], feedback: 'You need to multiply here, not add.' },
+    [M(3)]: { id: M(3), did: 'subtracted instead of multiplied', step: `${N}/s1`, reveals: ['INT-9.01'], feedback: 'You need to multiply here, not subtract.' },
     [M(4)]: { id: M(4), did: 'times-table slip in the sizes', step: `${N}/s1`, reveals: ['ROOT-multiplication-facts'], feedback: 'Recheck the times table. Multiply the sizes again.' },
   },
   templates: [
@@ -237,13 +240,14 @@ export default {
           parts: [
             {
               label: '(a)', marks: 1,
-              prompt: 'Write down the total change in her depth. Leave out the units when you type.',
+              prompt: 'Write down the total change in her depth. Going down is a negative change. Leave out the units when you type.',
               answer: rat(prod(xs)), check: rat(change), why: intWhy(xs), distractors: a,
             },
             {
               label: '(b)', marks: 2,
               prompt: 'Find her final depth. Use a negative number for below the surface. Leave out the units when you type.',
               answer: rat(-s + prod(xs)), check: rat(depth), distractors: b,
+              why: addWhy(`You added the change to the start depth: (-${s}) + (${prod(xs)}) = ${-s + prod(xs)}.`),
             },
           ],
         };
@@ -314,6 +318,7 @@ export default {
               label: '(b)', marks: 2,
               prompt: `Her balance was KSh ${bal} before the transfers. Find her balance after the fees. Leave out the units when you type.`,
               answer: rat(bal + prod(xs)), check: rat(bal + change), distractors: b,
+              why: addWhy(`You added the change to the start balance: ${bal} + (${prod(xs)}) = ${bal + prod(xs)}.`),
             },
           ],
         };

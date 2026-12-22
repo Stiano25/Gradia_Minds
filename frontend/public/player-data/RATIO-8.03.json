@@ -126,6 +126,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "How do you write 2 : 3 as a fraction?",
@@ -147,6 +150,10 @@
       }
     },
     {
+      "steps": [
+        "s1",
+        "s2"
+      ],
       "instruction": "@tap [[Press]] the buttons to write fractions.",
       "reveal": [
         {
@@ -183,6 +190,9 @@
       ]
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "Quick check.",
       "big": [
         [
@@ -329,7 +339,7 @@
     {
       "instruction": "Quick check.",
       "check": {
-        "question": "Which mix has more white for its blue?",
+        "question": "Mix A is 3 : 5 and Mix B is 5 : 8 (white : blue). Which has more white for its blue?",
         "choices": [
           {
             "t": "Mix B",
@@ -359,7 +369,7 @@
           },
           {
             "t": "When the tops are the same",
-            "why": "You still need one common bottom before comparing."
+            "why": "Equal tops alone do not decide it. You must look at the bottoms."
           },
           {
             "t": "Always, by looking at the numbers",
@@ -371,7 +381,7 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "A learner wrote 3 : 5 is bigger because 3 is bigger than 2. What went wrong?",
+        "question": "A learner said 3 : 5 is bigger than 2 : 3 because 3 is bigger than 2. What went wrong?",
         "choices": [
           {
             "t": "Compared the numbers, not the fractions",
@@ -433,6 +443,9 @@
       }
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "Over 84, which of 3 : 4, 5 : 6 and 4 : 7 is smallest?",
@@ -444,7 +457,7 @@
           },
           {
             "t": "3 : 4 = 63/84",
-            "why": "63 is the biggest top. That is the biggest ratio."
+            "why": "63 is more than 48, so 3 : 4 is not the smallest."
           },
           {
             "t": "5 : 6 = 70/84",
@@ -457,29 +470,32 @@
       "instruction": "Quick check.",
       "check": {
         "question": "What is the order of 3 : 4, 5 : 6 and 4 : 7, smallest first?",
-        "say": "4, 7, 3, 4, 5, 6 is smallest first.",
+        "say": "Smallest first: 4 : 7, 3 : 4, 5 : 6.",
         "choices": [
           {
-            "t": "4, 7, 3, 4, 5, 6",
+            "t": "4 : 7, 3 : 4, 5 : 6",
             "ok": true,
             "why": "4/7 = 48/84, 3/4 = 63/84, 5/6 = 70/84."
           },
           {
-            "t": "3, 4, 5, 6, 4, 7",
-            "why": "That lists by the first number, not by size."
+            "t": "3 : 4, 5 : 6, 4 : 7",
+            "why": "That orders by the second numbers, not by size."
           },
           {
-            "t": "3, 4, 4, 7, 5, 6",
-            "why": "That orders the original ratios, not the fractions."
+            "t": "3 : 4, 4 : 7, 5 : 6",
+            "why": "That orders by the first numbers, not by size."
           },
           {
-            "t": "4, 7, 5, 6, 3, 4",
+            "t": "4 : 7, 5 : 6, 3 : 4",
             "why": "That writes 3 : 4 upside down as 4/3."
           }
         ]
       }
     },
     {
+      "stepsInExample": [
+        "s4"
+      ],
       "instruction": "@tap [[Press]] the buttons for the full working.",
       "reveal": [
         {

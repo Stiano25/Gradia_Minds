@@ -243,6 +243,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "@point [[Pick]] the sign you got.",
       "big": [
         [
@@ -431,6 +434,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "@point When did you get plus? [[Pick]].",
       "size": "sm",
       "big": [
@@ -726,6 +732,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "id": "plus-twin",
       "twinOf": "not-plus-lure",
       "instruction": "@point [[Pick]] the one with a plus answer.",
@@ -748,6 +757,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "id": "not-plus-lure",
       "lure": true,
       "instruction": "@point [[Pick]] the one that is NOT plus.",
@@ -1099,21 +1111,21 @@
       "did": "two negatives stay negative",
       "stepId": "INT-9.02/s2",
       "prereqNodeId": null,
-      "feedback": "Look at the pattern: the answers were going up. Two negatives make a positive."
+      "feedback": "Two minus signs multiplied together give a positive answer."
     },
     {
       "id": "INT-9.02/m2",
       "did": "added instead of multiplied",
       "stepId": "INT-9.02/s1",
       "prereqNodeId": "INT-9.01",
-      "feedback": "The question says multiply, not add."
+      "feedback": "You need to multiply here, not add."
     },
     {
       "id": "INT-9.02/m3",
       "did": "subtracted instead of multiplied",
       "stepId": "INT-9.02/s1",
       "prereqNodeId": "INT-9.01",
-      "feedback": "The question says multiply, not subtract."
+      "feedback": "You need to multiply here, not subtract."
     },
     {
       "id": "INT-9.02/m4",
@@ -7529,6 +7541,11 @@
             "litres"
           ]
         },
+        "whys": {
+          "INT-9.02/s1": "You added the change to the start balance: 146 + (-70) = 76.",
+          "INT-9.02/s2": "You added the change to the start balance: 146 + (-70) = 76.",
+          "INT-9.02/s3": "You added the change to the start balance: 146 + (-70) = 76."
+        },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
           "14",
@@ -7566,7 +7583,7 @@
       },
       {
         "id": "INT-9.02/f2-01.1",
-        "prompt": "Grace is a diver at -4 m, which is 4 m below the surface. She descends 6 m each minute for 5 minutes.\n(a) Write down the total change in her depth. Leave out the units when you type.",
+        "prompt": "Grace is a diver at -4 m, which is 4 m below the surface. She descends 6 m each minute for 5 minutes.\n(a) Write down the total change in her depth. Going down is a negative change. Leave out the units when you type.",
         "group": "INT-9.02/f2-01",
         "part": 1,
         "parts": 2,
@@ -7639,7 +7656,7 @@
         "stem": "Grace is a diver at -4 m, which is 4 m below the surface. She descends 6 m each minute for 5 minutes.",
         "earlier": [
           {
-            "prompt": "(a) Write down the total change in her depth.",
+            "prompt": "(a) Write down the total change in her depth. Going down is a negative change.",
             "answer": "-30"
           }
         ],
@@ -7662,6 +7679,11 @@
             "m",
             "km"
           ]
+        },
+        "whys": {
+          "INT-9.02/s1": "You added the change to the start depth: (-4) + (-30) = -34.",
+          "INT-9.02/s2": "You added the change to the start depth: (-4) + (-30) = -34.",
+          "INT-9.02/s3": "You added the change to the start depth: (-4) + (-30) = -34."
         },
         "templateId": "INT-9.02/t-exam-diver",
         "numbers": [
@@ -7793,6 +7815,11 @@
             "kg",
             "litres"
           ]
+        },
+        "whys": {
+          "INT-9.02/s1": "You added the change to the start balance: 87 + (-54) = 33.",
+          "INT-9.02/s2": "You added the change to the start balance: 87 + (-54) = 33.",
+          "INT-9.02/s3": "You added the change to the start balance: 87 + (-54) = 33."
         },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
@@ -7927,7 +7954,7 @@
       },
       {
         "id": "INT-9.02/f6-01.1",
-        "prompt": "Ruth is a diver at -5 m, which is 5 m below the surface. She descends 6 m each minute for 4 minutes.\n(a) Write down the total change in her depth. Leave out the units when you type.",
+        "prompt": "Ruth is a diver at -5 m, which is 5 m below the surface. She descends 6 m each minute for 4 minutes.\n(a) Write down the total change in her depth. Going down is a negative change. Leave out the units when you type.",
         "group": "INT-9.02/f6-01",
         "part": 1,
         "parts": 2,
@@ -8000,7 +8027,7 @@
         "stem": "Ruth is a diver at -5 m, which is 5 m below the surface. She descends 6 m each minute for 4 minutes.",
         "earlier": [
           {
-            "prompt": "(a) Write down the total change in her depth.",
+            "prompt": "(a) Write down the total change in her depth. Going down is a negative change.",
             "answer": "-24"
           }
         ],
@@ -8023,6 +8050,11 @@
             "m",
             "km"
           ]
+        },
+        "whys": {
+          "INT-9.02/s1": "You added the change to the start depth: (-5) + (-24) = -29.",
+          "INT-9.02/s2": "You added the change to the start depth: (-5) + (-24) = -29.",
+          "INT-9.02/s3": "You added the change to the start depth: (-5) + (-24) = -29."
         },
         "templateId": "INT-9.02/t-exam-diver",
         "numbers": [
@@ -8313,6 +8345,11 @@
             "litres"
           ]
         },
+        "whys": {
+          "INT-9.02/s1": "You added the change to the start balance: 38 + (-20) = 18.",
+          "INT-9.02/s2": "You added the change to the start balance: 38 + (-20) = 18.",
+          "INT-9.02/s3": "You added the change to the start balance: 38 + (-20) = 18."
+        },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
           "5",
@@ -8443,6 +8480,11 @@
             "litres"
           ]
         },
+        "whys": {
+          "INT-9.02/s1": "You added the change to the start balance: 95 + (-72) = 23.",
+          "INT-9.02/s2": "You added the change to the start balance: 95 + (-72) = 23.",
+          "INT-9.02/s3": "You added the change to the start balance: 95 + (-72) = 23."
+        },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
           "9",
@@ -8572,6 +8614,11 @@
             "kg",
             "litres"
           ]
+        },
+        "whys": {
+          "INT-9.02/s1": "You added the change to the start balance: 119 + (-84) = 35.",
+          "INT-9.02/s2": "You added the change to the start balance: 119 + (-84) = 35.",
+          "INT-9.02/s3": "You added the change to the start balance: 119 + (-84) = 35."
         },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
@@ -8923,6 +8970,11 @@
             "litres"
           ]
         },
+        "whys": {
+          "INT-9.02/s1": "You added the change to the start balance: 103 + (-30) = 73.",
+          "INT-9.02/s2": "You added the change to the start balance: 103 + (-30) = 73.",
+          "INT-9.02/s3": "You added the change to the start balance: 103 + (-30) = 73."
+        },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
           "6",
@@ -9053,6 +9105,11 @@
             "litres"
           ]
         },
+        "whys": {
+          "INT-9.02/s1": "You added the change to the start balance: 98 + (-24) = 74.",
+          "INT-9.02/s2": "You added the change to the start balance: 98 + (-24) = 74.",
+          "INT-9.02/s3": "You added the change to the start balance: 98 + (-24) = 74."
+        },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
           "6",
@@ -9090,7 +9147,7 @@
       },
       {
         "id": "INT-9.02/f17-01.1",
-        "prompt": "Grace is a diver at -5 m, which is 5 m below the surface. She descends 5 m each minute for 5 minutes.\n(a) Write down the total change in her depth. Leave out the units when you type.",
+        "prompt": "Grace is a diver at -5 m, which is 5 m below the surface. She descends 5 m each minute for 5 minutes.\n(a) Write down the total change in her depth. Going down is a negative change. Leave out the units when you type.",
         "group": "INT-9.02/f17-01",
         "part": 1,
         "parts": 2,
@@ -9163,7 +9220,7 @@
         "stem": "Grace is a diver at -5 m, which is 5 m below the surface. She descends 5 m each minute for 5 minutes.",
         "earlier": [
           {
-            "prompt": "(a) Write down the total change in her depth.",
+            "prompt": "(a) Write down the total change in her depth. Going down is a negative change.",
             "answer": "-25"
           }
         ],
@@ -9186,6 +9243,11 @@
             "m",
             "km"
           ]
+        },
+        "whys": {
+          "INT-9.02/s1": "You added the change to the start depth: (-5) + (-25) = -30.",
+          "INT-9.02/s2": "You added the change to the start depth: (-5) + (-25) = -30.",
+          "INT-9.02/s3": "You added the change to the start depth: (-5) + (-25) = -30."
         },
         "templateId": "INT-9.02/t-exam-diver",
         "numbers": [
@@ -9486,6 +9548,11 @@
             "litres"
           ]
         },
+        "whys": {
+          "INT-9.02/s1": "You added the change to the start balance: 109 + (-60) = 49.",
+          "INT-9.02/s2": "You added the change to the start balance: 109 + (-60) = 49.",
+          "INT-9.02/s3": "You added the change to the start balance: 109 + (-60) = 49."
+        },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
           "10",
@@ -9773,6 +9840,11 @@
             "kg",
             "litres"
           ]
+        },
+        "whys": {
+          "INT-9.02/s1": "You added the change to the start balance: 73 + (-56) = 17.",
+          "INT-9.02/s2": "You added the change to the start balance: 73 + (-56) = 17.",
+          "INT-9.02/s3": "You added the change to the start balance: 73 + (-56) = 17."
         },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
@@ -10234,6 +10306,11 @@
             "litres"
           ]
         },
+        "whys": {
+          "INT-9.02/s1": "You added the change to the start balance: 136 + (-96) = 40.",
+          "INT-9.02/s2": "You added the change to the start balance: 136 + (-96) = 40.",
+          "INT-9.02/s3": "You added the change to the start balance: 136 + (-96) = 40."
+        },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
           "12",
@@ -10474,6 +10551,11 @@
             "litres"
           ]
         },
+        "whys": {
+          "INT-9.02/s1": "You added the change to the start balance: 115 + (-52) = 63.",
+          "INT-9.02/s2": "You added the change to the start balance: 115 + (-52) = 63.",
+          "INT-9.02/s3": "You added the change to the start balance: 115 + (-52) = 63."
+        },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
           "13",
@@ -10621,7 +10703,7 @@
       },
       {
         "id": "INT-9.02/f33-01.1",
-        "prompt": "Grace is a diver at -5 m, which is 5 m below the surface. She descends 5 m each minute for 3 minutes.\n(a) Write down the total change in her depth. Leave out the units when you type.",
+        "prompt": "Grace is a diver at -5 m, which is 5 m below the surface. She descends 5 m each minute for 3 minutes.\n(a) Write down the total change in her depth. Going down is a negative change. Leave out the units when you type.",
         "group": "INT-9.02/f33-01",
         "part": 1,
         "parts": 2,
@@ -10694,7 +10776,7 @@
         "stem": "Grace is a diver at -5 m, which is 5 m below the surface. She descends 5 m each minute for 3 minutes.",
         "earlier": [
           {
-            "prompt": "(a) Write down the total change in her depth.",
+            "prompt": "(a) Write down the total change in her depth. Going down is a negative change.",
             "answer": "-15"
           }
         ],
@@ -10717,6 +10799,11 @@
             "m",
             "km"
           ]
+        },
+        "whys": {
+          "INT-9.02/s1": "You added the change to the start depth: (-5) + (-15) = -20.",
+          "INT-9.02/s2": "You added the change to the start depth: (-5) + (-15) = -20.",
+          "INT-9.02/s3": "You added the change to the start depth: (-5) + (-15) = -20."
         },
         "templateId": "INT-9.02/t-exam-diver",
         "numbers": [
@@ -10897,6 +10984,11 @@
             "litres"
           ]
         },
+        "whys": {
+          "INT-9.02/s1": "You added the change to the start balance: 66 + (-30) = 36.",
+          "INT-9.02/s2": "You added the change to the start balance: 66 + (-30) = 36.",
+          "INT-9.02/s3": "You added the change to the start balance: 66 + (-30) = 36."
+        },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
           "10",
@@ -11026,6 +11118,11 @@
             "kg",
             "litres"
           ]
+        },
+        "whys": {
+          "INT-9.02/s1": "You added the change to the start balance: 127 + (-55) = 72.",
+          "INT-9.02/s2": "You added the change to the start balance: 127 + (-55) = 72.",
+          "INT-9.02/s3": "You added the change to the start balance: 127 + (-55) = 72."
         },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [

@@ -132,11 +132,11 @@ export default {
   nodeId: N,
   steps: [S(1), S(2), S(3), S(4)],
   mistakes: {
-    [M(1)]: { id: M(1), did: 'used the test for 3 when the question asked about 9', step: S(3), reveals: [N], feedback: '12 is in the 3 times table but not the 9 table. For 9 the digit sum must be 9, 18, 27 ...' },
+    [M(1)]: { id: M(1), did: 'used the test for three when the question was about nine', step: S(3), reveals: [N], feedback: 'Use the nine times table, not the three times table. Check the digit sum again.' },
     [M(2)]: { id: M(2), did: 'thought the missing digit had to be the test number itself', step: S(4), reveals: [N], feedback: 'The digit is whatever makes the digit sum land on the table, not the table number itself.' },
     [M(3)]: { id: M(3), did: 'wrote the digit sum that was needed instead of the missing digit', step: S(4), reveals: [N, 'ROOT-add-several-digits'], feedback: 'That total is for all the digits together. What do you add to the digits you can see to reach it?' },
-    [M(4)]: { id: M(4), did: 'subtracted the test number from the digit sum instead of building up to the next multiple', step: S(4), reveals: [N, 'ROOT-add-several-digits'], feedback: 'You need the next multiple of the test number, not the digit sum minus the test number.' },
-    [M(5)]: { id: M(5), did: 'looked only at the last digit, using the test for 2 or 5', step: S(3), reveals: [N, 'WHL-7.08'], feedback: 'The tests for 3 and 9 use all the digits, not just the last one.' },
+    [M(4)]: { id: M(4), did: 'took the test number away from the digit sum instead of using the right multiple', step: S(4), reveals: [N, 'ROOT-add-several-digits'], feedback: 'Taking the test number away once is not enough. For a missing digit, go up to the next multiple. For a remainder, take away the biggest multiple that fits.' },
+    [M(5)]: { id: M(5), did: 'looked only at the last digit', step: S(3), reveals: [N, 'WHL-7.08'], feedback: 'This test uses all the digits, not just the last one.' },
     [M(6)]: { id: M(6), did: 'left a digit out when adding the digits', step: S(1), reveals: [N, 'ROOT-add-several-digits'], feedback: 'Add every digit, one at a time. Which digit did you miss?' },
   },
   templates: [

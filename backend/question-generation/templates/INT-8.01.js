@@ -59,11 +59,11 @@ export default {
   nodeId: N,
   steps: [S(1), S(2), S(3)],
   mistakes: {
-    [M(1)]: { id: M(1), did: 'found the size but left off the minus sign', step: S(3), reveals: [N], feedback: 'Does Esther have more than she owes, or less? Which side of zero is that?' },
-    [M(2)]: { id: M(2), did: 'added the two amounts instead of finding the gap', step: S(2), reveals: ['ROOT-whole-number-line-and-subtraction'], feedback: 'Her KSh 200 pays back part of the debt. How much is left to pay?' },
-    [M(3)]: { id: M(3), did: 'added the amounts, then put a minus on the total', step: S(2), reveals: ['ROOT-whole-number-line-and-subtraction'], feedback: 'Her KSh 200 is not extra debt. It cancels part of it.' },
-    [M(4)]: { id: M(4), did: 'used only the debt and forgot the money she has', step: S(2), reveals: [N], feedback: 'She has KSh 200 too. Use both amounts.' },
-    [M(5)]: { id: M(5), did: 'used only the money she has and forgot the debt', step: S(1), reveals: [N], feedback: 'Zero means no money and no debt. Where is she compared with that?' },
+    [M(1)]: { id: M(1), did: 'found the size but left off the minus sign', step: S(3), reveals: [N], feedback: 'Is your answer above zero or below zero? Check its sign.' },
+    [M(2)]: { id: M(2), did: 'added the two amounts instead of finding the gap', step: S(2), reveals: ['ROOT-whole-number-line-and-subtraction'], feedback: 'Do not add here. Find the gap between the two amounts.' },
+    [M(3)]: { id: M(3), did: 'added the two amounts, then put a minus sign on the total', step: S(2), reveals: ['ROOT-whole-number-line-and-subtraction'], feedback: 'Do not add here. Find the gap between the amounts, then choose the sign.' },
+    [M(4)]: { id: M(4), did: 'used only one of the two amounts', step: S(2), reveals: [N], feedback: 'There are two amounts in the question. Use both of them.' },
+    [M(5)]: { id: M(5), did: 'used only one amount and left out what happens next', step: S(1), reveals: [N], feedback: 'There is a second amount. What does it do to the first?' },
   },
   templates: [
     // ---------------- easy (4) ----------------
@@ -103,7 +103,7 @@ export default {
       build({ name, other, has, owes }) {
         return {
           wording: 'What number shows ...', context: 'purse',
-          parts: [part(has, owes, `${name} has KSh ${has} in her purse and owes ${other} KSh ${owes}. What number shows her money position? Leave out the units when you type.`, [4, 2, 3, 5])],
+          parts: [part(has, owes, `${name} has KSh ${has} in her purse and owes ${other} KSh ${owes}. Money position means the money she has minus the money she owes. What number shows her money position? Leave out the units when you type.`, [4, 2, 3, 5])],
         };
       },
     },
@@ -207,7 +207,7 @@ export default {
         return {
           wording: 'Find her money position, then use it',
           context: 'kiosk',
-          stem: `${name} runs a kiosk. She has KSh ${has} in the till and owes her supplier KSh ${owes}.`,
+          stem: `${name} runs a kiosk. She has KSh ${has} in the till and owes her supplier KSh ${owes}. Money position means the money she has minus the money she owes.`,
           parts: [
             part(has, owes, 'Write her money position as an integer. Leave out the units when you type.', [1, 2, 4, 3, 5], { label: '(a)', marks: 2 }),
             part(G, debt, `The next day customers pay her KSh ${G}. She sets all of it against the debt in (a). Write her money position now as an integer. Use your answer to (a).`, [1, 2, 4, 3, 5], { label: '(b)', marks: 2 }),

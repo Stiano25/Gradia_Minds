@@ -28,11 +28,11 @@
       "reveals": [
         "POW-7.04"
       ],
-      "feedback": "That is the square of the answer. Which key takes you back to the side?"
+      "feedback": "That is the number before the root. Press the square root key to finish."
     },
     {
       "id": "POW-8.02/m3",
-      "did": "pressed x² where the root key was wanted",
+      "did": "pressed the square key where the root key was wanted",
       "step": "POW-8.02/s1",
       "reveals": [
         "POW-7.04"
@@ -82,7 +82,7 @@
       "reveals": [
         "POW-7.04"
       ],
-      "feedback": "The little 2 above the number says square it, so the answer must be bigger than the number you started with."
+      "feedback": "This question asks you to square, so press the square key. Do not take a root."
     },
     {
       "id": "POW-8.02/m9",
@@ -127,7 +127,7 @@
       "reveals": [
         "POW-7.01"
       ],
-      "feedback": "Squaring means the number times itself, not the number times 2."
+      "feedback": "Squaring means the number times itself, not the number times two."
     },
     {
       "id": "POW-8.02/m14",
@@ -136,7 +136,7 @@
       "reveals": [
         "POW-8.02"
       ],
-      "feedback": "Key the point as well as the digits. 13.4 is not 134."
+      "feedback": "Key the decimal point as well as the digits."
     },
     {
       "id": "POW-8.02/m15",
@@ -1111,7 +1111,7 @@
         },
         {
           "label": null,
-          "prompt": "How many metres longer is the side of the second field than the side of the first field? (Leave out the units when you type.)",
+          "prompt": "How many metres longer is the side of the second field than the side of the first field? Give your answer correct to 1 decimal place. (Leave out the units when you type.)",
           "marks": 1,
           "why": {
             "POW-8.02/s1": "\"How much longer\" compares two lengths, so it is the longer side take away the shorter side.",
@@ -1492,7 +1492,7 @@
         },
         {
           "label": null,
-          "prompt": "Find the distance right round the plot in m. (Leave out the units when you type.)",
+          "prompt": "Use the side of the plot correct to 2 decimal places. Find the distance right round the plot in m. (Leave out the units when you type.)",
           "marks": 2,
           "why": {
             "POW-8.02/s1": "A square has four equal sides, so the distance right round is 4 × side.",
@@ -1569,7 +1569,7 @@
         },
         {
           "label": null,
-          "prompt": "Find the cost of the fence, in KSh.",
+          "prompt": "Use the side of the plot correct to 2 decimal places. Find the cost of the fence right round the plot, in KSh.",
           "marks": 2,
           "why": {
             "POW-8.02/s1": "Cost is the distance right round times the cost of each metre.",
@@ -1826,7 +1826,7 @@
         },
         {
           "label": null,
-          "prompt": "How much further up the wall does the ladder reach now than it did before? Give your answer in m, correct to 2 decimal places.",
+          "prompt": "The foot of the ladder was pulled 0.5 m closer to the wall. Find the old and new heights correct to 2 decimal places. How much further up the wall does the ladder reach now? Give your answer in m.",
           "marks": 2,
           "why": {
             "POW-8.02/s1": "Both heights were already rounded, so the difference is the new height take away the old one.",

@@ -17,9 +17,16 @@ h = buildRoundHint({ ...base, stepNumber: null, stepLabel: null, did: null })
 assert.equal(h.text, 'Look again at the steps.')
 assert.ok(usesOnlyKnownTokens('use 5', 'Evaluate 5^2.', '10'))
 assert.ok(!usesOnlyKnownTokens('use 7', 'Evaluate 5^2.', '10'))
-// Notes with foreign numbers are softened, not hidden
-assert.equal(softenNote('multiplied 7 × 3', 'Evaluate 8^3.', '24'), 'multiplied the numbers')
+// Notes with foreign numbers are cut back to a clean clause or hidden, never rewritten
+assert.equal(softenNote('multiplied 7 × 3', 'Evaluate 8^3.', '24'), undefined)
 assert.equal(softenNote('added the powers (like 2 + 5)', 'Evaluate 8^3.', '24'), 'added the powers')
+assert.equal(softenNote('7³ means three 7s multiplied together, not 7 times 3.', 'Evaluate 8^3.', '24'), undefined)
+assert.equal(softenNote('The power counts the factors. So 7^3 is 7 × 7 × 7.', 'Evaluate 8^3.', '24'), 'The power counts the factors')
+assert.equal(softenNote('You read −(−4) as −4.', 'Work out 2 − (−9).', '-7'), undefined)
+assert.equal(softenNote('You moved left for the 5', 'Work out 2 + 9.', '-7'), undefined)
+assert.equal(softenNote('the 1st and 3rd digits go together', 'Is 5,291 divisible by 11?', 'yes'), 'the 1st and 3rd digits go together')
+assert.equal(softenNote('used the test for 3 and 9 on its own', 'Is 5,291 divisible by 11?', 'yes'), 'used the test for 3 and 9 on its own')
+assert.equal(softenNote('The test for 8 reads the last three digits. 816 ÷ 8 = 102.', 'Is 5,291 divisible by 11?', 'yes'), 'The test for 8 reads the last three digits')
 assert.equal(softenNote('multiplied the base by the power', 'Evaluate 8^3.', '24'), 'multiplied the base by the power')
 // Generic first miss uses this question's numbers
 const steps = [{ id: 'a/s1', label: 'Write the number as three factors: n × n × n (not n × 3)' }]

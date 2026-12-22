@@ -73,6 +73,10 @@
       ]
     },
     {
+      "steps": [
+        "s1",
+        "s2"
+      ],
       "instruction": "Find the place. Press the buttons.",
       "reveal": [
         {
@@ -101,9 +105,12 @@
       ]
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Check. Which digit decides?",
       "check": {
-        "question": "Which digit decides whether to round up or down?",
+        "question": "Round 4,350 to the nearest hundred. Which digit decides whether to round up or down?",
         "choices": [
           {
             "t": "The 5 to the right of the 3",
@@ -122,9 +129,12 @@
       }
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "5 or more rounds up.",
       "check": {
-        "question": "The next digit is 5. What do you do?",
+        "question": "Round 4,350 to the nearest hundred. The next digit is 5. What do you do?",
         "choices": [
           {
             "t": "Round the 3 up to 4",
@@ -143,6 +153,10 @@
       }
     },
     {
+      "steps": [
+        "s3",
+        "s4"
+      ],
       "instruction": "Finish the rounding. Press the buttons.",
       "reveal": [
         {
@@ -203,6 +217,9 @@
       }
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "The rule can also round down.",
       "check": {
         "question": "Round 7,349 to the nearest hundred. The next digit is 4. What do you do?",
@@ -224,6 +241,9 @@
       }
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "A carry when a 9 rounds up. Press the buttons.",
       "big": [
         [
@@ -314,20 +334,20 @@
     {
       "instruction": "Ready to try alone?",
       "check": {
-        "question": "Round 6,485,372 to the nearest hundred thousand. The deciding digit is?",
+        "question": "Round 3,762,145 to the nearest hundred thousand. The deciding digit is?",
         "choices": [
           {
-            "t": "8, so round up",
+            "t": "6, so round up",
             "ok": true,
-            "why": "The hundred thousands digit is 4 and the next digit is 8, so round up to 6,500,000."
-          },
-          {
-            "t": "4, so round down",
-            "why": "4 is the digit to be rounded, not the one to its right."
+            "why": "The hundred thousands digit is 7 and the next digit is 6, so round up to 3,800,000."
           },
           {
             "t": "7, so round up",
-            "why": "The 7 is in the ten thousands place, but it is not the decider here."
+            "why": "7 is the digit to be rounded, not the one to its right."
+          },
+          {
+            "t": "4, so round down",
+            "why": "The 4 is in the tens place. It does not decide here."
           }
         ]
       }
@@ -464,31 +484,31 @@
   "mistakes": [
     {
       "id": "WHL-7.03/m1",
-      "did": "cut the number off and never rounded up",
+      "did": "did not finish a step, or cut the number off without rounding up",
       "stepId": "WHL-7.03/s3",
       "prereqNodeId": null,
-      "feedback": "The next digit is 8. Is the number nearer the lower or the higher hundred thousand?"
+      "feedback": "Have you done every step? When you round, check the next digit: five or more rounds up."
     },
     {
       "id": "WHL-7.03/m2",
-      "did": "rounded to the nearest million, the wrong place",
+      "did": "used the wrong place or the wrong number",
       "stepId": "WHL-7.03/s1",
       "prereqNodeId": "WHL-7.01",
-      "feedback": "The question asks for hundred thousands. Underline that digit first."
+      "feedback": "Read the question again. Which place or number does it ask for?"
     },
     {
       "id": "WHL-7.03/m3",
-      "did": "rounded to the nearest ten thousand, the wrong place",
+      "did": "used the wrong place value",
       "stepId": "WHL-7.03/s1",
       "prereqNodeId": "WHL-7.01",
-      "feedback": "Count the places again: ones, tens, hundreds, thousands, ten thousands, hundred thousands."
+      "feedback": "Count the places from the right again. Check each zero."
     },
     {
       "id": "WHL-7.03/m4",
-      "did": "rounded to the nearest thousand, the wrong place",
+      "did": "used a place that is too small, or added a wrong amount",
       "stepId": "WHL-7.03/s1",
       "prereqNodeId": "WHL-7.01",
-      "feedback": "How many zeros should a number rounded to hundred thousands end with?"
+      "feedback": "Check the place you need and count your zeros."
     }
   ],
   "nudges": [],
@@ -7219,39 +7239,39 @@
     "exam": [
       {
         "id": "WHL-7.03/f1-01.1",
-        "prompt": "The number is 24,677,194.\n(a) Round the number to the nearest hundred thousand.",
+        "prompt": "The number is 50,492,271.\n(a) Round the number to the nearest hundred thousand.",
         "group": "WHL-7.03/f1-01",
         "part": 1,
         "parts": 2,
-        "stem": "The number is 24,677,194.",
+        "stem": "The number is 50,492,271.",
         "context": null,
-        "answer": "24700000",
+        "answer": "50500000",
         "accepted": [
-          "24700000",
-          "24700000.0",
-          "+24700000",
-          "24700000.00"
+          "50500000",
+          "50500000.0",
+          "+50500000",
+          "50500000.00"
         ],
         "form": null,
         "round": {
           "nearest": 100000
         },
-        "exact": "24677194",
+        "exact": "50492271",
         "whys": {
-          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 6 in 24,677,194.",
-          "WHL-7.03/s2": "You looked at the digit just to its right: 7.",
-          "WHL-7.03/s3": "The 7 next to it is 5 or more, so the 6 became 7.",
-          "WHL-7.03/s4": "You turned every digit after it into 0: 24,700,000."
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 4 in 50,492,271.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 4 became 5.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 50,500,000."
         },
         "templateId": "WHL-7.03/t-exam-plus",
         "numbers": [
-          "24",
-          "677",
-          "194"
+          "50",
+          "492",
+          "271"
         ],
         "distractors": [
           {
-            "value": "25000000",
+            "value": "50000000",
             "mistakeId": "WHL-7.03/m2",
             "failingStep": "WHL-7.03/s1",
             "reveals": [
@@ -7259,7 +7279,7 @@
             ]
           },
           {
-            "value": "24600000",
+            "value": "50400000",
             "mistakeId": "WHL-7.03/m1",
             "failingStep": "WHL-7.03/s3",
             "reveals": [
@@ -7267,7 +7287,7 @@
             ]
           },
           {
-            "value": "24680000",
+            "value": "50490000",
             "mistakeId": "WHL-7.03/m3",
             "failingStep": "WHL-7.03/s1",
             "reveals": [
@@ -7278,43 +7298,43 @@
       },
       {
         "id": "WHL-7.03/f1-01.2",
-        "prompt": "The number is 24,677,194.\n(b) Hence write the number that is 1,000,000 more than your answer.",
+        "prompt": "The number is 50,492,271.\n(b) Hence write the number that is 1,000,000 more than your answer.",
         "group": "WHL-7.03/f1-01",
         "part": 2,
         "parts": 2,
-        "stem": "The number is 24,677,194.",
+        "stem": "The number is 50,492,271.",
         "earlier": [
           {
             "prompt": "(a) Round the number to the nearest hundred thousand.",
-            "answer": "24700000"
+            "answer": "50500000"
           }
         ],
         "context": null,
-        "answer": "25700000",
+        "answer": "51500000",
         "accepted": [
-          "25700000",
-          "25700000.0",
-          "+25700000",
-          "25700000.00"
+          "51500000",
+          "51500000.0",
+          "+51500000",
+          "51500000.00"
         ],
         "form": null,
         "whys": {
-          "WHL-7.03/s1": "You added 1,000,000 to your rounded 24,700,000: 25,700,000.",
-          "WHL-7.03/s3": "1,000,000 more than 24,700,000 is 25,700,000."
+          "WHL-7.03/s1": "You added 1,000,000 to your rounded 50,500,000: 51,500,000.",
+          "WHL-7.03/s3": "1,000,000 more than 50,500,000 is 51,500,000."
         },
         "templateId": "WHL-7.03/t-exam-plus",
         "numbers": [
-          "24",
-          "677",
-          "194",
-          "24700000",
+          "50",
+          "492",
+          "271",
+          "50500000",
           "1",
           "000",
           "000"
         ],
         "distractors": [
           {
-            "value": "24700000",
+            "value": "50500000",
             "mistakeId": "WHL-7.03/m1",
             "failingStep": "WHL-7.03/s3",
             "reveals": [
@@ -7322,7 +7342,7 @@
             ]
           },
           {
-            "value": "24800000",
+            "value": "50600000",
             "mistakeId": "WHL-7.03/m3",
             "failingStep": "WHL-7.03/s1",
             "reveals": [
@@ -7330,7 +7350,7 @@
             ]
           },
           {
-            "value": "34700000",
+            "value": "60500000",
             "mistakeId": "WHL-7.03/m2",
             "failingStep": "WHL-7.03/s1",
             "reveals": [
@@ -7572,39 +7592,39 @@
       },
       {
         "id": "WHL-7.03/f4-01.1",
-        "prompt": "Imagine a county has 1,483,874 people.\n(a) Round the number of people to the nearest hundred thousand.",
+        "prompt": "Imagine a county has 10,483,874 people.\n(a) Round the number of people to the nearest hundred thousand.",
         "group": "WHL-7.03/f4-01",
         "part": 1,
         "parts": 2,
-        "stem": "Imagine a county has 1,483,874 people.",
+        "stem": "Imagine a county has 10,483,874 people.",
         "context": "county",
-        "answer": "1500000",
+        "answer": "10500000",
         "accepted": [
-          "1500000",
-          "1500000.0",
-          "+1500000",
-          "1500000.00"
+          "10500000",
+          "10500000.0",
+          "+10500000",
+          "10500000.00"
         ],
         "form": null,
         "round": {
           "nearest": 100000
         },
-        "exact": "1483874",
+        "exact": "10483874",
         "whys": {
-          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 4 in 1,483,874.",
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 4 in 10,483,874.",
           "WHL-7.03/s2": "You looked at the digit just to its right: 8.",
           "WHL-7.03/s3": "The 8 next to it is 5 or more, so the 4 became 5.",
-          "WHL-7.03/s4": "You turned every digit after it into 0: 1,500,000."
+          "WHL-7.03/s4": "You turned every digit after it into 0: 10,500,000."
         },
         "templateId": "WHL-7.03/t-exam-county",
         "numbers": [
-          "1",
+          "10",
           "483",
           "874"
         ],
         "distractors": [
           {
-            "value": "1480000",
+            "value": "10480000",
             "mistakeId": "WHL-7.03/m3",
             "failingStep": "WHL-7.03/s1",
             "reveals": [
@@ -7612,7 +7632,7 @@
             ]
           },
           {
-            "value": "1000000",
+            "value": "10000000",
             "mistakeId": "WHL-7.03/m2",
             "failingStep": "WHL-7.03/s1",
             "reveals": [
@@ -7620,7 +7640,7 @@
             ]
           },
           {
-            "value": "1400000",
+            "value": "10400000",
             "mistakeId": "WHL-7.03/m1",
             "failingStep": "WHL-7.03/s3",
             "reveals": [
@@ -7631,15 +7651,15 @@
       },
       {
         "id": "WHL-7.03/f4-01.2",
-        "prompt": "Imagine a county has 1,483,874 people.\n(b) Hence find how much the rounded number is above the real number.",
+        "prompt": "Imagine a county has 10,483,874 people.\n(b) Hence find how much the rounded number is above the real number.",
         "group": "WHL-7.03/f4-01",
         "part": 2,
         "parts": 2,
-        "stem": "Imagine a county has 1,483,874 people.",
+        "stem": "Imagine a county has 10,483,874 people.",
         "earlier": [
           {
             "prompt": "(a) Round the number of people to the nearest hundred thousand.",
-            "answer": "1500000"
+            "answer": "10500000"
           }
         ],
         "context": "county",
@@ -7652,19 +7672,19 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.03/s1": "You compared your rounded 1,500,000 with the real 1,483,874.",
-          "WHL-7.03/s3": "1,500,000 take away 1,483,874 is 16,126."
+          "WHL-7.03/s1": "You compared your rounded 10,500,000 with the real 10,483,874.",
+          "WHL-7.03/s3": "10,500,000 take away 10,483,874 is 16,126."
         },
         "templateId": "WHL-7.03/t-exam-county",
         "numbers": [
-          "1",
+          "10",
           "483",
           "874",
-          "1500000"
+          "10500000"
         ],
         "distractors": [
           {
-            "value": "1500000",
+            "value": "10500000",
             "mistakeId": "WHL-7.03/m2",
             "failingStep": "WHL-7.03/s1",
             "reveals": [
@@ -7924,47 +7944,39 @@
       },
       {
         "id": "WHL-7.03/f7-01.1",
-        "prompt": "The number is 84,889,301.\n(a) Round the number to the nearest hundred thousand.",
+        "prompt": "Imagine a county has 45,892,292 people.\n(a) Round the number of people to the nearest hundred thousand.",
         "group": "WHL-7.03/f7-01",
         "part": 1,
         "parts": 2,
-        "stem": "The number is 84,889,301.",
-        "context": null,
-        "answer": "84900000",
+        "stem": "Imagine a county has 45,892,292 people.",
+        "context": "county",
+        "answer": "45900000",
         "accepted": [
-          "84900000",
-          "84900000.0",
-          "+84900000",
-          "84900000.00"
+          "45900000",
+          "45900000.0",
+          "+45900000",
+          "45900000.00"
         ],
         "form": null,
         "round": {
           "nearest": 100000
         },
-        "exact": "84889301",
+        "exact": "45892292",
         "whys": {
-          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 8 in 84,889,301.",
-          "WHL-7.03/s2": "You looked at the digit just to its right: 8.",
-          "WHL-7.03/s3": "The 8 next to it is 5 or more, so the 8 became 9.",
-          "WHL-7.03/s4": "You turned every digit after it into 0: 84,900,000."
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 8 in 45,892,292.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 8 became 9.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 45,900,000."
         },
-        "templateId": "WHL-7.03/t-exam-million",
+        "templateId": "WHL-7.03/t-exam-county",
         "numbers": [
-          "84",
-          "889",
-          "301"
+          "45",
+          "892",
+          "292"
         ],
         "distractors": [
           {
-            "value": "84800000",
-            "mistakeId": "WHL-7.03/m1",
-            "failingStep": "WHL-7.03/s3",
-            "reveals": [
-              "WHL-7.03"
-            ]
-          },
-          {
-            "value": "84890000",
+            "value": "45890000",
             "mistakeId": "WHL-7.03/m3",
             "failingStep": "WHL-7.03/s1",
             "reveals": [
@@ -7972,51 +7984,67 @@
             ]
           },
           {
-            "value": "85000000",
+            "value": "46000000",
             "mistakeId": "WHL-7.03/m2",
             "failingStep": "WHL-7.03/s1",
             "reveals": [
               "WHL-7.01"
+            ]
+          },
+          {
+            "value": "45800000",
+            "mistakeId": "WHL-7.03/m1",
+            "failingStep": "WHL-7.03/s3",
+            "reveals": [
+              "WHL-7.03"
             ]
           }
         ]
       },
       {
         "id": "WHL-7.03/f7-01.2",
-        "prompt": "The number is 84,889,301.\n(b) Hence round your answer to (a) to the nearest million.",
+        "prompt": "Imagine a county has 45,892,292 people.\n(b) Hence find how much the rounded number is above the real number.",
         "group": "WHL-7.03/f7-01",
         "part": 2,
         "parts": 2,
-        "stem": "The number is 84,889,301.",
+        "stem": "Imagine a county has 45,892,292 people.",
         "earlier": [
           {
-            "prompt": "(a) Round the number to the nearest hundred thousand.",
-            "answer": "84900000"
+            "prompt": "(a) Round the number of people to the nearest hundred thousand.",
+            "answer": "45900000"
           }
         ],
-        "context": null,
-        "answer": "85000000",
+        "context": "county",
+        "answer": "7708",
         "accepted": [
-          "85000000",
-          "85000000.0",
-          "+85000000",
-          "85000000.00"
+          "7708",
+          "7708.0",
+          "+7708",
+          "7708.00"
         ],
         "form": null,
         "whys": {
-          "WHL-7.03/s1": "You underlined the millions digit of 84,900,000: the 4.",
-          "WHL-7.03/s3": "You rounded 84,900,000 to the nearest million: 85,000,000."
+          "WHL-7.03/s1": "You compared your rounded 45,900,000 with the real 45,892,292.",
+          "WHL-7.03/s3": "45,900,000 take away 45,892,292 is 7,708."
         },
-        "templateId": "WHL-7.03/t-exam-million",
+        "templateId": "WHL-7.03/t-exam-county",
         "numbers": [
-          "84",
-          "889",
-          "301",
-          "84900000"
+          "45",
+          "892",
+          "292",
+          "45900000"
         ],
         "distractors": [
           {
-            "value": "84900000",
+            "value": "45900000",
+            "mistakeId": "WHL-7.03/m2",
+            "failingStep": "WHL-7.03/s1",
+            "reveals": [
+              "WHL-7.01"
+            ]
+          },
+          {
+            "value": "17708",
             "mistakeId": "WHL-7.03/m1",
             "failingStep": "WHL-7.03/s3",
             "reveals": [
@@ -8024,8 +8052,8 @@
             ]
           },
           {
-            "value": "80000000",
-            "mistakeId": "WHL-7.03/m2",
+            "value": "107708",
+            "mistakeId": "WHL-7.03/m4",
             "failingStep": "WHL-7.03/s1",
             "reveals": [
               "WHL-7.01"
@@ -8854,39 +8882,47 @@
       },
       {
         "id": "WHL-7.03/f15-01.1",
-        "prompt": "Imagine a county has 51,265,409 people.\n(a) Round the number of people to the nearest hundred thousand.",
+        "prompt": "The number is 6,391,413.\n(a) Round the number to the nearest hundred thousand.",
         "group": "WHL-7.03/f15-01",
         "part": 1,
         "parts": 2,
-        "stem": "Imagine a county has 51,265,409 people.",
-        "context": "county",
-        "answer": "51300000",
+        "stem": "The number is 6,391,413.",
+        "context": null,
+        "answer": "6400000",
         "accepted": [
-          "51300000",
-          "51300000.0",
-          "+51300000",
-          "51300000.00"
+          "6400000",
+          "6400000.0",
+          "+6400000",
+          "6400000.00"
         ],
         "form": null,
         "round": {
           "nearest": 100000
         },
-        "exact": "51265409",
+        "exact": "6391413",
         "whys": {
-          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 2 in 51,265,409.",
-          "WHL-7.03/s2": "You looked at the digit just to its right: 6.",
-          "WHL-7.03/s3": "The 6 next to it is 5 or more, so the 2 became 3.",
-          "WHL-7.03/s4": "You turned every digit after it into 0: 51,300,000."
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 3 in 6,391,413.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 3 became 4.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 6,400,000."
         },
-        "templateId": "WHL-7.03/t-exam-county",
+        "templateId": "WHL-7.03/t-exam-million",
         "numbers": [
-          "51",
-          "265",
-          "409"
+          "6",
+          "391",
+          "413"
         ],
         "distractors": [
           {
-            "value": "51270000",
+            "value": "6300000",
+            "mistakeId": "WHL-7.03/m1",
+            "failingStep": "WHL-7.03/s3",
+            "reveals": [
+              "WHL-7.03"
+            ]
+          },
+          {
+            "value": "6390000",
             "mistakeId": "WHL-7.03/m3",
             "failingStep": "WHL-7.03/s1",
             "reveals": [
@@ -8894,67 +8930,51 @@
             ]
           },
           {
-            "value": "51000000",
+            "value": "6000000",
             "mistakeId": "WHL-7.03/m2",
             "failingStep": "WHL-7.03/s1",
             "reveals": [
               "WHL-7.01"
-            ]
-          },
-          {
-            "value": "51200000",
-            "mistakeId": "WHL-7.03/m1",
-            "failingStep": "WHL-7.03/s3",
-            "reveals": [
-              "WHL-7.03"
             ]
           }
         ]
       },
       {
         "id": "WHL-7.03/f15-01.2",
-        "prompt": "Imagine a county has 51,265,409 people.\n(b) Hence find how much the rounded number is above the real number.",
+        "prompt": "The number is 6,391,413.\n(b) Hence round your answer to (a) to the nearest million.",
         "group": "WHL-7.03/f15-01",
         "part": 2,
         "parts": 2,
-        "stem": "Imagine a county has 51,265,409 people.",
+        "stem": "The number is 6,391,413.",
         "earlier": [
           {
-            "prompt": "(a) Round the number of people to the nearest hundred thousand.",
-            "answer": "51300000"
+            "prompt": "(a) Round the number to the nearest hundred thousand.",
+            "answer": "6400000"
           }
         ],
-        "context": "county",
-        "answer": "34591",
+        "context": null,
+        "answer": "6000000",
         "accepted": [
-          "34591",
-          "34591.0",
-          "+34591",
-          "34591.00"
+          "6000000",
+          "6000000.0",
+          "+6000000",
+          "6000000.00"
         ],
         "form": null,
         "whys": {
-          "WHL-7.03/s1": "You compared your rounded 51,300,000 with the real 51,265,409.",
-          "WHL-7.03/s3": "51,300,000 take away 51,265,409 is 34,591."
+          "WHL-7.03/s1": "You underlined the millions digit of 6,400,000: the 6.",
+          "WHL-7.03/s3": "You rounded 6,400,000 to the nearest million: 6,000,000."
         },
-        "templateId": "WHL-7.03/t-exam-county",
+        "templateId": "WHL-7.03/t-exam-million",
         "numbers": [
-          "51",
-          "265",
-          "409",
-          "51300000"
+          "6",
+          "391",
+          "413",
+          "6400000"
         ],
         "distractors": [
           {
-            "value": "51300000",
-            "mistakeId": "WHL-7.03/m2",
-            "failingStep": "WHL-7.03/s1",
-            "reveals": [
-              "WHL-7.01"
-            ]
-          },
-          {
-            "value": "44591",
+            "value": "6400000",
             "mistakeId": "WHL-7.03/m1",
             "failingStep": "WHL-7.03/s3",
             "reveals": [
@@ -8962,8 +8982,8 @@
             ]
           },
           {
-            "value": "134591",
-            "mistakeId": "WHL-7.03/m4",
+            "value": "10000000",
+            "mistakeId": "WHL-7.03/m2",
             "failingStep": "WHL-7.03/s1",
             "reveals": [
               "WHL-7.01"
@@ -8997,21 +9017,13 @@
           "WHL-7.03/s3": "The 7 next to it is 5 or more, so the 3 became 4.",
           "WHL-7.03/s4": "You turned every digit after it into 0: 92,400,000."
         },
-        "templateId": "WHL-7.03/t-exam-plus",
+        "templateId": "WHL-7.03/t-exam-million",
         "numbers": [
           "92",
           "374",
           "959"
         ],
         "distractors": [
-          {
-            "value": "92000000",
-            "mistakeId": "WHL-7.03/m2",
-            "failingStep": "WHL-7.03/s1",
-            "reveals": [
-              "WHL-7.01"
-            ]
-          },
           {
             "value": "92300000",
             "mistakeId": "WHL-7.03/m1",
@@ -9027,12 +9039,20 @@
             "reveals": [
               "WHL-7.01"
             ]
+          },
+          {
+            "value": "92000000",
+            "mistakeId": "WHL-7.03/m2",
+            "failingStep": "WHL-7.03/s1",
+            "reveals": [
+              "WHL-7.01"
+            ]
           }
         ]
       },
       {
         "id": "WHL-7.03/f16-01.2",
-        "prompt": "The number is 92,374,959.\n(b) Hence write the number that is 1,000,000 more than your answer.",
+        "prompt": "The number is 92,374,959.\n(b) Hence round your answer to (a) to the nearest million.",
         "group": "WHL-7.03/f16-01",
         "part": 2,
         "parts": 2,
@@ -9044,27 +9064,24 @@
           }
         ],
         "context": null,
-        "answer": "93400000",
+        "answer": "92000000",
         "accepted": [
-          "93400000",
-          "93400000.0",
-          "+93400000",
-          "93400000.00"
+          "92000000",
+          "92000000.0",
+          "+92000000",
+          "92000000.00"
         ],
         "form": null,
         "whys": {
-          "WHL-7.03/s1": "You added 1,000,000 to your rounded 92,400,000: 93,400,000.",
-          "WHL-7.03/s3": "1,000,000 more than 92,400,000 is 93,400,000."
+          "WHL-7.03/s1": "You underlined the millions digit of 92,400,000: the 2.",
+          "WHL-7.03/s3": "You rounded 92,400,000 to the nearest million: 92,000,000."
         },
-        "templateId": "WHL-7.03/t-exam-plus",
+        "templateId": "WHL-7.03/t-exam-million",
         "numbers": [
           "92",
           "374",
           "959",
-          "92400000",
-          "1",
-          "000",
-          "000"
+          "92400000"
         ],
         "distractors": [
           {
@@ -9076,15 +9093,7 @@
             ]
           },
           {
-            "value": "92500000",
-            "mistakeId": "WHL-7.03/m3",
-            "failingStep": "WHL-7.03/s1",
-            "reveals": [
-              "WHL-7.01"
-            ]
-          },
-          {
-            "value": "102400000",
+            "value": "90000000",
             "mistakeId": "WHL-7.03/m2",
             "failingStep": "WHL-7.03/s1",
             "reveals": [
@@ -9576,39 +9585,47 @@
       },
       {
         "id": "WHL-7.03/f21-01.1",
-        "prompt": "The number is 1,476,959.\n(a) Round the number to the nearest hundred thousand.",
+        "prompt": "Imagine a county has 50,476,959 people.\n(a) Round the number of people to the nearest hundred thousand.",
         "group": "WHL-7.03/f21-01",
         "part": 1,
         "parts": 2,
-        "stem": "The number is 1,476,959.",
-        "context": null,
-        "answer": "1500000",
+        "stem": "Imagine a county has 50,476,959 people.",
+        "context": "county",
+        "answer": "50500000",
         "accepted": [
-          "1500000",
-          "1500000.0",
-          "+1500000",
-          "1500000.00"
+          "50500000",
+          "50500000.0",
+          "+50500000",
+          "50500000.00"
         ],
         "form": null,
         "round": {
           "nearest": 100000
         },
-        "exact": "1476959",
+        "exact": "50476959",
         "whys": {
-          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 4 in 1,476,959.",
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 4 in 50,476,959.",
           "WHL-7.03/s2": "You looked at the digit just to its right: 7.",
           "WHL-7.03/s3": "The 7 next to it is 5 or more, so the 4 became 5.",
-          "WHL-7.03/s4": "You turned every digit after it into 0: 1,500,000."
+          "WHL-7.03/s4": "You turned every digit after it into 0: 50,500,000."
         },
-        "templateId": "WHL-7.03/t-exam-plus",
+        "templateId": "WHL-7.03/t-exam-county",
         "numbers": [
-          "1",
+          "50",
           "476",
           "959"
         ],
         "distractors": [
           {
-            "value": "1000000",
+            "value": "50480000",
+            "mistakeId": "WHL-7.03/m3",
+            "failingStep": "WHL-7.03/s1",
+            "reveals": [
+              "WHL-7.01"
+            ]
+          },
+          {
+            "value": "50000000",
             "mistakeId": "WHL-7.03/m2",
             "failingStep": "WHL-7.03/s1",
             "reveals": [
@@ -9616,62 +9633,59 @@
             ]
           },
           {
-            "value": "1400000",
+            "value": "50400000",
             "mistakeId": "WHL-7.03/m1",
             "failingStep": "WHL-7.03/s3",
             "reveals": [
               "WHL-7.03"
-            ]
-          },
-          {
-            "value": "1480000",
-            "mistakeId": "WHL-7.03/m3",
-            "failingStep": "WHL-7.03/s1",
-            "reveals": [
-              "WHL-7.01"
             ]
           }
         ]
       },
       {
         "id": "WHL-7.03/f21-01.2",
-        "prompt": "The number is 1,476,959.\n(b) Hence write the number that is 1,000,000 more than your answer.",
+        "prompt": "Imagine a county has 50,476,959 people.\n(b) Hence find how much the rounded number is above the real number.",
         "group": "WHL-7.03/f21-01",
         "part": 2,
         "parts": 2,
-        "stem": "The number is 1,476,959.",
+        "stem": "Imagine a county has 50,476,959 people.",
         "earlier": [
           {
-            "prompt": "(a) Round the number to the nearest hundred thousand.",
-            "answer": "1500000"
+            "prompt": "(a) Round the number of people to the nearest hundred thousand.",
+            "answer": "50500000"
           }
         ],
-        "context": null,
-        "answer": "2500000",
+        "context": "county",
+        "answer": "23041",
         "accepted": [
-          "2500000",
-          "2500000.0",
-          "+2500000",
-          "2500000.00"
+          "23041",
+          "23041.0",
+          "+23041",
+          "23041.00"
         ],
         "form": null,
         "whys": {
-          "WHL-7.03/s1": "You added 1,000,000 to your rounded 1,500,000: 2,500,000.",
-          "WHL-7.03/s3": "1,000,000 more than 1,500,000 is 2,500,000."
+          "WHL-7.03/s1": "You compared your rounded 50,500,000 with the real 50,476,959.",
+          "WHL-7.03/s3": "50,500,000 take away 50,476,959 is 23,041."
         },
-        "templateId": "WHL-7.03/t-exam-plus",
+        "templateId": "WHL-7.03/t-exam-county",
         "numbers": [
-          "1",
+          "50",
           "476",
           "959",
-          "1500000",
-          "1",
-          "000",
-          "000"
+          "50500000"
         ],
         "distractors": [
           {
-            "value": "1500000",
+            "value": "50500000",
+            "mistakeId": "WHL-7.03/m2",
+            "failingStep": "WHL-7.03/s1",
+            "reveals": [
+              "WHL-7.01"
+            ]
+          },
+          {
+            "value": "33041",
             "mistakeId": "WHL-7.03/m1",
             "failingStep": "WHL-7.03/s3",
             "reveals": [
@@ -9679,16 +9693,8 @@
             ]
           },
           {
-            "value": "1600000",
-            "mistakeId": "WHL-7.03/m3",
-            "failingStep": "WHL-7.03/s1",
-            "reveals": [
-              "WHL-7.01"
-            ]
-          },
-          {
-            "value": "11500000",
-            "mistakeId": "WHL-7.03/m2",
+            "value": "123041",
+            "mistakeId": "WHL-7.03/m4",
             "failingStep": "WHL-7.03/s1",
             "reveals": [
               "WHL-7.01"
@@ -9698,56 +9704,56 @@
       },
       {
         "id": "WHL-7.03/f22-01.1",
-        "prompt": "The number is 93,362,551.\n(a) Round the number to the nearest hundred thousand.",
+        "prompt": "Imagine 50,591,621 people came to a national match.\n(a) Round the number of people to the nearest hundred thousand.",
         "group": "WHL-7.03/f22-01",
         "part": 1,
         "parts": 2,
-        "stem": "The number is 93,362,551.",
-        "context": null,
-        "answer": "93400000",
+        "stem": "Imagine 50,591,621 people came to a national match.",
+        "context": "match",
+        "answer": "50600000",
         "accepted": [
-          "93400000",
-          "93400000.0",
-          "+93400000",
-          "93400000.00"
+          "50600000",
+          "50600000.0",
+          "+50600000",
+          "50600000.00"
         ],
         "form": null,
         "round": {
           "nearest": 100000
         },
-        "exact": "93362551",
+        "exact": "50591621",
         "whys": {
-          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 3 in 93,362,551.",
-          "WHL-7.03/s2": "You looked at the digit just to its right: 6.",
-          "WHL-7.03/s3": "The 6 next to it is 5 or more, so the 3 became 4.",
-          "WHL-7.03/s4": "You turned every digit after it into 0: 93,400,000."
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 5 in 50,591,621.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 5 became 6.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 50,600,000."
         },
-        "templateId": "WHL-7.03/t-exam-plus",
+        "templateId": "WHL-7.03/t-exam-stadium",
         "numbers": [
-          "93",
-          "362",
-          "551"
+          "50",
+          "591",
+          "621"
         ],
         "distractors": [
           {
-            "value": "93000000",
-            "mistakeId": "WHL-7.03/m2",
+            "value": "50592000",
+            "mistakeId": "WHL-7.03/m4",
             "failingStep": "WHL-7.03/s1",
             "reveals": [
               "WHL-7.01"
             ]
           },
           {
-            "value": "93300000",
-            "mistakeId": "WHL-7.03/m1",
-            "failingStep": "WHL-7.03/s3",
+            "value": "50590000",
+            "mistakeId": "WHL-7.03/m3",
+            "failingStep": "WHL-7.03/s1",
             "reveals": [
-              "WHL-7.03"
+              "WHL-7.01"
             ]
           },
           {
-            "value": "93360000",
-            "mistakeId": "WHL-7.03/m3",
+            "value": "51000000",
+            "mistakeId": "WHL-7.03/m2",
             "failingStep": "WHL-7.03/s1",
             "reveals": [
               "WHL-7.01"
@@ -9757,43 +9763,41 @@
       },
       {
         "id": "WHL-7.03/f22-01.2",
-        "prompt": "The number is 93,362,551.\n(b) Hence write the number that is 1,000,000 more than your answer.",
+        "prompt": "Imagine 50,591,621 people came to a national match.\n(b) Hence estimate how many groups of 50 people there are.",
         "group": "WHL-7.03/f22-01",
         "part": 2,
         "parts": 2,
-        "stem": "The number is 93,362,551.",
+        "stem": "Imagine 50,591,621 people came to a national match.",
         "earlier": [
           {
-            "prompt": "(a) Round the number to the nearest hundred thousand.",
-            "answer": "93400000"
+            "prompt": "(a) Round the number of people to the nearest hundred thousand.",
+            "answer": "50600000"
           }
         ],
-        "context": null,
-        "answer": "94400000",
+        "context": "match",
+        "answer": "1012000",
         "accepted": [
-          "94400000",
-          "94400000.0",
-          "+94400000",
-          "94400000.00"
+          "1012000",
+          "1012000.0",
+          "+1012000",
+          "1012000.00"
         ],
         "form": null,
         "whys": {
-          "WHL-7.03/s1": "You added 1,000,000 to your rounded 93,400,000: 94,400,000.",
-          "WHL-7.03/s3": "1,000,000 more than 93,400,000 is 94,400,000."
+          "WHL-7.03/s1": "You rounded the crowd first: 50,591,621 is about 50,600,000.",
+          "WHL-7.03/s3": "50,600,000 shared into 50s gives 1,012,000 groups."
         },
-        "templateId": "WHL-7.03/t-exam-plus",
+        "templateId": "WHL-7.03/t-exam-stadium",
         "numbers": [
-          "93",
-          "362",
-          "551",
-          "93400000",
-          "1",
-          "000",
-          "000"
+          "50",
+          "591",
+          "621",
+          "50600000",
+          "50"
         ],
         "distractors": [
           {
-            "value": "93400000",
+            "value": "506000",
             "mistakeId": "WHL-7.03/m1",
             "failingStep": "WHL-7.03/s3",
             "reveals": [
@@ -9801,7 +9805,7 @@
             ]
           },
           {
-            "value": "93500000",
+            "value": "1011800",
             "mistakeId": "WHL-7.03/m3",
             "failingStep": "WHL-7.03/s1",
             "reveals": [
@@ -9809,7 +9813,7 @@
             ]
           },
           {
-            "value": "103400000",
+            "value": "1020000",
             "mistakeId": "WHL-7.03/m2",
             "failingStep": "WHL-7.03/s1",
             "reveals": [
@@ -9942,47 +9946,47 @@
       },
       {
         "id": "WHL-7.03/f24-01.1",
-        "prompt": "The number is 71,469,980.\n(a) Round the number to the nearest hundred thousand.",
+        "prompt": "Imagine 70,453,040 people came to a national match.\n(a) Round the number of people to the nearest hundred thousand.",
         "group": "WHL-7.03/f24-01",
         "part": 1,
         "parts": 2,
-        "stem": "The number is 71,469,980.",
-        "context": null,
-        "answer": "71500000",
+        "stem": "Imagine 70,453,040 people came to a national match.",
+        "context": "match",
+        "answer": "70500000",
         "accepted": [
-          "71500000",
-          "71500000.0",
-          "+71500000",
-          "71500000.00"
+          "70500000",
+          "70500000.0",
+          "+70500000",
+          "70500000.00"
         ],
         "form": null,
         "round": {
           "nearest": 100000
         },
-        "exact": "71469980",
+        "exact": "70453040",
         "whys": {
-          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 4 in 71,469,980.",
-          "WHL-7.03/s2": "You looked at the digit just to its right: 6.",
-          "WHL-7.03/s3": "The 6 next to it is 5 or more, so the 4 became 5.",
-          "WHL-7.03/s4": "You turned every digit after it into 0: 71,500,000."
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 4 in 70,453,040.",
+          "WHL-7.03/s2": "You looked at the digit just to its right: 5.",
+          "WHL-7.03/s3": "The 5 next to it is 5 or more, so the 4 became 5.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 70,500,000."
         },
-        "templateId": "WHL-7.03/t-exam-million",
+        "templateId": "WHL-7.03/t-exam-stadium",
         "numbers": [
-          "71",
-          "469",
-          "980"
+          "70",
+          "453",
+          "040"
         ],
         "distractors": [
           {
-            "value": "71400000",
-            "mistakeId": "WHL-7.03/m1",
-            "failingStep": "WHL-7.03/s3",
+            "value": "70453000",
+            "mistakeId": "WHL-7.03/m4",
+            "failingStep": "WHL-7.03/s1",
             "reveals": [
-              "WHL-7.03"
+              "WHL-7.01"
             ]
           },
           {
-            "value": "71470000",
+            "value": "70450000",
             "mistakeId": "WHL-7.03/m3",
             "failingStep": "WHL-7.03/s1",
             "reveals": [
@@ -9990,7 +9994,7 @@
             ]
           },
           {
-            "value": "71000000",
+            "value": "70000000",
             "mistakeId": "WHL-7.03/m2",
             "failingStep": "WHL-7.03/s1",
             "reveals": [
@@ -10001,40 +10005,41 @@
       },
       {
         "id": "WHL-7.03/f24-01.2",
-        "prompt": "The number is 71,469,980.\n(b) Hence round your answer to (a) to the nearest million.",
+        "prompt": "Imagine 70,453,040 people came to a national match.\n(b) Hence estimate how many groups of 50 people there are.",
         "group": "WHL-7.03/f24-01",
         "part": 2,
         "parts": 2,
-        "stem": "The number is 71,469,980.",
+        "stem": "Imagine 70,453,040 people came to a national match.",
         "earlier": [
           {
-            "prompt": "(a) Round the number to the nearest hundred thousand.",
-            "answer": "71500000"
+            "prompt": "(a) Round the number of people to the nearest hundred thousand.",
+            "answer": "70500000"
           }
         ],
-        "context": null,
-        "answer": "72000000",
+        "context": "match",
+        "answer": "1410000",
         "accepted": [
-          "72000000",
-          "72000000.0",
-          "+72000000",
-          "72000000.00"
+          "1410000",
+          "1410000.0",
+          "+1410000",
+          "1410000.00"
         ],
         "form": null,
         "whys": {
-          "WHL-7.03/s1": "You underlined the millions digit of 71,500,000: the 1.",
-          "WHL-7.03/s3": "You rounded 71,500,000 to the nearest million: 72,000,000."
+          "WHL-7.03/s1": "You rounded the crowd first: 70,453,040 is about 70,500,000.",
+          "WHL-7.03/s3": "70,500,000 shared into 50s gives 1,410,000 groups."
         },
-        "templateId": "WHL-7.03/t-exam-million",
+        "templateId": "WHL-7.03/t-exam-stadium",
         "numbers": [
-          "71",
-          "469",
-          "980",
-          "71500000"
+          "70",
+          "453",
+          "040",
+          "70500000",
+          "50"
         ],
         "distractors": [
           {
-            "value": "71500000",
+            "value": "705000",
             "mistakeId": "WHL-7.03/m1",
             "failingStep": "WHL-7.03/s3",
             "reveals": [
@@ -10042,15 +10047,15 @@
             ]
           },
           {
-            "value": "71000000",
-            "mistakeId": "WHL-7.03/m2",
+            "value": "1409000",
+            "mistakeId": "WHL-7.03/m3",
             "failingStep": "WHL-7.03/s1",
             "reveals": [
               "WHL-7.01"
             ]
           },
           {
-            "value": "70000000",
+            "value": "1400000",
             "mistakeId": "WHL-7.03/m2",
             "failingStep": "WHL-7.03/s1",
             "reveals": [
@@ -10292,39 +10297,39 @@
       },
       {
         "id": "WHL-7.03/f27-01.1",
-        "prompt": "Imagine a county has 7,199,645 people.\n(a) Round the number of people to the nearest hundred thousand.",
+        "prompt": "The number is 41,695,504.\n(a) Round the number to the nearest hundred thousand.",
         "group": "WHL-7.03/f27-01",
         "part": 1,
         "parts": 2,
-        "stem": "Imagine a county has 7,199,645 people.",
-        "context": "county",
-        "answer": "7200000",
+        "stem": "The number is 41,695,504.",
+        "context": null,
+        "answer": "41700000",
         "accepted": [
-          "7200000",
-          "7200000.0",
-          "+7200000",
-          "7200000.00"
+          "41700000",
+          "41700000.0",
+          "+41700000",
+          "41700000.00"
         ],
         "form": null,
         "round": {
           "nearest": 100000
         },
-        "exact": "7199645",
+        "exact": "41695504",
         "whys": {
-          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 1 in 7,199,645.",
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 6 in 41,695,504.",
           "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
-          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 1 became 2.",
-          "WHL-7.03/s4": "You turned every digit after it into 0: 7,200,000."
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 6 became 7.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 41,700,000."
         },
-        "templateId": "WHL-7.03/t-exam-county",
+        "templateId": "WHL-7.03/t-exam-plus",
         "numbers": [
-          "7",
-          "199",
-          "645"
+          "41",
+          "695",
+          "504"
         ],
         "distractors": [
           {
-            "value": "7000000",
+            "value": "42000000",
             "mistakeId": "WHL-7.03/m2",
             "failingStep": "WHL-7.03/s1",
             "reveals": [
@@ -10332,59 +10337,62 @@
             ]
           },
           {
-            "value": "7100000",
+            "value": "41600000",
             "mistakeId": "WHL-7.03/m1",
             "failingStep": "WHL-7.03/s3",
             "reveals": [
               "WHL-7.03"
+            ]
+          },
+          {
+            "value": "41696000",
+            "mistakeId": "WHL-7.03/m4",
+            "failingStep": "WHL-7.03/s1",
+            "reveals": [
+              "WHL-7.01"
             ]
           }
         ]
       },
       {
         "id": "WHL-7.03/f27-01.2",
-        "prompt": "Imagine a county has 7,199,645 people.\n(b) Hence find how much the rounded number is above the real number.",
+        "prompt": "The number is 41,695,504.\n(b) Hence write the number that is 1,000,000 more than your answer.",
         "group": "WHL-7.03/f27-01",
         "part": 2,
         "parts": 2,
-        "stem": "Imagine a county has 7,199,645 people.",
+        "stem": "The number is 41,695,504.",
         "earlier": [
           {
-            "prompt": "(a) Round the number of people to the nearest hundred thousand.",
-            "answer": "7200000"
+            "prompt": "(a) Round the number to the nearest hundred thousand.",
+            "answer": "41700000"
           }
         ],
-        "context": "county",
-        "answer": "355",
+        "context": null,
+        "answer": "42700000",
         "accepted": [
-          "355",
-          "355.0",
-          "+355",
-          "355.00"
+          "42700000",
+          "42700000.0",
+          "+42700000",
+          "42700000.00"
         ],
         "form": null,
         "whys": {
-          "WHL-7.03/s1": "You compared your rounded 7,200,000 with the real 7,199,645.",
-          "WHL-7.03/s3": "7,200,000 take away 7,199,645 is 355."
+          "WHL-7.03/s1": "You added 1,000,000 to your rounded 41,700,000: 42,700,000.",
+          "WHL-7.03/s3": "1,000,000 more than 41,700,000 is 42,700,000."
         },
-        "templateId": "WHL-7.03/t-exam-county",
+        "templateId": "WHL-7.03/t-exam-plus",
         "numbers": [
-          "7",
-          "199",
-          "645",
-          "7200000"
+          "41",
+          "695",
+          "504",
+          "41700000",
+          "1",
+          "000",
+          "000"
         ],
         "distractors": [
           {
-            "value": "7200000",
-            "mistakeId": "WHL-7.03/m2",
-            "failingStep": "WHL-7.03/s1",
-            "reveals": [
-              "WHL-7.01"
-            ]
-          },
-          {
-            "value": "10355",
+            "value": "41700000",
             "mistakeId": "WHL-7.03/m1",
             "failingStep": "WHL-7.03/s3",
             "reveals": [
@@ -10392,8 +10400,16 @@
             ]
           },
           {
-            "value": "100355",
-            "mistakeId": "WHL-7.03/m4",
+            "value": "41800000",
+            "mistakeId": "WHL-7.03/m3",
+            "failingStep": "WHL-7.03/s1",
+            "reveals": [
+              "WHL-7.01"
+            ]
+          },
+          {
+            "value": "51700000",
+            "mistakeId": "WHL-7.03/m2",
             "failingStep": "WHL-7.03/s1",
             "reveals": [
               "WHL-7.01"
@@ -10633,39 +10649,47 @@
       },
       {
         "id": "WHL-7.03/f30-01.1",
-        "prompt": "The number is 78,691,513.\n(a) Round the number to the nearest hundred thousand.",
+        "prompt": "The number is 50,292,492.\n(a) Round the number to the nearest hundred thousand.",
         "group": "WHL-7.03/f30-01",
         "part": 1,
         "parts": 2,
-        "stem": "The number is 78,691,513.",
+        "stem": "The number is 50,292,492.",
         "context": null,
-        "answer": "78700000",
+        "answer": "50300000",
         "accepted": [
-          "78700000",
-          "78700000.0",
-          "+78700000",
-          "78700000.00"
+          "50300000",
+          "50300000.0",
+          "+50300000",
+          "50300000.00"
         ],
         "form": null,
         "round": {
           "nearest": 100000
         },
-        "exact": "78691513",
+        "exact": "50292492",
         "whys": {
-          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 6 in 78,691,513.",
+          "WHL-7.03/s1": "You underlined the hundred thousands digit: the 2 in 50,292,492.",
           "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
-          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 6 became 7.",
-          "WHL-7.03/s4": "You turned every digit after it into 0: 78,700,000."
+          "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 2 became 3.",
+          "WHL-7.03/s4": "You turned every digit after it into 0: 50,300,000."
         },
-        "templateId": "WHL-7.03/t-exam-million",
+        "templateId": "WHL-7.03/t-exam-plus",
         "numbers": [
-          "78",
-          "691",
-          "513"
+          "50",
+          "292",
+          "492"
         ],
         "distractors": [
           {
-            "value": "78600000",
+            "value": "50000000",
+            "mistakeId": "WHL-7.03/m2",
+            "failingStep": "WHL-7.03/s1",
+            "reveals": [
+              "WHL-7.01"
+            ]
+          },
+          {
+            "value": "50200000",
             "mistakeId": "WHL-7.03/m1",
             "failingStep": "WHL-7.03/s3",
             "reveals": [
@@ -10673,16 +10697,8 @@
             ]
           },
           {
-            "value": "78690000",
+            "value": "50290000",
             "mistakeId": "WHL-7.03/m3",
-            "failingStep": "WHL-7.03/s1",
-            "reveals": [
-              "WHL-7.01"
-            ]
-          },
-          {
-            "value": "79000000",
-            "mistakeId": "WHL-7.03/m2",
             "failingStep": "WHL-7.03/s1",
             "reveals": [
               "WHL-7.01"
@@ -10692,40 +10708,43 @@
       },
       {
         "id": "WHL-7.03/f30-01.2",
-        "prompt": "The number is 78,691,513.\n(b) Hence round your answer to (a) to the nearest million.",
+        "prompt": "The number is 50,292,492.\n(b) Hence write the number that is 1,000,000 more than your answer.",
         "group": "WHL-7.03/f30-01",
         "part": 2,
         "parts": 2,
-        "stem": "The number is 78,691,513.",
+        "stem": "The number is 50,292,492.",
         "earlier": [
           {
             "prompt": "(a) Round the number to the nearest hundred thousand.",
-            "answer": "78700000"
+            "answer": "50300000"
           }
         ],
         "context": null,
-        "answer": "79000000",
+        "answer": "51300000",
         "accepted": [
-          "79000000",
-          "79000000.0",
-          "+79000000",
-          "79000000.00"
+          "51300000",
+          "51300000.0",
+          "+51300000",
+          "51300000.00"
         ],
         "form": null,
         "whys": {
-          "WHL-7.03/s1": "You underlined the millions digit of 78,700,000: the 8.",
-          "WHL-7.03/s3": "You rounded 78,700,000 to the nearest million: 79,000,000."
+          "WHL-7.03/s1": "You added 1,000,000 to your rounded 50,300,000: 51,300,000.",
+          "WHL-7.03/s3": "1,000,000 more than 50,300,000 is 51,300,000."
         },
-        "templateId": "WHL-7.03/t-exam-million",
+        "templateId": "WHL-7.03/t-exam-plus",
         "numbers": [
-          "78",
-          "691",
-          "513",
-          "78700000"
+          "50",
+          "292",
+          "492",
+          "50300000",
+          "1",
+          "000",
+          "000"
         ],
         "distractors": [
           {
-            "value": "78700000",
+            "value": "50300000",
             "mistakeId": "WHL-7.03/m1",
             "failingStep": "WHL-7.03/s3",
             "reveals": [
@@ -10733,7 +10752,15 @@
             ]
           },
           {
-            "value": "80000000",
+            "value": "50400000",
+            "mistakeId": "WHL-7.03/m3",
+            "failingStep": "WHL-7.03/s1",
+            "reveals": [
+              "WHL-7.01"
+            ]
+          },
+          {
+            "value": "60300000",
             "mistakeId": "WHL-7.03/m2",
             "failingStep": "WHL-7.03/s1",
             "reveals": [

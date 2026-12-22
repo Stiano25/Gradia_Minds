@@ -50,14 +50,18 @@ function slide(s, k, dir) {
   return `${digits.slice(0, at)}.${digits.slice(at)}`;
 }
 
-// Number-filled why lines. A multiply question uses s1, s2 and s4; a divide question s1, s3 and s4.
+// Number-filled why lines. s2 and s3 both say which way this question moved the point.
 function shiftWhy(v, k, dir, ans) {
   const places = `${k} place${k === 1 ? '' : 's'}`;
+  const gaps = k > (show(v).split('.')[1] ?? '').length; // only then are zeros written when moving right
+  const moved = dir > 0
+    ? `You moved the point ${places} to the right${gaps ? ', filling the gaps with zeros' : ''}.`
+    : `You moved the point ${places} to the left, so the number shrank.`;
   return {
     [S(1)]: `You counted ${k} zero${k === 1 ? '' : 's'} in ${pow10(k)}.`,
-    ...(dir > 0
-      ? { [S(2)]: `You moved the point ${places} to the right, filling the gaps with zeros.` }
-      : { [S(3)]: `You moved the point ${places} to the left, so the number shrank.` }),
+    // both move steps get the line: a wrong answer may name either one
+    [S(2)]: moved,
+    [S(3)]: moved,
     [S(4)]: dir > 0
       ? `You checked it grew: ${show(v)} x ${pow10(k)} is ${show(ans)}, which is bigger.`
       : `You checked it shrank: ${show(v)} ÷ ${pow10(k)} is ${show(ans)}, which is smaller.`,
@@ -72,7 +76,7 @@ function shiftPart(v, k, dir, prompt, order, extra = {}) {
   const more = dir > 0 ? v * pow10(k + 1) : v / pow10(k + 1);         // one zero too many
   const back = dir > 0 ? v / pow10(k) : v * pow10(k);                 // the point went the wrong way
   const wrong = {
-    1: { value: value(one), mistake: M(1) },                          // moved the point one place
+    1: k === 1 ? null : { value: value(one), mistake: M(1) },         // moved the point one place (with one zero, that is no move: m3)
     2: Number.isInteger(more) ? { value: value(more), mistake: M(2) } : null, // moved it one place too many
     3: { value: value(v), mistake: M(3) },                            // added zeros after the point: no change
     4: Number.isInteger(back) ? { value: value(back), mistake: M(4) } : null, // the wrong way
@@ -108,14 +112,14 @@ export default {
       did: 'moved the point one place too many',
       step: S(1),
       reveals: ['ROOT-place-value-of-4-6-digit-numbers'],
-      feedback: 'Count the zeros again. 100 has 2, and 1000 has 3. How many does this one have?',
+      feedback: 'Count the zeros again in the number you multiply or divide by. Move one place for each zero.',
     },
     [M(3)]: {
       id: M(3),
-      did: 'wrote zeros after the point and kept the same number',
+      did: 'kept the same number, so the point did not move',
       step: S(2),
       reveals: [N],
-      feedback: 'Adding a zero after the point does not change the value. Multiplying must make it bigger.',
+      feedback: 'That is the same value. Multiplying must make a number bigger, and dividing must make it smaller.',
     },
     [M(4)]: {
       id: M(4),

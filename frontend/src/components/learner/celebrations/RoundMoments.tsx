@@ -62,6 +62,8 @@ export interface RoundMomentData {
   stepCounts?: boolean
   /** 1-based number of the step that slipped most, when the round named one. */
   focusStepNo: number | null
+  /** The "Show me" button, only when its breakdown exists. stepNo is set when the button names a step. */
+  showMe?: { label: string; stepNo?: number }
 }
 
 /** The step-back, folded in as one extra choice. */
@@ -81,7 +83,7 @@ export interface RoundMomentProps {
   onRate: (rating: 'too_easy' | 'just_right' | 'too_hard') => void
   /** "Start round N": the next round's first question. */
   onStartNext: () => void
-  /** "Show me": the lesson's Show me screens from the top (jumping to one step needs step ids on the screens: not built). */
+  /** "Show me ...": opens the breakdown. */
   onShowMe: () => void
   onBack: () => void
   stepBack?: StepBackInfo
@@ -131,9 +133,6 @@ const itemName = (items: RoundItem[], i: number) => {
   const it = items[i]
   return it.name ?? `question ${i + 1}`
 }
-
-/** The "Show me" breakdown screens are not built (lesson screens carry no step ids), so nothing offers them. */
-const SHOW_ME_BUILT = false
 
 export function roundLines(d: RoundMomentData) {
   const id = momentOf(d)
@@ -232,20 +231,12 @@ export function roundLines(d: RoundMomentData) {
     v3 = `Next round practises step ${step}.`
   }
 
-  const showMe = right <= 1 || !step ? 'Show me again' : `Show me step ${step}`
-  const chips: { label: string; kind: 'next' | 'show' | 'back' }[] =
-    id === 'perfect'
-      ? [{ label: `Start round ${next}`, kind: 'next' }, { label: 'Back to lessons', kind: 'back' }]
-      : right <= 1
-        ? [{ label: showMe, kind: 'show' }, { label: 'Back to lessons', kind: 'back' }]
-        : !step
-          ? [{ label: `Start round ${next}`, kind: 'next' }, { label: 'Back to lessons', kind: 'back' }]
-          : [{ label: showMe, kind: 'show' }, { label: `Start round ${next}`, kind: 'next' }]
-  const shown = SHOW_ME_BUILT ? chips : chips.filter((ch) => ch.kind !== 'show')
-  if (!shown.some((ch) => ch.kind === 'next')) shown.unshift({ label: `Start round ${next}`, kind: 'next' })
-  // With "Show me" hidden there is always a way out to the lessons.
-  if (!SHOW_ME_BUILT && !shown.some((ch) => ch.kind === 'back')) shown.push({ label: 'Back to lessons', kind: 'back' })
-  return { id, head, sub, b2, b3, v2, v3, step, chips: shown, next }
+  // "Show me" comes with "Start round" only (the X closes). Without it there is always "Back to lessons".
+  const chips: { label: string; kind: 'next' | 'show' | 'back' }[] = [{ label: `Start round ${next}`, kind: 'next' }]
+  const show = id !== 'perfect' && d.showMe ? { label: d.showMe.label, kind: 'show' as const } : null
+  if (show) chips.unshift(show)
+  else chips.push({ label: 'Back to lessons', kind: 'back' })
+  return { id, head, sub, b2, b3, v2, v3, step, chips, next }
 }
 
 /* ---------------------------------------------------------------- shared pieces */
@@ -287,11 +278,17 @@ function stepBackText(sb: StepBackInfo) {
 /** Actions under the thread, voice note and story. The lead one is green. */
 function useActions(p: RoundMomentProps, c: ReturnType<typeof roundLines>) {
   const sb = p.stepBack
-  const act = (k: 'next' | 'show' | 'back') => (k === 'next' ? p.onStartNext : k === 'show' ? p.onShowMe : p.onBack)
-  const usual = c.chips.map((ch) => ({ label: ch.label, run: act(ch.kind), kind: ch.kind }))
+  const act = (ch: (typeof c.chips)[number]) => (ch.kind === 'next' ? p.onStartNext : ch.kind === 'show' ? p.onShowMe : p.onBack)
+  const usual = c.chips.map((ch) => ({ label: ch.label, run: act(ch), kind: ch.kind }))
   if (!sb) return usual
-  // The step named in the chat is the last miss's: the replay chip must not name a different one.
-  usual.forEach((a) => { if (a.kind === 'show') a.label = 'Show me again' })
+  // The step named in the chat is the last miss's: a button that names a step must name that one, or not be offered.
+  const at = usual.findIndex((a) => a.kind === 'show')
+  if (at >= 0 && sb.stepNo && p.data.showMe?.stepNo && p.data.showMe.stepNo !== sb.stepNo) usual.splice(at, 1)
+  // The same rule as without a step-back: "Back to lessons" only when there is no "Show me".
+  const back = usual.findIndex((x) => x.kind === 'back')
+  if (usual.some((x) => x.kind === 'show')) {
+    if (back >= 0) usual.splice(back, 1)
+  } else if (back < 0) usual.push({ label: 'Back to lessons', run: p.onBack, kind: 'back' })
   // The step-back is one extra choice, and the lead one: open the earlier lesson when it exists, else keep practising here.
   // "Keep practising here" is the next round, so it takes that chip's place.
   if (sb.onOpenEarlier) return [{ label: 'Open that lesson', run: sb.onOpenEarlier, kind: 'open' as const }, ...usual]

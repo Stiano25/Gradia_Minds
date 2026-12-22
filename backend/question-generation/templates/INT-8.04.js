@@ -55,10 +55,10 @@ export default {
   nodeId: N,
   steps: [S(1), S(2), S(3), S(4)],
   mistakes: {
-    [M(1)]: { id: M(1), did: 'treated it as 4 − 3, or moved right from −3', step: S(2), reveals: ['INT-8.03'], feedback: 'You take away 4, a positive. Which way does that move you?' },
-    [M(2)]: { id: M(2), did: 'ignored the minus on 3 and worked out 3 − 4', step: S(1), reveals: ['INT-8.02'], feedback: 'Where does the dot start? Is −3 left or right of 0?' },
-    [M(3)]: { id: M(3), did: 'added the sizes 3 + 4 and lost the sign', step: S(4), reveals: ['INT-8.02'], feedback: 'Which side of 0 did you finish? Is your answer less than −3?' },
-    [M(4)]: { id: M(4), did: 'counted the starting dot as step 1, so moved only 3 steps', step: S(3), reveals: ['ROOT-whole-number-line'], feedback: 'Count jumps, not dots. 4 jumps left from −3 lands where?' },
+    [M(1)]: { id: M(1), did: 'moved the wrong way for the number you take away', step: S(2), reveals: ['INT-8.03'], feedback: 'Taking away a positive goes left. Taking away a negative goes right.' },
+    [M(2)]: { id: M(2), did: 'ignored the minus sign on the first number', step: S(1), reveals: ['INT-8.02'], feedback: 'Where does the dot start? Is the first number left or right of zero?' },
+    [M(3)]: { id: M(3), did: 'added the two sizes and lost the sign', step: S(4), reveals: ['INT-8.02'], feedback: 'Which side of zero did you finish? Check which way you moved.' },
+    [M(4)]: { id: M(4), did: 'counted the starting dot as a step, so moved one step too few', step: S(3), reveals: ['ROOT-whole-number-line'], feedback: 'Count the jumps, not the dots. Do not count where you start.' },
   },
   templates: [
     // ---------------- easy (4) ----------------
@@ -183,7 +183,7 @@ export default {
     },
     {
       id: `${N}/t-exam-cancelled-debt`, band: 'exam', kind: 'word', wording: 'Take away a debt, then take away another',
-      sample: (rng) => { const a = rng.int(4, 9) * 10; return { name: rng.pick(GIRLS), a, b: rng.int(1, 8) * 10, c: rng.int(1, 6) * 10 }; },
+      sample: (rng) => { const a = rng.int(4, 9) * 10; const b = rng.int(1, a / 10 - 2) * 10; return { name: rng.pick(GIRLS), a, b, c: rng.int(1, Math.min(6, (a - b) / 10 - 1)) * 10 }; },
       build({ name, a, b, c }) {
         const r1 = -a + b;
         return {

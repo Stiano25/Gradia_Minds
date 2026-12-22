@@ -46,8 +46,8 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 | ID | Wrong answer (for 3/8) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
 | FRAC-7.07/m1 | 3/8 | did not flip (wrote the same fraction) | s1 | FRAC-7.07 | "Multiply 3/8 by 3/8. Do you get 1? Swap the top and bottom." |
-| FRAC-7.07/m2 | 5/8 | took 1 minus the fraction (the other part of a whole) | s3 | FRAC-7.07 | "Multiply 3/8 by 5/8. Is it 1? A reciprocal is not 'what is left'." |
-| FRAC-7.07/m3 | 0-3/8 | changed the sign (confused reciprocal with opposite) | s3 | FRAC-7.07 | "A reciprocal keeps the sign. Which number times 3/8 gives 1?" |
+| FRAC-7.07/m2 | -3/8 | changed the sign (confused reciprocal with opposite) | s3 | FRAC-7.07 | "A reciprocal keeps the sign. Which number times 3/8 gives 1?" |
+| FRAC-7.07/m3 | 5/8 | took 1 minus the fraction (the other part of a whole) | s3 | FRAC-7.07 | "Multiply 3/8 by 5/8. Is it 1? A reciprocal is not 'what is left'." |
 | FRAC-7.07/m4 | 1/3 | put 1 over the top only | s1 | FRAC-7.05 | "Check: 3/8 × 1/3 = 3/24, not 1. Swap both numbers." |
 
 ## Wording variations

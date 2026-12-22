@@ -15,31 +15,31 @@
   "mistakes": [
     {
       "id": "WHL-7.08/m1",
-      "did": "thought a number divisible by 5 must end in 0, mixing 5 with 10",
+      "did": "mixed up the test for five with the test for ten",
       "step": "WHL-7.08/s3",
       "reveals": [
         "WHL-7.08"
       ],
-      "feedback": "A 5 at the end passes the test for 5. Only a 0 at the end passes the test for 10."
+      "feedback": "A five at the end passes the test for five. Only a zero at the end passes the test for ten."
     },
     {
       "id": "WHL-7.08/m2",
-      "did": "used the test for 2 when the question asked about 5 or 10",
+      "did": "used the test for two when the question asked about five or ten",
       "step": "WHL-7.08/s2",
       "reveals": [
         "WHL-7.08",
         "WHL-7.06"
       ],
-      "feedback": "Even does not help here. Look for a 0 or a 5 at the end of the number."
+      "feedback": "Even does not help here. For ten, look for a zero at the end. For five, look for a zero or a five."
     },
     {
       "id": "WHL-7.08/m3",
-      "did": "added 5 to the number instead of moving to the next multiple",
+      "did": "added to or took from the number instead of finding the next one that passes",
       "step": "WHL-7.08/s3",
       "reveals": [
         "WHL-7.08"
       ],
-      "feedback": "Adding 5 does not keep you on the 5 times table. Look for a 0 or 5 at the end."
+      "feedback": "Adding or taking away does not keep you in the times table. For ten, the number ends in zero. For five, zero or five."
     },
     {
       "id": "WHL-7.08/m4",

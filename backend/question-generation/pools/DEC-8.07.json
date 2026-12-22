@@ -15,30 +15,30 @@
   "mistakes": [
     {
       "id": "DEC-8.07/m1",
-      "did": "worked left to right instead of multiplying first",
+      "did": "did the steps in the wrong order",
       "step": "DEC-8.07/s2",
       "reveals": [
         "DEC-8.07"
       ],
-      "feedback": "Multiply comes before adding or subtracting. Do the product on its own first."
+      "feedback": "Check the order: brackets first, then × and ÷, then + and −."
     },
     {
       "id": "DEC-8.07/m2",
-      "did": "forgot the point in the product",
+      "did": "got a place value wrong, often by losing the point",
       "step": "DEC-8.07/s2",
       "reveals": [
         "DEC-7.03"
       ],
-      "feedback": "Count the decimal places in both numbers, then put that many back in the product."
+      "feedback": "Estimate the size of the answer. Then check the point and the places."
     },
     {
       "id": "DEC-8.07/m3",
-      "did": "counted too few decimal places in the product",
+      "did": "put the point or the rounding in the wrong place",
       "step": "DEC-8.07/s2",
       "reveals": [
         "DEC-7.03"
       ],
-      "feedback": "Add the decimal places of the two numbers you multiplied. Every place has to come back."
+      "feedback": "Check how big the answer should be. Then check the point and any rounding."
     },
     {
       "id": "DEC-8.07/m4",

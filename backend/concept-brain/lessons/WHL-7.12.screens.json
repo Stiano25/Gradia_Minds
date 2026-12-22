@@ -6,6 +6,7 @@
       "tap": {"role":"plus","done":"Plus digits: 2 and 1. Minus digits: 7 and 7.","notes":["plus, minus, plus, minus"],"say":"The digits take turns: plus, minus, plus, minus.","wrong":"Tap the 1st and 3rd digits, 2 and 1."}
     },
     {
+      "steps": ["s1"],
       "instruction": "2717: which digits are minus in the 11 test?",
       "check": {"choices": [
         {"t":"the 2nd and 4th","ok":true,"why":"Yes. Plus, minus, plus, minus from the left."},
@@ -14,6 +15,7 @@
       ]}
     },
     {
+      "stepsInExample": ["s2", "s3"],
       "instruction": "Test 2717 for 11. [[Press]] the buttons.",
       "big": [[{"t":"2717"}]],
       "reveal": [
@@ -25,7 +27,7 @@
     {
       "instruction": "Why is digit sum 17 no use for the 11 test?",
       "check": {"choices": [
-        {"t":"17 is the test for 3 and 9","ok":true,"why":"Yes. For 11 the digits take turns."},
+        {"t":"The digit sum is the test for 3 and 9","ok":true,"why":"Yes. For 11 the digits take turns."},
         {"t":"17 is not in the 11 table","why":"True, but the 11 test is not a digit sum."},
         {"t":"11 is odd","why":"For 11 the digits take turns: plus, minus, plus, minus."}
       ]},
@@ -60,9 +62,10 @@
       ]
     },
     {
+      "steps": ["s4"],
       "instruction": "52614: 15 − 3 = 12. Is it divisible by 11?",
       "check": {"choices": [
-        {"t":"no: 12 is not 0 or 22","ok":true,"why":"Yes. Only 0 or multiples of 11 pass."},
+        {"t":"no: 12 is not 0, 11 or 22","ok":true,"why":"Yes. Only 0 or multiples of 11 pass."},
         {"t":"yes: 12 is even","why":"These tests are not about even or odd."}
       ]}
     },
@@ -76,7 +79,7 @@
     },
     {
       "instruction": "Spot the mistake.",
-      "check": {"question":"Ama said d = 8, since 7 + 8 + 2 + 5 = 22. What did she do?","choices": [
+      "check": {"question":"7d25 is divisible by 11. Ama said d = 8, since 7 + 8 + 2 + 5 = 22. What did she do?","choices": [
         {"t":"added all the digits","ok":true,"why":"Yes. That is the 3 and 9 test."},
         {"t":"paired the digits wrongly","why":"That gives 0, not 8."},
         {"t":"used the 3 test","why":"That gives 1, not 8."}
@@ -85,7 +88,7 @@
     },
     {
       "instruction": "Spot the mistake.",
-      "check": {"question":"Ben said d = 9, since 7 + 2 = 9. What did he do?","choices": [
+      "check": {"question":"7d25 is divisible by 11. Ben said d = 9, since 7 + 2 = 9. What did he do?","choices": [
         {"t":"stopped after the plus digits","ok":true,"why":"Yes. 9 is only one total."},
         {"t":"added all the digits","why":"That gives 8, not 9."},
         {"t":"used the 3 test","why":"That gives 1, not 9."}

@@ -14,16 +14,19 @@ function recip(a, prompt, extra = {}) {
   const g = gcd(ans.n, ans.d);
   const check = rat(ans.n / g, ans.d / g);
   const isWhole = a.n === 0 || a.d === 1;
+  const improper = `${top(a)}/${a.d}`;
   const why = {
     [S(1)]: isWhole
       ? `You swapped ${show(a)} written over 1: the 1 went to the top and ${top(a)} went to the bottom.`
-      : `You swapped the top ${a.n} and the bottom ${a.d} to get ${pair(ans)}.`,
+      : `You swapped the top ${top(a)} and the bottom ${a.d} to get ${pair(ans)}.`,
     [S(2)]: isWhole
       ? `You wrote the whole number ${show(a)} over 1 first, then swapped.`
-      : `There was no whole number here, so you swapped the top and the bottom straight away.`,
+      : a.w > 0
+        ? `You wrote ${show(a)} as the improper fraction ${improper} first, then swapped.`
+        : `There was no whole number here, so you swapped the top and the bottom straight away.`,
     [S(3)]: `You checked by multiplying: ${show(a)} × ${pair(ans)} = 1.`,
     [S(4)]:
-      a.n === 1
+      !isWhole && top(a) === 1
         ? `The reciprocal of 1/${a.d} is the whole number ${a.d}, so no fraction is left.`
         : ans.d === 1
           ? `The reciprocal came out as the whole number ${pair(ans)}.`
@@ -68,31 +71,31 @@ export default {
   mistakes: {
     [M(1)]: {
       id: M(1),
-      did: 'did not flip (wrote the same number)',
+      did: 'did not flip (used the same number again)',
       step: S(1),
       reveals: [N],
-      feedback: 'Multiply the number by your answer. Do you get exactly 1? Swap the top and the bottom.',
+      feedback: 'A number times its reciprocal gives exactly one. Swap the top and the bottom to find the reciprocal.',
     },
     [M(2)]: {
       id: M(2),
       did: 'changed the sign instead of flipping',
       step: S(3),
       reveals: [N],
-      feedback: 'A reciprocal keeps the sign. Which number times the one you were given gives 1?',
+      feedback: 'A reciprocal keeps the sign. A number times its reciprocal gives one.',
     },
     [M(3)]: {
       id: M(3),
-      did: 'took 1 minus the fraction (the other part of a whole)',
+      did: 'took the fraction away from one (the other part of a whole)',
       step: S(3),
       reveals: [N],
-      feedback: 'A reciprocal is not "what is left of 1". Multiply your answer by the fraction: does it give 1?',
+      feedback: 'A reciprocal is not what is left of one whole. A number times its reciprocal gives one.',
     },
     [M(4)]: {
       id: M(4),
-      did: 'put 1 over the top only instead of swapping both numbers',
+      did: 'did not swap both the top and the bottom',
       step: S(1),
       reveals: ['FRAC-7.05'],
-      feedback: 'Both numbers move: the top becomes the bottom and the bottom becomes the top.',
+      feedback: 'Both numbers move: the top goes to the bottom and the bottom goes to the top. Write a whole number over one first.',
     },
   },
   templates: [
@@ -171,7 +174,8 @@ export default {
       build({ a }) {
         return {
           wording: 'Find the reciprocal',
-          parts: [recip(a, `Find the reciprocal of ${top(a)}/${a.d}. Type the answer.`)],
+          // the question shows an improper fraction, so the steps work from that too
+          parts: [recip({ w: 0, n: top(a), d: a.d }, `Find the reciprocal of ${top(a)}/${a.d}. Type the answer.`)],
         };
       },
     },
@@ -234,7 +238,7 @@ export default {
       build({ a }) {
         return {
           wording: 'Write the answer',
-          parts: [recip(a, `Write the reciprocal of ${top(a)}/${a.d} as a proper fraction.`)],
+          parts: [recip({ w: 0, n: top(a), d: a.d }, `Write the reciprocal of ${top(a)}/${a.d} as a proper fraction.`)],
         };
       },
     },
@@ -272,8 +276,9 @@ export default {
           context: `milk-${a.n}-${a.d}-${b.w}`,
           stem: `Imagine a dairy sells milk in small jugs that hold ${show(a)} of a litre.`,
           parts: [
-            recip(a, `How many jugs fill exactly 1 litre? Type the answer.`, { label: 'a', marks: 2 }),
-            recip(b, `The reciprocal of a whole number of litres is 1/${b.w}. What is the whole number?`, {
+            recip(a, `How many jugfuls make exactly 1 litre? Type the answer.`, { label: 'a', marks: 2 }),
+            // the answer is the whole number, so it is found by flipping 1/b
+            recip({ w: 0, n: 1, d: b.w }, `The reciprocal of a whole number is 1/${b.w}. What is the number? Type the answer.`, {
               label: 'b',
               marks: 2,
             }),
@@ -286,7 +291,14 @@ export default {
       band: 'exam',
       kind: 'word',
       wording: 'Rope pieces',
-      sample: (rng) => ({ a: proper(rng, [4, 5, 6]) }),
+      // a top of 1 would give a whole-number reciprocal, and a mixed number is asked for
+      sample: (rng) => {
+        for (let i = 0; i < 200; i++) {
+          const a = proper(rng, [4, 5, 6, 7, 8]);
+          if (a.n > 1) return { a };
+        }
+        return { a: { w: 0, n: 3, d: 4 } };
+      },
       build({ a }) {
         return {
           wording: 'Rope pieces',
@@ -318,7 +330,7 @@ export default {
               label: 'a',
               marks: 2,
             }),
-            recip(a, `What is the reciprocal of ${show(a)}? Type the answer as a fraction.`, { label: 'b', marks: 2 }),
+            recip(a, `What is the reciprocal of ${show(a)}? Type the answer${a.n === 1 ? '' : ' as a fraction'}.`, { label: 'b', marks: 2 }),
           ],
         };
       },

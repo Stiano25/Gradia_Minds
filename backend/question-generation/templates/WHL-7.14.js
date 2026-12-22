@@ -81,9 +81,15 @@ function lowestPart(xs, p, extra = {}) {
       [S(1)]: `${factorTxt(xs)}.`,
       [S(3)]: fit(`${factorTxt(xs)}. The lowest power of ${p} is ${A}.`, `Count the ${p}s in each number. The smallest count is ${A}.`),
     },
-    distractors: take(rat(A), [dB(1, high), dB(3, 1), dB(4, A - 1), dB(5, A + 1)]),
+    distractors: take(rat(A), [dB(1, high), dB(3, 1), dB(3, A - 1), dB(3, A + 1)]),
   };
 }
+
+// Wrong group sizes a learner can reach, each with the slip that gives it. All of them divide the numbers.
+const wrongSides = (xs) => {
+  const g = gcdByPrimes(xs), shared = sharedPrimes(xs);
+  return [[3, product(shared)], [4, g / shared[shared.length - 1]], [5, shared[0]]];
+};
 
 // ---- how many of the first number go into each equal group ----
 function eachPart(xs, extra = {}) {
@@ -96,7 +102,7 @@ function eachPart(xs, extra = {}) {
       [S(3)]: `The biggest number that divides them all is ${fmt(g)}. ${fmt(xs[0])} ÷ ${fmt(g)} = ${fmt(A)}.`,
       [S(4)]: `${fmt(g)} × ${fmt(A)} = ${fmt(xs[0])}, so nothing is left over. ✓`,
     },
-    distractors: take(rat(A), [dB(1, g), dB(4, xs[0]), dB(2, product(xs))]),
+    distractors: take(rat(A), [...wrongSides(xs).map(([k, s]) => dB(k, xs[0] / s)), dB(2, product(xs))]),
   };
 }
 
@@ -111,7 +117,7 @@ function tileCountPart(xs, extra = {}) {
       [S(3)]: `Biggest tile side: ${fmt(g)} cm. ${fmt(xs[0])} ÷ ${fmt(g)} = ${along} and ${fmt(xs[1])} ÷ ${fmt(g)} = ${up} tiles.`,
       [S(4)]: `Biggest tile side ${fmt(g)} cm: (${fmt(xs[0])} ÷ ${fmt(g)}) × (${fmt(xs[1])} ÷ ${fmt(g)}) = ${A} tiles. ✓`,
     },
-    distractors: take(rat(A), [dB(1, g), dB(2, product(xs)), dB(4, along + up)]),
+    distractors: take(rat(A), [...wrongSides(xs).map(([k, s]) => dB(k, (xs[0] / s) * (xs[1] / s))), dB(2, product(xs))]),
   };
 }
 
@@ -120,6 +126,8 @@ const PAIRS_E = [[24, 36], [18, 30], [36, 48], [40, 60], [45, 75], [28, 42], [54
 const PAIRS_S = [[72, 108], [90, 126], [84, 120], [96, 144], [120, 180], [144, 180], [150, 225], [105, 140], [165, 275], [132, 198], [108, 144], [252, 168], [315, 105], [90, 135], [216, 180], [324, 216], [420, 630], [720, 1080], [196, 84], [242, 88], [210, 315], [175, 245]];
 const TRIPLES = [[24, 36, 60], [30, 45, 75], [36, 48, 60], [48, 72, 96], [60, 90, 150], [72, 108, 144], [84, 126, 168], [90, 120, 150], [120, 180, 240], [144, 180, 216], [105, 140, 175], [132, 198, 264], [150, 225, 300], [210, 315, 420]];
 // Pairs where the smaller number divides the bigger one, so the GCD is the smaller number.
+// Both numbers even, so "the lowest power of 2" is a power both of them really have.
+const EVEN_PAIRS = [...PAIRS_E.filter((xs) => xs.every((x) => x % 2 === 0)), [24, 60], [40, 56], [60, 84]];
 const DIVISOR_PAIRS = [[12, 36], [15, 45], [18, 54], [20, 60], [24, 48], [16, 48], [25, 75], [32, 96], [14, 42], [21, 63], [35, 105], [45, 90]];
 
 
@@ -136,11 +144,11 @@ export default {
     { id: S(4), text: 'Multiply the kept powers', stepDown: 'ROOT-multiplication-facts' },
   ],
   mistakes: {
-    [M(1)]: { id: M(1), did: 'took the highest powers, which gives the LCM', step: S(3), reveals: [N], feedback: 'The highest powers make the LCM, and the LCM is never smaller than either number. A common factor cannot be bigger than the numbers themselves.' },
-    [M(2)]: { id: M(2), did: 'multiplied the two numbers', step: S(3), reveals: [N], feedback: 'A factor of the smaller number cannot be bigger than it. Which primes do the numbers share?' },
-    [M(3)]: { id: M(3), did: 'kept each shared prime once (2 × 3) and ignored the powers', step: S(3), reveals: [N], feedback: 'Both numbers divide by more than the product of the shared primes. Compare the powers and keep the lowest of each.' },
+    [M(1)]: { id: M(1), did: 'took the highest powers, which is for the LCM', step: S(3), reveals: [N], feedback: 'Use the lowest power of each shared prime, not the highest. A common factor cannot be bigger than the numbers.' },
+    [M(2)]: { id: M(2), did: 'multiplied the numbers', step: S(3), reveals: [N], feedback: 'Do not just multiply the numbers. Find the primes they share.' },
+    [M(3)]: { id: M(3), did: 'did not use the lowest power of each shared prime', step: S(3), reveals: [N], feedback: 'Count how many times each shared prime is in each number. Keep the smallest count.' },
     [M(4)]: { id: M(4), did: 'kept one shared prime and lost the other', step: S(2), reveals: [N, 'WHL-7.13'], feedback: 'Every prime that is in both lists has to be kept. Work through the lists side by side.' },
-    [M(5)]: { id: M(5), did: 'stopped after the first shared prime', step: S(2), reveals: [N, 'WHL-7.13'], feedback: 'List every prime that is in both numbers, then take the lowest power of each.' },
+    [M(5)]: { id: M(5), did: 'stopped after the first shared prime', step: S(2), reveals: [N, 'WHL-7.13'], feedback: 'List every prime that is in every number. Then take the lowest power of each.' },
   },
   templates: [
     // ---------------- easy (4) ----------------
@@ -160,7 +168,7 @@ export default {
     },
     {
       id: `${N}/t-easy-lowest`, band: 'easy', kind: 'plain', wording: 'Lowest power of 2',
-      sample: (rng) => ({ xs: rng.pick(PAIRS_E) }),
+      sample: (rng) => ({ xs: rng.pick(EVEN_PAIRS) }),
       build({ xs }) {
         return { wording: 'Lowest power of 2', parts: [lowestPart(xs, 2)] };
       },
@@ -235,7 +243,7 @@ export default {
     },
     {
       id: `${N}/t-exam-lowest-gcd`, band: 'exam', kind: 'plain', wording: 'Lowest power, then the GCD',
-      sample: (rng) => ({ xs: rng.pick(PAIRS_E) }),
+      sample: (rng) => ({ xs: rng.pick(EVEN_PAIRS) }),
       build({ xs }) {
         return {
           wording: 'Lowest power, then the GCD',

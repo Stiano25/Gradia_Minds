@@ -7,6 +7,7 @@
    ]
   },
   {
+   "steps": ["s1", "s2"],
    "instruction": "Find the gaps. Press the buttons.",
    "reveal": [
     { "button": "First gap", "rows": [ [ { "t": "9 − 5 = 4" } ] ] },
@@ -15,9 +16,10 @@
    ]
   },
   {
+   "steps": ["s1"],
    "instruction": "Check. The gap stays the same.",
    "check": {
-    "question": "What is the gap between neighbours?",
+    "question": "In 5, 9, 13, 17, ... what is the gap between neighbours?",
     "choices": [
      { "t": "4", "ok": true, "why": "Each term is 4 more than the one before it." },
      { "t": "5", "why": "5 is the first term, not the gap. Subtract neighbours to find the gap." },
@@ -26,9 +28,10 @@
    }
   },
   {
+   "steps": ["s3"],
    "instruction": "Find the rule.",
    "check": {
-    "question": "What is the rule of this sequence?",
+    "question": "What is the rule of 5, 9, 13, 17, ...?",
     "choices": [
      { "t": "Add 4", "ok": true, "why": "Every gap is 4, so add 4 each time." },
      { "t": "Add 5", "why": "5 is the first term. Test it: 5 + 5 = 10, but the next term is 9." },
@@ -37,6 +40,7 @@
    }
   },
   {
+   "steps": ["s4"],
    "instruction": "Use the rule. Press the buttons.",
    "reveal": [
     { "button": "Next term", "rows": [ [ { "t": "17 + 4 = 21" } ] ] },
@@ -53,7 +57,7 @@
   {
    "instruction": "Spot the mistake.",
    "check": {
-    "question": "Grace wrote 17 + 5 = 22. What is wrong?",
+    "question": "For 5, 9, 13, 17, Grace wrote 17 + 5 = 22. What is wrong?",
     "choices": [
      { "t": "The gap is 4, not 5", "ok": true, "why": "17 − 13 = 4, so the next term is 17 + 4." },
      { "t": "It is right", "why": "It is not. The gap between neighbours is 4." },
@@ -72,6 +76,7 @@
    ]
   },
   {
+   "steps": ["s4"],
    "instruction": "Count the steps to a far term.",
    "check": {
     "question": "From term 1 to term 10, how many steps are there?",
@@ -83,7 +88,11 @@
    }
   },
   {
+   "steps": ["s4"],
    "instruction": "Jump to the 10th term. Press the buttons.",
+   "big": [
+    [ { "t": "100, 94, 88, 82, ..." } ]
+   ],
    "reveal": [
     { "button": "9 steps of 6", "rows": [ [ { "t": "9 × 6 = 54" } ] ] },
     { "button": "From 100", "rows": [ [ { "t": "100 − 54 = 46" } ] ], "lines": [ "The 10th term is 46." ] }
@@ -102,6 +111,7 @@
    }
   },
   {
+   "steps": ["s4"],
    "instruction": "Ready to try alone?",
    "check": {
     "question": "In 4, 11, 18, 25, the rule is add 7. What comes next?",

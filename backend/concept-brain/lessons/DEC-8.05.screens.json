@@ -1,11 +1,13 @@
 {
   "iDoScreens": [
     {
+      "steps": ["s1"],
       "instruction": "Don't solve it yet. [[Tap]] the first significant figure.",
       "big": [[{"t":"0.0","role":"lead","id":"a-lead"},{"t":"4","role":"first","id":"a-first"},{"t":"56","id":"a-rest"}]],
       "tap": {"role":"first","done":"4 is the first digit that is not zero.","notes":["start here"],"say":"Leading zeros do not count as significant.","wrong":"Tap the 4, the first digit not zero."}
     },
     {
+      "steps": ["s1", "s2"],
       "instruction": "Round 0.0456 to 2 s.f. Which digits do you keep?",
       "big": [[{"t":"0.0"},{"t":"4","id":"a-first"},{"t":"5","id":"a-second"},{"t":"6","id":"a-rest"}]],
       "check": {"choices": [
@@ -15,6 +17,7 @@
       ]}
     },
     {
+      "stepsInExample": ["s3"],
       "instruction": "Round 0.0456 to 2 s.f. [[Press]] the buttons.",
       "big": [[{"t":"0.0456"}]],
       "reveal": [
@@ -43,6 +46,7 @@
       ]}
     },
     {
+      "stepsInExample": ["s4"],
       "instruction": "Write 45962 to 3 s.f. [[Press]] the buttons.",
       "big": [[{"t":"45962"}]],
       "reveal": [
@@ -89,10 +93,11 @@
       "mistake": {"wrong":"0.004068 to 2 s.f. = 0.041","note":"Count the zeros after the point: 0.0041."}
     },
     {
+      "steps": ["s1"],
       "instruction": "Careful. Do leading zeros count as significant figures?",
       "check": {"choices": [
-        {"t":"No: start at the first non-zero digit","ok":true,"why":"Yes. 0.0456 has 2 s.f., not 5."},
-        {"t":"Yes: every zero counts","why":"0.0456 has 2 s.f., not 5."},
+        {"t":"No: start at the first non-zero digit","ok":true,"why":"Yes. 0.0456 has 3 s.f. (4, 5, 6), not 5."},
+        {"t":"Yes: every zero counts","why":"0.0456 has 3 s.f. (4, 5, 6), not 5."},
         {"t":"Only the last zero counts","why":"Leading zeros never count; zeros at the end do."}
       ],"say":"Leading zeros are place holders, not significant."}
     },

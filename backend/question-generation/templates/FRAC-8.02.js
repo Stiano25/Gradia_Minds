@@ -223,13 +223,13 @@ export default {
   nodeId: N,
   steps: [S(1), S(2), S(3), S(4)],
   mistakes: {
-    [M(1)]: { id: M(1), did: 'did the + before the ×: worked left to right, (2/3 + 1/2) × 3/4', step: S(1), reveals: ['FRAC-8.02'], feedback: 'Multiply goes before add. Which part of the sum is the multiplication?' },
-    [M(2)]: { id: M(2), did: 'worked 1/2 × 3/4 correctly, then added 2/3 + 3/8 by adding tops and adding bottoms', step: S(3), reveals: ['FRAC-7.02'], feedback: "Is 5/11 more than 2/3? Adding can't make a number smaller. Use a common bottom." },
-    [M(3)]: { id: M(3), did: 'turned the × into a ÷, or divided the wrong way round: did 3/4 ÷ 1/2 instead of 1/2 × 3/4', step: S(2), reveals: ['FRAC-7.05'], feedback: 'Check the sign. For × there is nothing to flip: multiply the tops and the bottoms. For ÷, flip only the second fraction.' },
-    [M(4)]: { id: M(4), did: 'multiplied 1/2 × 3/4 and stopped, forgetting to add 2/3', step: S(3), reveals: ['FRAC-8.02'], feedback: 'You did the first step. What is still left in the sum?' },
-    [M(5)]: { id: M(5), did: 'grouped a - b + c as a - (b + c): took away 2 and 1/4 together', step: S(3), reveals: ['FRAC-8.02'], feedback: 'Subtract and add go left to right. Take away the 2 first, then add the 1/4.' },
-    [M(6)]: { id: M(6), did: 'did the ÷ as a ×: forgot to flip the second fraction', step: S(2), reveals: ['FRAC-7.10'], feedback: 'The sign is ÷, so flip the second fraction and multiply. 3/4 ÷ 3/8 is 2, not 9/32.' },
-    [M(7)]: { id: M(7), did: 'found the common bottom 24 but did not rescale the tops: (2 + 3)/24', step: S(3), reveals: ['FRAC-7.02'], feedback: '2/3 is not 2/24. Rewrite both fractions in 24ths before you add the tops.' },
+    [M(1)]: { id: M(1), did: 'did an add or take away before the times or divide', step: S(1), reveals: ['FRAC-8.02'], feedback: 'Times and divide go before add and take away. Which part must be done first?' },
+    [M(2)]: { id: M(2), did: 'added two fractions by adding the tops and adding the bottoms', step: S(3), reveals: ['FRAC-7.02'], feedback: 'Adding cannot make a number smaller. Use a common bottom, then add only the tops.' },
+    [M(3)]: { id: M(3), did: 'turned a times into a divide, or divided the wrong way round', step: S(2), reveals: ['FRAC-7.05'], feedback: 'Check the sign. For times, flip nothing: multiply the tops and the bottoms. For divide, flip only the second fraction.' },
+    [M(4)]: { id: M(4), did: 'did the times or divide part and stopped', step: S(3), reveals: ['FRAC-8.02'], feedback: 'You did the first step. What is still left in the sum?' },
+    [M(5)]: { id: M(5), did: 'took away the last two amounts together', step: S(3), reveals: ['FRAC-8.02'], feedback: 'Add and take away go from left to right. Take away first, then add the last number.' },
+    [M(6)]: { id: M(6), did: 'did the divide as a times: did not flip the second fraction', step: S(2), reveals: ['FRAC-7.10'], feedback: 'The sign is ÷, so flip the second fraction and multiply.' },
+    [M(7)]: { id: M(7), did: 'found the common bottom but did not change the tops', step: S(3), reveals: ['FRAC-7.02'], feedback: 'When you change the bottom, change the top too. Do this to both fractions before you add or take away.' },
   },
   templates: [
     // ---------------- easy (4) ----------------
@@ -278,7 +278,7 @@ export default {
     },
     {
       id: `${N}/t-std-times-add-mixed`, band: 'standard', kind: 'plain', wording: 'Calculate, giving your answer as a mixed number',
-      sample: (rng) => search(rng, () => ({ terms: [fracOp(rng, [2, 3, 4], rng.int(1, 2)), fracOp(rng, [2, 3, 4, 5, 6]), fracOp(rng, [2, 3, 4, 5, 6, 8])], ops: ['×', '+'] }), (s) => good(s, { maxAns: 6, maxDen: 40, minAns: 1 }), { terms: [{ w: 1, n: 1, d: 2 }, { w: 0, n: 2, d: 3 }, { w: 0, n: 3, d: 4 }], ops: ['×', '+'] }),
+      sample: (rng) => search(rng, () => ({ terms: [fracOp(rng, [2, 3, 4], rng.int(1, 2)), fracOp(rng, [2, 3, 4, 5, 6]), fracOp(rng, [2, 3, 4, 5, 6, 8])], ops: ['×', '+'] }), (s) => good(s, { maxAns: 6, maxDen: 40, minAns: 1 }) && answerOf(s.terms, s.ops).d > 1, { terms: [{ w: 1, n: 1, d: 2 }, { w: 0, n: 2, d: 3 }, { w: 0, n: 3, d: 4 }], ops: ['×', '+'] }),
       build({ terms, ops }) {
         return { wording: 'Calculate, giving your answer as a mixed number', parts: [exprPart(terms, ops, `Calculate ${exprShow(terms, ops)}, giving your answer as a mixed number.`)] };
       },

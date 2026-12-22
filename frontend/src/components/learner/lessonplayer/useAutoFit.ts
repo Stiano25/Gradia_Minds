@@ -34,6 +34,8 @@ export function useAutoFit(rootRef: RefObject<HTMLDivElement | null>, topRef: Re
         root.removeAttribute('data-fit')
         return
       }
+      // Reduced motion gives every property a tiny transition, which leaves the old size to be measured.
+      top.style.setProperty('transition', 'none', 'important')
       let f = 1
       apply(f)
       for (const el of prompts) {
@@ -45,6 +47,7 @@ export function useAutoFit(rootRef: RefObject<HTMLDivElement | null>, topRef: Re
         apply(f)
       }
       root.setAttribute('data-fit', overflows() ? 'scroll' : String(f))
+      top.style.removeProperty('transition')
     }
     const schedule = () => {
       cancelAnimationFrame(raf)

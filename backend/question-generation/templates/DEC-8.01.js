@@ -50,7 +50,7 @@ function decOf(a, b) {
 function whyOf(a, b, w = 0) {
   const d = decOf(a, b);
   const ans = numText(d.n + w * pow10(d.p), d.p);
-  const whole = w ? `kept the ${w} whole ones and ` : '';
+  const whole = w ? `kept the ${w} whole ${w === 1 ? 'one' : 'ones'} and ` : '';
   return {
     [S(1)]: `You ${whole}read ${fracText(a, b)} as ${a} ÷ ${b}.`,
     [S(2)]: w
@@ -59,7 +59,7 @@ function whyOf(a, b, w = 0) {
     [S(3)]: 'You kept dividing and adding zeros until nothing was left over.',
     [S(4)]: w
       ? `You checked that ${ans} is ${w} and a bit more, with nothing left over.`
-      : `You checked ${ans} against a half and against one, and it fits between them.`,
+      : `You checked that ${ans} is less than 1, as ${fracText(a, b)} should be.`,
   };
 }
 
@@ -77,8 +77,8 @@ function wrongDecimal(a, b, w = 0) {
     1: lenB === 1 ? { value: rat(Math.round((w + sideBySide) * 1e4), 1e4), mistake: M(1) } : null,
     2: { value: rat(Math.round((w + upsideDown) * 100), 100), mistake: M(2) },
     3: { value: rat(w * pow10(oneOver.p) + oneOver.n, pow10(oneOver.p)), mistake: M(3) },
-    4: { value: rat(d.n * 10, pow10(d.p)), mistake: M(4) },       // point one place too far right
-    5: { value: rat(d.n, pow10(d.p + 1)), mistake: M(5) },        // point one place too far left
+    4: { value: rat((d.n + w * pow10(d.p)) * 10, pow10(d.p)), mistake: M(4) },       // point one place too far right
+    5: { value: rat(d.n + w * pow10(d.p), pow10(d.p + 1)), mistake: M(5) },          // point one place too far left
     6: { value: rat(Math.round((w + stopped) * 100), 100), mistake: M(6) }, // 0.37, not 0.375
   };
 }
@@ -138,10 +138,10 @@ export default {
   nodeId: N,
   steps: [S(1), S(2), S(3), S(4)],
   mistakes: {
-    [M(1)]: { id: M(1), did: 'put the top and the bottom either side of a point', step: S(1), reveals: [N, 'DEC-7.01'], feedback: 'The fraction is less than a half. Is your answer less than 0.5? Now divide the top by the bottom.' },
-    [M(2)]: { id: M(2), did: 'divided the bottom by the top', step: S(1), reveals: [N], feedback: 'Top divided by bottom, not bottom by top. The answer must be less than 1.' },
+    [M(1)]: { id: M(1), did: 'put the top and the bottom either side of a point', step: S(1), reveals: [N, 'DEC-7.01'], feedback: 'Divide the top by the bottom. Keep going until nothing is left over. Do not just write the two numbers beside a point.' },
+    [M(2)]: { id: M(2), did: 'divided the bottom by the top', step: S(1), reveals: [N], feedback: 'Divide the top by the bottom, not the bottom by the top.' },
     [M(3)]: { id: M(3), did: 'worked out 1 divided by the bottom and forgot to multiply by the top', step: S(2), reveals: [N], feedback: 'One over the bottom is only one of the pieces. Multiply by the top number.' },
-    [M(4)]: { id: M(4), did: 'put the point one place too far right', step: S(2), reveals: ['DEC-7.04'], feedback: 'The answer must be less than 1. Put the point straight up from the top number.' },
+    [M(4)]: { id: M(4), did: 'put the point one place too far right', step: S(2), reveals: ['DEC-7.04'], feedback: 'Check where the point goes. It sits straight above the point in the number you are dividing.' },
     [M(5)]: { id: M(5), did: 'put the point one place too far left', step: S(2), reveals: ['DEC-7.04'], feedback: 'Compare with a half. If your answer is far too small, the point has moved one place too far.' },
     [M(6)]: { id: M(6), did: 'stopped dividing while a remainder was left', step: S(3), reveals: ['DEC-7.04'], feedback: 'A remainder was left over. Add another zero and divide again.' },
   },

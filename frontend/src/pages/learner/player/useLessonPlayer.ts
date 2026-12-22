@@ -105,6 +105,12 @@ export interface RoundLogEntry {
   did: string | null
   band: Band
   part: number | null
+  /** For "Show me". Missing in rounds saved before these were kept. */
+  /** `<band>|<question id>`: ids repeat across bands. */
+  qid?: string
+  nodeId?: string
+  /** 0-based step of that question's own lesson where the wrong answer slipped. */
+  stepIdx?: number | null
 }
 
 interface Saved {
@@ -662,7 +668,14 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     const own = !slot || slot.kind === 'node'
     const right = round.marks[added - 1] === 'right'
     const hit = right ? null : distractorFor(prev.input, q)
+    const nodeId = own ? node.nodeId : slot.nodeId
+    const qNode = own ? node : prev.extraNodes[nodeId]
+    const slipId = right || !qNode ? null : hit?.failingStep ?? findMiss(prev.input, q, qNode)?.stepId ?? (own && round.missCounts !== old.missCounts ? round.lastMissStep : null)
+    const stepIdx = slipId ? qNode.steps.findIndex((x) => x.id === slipId) : -1
     const entry: RoundLogEntry = {
+      qid: `${own ? old.qBand : old.extraPicks[old.idx]?.band ?? 'easy'}|${q.id}`,
+      nodeId,
+      stepIdx: stepIdx >= 0 ? stepIdx : null,
       prompt: q.prompt,
       answer: q.answer,
       wrong: right ? null : prev.input.trim(),
@@ -1260,7 +1273,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       if (!item || item.answer === null) return
       const qid = weQuestionId(item)
       const phase = counts ? 'we_do' : 'practise'
-      const res = markAnswer(s.input, { answer: item.answer, accepted: item.accepted, round: item.round, exact: item.exact }, node.nudges)
+      const res = markAnswer(s.input, { answer: item.answer, accepted: item.accepted, round: item.round, exact: item.exact, prompt: item.prompt }, node.nudges)
       if (res.status === 'empty') return set({ feedback: { kind: 'nudge', text: 'Type an answer first.' } })
       if (res.status === 'nudge') {
         recordTyped({ questionId: qid, prompt: item.prompt, phase, slot: 'node', nodeId: node.nodeId, band: null, typedAnswer: s.input, result: 'wrong_form', unitPick: s.unitPick, mistakeId: null, failingStepId: item.stepId, roundNumber: null, positionInRound: null })

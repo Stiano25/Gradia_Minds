@@ -50,7 +50,9 @@ function dividendOf(k, p, f) {
 function divWhy(k, p, f) {
   const dv = dividendOf(k, p, f);
   return {
-    [S(1)]: `You put the point in the answer straight above the point in ${dec(dv.n, dv.p)}.`,
+    [S(1)]: dv.p === 0
+      ? `You wrote ${dv.n} as ${dv.n}.${'0'.repeat(p)}, then put the point in the answer straight above that point.`
+      : `You put the point in the answer straight above the point in ${dec(dv.n, dv.p)}.`,
     [S(2)]: `You divided ${dec(dv.n, dv.p)} by ${f} one digit at a time, bringing down each digit.`,
     [S(3)]: `You divided until the answer had ${placesWord(p)}.`,
     [S(4)]: `You checked ${numText(k, p)} × ${f} = ${dec(dv.n, dv.p)}.`,
@@ -98,6 +100,7 @@ function scalePart(k, p, f, mult, prompt, extra = {}) {
     prompt,
     answer,
     check: rat(Math.round((Number(dec(dv.n, dv.p)) / f) * pow10(p) * mult), pow10(p)),
+    why: Object.fromEntries([1, 2, 3, 4].map((i) => [S(i), `You multiplied your answer to (a) by ${mult}: ${numText(k, p)} × ${mult} = ${numText(k * mult, p)}.`])),
     distractors: take(answer, scaled),
   };
 }
@@ -128,10 +131,10 @@ export default {
   nodeId: N,
   steps: [S(1), S(2), S(3), S(4)],
   mistakes: {
-    [M(1)]: { id: M(1), did: 'divided the digits and forgot the point', step: S(1), reveals: ['DEC-7.01'], feedback: 'Put the point in the answer straight above the point in the number you are dividing.' },
+    [M(1)]: { id: M(1), did: 'divided the digits and forgot the point', step: S(1), reveals: ['DEC-7.01'], feedback: 'Put the point in the answer straight above the point in the number you are dividing. A whole number has its point at the end.' },
     [M(2)]: { id: M(2), did: 'put the point one place too far right', step: S(1), reveals: ['DEC-7.01'], feedback: 'Multiply your answer by the divisor. If it is far too big, the point has moved.' },
     [M(3)]: { id: M(3), did: 'put the point one place too far left', step: S(1), reveals: ['DEC-7.01'], feedback: 'Multiply your answer by the divisor. If it is far too small, the point has moved.' },
-    [M(4)]: { id: M(4), did: 'divided the whole part and the part after the point separately', step: S(2), reveals: ['ROOT-long-division'], feedback: 'Bring down the remainder. The digits after the point are not a separate number.' },
+    [M(4)]: { id: M(4), did: 'did not carry the remainder on to the next digit', step: S(2), reveals: ['ROOT-long-division'], feedback: 'Do not split the number or stop at a remainder. Bring it down and carry on. Add a point and zeros if you need to.' },
   },
   templates: [
     // ---------------- easy ----------------
@@ -280,7 +283,7 @@ export default {
           wording: 'Distance covered each day',
           context: 'trip',
           stem: `Imagine a driver covers ${dec(dv.n, dv.p)} km in ${f} days, the same each day.`,
-          parts: [divPart(k, p, f, 'How many kilometres does the driver cover each day?', [2, 1, 3, 4])],
+          parts: [divPart(k, p, f, 'How many kilometres does the driver cover each day?', [2, 1, 3, 4], { unit: { want: 'km per day', choices: ['km per day', 'days per km', 'days'] } })],
         };
       },
     },
@@ -299,7 +302,7 @@ export default {
           stem: `Imagine a rope is ${dec(dv.n, dv.p)} m long and is cut into ${f} equal pieces.`,
           parts: [
             divPart(k, p, f, 'Find the length of one piece, in metres.', [1, 2, 3, 4], { label: '(a)', marks: 2 }),
-            scalePart(k, p, f, 2, 'Hence, find the length of twice as many pieces.', { label: '(b)', marks: 1 }),
+            scalePart(k, p, f, 2, 'Hence, find the total length of 2 pieces.', { label: '(b)', marks: 1 }),
           ],
         };
       },

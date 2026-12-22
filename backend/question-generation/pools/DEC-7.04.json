@@ -20,7 +20,7 @@
       "reveals": [
         "DEC-7.01"
       ],
-      "feedback": "Put the point in the answer straight above the point in the number you are dividing."
+      "feedback": "Put the point in the answer straight above the point in the number you are dividing. A whole number has its point at the end."
     },
     {
       "id": "DEC-7.04/m2",
@@ -42,12 +42,12 @@
     },
     {
       "id": "DEC-7.04/m4",
-      "did": "divided the whole part and the part after the point separately",
+      "did": "did not carry the remainder on to the next digit",
       "step": "DEC-7.04/s2",
       "reveals": [
         "ROOT-long-division"
       ],
-      "feedback": "Bring down the remainder. The digits after the point are not a separate number."
+      "feedback": "Do not split the number or stop at a remainder. Bring it down and carry on. Add a point and zeros if you need to."
     }
   ],
   "questions": [
@@ -917,8 +917,23 @@
         },
         {
           "label": "(b)",
-          "prompt": "Hence, find the length of twice as many pieces.",
+          "prompt": "Hence, find the total length of 2 pieces.",
           "marks": 1,
+          "why": {
+            "DEC-7.04/s1": "You multiplied your answer to (a) by 2: 2.36 × 2 = 4.72.",
+            "DEC-7.04/s2": "You multiplied your answer to (a) by 2: 2.36 × 2 = 4.72.",
+            "DEC-7.04/s3": "You multiplied your answer to (a) by 2: 2.36 × 2 = 4.72.",
+            "DEC-7.04/s4": "You multiplied your answer to (a) by 2: 2.36 × 2 = 4.72."
+          },
+          "unit": {
+            "want": "m",
+            "choices": [
+              "m",
+              "mm",
+              "cm",
+              "km"
+            ]
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1065,6 +1080,12 @@
           "label": "(b)",
           "prompt": "Hence, work out 10 × your answer to (a).",
           "marks": 1,
+          "why": {
+            "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 1.57 × 10 = 15.7.",
+            "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 1.57 × 10 = 15.7.",
+            "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 1.57 × 10 = 15.7.",
+            "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 1.57 × 10 = 15.7."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1211,6 +1232,12 @@
           "label": "(b)",
           "prompt": "Hence, work out 100 × your answer to (a).",
           "marks": 1,
+          "why": {
+            "DEC-7.04/s1": "You multiplied your answer to (a) by 100: 6.94 × 100 = 694.",
+            "DEC-7.04/s2": "You multiplied your answer to (a) by 100: 6.94 × 100 = 694.",
+            "DEC-7.04/s3": "You multiplied your answer to (a) by 100: 6.94 × 100 = 694.",
+            "DEC-7.04/s4": "You multiplied your answer to (a) by 100: 6.94 × 100 = 694."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1357,6 +1384,12 @@
           "label": "(b)",
           "prompt": "Hence, find the units used in 10 sessions.",
           "marks": 1,
+          "why": {
+            "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 1.35 × 10 = 13.5.",
+            "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 1.35 × 10 = 13.5.",
+            "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 1.35 × 10 = 13.5.",
+            "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 1.35 × 10 = 13.5."
+          },
           "answer": {
             "value": {
               "t": "rat",

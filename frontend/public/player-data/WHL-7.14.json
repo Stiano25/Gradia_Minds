@@ -96,6 +96,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Which primes are in both 12 and 18?",
       "check": {
         "choices": [
@@ -116,6 +119,11 @@
       }
     },
     {
+      "stepsInExample": [
+        "s1",
+        "s3",
+        "s4"
+      ],
       "instruction": "Find the GCD of 12 and 18. [[Press]] the buttons.",
       "big": [
         [
@@ -187,8 +195,8 @@
             "why": "36 uses the highest powers: that is the LCM."
           },
           {
-            "t": "36 is not a factor of 12",
-            "why": "Yes: a factor of 12 cannot be bigger than 12."
+            "t": "36 is not a prime",
+            "why": "A GCD does not have to be a prime."
           }
         ]
       },
@@ -253,8 +261,8 @@
             "why": "Yes. Only 5 is shared: 20 = 2² × 5."
           },
           {
-            "t": "90",
-            "why": "90 is bigger than 20: that is the LCM."
+            "t": "180",
+            "why": "180 is bigger than 20: that is the LCM."
           },
           {
             "t": "900",
@@ -574,24 +582,24 @@
   "mistakes": [
     {
       "id": "WHL-7.14/m1",
-      "did": "took the highest powers, which gives the LCM",
+      "did": "took the highest powers, which is for the LCM",
       "stepId": "WHL-7.14/s3",
       "prereqNodeId": null,
-      "feedback": "The highest powers make the LCM, and the LCM is never smaller than either number. A common factor cannot be bigger than the numbers themselves."
+      "feedback": "Use the lowest power of each shared prime, not the highest. A common factor cannot be bigger than the numbers."
     },
     {
       "id": "WHL-7.14/m2",
-      "did": "multiplied the two numbers",
+      "did": "multiplied the numbers",
       "stepId": "WHL-7.14/s3",
       "prereqNodeId": null,
-      "feedback": "A factor of the smaller number cannot be bigger than it. Which primes do the numbers share?"
+      "feedback": "Do not just multiply the numbers. Find the primes they share."
     },
     {
       "id": "WHL-7.14/m3",
-      "did": "kept each shared prime once (2 × 3) and ignored the powers",
+      "did": "did not use the lowest power of each shared prime",
       "stepId": "WHL-7.14/s3",
       "prereqNodeId": null,
-      "feedback": "Both numbers divide by more than the product of the shared primes. Compare the powers and keep the lowest of each."
+      "feedback": "Count how many times each shared prime is in each number. Keep the smallest count."
     },
     {
       "id": "WHL-7.14/m4",
@@ -605,7 +613,7 @@
       "did": "stopped after the first shared prime",
       "stepId": "WHL-7.14/s2",
       "prereqNodeId": "WHL-7.13",
-      "feedback": "List every prime that is in both numbers, then take the lowest power of each."
+      "feedback": "List every prime that is in every number. Then take the lowest power of each."
     }
   ],
   "nudges": [],
@@ -817,29 +825,29 @@
       },
       {
         "id": "WHL-7.14/f5-01",
-        "prompt": "In the prime factorisations of 42 and 56, write the lowest power of 2 that appears.",
+        "prompt": "In the prime factorisations of 72 and 96, write the lowest power of 2 that appears.",
         "context": null,
-        "answer": "1",
+        "answer": "3",
         "accepted": [
-          "1",
-          "1.0",
-          "+1",
-          "1.00"
+          "3",
+          "3.0",
+          "+3",
+          "3.00"
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s1": "42 = 2 × 3 × 7 and 56 = 2^3 × 7.",
-          "WHL-7.14/s3": "42 = 2 × 3 × 7 and 56 = 2^3 × 7. The lowest power of 2 is 1."
+          "WHL-7.14/s1": "72 = 2^3 × 3^2 and 96 = 2^5 × 3.",
+          "WHL-7.14/s3": "72 = 2^3 × 3^2 and 96 = 2^5 × 3. The lowest power of 2 is 3."
         },
         "templateId": "WHL-7.14/t-easy-lowest",
         "numbers": [
-          "42",
-          "56",
+          "72",
+          "96",
           "2"
         ],
         "distractors": [
           {
-            "value": "3",
+            "value": "5",
             "mistakeId": "WHL-7.14/m1",
             "failingStep": "WHL-7.14/s3",
             "reveals": [
@@ -847,12 +855,19 @@
             ]
           },
           {
-            "value": "2",
-            "mistakeId": "WHL-7.14/m5",
-            "failingStep": "WHL-7.14/s2",
+            "value": "1",
+            "mistakeId": "WHL-7.14/m3",
+            "failingStep": "WHL-7.14/s3",
             "reveals": [
-              "WHL-7.14",
-              "WHL-7.13"
+              "WHL-7.14"
+            ]
+          },
+          {
+            "value": "2",
+            "mistakeId": "WHL-7.14/m3",
+            "failingStep": "WHL-7.14/s3",
+            "reveals": [
+              "WHL-7.14"
             ]
           }
         ]
@@ -1205,28 +1220,29 @@
       },
       {
         "id": "WHL-7.14/f15-01",
-        "prompt": "In the prime factorisations of 63 and 84, write the lowest power of 2 that appears.",
+        "prompt": "In the prime factorisations of 24 and 60, write the lowest power of 2 that appears.",
         "context": null,
-        "answer": "0",
+        "answer": "2",
         "accepted": [
-          "0",
-          "0.0",
-          "0.00"
+          "2",
+          "2.0",
+          "+2",
+          "2.00"
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s1": "63 = 3^2 × 7 and 84 = 2^2 × 3 × 7.",
-          "WHL-7.14/s3": "63 = 3^2 × 7 and 84 = 2^2 × 3 × 7. The lowest power of 2 is 0."
+          "WHL-7.14/s1": "24 = 2^3 × 3 and 60 = 2^2 × 3 × 5.",
+          "WHL-7.14/s3": "24 = 2^3 × 3 and 60 = 2^2 × 3 × 5. The lowest power of 2 is 2."
         },
         "templateId": "WHL-7.14/t-easy-lowest",
         "numbers": [
-          "63",
-          "84",
+          "24",
+          "60",
           "2"
         ],
         "distractors": [
           {
-            "value": "2",
+            "value": "3",
             "mistakeId": "WHL-7.14/m1",
             "failingStep": "WHL-7.14/s3",
             "reveals": [
@@ -1386,11 +1402,10 @@
           },
           {
             "value": "3",
-            "mistakeId": "WHL-7.14/m5",
-            "failingStep": "WHL-7.14/s2",
+            "mistakeId": "WHL-7.14/m3",
+            "failingStep": "WHL-7.14/s3",
             "reveals": [
-              "WHL-7.14",
-              "WHL-7.13"
+              "WHL-7.14"
             ]
           }
         ]
@@ -1448,29 +1463,29 @@
       },
       {
         "id": "WHL-7.14/f21-01",
-        "prompt": "In the prime factorisations of 48 and 72, write the lowest power of 2 that appears.",
+        "prompt": "In the prime factorisations of 42 and 56, write the lowest power of 2 that appears.",
         "context": null,
-        "answer": "3",
+        "answer": "1",
         "accepted": [
-          "3",
-          "3.0",
-          "+3",
-          "3.00"
+          "1",
+          "1.0",
+          "+1",
+          "1.00"
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s1": "48 = 2^4 × 3 and 72 = 2^3 × 3^2.",
-          "WHL-7.14/s3": "48 = 2^4 × 3 and 72 = 2^3 × 3^2. The lowest power of 2 is 3."
+          "WHL-7.14/s1": "42 = 2 × 3 × 7 and 56 = 2^3 × 7.",
+          "WHL-7.14/s3": "42 = 2 × 3 × 7 and 56 = 2^3 × 7. The lowest power of 2 is 1."
         },
         "templateId": "WHL-7.14/t-easy-lowest",
         "numbers": [
-          "48",
-          "72",
+          "42",
+          "56",
           "2"
         ],
         "distractors": [
           {
-            "value": "4",
+            "value": "3",
             "mistakeId": "WHL-7.14/m1",
             "failingStep": "WHL-7.14/s3",
             "reveals": [
@@ -1478,20 +1493,11 @@
             ]
           },
           {
-            "value": "1",
+            "value": "2",
             "mistakeId": "WHL-7.14/m3",
             "failingStep": "WHL-7.14/s3",
             "reveals": [
               "WHL-7.14"
-            ]
-          },
-          {
-            "value": "2",
-            "mistakeId": "WHL-7.14/m4",
-            "failingStep": "WHL-7.14/s2",
-            "reveals": [
-              "WHL-7.14",
-              "WHL-7.13"
             ]
           }
         ]
@@ -1698,7 +1704,7 @@
       },
       {
         "id": "WHL-7.14/f29-01",
-        "prompt": "In the prime factorisations of 24 and 36, write the lowest power of 2 that appears.",
+        "prompt": "In the prime factorisations of 60 and 84, write the lowest power of 2 that appears.",
         "context": null,
         "answer": "2",
         "accepted": [
@@ -1709,26 +1715,26 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s1": "24 = 2^3 × 3 and 36 = 2^2 × 3^2.",
-          "WHL-7.14/s3": "24 = 2^3 × 3 and 36 = 2^2 × 3^2. The lowest power of 2 is 2."
+          "WHL-7.14/s1": "60 = 2^2 × 3 × 5 and 84 = 2^2 × 3 × 7.",
+          "WHL-7.14/s3": "60 = 2^2 × 3 × 5 and 84 = 2^2 × 3 × 7. The lowest power of 2 is 2."
         },
         "templateId": "WHL-7.14/t-easy-lowest",
         "numbers": [
-          "24",
-          "36",
+          "60",
+          "84",
           "2"
         ],
         "distractors": [
           {
-            "value": "3",
-            "mistakeId": "WHL-7.14/m1",
+            "value": "1",
+            "mistakeId": "WHL-7.14/m3",
             "failingStep": "WHL-7.14/s3",
             "reveals": [
               "WHL-7.14"
             ]
           },
           {
-            "value": "1",
+            "value": "3",
             "mistakeId": "WHL-7.14/m3",
             "failingStep": "WHL-7.14/s3",
             "reveals": [
@@ -1789,6 +1795,47 @@
         ]
       },
       {
+        "id": "WHL-7.14/f32-01",
+        "prompt": "In the prime factorisations of 54 and 72, write the lowest power of 2 that appears.",
+        "context": null,
+        "answer": "1",
+        "accepted": [
+          "1",
+          "1.0",
+          "+1",
+          "1.00"
+        ],
+        "form": null,
+        "whys": {
+          "WHL-7.14/s1": "54 = 2 × 3^3 and 72 = 2^3 × 3^2.",
+          "WHL-7.14/s3": "54 = 2 × 3^3 and 72 = 2^3 × 3^2. The lowest power of 2 is 1."
+        },
+        "templateId": "WHL-7.14/t-easy-lowest",
+        "numbers": [
+          "54",
+          "72",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "3",
+            "mistakeId": "WHL-7.14/m1",
+            "failingStep": "WHL-7.14/s3",
+            "reveals": [
+              "WHL-7.14"
+            ]
+          },
+          {
+            "value": "2",
+            "mistakeId": "WHL-7.14/m3",
+            "failingStep": "WHL-7.14/s3",
+            "reveals": [
+              "WHL-7.14"
+            ]
+          }
+        ]
+      },
+      {
         "id": "WHL-7.14/f33-01",
         "prompt": "Write the highest common factor (GCD) of 40 and 60.",
         "context": null,
@@ -1840,30 +1887,30 @@
         ]
       },
       {
-        "id": "WHL-7.14/f38-01",
-        "prompt": "In the prime factorisations of 72 and 96, write the lowest power of 2 that appears.",
+        "id": "WHL-7.14/f35-01",
+        "prompt": "In the prime factorisations of 24 and 36, write the lowest power of 2 that appears.",
         "context": null,
-        "answer": "3",
+        "answer": "2",
         "accepted": [
-          "3",
-          "3.0",
-          "+3",
-          "3.00"
+          "2",
+          "2.0",
+          "+2",
+          "2.00"
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s1": "72 = 2^3 × 3^2 and 96 = 2^5 × 3.",
-          "WHL-7.14/s3": "72 = 2^3 × 3^2 and 96 = 2^5 × 3. The lowest power of 2 is 3."
+          "WHL-7.14/s1": "24 = 2^3 × 3 and 36 = 2^2 × 3^2.",
+          "WHL-7.14/s3": "24 = 2^3 × 3 and 36 = 2^2 × 3^2. The lowest power of 2 is 2."
         },
         "templateId": "WHL-7.14/t-easy-lowest",
         "numbers": [
-          "72",
-          "96",
+          "24",
+          "36",
           "2"
         ],
         "distractors": [
           {
-            "value": "5",
+            "value": "3",
             "mistakeId": "WHL-7.14/m1",
             "failingStep": "WHL-7.14/s3",
             "reveals": [
@@ -1877,44 +1924,35 @@
             "reveals": [
               "WHL-7.14"
             ]
-          },
-          {
-            "value": "2",
-            "mistakeId": "WHL-7.14/m4",
-            "failingStep": "WHL-7.14/s2",
-            "reveals": [
-              "WHL-7.14",
-              "WHL-7.13"
-            ]
           }
         ]
       },
       {
-        "id": "WHL-7.14/f42-01",
-        "prompt": "In the prime factorisations of 54 and 72, write the lowest power of 2 that appears.",
+        "id": "WHL-7.14/f38-01",
+        "prompt": "In the prime factorisations of 40 and 56, write the lowest power of 2 that appears.",
         "context": null,
-        "answer": "1",
+        "answer": "3",
         "accepted": [
-          "1",
-          "1.0",
-          "+1",
-          "1.00"
+          "3",
+          "3.0",
+          "+3",
+          "3.00"
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s1": "54 = 2 × 3^3 and 72 = 2^3 × 3^2.",
-          "WHL-7.14/s3": "54 = 2 × 3^3 and 72 = 2^3 × 3^2. The lowest power of 2 is 1."
+          "WHL-7.14/s1": "40 = 2^3 × 5 and 56 = 2^3 × 7.",
+          "WHL-7.14/s3": "40 = 2^3 × 5 and 56 = 2^3 × 7. The lowest power of 2 is 3."
         },
         "templateId": "WHL-7.14/t-easy-lowest",
         "numbers": [
-          "54",
-          "72",
+          "40",
+          "56",
           "2"
         ],
         "distractors": [
           {
-            "value": "3",
-            "mistakeId": "WHL-7.14/m1",
+            "value": "1",
+            "mistakeId": "WHL-7.14/m3",
             "failingStep": "WHL-7.14/s3",
             "reveals": [
               "WHL-7.14"
@@ -1922,11 +1960,18 @@
           },
           {
             "value": "2",
-            "mistakeId": "WHL-7.14/m5",
-            "failingStep": "WHL-7.14/s2",
+            "mistakeId": "WHL-7.14/m3",
+            "failingStep": "WHL-7.14/s3",
             "reveals": [
-              "WHL-7.14",
-              "WHL-7.13"
+              "WHL-7.14"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "WHL-7.14/m3",
+            "failingStep": "WHL-7.14/s3",
+            "reveals": [
+              "WHL-7.14"
             ]
           }
         ]
@@ -2026,6 +2071,55 @@
             "reveals": [
               "WHL-7.14",
               "WHL-7.13"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "WHL-7.14/f47-01",
+        "prompt": "In the prime factorisations of 48 and 72, write the lowest power of 2 that appears.",
+        "context": null,
+        "answer": "3",
+        "accepted": [
+          "3",
+          "3.0",
+          "+3",
+          "3.00"
+        ],
+        "form": null,
+        "whys": {
+          "WHL-7.14/s1": "48 = 2^4 × 3 and 72 = 2^3 × 3^2.",
+          "WHL-7.14/s3": "48 = 2^4 × 3 and 72 = 2^3 × 3^2. The lowest power of 2 is 3."
+        },
+        "templateId": "WHL-7.14/t-easy-lowest",
+        "numbers": [
+          "48",
+          "72",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "4",
+            "mistakeId": "WHL-7.14/m1",
+            "failingStep": "WHL-7.14/s3",
+            "reveals": [
+              "WHL-7.14"
+            ]
+          },
+          {
+            "value": "1",
+            "mistakeId": "WHL-7.14/m3",
+            "failingStep": "WHL-7.14/s3",
+            "reveals": [
+              "WHL-7.14"
+            ]
+          },
+          {
+            "value": "2",
+            "mistakeId": "WHL-7.14/m3",
+            "failingStep": "WHL-7.14/s3",
+            "reveals": [
+              "WHL-7.14"
             ]
           }
         ]
@@ -2857,11 +2951,10 @@
           },
           {
             "value": "2",
-            "mistakeId": "WHL-7.14/m4",
-            "failingStep": "WHL-7.14/s2",
+            "mistakeId": "WHL-7.14/m3",
+            "failingStep": "WHL-7.14/s3",
             "reveals": [
-              "WHL-7.14",
-              "WHL-7.13"
+              "WHL-7.14"
             ]
           }
         ]
@@ -3062,11 +3155,10 @@
           },
           {
             "value": "2",
-            "mistakeId": "WHL-7.14/m4",
-            "failingStep": "WHL-7.14/s2",
+            "mistakeId": "WHL-7.14/m3",
+            "failingStep": "WHL-7.14/s3",
             "reveals": [
-              "WHL-7.14",
-              "WHL-7.13"
+              "WHL-7.14"
             ]
           }
         ]
@@ -3213,11 +3305,10 @@
           },
           {
             "value": "3",
-            "mistakeId": "WHL-7.14/m5",
-            "failingStep": "WHL-7.14/s2",
+            "mistakeId": "WHL-7.14/m3",
+            "failingStep": "WHL-7.14/s3",
             "reveals": [
-              "WHL-7.14",
-              "WHL-7.13"
+              "WHL-7.14"
             ]
           }
         ]
@@ -3630,11 +3721,10 @@
           },
           {
             "value": "3",
-            "mistakeId": "WHL-7.14/m5",
-            "failingStep": "WHL-7.14/s2",
+            "mistakeId": "WHL-7.14/m3",
+            "failingStep": "WHL-7.14/s3",
             "reveals": [
-              "WHL-7.14",
-              "WHL-7.13"
+              "WHL-7.14"
             ]
           }
         ]
@@ -4880,11 +4970,10 @@
           },
           {
             "value": "3",
-            "mistakeId": "WHL-7.14/m4",
-            "failingStep": "WHL-7.14/s2",
+            "mistakeId": "WHL-7.14/m3",
+            "failingStep": "WHL-7.14/s3",
             "reveals": [
-              "WHL-7.14",
-              "WHL-7.13"
+              "WHL-7.14"
             ]
           }
         ]
@@ -4984,11 +5073,10 @@
           },
           {
             "value": "3",
-            "mistakeId": "WHL-7.14/m5",
-            "failingStep": "WHL-7.14/s2",
+            "mistakeId": "WHL-7.14/m3",
+            "failingStep": "WHL-7.14/s3",
             "reveals": [
-              "WHL-7.14",
-              "WHL-7.13"
+              "WHL-7.14"
             ]
           }
         ]
@@ -5073,11 +5161,10 @@
           },
           {
             "value": "3",
-            "mistakeId": "WHL-7.14/m5",
-            "failingStep": "WHL-7.14/s2",
+            "mistakeId": "WHL-7.14/m3",
+            "failingStep": "WHL-7.14/s3",
             "reveals": [
-              "WHL-7.14",
-              "WHL-7.13"
+              "WHL-7.14"
             ]
           }
         ]
@@ -5962,15 +6049,15 @@
         ],
         "distractors": [
           {
-            "value": "48",
-            "mistakeId": "WHL-7.14/m1",
+            "value": "16",
+            "mistakeId": "WHL-7.14/m3",
             "failingStep": "WHL-7.14/s3",
             "reveals": [
               "WHL-7.14"
             ]
           },
           {
-            "value": "96",
+            "value": "6",
             "mistakeId": "WHL-7.14/m4",
             "failingStep": "WHL-7.14/s2",
             "reveals": [
@@ -5979,11 +6066,12 @@
             ]
           },
           {
-            "value": "13824",
-            "mistakeId": "WHL-7.14/m2",
-            "failingStep": "WHL-7.14/s3",
+            "value": "48",
+            "mistakeId": "WHL-7.14/m5",
+            "failingStep": "WHL-7.14/s2",
             "reveals": [
-              "WHL-7.14"
+              "WHL-7.14",
+              "WHL-7.13"
             ]
           }
         ]
@@ -6210,11 +6298,12 @@
         ],
         "distractors": [
           {
-            "value": "22",
-            "mistakeId": "WHL-7.14/m1",
-            "failingStep": "WHL-7.14/s3",
+            "value": "5324",
+            "mistakeId": "WHL-7.14/m4",
+            "failingStep": "WHL-7.14/s2",
             "reveals": [
-              "WHL-7.14"
+              "WHL-7.14",
+              "WHL-7.13"
             ]
           },
           {
@@ -6223,15 +6312,6 @@
             "failingStep": "WHL-7.14/s3",
             "reveals": [
               "WHL-7.14"
-            ]
-          },
-          {
-            "value": "15",
-            "mistakeId": "WHL-7.14/m4",
-            "failingStep": "WHL-7.14/s2",
-            "reveals": [
-              "WHL-7.14",
-              "WHL-7.13"
             ]
           }
         ]
@@ -6346,14 +6426,6 @@
         "distractors": [
           {
             "value": "35",
-            "mistakeId": "WHL-7.14/m1",
-            "failingStep": "WHL-7.14/s3",
-            "reveals": [
-              "WHL-7.14"
-            ]
-          },
-          {
-            "value": "175",
             "mistakeId": "WHL-7.14/m4",
             "failingStep": "WHL-7.14/s2",
             "reveals": [
@@ -6711,20 +6783,20 @@
         ],
         "distractors": [
           {
-            "value": "42875",
-            "mistakeId": "WHL-7.14/m2",
-            "failingStep": "WHL-7.14/s3",
-            "reveals": [
-              "WHL-7.14"
-            ]
-          },
-          {
-            "value": "12",
+            "value": "1715",
             "mistakeId": "WHL-7.14/m4",
             "failingStep": "WHL-7.14/s2",
             "reveals": [
               "WHL-7.14",
               "WHL-7.13"
+            ]
+          },
+          {
+            "value": "42875",
+            "mistakeId": "WHL-7.14/m2",
+            "failingStep": "WHL-7.14/s3",
+            "reveals": [
+              "WHL-7.14"
             ]
           }
         ]
@@ -6838,16 +6910,17 @@
         ],
         "distractors": [
           {
-            "value": "105",
-            "mistakeId": "WHL-7.14/m1",
-            "failingStep": "WHL-7.14/s3",
+            "value": "21",
+            "mistakeId": "WHL-7.14/m4",
+            "failingStep": "WHL-7.14/s2",
             "reveals": [
-              "WHL-7.14"
+              "WHL-7.14",
+              "WHL-7.13"
             ]
           },
           {
-            "value": "315",
-            "mistakeId": "WHL-7.14/m4",
+            "value": "105",
+            "mistakeId": "WHL-7.14/m5",
             "failingStep": "WHL-7.14/s2",
             "reveals": [
               "WHL-7.14",
@@ -6866,33 +6939,41 @@
       },
       {
         "id": "WHL-7.14/f9-01.1",
-        "prompt": "(a) In the prime factorisations of 42 and 56, write the lowest power of 2 that appears.",
+        "prompt": "(a) In the prime factorisations of 72 and 96, write the lowest power of 2 that appears.",
         "group": "WHL-7.14/f9-01",
         "part": 1,
         "parts": 2,
         "context": null,
-        "answer": "1",
+        "answer": "3",
         "accepted": [
-          "1",
-          "1.0",
-          "+1",
-          "1.00"
+          "3",
+          "3.0",
+          "+3",
+          "3.00"
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s1": "42 = 2 × 3 × 7 and 56 = 2^3 × 7.",
-          "WHL-7.14/s3": "42 = 2 × 3 × 7 and 56 = 2^3 × 7. The lowest power of 2 is 1."
+          "WHL-7.14/s1": "72 = 2^3 × 3^2 and 96 = 2^5 × 3.",
+          "WHL-7.14/s3": "72 = 2^3 × 3^2 and 96 = 2^5 × 3. The lowest power of 2 is 3."
         },
         "templateId": "WHL-7.14/t-exam-lowest-gcd",
         "numbers": [
-          "42",
-          "56",
+          "72",
+          "96",
           "2"
         ],
         "distractors": [
           {
-            "value": "3",
+            "value": "5",
             "mistakeId": "WHL-7.14/m1",
+            "failingStep": "WHL-7.14/s3",
+            "reveals": [
+              "WHL-7.14"
+            ]
+          },
+          {
+            "value": "1",
+            "mistakeId": "WHL-7.14/m3",
             "failingStep": "WHL-7.14/s3",
             "reveals": [
               "WHL-7.14"
@@ -6900,51 +6981,50 @@
           },
           {
             "value": "2",
-            "mistakeId": "WHL-7.14/m5",
-            "failingStep": "WHL-7.14/s2",
+            "mistakeId": "WHL-7.14/m3",
+            "failingStep": "WHL-7.14/s3",
             "reveals": [
-              "WHL-7.14",
-              "WHL-7.13"
+              "WHL-7.14"
             ]
           }
         ]
       },
       {
         "id": "WHL-7.14/f9-01.2",
-        "prompt": "(b) Hence write the highest common factor of 42 and 56.",
+        "prompt": "(b) Hence write the highest common factor of 72 and 96.",
         "group": "WHL-7.14/f9-01",
         "part": 2,
         "parts": 2,
         "earlier": [
           {
-            "prompt": "(a) In the prime factorisations of 42 and 56, write the lowest power of 2 that appears.",
-            "answer": "1"
+            "prompt": "(a) In the prime factorisations of 72 and 96, write the lowest power of 2 that appears.",
+            "answer": "3"
           }
         ],
         "context": null,
-        "answer": "14",
+        "answer": "24",
         "accepted": [
-          "14",
-          "14.0",
-          "+14",
-          "14.00"
+          "24",
+          "24.0",
+          "+24",
+          "24.00"
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s1": "42 = 2 × 3 × 7 and 56 = 2^3 × 7.",
-          "WHL-7.14/s2": "42 = 2 × 3 × 7 and 56 = 2^3 × 7. Every number has 2 and 7.",
-          "WHL-7.14/s3": "42 = 2 × 3 × 7 and 56 = 2^3 × 7. Lowest shared powers: 2 × 7.",
-          "WHL-7.14/s4": "2 × 7 = 14, so the GCD is 14. ✓"
+          "WHL-7.14/s1": "72 = 2^3 × 3^2 and 96 = 2^5 × 3.",
+          "WHL-7.14/s2": "72 = 2^3 × 3^2 and 96 = 2^5 × 3. Every number has 2 and 3.",
+          "WHL-7.14/s3": "72 = 2^3 × 3^2 and 96 = 2^5 × 3. Lowest shared powers: 2^3 × 3.",
+          "WHL-7.14/s4": "2^3 × 3 = 24, so the GCD is 24. ✓"
         },
         "templateId": "WHL-7.14/t-exam-lowest-gcd",
         "numbers": [
-          "1",
-          "42",
-          "56"
+          "3",
+          "72",
+          "96"
         ],
         "distractors": [
           {
-            "value": "168",
+            "value": "288",
             "mistakeId": "WHL-7.14/m1",
             "failingStep": "WHL-7.14/s3",
             "reveals": [
@@ -6952,7 +7032,7 @@
             ]
           },
           {
-            "value": "2352",
+            "value": "6912",
             "mistakeId": "WHL-7.14/m2",
             "failingStep": "WHL-7.14/s3",
             "reveals": [
@@ -7079,16 +7159,17 @@
         ],
         "distractors": [
           {
-            "value": "105",
-            "mistakeId": "WHL-7.14/m1",
-            "failingStep": "WHL-7.14/s3",
+            "value": "14",
+            "mistakeId": "WHL-7.14/m4",
+            "failingStep": "WHL-7.14/s2",
             "reveals": [
-              "WHL-7.14"
+              "WHL-7.14",
+              "WHL-7.13"
             ]
           },
           {
-            "value": "210",
-            "mistakeId": "WHL-7.14/m4",
+            "value": "70",
+            "mistakeId": "WHL-7.14/m5",
             "failingStep": "WHL-7.14/s2",
             "reveals": [
               "WHL-7.14",
@@ -7258,15 +7339,15 @@
         ],
         "distractors": [
           {
-            "value": "60",
-            "mistakeId": "WHL-7.14/m1",
+            "value": "4",
+            "mistakeId": "WHL-7.14/m3",
             "failingStep": "WHL-7.14/s3",
             "reveals": [
               "WHL-7.14"
             ]
           },
           {
-            "value": "120",
+            "value": "10",
             "mistakeId": "WHL-7.14/m4",
             "failingStep": "WHL-7.14/s2",
             "reveals": [
@@ -7275,11 +7356,12 @@
             ]
           },
           {
-            "value": "21600",
-            "mistakeId": "WHL-7.14/m2",
-            "failingStep": "WHL-7.14/s3",
+            "value": "60",
+            "mistakeId": "WHL-7.14/m5",
+            "failingStep": "WHL-7.14/s2",
             "reveals": [
-              "WHL-7.14"
+              "WHL-7.14",
+              "WHL-7.13"
             ]
           }
         ]
@@ -7737,15 +7819,15 @@
         ],
         "distractors": [
           {
-            "value": "360",
-            "mistakeId": "WHL-7.14/m1",
+            "value": "24",
+            "mistakeId": "WHL-7.14/m3",
             "failingStep": "WHL-7.14/s3",
             "reveals": [
               "WHL-7.14"
             ]
           },
           {
-            "value": "720",
+            "value": "10",
             "mistakeId": "WHL-7.14/m4",
             "failingStep": "WHL-7.14/s2",
             "reveals": [
@@ -7754,11 +7836,12 @@
             ]
           },
           {
-            "value": "777600",
-            "mistakeId": "WHL-7.14/m2",
-            "failingStep": "WHL-7.14/s3",
+            "value": "360",
+            "mistakeId": "WHL-7.14/m5",
+            "failingStep": "WHL-7.14/s2",
             "reveals": [
-              "WHL-7.14"
+              "WHL-7.14",
+              "WHL-7.13"
             ]
           }
         ]
@@ -7807,11 +7890,10 @@
           },
           {
             "value": "3",
-            "mistakeId": "WHL-7.14/m5",
-            "failingStep": "WHL-7.14/s2",
+            "mistakeId": "WHL-7.14/m3",
+            "failingStep": "WHL-7.14/s3",
             "reveals": [
-              "WHL-7.14",
-              "WHL-7.13"
+              "WHL-7.14"
             ]
           }
         ]
@@ -7925,15 +8007,15 @@
         ],
         "distractors": [
           {
-            "value": "36",
-            "mistakeId": "WHL-7.14/m1",
+            "value": "18",
+            "mistakeId": "WHL-7.14/m3",
             "failingStep": "WHL-7.14/s3",
             "reveals": [
               "WHL-7.14"
             ]
           },
           {
-            "value": "108",
+            "value": "9",
             "mistakeId": "WHL-7.14/m4",
             "failingStep": "WHL-7.14/s2",
             "reveals": [
@@ -7942,11 +8024,12 @@
             ]
           },
           {
-            "value": "15552",
-            "mistakeId": "WHL-7.14/m2",
-            "failingStep": "WHL-7.14/s3",
+            "value": "54",
+            "mistakeId": "WHL-7.14/m5",
+            "failingStep": "WHL-7.14/s2",
             "reveals": [
-              "WHL-7.14"
+              "WHL-7.14",
+              "WHL-7.13"
             ]
           }
         ]
@@ -8389,24 +8472,25 @@
         ],
         "distractors": [
           {
-            "value": "48",
-            "mistakeId": "WHL-7.14/m1",
+            "value": "384",
+            "mistakeId": "WHL-7.14/m3",
             "failingStep": "WHL-7.14/s3",
             "reveals": [
               "WHL-7.14"
             ]
           },
           {
-            "value": "13824",
-            "mistakeId": "WHL-7.14/m2",
-            "failingStep": "WHL-7.14/s3",
-            "reveals": [
-              "WHL-7.14"
-            ]
-          },
-          {
-            "value": "5",
+            "value": "54",
             "mistakeId": "WHL-7.14/m4",
+            "failingStep": "WHL-7.14/s2",
+            "reveals": [
+              "WHL-7.14",
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "3456",
+            "mistakeId": "WHL-7.14/m5",
             "failingStep": "WHL-7.14/s2",
             "reveals": [
               "WHL-7.14",
@@ -8417,7 +8501,7 @@
       },
       {
         "id": "WHL-7.14/f26-01.1",
-        "prompt": "(a) In the prime factorisations of 72 and 96, write the lowest power of 2 that appears.",
+        "prompt": "(a) In the prime factorisations of 40 and 56, write the lowest power of 2 that appears.",
         "group": "WHL-7.14/f26-01",
         "part": 1,
         "parts": 2,
@@ -8431,24 +8515,16 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s1": "72 = 2^3 × 3^2 and 96 = 2^5 × 3.",
-          "WHL-7.14/s3": "72 = 2^3 × 3^2 and 96 = 2^5 × 3. The lowest power of 2 is 3."
+          "WHL-7.14/s1": "40 = 2^3 × 5 and 56 = 2^3 × 7.",
+          "WHL-7.14/s3": "40 = 2^3 × 5 and 56 = 2^3 × 7. The lowest power of 2 is 3."
         },
         "templateId": "WHL-7.14/t-exam-lowest-gcd",
         "numbers": [
-          "72",
-          "96",
+          "40",
+          "56",
           "2"
         ],
         "distractors": [
-          {
-            "value": "5",
-            "mistakeId": "WHL-7.14/m1",
-            "failingStep": "WHL-7.14/s3",
-            "reveals": [
-              "WHL-7.14"
-            ]
-          },
           {
             "value": "1",
             "mistakeId": "WHL-7.14/m3",
@@ -8459,51 +8535,58 @@
           },
           {
             "value": "2",
-            "mistakeId": "WHL-7.14/m4",
-            "failingStep": "WHL-7.14/s2",
+            "mistakeId": "WHL-7.14/m3",
+            "failingStep": "WHL-7.14/s3",
             "reveals": [
-              "WHL-7.14",
-              "WHL-7.13"
+              "WHL-7.14"
+            ]
+          },
+          {
+            "value": "4",
+            "mistakeId": "WHL-7.14/m3",
+            "failingStep": "WHL-7.14/s3",
+            "reveals": [
+              "WHL-7.14"
             ]
           }
         ]
       },
       {
         "id": "WHL-7.14/f26-01.2",
-        "prompt": "(b) Hence write the highest common factor of 72 and 96.",
+        "prompt": "(b) Hence write the highest common factor of 40 and 56.",
         "group": "WHL-7.14/f26-01",
         "part": 2,
         "parts": 2,
         "earlier": [
           {
-            "prompt": "(a) In the prime factorisations of 72 and 96, write the lowest power of 2 that appears.",
+            "prompt": "(a) In the prime factorisations of 40 and 56, write the lowest power of 2 that appears.",
             "answer": "3"
           }
         ],
         "context": null,
-        "answer": "24",
+        "answer": "8",
         "accepted": [
-          "24",
-          "24.0",
-          "+24",
-          "24.00"
+          "8",
+          "8.0",
+          "+8",
+          "8.00"
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s1": "72 = 2^3 × 3^2 and 96 = 2^5 × 3.",
-          "WHL-7.14/s2": "72 = 2^3 × 3^2 and 96 = 2^5 × 3. Every number has 2 and 3.",
-          "WHL-7.14/s3": "72 = 2^3 × 3^2 and 96 = 2^5 × 3. Lowest shared powers: 2^3 × 3.",
-          "WHL-7.14/s4": "2^3 × 3 = 24, so the GCD is 24. ✓"
+          "WHL-7.14/s1": "40 = 2^3 × 5 and 56 = 2^3 × 7.",
+          "WHL-7.14/s2": "40 = 2^3 × 5 and 56 = 2^3 × 7. Every number has 2.",
+          "WHL-7.14/s3": "40 = 2^3 × 5 and 56 = 2^3 × 7. Lowest shared powers: 2^3.",
+          "WHL-7.14/s4": "2^3 = 8, so the GCD is 8. ✓"
         },
         "templateId": "WHL-7.14/t-exam-lowest-gcd",
         "numbers": [
           "3",
-          "72",
-          "96"
+          "40",
+          "56"
         ],
         "distractors": [
           {
-            "value": "288",
+            "value": "280",
             "mistakeId": "WHL-7.14/m1",
             "failingStep": "WHL-7.14/s3",
             "reveals": [
@@ -8511,7 +8594,7 @@
             ]
           },
           {
-            "value": "6912",
+            "value": "2240",
             "mistakeId": "WHL-7.14/m2",
             "failingStep": "WHL-7.14/s3",
             "reveals": [
@@ -8531,41 +8614,33 @@
       },
       {
         "id": "WHL-7.14/f28-01.1",
-        "prompt": "(a) In the prime factorisations of 48 and 72, write the lowest power of 2 that appears.",
+        "prompt": "(a) In the prime factorisations of 42 and 56, write the lowest power of 2 that appears.",
         "group": "WHL-7.14/f28-01",
         "part": 1,
         "parts": 2,
         "context": null,
-        "answer": "3",
+        "answer": "1",
         "accepted": [
-          "3",
-          "3.0",
-          "+3",
-          "3.00"
+          "1",
+          "1.0",
+          "+1",
+          "1.00"
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s1": "48 = 2^4 × 3 and 72 = 2^3 × 3^2.",
-          "WHL-7.14/s3": "48 = 2^4 × 3 and 72 = 2^3 × 3^2. The lowest power of 2 is 3."
+          "WHL-7.14/s1": "42 = 2 × 3 × 7 and 56 = 2^3 × 7.",
+          "WHL-7.14/s3": "42 = 2 × 3 × 7 and 56 = 2^3 × 7. The lowest power of 2 is 1."
         },
         "templateId": "WHL-7.14/t-exam-lowest-gcd",
         "numbers": [
-          "48",
-          "72",
+          "42",
+          "56",
           "2"
         ],
         "distractors": [
           {
-            "value": "4",
+            "value": "3",
             "mistakeId": "WHL-7.14/m1",
-            "failingStep": "WHL-7.14/s3",
-            "reveals": [
-              "WHL-7.14"
-            ]
-          },
-          {
-            "value": "1",
-            "mistakeId": "WHL-7.14/m3",
             "failingStep": "WHL-7.14/s3",
             "reveals": [
               "WHL-7.14"
@@ -8573,51 +8648,50 @@
           },
           {
             "value": "2",
-            "mistakeId": "WHL-7.14/m4",
-            "failingStep": "WHL-7.14/s2",
+            "mistakeId": "WHL-7.14/m3",
+            "failingStep": "WHL-7.14/s3",
             "reveals": [
-              "WHL-7.14",
-              "WHL-7.13"
+              "WHL-7.14"
             ]
           }
         ]
       },
       {
         "id": "WHL-7.14/f28-01.2",
-        "prompt": "(b) Hence write the highest common factor of 48 and 72.",
+        "prompt": "(b) Hence write the highest common factor of 42 and 56.",
         "group": "WHL-7.14/f28-01",
         "part": 2,
         "parts": 2,
         "earlier": [
           {
-            "prompt": "(a) In the prime factorisations of 48 and 72, write the lowest power of 2 that appears.",
-            "answer": "3"
+            "prompt": "(a) In the prime factorisations of 42 and 56, write the lowest power of 2 that appears.",
+            "answer": "1"
           }
         ],
         "context": null,
-        "answer": "24",
+        "answer": "14",
         "accepted": [
-          "24",
-          "24.0",
-          "+24",
-          "24.00"
+          "14",
+          "14.0",
+          "+14",
+          "14.00"
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s1": "48 = 2^4 × 3 and 72 = 2^3 × 3^2.",
-          "WHL-7.14/s2": "48 = 2^4 × 3 and 72 = 2^3 × 3^2. Every number has 2 and 3.",
-          "WHL-7.14/s3": "48 = 2^4 × 3 and 72 = 2^3 × 3^2. Lowest shared powers: 2^3 × 3.",
-          "WHL-7.14/s4": "2^3 × 3 = 24, so the GCD is 24. ✓"
+          "WHL-7.14/s1": "42 = 2 × 3 × 7 and 56 = 2^3 × 7.",
+          "WHL-7.14/s2": "42 = 2 × 3 × 7 and 56 = 2^3 × 7. Every number has 2 and 7.",
+          "WHL-7.14/s3": "42 = 2 × 3 × 7 and 56 = 2^3 × 7. Lowest shared powers: 2 × 7.",
+          "WHL-7.14/s4": "2 × 7 = 14, so the GCD is 14. ✓"
         },
         "templateId": "WHL-7.14/t-exam-lowest-gcd",
         "numbers": [
-          "3",
-          "48",
-          "72"
+          "1",
+          "42",
+          "56"
         ],
         "distractors": [
           {
-            "value": "144",
+            "value": "168",
             "mistakeId": "WHL-7.14/m1",
             "failingStep": "WHL-7.14/s3",
             "reveals": [
@@ -8625,7 +8699,7 @@
             ]
           },
           {
-            "value": "3456",
+            "value": "2352",
             "mistakeId": "WHL-7.14/m2",
             "failingStep": "WHL-7.14/s3",
             "reveals": [
@@ -8750,11 +8824,20 @@
         ],
         "distractors": [
           {
-            "value": "75",
-            "mistakeId": "WHL-7.14/m1",
+            "value": "150",
+            "mistakeId": "WHL-7.14/m3",
             "failingStep": "WHL-7.14/s3",
             "reveals": [
               "WHL-7.14"
+            ]
+          },
+          {
+            "value": "3750",
+            "mistakeId": "WHL-7.14/m5",
+            "failingStep": "WHL-7.14/s2",
+            "reveals": [
+              "WHL-7.14",
+              "WHL-7.13"
             ]
           },
           {
@@ -8764,45 +8847,37 @@
             "reveals": [
               "WHL-7.14"
             ]
-          },
-          {
-            "value": "5",
-            "mistakeId": "WHL-7.14/m4",
-            "failingStep": "WHL-7.14/s2",
-            "reveals": [
-              "WHL-7.14",
-              "WHL-7.13"
-            ]
           }
         ]
       },
       {
         "id": "WHL-7.14/f31-01.1",
-        "prompt": "(a) In the prime factorisations of 63 and 84, write the lowest power of 2 that appears.",
+        "prompt": "(a) In the prime factorisations of 24 and 60, write the lowest power of 2 that appears.",
         "group": "WHL-7.14/f31-01",
         "part": 1,
         "parts": 2,
         "context": null,
-        "answer": "0",
+        "answer": "2",
         "accepted": [
-          "0",
-          "0.0",
-          "0.00"
+          "2",
+          "2.0",
+          "+2",
+          "2.00"
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s1": "63 = 3^2 × 7 and 84 = 2^2 × 3 × 7.",
-          "WHL-7.14/s3": "63 = 3^2 × 7 and 84 = 2^2 × 3 × 7. The lowest power of 2 is 0."
+          "WHL-7.14/s1": "24 = 2^3 × 3 and 60 = 2^2 × 3 × 5.",
+          "WHL-7.14/s3": "24 = 2^3 × 3 and 60 = 2^2 × 3 × 5. The lowest power of 2 is 2."
         },
         "templateId": "WHL-7.14/t-exam-lowest-gcd",
         "numbers": [
-          "63",
-          "84",
+          "24",
+          "60",
           "2"
         ],
         "distractors": [
           {
-            "value": "2",
+            "value": "3",
             "mistakeId": "WHL-7.14/m1",
             "failingStep": "WHL-7.14/s3",
             "reveals": [
@@ -8815,67 +8890,6 @@
             "failingStep": "WHL-7.14/s3",
             "reveals": [
               "WHL-7.14"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "WHL-7.14/f31-01.2",
-        "prompt": "(b) Hence write the highest common factor of 63 and 84.",
-        "group": "WHL-7.14/f31-01",
-        "part": 2,
-        "parts": 2,
-        "earlier": [
-          {
-            "prompt": "(a) In the prime factorisations of 63 and 84, write the lowest power of 2 that appears.",
-            "answer": "0"
-          }
-        ],
-        "context": null,
-        "answer": "21",
-        "accepted": [
-          "21",
-          "21.0",
-          "+21",
-          "21.00"
-        ],
-        "form": null,
-        "whys": {
-          "WHL-7.14/s1": "63 = 3^2 × 7 and 84 = 2^2 × 3 × 7.",
-          "WHL-7.14/s2": "63 = 3^2 × 7 and 84 = 2^2 × 3 × 7. Every number has 3 and 7.",
-          "WHL-7.14/s3": "63 = 3^2 × 7 and 84 = 2^2 × 3 × 7. Lowest shared powers: 3 × 7.",
-          "WHL-7.14/s4": "3 × 7 = 21, so the GCD is 21. ✓"
-        },
-        "templateId": "WHL-7.14/t-exam-lowest-gcd",
-        "numbers": [
-          "0",
-          "63",
-          "84"
-        ],
-        "distractors": [
-          {
-            "value": "252",
-            "mistakeId": "WHL-7.14/m1",
-            "failingStep": "WHL-7.14/s3",
-            "reveals": [
-              "WHL-7.14"
-            ]
-          },
-          {
-            "value": "5292",
-            "mistakeId": "WHL-7.14/m2",
-            "failingStep": "WHL-7.14/s3",
-            "reveals": [
-              "WHL-7.14"
-            ]
-          },
-          {
-            "value": "3",
-            "mistakeId": "WHL-7.14/m5",
-            "failingStep": "WHL-7.14/s2",
-            "reveals": [
-              "WHL-7.14",
-              "WHL-7.13"
             ]
           }
         ]
@@ -8987,11 +9001,21 @@
         ],
         "distractors": [
           {
-            "value": "66",
-            "mistakeId": "WHL-7.14/m1",
-            "failingStep": "WHL-7.14/s3",
+            "value": "726",
+            "mistakeId": "WHL-7.14/m4",
+            "failingStep": "WHL-7.14/s2",
             "reveals": [
-              "WHL-7.14"
+              "WHL-7.14",
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "6534",
+            "mistakeId": "WHL-7.14/m5",
+            "failingStep": "WHL-7.14/s2",
+            "reveals": [
+              "WHL-7.14",
+              "WHL-7.13"
             ]
           },
           {
@@ -9000,15 +9024,6 @@
             "failingStep": "WHL-7.14/s3",
             "reveals": [
               "WHL-7.14"
-            ]
-          },
-          {
-            "value": "5",
-            "mistakeId": "WHL-7.14/m4",
-            "failingStep": "WHL-7.14/s2",
-            "reveals": [
-              "WHL-7.14",
-              "WHL-7.13"
             ]
           }
         ]
@@ -9120,11 +9135,21 @@
         ],
         "distractors": [
           {
-            "value": "105",
-            "mistakeId": "WHL-7.14/m1",
-            "failingStep": "WHL-7.14/s3",
+            "value": "147",
+            "mistakeId": "WHL-7.14/m4",
+            "failingStep": "WHL-7.14/s2",
             "reveals": [
-              "WHL-7.14"
+              "WHL-7.14",
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "3675",
+            "mistakeId": "WHL-7.14/m5",
+            "failingStep": "WHL-7.14/s2",
+            "reveals": [
+              "WHL-7.14",
+              "WHL-7.13"
             ]
           },
           {
@@ -9134,21 +9159,12 @@
             "reveals": [
               "WHL-7.14"
             ]
-          },
-          {
-            "value": "4",
-            "mistakeId": "WHL-7.14/m4",
-            "failingStep": "WHL-7.14/s2",
-            "reveals": [
-              "WHL-7.14",
-              "WHL-7.13"
-            ]
           }
         ]
       },
       {
         "id": "WHL-7.14/f34-01.1",
-        "prompt": "(a) In the prime factorisations of 24 and 36, write the lowest power of 2 that appears.",
+        "prompt": "(a) In the prime factorisations of 60 and 84, write the lowest power of 2 that appears.",
         "group": "WHL-7.14/f34-01",
         "part": 1,
         "parts": 2,
@@ -9162,26 +9178,26 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s1": "24 = 2^3 × 3 and 36 = 2^2 × 3^2.",
-          "WHL-7.14/s3": "24 = 2^3 × 3 and 36 = 2^2 × 3^2. The lowest power of 2 is 2."
+          "WHL-7.14/s1": "60 = 2^2 × 3 × 5 and 84 = 2^2 × 3 × 7.",
+          "WHL-7.14/s3": "60 = 2^2 × 3 × 5 and 84 = 2^2 × 3 × 7. The lowest power of 2 is 2."
         },
         "templateId": "WHL-7.14/t-exam-lowest-gcd",
         "numbers": [
-          "24",
-          "36",
+          "60",
+          "84",
           "2"
         ],
         "distractors": [
           {
-            "value": "3",
-            "mistakeId": "WHL-7.14/m1",
+            "value": "1",
+            "mistakeId": "WHL-7.14/m3",
             "failingStep": "WHL-7.14/s3",
             "reveals": [
               "WHL-7.14"
             ]
           },
           {
-            "value": "1",
+            "value": "3",
             "mistakeId": "WHL-7.14/m3",
             "failingStep": "WHL-7.14/s3",
             "reveals": [
@@ -9297,24 +9313,25 @@
         ],
         "distractors": [
           {
-            "value": "36",
-            "mistakeId": "WHL-7.14/m1",
+            "value": "216",
+            "mistakeId": "WHL-7.14/m3",
             "failingStep": "WHL-7.14/s3",
             "reveals": [
               "WHL-7.14"
             ]
           },
           {
-            "value": "7776",
-            "mistakeId": "WHL-7.14/m2",
-            "failingStep": "WHL-7.14/s3",
-            "reveals": [
-              "WHL-7.14"
-            ]
-          },
-          {
-            "value": "5",
+            "value": "54",
             "mistakeId": "WHL-7.14/m4",
+            "failingStep": "WHL-7.14/s2",
+            "reveals": [
+              "WHL-7.14",
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "1944",
+            "mistakeId": "WHL-7.14/m5",
             "failingStep": "WHL-7.14/s2",
             "reveals": [
               "WHL-7.14",
@@ -9500,6 +9517,75 @@
             ]
           }
         ]
+      },
+      {
+        "id": "WHL-7.14/f37-01.2",
+        "prompt": "Imagine a room 90 cm by 126 cm is tiled with square tiles, all the same size and none cut.\n(b) Write how many tiles cover the floor.",
+        "group": "WHL-7.14/f37-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine a room 90 cm by 126 cm is tiled with square tiles, all the same size and none cut.",
+        "earlier": [
+          {
+            "prompt": "(a) What is the side of the biggest tile that fits exactly? Write the highest common factor of the two lengths, in cm.",
+            "answer": "18"
+          }
+        ],
+        "context": "tiles",
+        "answer": "35",
+        "accepted": [
+          "35",
+          "35.0",
+          "+35",
+          "35.00"
+        ],
+        "form": null,
+        "unit": {
+          "want": "tiles",
+          "choices": [
+            "kg",
+            "cm",
+            "tiles",
+            "KSh"
+          ]
+        },
+        "whys": {
+          "WHL-7.14/s3": "Biggest tile side: 18 cm. 90 ÷ 18 = 5 and 126 ÷ 18 = 7 tiles.",
+          "WHL-7.14/s4": "Biggest tile side 18 cm: (90 ÷ 18) × (126 ÷ 18) = 35 tiles. ✓"
+        },
+        "templateId": "WHL-7.14/t-exam-word-tiles",
+        "numbers": [
+          "90",
+          "126",
+          "18"
+        ],
+        "distractors": [
+          {
+            "value": "315",
+            "mistakeId": "WHL-7.14/m3",
+            "failingStep": "WHL-7.14/s3",
+            "reveals": [
+              "WHL-7.14"
+            ]
+          },
+          {
+            "value": "2835",
+            "mistakeId": "WHL-7.14/m5",
+            "failingStep": "WHL-7.14/s2",
+            "reveals": [
+              "WHL-7.14",
+              "WHL-7.13"
+            ]
+          },
+          {
+            "value": "11340",
+            "mistakeId": "WHL-7.14/m2",
+            "failingStep": "WHL-7.14/s3",
+            "reveals": [
+              "WHL-7.14"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -9630,14 +9716,14 @@
         ]
       },
       {
-        "id": "WHL-7.14/f34-01.2",
-        "prompt": "(b) Hence write the highest common factor of 24 and 36.",
-        "group": "WHL-7.14/f34-01",
+        "id": "WHL-7.14/f31-01.2",
+        "prompt": "(b) Hence write the highest common factor of 24 and 60.",
+        "group": "WHL-7.14/f31-01",
         "part": 2,
         "parts": 2,
         "earlier": [
           {
-            "prompt": "(a) In the prime factorisations of 24 and 36, write the lowest power of 2 that appears.",
+            "prompt": "(a) In the prime factorisations of 24 and 60, write the lowest power of 2 that appears.",
             "answer": "2"
           }
         ],
@@ -9651,20 +9737,20 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.14/s1": "24 = 2^3 × 3 and 36 = 2^2 × 3^2.",
-          "WHL-7.14/s2": "24 = 2^3 × 3 and 36 = 2^2 × 3^2. Every number has 2 and 3.",
-          "WHL-7.14/s3": "24 = 2^3 × 3 and 36 = 2^2 × 3^2. Lowest shared powers: 2^2 × 3.",
+          "WHL-7.14/s1": "24 = 2^3 × 3 and 60 = 2^2 × 3 × 5.",
+          "WHL-7.14/s2": "24 = 2^3 × 3 and 60 = 2^2 × 3 × 5. Every number has 2 and 3.",
+          "WHL-7.14/s3": "24 = 2^3 × 3 and 60 = 2^2 × 3 × 5. Lowest shared powers: 2^2 × 3.",
           "WHL-7.14/s4": "2^2 × 3 = 12, so the GCD is 12. ✓"
         },
         "templateId": "WHL-7.14/t-exam-lowest-gcd",
         "numbers": [
           "2",
           "24",
-          "36"
+          "60"
         ],
         "distractors": [
           {
-            "value": "72",
+            "value": "120",
             "mistakeId": "WHL-7.14/m1",
             "failingStep": "WHL-7.14/s3",
             "reveals": [
@@ -9672,7 +9758,7 @@
             ]
           },
           {
-            "value": "864",
+            "value": "1440",
             "mistakeId": "WHL-7.14/m2",
             "failingStep": "WHL-7.14/s3",
             "reveals": [
@@ -9691,49 +9777,41 @@
         ]
       },
       {
-        "id": "WHL-7.14/f37-01.2",
-        "prompt": "Imagine a room 90 cm by 126 cm is tiled with square tiles, all the same size and none cut.\n(b) Write how many tiles cover the floor.",
-        "group": "WHL-7.14/f37-01",
+        "id": "WHL-7.14/f34-01.2",
+        "prompt": "(b) Hence write the highest common factor of 60 and 84.",
+        "group": "WHL-7.14/f34-01",
         "part": 2,
         "parts": 2,
-        "stem": "Imagine a room 90 cm by 126 cm is tiled with square tiles, all the same size and none cut.",
         "earlier": [
           {
-            "prompt": "(a) What is the side of the biggest tile that fits exactly? Write the highest common factor of the two lengths, in cm.",
-            "answer": "18"
+            "prompt": "(a) In the prime factorisations of 60 and 84, write the lowest power of 2 that appears.",
+            "answer": "2"
           }
         ],
-        "context": "tiles",
-        "answer": "35",
+        "context": null,
+        "answer": "12",
         "accepted": [
-          "35",
-          "35.0",
-          "+35",
-          "35.00"
+          "12",
+          "12.0",
+          "+12",
+          "12.00"
         ],
         "form": null,
-        "unit": {
-          "want": "tiles",
-          "choices": [
-            "kg",
-            "cm",
-            "tiles",
-            "KSh"
-          ]
-        },
         "whys": {
-          "WHL-7.14/s3": "Biggest tile side: 18 cm. 90 ÷ 18 = 5 and 126 ÷ 18 = 7 tiles.",
-          "WHL-7.14/s4": "Biggest tile side 18 cm: (90 ÷ 18) × (126 ÷ 18) = 35 tiles. ✓"
+          "WHL-7.14/s1": "60 = 2^2 × 3 × 5 and 84 = 2^2 × 3 × 7.",
+          "WHL-7.14/s2": "60 = 2^2 × 3 × 5 and 84 = 2^2 × 3 × 7. Every number has 2 and 3.",
+          "WHL-7.14/s3": "60 = 2^2 × 3 × 5 and 84 = 2^2 × 3 × 7. Lowest shared powers: 2^2 × 3.",
+          "WHL-7.14/s4": "2^2 × 3 = 12, so the GCD is 12. ✓"
         },
-        "templateId": "WHL-7.14/t-exam-word-tiles",
+        "templateId": "WHL-7.14/t-exam-lowest-gcd",
         "numbers": [
-          "90",
-          "126",
-          "18"
+          "2",
+          "60",
+          "84"
         ],
         "distractors": [
           {
-            "value": "18",
+            "value": "420",
             "mistakeId": "WHL-7.14/m1",
             "failingStep": "WHL-7.14/s3",
             "reveals": [
@@ -9741,7 +9819,7 @@
             ]
           },
           {
-            "value": "11340",
+            "value": "5040",
             "mistakeId": "WHL-7.14/m2",
             "failingStep": "WHL-7.14/s3",
             "reveals": [
@@ -9749,8 +9827,8 @@
             ]
           },
           {
-            "value": "12",
-            "mistakeId": "WHL-7.14/m4",
+            "value": "2",
+            "mistakeId": "WHL-7.14/m5",
             "failingStep": "WHL-7.14/s2",
             "reveals": [
               "WHL-7.14",

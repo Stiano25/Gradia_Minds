@@ -245,6 +245,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "For (a^3)^2, what happened to 3 and 2?",
       "big": [
         [
@@ -294,6 +297,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Simplify (p^2)^5.",
       "big": [
         [
@@ -350,7 +356,7 @@
           {
             "t": "worked out 5^2 instead of 2 × 5",
             "ok": true,
-            "why": "Yes. Two groups of five? No: 2 × 5 = 10."
+            "why": "Yes. Two groups of five is 2 × 5 = 10, not 5^2."
           },
           {
             "t": "added 2 + 5",
@@ -368,6 +374,10 @@
       }
     },
     {
+      "stepsInExample": [
+        "s1",
+        "s3"
+      ],
       "instruction": "Numbers and letters. [[Press]] each button.",
       "big": [
         [
@@ -625,6 +635,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Simplify (a^2)^3 × a^2.",
       "big": [
         [
@@ -745,6 +758,40 @@
             "role": "index",
             "id": "d-idx"
           }
+        ],
+        [
+          {
+            "t": "("
+          },
+          {
+            "t": "2",
+            "id": "e-num"
+          },
+          {
+            "t": "a",
+            "role": "base",
+            "id": "e-base"
+          },
+          {
+            "t": "^3",
+            "role": "index",
+            "id": "e-idx"
+          },
+          {
+            "t": ")"
+          },
+          {
+            "t": "^2",
+            "role": "index",
+            "id": "f-idx"
+          },
+          {
+            "t": " = "
+          },
+          {
+            "t": "4a^6",
+            "id": "e-res"
+          }
         ]
       ],
       "recap": [
@@ -760,13 +807,12 @@
         {
           "text": "give the outside index to the number too",
           "targets": [
-            "a-base"
+            "e-num"
           ],
           "highlight": [
-            "a-base",
-            "a-idx",
-            "b-idx",
-            "r-idx"
+            "e-num",
+            "f-idx",
+            "e-res"
           ],
           "tone": "green",
           "side": "below",
@@ -853,31 +899,31 @@
   "mistakes": [
     {
       "id": "POW-9.06/m1",
-      "did": "added the indices (2 + 5)",
+      "did": "added the indices",
       "stepId": "POW-9.06/s2",
       "prereqNodeId": "POW-9.04",
-      "feedback": "(p²)⁵ is p² written five times. How many p's is that in total?"
+      "feedback": "For a power of a power, the indices are multiplied, not added."
     },
     {
       "id": "POW-9.06/m2",
-      "did": "worked out 2⁵ instead of 2 × 5",
+      "did": "raised the inside index to the outside index",
       "stepId": "POW-9.06/s2",
       "prereqNodeId": "POW-9.03",
-      "feedback": "The indices are multiplied: 2 × 5. They are not a power of each other."
+      "feedback": "The indices are multiplied. They are not a power of each other."
     },
     {
       "id": "POW-9.06/m3",
-      "did": "worked out 5² instead of 2 × 5",
+      "did": "raised the outside index to the inside index",
       "stepId": "POW-9.06/s2",
       "prereqNodeId": "POW-9.03",
-      "feedback": "Do not raise one index to the other. Two groups of five is 2 × 5."
+      "feedback": "Do not raise one index to the other. The indices are multiplied."
     },
     {
       "id": "POW-9.06/m4",
-      "did": "multiplied the indices but wrote the answer as a coefficient",
+      "did": "multiplied the indices but did not finish the answer",
       "stepId": "POW-9.06/s2",
       "prereqNodeId": "POW-9.03",
-      "feedback": "The 10 counts how many p's, so it is a small number above p."
+      "feedback": "Check that every part is still in your answer. An index is a small number above its base."
     }
   ],
   "nudges": [
@@ -899,7 +945,7 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.06/s1": "The 3 outside means the bracket is written twice.",
+          "POW-9.06/s1": "The 3 outside means the bracket is written 3 times.",
           "POW-9.06/s2": "Multiply the indices: 12 × 3 = 36.",
           "POW-9.06/s3": "The base stays p, so the answer is p^36."
         },
@@ -996,7 +1042,7 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.06/s1": "The 3 outside means the bracket is written twice.",
+          "POW-9.06/s1": "The 3 outside means the bracket is written 3 times.",
           "POW-9.06/s2": "Multiply the indices: 6 × 3 = 18.",
           "POW-9.06/s3": "The base stays y, so the answer is y^18."
         },
@@ -1430,7 +1476,7 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.06/s1": "The 2 outside means the bracket is written twice.",
+          "POW-9.06/s1": "The 2 outside means the bracket is written 2 times.",
           "POW-9.06/s2": "Multiply the indices: 11 × 2 = 22.",
           "POW-9.06/s3": "The base stays p, so the answer is p^22."
         },
@@ -1477,7 +1523,7 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.06/s1": "The 3 outside means the bracket is written twice.",
+          "POW-9.06/s1": "The 3 outside means the bracket is written 3 times.",
           "POW-9.06/s2": "Multiply the indices: 2 × 3 = 6.",
           "POW-9.06/s3": "The base stays m, so the answer is m^6."
         },
@@ -1620,7 +1666,7 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.06/s1": "The 3 outside means the bracket is written twice.",
+          "POW-9.06/s1": "The 3 outside means the bracket is written 3 times.",
           "POW-9.06/s2": "Multiply the indices: 9 × 3 = 27.",
           "POW-9.06/s3": "The base stays y, so the answer is y^27."
         },
@@ -1714,7 +1760,7 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.06/s1": "The 3 outside means the bracket is written twice.",
+          "POW-9.06/s1": "The 3 outside means the bracket is written 3 times.",
           "POW-9.06/s2": "Multiply the indices: 11 × 3 = 33.",
           "POW-9.06/s3": "The base stays y, so the answer is y^33."
         },
@@ -1761,7 +1807,7 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.06/s1": "The 2 outside means the bracket is written twice.",
+          "POW-9.06/s1": "The 2 outside means the bracket is written 2 times.",
           "POW-9.06/s2": "Multiply the indices: 4 × 2 = 8.",
           "POW-9.06/s3": "The base stays y, so the answer is y^8."
         },
@@ -1907,7 +1953,7 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.06/s1": "The 2 outside means the bracket is written twice.",
+          "POW-9.06/s1": "The 2 outside means the bracket is written 2 times.",
           "POW-9.06/s2": "Multiply the indices: 5 × 2 = 10.",
           "POW-9.06/s3": "The base stays p, so the answer is p^10."
         },
@@ -1995,7 +2041,7 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.06/s1": "The 3 outside means the bracket is written twice.",
+          "POW-9.06/s1": "The 3 outside means the bracket is written 3 times.",
           "POW-9.06/s2": "Multiply the indices: 8 × 3 = 24.",
           "POW-9.06/s3": "The base stays a, so the answer is a^24."
         },
@@ -2042,7 +2088,7 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.06/s1": "The 3 outside means the bracket is written twice.",
+          "POW-9.06/s1": "The 3 outside means the bracket is written 3 times.",
           "POW-9.06/s2": "Multiply the indices: 7 × 3 = 21.",
           "POW-9.06/s3": "The base stays p, so the answer is p^21."
         },
@@ -2468,7 +2514,7 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.06/s1": "The 3 outside means the bracket is written twice.",
+          "POW-9.06/s1": "The 3 outside means the bracket is written 3 times.",
           "POW-9.06/s2": "Multiply the indices: 3 × 3 = 9.",
           "POW-9.06/s3": "The base stays m, so the answer is m^9."
         },
@@ -2564,7 +2610,7 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.06/s1": "The 2 outside means the bracket is written twice.",
+          "POW-9.06/s1": "The 2 outside means the bracket is written 2 times.",
           "POW-9.06/s2": "Multiply the indices: 12 × 2 = 24.",
           "POW-9.06/s3": "The base stays a, so the answer is a^24."
         },
@@ -2799,7 +2845,7 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.06/s1": "The 3 outside means the bracket is written twice.",
+          "POW-9.06/s1": "The 3 outside means the bracket is written 3 times.",
           "POW-9.06/s2": "Multiply the indices: 10 × 3 = 30.",
           "POW-9.06/s3": "The base stays y, so the answer is y^30."
         },
@@ -2989,7 +3035,7 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.06/s1": "The 3 outside means the bracket is written twice.",
+          "POW-9.06/s1": "The 3 outside means the bracket is written 3 times.",
           "POW-9.06/s2": "Multiply the indices: 5 × 3 = 15.",
           "POW-9.06/s3": "The base stays y, so the answer is y^15."
         },
@@ -3085,7 +3131,7 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.06/s1": "The 2 outside means the bracket is written twice.",
+          "POW-9.06/s1": "The 2 outside means the bracket is written 2 times.",
           "POW-9.06/s2": "Multiply the indices: 6 × 2 = 12.",
           "POW-9.06/s3": "The base stays a, so the answer is a^12."
         },
@@ -3694,7 +3740,7 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.06/s1": "The 2 outside means the bracket is written twice.",
+          "POW-9.06/s1": "The 2 outside means the bracket is written 2 times.",
           "POW-9.06/s2": "Multiply the indices: 7 × 2 = 14.",
           "POW-9.06/s3": "The base stays x, so the answer is x^14."
         },
@@ -6830,11 +6876,11 @@
       },
       {
         "id": "POW-9.06/f3-01.1",
-        "prompt": "A square tile has sides of 2^4 cm. A second square tile has sides as long as the area of the first tile.\n(a) Write the area of the first tile as a power of 2.",
+        "prompt": "A square tile has sides of 2^4 cm. For a second square tile, the side in cm is the same number as the first area in cm^2.\n(a) Write the area of the first tile as a power of 2.",
         "group": "POW-9.06/f3-01",
         "part": 1,
         "parts": 2,
-        "stem": "A square tile has sides of 2^4 cm. A second square tile has sides as long as the area of the first tile.",
+        "stem": "A square tile has sides of 2^4 cm. For a second square tile, the side in cm is the same number as the first area in cm^2.",
         "context": "two-tiles",
         "answer": "2^8",
         "accepted": [
@@ -6851,6 +6897,7 @@
         "numbers": [
           "2",
           "4",
+          "2",
           "2"
         ],
         "distractors": [
@@ -6874,11 +6921,11 @@
       },
       {
         "id": "POW-9.06/f3-01.2",
-        "prompt": "A square tile has sides of 2^4 cm. A second square tile has sides as long as the area of the first tile.\n(b) Write the area of the second tile as a power of 2.",
+        "prompt": "A square tile has sides of 2^4 cm. For a second square tile, the side in cm is the same number as the first area in cm^2.\n(b) Write the area of the second tile as a power of 2.",
         "group": "POW-9.06/f3-01",
         "part": 2,
         "parts": 2,
-        "stem": "A square tile has sides of 2^4 cm. A second square tile has sides as long as the area of the first tile.",
+        "stem": "A square tile has sides of 2^4 cm. For a second square tile, the side in cm is the same number as the first area in cm^2.",
         "earlier": [
           {
             "prompt": "(a) Write the area of the first tile as a power of 2.",
@@ -6901,6 +6948,7 @@
         "numbers": [
           "2",
           "4",
+          "2",
           "2",
           "8",
           "2"

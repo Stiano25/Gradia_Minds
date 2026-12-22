@@ -137,13 +137,13 @@ export default {
   nodeId: N,
   steps: [S(1), S(2), S(3), S(4)],
   mistakes: {
-    [M(1)]: { id: M(1), did: 'flipped only the fraction part 3/5 and dropped the whole', step: S(1), reveals: ['ROOT-mixed-numbers-to-improper-fractions'], feedback: 'The reciprocal of a number bigger than 1 is smaller than 1. Is 5/3 smaller than 1? Write 2 3/5 as one fraction first.' },
-    [M(2)]: { id: M(2), did: 'converted to an improper fraction but did not flip', step: S(2), reveals: ['FRAC-7.07'], feedback: '13/5 is 2 3/5 again. Flip it so the 5 goes on top.' },
-    [M(3)]: { id: M(3), did: 'built the improper fraction as (2 × 3 + 5)/5', step: S(1), reveals: ['ROOT-mixed-numbers-to-improper-fractions'], feedback: 'Count the fifths: 2 wholes is 10 fifths, not 6. Multiply the whole by the bottom.' },
-    [M(4)]: { id: M(4), did: 'added the whole to the top, (2 + 3)/5 = 1, then flipped', step: S(1), reveals: ['FRAC-7.06'], feedback: 'A reciprocal of 1 would be 1. But 2 3/5 is not 1. Multiply the whole by the bottom, then add the top.' },
-    [M(5)]: { id: M(5), did: 'wrote the opposite (the negative) instead of the reciprocal', step: S(2), reveals: ['FRAC-7.07'], feedback: 'The opposite changes the sign. The reciprocal flips the fraction. Which one gives 1 when you multiply it by the number?' },
-    [M(6)]: { id: M(6), did: 'multiplied by the number itself instead of its reciprocal', step: S(4), reveals: ['FRAC-7.07'], feedback: 'Dividing by 2 3/5 means multiplying by its reciprocal. Flip 13/5 first.' },
-    [M(7)]: { id: M(7), did: 'flipped the number being divided (6) instead of the number divided by', step: S(4), reveals: ['FRAC-7.07'], feedback: 'Only the number you divide by is flipped. Leave the 6 as it is.' },
+    [M(1)]: { id: M(1), did: 'flipped only the fraction part and dropped the whole number', step: S(1), reveals: ['ROOT-mixed-numbers-to-improper-fractions'], feedback: 'A number bigger than one has a reciprocal smaller than one. Write the mixed number as one fraction first.' },
+    [M(2)]: { id: M(2), did: 'did not flip the number', step: S(2), reveals: ['FRAC-7.07'], feedback: 'That is the same number again. Flip it, so the top and bottom swap places.' },
+    [M(3)]: { id: M(3), did: 'built the improper fraction wrongly: multiplied the whole number by the top, then added the bottom', step: S(1), reveals: ['ROOT-mixed-numbers-to-improper-fractions'], feedback: 'Count the pieces. Multiply the whole number by the bottom, then add the top.' },
+    [M(4)]: { id: M(4), did: 'added the whole number to the top, then flipped', step: S(1), reveals: ['FRAC-7.06'], feedback: 'Each whole is made of many pieces. Multiply the whole number by the bottom, then add the top.' },
+    [M(5)]: { id: M(5), did: 'wrote the opposite (the negative) instead of the reciprocal', step: S(2), reveals: ['FRAC-7.07'], feedback: 'The opposite changes the sign. The reciprocal flips the fraction. Which one gives one when you multiply it by the number?' },
+    [M(6)]: { id: M(6), did: 'multiplied by the number itself instead of its reciprocal', step: S(4), reveals: ['FRAC-7.07'], feedback: 'To divide, multiply by the reciprocal. Flip the number you divide by first.' },
+    [M(7)]: { id: M(7), did: 'flipped the number being divided instead of the number divided by', step: S(4), reveals: ['FRAC-7.07'], feedback: 'Only the number you divide by is flipped. Leave the first number as it is.' },
   },
   templates: [
     // ---------------- easy (4) ----------------

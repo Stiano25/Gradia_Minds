@@ -85,6 +85,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "3124: which digits do you test for 8?",
       "check": {
         "choices": [
@@ -105,6 +108,10 @@
       }
     },
     {
+      "stepsInExample": [
+        "s2",
+        "s4"
+      ],
       "instruction": "Test 3124 for 4 and 8. [[Press]] the buttons.",
       "big": [
         [
@@ -225,6 +232,10 @@
       }
     },
     {
+      "steps": [
+        "s1",
+        "s3"
+      ],
       "instruction": "2016 books in boxes of 8. [[Press]] the buttons.",
       "big": [
         [
@@ -277,6 +288,9 @@
       ]
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "2016 books: do boxes of 8 work? How many?",
       "check": {
         "choices": [
@@ -322,7 +336,7 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "Ama said ■ = 0 for 5 ■ 1 2, since 12 passes 4. What went wrong?",
+        "question": "5 ■ 1 2 is divisible by 8. Ama said ■ = 0, since 12 passes 4. What went wrong?",
         "choices": [
           {
             "t": "passed 4 and stopped",
@@ -330,8 +344,8 @@
             "why": "Yes. For 8 the last three digits are 012."
           },
           {
-            "t": "wanted an even digit only",
-            "why": "That gives 2. 5212 fails the 8 test."
+            "t": "looked only at the last digit",
+            "why": "The last digit is 2 for every ■."
           },
           {
             "t": "put the digit 8 itself",
@@ -347,7 +361,7 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "Ben said ■ = 8 for 5 ■ 1 2. What did he do?",
+        "question": "5 ■ 1 2 is divisible by 8. Ben said ■ = 8. What did he do?",
         "choices": [
           {
             "t": "used the 8 from the question",
@@ -359,8 +373,8 @@
             "why": "That gives 0, not 8."
           },
           {
-            "t": "wanted an even digit",
-            "why": "That gives 2, not 8."
+            "t": "looked only at the last digit",
+            "why": "The last digit is 2, whatever ■ is."
           }
         ]
       },
@@ -506,49 +520,49 @@
   "mistakes": [
     {
       "id": "WHL-7.10/m1",
-      "did": "saw the last two digits pass the test for 4 and stopped, so called the number divisible by 8",
+      "did": "saw that the end passed the test for four and stopped there",
       "stepId": "WHL-7.10/s3",
       "prereqNodeId": null,
-      "feedback": "Passing the test for 4 is not enough for 8. Test the last three digits against the 8 times table."
+      "feedback": "Passing the test for four is not enough for eight. Test the last three digits."
     },
     {
       "id": "WHL-7.10/m2",
       "did": "only checked that the number was even, using the test for 2",
       "stepId": "WHL-7.10/s2",
       "prereqNodeId": "WHL-7.08",
-      "feedback": "Even numbers only divide by 2. For 4 the last two digits must divide by 4."
+      "feedback": "An even number is not enough. Test the end of the number with the times table in the question."
     },
     {
       "id": "WHL-7.10/m3",
-      "did": "put the digit 4 because the question was about the test for 4",
+      "did": "put in the digit four from the name of a test",
       "stepId": "WHL-7.10/s3",
       "prereqNodeId": null,
-      "feedback": "The missing digit comes from the times table you are testing, not from the name of the test."
+      "feedback": "Do not take the digit from the name of a test. Try digits from zero up and keep the first one that works."
     },
     {
       "id": "WHL-7.10/m4",
-      "did": "put the digit 8 because the question was about the test for 8",
+      "did": "put in the digit eight from the name of a test",
       "stepId": "WHL-7.10/s3",
       "prereqNodeId": null,
-      "feedback": "The missing digit is whatever makes the last digits divide by 8, not 8 itself."
+      "feedback": "Do not take the digit from the name of a test. Try digits from zero up and keep the first one that works."
     },
     {
       "id": "WHL-7.10/m5",
       "did": "looked only at the last digit",
       "stepId": "WHL-7.10/s1",
       "prereqNodeId": "WHL-7.08",
-      "feedback": "For 4 look at the last two digits; for 8 look at the last three. One digit is not enough."
+      "feedback": "One digit is not enough. For four, look at the last two digits. For eight, look at the last three."
     },
     {
       "id": "WHL-7.10/m6",
-      "did": "cut off the wrong number of digits, taking two for 8 or three for 4",
+      "did": "cut off the wrong number of digits",
       "stepId": "WHL-7.10/s1",
       "prereqNodeId": null,
-      "feedback": "Two digits for the test for 4, three digits for the test for 8."
+      "feedback": "Use two digits for the test for four. Use three digits for the test for eight."
     },
     {
       "id": "WHL-7.10/m7",
-      "did": "used the test for 4 when the question was about 8, or the test for 8 when it was about 4",
+      "did": "used the test for four instead of eight, or eight instead of four",
       "stepId": "WHL-7.10/s4",
       "prereqNodeId": null,
       "feedback": "Check which times table the question asks about before you cut any digits off."
@@ -1150,14 +1164,6 @@
             "reveals": [
               "WHL-7.10"
             ]
-          },
-          {
-            "value": "3",
-            "mistakeId": "WHL-7.10/m1",
-            "failingStep": "WHL-7.10/s3",
-            "reveals": [
-              "WHL-7.10"
-            ]
           }
         ]
       },
@@ -1239,14 +1245,6 @@
           {
             "value": "8",
             "mistakeId": "WHL-7.10/m4",
-            "failingStep": "WHL-7.10/s3",
-            "reveals": [
-              "WHL-7.10"
-            ]
-          },
-          {
-            "value": "6",
-            "mistakeId": "WHL-7.10/m1",
             "failingStep": "WHL-7.10/s3",
             "reveals": [
               "WHL-7.10"
@@ -2138,14 +2136,6 @@
           {
             "value": "8",
             "mistakeId": "WHL-7.10/m4",
-            "failingStep": "WHL-7.10/s3",
-            "reveals": [
-              "WHL-7.10"
-            ]
-          },
-          {
-            "value": "6",
-            "mistakeId": "WHL-7.10/m1",
             "failingStep": "WHL-7.10/s3",
             "reveals": [
               "WHL-7.10"
@@ -3088,14 +3078,6 @@
           {
             "value": "8",
             "mistakeId": "WHL-7.10/m4",
-            "failingStep": "WHL-7.10/s3",
-            "reveals": [
-              "WHL-7.10"
-            ]
-          },
-          {
-            "value": "3",
-            "mistakeId": "WHL-7.10/m1",
             "failingStep": "WHL-7.10/s3",
             "reveals": [
               "WHL-7.10"
@@ -6898,14 +6880,6 @@
             "reveals": [
               "WHL-7.10"
             ]
-          },
-          {
-            "value": "3",
-            "mistakeId": "WHL-7.10/m1",
-            "failingStep": "WHL-7.10/s3",
-            "reveals": [
-              "WHL-7.10"
-            ]
           }
         ]
       },
@@ -7500,14 +7474,6 @@
           {
             "value": "8",
             "mistakeId": "WHL-7.10/m4",
-            "failingStep": "WHL-7.10/s3",
-            "reveals": [
-              "WHL-7.10"
-            ]
-          },
-          {
-            "value": "6",
-            "mistakeId": "WHL-7.10/m1",
             "failingStep": "WHL-7.10/s3",
             "reveals": [
               "WHL-7.10"
@@ -8160,14 +8126,6 @@
             "reveals": [
               "WHL-7.10"
             ]
-          },
-          {
-            "value": "3",
-            "mistakeId": "WHL-7.10/m1",
-            "failingStep": "WHL-7.10/s3",
-            "reveals": [
-              "WHL-7.10"
-            ]
           }
         ]
       },
@@ -8367,14 +8325,6 @@
           {
             "value": "8",
             "mistakeId": "WHL-7.10/m4",
-            "failingStep": "WHL-7.10/s3",
-            "reveals": [
-              "WHL-7.10"
-            ]
-          },
-          {
-            "value": "6",
-            "mistakeId": "WHL-7.10/m1",
             "failingStep": "WHL-7.10/s3",
             "reveals": [
               "WHL-7.10"

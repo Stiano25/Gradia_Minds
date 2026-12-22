@@ -26,6 +26,7 @@
    ]
   },
   {
+   "steps": ["s1"],
    "instruction": "Decide the operation.",
    "check": {
     "question": "2,350 a day for 30 days. Which operation finds the total?",
@@ -37,6 +38,7 @@
    }
   },
   {
+   "steps": ["s2"],
    "instruction": "Multiply. Press the buttons.",
    "reveal": [
     { "button": "Set it up", "rows": [ [ { "t": "2,350 × 30" } ] ] },
@@ -44,9 +46,10 @@
    ]
   },
   {
+   "steps": ["s4"],
    "instruction": "Check by rounding.",
    "check": {
-    "question": "About how big should the answer be?",
+    "question": "2,350 × 30: about how big should the answer be?",
     "choices": [
      { "t": "About 60,000", "ok": true, "why": "2,350 is near 2,000, and 2,000 × 30 = 60,000. 70,500 is close." },
      { "t": "About 6,000", "why": "That is far too small. Even one day is 2,350." },
@@ -73,6 +76,7 @@
    }
   },
   {
+   "steps": ["s2", "s3"],
    "instruction": "Two steps. Press the buttons.",
    "big": [
     [ { "t": "Imagine a school has 1,250 learners and each needs 8 books. The store has 3,400 books. The rest come in cartons of 100. How many cartons?" } ]
@@ -86,7 +90,7 @@
   {
    "instruction": "Order the steps.",
    "check": {
-    "question": "Why multiply before you subtract here?",
+    "question": "A school needs 8 books for each of 1,250 learners. It has 3,400. Why multiply before you subtract?",
     "choices": [
      { "t": "You need the total before taking away", "ok": true, "why": "First find all the books needed, then take off the ones already in the store." },
      { "t": "Multiply is always first", "why": "Not always. It is first here because the total must be found before subtracting." },
@@ -107,6 +111,7 @@
    }
   },
   {
+   "steps": ["s2"],
    "instruction": "Sometimes you subtract. Press the buttons.",
    "big": [
     [ { "t": "Imagine a matatu earns KSh 14,500 a day for 26 days, then spends KSh 120,000. How much is left?" } ]
@@ -117,6 +122,7 @@
    ]
   },
   {
+   "steps": ["s1"],
    "instruction": "Ready to try alone?",
    "check": {
     "question": "The next question collects 4,500 kg a day for 18 days, then packs into 90 kg bags. What is the first step?",

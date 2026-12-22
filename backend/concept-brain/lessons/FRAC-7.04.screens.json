@@ -6,6 +6,7 @@
       "tap": {"role":"bottom","done":"8 names the size of the pieces. It stays.","notes":["pieces: eighths"],"say":"The bottom names the piece size, so it stays.","wrong":"That is the top. Tap the 8."}
     },
     {
+      "steps": ["s1"],
       "instruction": "4 × 3/8 means how many lots?",
       "check": {"choices": [
         {"t":"4 lots of 3/8","ok":true,"why":"Yes. The whole number counts the lots."},
@@ -14,6 +15,7 @@
       ]}
     },
     {
+      "stepsInExample": ["s2"],
       "instruction": "Work 3 × 1/4. [[Press]] the buttons.",
       "big": [[{"t":"3 × 1/4"}]],
       "reveal": [
@@ -51,6 +53,7 @@
       ]}
     },
     {
+      "stepsInExample": ["s3", "s4"],
       "instruction": "6 jugs of 3/4 L. [[Press]] the buttons.",
       "big": [[{"t":"6 × 3/4"}]],
       "reveal": [

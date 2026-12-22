@@ -87,6 +87,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "What is the LCM of 3 and 5?",
       "check": {
         "choices": [
@@ -107,6 +110,9 @@
       }
     },
     {
+      "stepsInExample": [
+        "s3"
+      ],
       "instruction": "Compare 2/3 and 3/5. [[Press]] the buttons.",
       "big": [
         [
@@ -168,8 +174,8 @@
             "why": "Compare the tops only after the bottoms match."
           },
           {
-            "t": "8 is more than 3",
-            "why": "A bigger bottom means smaller pieces."
+            "t": "5 is less than 8",
+            "why": "2/3 also has a top smaller than its bottom."
           }
         ]
       },
@@ -320,6 +326,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Write 2/3 and 3/5 with bottom 15.",
       "check": {
         "choices": [
@@ -342,7 +351,7 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "Ama says 3/5 is bigger: 3 > 2 and 5 > 3. What went wrong?",
+        "question": "Ama says 3/5 is bigger than 2/3 because 3 > 2 and 5 > 3. What went wrong?",
         "choices": [
           {
             "t": "compared tops and bottoms as written",
@@ -367,7 +376,7 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "Ben rewrote correctly but answered 9/15. What went wrong?",
+        "question": "Which is bigger, 2/3 or 3/5? Ben wrote 10/15 and 9/15, then answered 9/15. What went wrong?",
         "choices": [
           {
             "t": "picked the smaller top",
@@ -390,7 +399,10 @@
       }
     },
     {
-      "instruction": "Careful. Must you answer with 10/15?",
+      "steps": [
+        "s4"
+      ],
+      "instruction": "2/3 or 3/5: 10/15 beats 9/15. Must you answer 10/15?",
       "check": {
         "choices": [
           {
@@ -549,31 +561,31 @@
   "mistakes": [
     {
       "id": "FRAC-7.01/m1",
-      "did": "compared the tops and the bottoms (3 is more than 2, 5 is more than 3) without a common bottom",
+      "did": "used the tops and bottoms as written, without making the pieces the same size",
       "stepId": "FRAC-7.01/s1",
       "prereqNodeId": "ROOT-equivalent-fractions",
-      "feedback": "Fifths and thirds are different-sized pieces. Cut both into the same size first. What do 3 and 5 both go into?"
+      "feedback": "Do not use the tops and bottoms as they are written. Make the pieces the same size first, with the same bottom."
     },
     {
       "id": "FRAC-7.01/m2",
-      "did": "rewrote both correctly but picked the smaller top",
+      "did": "picked the wrong fraction, or put the fractions in the wrong order",
       "stepId": "FRAC-7.01/s3",
       "prereqNodeId": null,
-      "feedback": "10/15 and 9/15: which has more pieces of the same size?"
+      "feedback": "Check what the question asks for. With the same bottom, a bigger top means a bigger fraction."
     },
     {
       "id": "FRAC-7.01/m3",
-      "did": "worked out how much bigger instead of which is bigger",
+      "did": "mixed up which is bigger with how much bigger",
       "stepId": "FRAC-7.01/s4",
       "prereqNodeId": null,
-      "feedback": "1/15 is the gap between them. The question asks for the bigger fraction itself."
+      "feedback": "Read the question again. Which is bigger asks for an amount in the question. How much more asks for the difference."
     },
     {
       "id": "FRAC-7.01/m4",
-      "did": "cross-multiplied (2 × 5) and typed the product",
+      "did": "typed a whole number from the working instead of a fraction",
       "stepId": "FRAC-7.01/s4",
       "prereqNodeId": null,
-      "feedback": "10 is a whole number. Which fraction does the 10 belong to? Type that fraction."
+      "feedback": "That whole number is only a step in the working. Finish it and write a fraction."
     }
   ],
   "nudges": [],
@@ -739,7 +751,7 @@
         "whys": {
           "FRAC-7.01/s1": "The common denominator of 4 and 12 is 12.",
           "FRAC-7.01/s3": "1/4 is the same as 3/12. 5 twelfths is more than 3 twelfths.",
-          "FRAC-7.01/s4": "5/12 is the same as 5/12. Give it the way the question wrote it: 5/12."
+          "FRAC-7.01/s4": "You kept the answer as the original fraction, 5/12; it was already on 12ths."
         },
         "templateId": "FRAC-7.01/t-easy-multiple",
         "numbers": [
@@ -837,7 +849,7 @@
         "whys": {
           "FRAC-7.01/s1": "The common denominator of 2 and 6 is 6.",
           "FRAC-7.01/s3": "1/2 is the same as 3/6. 5 sixths is more than 3 sixths.",
-          "FRAC-7.01/s4": "5/6 is the same as 5/6. Give it the way the question wrote it: 5/6."
+          "FRAC-7.01/s4": "You kept the answer as the original fraction, 5/6; it was already on 6ths."
         },
         "templateId": "FRAC-7.01/t-easy-multiple",
         "numbers": [
@@ -885,7 +897,7 @@
         "whys": {
           "FRAC-7.01/s1": "The common denominator of 3 and 6 is 6.",
           "FRAC-7.01/s3": "2/3 is the same as 4/6. 5 sixths is more than 4 sixths.",
-          "FRAC-7.01/s4": "5/6 is the same as 5/6. Give it the way the question wrote it: 5/6."
+          "FRAC-7.01/s4": "You kept the answer as the original fraction, 5/6; it was already on 6ths."
         },
         "templateId": "FRAC-7.01/t-easy-loaf-word",
         "numbers": [
@@ -933,7 +945,7 @@
         "whys": {
           "FRAC-7.01/s1": "The common denominator of 6 and 3 is 6.",
           "FRAC-7.01/s3": "1/3 is the same as 2/6. 1 sixth is less than 2 sixths.",
-          "FRAC-7.01/s4": "1/6 is the same as 1/6. Give it the way the question wrote it: 1/6."
+          "FRAC-7.01/s4": "You kept the answer as the original fraction, 1/6; it was already on 6ths."
         },
         "templateId": "FRAC-7.01/t-easy-unit",
         "numbers": [
@@ -1017,7 +1029,7 @@
         "whys": {
           "FRAC-7.01/s1": "The common denominator of 4 and 2 is 4.",
           "FRAC-7.01/s3": "1/2 is the same as 2/4. 1 quarter is less than 2 quarters.",
-          "FRAC-7.01/s4": "1/4 is the same as 1/4. Give it the way the question wrote it: 1/4."
+          "FRAC-7.01/s4": "You kept the answer as the original fraction, 1/4; it was already on 4ths."
         },
         "templateId": "FRAC-7.01/t-easy-unit",
         "numbers": [
@@ -1251,7 +1263,7 @@
         "whys": {
           "FRAC-7.01/s1": "The common denominator of 9 and 3 is 9.",
           "FRAC-7.01/s3": "1/3 is the same as 3/9. 8 ninths is more than 3 ninths.",
-          "FRAC-7.01/s4": "8/9 is the same as 8/9. Give it the way the question wrote it: 8/9."
+          "FRAC-7.01/s4": "You kept the answer as the original fraction, 8/9; it was already on 9ths."
         },
         "templateId": "FRAC-7.01/t-easy-loaf-word",
         "numbers": [
@@ -1441,7 +1453,7 @@
         "whys": {
           "FRAC-7.01/s1": "The common denominator of 8 and 4 is 8.",
           "FRAC-7.01/s3": "1/4 is the same as 2/8. 1 eighth is less than 2 eighths.",
-          "FRAC-7.01/s4": "1/8 is the same as 1/8. Give it the way the question wrote it: 1/8."
+          "FRAC-7.01/s4": "You kept the answer as the original fraction, 1/8; it was already on 8ths."
         },
         "templateId": "FRAC-7.01/t-easy-unit",
         "numbers": [
@@ -1677,7 +1689,7 @@
         "whys": {
           "FRAC-7.01/s1": "The common denominator of 5 and 10 is 10.",
           "FRAC-7.01/s3": "3/5 is the same as 6/10. 7 tenths is more than 6 tenths.",
-          "FRAC-7.01/s4": "7/10 is the same as 7/10. Give it the way the question wrote it: 7/10."
+          "FRAC-7.01/s4": "You kept the answer as the original fraction, 7/10; it was already on 10ths."
         },
         "templateId": "FRAC-7.01/t-easy-loaf-word",
         "numbers": [
@@ -1827,7 +1839,7 @@
         "whys": {
           "FRAC-7.01/s1": "The common denominator of 8 and 2 is 8.",
           "FRAC-7.01/s3": "1/2 is the same as 4/8. 1 eighth is less than 4 eighths.",
-          "FRAC-7.01/s4": "1/8 is the same as 1/8. Give it the way the question wrote it: 1/8."
+          "FRAC-7.01/s4": "You kept the answer as the original fraction, 1/8; it was already on 8ths."
         },
         "templateId": "FRAC-7.01/t-easy-unit",
         "numbers": [
@@ -1875,7 +1887,7 @@
         "whys": {
           "FRAC-7.01/s1": "The common denominator of 9 and 3 is 9.",
           "FRAC-7.01/s3": "1/3 is the same as 3/9. 8 ninths is more than 3 ninths.",
-          "FRAC-7.01/s4": "8/9 is the same as 8/9. Give it the way the question wrote it: 8/9."
+          "FRAC-7.01/s4": "You kept the answer as the original fraction, 8/9; it was already on 9ths."
         },
         "templateId": "FRAC-7.01/t-easy-multiple",
         "numbers": [
@@ -2369,7 +2381,7 @@
         "whys": {
           "FRAC-7.01/s1": "The common denominator of 3 and 9 is 9.",
           "FRAC-7.01/s3": "1/3 is the same as 3/9. 7 ninths is more than 3 ninths.",
-          "FRAC-7.01/s4": "7/9 is the same as 7/9. Give it the way the question wrote it: 7/9."
+          "FRAC-7.01/s4": "You kept the answer as the original fraction, 7/9; it was already on 9ths."
         },
         "templateId": "FRAC-7.01/t-easy-multiple",
         "numbers": [
@@ -2469,7 +2481,7 @@
         "whys": {
           "FRAC-7.01/s1": "The common denominator of 5 and 10 is 10.",
           "FRAC-7.01/s3": "1/5 is the same as 2/10. 9 tenths is more than 2 tenths.",
-          "FRAC-7.01/s4": "9/10 is the same as 9/10. Give it the way the question wrote it: 9/10."
+          "FRAC-7.01/s4": "You kept the answer as the original fraction, 9/10; it was already on 10ths."
         },
         "templateId": "FRAC-7.01/t-easy-multiple",
         "numbers": [
@@ -2617,7 +2629,7 @@
         "whys": {
           "FRAC-7.01/s1": "The common denominator of 5 and 10 is 10.",
           "FRAC-7.01/s3": "2/5 is the same as 4/10. 7 tenths is more than 4 tenths.",
-          "FRAC-7.01/s4": "7/10 is the same as 7/10. Give it the way the question wrote it: 7/10."
+          "FRAC-7.01/s4": "You kept the answer as the original fraction, 7/10; it was already on 10ths."
         },
         "templateId": "FRAC-7.01/t-easy-loaf-word",
         "numbers": [
@@ -2667,7 +2679,7 @@
         "whys": {
           "FRAC-7.01/s1": "The common denominator of 4 and 2 is 4.",
           "FRAC-7.01/s3": "1/2 is the same as 2/4. 3 quarters is more than 2 quarters.",
-          "FRAC-7.01/s4": "3/4 is the same as 3/4. Give it the way the question wrote it: 3/4."
+          "FRAC-7.01/s4": "You kept the answer as the original fraction, 3/4; it was already on 4ths."
         },
         "templateId": "FRAC-7.01/t-easy-loaf-word",
         "numbers": [
@@ -2767,7 +2779,7 @@
         "whys": {
           "FRAC-7.01/s1": "The common denominator of 10 and 5 is 10.",
           "FRAC-7.01/s3": "3/5 is the same as 6/10. 9 tenths is more than 6 tenths.",
-          "FRAC-7.01/s4": "9/10 is the same as 9/10. Give it the way the question wrote it: 9/10."
+          "FRAC-7.01/s4": "You kept the answer as the original fraction, 9/10; it was already on 10ths."
         },
         "templateId": "FRAC-7.01/t-easy-multiple",
         "numbers": [
@@ -2957,7 +2969,7 @@
         "whys": {
           "FRAC-7.01/s1": "The common denominator of 15 and 5 is 15.",
           "FRAC-7.01/s3": "1/5 is the same as 3/15. 14 fifteenths is more than 3 fifteenths.",
-          "FRAC-7.01/s4": "14/15 is the same as 14/15. Give it the way the question wrote it: 14/15."
+          "FRAC-7.01/s4": "You kept the answer as the original fraction, 14/15; it was already on 15ths."
         },
         "templateId": "FRAC-7.01/t-easy-multiple",
         "numbers": [
@@ -3007,7 +3019,7 @@
         "whys": {
           "FRAC-7.01/s1": "The common denominator of 4 and 8 is 8.",
           "FRAC-7.01/s3": "1/4 is the same as 2/8. 3 eighths is more than 2 eighths.",
-          "FRAC-7.01/s4": "3/8 is the same as 3/8. Give it the way the question wrote it: 3/8."
+          "FRAC-7.01/s4": "You kept the answer as the original fraction, 3/8; it was already on 8ths."
         },
         "templateId": "FRAC-7.01/t-easy-multiple",
         "numbers": [
@@ -3055,7 +3067,7 @@
         "whys": {
           "FRAC-7.01/s1": "The common denominator of 4 and 12 is 12.",
           "FRAC-7.01/s3": "3/4 is the same as 9/12. 11 twelfths is more than 9 twelfths.",
-          "FRAC-7.01/s4": "11/12 is the same as 11/12. Give it the way the question wrote it: 11/12."
+          "FRAC-7.01/s4": "You kept the answer as the original fraction, 11/12; it was already on 12ths."
         },
         "templateId": "FRAC-7.01/t-easy-loaf-word",
         "numbers": [
@@ -3105,7 +3117,7 @@
         "whys": {
           "FRAC-7.01/s1": "The common denominator of 8 and 4 is 8.",
           "FRAC-7.01/s3": "1/4 is the same as 2/8. 7 eighths is more than 2 eighths.",
-          "FRAC-7.01/s4": "7/8 is the same as 7/8. Give it the way the question wrote it: 7/8."
+          "FRAC-7.01/s4": "You kept the answer as the original fraction, 7/8; it was already on 8ths."
         },
         "templateId": "FRAC-7.01/t-easy-multiple",
         "numbers": [
@@ -3195,7 +3207,7 @@
         "whys": {
           "FRAC-7.01/s1": "The common denominator of 6 and 3 is 6.",
           "FRAC-7.01/s3": "1/3 is the same as 2/6. 5 sixths is more than 2 sixths.",
-          "FRAC-7.01/s4": "5/6 is the same as 5/6. Give it the way the question wrote it: 5/6."
+          "FRAC-7.01/s4": "You kept the answer as the original fraction, 5/6; it was already on 6ths."
         },
         "templateId": "FRAC-7.01/t-easy-multiple",
         "numbers": [
@@ -3243,7 +3255,7 @@
         "whys": {
           "FRAC-7.01/s1": "The common denominator of 6 and 2 is 6.",
           "FRAC-7.01/s3": "1/2 is the same as 3/6. 5 sixths is more than 3 sixths.",
-          "FRAC-7.01/s4": "5/6 is the same as 5/6. Give it the way the question wrote it: 5/6."
+          "FRAC-7.01/s4": "You kept the answer as the original fraction, 5/6; it was already on 6ths."
         },
         "templateId": "FRAC-7.01/t-easy-loaf-word",
         "numbers": [
@@ -3293,7 +3305,7 @@
         "whys": {
           "FRAC-7.01/s1": "The common denominator of 10 and 5 is 10.",
           "FRAC-7.01/s3": "4/5 is the same as 8/10. 9 tenths is more than 8 tenths.",
-          "FRAC-7.01/s4": "9/10 is the same as 9/10. Give it the way the question wrote it: 9/10."
+          "FRAC-7.01/s4": "You kept the answer as the original fraction, 9/10; it was already on 10ths."
         },
         "templateId": "FRAC-7.01/t-easy-multiple",
         "numbers": [
@@ -3533,26 +3545,24 @@
       },
       {
         "id": "FRAC-7.01/f2-01",
-        "prompt": "Which is bigger, 9/10 or 3/4? Type the bigger fraction.",
+        "prompt": "Which is bigger, 3/4 or 5/6? Type the bigger fraction.",
         "context": null,
-        "answer": "9/10",
+        "answer": "5/6",
         "accepted": [
-          "9/10",
-          "0.9",
-          "0.90"
+          "5/6"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.01/s1": "The common denominator of 10 and 4 is 20.",
-          "FRAC-7.01/s3": "9/10 is the same as 18/20. 3/4 is the same as 15/20. 18 twentieths is more than 15 twentieths.",
-          "FRAC-7.01/s4": "18/20 is the same as 9/10. Give it the way the question wrote it: 9/10."
+          "FRAC-7.01/s1": "The common denominator of 4 and 6 is 12.",
+          "FRAC-7.01/s3": "3/4 is the same as 9/12. 5/6 is the same as 10/12. 10 twelfths is more than 9 twelfths.",
+          "FRAC-7.01/s4": "10/12 is the same as 5/6. Give it the way the question wrote it: 5/6."
         },
         "templateId": "FRAC-7.01/t-std-bigger",
         "numbers": [
-          "9",
-          "10",
           "3",
-          "4"
+          "4",
+          "5",
+          "6"
         ],
         "distractors": [
           {
@@ -3564,7 +3574,7 @@
             ]
           },
           {
-            "value": "3/20",
+            "value": "1/12",
             "mistakeId": "FRAC-7.01/m3",
             "failingStep": "FRAC-7.01/s4",
             "reveals": [
@@ -3572,7 +3582,7 @@
             ]
           },
           {
-            "value": "36",
+            "value": "20",
             "mistakeId": "FRAC-7.01/m4",
             "failingStep": "FRAC-7.01/s4",
             "reveals": [
@@ -3907,30 +3917,110 @@
       },
       {
         "id": "FRAC-7.01/f8-01",
-        "prompt": "Which is bigger, 9/10 or 7/8? Type the bigger fraction.",
+        "prompt": "Arrange these fractions in ascending order, smallest first: 7/10, 1/8, 1/10. Type them with a comma between each.",
         "context": null,
-        "answer": "9/10",
+        "answer": "1/10 and 1/8 and 7/10",
         "accepted": [
-          "9/10",
-          "0.9",
-          "0.90"
+          "1/10 and 1/8 and 7/10",
+          "1/10 and 1/8 and 0.7",
+          "1/10 and 1/8 and 0.70",
+          "1/10 and 0.125 and 7/10",
+          "1/10 and 0.125 and 0.7",
+          "1/10 and 0.125 and 0.70",
+          "1/10 and 0.1250 and 7/10",
+          "1/10 and 0.1250 and 0.7",
+          "1/10 and 0.1250 and 0.70",
+          "0.1 and 1/8 and 7/10",
+          "0.1 and 1/8 and 0.7",
+          "0.1 and 1/8 and 0.70",
+          "0.1 and 0.125 and 7/10",
+          "0.1 and 0.125 and 0.7",
+          "0.1 and 0.125 and 0.70",
+          "0.1 and 0.1250 and 7/10",
+          "0.1 and 0.1250 and 0.7",
+          "0.1 and 0.1250 and 0.70",
+          "0.10 and 1/8 and 7/10",
+          "0.10 and 1/8 and 0.7",
+          "0.10 and 1/8 and 0.70",
+          "0.10 and 0.125 and 7/10",
+          "0.10 and 0.125 and 0.7",
+          "0.10 and 0.125 and 0.70",
+          "0.10 and 0.1250 and 7/10",
+          "0.10 and 0.1250 and 0.7",
+          "0.10 and 0.1250 and 0.70",
+          "1/10, 1/8, 7/10",
+          "1/10, 1/8, 0.7",
+          "1/10, 1/8, 0.70",
+          "1/10, 0.125, 7/10",
+          "1/10, 0.125, 0.7",
+          "1/10, 0.125, 0.70",
+          "1/10, 0.1250, 7/10",
+          "1/10, 0.1250, 0.7",
+          "1/10, 0.1250, 0.70",
+          "0.1, 1/8, 7/10",
+          "0.1, 1/8, 0.7",
+          "0.1, 1/8, 0.70",
+          "0.1, 0.125, 7/10",
+          "0.1, 0.125, 0.7",
+          "0.1, 0.125, 0.70",
+          "0.1, 0.1250, 7/10",
+          "0.1, 0.1250, 0.7",
+          "0.1, 0.1250, 0.70",
+          "0.10, 1/8, 7/10",
+          "0.10, 1/8, 0.7",
+          "0.10, 1/8, 0.70",
+          "0.10, 0.125, 7/10",
+          "0.10, 0.125, 0.7",
+          "0.10, 0.125, 0.70",
+          "0.10, 0.1250, 7/10",
+          "0.10, 0.1250, 0.7",
+          "0.10, 0.1250, 0.70",
+          "1/10 1/8 7/10",
+          "1/10 1/8 0.7",
+          "1/10 1/8 0.70",
+          "1/10 0.125 7/10",
+          "1/10 0.125 0.7",
+          "1/10 0.125 0.70",
+          "1/10 0.1250 7/10",
+          "1/10 0.1250 0.7",
+          "1/10 0.1250 0.70",
+          "0.1 1/8 7/10",
+          "0.1 1/8 0.7",
+          "0.1 1/8 0.70",
+          "0.1 0.125 7/10",
+          "0.1 0.125 0.7",
+          "0.1 0.125 0.70",
+          "0.1 0.1250 7/10",
+          "0.1 0.1250 0.7",
+          "0.1 0.1250 0.70",
+          "0.10 1/8 7/10",
+          "0.10 1/8 0.7",
+          "0.10 1/8 0.70",
+          "0.10 0.125 7/10",
+          "0.10 0.125 0.7",
+          "0.10 0.125 0.70",
+          "0.10 0.1250 7/10",
+          "0.10 0.1250 0.7",
+          "0.10 0.1250 0.70"
         ],
         "form": null,
         "whys": {
           "FRAC-7.01/s1": "The common denominator of 10 and 8 is 40.",
-          "FRAC-7.01/s3": "9/10 is the same as 36/40. 7/8 is the same as 35/40. 36 fortieths is more than 35 fortieths.",
-          "FRAC-7.01/s4": "36/40 is the same as 9/10. Give it the way the question wrote it: 9/10."
+          "FRAC-7.01/s3": "In 40ths: 1/10 = 4/40, 1/8 = 5/40 and 7/10 = 28/40. That puts them in order.",
+          "FRAC-7.01/s4": "Answer with the fractions from the question: 1/10, 1/8 and 7/10."
         },
-        "templateId": "FRAC-7.01/t-std-bigger",
+        "templateId": "FRAC-7.01/t-std-ascending",
         "numbers": [
-          "9",
-          "10",
           "7",
-          "8"
+          "10",
+          "1",
+          "8",
+          "1",
+          "10"
         ],
         "distractors": [
           {
-            "value": "7/8",
+            "value": "7/10 and 1/8 and 1/10",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -3938,17 +4028,9 @@
             ]
           },
           {
-            "value": "1/40",
-            "mistakeId": "FRAC-7.01/m3",
-            "failingStep": "FRAC-7.01/s4",
-            "reveals": [
-              "FRAC-7.01"
-            ]
-          },
-          {
-            "value": "72",
-            "mistakeId": "FRAC-7.01/m4",
-            "failingStep": "FRAC-7.01/s4",
+            "value": "1/8 and 1/10 and 7/10",
+            "mistakeId": "FRAC-7.01/m2",
+            "failingStep": "FRAC-7.01/s3",
             "reveals": [
               "FRAC-7.01"
             ]
@@ -4007,30 +4089,33 @@
       },
       {
         "id": "FRAC-7.01/f10-01",
-        "prompt": "Which is bigger, 7/8 or 3/4? Type the bigger fraction.",
+        "prompt": "Which is greater, 2 1/5 or 2 1/2? Type the greater fraction.",
         "context": null,
-        "answer": "7/8",
+        "answer": "2 1/2",
         "accepted": [
-          "7/8",
-          "0.875",
-          "0.8750"
+          "5/2",
+          "2 1/2",
+          "2.5",
+          "2.50"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.01/s1": "The common denominator of 8 and 4 is 8.",
-          "FRAC-7.01/s3": "3/4 is the same as 6/8. 7 eighths is more than 6 eighths.",
-          "FRAC-7.01/s4": "7/8 is the same as 7/8. Give it the way the question wrote it: 7/8."
+          "FRAC-7.01/s1": "The common denominator of 5 and 2 is 10.",
+          "FRAC-7.01/s3": "2 1/5 is the same as 22/10. 2 1/2 is the same as 25/10. 25 tenths is more than 22 tenths.",
+          "FRAC-7.01/s4": "25/10 is the same as 2 1/2. Give it the way the question wrote it: 2 1/2."
         },
-        "templateId": "FRAC-7.01/t-std-bigger",
+        "templateId": "FRAC-7.01/t-std-mixed",
         "numbers": [
-          "7",
-          "8",
-          "3",
-          "4"
+          "2",
+          "1",
+          "5",
+          "2",
+          "1",
+          "2"
         ],
         "distractors": [
           {
-            "value": "3/4",
+            "value": "2 1/5",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -4038,7 +4123,7 @@
             ]
           },
           {
-            "value": "1/8",
+            "value": "3/10",
             "mistakeId": "FRAC-7.01/m3",
             "failingStep": "FRAC-7.01/s4",
             "reveals": [
@@ -4046,7 +4131,7 @@
             ]
           },
           {
-            "value": "28",
+            "value": "25",
             "mistakeId": "FRAC-7.01/m4",
             "failingStep": "FRAC-7.01/s4",
             "reveals": [
@@ -4199,110 +4284,28 @@
       },
       {
         "id": "FRAC-7.01/f14-01",
-        "prompt": "Arrange these fractions in ascending order, smallest first: 3/5, 1/5, 1/2. Type them with a comma between each.",
+        "prompt": "Which is bigger, 1/7 or 2/3? Type the bigger fraction.",
         "context": null,
-        "answer": "1/5 and 1/2 and 3/5",
+        "answer": "2/3",
         "accepted": [
-          "1/5 and 1/2 and 3/5",
-          "1/5 and 1/2 and 0.6",
-          "1/5 and 1/2 and 0.60",
-          "1/5 and 0.5 and 3/5",
-          "1/5 and 0.5 and 0.6",
-          "1/5 and 0.5 and 0.60",
-          "1/5 and 0.50 and 3/5",
-          "1/5 and 0.50 and 0.6",
-          "1/5 and 0.50 and 0.60",
-          "0.2 and 1/2 and 3/5",
-          "0.2 and 1/2 and 0.6",
-          "0.2 and 1/2 and 0.60",
-          "0.2 and 0.5 and 3/5",
-          "0.2 and 0.5 and 0.6",
-          "0.2 and 0.5 and 0.60",
-          "0.2 and 0.50 and 3/5",
-          "0.2 and 0.50 and 0.6",
-          "0.2 and 0.50 and 0.60",
-          "0.20 and 1/2 and 3/5",
-          "0.20 and 1/2 and 0.6",
-          "0.20 and 1/2 and 0.60",
-          "0.20 and 0.5 and 3/5",
-          "0.20 and 0.5 and 0.6",
-          "0.20 and 0.5 and 0.60",
-          "0.20 and 0.50 and 3/5",
-          "0.20 and 0.50 and 0.6",
-          "0.20 and 0.50 and 0.60",
-          "1/5, 1/2, 3/5",
-          "1/5, 1/2, 0.6",
-          "1/5, 1/2, 0.60",
-          "1/5, 0.5, 3/5",
-          "1/5, 0.5, 0.6",
-          "1/5, 0.5, 0.60",
-          "1/5, 0.50, 3/5",
-          "1/5, 0.50, 0.6",
-          "1/5, 0.50, 0.60",
-          "0.2, 1/2, 3/5",
-          "0.2, 1/2, 0.6",
-          "0.2, 1/2, 0.60",
-          "0.2, 0.5, 3/5",
-          "0.2, 0.5, 0.6",
-          "0.2, 0.5, 0.60",
-          "0.2, 0.50, 3/5",
-          "0.2, 0.50, 0.6",
-          "0.2, 0.50, 0.60",
-          "0.20, 1/2, 3/5",
-          "0.20, 1/2, 0.6",
-          "0.20, 1/2, 0.60",
-          "0.20, 0.5, 3/5",
-          "0.20, 0.5, 0.6",
-          "0.20, 0.5, 0.60",
-          "0.20, 0.50, 3/5",
-          "0.20, 0.50, 0.6",
-          "0.20, 0.50, 0.60",
-          "1/5 1/2 3/5",
-          "1/5 1/2 0.6",
-          "1/5 1/2 0.60",
-          "1/5 0.5 3/5",
-          "1/5 0.5 0.6",
-          "1/5 0.5 0.60",
-          "1/5 0.50 3/5",
-          "1/5 0.50 0.6",
-          "1/5 0.50 0.60",
-          "0.2 1/2 3/5",
-          "0.2 1/2 0.6",
-          "0.2 1/2 0.60",
-          "0.2 0.5 3/5",
-          "0.2 0.5 0.6",
-          "0.2 0.5 0.60",
-          "0.2 0.50 3/5",
-          "0.2 0.50 0.6",
-          "0.2 0.50 0.60",
-          "0.20 1/2 3/5",
-          "0.20 1/2 0.6",
-          "0.20 1/2 0.60",
-          "0.20 0.5 3/5",
-          "0.20 0.5 0.6",
-          "0.20 0.5 0.60",
-          "0.20 0.50 3/5",
-          "0.20 0.50 0.6",
-          "0.20 0.50 0.60"
+          "2/3"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.01/s1": "The common denominator of 5 and 2 is 10.",
-          "FRAC-7.01/s3": "In 10ths: 1/5 = 2/10, 1/2 = 5/10 and 3/5 = 6/10. That puts them in order.",
-          "FRAC-7.01/s4": "Answer with the fractions from the question: 1/5, 1/2 and 3/5."
+          "FRAC-7.01/s1": "The common denominator of 7 and 3 is 21.",
+          "FRAC-7.01/s3": "1/7 is the same as 3/21. 2/3 is the same as 14/21. 14 twenty-firsts is more than 3 twenty-firsts.",
+          "FRAC-7.01/s4": "14/21 is the same as 2/3. Give it the way the question wrote it: 2/3."
         },
-        "templateId": "FRAC-7.01/t-std-ascending",
+        "templateId": "FRAC-7.01/t-std-bigger",
         "numbers": [
-          "3",
-          "5",
           "1",
-          "5",
-          "1",
-          "2"
+          "7",
+          "2",
+          "3"
         ],
         "distractors": [
           {
-            "value": "3/5 and 1/2 and 1/5",
+            "value": "1/7",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -4310,9 +4313,17 @@
             ]
           },
           {
-            "value": "1/2 and 1/5 and 3/5",
-            "mistakeId": "FRAC-7.01/m2",
-            "failingStep": "FRAC-7.01/s3",
+            "value": "11/21",
+            "mistakeId": "FRAC-7.01/m3",
+            "failingStep": "FRAC-7.01/s4",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          },
+          {
+            "value": "14",
+            "mistakeId": "FRAC-7.01/m4",
+            "failingStep": "FRAC-7.01/s4",
             "reveals": [
               "FRAC-7.01"
             ]
@@ -4780,87 +4791,39 @@
         ]
       },
       {
-        "id": "FRAC-7.01/f21-01",
-        "prompt": "Which is greater, 2 3/4 or 2 3/5? Type the greater fraction.",
-        "context": null,
-        "answer": "2 3/4",
-        "accepted": [
-          "11/4",
-          "2 3/4",
-          "2.75",
-          "2.750"
-        ],
-        "form": null,
-        "whys": {
-          "FRAC-7.01/s1": "The common denominator of 4 and 5 is 20.",
-          "FRAC-7.01/s3": "2 3/4 is the same as 55/20. 2 3/5 is the same as 52/20. 55 twentieths is more than 52 twentieths.",
-          "FRAC-7.01/s4": "55/20 is the same as 2 3/4. Give it the way the question wrote it: 2 3/4."
-        },
-        "templateId": "FRAC-7.01/t-std-mixed",
-        "numbers": [
-          "2",
-          "3",
-          "4",
-          "2",
-          "3",
-          "5"
-        ],
-        "distractors": [
-          {
-            "value": "2 3/5",
-            "mistakeId": "FRAC-7.01/m2",
-            "failingStep": "FRAC-7.01/s3",
-            "reveals": [
-              "FRAC-7.01"
-            ]
-          },
-          {
-            "value": "3/20",
-            "mistakeId": "FRAC-7.01/m3",
-            "failingStep": "FRAC-7.01/s4",
-            "reveals": [
-              "FRAC-7.01"
-            ]
-          },
-          {
-            "value": "55",
-            "mistakeId": "FRAC-7.01/m4",
-            "failingStep": "FRAC-7.01/s4",
-            "reveals": [
-              "FRAC-7.01"
-            ]
-          }
-        ]
-      },
-      {
         "id": "FRAC-7.01/f22-01",
-        "prompt": "Which is greater, 2 1/5 or 3 1/2? Type the greater fraction.",
+        "prompt": "Put these fractions in order, largest first: 2/3, 1/3, 5/8. Type them with a comma between each.",
         "context": null,
-        "answer": "3 1/2",
+        "answer": "2/3 and 5/8 and 1/3",
         "accepted": [
-          "7/2",
-          "3 1/2",
-          "3.5",
-          "3.50"
+          "2/3 and 5/8 and 1/3",
+          "2/3 and 0.625 and 1/3",
+          "2/3 and 0.6250 and 1/3",
+          "2/3, 5/8, 1/3",
+          "2/3, 0.625, 1/3",
+          "2/3, 0.6250, 1/3",
+          "2/3 5/8 1/3",
+          "2/3 0.625 1/3",
+          "2/3 0.6250 1/3"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.01/s1": "The common denominator of 5 and 2 is 10.",
-          "FRAC-7.01/s3": "2 1/5 is the same as 22/10. 3 1/2 is the same as 35/10. 35 tenths is more than 22 tenths.",
-          "FRAC-7.01/s4": "35/10 is the same as 3 1/2. Give it the way the question wrote it: 3 1/2."
+          "FRAC-7.01/s1": "The common denominator of 3 and 8 is 24.",
+          "FRAC-7.01/s3": "In 24ths: 2/3 = 16/24, 5/8 = 15/24 and 1/3 = 8/24. That puts them in order.",
+          "FRAC-7.01/s4": "Answer with the fractions from the question: 2/3, 5/8 and 1/3."
         },
-        "templateId": "FRAC-7.01/t-std-mixed",
+        "templateId": "FRAC-7.01/t-std-descending",
         "numbers": [
           "2",
-          "1",
-          "5",
           "3",
           "1",
-          "2"
+          "3",
+          "5",
+          "8"
         ],
         "distractors": [
           {
-            "value": "2 1/5",
+            "value": "1/3 and 5/8 and 2/3",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -4868,17 +4831,9 @@
             ]
           },
           {
-            "value": "1 3/10",
-            "mistakeId": "FRAC-7.01/m3",
-            "failingStep": "FRAC-7.01/s4",
-            "reveals": [
-              "FRAC-7.01"
-            ]
-          },
-          {
-            "value": "35",
-            "mistakeId": "FRAC-7.01/m4",
-            "failingStep": "FRAC-7.01/s4",
+            "value": "5/8 and 2/3 and 1/3",
+            "mistakeId": "FRAC-7.01/m2",
+            "failingStep": "FRAC-7.01/s3",
             "reveals": [
               "FRAC-7.01"
             ]
@@ -4937,7 +4892,7 @@
       },
       {
         "id": "FRAC-7.01/f24-01",
-        "prompt": "Which is bigger, 9/10 or 9/10? Type the bigger fraction.",
+        "prompt": "Which is bigger, 9/10 or 5/8? Type the bigger fraction.",
         "context": null,
         "answer": "9/10",
         "accepted": [
@@ -4947,20 +4902,28 @@
         ],
         "form": null,
         "whys": {
-          "FRAC-7.01/s1": "Both bottoms are already 10, so the pieces are the same size.",
-          "FRAC-7.01/s3": "9 tenths is more than 9 tenths.",
-          "FRAC-7.01/s4": "9/10 is the same as 9/10. Give it the way the question wrote it: 9/10."
+          "FRAC-7.01/s1": "The common denominator of 10 and 8 is 40.",
+          "FRAC-7.01/s3": "9/10 is the same as 36/40. 5/8 is the same as 25/40. 36 fortieths is more than 25 fortieths.",
+          "FRAC-7.01/s4": "36/40 is the same as 9/10. Give it the way the question wrote it: 9/10."
         },
         "templateId": "FRAC-7.01/t-std-bigger",
         "numbers": [
           "9",
           "10",
-          "9",
-          "10"
+          "5",
+          "8"
         ],
         "distractors": [
           {
-            "value": "0",
+            "value": "5/8",
+            "mistakeId": "FRAC-7.01/m2",
+            "failingStep": "FRAC-7.01/s3",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          },
+          {
+            "value": "11/40",
             "mistakeId": "FRAC-7.01/m3",
             "failingStep": "FRAC-7.01/s4",
             "reveals": [
@@ -4968,7 +4931,7 @@
             ]
           },
           {
-            "value": "90",
+            "value": "72",
             "mistakeId": "FRAC-7.01/m4",
             "failingStep": "FRAC-7.01/s4",
             "reveals": [
@@ -5029,48 +4992,48 @@
       },
       {
         "id": "FRAC-7.01/f26-01",
-        "prompt": "Put these fractions in order, largest first: 1/4, 1/12, 1/6. Type them with a comma between each.",
-        "context": null,
-        "answer": "1/4 and 1/6 and 1/12",
+        "prompt": "Imagine Njoroge has planted 3/4 of a plot and Barasa has planted 5/8 of another plot, and the two plots are the same size.\nWho has more planted, Njoroge or Barasa? Type the bigger fraction.",
+        "context": "plot-Njoroge-Barasa",
+        "answer": "3/4",
         "accepted": [
-          "1/4 and 1/6 and 1/12",
-          "0.25 and 1/6 and 1/12",
-          "0.250 and 1/6 and 1/12",
-          "1/4, 1/6, 1/12",
-          "0.25, 1/6, 1/12",
-          "0.250, 1/6, 1/12",
-          "1/4 1/6 1/12",
-          "0.25 1/6 1/12",
-          "0.250 1/6 1/12"
+          "3/4",
+          "0.75",
+          "0.750"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.01/s1": "The common denominator of 4, 12 and 6 is 12.",
-          "FRAC-7.01/s3": "In 12ths: 1/4 = 3/12, 1/6 = 2/12 and 1/12. That puts them in order.",
-          "FRAC-7.01/s4": "Answer with the fractions from the question: 1/4, 1/6 and 1/12."
+          "FRAC-7.01/s1": "The common denominator of 4 and 8 is 8.",
+          "FRAC-7.01/s3": "3/4 is the same as 6/8. 6 eighths is more than 5 eighths.",
+          "FRAC-7.01/s4": "6/8 is the same as 3/4. Give it the way the question wrote it: 3/4."
         },
-        "templateId": "FRAC-7.01/t-std-descending",
+        "templateId": "FRAC-7.01/t-std-share-word",
         "numbers": [
-          "1",
+          "3",
           "4",
-          "1",
-          "12",
-          "1",
-          "6"
+          "5",
+          "8"
         ],
         "distractors": [
           {
-            "value": "1/12 and 1/6 and 1/4",
-            "mistakeId": "FRAC-7.01/m2",
-            "failingStep": "FRAC-7.01/s3",
+            "value": "5/8",
+            "mistakeId": "FRAC-7.01/m1",
+            "failingStep": "FRAC-7.01/s1",
+            "reveals": [
+              "ROOT-equivalent-fractions"
+            ]
+          },
+          {
+            "value": "1/8",
+            "mistakeId": "FRAC-7.01/m3",
+            "failingStep": "FRAC-7.01/s4",
             "reveals": [
               "FRAC-7.01"
             ]
           },
           {
-            "value": "1/6 and 1/4 and 1/12",
-            "mistakeId": "FRAC-7.01/m2",
-            "failingStep": "FRAC-7.01/s3",
+            "value": "24",
+            "mistakeId": "FRAC-7.01/m4",
+            "failingStep": "FRAC-7.01/s4",
             "reveals": [
               "FRAC-7.01"
             ]
@@ -5176,79 +5139,111 @@
         ]
       },
       {
-        "id": "FRAC-7.01/f29-01",
-        "prompt": "Which is bigger, 3/4 or 5/6? Type the bigger fraction.",
+        "id": "FRAC-7.01/f31-01",
+        "prompt": "Arrange these fractions in ascending order, smallest first: 5/8, 4/5, 7/8. Type them with a comma between each.",
         "context": null,
-        "answer": "5/6",
+        "answer": "5/8 and 4/5 and 7/8",
         "accepted": [
-          "5/6"
+          "5/8 and 4/5 and 7/8",
+          "5/8 and 4/5 and 0.875",
+          "5/8 and 4/5 and 0.8750",
+          "5/8 and 0.8 and 7/8",
+          "5/8 and 0.8 and 0.875",
+          "5/8 and 0.8 and 0.8750",
+          "5/8 and 0.80 and 7/8",
+          "5/8 and 0.80 and 0.875",
+          "5/8 and 0.80 and 0.8750",
+          "0.625 and 4/5 and 7/8",
+          "0.625 and 4/5 and 0.875",
+          "0.625 and 4/5 and 0.8750",
+          "0.625 and 0.8 and 7/8",
+          "0.625 and 0.8 and 0.875",
+          "0.625 and 0.8 and 0.8750",
+          "0.625 and 0.80 and 7/8",
+          "0.625 and 0.80 and 0.875",
+          "0.625 and 0.80 and 0.8750",
+          "0.6250 and 4/5 and 7/8",
+          "0.6250 and 4/5 and 0.875",
+          "0.6250 and 4/5 and 0.8750",
+          "0.6250 and 0.8 and 7/8",
+          "0.6250 and 0.8 and 0.875",
+          "0.6250 and 0.8 and 0.8750",
+          "0.6250 and 0.80 and 7/8",
+          "0.6250 and 0.80 and 0.875",
+          "0.6250 and 0.80 and 0.8750",
+          "5/8, 4/5, 7/8",
+          "5/8, 4/5, 0.875",
+          "5/8, 4/5, 0.8750",
+          "5/8, 0.8, 7/8",
+          "5/8, 0.8, 0.875",
+          "5/8, 0.8, 0.8750",
+          "5/8, 0.80, 7/8",
+          "5/8, 0.80, 0.875",
+          "5/8, 0.80, 0.8750",
+          "0.625, 4/5, 7/8",
+          "0.625, 4/5, 0.875",
+          "0.625, 4/5, 0.8750",
+          "0.625, 0.8, 7/8",
+          "0.625, 0.8, 0.875",
+          "0.625, 0.8, 0.8750",
+          "0.625, 0.80, 7/8",
+          "0.625, 0.80, 0.875",
+          "0.625, 0.80, 0.8750",
+          "0.6250, 4/5, 7/8",
+          "0.6250, 4/5, 0.875",
+          "0.6250, 4/5, 0.8750",
+          "0.6250, 0.8, 7/8",
+          "0.6250, 0.8, 0.875",
+          "0.6250, 0.8, 0.8750",
+          "0.6250, 0.80, 7/8",
+          "0.6250, 0.80, 0.875",
+          "0.6250, 0.80, 0.8750",
+          "5/8 4/5 7/8",
+          "5/8 4/5 0.875",
+          "5/8 4/5 0.8750",
+          "5/8 0.8 7/8",
+          "5/8 0.8 0.875",
+          "5/8 0.8 0.8750",
+          "5/8 0.80 7/8",
+          "5/8 0.80 0.875",
+          "5/8 0.80 0.8750",
+          "0.625 4/5 7/8",
+          "0.625 4/5 0.875",
+          "0.625 4/5 0.8750",
+          "0.625 0.8 7/8",
+          "0.625 0.8 0.875",
+          "0.625 0.8 0.8750",
+          "0.625 0.80 7/8",
+          "0.625 0.80 0.875",
+          "0.625 0.80 0.8750",
+          "0.6250 4/5 7/8",
+          "0.6250 4/5 0.875",
+          "0.6250 4/5 0.8750",
+          "0.6250 0.8 7/8",
+          "0.6250 0.8 0.875",
+          "0.6250 0.8 0.8750",
+          "0.6250 0.80 7/8",
+          "0.6250 0.80 0.875",
+          "0.6250 0.80 0.8750"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.01/s1": "The common denominator of 4 and 6 is 12.",
-          "FRAC-7.01/s3": "3/4 is the same as 9/12. 5/6 is the same as 10/12. 10 twelfths is more than 9 twelfths.",
-          "FRAC-7.01/s4": "10/12 is the same as 5/6. Give it the way the question wrote it: 5/6."
+          "FRAC-7.01/s1": "The common denominator of 8 and 5 is 40.",
+          "FRAC-7.01/s3": "In 40ths: 5/8 = 25/40, 4/5 = 32/40 and 7/8 = 35/40. That puts them in order.",
+          "FRAC-7.01/s4": "Answer with the fractions from the question: 5/8, 4/5 and 7/8."
         },
-        "templateId": "FRAC-7.01/t-std-bigger",
+        "templateId": "FRAC-7.01/t-std-ascending",
         "numbers": [
-          "3",
+          "5",
+          "8",
           "4",
           "5",
-          "6"
-        ],
-        "distractors": [
-          {
-            "value": "3/4",
-            "mistakeId": "FRAC-7.01/m2",
-            "failingStep": "FRAC-7.01/s3",
-            "reveals": [
-              "FRAC-7.01"
-            ]
-          },
-          {
-            "value": "1/12",
-            "mistakeId": "FRAC-7.01/m3",
-            "failingStep": "FRAC-7.01/s4",
-            "reveals": [
-              "FRAC-7.01"
-            ]
-          },
-          {
-            "value": "20",
-            "mistakeId": "FRAC-7.01/m4",
-            "failingStep": "FRAC-7.01/s4",
-            "reveals": [
-              "FRAC-7.01"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.01/f31-01",
-        "prompt": "Which is bigger, 7/10 or 2/5? Type the bigger fraction.",
-        "context": null,
-        "answer": "7/10",
-        "accepted": [
-          "7/10",
-          "0.7",
-          "0.70"
-        ],
-        "form": null,
-        "whys": {
-          "FRAC-7.01/s1": "The common denominator of 10 and 5 is 10.",
-          "FRAC-7.01/s3": "2/5 is the same as 4/10. 7 tenths is more than 4 tenths.",
-          "FRAC-7.01/s4": "7/10 is the same as 7/10. Give it the way the question wrote it: 7/10."
-        },
-        "templateId": "FRAC-7.01/t-std-bigger",
-        "numbers": [
           "7",
-          "10",
-          "2",
-          "5"
+          "8"
         ],
         "distractors": [
           {
-            "value": "2/5",
+            "value": "7/8 and 4/5 and 5/8",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -5256,17 +5251,9 @@
             ]
           },
           {
-            "value": "3/10",
-            "mistakeId": "FRAC-7.01/m3",
-            "failingStep": "FRAC-7.01/s4",
-            "reveals": [
-              "FRAC-7.01"
-            ]
-          },
-          {
-            "value": "35",
-            "mistakeId": "FRAC-7.01/m4",
-            "failingStep": "FRAC-7.01/s4",
+            "value": "4/5 and 5/8 and 7/8",
+            "mistakeId": "FRAC-7.01/m2",
+            "failingStep": "FRAC-7.01/s3",
             "reveals": [
               "FRAC-7.01"
             ]
@@ -5275,36 +5262,36 @@
       },
       {
         "id": "FRAC-7.01/f32-01",
-        "prompt": "Imagine Nasirumbi has planted 5/6 of a plot and Otieno has planted 1/3 of another plot, and the two plots are the same size.\nWho has more planted, Nasirumbi or Otieno? Type the bigger fraction.",
-        "context": "plot-Nasirumbi-Otieno",
-        "answer": "5/6",
+        "prompt": "Which is bigger, 2/3 or 4/7? Type the bigger fraction.",
+        "context": null,
+        "answer": "2/3",
         "accepted": [
-          "5/6"
+          "2/3"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.01/s1": "The common denominator of 6 and 3 is 6.",
-          "FRAC-7.01/s3": "1/3 is the same as 2/6. 5 sixths is more than 2 sixths.",
-          "FRAC-7.01/s4": "5/6 is the same as 5/6. Give it the way the question wrote it: 5/6."
+          "FRAC-7.01/s1": "The common denominator of 3 and 7 is 21.",
+          "FRAC-7.01/s3": "2/3 is the same as 14/21. 4/7 is the same as 12/21. 14 twenty-firsts is more than 12 twenty-firsts.",
+          "FRAC-7.01/s4": "14/21 is the same as 2/3. Give it the way the question wrote it: 2/3."
         },
-        "templateId": "FRAC-7.01/t-std-share-word",
+        "templateId": "FRAC-7.01/t-std-bigger",
         "numbers": [
-          "5",
-          "6",
-          "1",
-          "3"
+          "2",
+          "3",
+          "4",
+          "7"
         ],
         "distractors": [
           {
-            "value": "1/3",
-            "mistakeId": "FRAC-7.01/m2",
-            "failingStep": "FRAC-7.01/s3",
+            "value": "4/7",
+            "mistakeId": "FRAC-7.01/m1",
+            "failingStep": "FRAC-7.01/s1",
             "reveals": [
-              "FRAC-7.01"
+              "ROOT-equivalent-fractions"
             ]
           },
           {
-            "value": "1/2",
+            "value": "2/21",
             "mistakeId": "FRAC-7.01/m3",
             "failingStep": "FRAC-7.01/s4",
             "reveals": [
@@ -5312,7 +5299,7 @@
             ]
           },
           {
-            "value": "15",
+            "value": "14",
             "mistakeId": "FRAC-7.01/m4",
             "failingStep": "FRAC-7.01/s4",
             "reveals": [
@@ -5323,56 +5310,30 @@
       },
       {
         "id": "FRAC-7.01/f33-01",
-        "prompt": "Arrange these fractions in ascending order, smallest first: 1/2, 5/6, 3/4. Type them with a comma between each.",
-        "context": null,
-        "answer": "1/2 and 3/4 and 5/6",
+        "prompt": "Imagine Otieno has planted 1/6 of a plot and Barasa has planted 2/5 of another plot, and the two plots are the same size.\nWho has more planted, Otieno or Barasa? Type the bigger fraction.",
+        "context": "plot-Otieno-Barasa",
+        "answer": "2/5",
         "accepted": [
-          "1/2 and 3/4 and 5/6",
-          "1/2 and 0.75 and 5/6",
-          "1/2 and 0.750 and 5/6",
-          "0.5 and 3/4 and 5/6",
-          "0.5 and 0.75 and 5/6",
-          "0.5 and 0.750 and 5/6",
-          "0.50 and 3/4 and 5/6",
-          "0.50 and 0.75 and 5/6",
-          "0.50 and 0.750 and 5/6",
-          "1/2, 3/4, 5/6",
-          "1/2, 0.75, 5/6",
-          "1/2, 0.750, 5/6",
-          "0.5, 3/4, 5/6",
-          "0.5, 0.75, 5/6",
-          "0.5, 0.750, 5/6",
-          "0.50, 3/4, 5/6",
-          "0.50, 0.75, 5/6",
-          "0.50, 0.750, 5/6",
-          "1/2 3/4 5/6",
-          "1/2 0.75 5/6",
-          "1/2 0.750 5/6",
-          "0.5 3/4 5/6",
-          "0.5 0.75 5/6",
-          "0.5 0.750 5/6",
-          "0.50 3/4 5/6",
-          "0.50 0.75 5/6",
-          "0.50 0.750 5/6"
+          "2/5",
+          "0.4",
+          "0.40"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.01/s1": "The common denominator of 2, 6 and 4 is 12.",
-          "FRAC-7.01/s3": "In 12ths: 1/2 = 6/12, 3/4 = 9/12 and 5/6 = 10/12. That puts them in order.",
-          "FRAC-7.01/s4": "Answer with the fractions from the question: 1/2, 3/4 and 5/6."
+          "FRAC-7.01/s1": "The common denominator of 6 and 5 is 30.",
+          "FRAC-7.01/s3": "1/6 is the same as 5/30. 2/5 is the same as 12/30. 12 thirtieths is more than 5 thirtieths.",
+          "FRAC-7.01/s4": "12/30 is the same as 2/5. Give it the way the question wrote it: 2/5."
         },
-        "templateId": "FRAC-7.01/t-std-ascending",
+        "templateId": "FRAC-7.01/t-std-share-word",
         "numbers": [
           "1",
-          "2",
-          "5",
           "6",
-          "3",
-          "4"
+          "2",
+          "5"
         ],
         "distractors": [
           {
-            "value": "5/6 and 3/4 and 1/2",
+            "value": "1/6",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -5380,52 +5341,7 @@
             ]
           },
           {
-            "value": "3/4 and 1/2 and 5/6",
-            "mistakeId": "FRAC-7.01/m2",
-            "failingStep": "FRAC-7.01/s3",
-            "reveals": [
-              "FRAC-7.01"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "FRAC-7.01/f34-01",
-        "prompt": "Which is greater, 2 1/5 or 2 1/2? Type the greater fraction.",
-        "context": null,
-        "answer": "2 1/2",
-        "accepted": [
-          "5/2",
-          "2 1/2",
-          "2.5",
-          "2.50"
-        ],
-        "form": null,
-        "whys": {
-          "FRAC-7.01/s1": "The common denominator of 5 and 2 is 10.",
-          "FRAC-7.01/s3": "2 1/5 is the same as 22/10. 2 1/2 is the same as 25/10. 25 tenths is more than 22 tenths.",
-          "FRAC-7.01/s4": "25/10 is the same as 2 1/2. Give it the way the question wrote it: 2 1/2."
-        },
-        "templateId": "FRAC-7.01/t-std-mixed",
-        "numbers": [
-          "2",
-          "1",
-          "5",
-          "2",
-          "1",
-          "2"
-        ],
-        "distractors": [
-          {
-            "value": "2 1/5",
-            "mistakeId": "FRAC-7.01/m2",
-            "failingStep": "FRAC-7.01/s3",
-            "reveals": [
-              "FRAC-7.01"
-            ]
-          },
-          {
-            "value": "3/10",
+            "value": "7/30",
             "mistakeId": "FRAC-7.01/m3",
             "failingStep": "FRAC-7.01/s4",
             "reveals": [
@@ -5433,7 +5349,60 @@
             ]
           },
           {
-            "value": "25",
+            "value": "12",
+            "mistakeId": "FRAC-7.01/m4",
+            "failingStep": "FRAC-7.01/s4",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.01/f35-01",
+        "prompt": "Which is greater, 2 3/4 or 3 4/5? Type the greater fraction.",
+        "context": null,
+        "answer": "3 4/5",
+        "accepted": [
+          "19/5",
+          "3 4/5",
+          "3.8",
+          "3.80"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.01/s1": "The common denominator of 4 and 5 is 20.",
+          "FRAC-7.01/s3": "2 3/4 is the same as 55/20. 3 4/5 is the same as 76/20. 76 twentieths is more than 55 twentieths.",
+          "FRAC-7.01/s4": "76/20 is the same as 3 4/5. Give it the way the question wrote it: 3 4/5."
+        },
+        "templateId": "FRAC-7.01/t-std-mixed",
+        "numbers": [
+          "2",
+          "3",
+          "4",
+          "3",
+          "4",
+          "5"
+        ],
+        "distractors": [
+          {
+            "value": "2 3/4",
+            "mistakeId": "FRAC-7.01/m2",
+            "failingStep": "FRAC-7.01/s3",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          },
+          {
+            "value": "1 1/20",
+            "mistakeId": "FRAC-7.01/m3",
+            "failingStep": "FRAC-7.01/s4",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          },
+          {
+            "value": "76",
             "mistakeId": "FRAC-7.01/m4",
             "failingStep": "FRAC-7.01/s4",
             "reveals": [
@@ -5634,30 +5603,38 @@
       },
       {
         "id": "FRAC-7.01/f38-01",
-        "prompt": "Which is bigger, 4/7 or 7/10? Type the bigger fraction.",
+        "prompt": "Put these fractions in order, largest first: 5/8, 1/12, 1/6. Type them with a comma between each.",
         "context": null,
-        "answer": "7/10",
+        "answer": "5/8 and 1/6 and 1/12",
         "accepted": [
-          "7/10",
-          "0.7",
-          "0.70"
+          "5/8 and 1/6 and 1/12",
+          "0.625 and 1/6 and 1/12",
+          "0.6250 and 1/6 and 1/12",
+          "5/8, 1/6, 1/12",
+          "0.625, 1/6, 1/12",
+          "0.6250, 1/6, 1/12",
+          "5/8 1/6 1/12",
+          "0.625 1/6 1/12",
+          "0.6250 1/6 1/12"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.01/s1": "The common denominator of 7 and 10 is 70.",
-          "FRAC-7.01/s3": "4/7 is the same as 40/70. 7/10 is the same as 49/70. 49 seventieths is more than 40 seventieths.",
-          "FRAC-7.01/s4": "49/70 is the same as 7/10. Give it the way the question wrote it: 7/10."
+          "FRAC-7.01/s1": "The common denominator of 8, 12 and 6 is 24.",
+          "FRAC-7.01/s3": "In 24ths: 5/8 = 15/24, 1/6 = 4/24 and 1/12 = 2/24. That puts them in order.",
+          "FRAC-7.01/s4": "Answer with the fractions from the question: 5/8, 1/6 and 1/12."
         },
-        "templateId": "FRAC-7.01/t-std-bigger",
+        "templateId": "FRAC-7.01/t-std-descending",
         "numbers": [
-          "4",
-          "7",
-          "7",
-          "10"
+          "5",
+          "8",
+          "1",
+          "12",
+          "1",
+          "6"
         ],
         "distractors": [
           {
-            "value": "4/7",
+            "value": "1/12 and 1/6 and 5/8",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -5665,17 +5642,9 @@
             ]
           },
           {
-            "value": "9/70",
-            "mistakeId": "FRAC-7.01/m3",
-            "failingStep": "FRAC-7.01/s4",
-            "reveals": [
-              "FRAC-7.01"
-            ]
-          },
-          {
-            "value": "49",
-            "mistakeId": "FRAC-7.01/m4",
-            "failingStep": "FRAC-7.01/s4",
+            "value": "1/6 and 5/8 and 1/12",
+            "mistakeId": "FRAC-7.01/m2",
+            "failingStep": "FRAC-7.01/s3",
             "reveals": [
               "FRAC-7.01"
             ]
@@ -5800,33 +5769,110 @@
       },
       {
         "id": "FRAC-7.01/f41-01",
-        "prompt": "Which is greater, 1 1/4 or 3 1/2? Type the greater fraction.",
+        "prompt": "Put these fractions in order, largest first: 1/2, 7/8, 5/8. Type them with a comma between each.",
         "context": null,
-        "answer": "3 1/2",
+        "answer": "7/8 and 5/8 and 1/2",
         "accepted": [
-          "7/2",
-          "3 1/2",
-          "3.5",
-          "3.50"
+          "7/8 and 5/8 and 1/2",
+          "7/8 and 5/8 and 0.5",
+          "7/8 and 5/8 and 0.50",
+          "7/8 and 0.625 and 1/2",
+          "7/8 and 0.625 and 0.5",
+          "7/8 and 0.625 and 0.50",
+          "7/8 and 0.6250 and 1/2",
+          "7/8 and 0.6250 and 0.5",
+          "7/8 and 0.6250 and 0.50",
+          "0.875 and 5/8 and 1/2",
+          "0.875 and 5/8 and 0.5",
+          "0.875 and 5/8 and 0.50",
+          "0.875 and 0.625 and 1/2",
+          "0.875 and 0.625 and 0.5",
+          "0.875 and 0.625 and 0.50",
+          "0.875 and 0.6250 and 1/2",
+          "0.875 and 0.6250 and 0.5",
+          "0.875 and 0.6250 and 0.50",
+          "0.8750 and 5/8 and 1/2",
+          "0.8750 and 5/8 and 0.5",
+          "0.8750 and 5/8 and 0.50",
+          "0.8750 and 0.625 and 1/2",
+          "0.8750 and 0.625 and 0.5",
+          "0.8750 and 0.625 and 0.50",
+          "0.8750 and 0.6250 and 1/2",
+          "0.8750 and 0.6250 and 0.5",
+          "0.8750 and 0.6250 and 0.50",
+          "7/8, 5/8, 1/2",
+          "7/8, 5/8, 0.5",
+          "7/8, 5/8, 0.50",
+          "7/8, 0.625, 1/2",
+          "7/8, 0.625, 0.5",
+          "7/8, 0.625, 0.50",
+          "7/8, 0.6250, 1/2",
+          "7/8, 0.6250, 0.5",
+          "7/8, 0.6250, 0.50",
+          "0.875, 5/8, 1/2",
+          "0.875, 5/8, 0.5",
+          "0.875, 5/8, 0.50",
+          "0.875, 0.625, 1/2",
+          "0.875, 0.625, 0.5",
+          "0.875, 0.625, 0.50",
+          "0.875, 0.6250, 1/2",
+          "0.875, 0.6250, 0.5",
+          "0.875, 0.6250, 0.50",
+          "0.8750, 5/8, 1/2",
+          "0.8750, 5/8, 0.5",
+          "0.8750, 5/8, 0.50",
+          "0.8750, 0.625, 1/2",
+          "0.8750, 0.625, 0.5",
+          "0.8750, 0.625, 0.50",
+          "0.8750, 0.6250, 1/2",
+          "0.8750, 0.6250, 0.5",
+          "0.8750, 0.6250, 0.50",
+          "7/8 5/8 1/2",
+          "7/8 5/8 0.5",
+          "7/8 5/8 0.50",
+          "7/8 0.625 1/2",
+          "7/8 0.625 0.5",
+          "7/8 0.625 0.50",
+          "7/8 0.6250 1/2",
+          "7/8 0.6250 0.5",
+          "7/8 0.6250 0.50",
+          "0.875 5/8 1/2",
+          "0.875 5/8 0.5",
+          "0.875 5/8 0.50",
+          "0.875 0.625 1/2",
+          "0.875 0.625 0.5",
+          "0.875 0.625 0.50",
+          "0.875 0.6250 1/2",
+          "0.875 0.6250 0.5",
+          "0.875 0.6250 0.50",
+          "0.8750 5/8 1/2",
+          "0.8750 5/8 0.5",
+          "0.8750 5/8 0.50",
+          "0.8750 0.625 1/2",
+          "0.8750 0.625 0.5",
+          "0.8750 0.625 0.50",
+          "0.8750 0.6250 1/2",
+          "0.8750 0.6250 0.5",
+          "0.8750 0.6250 0.50"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.01/s1": "The common denominator of 4 and 2 is 4.",
-          "FRAC-7.01/s3": "1 1/4 is the same as 5/4. 3 1/2 is the same as 14/4. 14 quarters is more than 5 quarters.",
-          "FRAC-7.01/s4": "14/4 is the same as 3 1/2. Give it the way the question wrote it: 3 1/2."
+          "FRAC-7.01/s1": "The common denominator of 2 and 8 is 8.",
+          "FRAC-7.01/s3": "In 8ths: 7/8, 5/8 and 1/2 = 4/8. That puts them in order.",
+          "FRAC-7.01/s4": "Answer with the fractions from the question: 7/8, 5/8 and 1/2."
         },
-        "templateId": "FRAC-7.01/t-std-mixed",
+        "templateId": "FRAC-7.01/t-std-descending",
         "numbers": [
           "1",
-          "1",
-          "4",
-          "3",
-          "1",
-          "2"
+          "2",
+          "7",
+          "8",
+          "5",
+          "8"
         ],
         "distractors": [
           {
-            "value": "1 1/4",
+            "value": "1/2 and 5/8 and 7/8",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -5834,17 +5880,9 @@
             ]
           },
           {
-            "value": "2 1/4",
-            "mistakeId": "FRAC-7.01/m3",
-            "failingStep": "FRAC-7.01/s4",
-            "reveals": [
-              "FRAC-7.01"
-            ]
-          },
-          {
-            "value": "28",
-            "mistakeId": "FRAC-7.01/m4",
-            "failingStep": "FRAC-7.01/s4",
+            "value": "5/8 and 7/8 and 1/2",
+            "mistakeId": "FRAC-7.01/m2",
+            "failingStep": "FRAC-7.01/s3",
             "reveals": [
               "FRAC-7.01"
             ]
@@ -6081,30 +6119,56 @@
       },
       {
         "id": "FRAC-7.01/f45-01",
-        "prompt": "Which is bigger, 3/4 or 3/8? Type the bigger fraction.",
+        "prompt": "Put these fractions in order, largest first: 1/12, 1/4, 1/8. Type them with a comma between each.",
         "context": null,
-        "answer": "3/4",
+        "answer": "1/4 and 1/8 and 1/12",
         "accepted": [
-          "3/4",
-          "0.75",
-          "0.750"
+          "1/4 and 1/8 and 1/12",
+          "1/4 and 0.125 and 1/12",
+          "1/4 and 0.1250 and 1/12",
+          "0.25 and 1/8 and 1/12",
+          "0.25 and 0.125 and 1/12",
+          "0.25 and 0.1250 and 1/12",
+          "0.250 and 1/8 and 1/12",
+          "0.250 and 0.125 and 1/12",
+          "0.250 and 0.1250 and 1/12",
+          "1/4, 1/8, 1/12",
+          "1/4, 0.125, 1/12",
+          "1/4, 0.1250, 1/12",
+          "0.25, 1/8, 1/12",
+          "0.25, 0.125, 1/12",
+          "0.25, 0.1250, 1/12",
+          "0.250, 1/8, 1/12",
+          "0.250, 0.125, 1/12",
+          "0.250, 0.1250, 1/12",
+          "1/4 1/8 1/12",
+          "1/4 0.125 1/12",
+          "1/4 0.1250 1/12",
+          "0.25 1/8 1/12",
+          "0.25 0.125 1/12",
+          "0.25 0.1250 1/12",
+          "0.250 1/8 1/12",
+          "0.250 0.125 1/12",
+          "0.250 0.1250 1/12"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.01/s1": "The common denominator of 4 and 8 is 8.",
-          "FRAC-7.01/s3": "3/4 is the same as 6/8. 6 eighths is more than 3 eighths.",
-          "FRAC-7.01/s4": "6/8 is the same as 3/4. Give it the way the question wrote it: 3/4."
+          "FRAC-7.01/s1": "The common denominator of 12, 4 and 8 is 24.",
+          "FRAC-7.01/s3": "In 24ths: 1/4 = 6/24, 1/8 = 3/24 and 1/12 = 2/24. That puts them in order.",
+          "FRAC-7.01/s4": "Answer with the fractions from the question: 1/4, 1/8 and 1/12."
         },
-        "templateId": "FRAC-7.01/t-std-bigger",
+        "templateId": "FRAC-7.01/t-std-descending",
         "numbers": [
-          "3",
+          "1",
+          "12",
+          "1",
           "4",
-          "3",
+          "1",
           "8"
         ],
         "distractors": [
           {
-            "value": "3/8",
+            "value": "1/12 and 1/8 and 1/4",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -6112,9 +6176,9 @@
             ]
           },
           {
-            "value": "24",
-            "mistakeId": "FRAC-7.01/m4",
-            "failingStep": "FRAC-7.01/s4",
+            "value": "1/8 and 1/4 and 1/12",
+            "mistakeId": "FRAC-7.01/m2",
+            "failingStep": "FRAC-7.01/s3",
             "reveals": [
               "FRAC-7.01"
             ]
@@ -6181,6 +6245,106 @@
           },
           {
             "value": "7/10 and 1/4 and 5/6",
+            "mistakeId": "FRAC-7.01/m2",
+            "failingStep": "FRAC-7.01/s3",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.01/f48-01",
+        "prompt": "Imagine Otieno has planted 3/5 of a plot and Wekesa has planted 1/6 of another plot, and the two plots are the same size.\nWho has more planted, Otieno or Wekesa? Type the bigger fraction.",
+        "context": "plot-Otieno-Wekesa",
+        "answer": "3/5",
+        "accepted": [
+          "3/5",
+          "0.6",
+          "0.60"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.01/s1": "The common denominator of 5 and 6 is 30.",
+          "FRAC-7.01/s3": "3/5 is the same as 18/30. 1/6 is the same as 5/30. 18 thirtieths is more than 5 thirtieths.",
+          "FRAC-7.01/s4": "18/30 is the same as 3/5. Give it the way the question wrote it: 3/5."
+        },
+        "templateId": "FRAC-7.01/t-std-share-word",
+        "numbers": [
+          "3",
+          "5",
+          "1",
+          "6"
+        ],
+        "distractors": [
+          {
+            "value": "1/6",
+            "mistakeId": "FRAC-7.01/m2",
+            "failingStep": "FRAC-7.01/s3",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          },
+          {
+            "value": "13/30",
+            "mistakeId": "FRAC-7.01/m3",
+            "failingStep": "FRAC-7.01/s4",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          },
+          {
+            "value": "18",
+            "mistakeId": "FRAC-7.01/m4",
+            "failingStep": "FRAC-7.01/s4",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FRAC-7.01/f49-01",
+        "prompt": "Arrange these fractions in ascending order, smallest first: 1/4, 5/6, 2/3. Type them with a comma between each.",
+        "context": null,
+        "answer": "1/4 and 2/3 and 5/6",
+        "accepted": [
+          "1/4 and 2/3 and 5/6",
+          "0.25 and 2/3 and 5/6",
+          "0.250 and 2/3 and 5/6",
+          "1/4, 2/3, 5/6",
+          "0.25, 2/3, 5/6",
+          "0.250, 2/3, 5/6",
+          "1/4 2/3 5/6",
+          "0.25 2/3 5/6",
+          "0.250 2/3 5/6"
+        ],
+        "form": null,
+        "whys": {
+          "FRAC-7.01/s1": "The common denominator of 4, 6 and 3 is 12.",
+          "FRAC-7.01/s3": "In 12ths: 1/4 = 3/12, 2/3 = 8/12 and 5/6 = 10/12. That puts them in order.",
+          "FRAC-7.01/s4": "Answer with the fractions from the question: 1/4, 2/3 and 5/6."
+        },
+        "templateId": "FRAC-7.01/t-std-ascending",
+        "numbers": [
+          "1",
+          "4",
+          "5",
+          "6",
+          "2",
+          "3"
+        ],
+        "distractors": [
+          {
+            "value": "5/6 and 2/3 and 1/4",
+            "mistakeId": "FRAC-7.01/m2",
+            "failingStep": "FRAC-7.01/s3",
+            "reveals": [
+              "FRAC-7.01"
+            ]
+          },
+          {
+            "value": "2/3 and 1/4 and 5/6",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -6336,33 +6500,56 @@
       },
       {
         "id": "FRAC-7.01/f53-01",
-        "prompt": "Which is greater, 1 1/2 or 1 1/4? Type the greater fraction.",
+        "prompt": "Arrange these fractions in ascending order, smallest first: 5/6, 3/4, 7/10. Type them with a comma between each.",
         "context": null,
-        "answer": "1 1/2",
+        "answer": "7/10 and 3/4 and 5/6",
         "accepted": [
-          "3/2",
-          "1 1/2",
-          "1.5",
-          "1.50"
+          "7/10 and 3/4 and 5/6",
+          "7/10 and 0.75 and 5/6",
+          "7/10 and 0.750 and 5/6",
+          "0.7 and 3/4 and 5/6",
+          "0.7 and 0.75 and 5/6",
+          "0.7 and 0.750 and 5/6",
+          "0.70 and 3/4 and 5/6",
+          "0.70 and 0.75 and 5/6",
+          "0.70 and 0.750 and 5/6",
+          "7/10, 3/4, 5/6",
+          "7/10, 0.75, 5/6",
+          "7/10, 0.750, 5/6",
+          "0.7, 3/4, 5/6",
+          "0.7, 0.75, 5/6",
+          "0.7, 0.750, 5/6",
+          "0.70, 3/4, 5/6",
+          "0.70, 0.75, 5/6",
+          "0.70, 0.750, 5/6",
+          "7/10 3/4 5/6",
+          "7/10 0.75 5/6",
+          "7/10 0.750 5/6",
+          "0.7 3/4 5/6",
+          "0.7 0.75 5/6",
+          "0.7 0.750 5/6",
+          "0.70 3/4 5/6",
+          "0.70 0.75 5/6",
+          "0.70 0.750 5/6"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.01/s1": "The common denominator of 2 and 4 is 4.",
-          "FRAC-7.01/s3": "1 1/2 is the same as 6/4. 1 1/4 is the same as 5/4. 6 quarters is more than 5 quarters.",
-          "FRAC-7.01/s4": "6/4 is the same as 1 1/2. Give it the way the question wrote it: 1 1/2."
+          "FRAC-7.01/s1": "The common denominator of 6, 4 and 10 is 60.",
+          "FRAC-7.01/s3": "In 60ths: 7/10 = 42/60, 3/4 = 45/60 and 5/6 = 50/60. That puts them in order.",
+          "FRAC-7.01/s4": "Answer with the fractions from the question: 7/10, 3/4 and 5/6."
         },
-        "templateId": "FRAC-7.01/t-std-mixed",
+        "templateId": "FRAC-7.01/t-std-ascending",
         "numbers": [
-          "1",
-          "1",
-          "2",
-          "1",
-          "1",
-          "4"
+          "5",
+          "6",
+          "3",
+          "4",
+          "7",
+          "10"
         ],
         "distractors": [
           {
-            "value": "1 1/4",
+            "value": "5/6 and 3/4 and 7/10",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -6370,17 +6557,9 @@
             ]
           },
           {
-            "value": "1/4",
-            "mistakeId": "FRAC-7.01/m3",
-            "failingStep": "FRAC-7.01/s4",
-            "reveals": [
-              "FRAC-7.01"
-            ]
-          },
-          {
-            "value": "12",
-            "mistakeId": "FRAC-7.01/m4",
-            "failingStep": "FRAC-7.01/s4",
+            "value": "3/4 and 7/10 and 5/6",
+            "mistakeId": "FRAC-7.01/m2",
+            "failingStep": "FRAC-7.01/s3",
             "reveals": [
               "FRAC-7.01"
             ]
@@ -6401,7 +6580,7 @@
         "whys": {
           "FRAC-7.01/s1": "Both bottoms are already 4, so the pieces are the same size.",
           "FRAC-7.01/s3": "3 quarters is more than 1 quarter.",
-          "FRAC-7.01/s4": "3/4 is the same as 3/4. Give it the way the question wrote it: 3/4."
+          "FRAC-7.01/s4": "You kept the answer as the original fraction, 3/4; it was already on 4ths."
         },
         "templateId": "FRAC-7.01/t-std-share-word",
         "numbers": [
@@ -6439,38 +6618,110 @@
       },
       {
         "id": "FRAC-7.01/f55-01",
-        "prompt": "Put these fractions in order, largest first: 1/8, 11/12, 1/3. Type them with a comma between each.",
+        "prompt": "Arrange these fractions in ascending order, smallest first: 7/10, 1/2, 3/8. Type them with a comma between each.",
         "context": null,
-        "answer": "11/12 and 1/3 and 1/8",
+        "answer": "3/8 and 1/2 and 7/10",
         "accepted": [
-          "11/12 and 1/3 and 1/8",
-          "11/12 and 1/3 and 0.125",
-          "11/12 and 1/3 and 0.1250",
-          "11/12, 1/3, 1/8",
-          "11/12, 1/3, 0.125",
-          "11/12, 1/3, 0.1250",
-          "11/12 1/3 1/8",
-          "11/12 1/3 0.125",
-          "11/12 1/3 0.1250"
+          "3/8 and 1/2 and 7/10",
+          "3/8 and 1/2 and 0.7",
+          "3/8 and 1/2 and 0.70",
+          "3/8 and 0.5 and 7/10",
+          "3/8 and 0.5 and 0.7",
+          "3/8 and 0.5 and 0.70",
+          "3/8 and 0.50 and 7/10",
+          "3/8 and 0.50 and 0.7",
+          "3/8 and 0.50 and 0.70",
+          "0.375 and 1/2 and 7/10",
+          "0.375 and 1/2 and 0.7",
+          "0.375 and 1/2 and 0.70",
+          "0.375 and 0.5 and 7/10",
+          "0.375 and 0.5 and 0.7",
+          "0.375 and 0.5 and 0.70",
+          "0.375 and 0.50 and 7/10",
+          "0.375 and 0.50 and 0.7",
+          "0.375 and 0.50 and 0.70",
+          "0.3750 and 1/2 and 7/10",
+          "0.3750 and 1/2 and 0.7",
+          "0.3750 and 1/2 and 0.70",
+          "0.3750 and 0.5 and 7/10",
+          "0.3750 and 0.5 and 0.7",
+          "0.3750 and 0.5 and 0.70",
+          "0.3750 and 0.50 and 7/10",
+          "0.3750 and 0.50 and 0.7",
+          "0.3750 and 0.50 and 0.70",
+          "3/8, 1/2, 7/10",
+          "3/8, 1/2, 0.7",
+          "3/8, 1/2, 0.70",
+          "3/8, 0.5, 7/10",
+          "3/8, 0.5, 0.7",
+          "3/8, 0.5, 0.70",
+          "3/8, 0.50, 7/10",
+          "3/8, 0.50, 0.7",
+          "3/8, 0.50, 0.70",
+          "0.375, 1/2, 7/10",
+          "0.375, 1/2, 0.7",
+          "0.375, 1/2, 0.70",
+          "0.375, 0.5, 7/10",
+          "0.375, 0.5, 0.7",
+          "0.375, 0.5, 0.70",
+          "0.375, 0.50, 7/10",
+          "0.375, 0.50, 0.7",
+          "0.375, 0.50, 0.70",
+          "0.3750, 1/2, 7/10",
+          "0.3750, 1/2, 0.7",
+          "0.3750, 1/2, 0.70",
+          "0.3750, 0.5, 7/10",
+          "0.3750, 0.5, 0.7",
+          "0.3750, 0.5, 0.70",
+          "0.3750, 0.50, 7/10",
+          "0.3750, 0.50, 0.7",
+          "0.3750, 0.50, 0.70",
+          "3/8 1/2 7/10",
+          "3/8 1/2 0.7",
+          "3/8 1/2 0.70",
+          "3/8 0.5 7/10",
+          "3/8 0.5 0.7",
+          "3/8 0.5 0.70",
+          "3/8 0.50 7/10",
+          "3/8 0.50 0.7",
+          "3/8 0.50 0.70",
+          "0.375 1/2 7/10",
+          "0.375 1/2 0.7",
+          "0.375 1/2 0.70",
+          "0.375 0.5 7/10",
+          "0.375 0.5 0.7",
+          "0.375 0.5 0.70",
+          "0.375 0.50 7/10",
+          "0.375 0.50 0.7",
+          "0.375 0.50 0.70",
+          "0.3750 1/2 7/10",
+          "0.3750 1/2 0.7",
+          "0.3750 1/2 0.70",
+          "0.3750 0.5 7/10",
+          "0.3750 0.5 0.7",
+          "0.3750 0.5 0.70",
+          "0.3750 0.50 7/10",
+          "0.3750 0.50 0.7",
+          "0.3750 0.50 0.70"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.01/s1": "The common denominator of 8, 12 and 3 is 24.",
-          "FRAC-7.01/s3": "In 24ths: 11/12 = 22/24, 1/3 = 8/24 and 1/8 = 3/24. That puts them in order.",
-          "FRAC-7.01/s4": "Answer with the fractions from the question: 11/12, 1/3 and 1/8."
+          "FRAC-7.01/s1": "The common denominator of 10, 2 and 8 is 40.",
+          "FRAC-7.01/s3": "In 40ths: 3/8 = 15/40, 1/2 = 20/40 and 7/10 = 28/40. That puts them in order.",
+          "FRAC-7.01/s4": "Answer with the fractions from the question: 3/8, 1/2 and 7/10."
         },
-        "templateId": "FRAC-7.01/t-std-descending",
+        "templateId": "FRAC-7.01/t-std-ascending",
         "numbers": [
+          "7",
+          "10",
           "1",
-          "8",
-          "11",
-          "12",
-          "1",
-          "3"
+          "2",
+          "3",
+          "8"
         ],
         "distractors": [
           {
-            "value": "1/8 and 1/3 and 11/12",
+            "value": "7/10 and 1/2 and 3/8",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -6478,7 +6729,7 @@
             ]
           },
           {
-            "value": "1/3 and 11/12 and 1/8",
+            "value": "1/2 and 3/8 and 7/10",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -6489,31 +6740,30 @@
       },
       {
         "id": "FRAC-7.01/f56-01",
-        "prompt": "Which is greater, 3 1/3 or 2 1/5? Type the greater fraction.",
+        "prompt": "Which is bigger, 2/7 or 4/5? Type the bigger fraction.",
         "context": null,
-        "answer": "3 1/3",
+        "answer": "4/5",
         "accepted": [
-          "10/3",
-          "3 1/3"
+          "4/5",
+          "0.8",
+          "0.80"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.01/s1": "The common denominator of 3 and 5 is 15.",
-          "FRAC-7.01/s3": "3 1/3 is the same as 50/15. 2 1/5 is the same as 33/15. 50 fifteenths is more than 33 fifteenths.",
-          "FRAC-7.01/s4": "50/15 is the same as 3 1/3. Give it the way the question wrote it: 3 1/3."
+          "FRAC-7.01/s1": "The common denominator of 7 and 5 is 35.",
+          "FRAC-7.01/s3": "2/7 is the same as 10/35. 4/5 is the same as 28/35. 28 thirty-fifths is more than 10 thirty-fifths.",
+          "FRAC-7.01/s4": "28/35 is the same as 4/5. Give it the way the question wrote it: 4/5."
         },
-        "templateId": "FRAC-7.01/t-std-mixed",
+        "templateId": "FRAC-7.01/t-std-bigger",
         "numbers": [
-          "3",
-          "1",
-          "3",
           "2",
-          "1",
+          "7",
+          "4",
           "5"
         ],
         "distractors": [
           {
-            "value": "2 1/5",
+            "value": "2/7",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -6521,7 +6771,7 @@
             ]
           },
           {
-            "value": "1 2/15",
+            "value": "18/35",
             "mistakeId": "FRAC-7.01/m3",
             "failingStep": "FRAC-7.01/s4",
             "reveals": [
@@ -6529,7 +6779,7 @@
             ]
           },
           {
-            "value": "50",
+            "value": "28",
             "mistakeId": "FRAC-7.01/m4",
             "failingStep": "FRAC-7.01/s4",
             "reveals": [
@@ -6658,28 +6908,110 @@
       },
       {
         "id": "FRAC-7.01/f59-01",
-        "prompt": "Which is bigger, 5/6 or 2/3? Type the bigger fraction.",
+        "prompt": "Arrange these fractions in ascending order, smallest first: 3/5, 1/2, 1/4. Type them with a comma between each.",
         "context": null,
-        "answer": "5/6",
+        "answer": "1/4 and 1/2 and 3/5",
         "accepted": [
-          "5/6"
+          "1/4 and 1/2 and 3/5",
+          "1/4 and 1/2 and 0.6",
+          "1/4 and 1/2 and 0.60",
+          "1/4 and 0.5 and 3/5",
+          "1/4 and 0.5 and 0.6",
+          "1/4 and 0.5 and 0.60",
+          "1/4 and 0.50 and 3/5",
+          "1/4 and 0.50 and 0.6",
+          "1/4 and 0.50 and 0.60",
+          "0.25 and 1/2 and 3/5",
+          "0.25 and 1/2 and 0.6",
+          "0.25 and 1/2 and 0.60",
+          "0.25 and 0.5 and 3/5",
+          "0.25 and 0.5 and 0.6",
+          "0.25 and 0.5 and 0.60",
+          "0.25 and 0.50 and 3/5",
+          "0.25 and 0.50 and 0.6",
+          "0.25 and 0.50 and 0.60",
+          "0.250 and 1/2 and 3/5",
+          "0.250 and 1/2 and 0.6",
+          "0.250 and 1/2 and 0.60",
+          "0.250 and 0.5 and 3/5",
+          "0.250 and 0.5 and 0.6",
+          "0.250 and 0.5 and 0.60",
+          "0.250 and 0.50 and 3/5",
+          "0.250 and 0.50 and 0.6",
+          "0.250 and 0.50 and 0.60",
+          "1/4, 1/2, 3/5",
+          "1/4, 1/2, 0.6",
+          "1/4, 1/2, 0.60",
+          "1/4, 0.5, 3/5",
+          "1/4, 0.5, 0.6",
+          "1/4, 0.5, 0.60",
+          "1/4, 0.50, 3/5",
+          "1/4, 0.50, 0.6",
+          "1/4, 0.50, 0.60",
+          "0.25, 1/2, 3/5",
+          "0.25, 1/2, 0.6",
+          "0.25, 1/2, 0.60",
+          "0.25, 0.5, 3/5",
+          "0.25, 0.5, 0.6",
+          "0.25, 0.5, 0.60",
+          "0.25, 0.50, 3/5",
+          "0.25, 0.50, 0.6",
+          "0.25, 0.50, 0.60",
+          "0.250, 1/2, 3/5",
+          "0.250, 1/2, 0.6",
+          "0.250, 1/2, 0.60",
+          "0.250, 0.5, 3/5",
+          "0.250, 0.5, 0.6",
+          "0.250, 0.5, 0.60",
+          "0.250, 0.50, 3/5",
+          "0.250, 0.50, 0.6",
+          "0.250, 0.50, 0.60",
+          "1/4 1/2 3/5",
+          "1/4 1/2 0.6",
+          "1/4 1/2 0.60",
+          "1/4 0.5 3/5",
+          "1/4 0.5 0.6",
+          "1/4 0.5 0.60",
+          "1/4 0.50 3/5",
+          "1/4 0.50 0.6",
+          "1/4 0.50 0.60",
+          "0.25 1/2 3/5",
+          "0.25 1/2 0.6",
+          "0.25 1/2 0.60",
+          "0.25 0.5 3/5",
+          "0.25 0.5 0.6",
+          "0.25 0.5 0.60",
+          "0.25 0.50 3/5",
+          "0.25 0.50 0.6",
+          "0.25 0.50 0.60",
+          "0.250 1/2 3/5",
+          "0.250 1/2 0.6",
+          "0.250 1/2 0.60",
+          "0.250 0.5 3/5",
+          "0.250 0.5 0.6",
+          "0.250 0.5 0.60",
+          "0.250 0.50 3/5",
+          "0.250 0.50 0.6",
+          "0.250 0.50 0.60"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.01/s1": "The common denominator of 6 and 3 is 6.",
-          "FRAC-7.01/s3": "2/3 is the same as 4/6. 5 sixths is more than 4 sixths.",
-          "FRAC-7.01/s4": "5/6 is the same as 5/6. Give it the way the question wrote it: 5/6."
+          "FRAC-7.01/s1": "The common denominator of 5, 2 and 4 is 20.",
+          "FRAC-7.01/s3": "In 20ths: 1/4 = 5/20, 1/2 = 10/20 and 3/5 = 12/20. That puts them in order.",
+          "FRAC-7.01/s4": "Answer with the fractions from the question: 1/4, 1/2 and 3/5."
         },
-        "templateId": "FRAC-7.01/t-std-bigger",
+        "templateId": "FRAC-7.01/t-std-ascending",
         "numbers": [
+          "3",
           "5",
-          "6",
+          "1",
           "2",
-          "3"
+          "1",
+          "4"
         ],
         "distractors": [
           {
-            "value": "2/3",
+            "value": "3/5 and 1/2 and 1/4",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -6687,17 +7019,9 @@
             ]
           },
           {
-            "value": "1/6",
-            "mistakeId": "FRAC-7.01/m3",
-            "failingStep": "FRAC-7.01/s4",
-            "reveals": [
-              "FRAC-7.01"
-            ]
-          },
-          {
-            "value": "15",
-            "mistakeId": "FRAC-7.01/m4",
-            "failingStep": "FRAC-7.01/s4",
+            "value": "1/2 and 1/4 and 3/5",
+            "mistakeId": "FRAC-7.01/m2",
+            "failingStep": "FRAC-7.01/s3",
             "reveals": [
               "FRAC-7.01"
             ]
@@ -6923,30 +7247,33 @@
       },
       {
         "id": "FRAC-7.01/f64-01",
-        "prompt": "Imagine Chebet has planted 1/3 of a plot and Barasa has planted 5/8 of another plot, and the two plots are the same size.\nWho has more planted, Chebet or Barasa? Type the bigger fraction.",
-        "context": "plot-Chebet-Barasa",
-        "answer": "5/8",
+        "prompt": "Which is greater, 1 1/2 or 2 1/5? Type the greater fraction.",
+        "context": null,
+        "answer": "2 1/5",
         "accepted": [
-          "5/8",
-          "0.625",
-          "0.6250"
+          "11/5",
+          "2 1/5",
+          "2.2",
+          "2.20"
         ],
         "form": null,
         "whys": {
-          "FRAC-7.01/s1": "The common denominator of 3 and 8 is 24.",
-          "FRAC-7.01/s3": "1/3 is the same as 8/24. 5/8 is the same as 15/24. 15 twenty-fourths is more than 8 twenty-fourths.",
-          "FRAC-7.01/s4": "15/24 is the same as 5/8. Give it the way the question wrote it: 5/8."
+          "FRAC-7.01/s1": "The common denominator of 2 and 5 is 10.",
+          "FRAC-7.01/s3": "1 1/2 is the same as 15/10. 2 1/5 is the same as 22/10. 22 tenths is more than 15 tenths.",
+          "FRAC-7.01/s4": "22/10 is the same as 2 1/5. Give it the way the question wrote it: 2 1/5."
         },
-        "templateId": "FRAC-7.01/t-std-share-word",
+        "templateId": "FRAC-7.01/t-std-mixed",
         "numbers": [
           "1",
-          "3",
-          "5",
-          "8"
+          "1",
+          "2",
+          "2",
+          "1",
+          "5"
         ],
         "distractors": [
           {
-            "value": "1/3",
+            "value": "1 1/2",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -6954,7 +7281,7 @@
             ]
           },
           {
-            "value": "7/24",
+            "value": "7/10",
             "mistakeId": "FRAC-7.01/m3",
             "failingStep": "FRAC-7.01/s4",
             "reveals": [
@@ -6962,7 +7289,7 @@
             ]
           },
           {
-            "value": "15",
+            "value": "22",
             "mistakeId": "FRAC-7.01/m4",
             "failingStep": "FRAC-7.01/s4",
             "reveals": [
@@ -7341,7 +7668,7 @@
         "whys": {
           "FRAC-7.01/s1": "The common denominator of 6 and 3 is 6.",
           "FRAC-7.01/s3": "1/3 is the same as 2/6. 5 sixths is more than 2 sixths.",
-          "FRAC-7.01/s4": "5/6 is the same as 5/6. Give it the way the question wrote it: 5/6."
+          "FRAC-7.01/s4": "You kept the answer as the original fraction, 5/6; it was already on 6ths."
         },
         "templateId": "FRAC-7.01/t-exam-rover-word",
         "numbers": [

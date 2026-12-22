@@ -144,6 +144,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Find the rule. Which part comes first?",
       "big": [
         [
@@ -166,7 +169,7 @@
           },
           {
             "t": "Always left to right",
-            "why": "Left to right works only when the signs are alike. Here × beats +."
+            "why": "Left to right is only for signs of the same level. × comes before +."
           }
         ]
       }
@@ -224,6 +227,9 @@
       ]
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Tap the part you do first.",
       "big": [
         [
@@ -253,6 +259,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Now work out the ÷ part.",
       "check": {
         "question": "What is 1/2 ÷ 1/4?",
@@ -274,6 +283,9 @@
       }
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "Now + and - from the left. Press the buttons.",
       "reveal": [
         {
@@ -307,6 +319,9 @@
       ]
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "When there is no × or ÷, go left to right.",
       "big": [
         [
@@ -356,6 +371,9 @@
       }
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "Now add pieces of different sizes. Press the buttons.",
       "reveal": [
         {
@@ -552,52 +570,52 @@
   "mistakes": [
     {
       "id": "FRAC-8.02/m1",
-      "did": "did the + before the ×: worked left to right, (2/3 + 1/2) × 3/4",
+      "did": "did an add or take away before the times or divide",
       "stepId": "FRAC-8.02/s1",
       "prereqNodeId": null,
-      "feedback": "Multiply goes before add. Which part of the sum is the multiplication?"
+      "feedback": "Times and divide go before add and take away. Which part must be done first?"
     },
     {
       "id": "FRAC-8.02/m2",
-      "did": "worked 1/2 × 3/4 correctly, then added 2/3 + 3/8 by adding tops and adding bottoms",
+      "did": "added two fractions by adding the tops and adding the bottoms",
       "stepId": "FRAC-8.02/s3",
       "prereqNodeId": "FRAC-7.02",
-      "feedback": "Is 5/11 more than 2/3? Adding can't make a number smaller. Use a common bottom."
+      "feedback": "Adding cannot make a number smaller. Use a common bottom, then add only the tops."
     },
     {
       "id": "FRAC-8.02/m3",
-      "did": "turned the × into a ÷, or divided the wrong way round: did 3/4 ÷ 1/2 instead of 1/2 × 3/4",
+      "did": "turned a times into a divide, or divided the wrong way round",
       "stepId": "FRAC-8.02/s2",
       "prereqNodeId": "FRAC-7.05",
-      "feedback": "Check the sign. For × there is nothing to flip: multiply the tops and the bottoms. For ÷, flip only the second fraction."
+      "feedback": "Check the sign. For times, flip nothing: multiply the tops and the bottoms. For divide, flip only the second fraction."
     },
     {
       "id": "FRAC-8.02/m4",
-      "did": "multiplied 1/2 × 3/4 and stopped, forgetting to add 2/3",
+      "did": "did the times or divide part and stopped",
       "stepId": "FRAC-8.02/s3",
       "prereqNodeId": null,
       "feedback": "You did the first step. What is still left in the sum?"
     },
     {
       "id": "FRAC-8.02/m5",
-      "did": "grouped a - b + c as a - (b + c): took away 2 and 1/4 together",
+      "did": "took away the last two amounts together",
       "stepId": "FRAC-8.02/s3",
       "prereqNodeId": null,
-      "feedback": "Subtract and add go left to right. Take away the 2 first, then add the 1/4."
+      "feedback": "Add and take away go from left to right. Take away first, then add the last number."
     },
     {
       "id": "FRAC-8.02/m6",
-      "did": "did the ÷ as a ×: forgot to flip the second fraction",
+      "did": "did the divide as a times: did not flip the second fraction",
       "stepId": "FRAC-8.02/s2",
       "prereqNodeId": "FRAC-7.10",
-      "feedback": "The sign is ÷, so flip the second fraction and multiply. 3/4 ÷ 3/8 is 2, not 9/32."
+      "feedback": "The sign is ÷, so flip the second fraction and multiply."
     },
     {
       "id": "FRAC-8.02/m7",
-      "did": "found the common bottom 24 but did not rescale the tops: (2 + 3)/24",
+      "did": "found the common bottom but did not change the tops",
       "stepId": "FRAC-8.02/s3",
       "prereqNodeId": "FRAC-7.02",
-      "feedback": "2/3 is not 2/24. Rewrite both fractions in 24ths before you add the tops."
+      "feedback": "When you change the bottom, change the top too. Do this to both fractions before you add or take away."
     }
   ],
   "nudges": [],
@@ -3934,43 +3952,44 @@
       },
       {
         "id": "FRAC-8.02/f5-01",
-        "prompt": "Work out 1 2/3 + 1/6 × 1/2.",
+        "prompt": "Find the value of 3 1/4 - 3/4 ÷ 1/5 + 4/5.",
         "context": null,
-        "answer": "1 3/4",
+        "answer": "3/10",
         "accepted": [
-          "7/4",
-          "1 3/4",
-          "1.75",
-          "1.750"
+          "3/10",
+          "0.3",
+          "0.30"
         ],
         "form": null,
         "whys": {
-          "FRAC-8.02/s1": "You did the × before the +: × and ÷ go before + and -.",
-          "FRAC-8.02/s2": "You worked the × part first: 1/6 × 1/2 = 1/12.",
-          "FRAC-8.02/s3": "1/6 × 1/2 = 1/12, then 1 2/3 + 1/12 = 7/4.",
-          "FRAC-8.02/s4": "You wrote 7/4 as the mixed number 1 3/4."
+          "FRAC-8.02/s1": "You did the ÷ in the middle before the - and the +.",
+          "FRAC-8.02/s2": "You worked 3/4 ÷ 1/5 = 15/4.",
+          "FRAC-8.02/s3": "3/4 ÷ 1/5 = 15/4, then 3 1/4 - 15/4 + 4/5 = 3/10.",
+          "FRAC-8.02/s4": "You checked 3/10 had no common factor left to cancel."
         },
-        "templateId": "FRAC-8.02/t-std-add-times-unlike",
+        "templateId": "FRAC-8.02/t-std-three-operations",
         "numbers": [
-          "1",
-          "2",
           "3",
           "1",
-          "6",
+          "4",
+          "3",
+          "4",
           "1",
-          "2"
+          "5",
+          "4",
+          "5"
         ],
         "distractors": [
           {
-            "value": "2/5",
-            "mistakeId": "FRAC-8.02/m2",
-            "failingStep": "FRAC-8.02/s3",
+            "value": "13 3/10",
+            "mistakeId": "FRAC-8.02/m1",
+            "failingStep": "FRAC-8.02/s1",
             "reveals": [
-              "FRAC-7.02"
+              "FRAC-8.02"
             ]
           },
           {
-            "value": "4 2/3",
+            "value": "3 47/60",
             "mistakeId": "FRAC-8.02/m3",
             "failingStep": "FRAC-8.02/s2",
             "reveals": [
@@ -3978,7 +3997,7 @@
             ]
           },
           {
-            "value": "1/12",
+            "value": "3 3/4",
             "mistakeId": "FRAC-8.02/m4",
             "failingStep": "FRAC-8.02/s3",
             "reveals": [
@@ -3989,53 +4008,53 @@
       },
       {
         "id": "FRAC-8.02/f6-01",
-        "prompt": "Calculate 1 1/2 × 3/4 + 2/5, giving your answer as a mixed number.",
+        "prompt": "Work out 1 1/4 + 5/8 × 2/5.",
         "context": null,
-        "answer": "1 21/40",
+        "answer": "1 1/2",
         "accepted": [
-          "61/40",
-          "1 21/40",
-          "1.525",
-          "1.5250"
+          "3/2",
+          "1 1/2",
+          "1.5",
+          "1.50"
         ],
-        "form": "mixed",
+        "form": null,
         "whys": {
           "FRAC-8.02/s1": "You did the × before the +: × and ÷ go before + and -.",
-          "FRAC-8.02/s2": "You worked the × part first: 1 1/2 × 3/4 = 9/8.",
-          "FRAC-8.02/s3": "1 1/2 × 3/4 = 9/8, then 9/8 + 2/5 = 61/40.",
-          "FRAC-8.02/s4": "You wrote 61/40 as the mixed number 1 21/40."
+          "FRAC-8.02/s2": "You worked the × part first: 5/8 × 2/5 = 1/4.",
+          "FRAC-8.02/s3": "5/8 × 2/5 = 1/4, then 1 1/4 + 1/4 = 3/2.",
+          "FRAC-8.02/s4": "You wrote 3/2 as the mixed number 1 1/2."
         },
-        "templateId": "FRAC-8.02/t-std-times-add-mixed",
+        "templateId": "FRAC-8.02/t-std-add-times-unlike",
         "numbers": [
           "1",
           "1",
-          "2",
-          "3",
           "4",
+          "5",
+          "8",
           "2",
           "5"
         ],
         "distractors": [
           {
-            "value": "1 1/8",
-            "mistakeId": "FRAC-8.02/m4",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          },
-          {
-            "value": "11/40",
-            "mistakeId": "FRAC-8.02/m7",
+            "value": "3/4",
+            "mistakeId": "FRAC-8.02/m2",
             "failingStep": "FRAC-8.02/s3",
             "reveals": [
               "FRAC-7.02"
             ]
           },
           {
-            "value": "1 29/40",
-            "mistakeId": "FRAC-8.02/m1",
-            "failingStep": "FRAC-8.02/s1",
+            "value": "1 89/100",
+            "mistakeId": "FRAC-8.02/m3",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          },
+          {
+            "value": "1/4",
+            "mistakeId": "FRAC-8.02/m4",
+            "failingStep": "FRAC-8.02/s3",
             "reveals": [
               "FRAC-8.02"
             ]
@@ -4971,33 +4990,43 @@
       },
       {
         "id": "FRAC-8.02/f24-01",
-        "prompt": "Evaluate 2 2/5 - 3/5 ÷ 7/8.",
+        "prompt": "Calculate 2 2/3 × 3/4 + 3/5, giving your answer as a mixed number.",
         "context": null,
-        "answer": "1 5/7",
+        "answer": "2 3/5",
         "accepted": [
-          "12/7",
-          "1 5/7"
+          "13/5",
+          "2 3/5",
+          "2.6",
+          "2.60"
         ],
-        "form": null,
+        "form": "mixed",
         "whys": {
-          "FRAC-8.02/s1": "You did the ÷ before the -: × and ÷ go before + and -.",
-          "FRAC-8.02/s2": "You worked the ÷ part first: 3/5 ÷ 7/8 = 24/35.",
-          "FRAC-8.02/s3": "3/5 ÷ 7/8 = 24/35, then 2 2/5 - 24/35 = 12/7.",
-          "FRAC-8.02/s4": "You wrote 12/7 as the mixed number 1 5/7."
+          "FRAC-8.02/s1": "You did the × before the +: × and ÷ go before + and -.",
+          "FRAC-8.02/s2": "You worked the × part first: 2 2/3 × 3/4 = 2.",
+          "FRAC-8.02/s3": "2 2/3 × 3/4 = 2, then 2 + 3/5 = 13/5.",
+          "FRAC-8.02/s4": "You wrote 13/5 as the mixed number 2 3/5."
         },
-        "templateId": "FRAC-8.02/t-std-sub-div-mixed",
+        "templateId": "FRAC-8.02/t-std-times-add-mixed",
         "numbers": [
           "2",
           "2",
-          "5",
           "3",
-          "5",
-          "7",
-          "8"
+          "3",
+          "4",
+          "3",
+          "5"
         ],
         "distractors": [
           {
-            "value": "24/35",
+            "value": "141/160",
+            "mistakeId": "FRAC-8.02/m3",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          },
+          {
+            "value": "2",
             "mistakeId": "FRAC-8.02/m4",
             "failingStep": "FRAC-8.02/s3",
             "reveals": [
@@ -5005,73 +5034,64 @@
             ]
           },
           {
-            "value": "1 7/8",
-            "mistakeId": "FRAC-8.02/m6",
-            "failingStep": "FRAC-8.02/s2",
+            "value": "1",
+            "mistakeId": "FRAC-8.02/m7",
+            "failingStep": "FRAC-8.02/s3",
             "reveals": [
-              "FRAC-7.10"
-            ]
-          },
-          {
-            "value": "2 2/35",
-            "mistakeId": "FRAC-8.02/m1",
-            "failingStep": "FRAC-8.02/s1",
-            "reveals": [
-              "FRAC-8.02"
+              "FRAC-7.02"
             ]
           }
         ]
       },
       {
         "id": "FRAC-8.02/f25-01",
-        "prompt": "Work out 4/5 + 3/5 × 1/2.",
+        "prompt": "Work out 3/8 + 1/2 × 1/2.",
         "context": null,
-        "answer": "1 1/10",
+        "answer": "5/8",
         "accepted": [
-          "11/10",
-          "1 1/10",
-          "1.1",
-          "1.10"
+          "5/8",
+          "0.625",
+          "0.6250"
         ],
         "form": null,
         "whys": {
           "FRAC-8.02/s1": "You did the × before the +: × and ÷ go before + and -.",
-          "FRAC-8.02/s2": "You worked the × part first: 3/5 × 1/2 = 3/10.",
-          "FRAC-8.02/s3": "3/5 × 1/2 = 3/10, then 4/5 + 3/10 = 11/10.",
-          "FRAC-8.02/s4": "You wrote 11/10 as the mixed number 1 1/10."
+          "FRAC-8.02/s2": "You worked the × part first: 1/2 × 1/2 = 1/4.",
+          "FRAC-8.02/s3": "1/2 × 1/2 = 1/4, then 3/8 + 1/4 = 5/8.",
+          "FRAC-8.02/s4": "You checked 5/8 had no common factor left to cancel."
         },
         "templateId": "FRAC-8.02/t-std-add-times-unlike",
         "numbers": [
-          "4",
-          "5",
           "3",
-          "5",
+          "8",
+          "1",
+          "2",
           "1",
           "2"
         ],
         "distractors": [
           {
-            "value": "7/10",
-            "mistakeId": "FRAC-8.02/m1",
-            "failingStep": "FRAC-8.02/s1",
+            "value": "1 3/8",
+            "mistakeId": "FRAC-8.02/m3",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          },
+          {
+            "value": "1/4",
+            "mistakeId": "FRAC-8.02/m4",
+            "failingStep": "FRAC-8.02/s3",
             "reveals": [
               "FRAC-8.02"
             ]
           },
           {
-            "value": "7/15",
-            "mistakeId": "FRAC-8.02/m2",
+            "value": "1/2",
+            "mistakeId": "FRAC-8.02/m7",
             "failingStep": "FRAC-8.02/s3",
             "reveals": [
               "FRAC-7.02"
-            ]
-          },
-          {
-            "value": "1 19/30",
-            "mistakeId": "FRAC-8.02/m3",
-            "failingStep": "FRAC-8.02/s2",
-            "reveals": [
-              "FRAC-7.05"
             ]
           }
         ]
@@ -5290,40 +5310,31 @@
       },
       {
         "id": "FRAC-8.02/f30-01",
-        "prompt": "Work out 5/8 + 5/6 × 7/8.",
+        "prompt": "Simplify 3/4 ÷ 7/8 - 3/4.",
         "context": null,
-        "answer": "1 17/48",
+        "answer": "3/28",
         "accepted": [
-          "65/48",
-          "1 17/48"
+          "3/28"
         ],
         "form": null,
         "whys": {
-          "FRAC-8.02/s1": "You did the × before the +: × and ÷ go before + and -.",
-          "FRAC-8.02/s2": "You worked the × part first: 5/6 × 7/8 = 35/48.",
-          "FRAC-8.02/s3": "5/6 × 7/8 = 35/48, then 5/8 + 35/48 = 65/48.",
-          "FRAC-8.02/s4": "You wrote 65/48 as the mixed number 1 17/48."
+          "FRAC-8.02/s1": "You did the ÷ before the -: × and ÷ go before + and -.",
+          "FRAC-8.02/s2": "You worked the ÷ part first: 3/4 ÷ 7/8 = 6/7.",
+          "FRAC-8.02/s3": "3/4 ÷ 7/8 = 6/7, then 6/7 - 3/4 = 3/28.",
+          "FRAC-8.02/s4": "You checked 3/28 had no common factor left to cancel."
         },
-        "templateId": "FRAC-8.02/t-std-add-times-unlike",
+        "templateId": "FRAC-8.02/t-std-div-sub",
         "numbers": [
-          "5",
-          "8",
-          "5",
-          "6",
+          "3",
+          "4",
           "7",
-          "8"
+          "8",
+          "3",
+          "4"
         ],
         "distractors": [
           {
-            "value": "5/6",
-            "mistakeId": "FRAC-8.02/m7",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-7.02"
-            ]
-          },
-          {
-            "value": "1 53/192",
+            "value": "6",
             "mistakeId": "FRAC-8.02/m1",
             "failingStep": "FRAC-8.02/s1",
             "reveals": [
@@ -5331,11 +5342,19 @@
             ]
           },
           {
-            "value": "5/7",
-            "mistakeId": "FRAC-8.02/m2",
+            "value": "5/12",
+            "mistakeId": "FRAC-8.02/m3",
+            "failingStep": "FRAC-8.02/s2",
+            "reveals": [
+              "FRAC-7.05"
+            ]
+          },
+          {
+            "value": "6/7",
+            "mistakeId": "FRAC-8.02/m4",
             "failingStep": "FRAC-8.02/s3",
             "reveals": [
-              "FRAC-7.02"
+              "FRAC-8.02"
             ]
           }
         ]
@@ -5503,53 +5522,53 @@
       },
       {
         "id": "FRAC-8.02/f34-01",
-        "prompt": "Calculate 1 1/3 × 1/2 + 3/4, giving your answer as a mixed number.",
+        "prompt": "Simplify 3/4 ÷ 2/3 - 1/4.",
         "context": null,
-        "answer": "1 5/12",
+        "answer": "7/8",
         "accepted": [
-          "17/12",
-          "1 5/12"
+          "7/8",
+          "0.875",
+          "0.8750"
         ],
-        "form": "mixed",
+        "form": null,
         "whys": {
-          "FRAC-8.02/s1": "You did the × before the +: × and ÷ go before + and -.",
-          "FRAC-8.02/s2": "You worked the × part first: 1 1/3 × 1/2 = 2/3.",
-          "FRAC-8.02/s3": "1 1/3 × 1/2 = 2/3, then 2/3 + 3/4 = 17/12.",
-          "FRAC-8.02/s4": "You wrote 17/12 as the mixed number 1 5/12."
+          "FRAC-8.02/s1": "You did the ÷ before the -: × and ÷ go before + and -.",
+          "FRAC-8.02/s2": "You worked the ÷ part first: 3/4 ÷ 2/3 = 9/8.",
+          "FRAC-8.02/s3": "3/4 ÷ 2/3 = 9/8, then 9/8 - 1/4 = 7/8.",
+          "FRAC-8.02/s4": "You checked 7/8 had no common factor left to cancel."
         },
-        "templateId": "FRAC-8.02/t-std-times-add-mixed",
+        "templateId": "FRAC-8.02/t-std-div-sub",
         "numbers": [
-          "1",
-          "1",
           "3",
-          "1",
+          "4",
           "2",
           "3",
+          "1",
           "4"
         ],
         "distractors": [
           {
-            "value": "1 2/3",
-            "mistakeId": "FRAC-8.02/m1",
-            "failingStep": "FRAC-8.02/s1",
+            "value": "1 1/8",
+            "mistakeId": "FRAC-8.02/m4",
+            "failingStep": "FRAC-8.02/s3",
             "reveals": [
               "FRAC-8.02"
             ]
           },
           {
-            "value": "5/7",
-            "mistakeId": "FRAC-8.02/m2",
-            "failingStep": "FRAC-8.02/s3",
+            "value": "1/4",
+            "mistakeId": "FRAC-8.02/m6",
+            "failingStep": "FRAC-8.02/s2",
             "reveals": [
-              "FRAC-7.02"
+              "FRAC-7.10"
             ]
           },
           {
-            "value": "1 1/8",
-            "mistakeId": "FRAC-8.02/m3",
-            "failingStep": "FRAC-8.02/s2",
+            "value": "1",
+            "mistakeId": "FRAC-8.02/m7",
+            "failingStep": "FRAC-8.02/s3",
             "reveals": [
-              "FRAC-7.05"
+              "FRAC-7.02"
             ]
           }
         ]
@@ -5611,32 +5630,41 @@
       },
       {
         "id": "FRAC-8.02/f37-01",
-        "prompt": "Simplify 5/6 ÷ 2/5 - 1/4.",
+        "prompt": "Evaluate 4 1/3 - 2/3 ÷ 1/3.",
         "context": null,
-        "answer": "1 5/6",
+        "answer": "2 1/3",
         "accepted": [
-          "11/6",
-          "1 5/6"
+          "7/3",
+          "2 1/3"
         ],
         "form": null,
         "whys": {
           "FRAC-8.02/s1": "You did the ÷ before the -: × and ÷ go before + and -.",
-          "FRAC-8.02/s2": "You worked the ÷ part first: 5/6 ÷ 2/5 = 25/12.",
-          "FRAC-8.02/s3": "5/6 ÷ 2/5 = 25/12, then 25/12 - 1/4 = 11/6.",
-          "FRAC-8.02/s4": "You wrote 11/6 as the mixed number 1 5/6."
+          "FRAC-8.02/s2": "You worked the ÷ part first: 2/3 ÷ 1/3 = 2.",
+          "FRAC-8.02/s3": "2/3 ÷ 1/3 = 2, then 4 1/3 - 2 = 7/3.",
+          "FRAC-8.02/s4": "You wrote 7/3 as the mixed number 2 1/3."
         },
-        "templateId": "FRAC-8.02/t-std-div-sub",
+        "templateId": "FRAC-8.02/t-std-sub-div-mixed",
         "numbers": [
-          "5",
-          "6",
-          "2",
-          "5",
+          "4",
           "1",
-          "4"
+          "3",
+          "2",
+          "3",
+          "1",
+          "3"
         ],
         "distractors": [
           {
-            "value": "1/12",
+            "value": "2",
+            "mistakeId": "FRAC-8.02/m4",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          },
+          {
+            "value": "4 1/9",
             "mistakeId": "FRAC-8.02/m6",
             "failingStep": "FRAC-8.02/s2",
             "reveals": [
@@ -5644,19 +5672,11 @@
             ]
           },
           {
-            "value": "2",
+            "value": "3 2/3",
             "mistakeId": "FRAC-8.02/m7",
             "failingStep": "FRAC-8.02/s3",
             "reveals": [
               "FRAC-7.02"
-            ]
-          },
-          {
-            "value": "5 5/9",
-            "mistakeId": "FRAC-8.02/m1",
-            "failingStep": "FRAC-8.02/s1",
-            "reveals": [
-              "FRAC-8.02"
             ]
           }
         ]
@@ -5985,35 +6005,35 @@
       },
       {
         "id": "FRAC-8.02/f44-01",
-        "prompt": "Find the value of 3 1/2 - 1/2 ÷ 7/8 + 5/6.",
+        "prompt": "Evaluate 3 3/5 - 1/5 ÷ 1/2.",
         "context": null,
-        "answer": "3 16/21",
+        "answer": "3 1/5",
         "accepted": [
-          "79/21",
-          "3 16/21"
+          "16/5",
+          "3 1/5",
+          "3.2",
+          "3.20"
         ],
         "form": null,
         "whys": {
-          "FRAC-8.02/s1": "You did the ÷ in the middle before the - and the +.",
-          "FRAC-8.02/s2": "You worked 1/2 ÷ 7/8 = 4/7.",
-          "FRAC-8.02/s3": "1/2 ÷ 7/8 = 4/7, then 3 1/2 - 4/7 + 5/6 = 79/21.",
-          "FRAC-8.02/s4": "You wrote 79/21 as the mixed number 3 16/21."
+          "FRAC-8.02/s1": "You did the ÷ before the -: × and ÷ go before + and -.",
+          "FRAC-8.02/s2": "You worked the ÷ part first: 1/5 ÷ 1/2 = 2/5.",
+          "FRAC-8.02/s3": "1/5 ÷ 1/2 = 2/5, then 3 3/5 - 2/5 = 16/5.",
+          "FRAC-8.02/s4": "You wrote 16/5 as the mixed number 3 1/5."
         },
-        "templateId": "FRAC-8.02/t-std-three-operations",
+        "templateId": "FRAC-8.02/t-std-sub-div-mixed",
         "numbers": [
           "3",
-          "1",
-          "2",
-          "1",
-          "2",
-          "7",
-          "8",
+          "3",
           "5",
-          "6"
+          "1",
+          "5",
+          "1",
+          "2"
         ],
         "distractors": [
           {
-            "value": "4 11/42",
+            "value": "6 4/5",
             "mistakeId": "FRAC-8.02/m1",
             "failingStep": "FRAC-8.02/s1",
             "reveals": [
@@ -6021,7 +6041,7 @@
             ]
           },
           {
-            "value": "2 7/12",
+            "value": "1 1/10",
             "mistakeId": "FRAC-8.02/m3",
             "failingStep": "FRAC-8.02/s2",
             "reveals": [
@@ -6029,7 +6049,7 @@
             ]
           },
           {
-            "value": "4/7",
+            "value": "2/5",
             "mistakeId": "FRAC-8.02/m4",
             "failingStep": "FRAC-8.02/s3",
             "reveals": [
@@ -6256,35 +6276,41 @@
       },
       {
         "id": "FRAC-8.02/f49-01",
-        "prompt": "Evaluate 5 3/5 - 1/2 ÷ 1/8.",
+        "prompt": "Evaluate 3 1/3 - 1/4 ÷ 2/5.",
         "context": null,
-        "answer": "1 3/5",
+        "answer": "2 17/24",
         "accepted": [
-          "8/5",
-          "1 3/5",
-          "1.6",
-          "1.60"
+          "65/24",
+          "2 17/24"
         ],
         "form": null,
         "whys": {
           "FRAC-8.02/s1": "You did the ÷ before the -: × and ÷ go before + and -.",
-          "FRAC-8.02/s2": "You worked the ÷ part first: 1/2 ÷ 1/8 = 4.",
-          "FRAC-8.02/s3": "1/2 ÷ 1/8 = 4, then 5 3/5 - 4 = 8/5.",
-          "FRAC-8.02/s4": "You wrote 8/5 as the mixed number 1 3/5."
+          "FRAC-8.02/s2": "You worked the ÷ part first: 1/4 ÷ 2/5 = 5/8.",
+          "FRAC-8.02/s3": "1/4 ÷ 2/5 = 5/8, then 3 1/3 - 5/8 = 65/24.",
+          "FRAC-8.02/s4": "You wrote 65/24 as the mixed number 2 17/24."
         },
         "templateId": "FRAC-8.02/t-std-sub-div-mixed",
         "numbers": [
-          "5",
           "3",
-          "5",
           "1",
+          "3",
+          "1",
+          "4",
           "2",
-          "1",
-          "8"
+          "5"
         ],
         "distractors": [
           {
-            "value": "40 4/5",
+            "value": "5/24",
+            "mistakeId": "FRAC-8.02/m7",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-7.02"
+            ]
+          },
+          {
+            "value": "7 17/24",
             "mistakeId": "FRAC-8.02/m1",
             "failingStep": "FRAC-8.02/s1",
             "reveals": [
@@ -6292,19 +6318,11 @@
             ]
           },
           {
-            "value": "5 7/20",
+            "value": "1 11/15",
             "mistakeId": "FRAC-8.02/m3",
             "failingStep": "FRAC-8.02/s2",
             "reveals": [
               "FRAC-7.05"
-            ]
-          },
-          {
-            "value": "4",
-            "mistakeId": "FRAC-8.02/m4",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-8.02"
             ]
           }
         ]
@@ -6420,35 +6438,39 @@
       },
       {
         "id": "FRAC-8.02/f52-01",
-        "prompt": "Find the value of 4 1/2 - 1/6 × 1/6 + 3/4.",
+        "prompt": "Work out 1/5 + 2/3 × 1/2.",
         "context": null,
-        "answer": "5 2/9",
+        "answer": "8/15",
         "accepted": [
-          "47/9",
-          "5 2/9"
+          "8/15"
         ],
         "form": null,
         "whys": {
-          "FRAC-8.02/s1": "You did the × in the middle before the - and the +.",
-          "FRAC-8.02/s2": "You worked 1/6 × 1/6 = 1/36.",
-          "FRAC-8.02/s3": "1/6 × 1/6 = 1/36, then 4 1/2 - 1/36 + 3/4 = 47/9.",
-          "FRAC-8.02/s4": "You wrote 47/9 as the mixed number 5 2/9."
+          "FRAC-8.02/s1": "You did the × before the +: × and ÷ go before + and -.",
+          "FRAC-8.02/s2": "You worked the × part first: 2/3 × 1/2 = 1/3.",
+          "FRAC-8.02/s3": "2/3 × 1/2 = 1/3, then 1/5 + 1/3 = 8/15.",
+          "FRAC-8.02/s4": "You checked 8/15 had no common factor left to cancel."
         },
-        "templateId": "FRAC-8.02/t-std-three-operations",
+        "templateId": "FRAC-8.02/t-std-add-times-unlike",
         "numbers": [
-          "4",
           "1",
+          "5",
           "2",
-          "1",
-          "6",
-          "1",
-          "6",
           "3",
-          "4"
+          "1",
+          "2"
         ],
         "distractors": [
           {
-            "value": "1 17/36",
+            "value": "2/15",
+            "mistakeId": "FRAC-8.02/m7",
+            "failingStep": "FRAC-8.02/s3",
+            "reveals": [
+              "FRAC-7.02"
+            ]
+          },
+          {
+            "value": "13/30",
             "mistakeId": "FRAC-8.02/m1",
             "failingStep": "FRAC-8.02/s1",
             "reveals": [
@@ -6456,19 +6478,11 @@
             ]
           },
           {
-            "value": "4 1/4",
-            "mistakeId": "FRAC-8.02/m3",
-            "failingStep": "FRAC-8.02/s2",
-            "reveals": [
-              "FRAC-7.05"
-            ]
-          },
-          {
-            "value": "1/36",
-            "mistakeId": "FRAC-8.02/m4",
+            "value": "1/4",
+            "mistakeId": "FRAC-8.02/m2",
             "failingStep": "FRAC-8.02/s3",
             "reveals": [
-              "FRAC-8.02"
+              "FRAC-7.02"
             ]
           }
         ]
@@ -6528,35 +6542,43 @@
       },
       {
         "id": "FRAC-8.02/f54-01",
-        "prompt": "Find the value of 3 1/2 - 1/5 ÷ 1/3 + 2/3.",
+        "prompt": "Evaluate 5 1/2 - 4/5 ÷ 1/2.",
         "context": null,
-        "answer": "3 17/30",
+        "answer": "3 9/10",
         "accepted": [
-          "107/30",
-          "3 17/30"
+          "39/10",
+          "3 9/10",
+          "3.9",
+          "3.90"
         ],
         "form": null,
         "whys": {
-          "FRAC-8.02/s1": "You did the ÷ in the middle before the - and the +.",
-          "FRAC-8.02/s2": "You worked 1/5 ÷ 1/3 = 3/5.",
-          "FRAC-8.02/s3": "1/5 ÷ 1/3 = 3/5, then 3 1/2 - 3/5 + 2/3 = 107/30.",
-          "FRAC-8.02/s4": "You wrote 107/30 as the mixed number 3 17/30."
+          "FRAC-8.02/s1": "You did the ÷ before the -: × and ÷ go before + and -.",
+          "FRAC-8.02/s2": "You worked the ÷ part first: 4/5 ÷ 1/2 = 8/5.",
+          "FRAC-8.02/s3": "4/5 ÷ 1/2 = 8/5, then 5 1/2 - 8/5 = 39/10.",
+          "FRAC-8.02/s4": "You wrote 39/10 as the mixed number 3 9/10."
         },
-        "templateId": "FRAC-8.02/t-std-three-operations",
+        "templateId": "FRAC-8.02/t-std-sub-div-mixed",
         "numbers": [
-          "3",
-          "1",
-          "2",
-          "1",
           "5",
           "1",
-          "3",
           "2",
-          "3"
+          "4",
+          "5",
+          "1",
+          "2"
         ],
         "distractors": [
           {
-            "value": "2 1/2",
+            "value": "9 2/5",
+            "mistakeId": "FRAC-8.02/m1",
+            "failingStep": "FRAC-8.02/s1",
+            "reveals": [
+              "FRAC-8.02"
+            ]
+          },
+          {
+            "value": "4 7/8",
             "mistakeId": "FRAC-8.02/m3",
             "failingStep": "FRAC-8.02/s2",
             "reveals": [
@@ -6564,16 +6586,8 @@
             ]
           },
           {
-            "value": "3/5",
+            "value": "1 3/5",
             "mistakeId": "FRAC-8.02/m4",
-            "failingStep": "FRAC-8.02/s3",
-            "reveals": [
-              "FRAC-8.02"
-            ]
-          },
-          {
-            "value": "2 7/30",
-            "mistakeId": "FRAC-8.02/m5",
             "failingStep": "FRAC-8.02/s3",
             "reveals": [
               "FRAC-8.02"
@@ -6693,43 +6707,31 @@
       },
       {
         "id": "FRAC-8.02/f57-01",
-        "prompt": "Calculate 2 1/2 × 3/5 + 4/5, giving your answer as a mixed number.",
+        "prompt": "Work out 5/6 + 1/6 × 7/8.",
         "context": null,
-        "answer": "2 3/10",
+        "answer": "47/48",
         "accepted": [
-          "23/10",
-          "2 3/10",
-          "2.3",
-          "2.30"
+          "47/48"
         ],
-        "form": "mixed",
+        "form": null,
         "whys": {
           "FRAC-8.02/s1": "You did the × before the +: × and ÷ go before + and -.",
-          "FRAC-8.02/s2": "You worked the × part first: 2 1/2 × 3/5 = 3/2.",
-          "FRAC-8.02/s3": "2 1/2 × 3/5 = 3/2, then 3/2 + 4/5 = 23/10.",
-          "FRAC-8.02/s4": "You wrote 23/10 as the mixed number 2 3/10."
+          "FRAC-8.02/s2": "You worked the × part first: 1/6 × 7/8 = 7/48.",
+          "FRAC-8.02/s3": "1/6 × 7/8 = 7/48, then 5/6 + 7/48 = 47/48.",
+          "FRAC-8.02/s4": "You checked 47/48 had no common factor left to cancel."
         },
-        "templateId": "FRAC-8.02/t-std-times-add-mixed",
+        "templateId": "FRAC-8.02/t-std-add-times-unlike",
         "numbers": [
-          "2",
-          "1",
-          "2",
-          "3",
           "5",
-          "4",
-          "5"
+          "6",
+          "1",
+          "6",
+          "7",
+          "8"
         ],
         "distractors": [
           {
-            "value": "1 1/25",
-            "mistakeId": "FRAC-8.02/m3",
-            "failingStep": "FRAC-8.02/s2",
-            "reveals": [
-              "FRAC-7.05"
-            ]
-          },
-          {
-            "value": "1 1/2",
+            "value": "7/48",
             "mistakeId": "FRAC-8.02/m4",
             "failingStep": "FRAC-8.02/s3",
             "reveals": [
@@ -6737,11 +6739,19 @@
             ]
           },
           {
-            "value": "7/10",
+            "value": "1/4",
             "mistakeId": "FRAC-8.02/m7",
             "failingStep": "FRAC-8.02/s3",
             "reveals": [
               "FRAC-7.02"
+            ]
+          },
+          {
+            "value": "7/8",
+            "mistakeId": "FRAC-8.02/m1",
+            "failingStep": "FRAC-8.02/s1",
+            "reveals": [
+              "FRAC-8.02"
             ]
           }
         ]
@@ -6913,55 +6923,53 @@
       },
       {
         "id": "FRAC-8.02/f62-01",
-        "prompt": "Calculate 1 1/4 × 1/2 + 3/8, giving your answer as a mixed number.",
+        "prompt": "Calculate 2 2/3 × 1/2 + 1/2, giving your answer as a mixed number.",
         "context": null,
-        "answer": "1",
+        "answer": "1 5/6",
         "accepted": [
-          "1",
-          "1.0",
-          "+1",
-          "1.00"
+          "11/6",
+          "1 5/6"
         ],
         "form": "mixed",
         "whys": {
           "FRAC-8.02/s1": "You did the × before the +: × and ÷ go before + and -.",
-          "FRAC-8.02/s2": "You worked the × part first: 1 1/4 × 1/2 = 5/8.",
-          "FRAC-8.02/s3": "1 1/4 × 1/2 = 5/8, then 5/8 + 3/8 = 1.",
-          "FRAC-8.02/s4": "You saw the answer came out as the whole number 1."
+          "FRAC-8.02/s2": "You worked the × part first: 2 2/3 × 1/2 = 4/3.",
+          "FRAC-8.02/s3": "2 2/3 × 1/2 = 4/3, then 4/3 + 1/2 = 11/6.",
+          "FRAC-8.02/s4": "You wrote 11/6 as the mixed number 1 5/6."
         },
         "templateId": "FRAC-8.02/t-std-times-add-mixed",
         "numbers": [
-          "1",
-          "1",
-          "4",
-          "1",
+          "2",
           "2",
           "3",
-          "8"
+          "1",
+          "2",
+          "1",
+          "2"
         ],
         "distractors": [
           {
-            "value": "1 3/32",
-            "mistakeId": "FRAC-8.02/m1",
-            "failingStep": "FRAC-8.02/s1",
+            "value": "1 1/3",
+            "mistakeId": "FRAC-8.02/m4",
+            "failingStep": "FRAC-8.02/s3",
             "reveals": [
               "FRAC-8.02"
             ]
           },
           {
-            "value": "1/2",
-            "mistakeId": "FRAC-8.02/m2",
+            "value": "5/6",
+            "mistakeId": "FRAC-8.02/m7",
             "failingStep": "FRAC-8.02/s3",
             "reveals": [
               "FRAC-7.02"
             ]
           },
           {
-            "value": "31/40",
-            "mistakeId": "FRAC-8.02/m3",
-            "failingStep": "FRAC-8.02/s2",
+            "value": "2 2/3",
+            "mistakeId": "FRAC-8.02/m1",
+            "failingStep": "FRAC-8.02/s1",
             "reveals": [
-              "FRAC-7.05"
+              "FRAC-8.02"
             ]
           }
         ]

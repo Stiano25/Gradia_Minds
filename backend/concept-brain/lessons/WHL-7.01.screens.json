@@ -9,6 +9,7 @@
    ]
   },
   {
+   "steps": ["s1", "s2"],
    "instruction": "Split the number into groups of three. Press the buttons.",
    "reveal": [
     {
@@ -28,9 +29,10 @@
    ]
   },
   {
+   "steps": ["s2"],
    "instruction": "Check. Which place is the 7 in?",
    "check": {
-    "question": "Which place is the digit 7 in?",
+    "question": "In 3,274,189, which place is the digit 7 in?",
     "choices": [
      { "t": "Ten thousands", "ok": true, "why": "The 7 is the middle digit of the thousands group, so it is ten thousands." },
      { "t": "Thousands", "why": "The 4 is the thousands. The 7 sits one place higher." },
@@ -39,6 +41,7 @@
    }
   },
   {
+   "steps": ["s3"],
    "instruction": "Work out what the 7 is worth.",
    "big": [
     [ { "t": "7 × 10,000" } ]
@@ -61,6 +64,7 @@
    "mistake": { "wrong": "Total value of 7 = 7", "note": "7 is only the digit. In this number it means seven ten thousands, far more than 7." }
   },
   {
+   "steps": ["s2", "s3"],
    "instruction": "Same digit, different place. Press the buttons.",
    "big": [
     [ { "t": "9,162,045" } ]
@@ -94,6 +98,7 @@
    }
   },
   {
+   "steps": ["s3"],
    "instruction": "Compare two digits. Press the buttons.",
    "big": [
     [ { "t": "In 25,306,418, find the difference between the total values of 5 and 3." } ]
@@ -138,19 +143,19 @@
      "rows": [
       [ { "t": "7 × 10,000 = 70,000" } ]
      ],
-     "lines": [ "Check by counting: the 7 is in the ten thousands place." ]
+     "lines": [ "Check by counting: in 3,274,189, the 7 is in the ten thousands place." ]
     }
    ]
   },
   {
    "instruction": "Ready to try alone?",
    "check": {
-    "question": "In 8,452,630, what is the total value of the 5?",
+    "question": "In 2,736,480, what is the total value of the 3?",
     "choices": [
-     { "t": "50,000", "ok": true, "why": "The 5 is in the ten thousands place, so 5 × 10,000 = 50,000." },
-     { "t": "5,000", "why": "The 5 is not in the thousands place. Count the places again." },
-     { "t": "500,000", "why": "That would be the 5 in the hundred thousands place." },
-     { "t": "5", "why": "5 is only the digit. Its value here is far bigger." }
+     { "t": "30,000", "ok": true, "why": "The 3 is in the ten thousands place, so 3 × 10,000 = 30,000." },
+     { "t": "3,000", "why": "The 3 is not in the thousands place. Count the places again." },
+     { "t": "300,000", "why": "That would be the 3 in the hundred thousands place." },
+     { "t": "3", "why": "3 is only the digit. Its value here is far bigger." }
     ]
    }
   }

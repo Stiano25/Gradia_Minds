@@ -83,6 +83,9 @@
       }
     },
     {
+      "stepsInExample": [
+        "s1"
+      ],
       "instruction": "Work 2.4 × 3. [[Press]] the buttons.",
       "big": [
         [
@@ -125,6 +128,9 @@
       ]
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "How many decimal places does 2.4 have?",
       "check": {
         "choices": [
@@ -145,7 +151,10 @@
       }
     },
     {
-      "instruction": "345 × 6 = 2070. So where does the point go?",
+      "steps": [
+        "s3"
+      ],
+      "instruction": "345 × 6 = 2070. Where's the point in 3.45 × 6?",
       "check": {
         "choices": [
           {
@@ -368,10 +377,13 @@
       },
       "mistake": {
         "wrong": "3.45 × 6 = 2.07",
-        "note": "3.45 is about 3. Five lots of 3 is 15, so 20.7 fits."
+        "note": "3.45 is about 3. Six lots of 3 is 18, so 20.7 fits."
       }
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "Careful. Is 0.7 × 5 bigger or smaller than 0.7?",
       "check": {
         "choices": [
@@ -577,7 +589,7 @@
           "DEC-7.02/s1": "Without the point: 718 × 2 = 1436.",
           "DEC-7.02/s2": "You counted 2 decimal places in 7.18.",
           "DEC-7.02/s3": "718 × 2 = 1436. Then give it 2 decimal places: 14.36.",
-          "DEC-7.02/s4": "You rounded 7.18 to 7, and 7 × 2 is near 14.36."
+          "DEC-7.02/s4": "7.18 is between 7 and 8, so the answer is between 7 × 2 = 14 and 8 × 2 = 16."
         },
         "templateId": "DEC-7.02/t-easy-litres",
         "numbers": [
@@ -627,7 +639,7 @@
           "DEC-7.02/s1": "Without the point: 55 × 3 = 165.",
           "DEC-7.02/s2": "You counted 1 decimal place in 5.5.",
           "DEC-7.02/s3": "55 × 3 = 165. Then give it 1 decimal place: 16.5.",
-          "DEC-7.02/s4": "You rounded 5.5 to 6, and 6 × 3 is near 16.5."
+          "DEC-7.02/s4": "5.5 is between 5 and 6, so the answer is between 5 × 3 = 15 and 6 × 3 = 18."
         },
         "templateId": "DEC-7.02/t-easy-product-of",
         "numbers": [
@@ -677,7 +689,7 @@
           "DEC-7.02/s1": "Without the point: 52 × 3 = 156.",
           "DEC-7.02/s2": "You counted 1 decimal place in 5.2.",
           "DEC-7.02/s3": "52 × 3 = 156. Then give it 1 decimal place: 15.6.",
-          "DEC-7.02/s4": "You rounded 5.2 to 5, and 5 × 3 is near 15.6."
+          "DEC-7.02/s4": "5.2 is between 5 and 6, so the answer is between 5 × 3 = 15 and 6 × 3 = 18."
         },
         "templateId": "DEC-7.02/t-easy-product-of",
         "numbers": [
@@ -727,7 +739,7 @@
           "DEC-7.02/s1": "Without the point: 17 × 4 = 68.",
           "DEC-7.02/s2": "You counted 1 decimal place in 1.7.",
           "DEC-7.02/s3": "17 × 4 = 68. Then give it 1 decimal place: 6.8.",
-          "DEC-7.02/s4": "You rounded 1.7 to 2, and 2 × 4 is near 6.8."
+          "DEC-7.02/s4": "1.7 is between 1 and 2, so the answer is between 1 × 4 = 4 and 2 × 4 = 8."
         },
         "templateId": "DEC-7.02/t-easy-work-out",
         "numbers": [
@@ -777,7 +789,7 @@
           "DEC-7.02/s1": "Without the point: 28 × 9 = 252.",
           "DEC-7.02/s2": "You counted 1 decimal place in 2.8.",
           "DEC-7.02/s3": "28 × 9 = 252. Then give it 1 decimal place: 25.2.",
-          "DEC-7.02/s4": "You rounded 2.8 to 3, and 3 × 9 is near 25.2."
+          "DEC-7.02/s4": "2.8 is between 2 and 3, so the answer is between 2 × 9 = 18 and 3 × 9 = 27."
         },
         "templateId": "DEC-7.02/t-easy-calculate",
         "numbers": [
@@ -836,7 +848,7 @@
           "DEC-7.02/s1": "Without the point: 498 × 6 = 2988.",
           "DEC-7.02/s2": "You counted 2 decimal places in 4.98.",
           "DEC-7.02/s3": "498 × 6 = 2988. Then give it 2 decimal places: 29.88.",
-          "DEC-7.02/s4": "You rounded 4.98 to 5, and 5 × 6 is near 29.88."
+          "DEC-7.02/s4": "4.98 is between 4 and 5, so the answer is between 4 × 6 = 24 and 5 × 6 = 30."
         },
         "templateId": "DEC-7.02/t-easy-litres",
         "numbers": [
@@ -886,7 +898,7 @@
           "DEC-7.02/s1": "Without the point: 27 × 2 = 54.",
           "DEC-7.02/s2": "You counted 1 decimal place in 2.7.",
           "DEC-7.02/s3": "27 × 2 = 54. Then give it 1 decimal place: 5.4.",
-          "DEC-7.02/s4": "You rounded 2.7 to 3, and 3 × 2 is near 5.4."
+          "DEC-7.02/s4": "2.7 is between 2 and 3, so the answer is between 2 × 2 = 4 and 3 × 2 = 6."
         },
         "templateId": "DEC-7.02/t-easy-work-out",
         "numbers": [
@@ -936,7 +948,7 @@
           "DEC-7.02/s1": "Without the point: 91 × 6 = 546.",
           "DEC-7.02/s2": "You counted 1 decimal place in 9.1.",
           "DEC-7.02/s3": "91 × 6 = 546. Then give it 1 decimal place: 54.6.",
-          "DEC-7.02/s4": "You rounded 9.1 to 9, and 9 × 6 is near 54.6."
+          "DEC-7.02/s4": "9.1 is between 9 and 10, so the answer is between 9 × 6 = 54 and 10 × 6 = 60."
         },
         "templateId": "DEC-7.02/t-easy-work-out",
         "numbers": [
@@ -986,7 +998,7 @@
           "DEC-7.02/s1": "Without the point: 53 × 4 = 212.",
           "DEC-7.02/s2": "You counted 1 decimal place in 5.3.",
           "DEC-7.02/s3": "53 × 4 = 212. Then give it 1 decimal place: 21.2.",
-          "DEC-7.02/s4": "You rounded 5.3 to 5, and 5 × 4 is near 21.2."
+          "DEC-7.02/s4": "5.3 is between 5 and 6, so the answer is between 5 × 4 = 20 and 6 × 4 = 24."
         },
         "templateId": "DEC-7.02/t-easy-work-out",
         "numbers": [
@@ -1045,7 +1057,7 @@
           "DEC-7.02/s1": "Without the point: 787 × 8 = 6296.",
           "DEC-7.02/s2": "You counted 2 decimal places in 7.87.",
           "DEC-7.02/s3": "787 × 8 = 6296. Then give it 2 decimal places: 62.96.",
-          "DEC-7.02/s4": "You rounded 7.87 to 8, and 8 × 8 is near 62.96."
+          "DEC-7.02/s4": "7.87 is between 7 and 8, so the answer is between 7 × 8 = 56 and 8 × 8 = 64."
         },
         "templateId": "DEC-7.02/t-easy-litres",
         "numbers": [
@@ -1095,7 +1107,7 @@
           "DEC-7.02/s1": "Without the point: 22 × 6 = 132.",
           "DEC-7.02/s2": "You counted 1 decimal place in 2.2.",
           "DEC-7.02/s3": "22 × 6 = 132. Then give it 1 decimal place: 13.2.",
-          "DEC-7.02/s4": "You rounded 2.2 to 2, and 2 × 6 is near 13.2."
+          "DEC-7.02/s4": "2.2 is between 2 and 3, so the answer is between 2 × 6 = 12 and 3 × 6 = 18."
         },
         "templateId": "DEC-7.02/t-easy-calculate",
         "numbers": [
@@ -1145,7 +1157,7 @@
           "DEC-7.02/s1": "Without the point: 24 × 5 = 120.",
           "DEC-7.02/s2": "You counted 1 decimal place in 2.4.",
           "DEC-7.02/s3": "24 × 5 = 120. Then give it 1 decimal place: 12.",
-          "DEC-7.02/s4": "You rounded 2.4 to 2, and 2 × 5 is near 12."
+          "DEC-7.02/s4": "2.4 is between 2 and 3, so the answer is between 2 × 5 = 10 and 3 × 5 = 15."
         },
         "templateId": "DEC-7.02/t-easy-work-out",
         "numbers": [
@@ -1195,7 +1207,7 @@
           "DEC-7.02/s1": "Without the point: 48 × 9 = 432.",
           "DEC-7.02/s2": "You counted 1 decimal place in 4.8.",
           "DEC-7.02/s3": "48 × 9 = 432. Then give it 1 decimal place: 43.2.",
-          "DEC-7.02/s4": "You rounded 4.8 to 5, and 5 × 9 is near 43.2."
+          "DEC-7.02/s4": "4.8 is between 4 and 5, so the answer is between 4 × 9 = 36 and 5 × 9 = 45."
         },
         "templateId": "DEC-7.02/t-easy-calculate",
         "numbers": [
@@ -1245,7 +1257,7 @@
           "DEC-7.02/s1": "Without the point: 72 × 8 = 576.",
           "DEC-7.02/s2": "You counted 1 decimal place in 7.2.",
           "DEC-7.02/s3": "72 × 8 = 576. Then give it 1 decimal place: 57.6.",
-          "DEC-7.02/s4": "You rounded 7.2 to 7, and 7 × 8 is near 57.6."
+          "DEC-7.02/s4": "7.2 is between 7 and 8, so the answer is between 7 × 8 = 56 and 8 × 8 = 64."
         },
         "templateId": "DEC-7.02/t-easy-calculate",
         "numbers": [
@@ -1304,7 +1316,7 @@
           "DEC-7.02/s1": "Without the point: 853 × 3 = 2559.",
           "DEC-7.02/s2": "You counted 2 decimal places in 8.53.",
           "DEC-7.02/s3": "853 × 3 = 2559. Then give it 2 decimal places: 25.59.",
-          "DEC-7.02/s4": "You rounded 8.53 to 9, and 9 × 3 is near 25.59."
+          "DEC-7.02/s4": "8.53 is between 8 and 9, so the answer is between 8 × 3 = 24 and 9 × 3 = 27."
         },
         "templateId": "DEC-7.02/t-easy-litres",
         "numbers": [
@@ -1354,7 +1366,7 @@
           "DEC-7.02/s1": "Without the point: 17 × 5 = 85.",
           "DEC-7.02/s2": "You counted 1 decimal place in 1.7.",
           "DEC-7.02/s3": "17 × 5 = 85. Then give it 1 decimal place: 8.5.",
-          "DEC-7.02/s4": "You rounded 1.7 to 2, and 2 × 5 is near 8.5."
+          "DEC-7.02/s4": "1.7 is between 1 and 2, so the answer is between 1 × 5 = 5 and 2 × 5 = 10."
         },
         "templateId": "DEC-7.02/t-easy-product-of",
         "numbers": [
@@ -1404,7 +1416,7 @@
           "DEC-7.02/s1": "Without the point: 85 × 7 = 595.",
           "DEC-7.02/s2": "You counted 1 decimal place in 8.5.",
           "DEC-7.02/s3": "85 × 7 = 595. Then give it 1 decimal place: 59.5.",
-          "DEC-7.02/s4": "You rounded 8.5 to 9, and 9 × 7 is near 59.5."
+          "DEC-7.02/s4": "8.5 is between 8 and 9, so the answer is between 8 × 7 = 56 and 9 × 7 = 63."
         },
         "templateId": "DEC-7.02/t-easy-calculate",
         "numbers": [
@@ -1463,7 +1475,7 @@
           "DEC-7.02/s1": "Without the point: 555 × 7 = 3885.",
           "DEC-7.02/s2": "You counted 2 decimal places in 5.55.",
           "DEC-7.02/s3": "555 × 7 = 3885. Then give it 2 decimal places: 38.85.",
-          "DEC-7.02/s4": "You rounded 5.55 to 6, and 6 × 7 is near 38.85."
+          "DEC-7.02/s4": "5.55 is between 5 and 6, so the answer is between 5 × 7 = 35 and 6 × 7 = 42."
         },
         "templateId": "DEC-7.02/t-easy-litres",
         "numbers": [
@@ -1513,7 +1525,7 @@
           "DEC-7.02/s1": "Without the point: 865 × 4 = 3460.",
           "DEC-7.02/s2": "You counted 2 decimal places in 8.65.",
           "DEC-7.02/s3": "865 × 4 = 3460. Then give it 2 decimal places: 34.6.",
-          "DEC-7.02/s4": "You rounded 8.65 to 9, and 9 × 4 is near 34.6."
+          "DEC-7.02/s4": "8.65 is between 8 and 9, so the answer is between 8 × 4 = 32 and 9 × 4 = 36."
         },
         "templateId": "DEC-7.02/t-easy-product-of",
         "numbers": [
@@ -1563,7 +1575,7 @@
           "DEC-7.02/s1": "Without the point: 14 × 4 = 56.",
           "DEC-7.02/s2": "You counted 1 decimal place in 1.4.",
           "DEC-7.02/s3": "14 × 4 = 56. Then give it 1 decimal place: 5.6.",
-          "DEC-7.02/s4": "You rounded 1.4 to 1, and 1 × 4 is near 5.6."
+          "DEC-7.02/s4": "1.4 is between 1 and 2, so the answer is between 1 × 4 = 4 and 2 × 4 = 8."
         },
         "templateId": "DEC-7.02/t-easy-work-out",
         "numbers": [
@@ -1613,7 +1625,7 @@
           "DEC-7.02/s1": "Without the point: 79 × 3 = 237.",
           "DEC-7.02/s2": "You counted 1 decimal place in 7.9.",
           "DEC-7.02/s3": "79 × 3 = 237. Then give it 1 decimal place: 23.7.",
-          "DEC-7.02/s4": "You rounded 7.9 to 8, and 8 × 3 is near 23.7."
+          "DEC-7.02/s4": "7.9 is between 7 and 8, so the answer is between 7 × 3 = 21 and 8 × 3 = 24."
         },
         "templateId": "DEC-7.02/t-easy-product-of",
         "numbers": [
@@ -1663,7 +1675,7 @@
           "DEC-7.02/s1": "Without the point: 88 × 3 = 264.",
           "DEC-7.02/s2": "You counted 1 decimal place in 8.8.",
           "DEC-7.02/s3": "88 × 3 = 264. Then give it 1 decimal place: 26.4.",
-          "DEC-7.02/s4": "You rounded 8.8 to 9, and 9 × 3 is near 26.4."
+          "DEC-7.02/s4": "8.8 is between 8 and 9, so the answer is between 8 × 3 = 24 and 9 × 3 = 27."
         },
         "templateId": "DEC-7.02/t-easy-work-out",
         "numbers": [
@@ -1713,7 +1725,7 @@
           "DEC-7.02/s1": "Without the point: 25 × 6 = 150.",
           "DEC-7.02/s2": "You counted 1 decimal place in 2.5.",
           "DEC-7.02/s3": "25 × 6 = 150. Then give it 1 decimal place: 15.",
-          "DEC-7.02/s4": "You rounded 2.5 to 3, and 3 × 6 is near 15."
+          "DEC-7.02/s4": "2.5 is between 2 and 3, so the answer is between 2 × 6 = 12 and 3 × 6 = 18."
         },
         "templateId": "DEC-7.02/t-easy-work-out",
         "numbers": [
@@ -1763,7 +1775,7 @@
           "DEC-7.02/s1": "Without the point: 77 × 6 = 462.",
           "DEC-7.02/s2": "You counted 1 decimal place in 7.7.",
           "DEC-7.02/s3": "77 × 6 = 462. Then give it 1 decimal place: 46.2.",
-          "DEC-7.02/s4": "You rounded 7.7 to 8, and 8 × 6 is near 46.2."
+          "DEC-7.02/s4": "7.7 is between 7 and 8, so the answer is between 7 × 6 = 42 and 8 × 6 = 48."
         },
         "templateId": "DEC-7.02/t-easy-calculate",
         "numbers": [
@@ -1813,7 +1825,7 @@
           "DEC-7.02/s1": "Without the point: 31 × 9 = 279.",
           "DEC-7.02/s2": "You counted 1 decimal place in 3.1.",
           "DEC-7.02/s3": "31 × 9 = 279. Then give it 1 decimal place: 27.9.",
-          "DEC-7.02/s4": "You rounded 3.1 to 3, and 3 × 9 is near 27.9."
+          "DEC-7.02/s4": "3.1 is between 3 and 4, so the answer is between 3 × 9 = 27 and 4 × 9 = 36."
         },
         "templateId": "DEC-7.02/t-easy-calculate",
         "numbers": [
@@ -1863,7 +1875,7 @@
           "DEC-7.02/s1": "Without the point: 97 × 4 = 388.",
           "DEC-7.02/s2": "You counted 1 decimal place in 9.7.",
           "DEC-7.02/s3": "97 × 4 = 388. Then give it 1 decimal place: 38.8.",
-          "DEC-7.02/s4": "You rounded 9.7 to 10, and 10 × 4 is near 38.8."
+          "DEC-7.02/s4": "9.7 is between 9 and 10, so the answer is between 9 × 4 = 36 and 10 × 4 = 40."
         },
         "templateId": "DEC-7.02/t-easy-product-of",
         "numbers": [
@@ -1913,7 +1925,7 @@
           "DEC-7.02/s1": "Without the point: 14 × 2 = 28.",
           "DEC-7.02/s2": "You counted 1 decimal place in 1.4.",
           "DEC-7.02/s3": "14 × 2 = 28. Then give it 1 decimal place: 2.8.",
-          "DEC-7.02/s4": "You rounded 1.4 to 1, and 1 × 2 is near 2.8."
+          "DEC-7.02/s4": "1.4 is between 1 and 2, so the answer is between 1 × 2 = 2 and 2 × 2 = 4."
         },
         "templateId": "DEC-7.02/t-easy-work-out",
         "numbers": [
@@ -1963,7 +1975,7 @@
           "DEC-7.02/s1": "Without the point: 73 × 7 = 511.",
           "DEC-7.02/s2": "You counted 1 decimal place in 7.3.",
           "DEC-7.02/s3": "73 × 7 = 511. Then give it 1 decimal place: 51.1.",
-          "DEC-7.02/s4": "You rounded 7.3 to 7, and 7 × 7 is near 51.1."
+          "DEC-7.02/s4": "7.3 is between 7 and 8, so the answer is between 7 × 7 = 49 and 8 × 7 = 56."
         },
         "templateId": "DEC-7.02/t-easy-calculate",
         "numbers": [
@@ -2013,7 +2025,7 @@
           "DEC-7.02/s1": "Without the point: 18 × 6 = 108.",
           "DEC-7.02/s2": "You counted 1 decimal place in 1.8.",
           "DEC-7.02/s3": "18 × 6 = 108. Then give it 1 decimal place: 10.8.",
-          "DEC-7.02/s4": "You rounded 1.8 to 2, and 2 × 6 is near 10.8."
+          "DEC-7.02/s4": "1.8 is between 1 and 2, so the answer is between 1 × 6 = 6 and 2 × 6 = 12."
         },
         "templateId": "DEC-7.02/t-easy-work-out",
         "numbers": [
@@ -2063,7 +2075,7 @@
           "DEC-7.02/s1": "Without the point: 29 × 4 = 116.",
           "DEC-7.02/s2": "You counted 1 decimal place in 2.9.",
           "DEC-7.02/s3": "29 × 4 = 116. Then give it 1 decimal place: 11.6.",
-          "DEC-7.02/s4": "You rounded 2.9 to 3, and 3 × 4 is near 11.6."
+          "DEC-7.02/s4": "2.9 is between 2 and 3, so the answer is between 2 × 4 = 8 and 3 × 4 = 12."
         },
         "templateId": "DEC-7.02/t-easy-work-out",
         "numbers": [
@@ -2113,7 +2125,7 @@
           "DEC-7.02/s1": "Without the point: 67 × 6 = 402.",
           "DEC-7.02/s2": "You counted 1 decimal place in 6.7.",
           "DEC-7.02/s3": "67 × 6 = 402. Then give it 1 decimal place: 40.2.",
-          "DEC-7.02/s4": "You rounded 6.7 to 7, and 7 × 6 is near 40.2."
+          "DEC-7.02/s4": "6.7 is between 6 and 7, so the answer is between 6 × 6 = 36 and 7 × 6 = 42."
         },
         "templateId": "DEC-7.02/t-easy-work-out",
         "numbers": [
@@ -2172,7 +2184,7 @@
           "DEC-7.02/s1": "Without the point: 785 × 7 = 5495.",
           "DEC-7.02/s2": "You counted 2 decimal places in 7.85.",
           "DEC-7.02/s3": "785 × 7 = 5495. Then give it 2 decimal places: 54.95.",
-          "DEC-7.02/s4": "You rounded 7.85 to 8, and 8 × 7 is near 54.95."
+          "DEC-7.02/s4": "7.85 is between 7 and 8, so the answer is between 7 × 7 = 49 and 8 × 7 = 56."
         },
         "templateId": "DEC-7.02/t-easy-litres",
         "numbers": [
@@ -2231,7 +2243,7 @@
           "DEC-7.02/s1": "Without the point: 517 × 6 = 3102.",
           "DEC-7.02/s2": "You counted 2 decimal places in 5.17.",
           "DEC-7.02/s3": "517 × 6 = 3102. Then give it 2 decimal places: 31.02.",
-          "DEC-7.02/s4": "You rounded 5.17 to 5, and 5 × 6 is near 31.02."
+          "DEC-7.02/s4": "5.17 is between 5 and 6, so the answer is between 5 × 6 = 30 and 6 × 6 = 36."
         },
         "templateId": "DEC-7.02/t-easy-litres",
         "numbers": [
@@ -2281,7 +2293,7 @@
           "DEC-7.02/s1": "Without the point: 14 × 5 = 70.",
           "DEC-7.02/s2": "You counted 1 decimal place in 1.4.",
           "DEC-7.02/s3": "14 × 5 = 70. Then give it 1 decimal place: 7.",
-          "DEC-7.02/s4": "You rounded 1.4 to 1, and 1 × 5 is near 7."
+          "DEC-7.02/s4": "1.4 is between 1 and 2, so the answer is between 1 × 5 = 5 and 2 × 5 = 10."
         },
         "templateId": "DEC-7.02/t-easy-calculate",
         "numbers": [
@@ -2331,7 +2343,7 @@
           "DEC-7.02/s1": "Without the point: 897 × 5 = 4485.",
           "DEC-7.02/s2": "You counted 2 decimal places in 8.97.",
           "DEC-7.02/s3": "897 × 5 = 4485. Then give it 2 decimal places: 44.85.",
-          "DEC-7.02/s4": "You rounded 8.97 to 9, and 9 × 5 is near 44.85."
+          "DEC-7.02/s4": "8.97 is between 8 and 9, so the answer is between 8 × 5 = 40 and 9 × 5 = 45."
         },
         "templateId": "DEC-7.02/t-easy-product-of",
         "numbers": [
@@ -2390,7 +2402,7 @@
           "DEC-7.02/s1": "Without the point: 774 × 4 = 3096.",
           "DEC-7.02/s2": "You counted 2 decimal places in 7.74.",
           "DEC-7.02/s3": "774 × 4 = 3096. Then give it 2 decimal places: 30.96.",
-          "DEC-7.02/s4": "You rounded 7.74 to 8, and 8 × 4 is near 30.96."
+          "DEC-7.02/s4": "7.74 is between 7 and 8, so the answer is between 7 × 4 = 28 and 8 × 4 = 32."
         },
         "templateId": "DEC-7.02/t-easy-litres",
         "numbers": [
@@ -2440,7 +2452,7 @@
           "DEC-7.02/s1": "Without the point: 951 × 5 = 4755.",
           "DEC-7.02/s2": "You counted 2 decimal places in 9.51.",
           "DEC-7.02/s3": "951 × 5 = 4755. Then give it 2 decimal places: 47.55.",
-          "DEC-7.02/s4": "You rounded 9.51 to 10, and 10 × 5 is near 47.55."
+          "DEC-7.02/s4": "9.51 is between 9 and 10, so the answer is between 9 × 5 = 45 and 10 × 5 = 50."
         },
         "templateId": "DEC-7.02/t-easy-product-of",
         "numbers": [
@@ -2490,7 +2502,7 @@
           "DEC-7.02/s1": "Without the point: 14 × 5 = 70.",
           "DEC-7.02/s2": "You counted 1 decimal place in 1.4.",
           "DEC-7.02/s3": "14 × 5 = 70. Then give it 1 decimal place: 7.",
-          "DEC-7.02/s4": "You rounded 1.4 to 1, and 1 × 5 is near 7."
+          "DEC-7.02/s4": "1.4 is between 1 and 2, so the answer is between 1 × 5 = 5 and 2 × 5 = 10."
         },
         "templateId": "DEC-7.02/t-easy-work-out",
         "numbers": [
@@ -2540,7 +2552,7 @@
           "DEC-7.02/s1": "Without the point: 83 × 4 = 332.",
           "DEC-7.02/s2": "You counted 1 decimal place in 8.3.",
           "DEC-7.02/s3": "83 × 4 = 332. Then give it 1 decimal place: 33.2.",
-          "DEC-7.02/s4": "You rounded 8.3 to 8, and 8 × 4 is near 33.2."
+          "DEC-7.02/s4": "8.3 is between 8 and 9, so the answer is between 8 × 4 = 32 and 9 × 4 = 36."
         },
         "templateId": "DEC-7.02/t-easy-calculate",
         "numbers": [
@@ -2590,7 +2602,7 @@
           "DEC-7.02/s1": "Without the point: 36 × 6 = 216.",
           "DEC-7.02/s2": "You counted 1 decimal place in 3.6.",
           "DEC-7.02/s3": "36 × 6 = 216. Then give it 1 decimal place: 21.6.",
-          "DEC-7.02/s4": "You rounded 3.6 to 4, and 4 × 6 is near 21.6."
+          "DEC-7.02/s4": "3.6 is between 3 and 4, so the answer is between 3 × 6 = 18 and 4 × 6 = 24."
         },
         "templateId": "DEC-7.02/t-easy-work-out",
         "numbers": [
@@ -2640,7 +2652,7 @@
           "DEC-7.02/s1": "Without the point: 78 × 8 = 624.",
           "DEC-7.02/s2": "You counted 1 decimal place in 7.8.",
           "DEC-7.02/s3": "78 × 8 = 624. Then give it 1 decimal place: 62.4.",
-          "DEC-7.02/s4": "You rounded 7.8 to 8, and 8 × 8 is near 62.4."
+          "DEC-7.02/s4": "7.8 is between 7 and 8, so the answer is between 7 × 8 = 56 and 8 × 8 = 64."
         },
         "templateId": "DEC-7.02/t-easy-calculate",
         "numbers": [
@@ -2690,7 +2702,7 @@
           "DEC-7.02/s1": "Without the point: 26 × 5 = 130.",
           "DEC-7.02/s2": "You counted 1 decimal place in 2.6.",
           "DEC-7.02/s3": "26 × 5 = 130. Then give it 1 decimal place: 13.",
-          "DEC-7.02/s4": "You rounded 2.6 to 3, and 3 × 5 is near 13."
+          "DEC-7.02/s4": "2.6 is between 2 and 3, so the answer is between 2 × 5 = 10 and 3 × 5 = 15."
         },
         "templateId": "DEC-7.02/t-easy-work-out",
         "numbers": [
@@ -2749,7 +2761,7 @@
           "DEC-7.02/s1": "Without the point: 999 × 2 = 1998.",
           "DEC-7.02/s2": "You counted 2 decimal places in 9.99.",
           "DEC-7.02/s3": "999 × 2 = 1998. Then give it 2 decimal places: 19.98.",
-          "DEC-7.02/s4": "You rounded 9.99 to 10, and 10 × 2 is near 19.98."
+          "DEC-7.02/s4": "9.99 is between 9 and 10, so the answer is between 9 × 2 = 18 and 10 × 2 = 20."
         },
         "templateId": "DEC-7.02/t-easy-litres",
         "numbers": [
@@ -2808,7 +2820,7 @@
           "DEC-7.02/s1": "Without the point: 798 × 7 = 5586.",
           "DEC-7.02/s2": "You counted 2 decimal places in 7.98.",
           "DEC-7.02/s3": "798 × 7 = 5586. Then give it 2 decimal places: 55.86.",
-          "DEC-7.02/s4": "You rounded 7.98 to 8, and 8 × 7 is near 55.86."
+          "DEC-7.02/s4": "7.98 is between 7 and 8, so the answer is between 7 × 7 = 49 and 8 × 7 = 56."
         },
         "templateId": "DEC-7.02/t-easy-litres",
         "numbers": [
@@ -2858,7 +2870,7 @@
           "DEC-7.02/s1": "Without the point: 49 × 2 = 98.",
           "DEC-7.02/s2": "You counted 1 decimal place in 4.9.",
           "DEC-7.02/s3": "49 × 2 = 98. Then give it 1 decimal place: 9.8.",
-          "DEC-7.02/s4": "You rounded 4.9 to 5, and 5 × 2 is near 9.8."
+          "DEC-7.02/s4": "4.9 is between 4 and 5, so the answer is between 4 × 2 = 8 and 5 × 2 = 10."
         },
         "templateId": "DEC-7.02/t-easy-product-of",
         "numbers": [
@@ -2917,7 +2929,7 @@
           "DEC-7.02/s1": "Without the point: 471 × 7 = 3297.",
           "DEC-7.02/s2": "You counted 2 decimal places in 4.71.",
           "DEC-7.02/s3": "471 × 7 = 3297. Then give it 2 decimal places: 32.97.",
-          "DEC-7.02/s4": "You rounded 4.71 to 5, and 5 × 7 is near 32.97."
+          "DEC-7.02/s4": "4.71 is between 4 and 5, so the answer is between 4 × 7 = 28 and 5 × 7 = 35."
         },
         "templateId": "DEC-7.02/t-easy-litres",
         "numbers": [
@@ -2976,7 +2988,7 @@
           "DEC-7.02/s1": "Without the point: 589 × 7 = 4123.",
           "DEC-7.02/s2": "You counted 2 decimal places in 5.89.",
           "DEC-7.02/s3": "589 × 7 = 4123. Then give it 2 decimal places: 41.23.",
-          "DEC-7.02/s4": "You rounded 5.89 to 6, and 6 × 7 is near 41.23."
+          "DEC-7.02/s4": "5.89 is between 5 and 6, so the answer is between 5 × 7 = 35 and 6 × 7 = 42."
         },
         "templateId": "DEC-7.02/t-easy-litres",
         "numbers": [
@@ -3026,7 +3038,7 @@
           "DEC-7.02/s1": "Without the point: 34 × 5 = 170.",
           "DEC-7.02/s2": "You counted 1 decimal place in 3.4.",
           "DEC-7.02/s3": "34 × 5 = 170. Then give it 1 decimal place: 17.",
-          "DEC-7.02/s4": "You rounded 3.4 to 3, and 3 × 5 is near 17."
+          "DEC-7.02/s4": "3.4 is between 3 and 4, so the answer is between 3 × 5 = 15 and 4 × 5 = 20."
         },
         "templateId": "DEC-7.02/t-easy-calculate",
         "numbers": [
@@ -3076,7 +3088,7 @@
           "DEC-7.02/s1": "Without the point: 56 × 5 = 280.",
           "DEC-7.02/s2": "You counted 1 decimal place in 5.6.",
           "DEC-7.02/s3": "56 × 5 = 280. Then give it 1 decimal place: 28.",
-          "DEC-7.02/s4": "You rounded 5.6 to 6, and 6 × 5 is near 28."
+          "DEC-7.02/s4": "5.6 is between 5 and 6, so the answer is between 5 × 5 = 25 and 6 × 5 = 30."
         },
         "templateId": "DEC-7.02/t-easy-calculate",
         "numbers": [
@@ -3126,7 +3138,7 @@
           "DEC-7.02/s1": "Without the point: 96 × 3 = 288.",
           "DEC-7.02/s2": "You counted 1 decimal place in 9.6.",
           "DEC-7.02/s3": "96 × 3 = 288. Then give it 1 decimal place: 28.8.",
-          "DEC-7.02/s4": "You rounded 9.6 to 10, and 10 × 3 is near 28.8."
+          "DEC-7.02/s4": "9.6 is between 9 and 10, so the answer is between 9 × 3 = 27 and 10 × 3 = 30."
         },
         "templateId": "DEC-7.02/t-easy-work-out",
         "numbers": [
@@ -3176,7 +3188,7 @@
           "DEC-7.02/s1": "Without the point: 15 × 4 = 60.",
           "DEC-7.02/s2": "You counted 1 decimal place in 1.5.",
           "DEC-7.02/s3": "15 × 4 = 60. Then give it 1 decimal place: 6.",
-          "DEC-7.02/s4": "You rounded 1.5 to 2, and 2 × 4 is near 6."
+          "DEC-7.02/s4": "1.5 is between 1 and 2, so the answer is between 1 × 4 = 4 and 2 × 4 = 8."
         },
         "templateId": "DEC-7.02/t-easy-work-out",
         "numbers": [
@@ -3235,7 +3247,7 @@
           "DEC-7.02/s1": "Without the point: 546 × 7 = 3822.",
           "DEC-7.02/s2": "You counted 2 decimal places in 5.46.",
           "DEC-7.02/s3": "546 × 7 = 3822. Then give it 2 decimal places: 38.22.",
-          "DEC-7.02/s4": "You rounded 5.46 to 5, and 5 × 7 is near 38.22."
+          "DEC-7.02/s4": "5.46 is between 5 and 6, so the answer is between 5 × 7 = 35 and 6 × 7 = 42."
         },
         "templateId": "DEC-7.02/t-easy-litres",
         "numbers": [
@@ -3285,7 +3297,7 @@
           "DEC-7.02/s1": "Without the point: 59 × 4 = 236.",
           "DEC-7.02/s2": "You counted 1 decimal place in 5.9.",
           "DEC-7.02/s3": "59 × 4 = 236. Then give it 1 decimal place: 23.6.",
-          "DEC-7.02/s4": "You rounded 5.9 to 6, and 6 × 4 is near 23.6."
+          "DEC-7.02/s4": "5.9 is between 5 and 6, so the answer is between 5 × 4 = 20 and 6 × 4 = 24."
         },
         "templateId": "DEC-7.02/t-easy-work-out",
         "numbers": [
@@ -3335,7 +3347,7 @@
           "DEC-7.02/s1": "Without the point: 38 × 5 = 190.",
           "DEC-7.02/s2": "You counted 1 decimal place in 3.8.",
           "DEC-7.02/s3": "38 × 5 = 190. Then give it 1 decimal place: 19.",
-          "DEC-7.02/s4": "You rounded 3.8 to 4, and 4 × 5 is near 19."
+          "DEC-7.02/s4": "3.8 is between 3 and 4, so the answer is between 3 × 5 = 15 and 4 × 5 = 20."
         },
         "templateId": "DEC-7.02/t-easy-work-out",
         "numbers": [
@@ -3385,7 +3397,7 @@
           "DEC-7.02/s1": "Without the point: 24 × 6 = 144.",
           "DEC-7.02/s2": "You counted 1 decimal place in 2.4.",
           "DEC-7.02/s3": "24 × 6 = 144. Then give it 1 decimal place: 14.4.",
-          "DEC-7.02/s4": "You rounded 2.4 to 2, and 2 × 6 is near 14.4."
+          "DEC-7.02/s4": "2.4 is between 2 and 3, so the answer is between 2 × 6 = 12 and 3 × 6 = 18."
         },
         "templateId": "DEC-7.02/t-easy-calculate",
         "numbers": [
@@ -3435,7 +3447,7 @@
           "DEC-7.02/s1": "Without the point: 12 × 9 = 108.",
           "DEC-7.02/s2": "You counted 1 decimal place in 1.2.",
           "DEC-7.02/s3": "12 × 9 = 108. Then give it 1 decimal place: 10.8.",
-          "DEC-7.02/s4": "You rounded 1.2 to 1, and 1 × 9 is near 10.8."
+          "DEC-7.02/s4": "1.2 is between 1 and 2, so the answer is between 1 × 9 = 9 and 2 × 9 = 18."
         },
         "templateId": "DEC-7.02/t-easy-calculate",
         "numbers": [
@@ -3494,7 +3506,7 @@
           "DEC-7.02/s1": "Without the point: 423 × 5 = 2115.",
           "DEC-7.02/s2": "You counted 2 decimal places in 4.23.",
           "DEC-7.02/s3": "423 × 5 = 2115. Then give it 2 decimal places: 21.15.",
-          "DEC-7.02/s4": "You rounded 4.23 to 4, and 4 × 5 is near 21.15."
+          "DEC-7.02/s4": "4.23 is between 4 and 5, so the answer is between 4 × 5 = 20 and 5 × 5 = 25."
         },
         "templateId": "DEC-7.02/t-easy-litres",
         "numbers": [
@@ -3544,7 +3556,7 @@
           "DEC-7.02/s1": "Without the point: 27 × 5 = 135.",
           "DEC-7.02/s2": "You counted 1 decimal place in 2.7.",
           "DEC-7.02/s3": "27 × 5 = 135. Then give it 1 decimal place: 13.5.",
-          "DEC-7.02/s4": "You rounded 2.7 to 3, and 3 × 5 is near 13.5."
+          "DEC-7.02/s4": "2.7 is between 2 and 3, so the answer is between 2 × 5 = 10 and 3 × 5 = 15."
         },
         "templateId": "DEC-7.02/t-easy-product-of",
         "numbers": [
@@ -3594,7 +3606,7 @@
           "DEC-7.02/s1": "Without the point: 74 × 5 = 370.",
           "DEC-7.02/s2": "You counted 1 decimal place in 7.4.",
           "DEC-7.02/s3": "74 × 5 = 370. Then give it 1 decimal place: 37.",
-          "DEC-7.02/s4": "You rounded 7.4 to 7, and 7 × 5 is near 37."
+          "DEC-7.02/s4": "7.4 is between 7 and 8, so the answer is between 7 × 5 = 35 and 8 × 5 = 40."
         },
         "templateId": "DEC-7.02/t-easy-work-out",
         "numbers": [
@@ -3644,7 +3656,7 @@
           "DEC-7.02/s1": "Without the point: 64 × 4 = 256.",
           "DEC-7.02/s2": "You counted 1 decimal place in 6.4.",
           "DEC-7.02/s3": "64 × 4 = 256. Then give it 1 decimal place: 25.6.",
-          "DEC-7.02/s4": "You rounded 6.4 to 6, and 6 × 4 is near 25.6."
+          "DEC-7.02/s4": "6.4 is between 6 and 7, so the answer is between 6 × 4 = 24 and 7 × 4 = 28."
         },
         "templateId": "DEC-7.02/t-easy-calculate",
         "numbers": [
@@ -3705,7 +3717,7 @@
           "DEC-7.02/s1": "Without the point: 538 × 4 = 2152.",
           "DEC-7.02/s2": "You counted 2 decimal places in 5.38.",
           "DEC-7.02/s3": "538 × 4 = 2152. Then give it 2 decimal places: 21.52.",
-          "DEC-7.02/s4": "You rounded 5.38 to 5, and 5 × 4 is near 21.52."
+          "DEC-7.02/s4": "5.38 is between 5 and 6, so the answer is between 5 × 4 = 20 and 6 × 4 = 24."
         },
         "templateId": "DEC-7.02/t-std-drone",
         "numbers": [
@@ -3755,7 +3767,7 @@
           "DEC-7.02/s1": "Without the point: 568 × 9 = 5112.",
           "DEC-7.02/s2": "You counted 2 decimal places in 5.68.",
           "DEC-7.02/s3": "568 × 9 = 5112. Then give it 2 decimal places: 51.12.",
-          "DEC-7.02/s4": "You rounded 5.68 to 6, and 6 × 9 is near 51.12."
+          "DEC-7.02/s4": "5.68 is between 5 and 6, so the answer is between 5 × 9 = 45 and 6 × 9 = 54."
         },
         "templateId": "DEC-7.02/t-std-two-places",
         "numbers": [
@@ -3805,7 +3817,7 @@
           "DEC-7.02/s1": "Without the point: 466 × 5 = 2330.",
           "DEC-7.02/s2": "You counted 2 decimal places in 4.66.",
           "DEC-7.02/s3": "466 × 5 = 2330. Then give it 2 decimal places: 23.3.",
-          "DEC-7.02/s4": "You rounded 4.66 to 5, and 5 × 5 is near 23.3."
+          "DEC-7.02/s4": "4.66 is between 4 and 5, so the answer is between 4 × 5 = 20 and 5 × 5 = 25."
         },
         "templateId": "DEC-7.02/t-std-evaluate",
         "numbers": [
@@ -3864,7 +3876,7 @@
           "DEC-7.02/s1": "Without the point: 988 × 3 = 2964.",
           "DEC-7.02/s2": "You counted 2 decimal places in 9.88.",
           "DEC-7.02/s3": "988 × 3 = 2964. Then give it 2 decimal places: 29.64.",
-          "DEC-7.02/s4": "You rounded 9.88 to 10, and 10 × 3 is near 29.64."
+          "DEC-7.02/s4": "9.88 is between 9 and 10, so the answer is between 9 × 3 = 27 and 10 × 3 = 30."
         },
         "templateId": "DEC-7.02/t-std-car",
         "numbers": [
@@ -3925,7 +3937,7 @@
           "DEC-7.02/s1": "Without the point: 89 × 5 = 445.",
           "DEC-7.02/s2": "You counted 1 decimal place in 8.9.",
           "DEC-7.02/s3": "89 × 5 = 445. Then give it 1 decimal place: 44.5.",
-          "DEC-7.02/s4": "You rounded 8.9 to 9, and 9 × 5 is near 44.5."
+          "DEC-7.02/s4": "8.9 is between 8 and 9, so the answer is between 8 × 5 = 40 and 9 × 5 = 45."
         },
         "templateId": "DEC-7.02/t-std-car",
         "numbers": [
@@ -3986,7 +3998,7 @@
           "DEC-7.02/s1": "Without the point: 36 × 5 = 180.",
           "DEC-7.02/s2": "You counted 1 decimal place in 3.6.",
           "DEC-7.02/s3": "36 × 5 = 180. Then give it 1 decimal place: 18.",
-          "DEC-7.02/s4": "You rounded 3.6 to 4, and 4 × 5 is near 18."
+          "DEC-7.02/s4": "3.6 is between 3 and 4, so the answer is between 3 × 5 = 15 and 4 × 5 = 20."
         },
         "templateId": "DEC-7.02/t-std-car",
         "numbers": [
@@ -4047,7 +4059,7 @@
           "DEC-7.02/s1": "Without the point: 766 × 4 = 3064.",
           "DEC-7.02/s2": "You counted 2 decimal places in 7.66.",
           "DEC-7.02/s3": "766 × 4 = 3064. Then give it 2 decimal places: 30.64.",
-          "DEC-7.02/s4": "You rounded 7.66 to 8, and 8 × 4 is near 30.64."
+          "DEC-7.02/s4": "7.66 is between 7 and 8, so the answer is between 7 × 4 = 28 and 8 × 4 = 32."
         },
         "templateId": "DEC-7.02/t-std-maize",
         "numbers": [
@@ -4106,7 +4118,7 @@
           "DEC-7.02/s1": "Without the point: 395 × 5 = 1975.",
           "DEC-7.02/s2": "You counted 2 decimal places in 3.95.",
           "DEC-7.02/s3": "395 × 5 = 1975. Then give it 2 decimal places: 19.75.",
-          "DEC-7.02/s4": "You rounded 3.95 to 4, and 4 × 5 is near 19.75."
+          "DEC-7.02/s4": "3.95 is between 3 and 4, so the answer is between 3 × 5 = 15 and 4 × 5 = 20."
         },
         "templateId": "DEC-7.02/t-std-drone",
         "numbers": [
@@ -4156,7 +4168,7 @@
           "DEC-7.02/s1": "Without the point: 743 × 8 = 5944.",
           "DEC-7.02/s2": "You counted 2 decimal places in 7.43.",
           "DEC-7.02/s3": "743 × 8 = 5944. Then give it 2 decimal places: 59.44.",
-          "DEC-7.02/s4": "You rounded 7.43 to 7, and 7 × 8 is near 59.44."
+          "DEC-7.02/s4": "7.43 is between 7 and 8, so the answer is between 7 × 8 = 56 and 8 × 8 = 64."
         },
         "templateId": "DEC-7.02/t-std-two-places",
         "numbers": [
@@ -4206,7 +4218,7 @@
           "DEC-7.02/s1": "Without the point: 744 × 6 = 4464.",
           "DEC-7.02/s2": "You counted 2 decimal places in 7.44.",
           "DEC-7.02/s3": "744 × 6 = 4464. Then give it 2 decimal places: 44.64.",
-          "DEC-7.02/s4": "You rounded 7.44 to 7, and 7 × 6 is near 44.64."
+          "DEC-7.02/s4": "7.44 is between 7 and 8, so the answer is between 7 × 6 = 42 and 8 × 6 = 48."
         },
         "templateId": "DEC-7.02/t-std-evaluate",
         "numbers": [
@@ -4256,7 +4268,7 @@
           "DEC-7.02/s1": "Without the point: 9893 × 7 = 69251.",
           "DEC-7.02/s2": "You counted 3 decimal places in 9.893.",
           "DEC-7.02/s3": "9893 × 7 = 69251. Then give it 3 decimal places: 69.251.",
-          "DEC-7.02/s4": "You rounded 9.893 to 10, and 10 × 7 is near 69.251."
+          "DEC-7.02/s4": "9.893 is between 9 and 10, so the answer is between 9 × 7 = 63 and 10 × 7 = 70."
         },
         "templateId": "DEC-7.02/t-std-evaluate",
         "numbers": [
@@ -4315,7 +4327,7 @@
           "DEC-7.02/s1": "Without the point: 957 × 7 = 6699.",
           "DEC-7.02/s2": "You counted 2 decimal places in 9.57.",
           "DEC-7.02/s3": "957 × 7 = 6699. Then give it 2 decimal places: 66.99.",
-          "DEC-7.02/s4": "You rounded 9.57 to 10, and 10 × 7 is near 66.99."
+          "DEC-7.02/s4": "9.57 is between 9 and 10, so the answer is between 9 × 7 = 63 and 10 × 7 = 70."
         },
         "templateId": "DEC-7.02/t-std-maize",
         "numbers": [
@@ -4365,7 +4377,7 @@
           "DEC-7.02/s1": "Without the point: 284 × 8 = 2272.",
           "DEC-7.02/s2": "You counted 2 decimal places in 2.84.",
           "DEC-7.02/s3": "284 × 8 = 2272. Then give it 2 decimal places: 22.72.",
-          "DEC-7.02/s4": "You rounded 2.84 to 3, and 3 × 8 is near 22.72."
+          "DEC-7.02/s4": "2.84 is between 2 and 3, so the answer is between 2 × 8 = 16 and 3 × 8 = 24."
         },
         "templateId": "DEC-7.02/t-std-evaluate",
         "numbers": [
@@ -4424,7 +4436,7 @@
           "DEC-7.02/s1": "Without the point: 11 × 5 = 55.",
           "DEC-7.02/s2": "You counted 1 decimal place in 1.1.",
           "DEC-7.02/s3": "11 × 5 = 55. Then give it 1 decimal place: 5.5.",
-          "DEC-7.02/s4": "You rounded 1.1 to 1, and 1 × 5 is near 5.5."
+          "DEC-7.02/s4": "1.1 is between 1 and 2, so the answer is between 1 × 5 = 5 and 2 × 5 = 10."
         },
         "templateId": "DEC-7.02/t-std-car",
         "numbers": [
@@ -4476,7 +4488,7 @@
           "DEC-7.02/s1": "Without the point: 3182 × 9 = 28638.",
           "DEC-7.02/s2": "You counted 3 decimal places in 3.182.",
           "DEC-7.02/s3": "3182 × 9 = 28638. Then give it 3 decimal places: 28.638.",
-          "DEC-7.02/s4": "You rounded 3.182 to 3, and 3 × 9 is near 28.638."
+          "DEC-7.02/s4": "3.182 is between 3 and 4, so the answer is between 3 × 9 = 27 and 4 × 9 = 36."
         },
         "templateId": "DEC-7.02/t-std-evaluate",
         "numbers": [
@@ -4535,7 +4547,7 @@
           "DEC-7.02/s1": "Without the point: 626 × 5 = 3130.",
           "DEC-7.02/s2": "You counted 2 decimal places in 6.26.",
           "DEC-7.02/s3": "626 × 5 = 3130. Then give it 2 decimal places: 31.3.",
-          "DEC-7.02/s4": "You rounded 6.26 to 6, and 6 × 5 is near 31.3."
+          "DEC-7.02/s4": "6.26 is between 6 and 7, so the answer is between 6 × 5 = 30 and 7 × 5 = 35."
         },
         "templateId": "DEC-7.02/t-std-maize",
         "numbers": [
@@ -4594,7 +4606,7 @@
           "DEC-7.02/s1": "Without the point: 918 × 4 = 3672.",
           "DEC-7.02/s2": "You counted 2 decimal places in 9.18.",
           "DEC-7.02/s3": "918 × 4 = 3672. Then give it 2 decimal places: 36.72.",
-          "DEC-7.02/s4": "You rounded 9.18 to 9, and 9 × 4 is near 36.72."
+          "DEC-7.02/s4": "9.18 is between 9 and 10, so the answer is between 9 × 4 = 36 and 10 × 4 = 40."
         },
         "templateId": "DEC-7.02/t-std-maize",
         "numbers": [
@@ -4653,7 +4665,7 @@
           "DEC-7.02/s1": "Without the point: 122 × 3 = 366.",
           "DEC-7.02/s2": "You counted 2 decimal places in 1.22.",
           "DEC-7.02/s3": "122 × 3 = 366. Then give it 2 decimal places: 3.66.",
-          "DEC-7.02/s4": "You rounded 1.22 to 1, and 1 × 3 is near 3.66."
+          "DEC-7.02/s4": "1.22 is between 1 and 2, so the answer is between 1 × 3 = 3 and 2 × 3 = 6."
         },
         "templateId": "DEC-7.02/t-std-drone",
         "numbers": [
@@ -4703,7 +4715,7 @@
           "DEC-7.02/s1": "Without the point: 369 × 3 = 1107.",
           "DEC-7.02/s2": "You counted 2 decimal places in 3.69.",
           "DEC-7.02/s3": "369 × 3 = 1107. Then give it 2 decimal places: 11.07.",
-          "DEC-7.02/s4": "You rounded 3.69 to 4, and 4 × 3 is near 11.07."
+          "DEC-7.02/s4": "3.69 is between 3 and 4, so the answer is between 3 × 3 = 9 and 4 × 3 = 12."
         },
         "templateId": "DEC-7.02/t-std-two-places",
         "numbers": [
@@ -4762,7 +4774,7 @@
           "DEC-7.02/s1": "Without the point: 464 × 3 = 1392.",
           "DEC-7.02/s2": "You counted 2 decimal places in 4.64.",
           "DEC-7.02/s3": "464 × 3 = 1392. Then give it 2 decimal places: 13.92.",
-          "DEC-7.02/s4": "You rounded 4.64 to 5, and 5 × 3 is near 13.92."
+          "DEC-7.02/s4": "4.64 is between 4 and 5, so the answer is between 4 × 3 = 12 and 5 × 3 = 15."
         },
         "templateId": "DEC-7.02/t-std-maize",
         "numbers": [
@@ -4812,7 +4824,7 @@
           "DEC-7.02/s1": "Without the point: 9861 × 9 = 88749.",
           "DEC-7.02/s2": "You counted 3 decimal places in 9.861.",
           "DEC-7.02/s3": "9861 × 9 = 88749. Then give it 3 decimal places: 88.749.",
-          "DEC-7.02/s4": "You rounded 9.861 to 10, and 10 × 9 is near 88.749."
+          "DEC-7.02/s4": "9.861 is between 9 and 10, so the answer is between 9 × 9 = 81 and 10 × 9 = 90."
         },
         "templateId": "DEC-7.02/t-std-evaluate",
         "numbers": [
@@ -4871,7 +4883,7 @@
           "DEC-7.02/s1": "Without the point: 291 × 4 = 1164.",
           "DEC-7.02/s2": "You counted 2 decimal places in 2.91.",
           "DEC-7.02/s3": "291 × 4 = 1164. Then give it 2 decimal places: 11.64.",
-          "DEC-7.02/s4": "You rounded 2.91 to 3, and 3 × 4 is near 11.64."
+          "DEC-7.02/s4": "2.91 is between 2 and 3, so the answer is between 2 × 4 = 8 and 3 × 4 = 12."
         },
         "templateId": "DEC-7.02/t-std-drone",
         "numbers": [
@@ -4921,7 +4933,7 @@
           "DEC-7.02/s1": "Without the point: 286 × 8 = 2288.",
           "DEC-7.02/s2": "You counted 2 decimal places in 2.86.",
           "DEC-7.02/s3": "286 × 8 = 2288. Then give it 2 decimal places: 22.88.",
-          "DEC-7.02/s4": "You rounded 2.86 to 3, and 3 × 8 is near 22.88."
+          "DEC-7.02/s4": "2.86 is between 2 and 3, so the answer is between 2 × 8 = 16 and 3 × 8 = 24."
         },
         "templateId": "DEC-7.02/t-std-two-places",
         "numbers": [
@@ -4980,7 +4992,7 @@
           "DEC-7.02/s1": "Without the point: 237 × 4 = 948.",
           "DEC-7.02/s2": "You counted 2 decimal places in 2.37.",
           "DEC-7.02/s3": "237 × 4 = 948. Then give it 2 decimal places: 9.48.",
-          "DEC-7.02/s4": "You rounded 2.37 to 2, and 2 × 4 is near 9.48."
+          "DEC-7.02/s4": "2.37 is between 2 and 3, so the answer is between 2 × 4 = 8 and 3 × 4 = 12."
         },
         "templateId": "DEC-7.02/t-std-maize",
         "numbers": [
@@ -5030,7 +5042,7 @@
           "DEC-7.02/s1": "Without the point: 767 × 4 = 3068.",
           "DEC-7.02/s2": "You counted 2 decimal places in 7.67.",
           "DEC-7.02/s3": "767 × 4 = 3068. Then give it 2 decimal places: 30.68.",
-          "DEC-7.02/s4": "You rounded 7.67 to 8, and 8 × 4 is near 30.68."
+          "DEC-7.02/s4": "7.67 is between 7 and 8, so the answer is between 7 × 4 = 28 and 8 × 4 = 32."
         },
         "templateId": "DEC-7.02/t-std-evaluate",
         "numbers": [
@@ -5080,7 +5092,7 @@
           "DEC-7.02/s1": "Without the point: 9565 × 4 = 38260.",
           "DEC-7.02/s2": "You counted 3 decimal places in 9.565.",
           "DEC-7.02/s3": "9565 × 4 = 38260. Then give it 3 decimal places: 38.26.",
-          "DEC-7.02/s4": "You rounded 9.565 to 10, and 10 × 4 is near 38.26."
+          "DEC-7.02/s4": "9.565 is between 9 and 10, so the answer is between 9 × 4 = 36 and 10 × 4 = 40."
         },
         "templateId": "DEC-7.02/t-std-evaluate",
         "numbers": [
@@ -5139,7 +5151,7 @@
           "DEC-7.02/s1": "Without the point: 614 × 6 = 3684.",
           "DEC-7.02/s2": "You counted 2 decimal places in 6.14.",
           "DEC-7.02/s3": "614 × 6 = 3684. Then give it 2 decimal places: 36.84.",
-          "DEC-7.02/s4": "You rounded 6.14 to 6, and 6 × 6 is near 36.84."
+          "DEC-7.02/s4": "6.14 is between 6 and 7, so the answer is between 6 × 6 = 36 and 7 × 6 = 42."
         },
         "templateId": "DEC-7.02/t-std-maize",
         "numbers": [
@@ -5198,7 +5210,7 @@
           "DEC-7.02/s1": "Without the point: 484 × 6 = 2904.",
           "DEC-7.02/s2": "You counted 2 decimal places in 4.84.",
           "DEC-7.02/s3": "484 × 6 = 2904. Then give it 2 decimal places: 29.04.",
-          "DEC-7.02/s4": "You rounded 4.84 to 5, and 5 × 6 is near 29.04."
+          "DEC-7.02/s4": "4.84 is between 4 and 5, so the answer is between 4 × 6 = 24 and 5 × 6 = 30."
         },
         "templateId": "DEC-7.02/t-std-car",
         "numbers": [
@@ -5259,7 +5271,7 @@
           "DEC-7.02/s1": "Without the point: 676 × 3 = 2028.",
           "DEC-7.02/s2": "You counted 2 decimal places in 6.76.",
           "DEC-7.02/s3": "676 × 3 = 2028. Then give it 2 decimal places: 20.28.",
-          "DEC-7.02/s4": "You rounded 6.76 to 7, and 7 × 3 is near 20.28."
+          "DEC-7.02/s4": "6.76 is between 6 and 7, so the answer is between 6 × 3 = 18 and 7 × 3 = 21."
         },
         "templateId": "DEC-7.02/t-std-maize",
         "numbers": [
@@ -5318,7 +5330,7 @@
           "DEC-7.02/s1": "Without the point: 26 × 7 = 182.",
           "DEC-7.02/s2": "You counted 1 decimal place in 2.6.",
           "DEC-7.02/s3": "26 × 7 = 182. Then give it 1 decimal place: 18.2.",
-          "DEC-7.02/s4": "You rounded 2.6 to 3, and 3 × 7 is near 18.2."
+          "DEC-7.02/s4": "2.6 is between 2 and 3, so the answer is between 2 × 7 = 14 and 3 × 7 = 21."
         },
         "templateId": "DEC-7.02/t-std-car",
         "numbers": [
@@ -5379,7 +5391,7 @@
           "DEC-7.02/s1": "Without the point: 41 × 7 = 287.",
           "DEC-7.02/s2": "You counted 1 decimal place in 4.1.",
           "DEC-7.02/s3": "41 × 7 = 287. Then give it 1 decimal place: 28.7.",
-          "DEC-7.02/s4": "You rounded 4.1 to 4, and 4 × 7 is near 28.7."
+          "DEC-7.02/s4": "4.1 is between 4 and 5, so the answer is between 4 × 7 = 28 and 5 × 7 = 35."
         },
         "templateId": "DEC-7.02/t-std-car",
         "numbers": [
@@ -5431,7 +5443,7 @@
           "DEC-7.02/s1": "Without the point: 812 × 3 = 2436.",
           "DEC-7.02/s2": "You counted 2 decimal places in 8.12.",
           "DEC-7.02/s3": "812 × 3 = 2436. Then give it 2 decimal places: 24.36.",
-          "DEC-7.02/s4": "You rounded 8.12 to 8, and 8 × 3 is near 24.36."
+          "DEC-7.02/s4": "8.12 is between 8 and 9, so the answer is between 8 × 3 = 24 and 9 × 3 = 27."
         },
         "templateId": "DEC-7.02/t-std-two-places",
         "numbers": [
@@ -5481,7 +5493,7 @@
           "DEC-7.02/s1": "Without the point: 931 × 4 = 3724.",
           "DEC-7.02/s2": "You counted 2 decimal places in 9.31.",
           "DEC-7.02/s3": "931 × 4 = 3724. Then give it 2 decimal places: 37.24.",
-          "DEC-7.02/s4": "You rounded 9.31 to 9, and 9 × 4 is near 37.24."
+          "DEC-7.02/s4": "9.31 is between 9 and 10, so the answer is between 9 × 4 = 36 and 10 × 4 = 40."
         },
         "templateId": "DEC-7.02/t-std-two-places",
         "numbers": [
@@ -5540,7 +5552,7 @@
           "DEC-7.02/s1": "Without the point: 71 × 3 = 213.",
           "DEC-7.02/s2": "You counted 1 decimal place in 7.1.",
           "DEC-7.02/s3": "71 × 3 = 213. Then give it 1 decimal place: 21.3.",
-          "DEC-7.02/s4": "You rounded 7.1 to 7, and 7 × 3 is near 21.3."
+          "DEC-7.02/s4": "7.1 is between 7 and 8, so the answer is between 7 × 3 = 21 and 8 × 3 = 24."
         },
         "templateId": "DEC-7.02/t-std-car",
         "numbers": [
@@ -5601,7 +5613,7 @@
           "DEC-7.02/s1": "Without the point: 418 × 3 = 1254.",
           "DEC-7.02/s2": "You counted 2 decimal places in 4.18.",
           "DEC-7.02/s3": "418 × 3 = 1254. Then give it 2 decimal places: 12.54.",
-          "DEC-7.02/s4": "You rounded 4.18 to 4, and 4 × 3 is near 12.54."
+          "DEC-7.02/s4": "4.18 is between 4 and 5, so the answer is between 4 × 3 = 12 and 5 × 3 = 15."
         },
         "templateId": "DEC-7.02/t-std-drone",
         "numbers": [
@@ -5660,7 +5672,7 @@
           "DEC-7.02/s1": "Without the point: 826 × 5 = 4130.",
           "DEC-7.02/s2": "You counted 2 decimal places in 8.26.",
           "DEC-7.02/s3": "826 × 5 = 4130. Then give it 2 decimal places: 41.3.",
-          "DEC-7.02/s4": "You rounded 8.26 to 8, and 8 × 5 is near 41.3."
+          "DEC-7.02/s4": "8.26 is between 8 and 9, so the answer is between 8 × 5 = 40 and 9 × 5 = 45."
         },
         "templateId": "DEC-7.02/t-std-drone",
         "numbers": [
@@ -5710,7 +5722,7 @@
           "DEC-7.02/s1": "Without the point: 236 × 7 = 1652.",
           "DEC-7.02/s2": "You counted 2 decimal places in 2.36.",
           "DEC-7.02/s3": "236 × 7 = 1652. Then give it 2 decimal places: 16.52.",
-          "DEC-7.02/s4": "You rounded 2.36 to 2, and 2 × 7 is near 16.52."
+          "DEC-7.02/s4": "2.36 is between 2 and 3, so the answer is between 2 × 7 = 14 and 3 × 7 = 21."
         },
         "templateId": "DEC-7.02/t-std-two-places",
         "numbers": [
@@ -5769,7 +5781,7 @@
           "DEC-7.02/s1": "Without the point: 524 × 7 = 3668.",
           "DEC-7.02/s2": "You counted 2 decimal places in 5.24.",
           "DEC-7.02/s3": "524 × 7 = 3668. Then give it 2 decimal places: 36.68.",
-          "DEC-7.02/s4": "You rounded 5.24 to 5, and 5 × 7 is near 36.68."
+          "DEC-7.02/s4": "5.24 is between 5 and 6, so the answer is between 5 × 7 = 35 and 6 × 7 = 42."
         },
         "templateId": "DEC-7.02/t-std-maize",
         "numbers": [
@@ -5828,7 +5840,7 @@
           "DEC-7.02/s1": "Without the point: 122 × 4 = 488.",
           "DEC-7.02/s2": "You counted 2 decimal places in 1.22.",
           "DEC-7.02/s3": "122 × 4 = 488. Then give it 2 decimal places: 4.88.",
-          "DEC-7.02/s4": "You rounded 1.22 to 1, and 1 × 4 is near 4.88."
+          "DEC-7.02/s4": "1.22 is between 1 and 2, so the answer is between 1 × 4 = 4 and 2 × 4 = 8."
         },
         "templateId": "DEC-7.02/t-std-maize",
         "numbers": [
@@ -5878,7 +5890,7 @@
           "DEC-7.02/s1": "Without the point: 2227 × 5 = 11135.",
           "DEC-7.02/s2": "You counted 3 decimal places in 2.227.",
           "DEC-7.02/s3": "2227 × 5 = 11135. Then give it 3 decimal places: 11.135.",
-          "DEC-7.02/s4": "You rounded 2.227 to 2, and 2 × 5 is near 11.135."
+          "DEC-7.02/s4": "2.227 is between 2 and 3, so the answer is between 2 × 5 = 10 and 3 × 5 = 15."
         },
         "templateId": "DEC-7.02/t-std-evaluate",
         "numbers": [
@@ -5928,7 +5940,7 @@
           "DEC-7.02/s1": "Without the point: 433 × 3 = 1299.",
           "DEC-7.02/s2": "You counted 2 decimal places in 4.33.",
           "DEC-7.02/s3": "433 × 3 = 1299. Then give it 2 decimal places: 12.99.",
-          "DEC-7.02/s4": "You rounded 4.33 to 4, and 4 × 3 is near 12.99."
+          "DEC-7.02/s4": "4.33 is between 4 and 5, so the answer is between 4 × 3 = 12 and 5 × 3 = 15."
         },
         "templateId": "DEC-7.02/t-std-two-places",
         "numbers": [
@@ -5987,7 +5999,7 @@
           "DEC-7.02/s1": "Without the point: 198 × 4 = 792.",
           "DEC-7.02/s2": "You counted 2 decimal places in 1.98.",
           "DEC-7.02/s3": "198 × 4 = 792. Then give it 2 decimal places: 7.92.",
-          "DEC-7.02/s4": "You rounded 1.98 to 2, and 2 × 4 is near 7.92."
+          "DEC-7.02/s4": "1.98 is between 1 and 2, so the answer is between 1 × 4 = 4 and 2 × 4 = 8."
         },
         "templateId": "DEC-7.02/t-std-car",
         "numbers": [
@@ -6048,7 +6060,7 @@
           "DEC-7.02/s1": "Without the point: 152 × 6 = 912.",
           "DEC-7.02/s2": "You counted 2 decimal places in 1.52.",
           "DEC-7.02/s3": "152 × 6 = 912. Then give it 2 decimal places: 9.12.",
-          "DEC-7.02/s4": "You rounded 1.52 to 2, and 2 × 6 is near 9.12."
+          "DEC-7.02/s4": "1.52 is between 1 and 2, so the answer is between 1 × 6 = 6 and 2 × 6 = 12."
         },
         "templateId": "DEC-7.02/t-std-drone",
         "numbers": [
@@ -6107,7 +6119,7 @@
           "DEC-7.02/s1": "Without the point: 86 × 7 = 602.",
           "DEC-7.02/s2": "You counted 1 decimal place in 8.6.",
           "DEC-7.02/s3": "86 × 7 = 602. Then give it 1 decimal place: 60.2.",
-          "DEC-7.02/s4": "You rounded 8.6 to 9, and 9 × 7 is near 60.2."
+          "DEC-7.02/s4": "8.6 is between 8 and 9, so the answer is between 8 × 7 = 56 and 9 × 7 = 63."
         },
         "templateId": "DEC-7.02/t-std-car",
         "numbers": [
@@ -6168,7 +6180,7 @@
           "DEC-7.02/s1": "Without the point: 125 × 5 = 625.",
           "DEC-7.02/s2": "You counted 2 decimal places in 1.25.",
           "DEC-7.02/s3": "125 × 5 = 625. Then give it 2 decimal places: 6.25.",
-          "DEC-7.02/s4": "You rounded 1.25 to 1, and 1 × 5 is near 6.25."
+          "DEC-7.02/s4": "1.25 is between 1 and 2, so the answer is between 1 × 5 = 5 and 2 × 5 = 10."
         },
         "templateId": "DEC-7.02/t-std-drone",
         "numbers": [
@@ -6218,7 +6230,7 @@
           "DEC-7.02/s1": "Without the point: 363 × 7 = 2541.",
           "DEC-7.02/s2": "You counted 2 decimal places in 3.63.",
           "DEC-7.02/s3": "363 × 7 = 2541. Then give it 2 decimal places: 25.41.",
-          "DEC-7.02/s4": "You rounded 3.63 to 4, and 4 × 7 is near 25.41."
+          "DEC-7.02/s4": "3.63 is between 3 and 4, so the answer is between 3 × 7 = 21 and 4 × 7 = 28."
         },
         "templateId": "DEC-7.02/t-std-two-places",
         "numbers": [
@@ -6277,7 +6289,7 @@
           "DEC-7.02/s1": "Without the point: 219 × 6 = 1314.",
           "DEC-7.02/s2": "You counted 2 decimal places in 2.19.",
           "DEC-7.02/s3": "219 × 6 = 1314. Then give it 2 decimal places: 13.14.",
-          "DEC-7.02/s4": "You rounded 2.19 to 2, and 2 × 6 is near 13.14."
+          "DEC-7.02/s4": "2.19 is between 2 and 3, so the answer is between 2 × 6 = 12 and 3 × 6 = 18."
         },
         "templateId": "DEC-7.02/t-std-drone",
         "numbers": [
@@ -6327,7 +6339,7 @@
           "DEC-7.02/s1": "Without the point: 898 × 6 = 5388.",
           "DEC-7.02/s2": "You counted 2 decimal places in 8.98.",
           "DEC-7.02/s3": "898 × 6 = 5388. Then give it 2 decimal places: 53.88.",
-          "DEC-7.02/s4": "You rounded 8.98 to 9, and 9 × 6 is near 53.88."
+          "DEC-7.02/s4": "8.98 is between 8 and 9, so the answer is between 8 × 6 = 48 and 9 × 6 = 54."
         },
         "templateId": "DEC-7.02/t-std-two-places",
         "numbers": [
@@ -6377,7 +6389,7 @@
           "DEC-7.02/s1": "Without the point: 997 × 9 = 8973.",
           "DEC-7.02/s2": "You counted 2 decimal places in 9.97.",
           "DEC-7.02/s3": "997 × 9 = 8973. Then give it 2 decimal places: 89.73.",
-          "DEC-7.02/s4": "You rounded 9.97 to 10, and 10 × 9 is near 89.73."
+          "DEC-7.02/s4": "9.97 is between 9 and 10, so the answer is between 9 × 9 = 81 and 10 × 9 = 90."
         },
         "templateId": "DEC-7.02/t-std-two-places",
         "numbers": [
@@ -6427,7 +6439,7 @@
           "DEC-7.02/s1": "Without the point: 8345 × 6 = 50070.",
           "DEC-7.02/s2": "You counted 3 decimal places in 8.345.",
           "DEC-7.02/s3": "8345 × 6 = 50070. Then give it 3 decimal places: 50.07.",
-          "DEC-7.02/s4": "You rounded 8.345 to 8, and 8 × 6 is near 50.07."
+          "DEC-7.02/s4": "8.345 is between 8 and 9, so the answer is between 8 × 6 = 48 and 9 × 6 = 54."
         },
         "templateId": "DEC-7.02/t-std-evaluate",
         "numbers": [
@@ -6486,7 +6498,7 @@
           "DEC-7.02/s1": "Without the point: 775 × 5 = 3875.",
           "DEC-7.02/s2": "You counted 2 decimal places in 7.75.",
           "DEC-7.02/s3": "775 × 5 = 3875. Then give it 2 decimal places: 38.75.",
-          "DEC-7.02/s4": "You rounded 7.75 to 8, and 8 × 5 is near 38.75."
+          "DEC-7.02/s4": "7.75 is between 7 and 8, so the answer is between 7 × 5 = 35 and 8 × 5 = 40."
         },
         "templateId": "DEC-7.02/t-std-maize",
         "numbers": [
@@ -6545,7 +6557,7 @@
           "DEC-7.02/s1": "Without the point: 386 × 3 = 1158.",
           "DEC-7.02/s2": "You counted 2 decimal places in 3.86.",
           "DEC-7.02/s3": "386 × 3 = 1158. Then give it 2 decimal places: 11.58.",
-          "DEC-7.02/s4": "You rounded 3.86 to 4, and 4 × 3 is near 11.58."
+          "DEC-7.02/s4": "3.86 is between 3 and 4, so the answer is between 3 × 3 = 9 and 4 × 3 = 12."
         },
         "templateId": "DEC-7.02/t-std-drone",
         "numbers": [
@@ -6595,7 +6607,7 @@
           "DEC-7.02/s1": "Without the point: 3576 × 8 = 28608.",
           "DEC-7.02/s2": "You counted 3 decimal places in 3.576.",
           "DEC-7.02/s3": "3576 × 8 = 28608. Then give it 3 decimal places: 28.608.",
-          "DEC-7.02/s4": "You rounded 3.576 to 4, and 4 × 8 is near 28.608."
+          "DEC-7.02/s4": "3.576 is between 3 and 4, so the answer is between 3 × 8 = 24 and 4 × 8 = 32."
         },
         "templateId": "DEC-7.02/t-std-evaluate",
         "numbers": [
@@ -6645,7 +6657,7 @@
           "DEC-7.02/s1": "Without the point: 1147 × 4 = 4588.",
           "DEC-7.02/s2": "You counted 3 decimal places in 1.147.",
           "DEC-7.02/s3": "1147 × 4 = 4588. Then give it 3 decimal places: 4.588.",
-          "DEC-7.02/s4": "You rounded 1.147 to 1, and 1 × 4 is near 4.588."
+          "DEC-7.02/s4": "1.147 is between 1 and 2, so the answer is between 1 × 4 = 4 and 2 × 4 = 8."
         },
         "templateId": "DEC-7.02/t-std-evaluate",
         "numbers": [
@@ -6704,7 +6716,7 @@
           "DEC-7.02/s1": "Without the point: 454 × 3 = 1362.",
           "DEC-7.02/s2": "You counted 2 decimal places in 4.54.",
           "DEC-7.02/s3": "454 × 3 = 1362. Then give it 2 decimal places: 13.62.",
-          "DEC-7.02/s4": "You rounded 4.54 to 5, and 5 × 3 is near 13.62."
+          "DEC-7.02/s4": "4.54 is between 4 and 5, so the answer is between 4 × 3 = 12 and 5 × 3 = 15."
         },
         "templateId": "DEC-7.02/t-std-drone",
         "numbers": [
@@ -6763,7 +6775,7 @@
           "DEC-7.02/s1": "Without the point: 529 × 3 = 1587.",
           "DEC-7.02/s2": "You counted 2 decimal places in 5.29.",
           "DEC-7.02/s3": "529 × 3 = 1587. Then give it 2 decimal places: 15.87.",
-          "DEC-7.02/s4": "You rounded 5.29 to 5, and 5 × 3 is near 15.87."
+          "DEC-7.02/s4": "5.29 is between 5 and 6, so the answer is between 5 × 3 = 15 and 6 × 3 = 18."
         },
         "templateId": "DEC-7.02/t-std-drone",
         "numbers": [
@@ -6822,7 +6834,7 @@
           "DEC-7.02/s1": "Without the point: 94 × 7 = 658.",
           "DEC-7.02/s2": "You counted 1 decimal place in 9.4.",
           "DEC-7.02/s3": "94 × 7 = 658. Then give it 1 decimal place: 65.8.",
-          "DEC-7.02/s4": "You rounded 9.4 to 9, and 9 × 7 is near 65.8."
+          "DEC-7.02/s4": "9.4 is between 9 and 10, so the answer is between 9 × 7 = 63 and 10 × 7 = 70."
         },
         "templateId": "DEC-7.02/t-std-car",
         "numbers": [
@@ -6874,7 +6886,7 @@
           "DEC-7.02/s1": "Without the point: 684 × 8 = 5472.",
           "DEC-7.02/s2": "You counted 2 decimal places in 6.84.",
           "DEC-7.02/s3": "684 × 8 = 5472. Then give it 2 decimal places: 54.72.",
-          "DEC-7.02/s4": "You rounded 6.84 to 7, and 7 × 8 is near 54.72."
+          "DEC-7.02/s4": "6.84 is between 6 and 7, so the answer is between 6 × 8 = 48 and 7 × 8 = 56."
         },
         "templateId": "DEC-7.02/t-std-evaluate",
         "numbers": [
@@ -6924,7 +6936,7 @@
           "DEC-7.02/s1": "Without the point: 798 × 7 = 5586.",
           "DEC-7.02/s2": "You counted 2 decimal places in 7.98.",
           "DEC-7.02/s3": "798 × 7 = 5586. Then give it 2 decimal places: 55.86.",
-          "DEC-7.02/s4": "You rounded 7.98 to 8, and 8 × 7 is near 55.86."
+          "DEC-7.02/s4": "7.98 is between 7 and 8, so the answer is between 7 × 7 = 49 and 8 × 7 = 56."
         },
         "templateId": "DEC-7.02/t-std-evaluate",
         "numbers": [
@@ -6983,7 +6995,7 @@
           "DEC-7.02/s1": "Without the point: 545 × 3 = 1635.",
           "DEC-7.02/s2": "You counted 2 decimal places in 5.45.",
           "DEC-7.02/s3": "545 × 3 = 1635. Then give it 2 decimal places: 16.35.",
-          "DEC-7.02/s4": "You rounded 5.45 to 5, and 5 × 3 is near 16.35."
+          "DEC-7.02/s4": "5.45 is between 5 and 6, so the answer is between 5 × 3 = 15 and 6 × 3 = 18."
         },
         "templateId": "DEC-7.02/t-std-drone",
         "numbers": [
@@ -7048,7 +7060,7 @@
           "DEC-7.02/s1": "Without the point: 67 × 4 = 268.",
           "DEC-7.02/s2": "You counted 1 decimal place in 6.7.",
           "DEC-7.02/s3": "67 × 4 = 268. Then give it 1 decimal place: 26.8.",
-          "DEC-7.02/s4": "You rounded 6.7 to 7, and 7 × 4 is near 26.8."
+          "DEC-7.02/s4": "6.7 is between 6 and 7, so the answer is between 6 × 4 = 24 and 7 × 4 = 28."
         },
         "templateId": "DEC-7.02/t-exam-cows",
         "numbers": [
@@ -7113,6 +7125,12 @@
             "KSh"
           ]
         },
+        "whys": {
+          "DEC-7.02/s1": "You multiplied your answer to (a) by 10: 26.8 × 10 = 268.",
+          "DEC-7.02/s2": "You multiplied your answer to (a) by 10: 26.8 × 10 = 268.",
+          "DEC-7.02/s3": "You multiplied your answer to (a) by 10: 26.8 × 10 = 268.",
+          "DEC-7.02/s4": "You multiplied your answer to (a) by 10: 26.8 × 10 = 268."
+        },
         "templateId": "DEC-7.02/t-exam-cows",
         "numbers": [
           "6.7",
@@ -7176,7 +7194,7 @@
           "DEC-7.02/s1": "Without the point: 547 × 6 = 3282.",
           "DEC-7.02/s2": "You counted 2 decimal places in 5.47.",
           "DEC-7.02/s3": "547 × 6 = 3282. Then give it 2 decimal places: 32.82.",
-          "DEC-7.02/s4": "You rounded 5.47 to 5, and 5 × 6 is near 32.82."
+          "DEC-7.02/s4": "5.47 is between 5 and 6, so the answer is between 5 × 6 = 30 and 6 × 6 = 36."
         },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
@@ -7241,6 +7259,12 @@
             "km"
           ]
         },
+        "whys": {
+          "DEC-7.02/s1": "You multiplied your answer to (a) by 10: 32.82 × 10 = 328.2.",
+          "DEC-7.02/s2": "You multiplied your answer to (a) by 10: 32.82 × 10 = 328.2.",
+          "DEC-7.02/s3": "You multiplied your answer to (a) by 10: 32.82 × 10 = 328.2.",
+          "DEC-7.02/s4": "You multiplied your answer to (a) by 10: 32.82 × 10 = 328.2."
+        },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
           "5.47",
@@ -7277,7 +7301,7 @@
       },
       {
         "id": "DEC-7.02/f2-01.3",
-        "prompt": "Imagine a ribbon is 5.47 m long. Achieng has 6 such ribbons.\n(c) Hence, find the total length of twice as many ribbons.",
+        "prompt": "Imagine a ribbon is 5.47 m long. Achieng has 6 such ribbons.\n(c) Hence, find the total length of twice as many ribbons as in (a).",
         "group": "DEC-7.02/f2-01",
         "part": 3,
         "parts": 3,
@@ -7309,6 +7333,12 @@
             "cm",
             "m"
           ]
+        },
+        "whys": {
+          "DEC-7.02/s1": "You multiplied your answer to (a) by 2: 32.82 × 2 = 65.64.",
+          "DEC-7.02/s2": "You multiplied your answer to (a) by 2: 32.82 × 2 = 65.64.",
+          "DEC-7.02/s3": "You multiplied your answer to (a) by 2: 32.82 × 2 = 65.64.",
+          "DEC-7.02/s4": "You multiplied your answer to (a) by 2: 32.82 × 2 = 65.64."
         },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
@@ -7373,7 +7403,7 @@
           "DEC-7.02/s1": "Without the point: 829 × 5 = 4145.",
           "DEC-7.02/s2": "You counted 2 decimal places in 8.29.",
           "DEC-7.02/s3": "829 × 5 = 4145. Then give it 2 decimal places: 41.45.",
-          "DEC-7.02/s4": "You rounded 8.29 to 8, and 8 × 5 is near 41.45."
+          "DEC-7.02/s4": "8.29 is between 8 and 9, so the answer is between 8 × 5 = 40 and 9 × 5 = 45."
         },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
@@ -7438,6 +7468,12 @@
             "km"
           ]
         },
+        "whys": {
+          "DEC-7.02/s1": "You multiplied your answer to (a) by 10: 41.45 × 10 = 414.5.",
+          "DEC-7.02/s2": "You multiplied your answer to (a) by 10: 41.45 × 10 = 414.5.",
+          "DEC-7.02/s3": "You multiplied your answer to (a) by 10: 41.45 × 10 = 414.5.",
+          "DEC-7.02/s4": "You multiplied your answer to (a) by 10: 41.45 × 10 = 414.5."
+        },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
           "8.29",
@@ -7474,7 +7510,7 @@
       },
       {
         "id": "DEC-7.02/f3-01.3",
-        "prompt": "Imagine a ribbon is 8.29 m long. Wanjiku has 5 such ribbons.\n(c) Hence, find the total length of twice as many ribbons.",
+        "prompt": "Imagine a ribbon is 8.29 m long. Wanjiku has 5 such ribbons.\n(c) Hence, find the total length of twice as many ribbons as in (a).",
         "group": "DEC-7.02/f3-01",
         "part": 3,
         "parts": 3,
@@ -7506,6 +7542,12 @@
             "cm",
             "m"
           ]
+        },
+        "whys": {
+          "DEC-7.02/s1": "You multiplied your answer to (a) by 2: 41.45 × 2 = 82.9.",
+          "DEC-7.02/s2": "You multiplied your answer to (a) by 2: 41.45 × 2 = 82.9.",
+          "DEC-7.02/s3": "You multiplied your answer to (a) by 2: 41.45 × 2 = 82.9.",
+          "DEC-7.02/s4": "You multiplied your answer to (a) by 2: 41.45 × 2 = 82.9."
         },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
@@ -7570,7 +7612,7 @@
           "DEC-7.02/s1": "Without the point: 578 × 5 = 2890.",
           "DEC-7.02/s2": "You counted 2 decimal places in 5.78.",
           "DEC-7.02/s3": "578 × 5 = 2890. Then give it 2 decimal places: 28.9.",
-          "DEC-7.02/s4": "You rounded 5.78 to 6, and 6 × 5 is near 28.9."
+          "DEC-7.02/s4": "5.78 is between 5 and 6, so the answer is between 5 × 5 = 25 and 6 × 5 = 30."
         },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
@@ -7635,6 +7677,12 @@
             "km"
           ]
         },
+        "whys": {
+          "DEC-7.02/s1": "You multiplied your answer to (a) by 10: 28.9 × 10 = 289.",
+          "DEC-7.02/s2": "You multiplied your answer to (a) by 10: 28.9 × 10 = 289.",
+          "DEC-7.02/s3": "You multiplied your answer to (a) by 10: 28.9 × 10 = 289.",
+          "DEC-7.02/s4": "You multiplied your answer to (a) by 10: 28.9 × 10 = 289."
+        },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
           "5.78",
@@ -7671,7 +7719,7 @@
       },
       {
         "id": "DEC-7.02/f4-01.3",
-        "prompt": "Imagine a ribbon is 5.78 m long. Zawadi has 5 such ribbons.\n(c) Hence, find the total length of twice as many ribbons.",
+        "prompt": "Imagine a ribbon is 5.78 m long. Zawadi has 5 such ribbons.\n(c) Hence, find the total length of twice as many ribbons as in (a).",
         "group": "DEC-7.02/f4-01",
         "part": 3,
         "parts": 3,
@@ -7703,6 +7751,12 @@
             "cm",
             "m"
           ]
+        },
+        "whys": {
+          "DEC-7.02/s1": "You multiplied your answer to (a) by 2: 28.9 × 2 = 57.8.",
+          "DEC-7.02/s2": "You multiplied your answer to (a) by 2: 28.9 × 2 = 57.8.",
+          "DEC-7.02/s3": "You multiplied your answer to (a) by 2: 28.9 × 2 = 57.8.",
+          "DEC-7.02/s4": "You multiplied your answer to (a) by 2: 28.9 × 2 = 57.8."
         },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
@@ -7767,7 +7821,7 @@
           "DEC-7.02/s1": "Without the point: 396 × 6 = 2376.",
           "DEC-7.02/s2": "You counted 2 decimal places in 3.96.",
           "DEC-7.02/s3": "396 × 6 = 2376. Then give it 2 decimal places: 23.76.",
-          "DEC-7.02/s4": "You rounded 3.96 to 4, and 4 × 6 is near 23.76."
+          "DEC-7.02/s4": "3.96 is between 3 and 4, so the answer is between 3 × 6 = 18 and 4 × 6 = 24."
         },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
@@ -7832,6 +7886,12 @@
             "km"
           ]
         },
+        "whys": {
+          "DEC-7.02/s1": "You multiplied your answer to (a) by 10: 23.76 × 10 = 237.6.",
+          "DEC-7.02/s2": "You multiplied your answer to (a) by 10: 23.76 × 10 = 237.6.",
+          "DEC-7.02/s3": "You multiplied your answer to (a) by 10: 23.76 × 10 = 237.6.",
+          "DEC-7.02/s4": "You multiplied your answer to (a) by 10: 23.76 × 10 = 237.6."
+        },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
           "3.96",
@@ -7868,7 +7928,7 @@
       },
       {
         "id": "DEC-7.02/f5-01.3",
-        "prompt": "Imagine a ribbon is 3.96 m long. Amina has 6 such ribbons.\n(c) Hence, find the total length of twice as many ribbons.",
+        "prompt": "Imagine a ribbon is 3.96 m long. Amina has 6 such ribbons.\n(c) Hence, find the total length of twice as many ribbons as in (a).",
         "group": "DEC-7.02/f5-01",
         "part": 3,
         "parts": 3,
@@ -7900,6 +7960,12 @@
             "cm",
             "m"
           ]
+        },
+        "whys": {
+          "DEC-7.02/s1": "You multiplied your answer to (a) by 2: 23.76 × 2 = 47.52.",
+          "DEC-7.02/s2": "You multiplied your answer to (a) by 2: 23.76 × 2 = 47.52.",
+          "DEC-7.02/s3": "You multiplied your answer to (a) by 2: 23.76 × 2 = 47.52.",
+          "DEC-7.02/s4": "You multiplied your answer to (a) by 2: 23.76 × 2 = 47.52."
         },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
@@ -7955,7 +8021,7 @@
           "DEC-7.02/s1": "Without the point: 92 × 4 = 368.",
           "DEC-7.02/s2": "You counted 1 decimal place in 9.2.",
           "DEC-7.02/s3": "92 × 4 = 368. Then give it 1 decimal place: 36.8.",
-          "DEC-7.02/s4": "You rounded 9.2 to 9, and 9 × 4 is near 36.8."
+          "DEC-7.02/s4": "9.2 is between 9 and 10, so the answer is between 9 × 4 = 36 and 10 × 4 = 40."
         },
         "templateId": "DEC-7.02/t-exam-hundred-times",
         "numbers": [
@@ -8012,6 +8078,12 @@
           "3680.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.02/s1": "You multiplied your answer to (a) by 100: 36.8 × 100 = 3680.",
+          "DEC-7.02/s2": "You multiplied your answer to (a) by 100: 36.8 × 100 = 3680.",
+          "DEC-7.02/s3": "You multiplied your answer to (a) by 100: 36.8 × 100 = 3680.",
+          "DEC-7.02/s4": "You multiplied your answer to (a) by 100: 36.8 × 100 = 3680."
+        },
         "templateId": "DEC-7.02/t-exam-hundred-times",
         "numbers": [
           "9.2",
@@ -8074,7 +8146,7 @@
           "DEC-7.02/s1": "Without the point: 276 × 4 = 1104.",
           "DEC-7.02/s2": "You counted 2 decimal places in 2.76.",
           "DEC-7.02/s3": "276 × 4 = 1104. Then give it 2 decimal places: 11.04.",
-          "DEC-7.02/s4": "You rounded 2.76 to 3, and 3 × 4 is near 11.04."
+          "DEC-7.02/s4": "2.76 is between 2 and 3, so the answer is between 2 × 4 = 8 and 3 × 4 = 12."
         },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
@@ -8139,6 +8211,12 @@
             "km"
           ]
         },
+        "whys": {
+          "DEC-7.02/s1": "You multiplied your answer to (a) by 10: 11.04 × 10 = 110.4.",
+          "DEC-7.02/s2": "You multiplied your answer to (a) by 10: 11.04 × 10 = 110.4.",
+          "DEC-7.02/s3": "You multiplied your answer to (a) by 10: 11.04 × 10 = 110.4.",
+          "DEC-7.02/s4": "You multiplied your answer to (a) by 10: 11.04 × 10 = 110.4."
+        },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
           "2.76",
@@ -8175,7 +8253,7 @@
       },
       {
         "id": "DEC-7.02/f7-01.3",
-        "prompt": "Imagine a ribbon is 2.76 m long. Otieno has 4 such ribbons.\n(c) Hence, find the total length of twice as many ribbons.",
+        "prompt": "Imagine a ribbon is 2.76 m long. Otieno has 4 such ribbons.\n(c) Hence, find the total length of twice as many ribbons as in (a).",
         "group": "DEC-7.02/f7-01",
         "part": 3,
         "parts": 3,
@@ -8207,6 +8285,12 @@
             "cm",
             "m"
           ]
+        },
+        "whys": {
+          "DEC-7.02/s1": "You multiplied your answer to (a) by 2: 11.04 × 2 = 22.08.",
+          "DEC-7.02/s2": "You multiplied your answer to (a) by 2: 11.04 × 2 = 22.08.",
+          "DEC-7.02/s3": "You multiplied your answer to (a) by 2: 11.04 × 2 = 22.08.",
+          "DEC-7.02/s4": "You multiplied your answer to (a) by 2: 11.04 × 2 = 22.08."
         },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
@@ -8271,7 +8355,7 @@
           "DEC-7.02/s1": "Without the point: 831 × 7 = 5817.",
           "DEC-7.02/s2": "You counted 2 decimal places in 8.31.",
           "DEC-7.02/s3": "831 × 7 = 5817. Then give it 2 decimal places: 58.17.",
-          "DEC-7.02/s4": "You rounded 8.31 to 8, and 8 × 7 is near 58.17."
+          "DEC-7.02/s4": "8.31 is between 8 and 9, so the answer is between 8 × 7 = 56 and 9 × 7 = 63."
         },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
@@ -8336,6 +8420,12 @@
             "km"
           ]
         },
+        "whys": {
+          "DEC-7.02/s1": "You multiplied your answer to (a) by 10: 58.17 × 10 = 581.7.",
+          "DEC-7.02/s2": "You multiplied your answer to (a) by 10: 58.17 × 10 = 581.7.",
+          "DEC-7.02/s3": "You multiplied your answer to (a) by 10: 58.17 × 10 = 581.7.",
+          "DEC-7.02/s4": "You multiplied your answer to (a) by 10: 58.17 × 10 = 581.7."
+        },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
           "8.31",
@@ -8372,7 +8462,7 @@
       },
       {
         "id": "DEC-7.02/f8-01.3",
-        "prompt": "Imagine a ribbon is 8.31 m long. Mwende has 7 such ribbons.\n(c) Hence, find the total length of twice as many ribbons.",
+        "prompt": "Imagine a ribbon is 8.31 m long. Mwende has 7 such ribbons.\n(c) Hence, find the total length of twice as many ribbons as in (a).",
         "group": "DEC-7.02/f8-01",
         "part": 3,
         "parts": 3,
@@ -8404,6 +8494,12 @@
             "cm",
             "m"
           ]
+        },
+        "whys": {
+          "DEC-7.02/s1": "You multiplied your answer to (a) by 2: 58.17 × 2 = 116.34.",
+          "DEC-7.02/s2": "You multiplied your answer to (a) by 2: 58.17 × 2 = 116.34.",
+          "DEC-7.02/s3": "You multiplied your answer to (a) by 2: 58.17 × 2 = 116.34.",
+          "DEC-7.02/s4": "You multiplied your answer to (a) by 2: 58.17 × 2 = 116.34."
         },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
@@ -8468,7 +8564,7 @@
           "DEC-7.02/s1": "Without the point: 351 × 4 = 1404.",
           "DEC-7.02/s2": "You counted 2 decimal places in 3.51.",
           "DEC-7.02/s3": "351 × 4 = 1404. Then give it 2 decimal places: 14.04.",
-          "DEC-7.02/s4": "You rounded 3.51 to 4, and 4 × 4 is near 14.04."
+          "DEC-7.02/s4": "3.51 is between 3 and 4, so the answer is between 3 × 4 = 12 and 4 × 4 = 16."
         },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
@@ -8533,6 +8629,12 @@
             "km"
           ]
         },
+        "whys": {
+          "DEC-7.02/s1": "You multiplied your answer to (a) by 10: 14.04 × 10 = 140.4.",
+          "DEC-7.02/s2": "You multiplied your answer to (a) by 10: 14.04 × 10 = 140.4.",
+          "DEC-7.02/s3": "You multiplied your answer to (a) by 10: 14.04 × 10 = 140.4.",
+          "DEC-7.02/s4": "You multiplied your answer to (a) by 10: 14.04 × 10 = 140.4."
+        },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
           "3.51",
@@ -8569,7 +8671,7 @@
       },
       {
         "id": "DEC-7.02/f9-01.3",
-        "prompt": "Imagine a ribbon is 3.51 m long. Kiptoo has 4 such ribbons.\n(c) Hence, find the total length of twice as many ribbons.",
+        "prompt": "Imagine a ribbon is 3.51 m long. Kiptoo has 4 such ribbons.\n(c) Hence, find the total length of twice as many ribbons as in (a).",
         "group": "DEC-7.02/f9-01",
         "part": 3,
         "parts": 3,
@@ -8601,6 +8703,12 @@
             "cm",
             "m"
           ]
+        },
+        "whys": {
+          "DEC-7.02/s1": "You multiplied your answer to (a) by 2: 14.04 × 2 = 28.08.",
+          "DEC-7.02/s2": "You multiplied your answer to (a) by 2: 14.04 × 2 = 28.08.",
+          "DEC-7.02/s3": "You multiplied your answer to (a) by 2: 14.04 × 2 = 28.08.",
+          "DEC-7.02/s4": "You multiplied your answer to (a) by 2: 14.04 × 2 = 28.08."
         },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
@@ -8656,7 +8764,7 @@
           "DEC-7.02/s1": "Without the point: 885 × 2 = 1770.",
           "DEC-7.02/s2": "You counted 2 decimal places in 8.85.",
           "DEC-7.02/s3": "885 × 2 = 1770. Then give it 2 decimal places: 17.7.",
-          "DEC-7.02/s4": "You rounded 8.85 to 9, and 9 × 2 is near 17.7."
+          "DEC-7.02/s4": "8.85 is between 8 and 9, so the answer is between 8 × 2 = 16 and 9 × 2 = 18."
         },
         "templateId": "DEC-7.02/t-exam-hundred-times",
         "numbers": [
@@ -8713,6 +8821,12 @@
           "1770.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.02/s1": "You multiplied your answer to (a) by 100: 17.7 × 100 = 1770.",
+          "DEC-7.02/s2": "You multiplied your answer to (a) by 100: 17.7 × 100 = 1770.",
+          "DEC-7.02/s3": "You multiplied your answer to (a) by 100: 17.7 × 100 = 1770.",
+          "DEC-7.02/s4": "You multiplied your answer to (a) by 100: 17.7 × 100 = 1770."
+        },
         "templateId": "DEC-7.02/t-exam-hundred-times",
         "numbers": [
           "8.85",
@@ -8766,7 +8880,7 @@
           "DEC-7.02/s1": "Without the point: 544 × 7 = 3808.",
           "DEC-7.02/s2": "You counted 2 decimal places in 5.44.",
           "DEC-7.02/s3": "544 × 7 = 3808. Then give it 2 decimal places: 38.08.",
-          "DEC-7.02/s4": "You rounded 5.44 to 5, and 5 × 7 is near 38.08."
+          "DEC-7.02/s4": "5.44 is between 5 and 6, so the answer is between 5 × 7 = 35 and 6 × 7 = 42."
         },
         "templateId": "DEC-7.02/t-exam-ten-times",
         "numbers": [
@@ -8823,6 +8937,12 @@
           "380.80"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.02/s1": "You multiplied your answer to (a) by 10: 38.08 × 10 = 380.8.",
+          "DEC-7.02/s2": "You multiplied your answer to (a) by 10: 38.08 × 10 = 380.8.",
+          "DEC-7.02/s3": "You multiplied your answer to (a) by 10: 38.08 × 10 = 380.8.",
+          "DEC-7.02/s4": "You multiplied your answer to (a) by 10: 38.08 × 10 = 380.8."
+        },
         "templateId": "DEC-7.02/t-exam-ten-times",
         "numbers": [
           "5.44",
@@ -8885,7 +9005,7 @@
           "DEC-7.02/s1": "Without the point: 33 × 6 = 198.",
           "DEC-7.02/s2": "You counted 1 decimal place in 3.3.",
           "DEC-7.02/s3": "33 × 6 = 198. Then give it 1 decimal place: 19.8.",
-          "DEC-7.02/s4": "You rounded 3.3 to 3, and 3 × 6 is near 19.8."
+          "DEC-7.02/s4": "3.3 is between 3 and 4, so the answer is between 3 × 6 = 18 and 4 × 6 = 24."
         },
         "templateId": "DEC-7.02/t-exam-cows",
         "numbers": [
@@ -8950,6 +9070,12 @@
             "KSh"
           ]
         },
+        "whys": {
+          "DEC-7.02/s1": "You multiplied your answer to (a) by 10: 19.8 × 10 = 198.",
+          "DEC-7.02/s2": "You multiplied your answer to (a) by 10: 19.8 × 10 = 198.",
+          "DEC-7.02/s3": "You multiplied your answer to (a) by 10: 19.8 × 10 = 198.",
+          "DEC-7.02/s4": "You multiplied your answer to (a) by 10: 19.8 × 10 = 198."
+        },
         "templateId": "DEC-7.02/t-exam-cows",
         "numbers": [
           "3.3",
@@ -9004,7 +9130,7 @@
           "DEC-7.02/s1": "Without the point: 618 × 4 = 2472.",
           "DEC-7.02/s2": "You counted 2 decimal places in 6.18.",
           "DEC-7.02/s3": "618 × 4 = 2472. Then give it 2 decimal places: 24.72.",
-          "DEC-7.02/s4": "You rounded 6.18 to 6, and 6 × 4 is near 24.72."
+          "DEC-7.02/s4": "6.18 is between 6 and 7, so the answer is between 6 × 4 = 24 and 7 × 4 = 28."
         },
         "templateId": "DEC-7.02/t-exam-hundred-times",
         "numbers": [
@@ -9061,6 +9187,12 @@
           "2472.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.02/s1": "You multiplied your answer to (a) by 100: 24.72 × 100 = 2472.",
+          "DEC-7.02/s2": "You multiplied your answer to (a) by 100: 24.72 × 100 = 2472.",
+          "DEC-7.02/s3": "You multiplied your answer to (a) by 100: 24.72 × 100 = 2472.",
+          "DEC-7.02/s4": "You multiplied your answer to (a) by 100: 24.72 × 100 = 2472."
+        },
         "templateId": "DEC-7.02/t-exam-hundred-times",
         "numbers": [
           "6.18",
@@ -9123,7 +9255,7 @@
           "DEC-7.02/s1": "Without the point: 418 × 3 = 1254.",
           "DEC-7.02/s2": "You counted 2 decimal places in 4.18.",
           "DEC-7.02/s3": "418 × 3 = 1254. Then give it 2 decimal places: 12.54.",
-          "DEC-7.02/s4": "You rounded 4.18 to 4, and 4 × 3 is near 12.54."
+          "DEC-7.02/s4": "4.18 is between 4 and 5, so the answer is between 4 × 3 = 12 and 5 × 3 = 15."
         },
         "templateId": "DEC-7.02/t-exam-cows",
         "numbers": [
@@ -9188,6 +9320,12 @@
             "KSh"
           ]
         },
+        "whys": {
+          "DEC-7.02/s1": "You multiplied your answer to (a) by 10: 12.54 × 10 = 125.4.",
+          "DEC-7.02/s2": "You multiplied your answer to (a) by 10: 12.54 × 10 = 125.4.",
+          "DEC-7.02/s3": "You multiplied your answer to (a) by 10: 12.54 × 10 = 125.4.",
+          "DEC-7.02/s4": "You multiplied your answer to (a) by 10: 12.54 × 10 = 125.4."
+        },
         "templateId": "DEC-7.02/t-exam-cows",
         "numbers": [
           "4.18",
@@ -9251,7 +9389,7 @@
           "DEC-7.02/s1": "Without the point: 245 × 4 = 980.",
           "DEC-7.02/s2": "You counted 2 decimal places in 2.45.",
           "DEC-7.02/s3": "245 × 4 = 980. Then give it 2 decimal places: 9.8.",
-          "DEC-7.02/s4": "You rounded 2.45 to 2, and 2 × 4 is near 9.8."
+          "DEC-7.02/s4": "2.45 is between 2 and 3, so the answer is between 2 × 4 = 8 and 3 × 4 = 12."
         },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
@@ -9316,6 +9454,12 @@
             "km"
           ]
         },
+        "whys": {
+          "DEC-7.02/s1": "You multiplied your answer to (a) by 10: 9.8 × 10 = 98.",
+          "DEC-7.02/s2": "You multiplied your answer to (a) by 10: 9.8 × 10 = 98.",
+          "DEC-7.02/s3": "You multiplied your answer to (a) by 10: 9.8 × 10 = 98.",
+          "DEC-7.02/s4": "You multiplied your answer to (a) by 10: 9.8 × 10 = 98."
+        },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
           "2.45",
@@ -9352,7 +9496,7 @@
       },
       {
         "id": "DEC-7.02/f15-01.3",
-        "prompt": "Imagine a ribbon is 2.45 m long. Otieno has 4 such ribbons.\n(c) Hence, find the total length of twice as many ribbons.",
+        "prompt": "Imagine a ribbon is 2.45 m long. Otieno has 4 such ribbons.\n(c) Hence, find the total length of twice as many ribbons as in (a).",
         "group": "DEC-7.02/f15-01",
         "part": 3,
         "parts": 3,
@@ -9384,6 +9528,12 @@
             "cm",
             "m"
           ]
+        },
+        "whys": {
+          "DEC-7.02/s1": "You multiplied your answer to (a) by 2: 9.8 × 2 = 19.6.",
+          "DEC-7.02/s2": "You multiplied your answer to (a) by 2: 9.8 × 2 = 19.6.",
+          "DEC-7.02/s3": "You multiplied your answer to (a) by 2: 9.8 × 2 = 19.6.",
+          "DEC-7.02/s4": "You multiplied your answer to (a) by 2: 9.8 × 2 = 19.6."
         },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
@@ -9439,7 +9589,7 @@
           "DEC-7.02/s1": "Without the point: 66 × 3 = 198.",
           "DEC-7.02/s2": "You counted 1 decimal place in 6.6.",
           "DEC-7.02/s3": "66 × 3 = 198. Then give it 1 decimal place: 19.8.",
-          "DEC-7.02/s4": "You rounded 6.6 to 7, and 7 × 3 is near 19.8."
+          "DEC-7.02/s4": "6.6 is between 6 and 7, so the answer is between 6 × 3 = 18 and 7 × 3 = 21."
         },
         "templateId": "DEC-7.02/t-exam-hundred-times",
         "numbers": [
@@ -9496,6 +9646,12 @@
           "1980.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.02/s1": "You multiplied your answer to (a) by 100: 19.8 × 100 = 1980.",
+          "DEC-7.02/s2": "You multiplied your answer to (a) by 100: 19.8 × 100 = 1980.",
+          "DEC-7.02/s3": "You multiplied your answer to (a) by 100: 19.8 × 100 = 1980.",
+          "DEC-7.02/s4": "You multiplied your answer to (a) by 100: 19.8 × 100 = 1980."
+        },
         "templateId": "DEC-7.02/t-exam-hundred-times",
         "numbers": [
           "6.6",
@@ -9558,7 +9714,7 @@
           "DEC-7.02/s1": "Without the point: 566 × 7 = 3962.",
           "DEC-7.02/s2": "You counted 2 decimal places in 5.66.",
           "DEC-7.02/s3": "566 × 7 = 3962. Then give it 2 decimal places: 39.62.",
-          "DEC-7.02/s4": "You rounded 5.66 to 6, and 6 × 7 is near 39.62."
+          "DEC-7.02/s4": "5.66 is between 5 and 6, so the answer is between 5 × 7 = 35 and 6 × 7 = 42."
         },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
@@ -9623,6 +9779,12 @@
             "km"
           ]
         },
+        "whys": {
+          "DEC-7.02/s1": "You multiplied your answer to (a) by 10: 39.62 × 10 = 396.2.",
+          "DEC-7.02/s2": "You multiplied your answer to (a) by 10: 39.62 × 10 = 396.2.",
+          "DEC-7.02/s3": "You multiplied your answer to (a) by 10: 39.62 × 10 = 396.2.",
+          "DEC-7.02/s4": "You multiplied your answer to (a) by 10: 39.62 × 10 = 396.2."
+        },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
           "5.66",
@@ -9659,7 +9821,7 @@
       },
       {
         "id": "DEC-7.02/f17-01.3",
-        "prompt": "Imagine a ribbon is 5.66 m long. Chebet has 7 such ribbons.\n(c) Hence, find the total length of twice as many ribbons.",
+        "prompt": "Imagine a ribbon is 5.66 m long. Chebet has 7 such ribbons.\n(c) Hence, find the total length of twice as many ribbons as in (a).",
         "group": "DEC-7.02/f17-01",
         "part": 3,
         "parts": 3,
@@ -9691,6 +9853,12 @@
             "cm",
             "m"
           ]
+        },
+        "whys": {
+          "DEC-7.02/s1": "You multiplied your answer to (a) by 2: 39.62 × 2 = 79.24.",
+          "DEC-7.02/s2": "You multiplied your answer to (a) by 2: 39.62 × 2 = 79.24.",
+          "DEC-7.02/s3": "You multiplied your answer to (a) by 2: 39.62 × 2 = 79.24.",
+          "DEC-7.02/s4": "You multiplied your answer to (a) by 2: 39.62 × 2 = 79.24."
         },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
@@ -9755,7 +9923,7 @@
           "DEC-7.02/s1": "Without the point: 18 × 5 = 90.",
           "DEC-7.02/s2": "You counted 1 decimal place in 1.8.",
           "DEC-7.02/s3": "18 × 5 = 90. Then give it 1 decimal place: 9.",
-          "DEC-7.02/s4": "You rounded 1.8 to 2, and 2 × 5 is near 9."
+          "DEC-7.02/s4": "1.8 is between 1 and 2, so the answer is between 1 × 5 = 5 and 2 × 5 = 10."
         },
         "templateId": "DEC-7.02/t-exam-cows",
         "numbers": [
@@ -9820,6 +9988,12 @@
             "KSh"
           ]
         },
+        "whys": {
+          "DEC-7.02/s1": "You multiplied your answer to (a) by 10: 9 × 10 = 90.",
+          "DEC-7.02/s2": "You multiplied your answer to (a) by 10: 9 × 10 = 90.",
+          "DEC-7.02/s3": "You multiplied your answer to (a) by 10: 9 × 10 = 90.",
+          "DEC-7.02/s4": "You multiplied your answer to (a) by 10: 9 × 10 = 90."
+        },
         "templateId": "DEC-7.02/t-exam-cows",
         "numbers": [
           "1.8",
@@ -9874,7 +10048,7 @@
           "DEC-7.02/s1": "Without the point: 82 × 3 = 246.",
           "DEC-7.02/s2": "You counted 1 decimal place in 8.2.",
           "DEC-7.02/s3": "82 × 3 = 246. Then give it 1 decimal place: 24.6.",
-          "DEC-7.02/s4": "You rounded 8.2 to 8, and 8 × 3 is near 24.6."
+          "DEC-7.02/s4": "8.2 is between 8 and 9, so the answer is between 8 × 3 = 24 and 9 × 3 = 27."
         },
         "templateId": "DEC-7.02/t-exam-hundred-times",
         "numbers": [
@@ -9931,6 +10105,12 @@
           "2460.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.02/s1": "You multiplied your answer to (a) by 100: 24.6 × 100 = 2460.",
+          "DEC-7.02/s2": "You multiplied your answer to (a) by 100: 24.6 × 100 = 2460.",
+          "DEC-7.02/s3": "You multiplied your answer to (a) by 100: 24.6 × 100 = 2460.",
+          "DEC-7.02/s4": "You multiplied your answer to (a) by 100: 24.6 × 100 = 2460."
+        },
         "templateId": "DEC-7.02/t-exam-hundred-times",
         "numbers": [
           "8.2",
@@ -9993,7 +10173,7 @@
           "DEC-7.02/s1": "Without the point: 649 × 4 = 2596.",
           "DEC-7.02/s2": "You counted 2 decimal places in 6.49.",
           "DEC-7.02/s3": "649 × 4 = 2596. Then give it 2 decimal places: 25.96.",
-          "DEC-7.02/s4": "You rounded 6.49 to 6, and 6 × 4 is near 25.96."
+          "DEC-7.02/s4": "6.49 is between 6 and 7, so the answer is between 6 × 4 = 24 and 7 × 4 = 28."
         },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
@@ -10058,6 +10238,12 @@
             "km"
           ]
         },
+        "whys": {
+          "DEC-7.02/s1": "You multiplied your answer to (a) by 10: 25.96 × 10 = 259.6.",
+          "DEC-7.02/s2": "You multiplied your answer to (a) by 10: 25.96 × 10 = 259.6.",
+          "DEC-7.02/s3": "You multiplied your answer to (a) by 10: 25.96 × 10 = 259.6.",
+          "DEC-7.02/s4": "You multiplied your answer to (a) by 10: 25.96 × 10 = 259.6."
+        },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
           "6.49",
@@ -10094,7 +10280,7 @@
       },
       {
         "id": "DEC-7.02/f20-01.3",
-        "prompt": "Imagine a ribbon is 6.49 m long. Achieng has 4 such ribbons.\n(c) Hence, find the total length of twice as many ribbons.",
+        "prompt": "Imagine a ribbon is 6.49 m long. Achieng has 4 such ribbons.\n(c) Hence, find the total length of twice as many ribbons as in (a).",
         "group": "DEC-7.02/f20-01",
         "part": 3,
         "parts": 3,
@@ -10126,6 +10312,12 @@
             "cm",
             "m"
           ]
+        },
+        "whys": {
+          "DEC-7.02/s1": "You multiplied your answer to (a) by 2: 25.96 × 2 = 51.92.",
+          "DEC-7.02/s2": "You multiplied your answer to (a) by 2: 25.96 × 2 = 51.92.",
+          "DEC-7.02/s3": "You multiplied your answer to (a) by 2: 25.96 × 2 = 51.92.",
+          "DEC-7.02/s4": "You multiplied your answer to (a) by 2: 25.96 × 2 = 51.92."
         },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
@@ -10181,7 +10373,7 @@
           "DEC-7.02/s1": "Without the point: 617 × 7 = 4319.",
           "DEC-7.02/s2": "You counted 2 decimal places in 6.17.",
           "DEC-7.02/s3": "617 × 7 = 4319. Then give it 2 decimal places: 43.19.",
-          "DEC-7.02/s4": "You rounded 6.17 to 6, and 6 × 7 is near 43.19."
+          "DEC-7.02/s4": "6.17 is between 6 and 7, so the answer is between 6 × 7 = 42 and 7 × 7 = 49."
         },
         "templateId": "DEC-7.02/t-exam-hundred-times",
         "numbers": [
@@ -10238,6 +10430,12 @@
           "4319.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.02/s1": "You multiplied your answer to (a) by 100: 43.19 × 100 = 4319.",
+          "DEC-7.02/s2": "You multiplied your answer to (a) by 100: 43.19 × 100 = 4319.",
+          "DEC-7.02/s3": "You multiplied your answer to (a) by 100: 43.19 × 100 = 4319.",
+          "DEC-7.02/s4": "You multiplied your answer to (a) by 100: 43.19 × 100 = 4319."
+        },
         "templateId": "DEC-7.02/t-exam-hundred-times",
         "numbers": [
           "6.17",
@@ -10300,7 +10498,7 @@
           "DEC-7.02/s1": "Without the point: 448 × 4 = 1792.",
           "DEC-7.02/s2": "You counted 2 decimal places in 4.48.",
           "DEC-7.02/s3": "448 × 4 = 1792. Then give it 2 decimal places: 17.92.",
-          "DEC-7.02/s4": "You rounded 4.48 to 4, and 4 × 4 is near 17.92."
+          "DEC-7.02/s4": "4.48 is between 4 and 5, so the answer is between 4 × 4 = 16 and 5 × 4 = 20."
         },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
@@ -10365,6 +10563,12 @@
             "km"
           ]
         },
+        "whys": {
+          "DEC-7.02/s1": "You multiplied your answer to (a) by 10: 17.92 × 10 = 179.2.",
+          "DEC-7.02/s2": "You multiplied your answer to (a) by 10: 17.92 × 10 = 179.2.",
+          "DEC-7.02/s3": "You multiplied your answer to (a) by 10: 17.92 × 10 = 179.2.",
+          "DEC-7.02/s4": "You multiplied your answer to (a) by 10: 17.92 × 10 = 179.2."
+        },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
           "4.48",
@@ -10401,7 +10605,7 @@
       },
       {
         "id": "DEC-7.02/f22-01.3",
-        "prompt": "Imagine a ribbon is 4.48 m long. Njeri has 4 such ribbons.\n(c) Hence, find the total length of twice as many ribbons.",
+        "prompt": "Imagine a ribbon is 4.48 m long. Njeri has 4 such ribbons.\n(c) Hence, find the total length of twice as many ribbons as in (a).",
         "group": "DEC-7.02/f22-01",
         "part": 3,
         "parts": 3,
@@ -10433,6 +10637,12 @@
             "cm",
             "m"
           ]
+        },
+        "whys": {
+          "DEC-7.02/s1": "You multiplied your answer to (a) by 2: 17.92 × 2 = 35.84.",
+          "DEC-7.02/s2": "You multiplied your answer to (a) by 2: 17.92 × 2 = 35.84.",
+          "DEC-7.02/s3": "You multiplied your answer to (a) by 2: 17.92 × 2 = 35.84.",
+          "DEC-7.02/s4": "You multiplied your answer to (a) by 2: 17.92 × 2 = 35.84."
         },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
@@ -10497,7 +10707,7 @@
           "DEC-7.02/s1": "Without the point: 947 × 6 = 5682.",
           "DEC-7.02/s2": "You counted 2 decimal places in 9.47.",
           "DEC-7.02/s3": "947 × 6 = 5682. Then give it 2 decimal places: 56.82.",
-          "DEC-7.02/s4": "You rounded 9.47 to 9, and 9 × 6 is near 56.82."
+          "DEC-7.02/s4": "9.47 is between 9 and 10, so the answer is between 9 × 6 = 54 and 10 × 6 = 60."
         },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
@@ -10562,6 +10772,12 @@
             "km"
           ]
         },
+        "whys": {
+          "DEC-7.02/s1": "You multiplied your answer to (a) by 10: 56.82 × 10 = 568.2.",
+          "DEC-7.02/s2": "You multiplied your answer to (a) by 10: 56.82 × 10 = 568.2.",
+          "DEC-7.02/s3": "You multiplied your answer to (a) by 10: 56.82 × 10 = 568.2.",
+          "DEC-7.02/s4": "You multiplied your answer to (a) by 10: 56.82 × 10 = 568.2."
+        },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
           "9.47",
@@ -10598,7 +10814,7 @@
       },
       {
         "id": "DEC-7.02/f23-01.3",
-        "prompt": "Imagine a ribbon is 9.47 m long. Kiptoo has 6 such ribbons.\n(c) Hence, find the total length of twice as many ribbons.",
+        "prompt": "Imagine a ribbon is 9.47 m long. Kiptoo has 6 such ribbons.\n(c) Hence, find the total length of twice as many ribbons as in (a).",
         "group": "DEC-7.02/f23-01",
         "part": 3,
         "parts": 3,
@@ -10630,6 +10846,12 @@
             "cm",
             "m"
           ]
+        },
+        "whys": {
+          "DEC-7.02/s1": "You multiplied your answer to (a) by 2: 56.82 × 2 = 113.64.",
+          "DEC-7.02/s2": "You multiplied your answer to (a) by 2: 56.82 × 2 = 113.64.",
+          "DEC-7.02/s3": "You multiplied your answer to (a) by 2: 56.82 × 2 = 113.64.",
+          "DEC-7.02/s4": "You multiplied your answer to (a) by 2: 56.82 × 2 = 113.64."
         },
         "templateId": "DEC-7.02/t-exam-ribbon",
         "numbers": [
@@ -10694,7 +10916,7 @@
           "DEC-7.02/s1": "Without the point: 325 × 5 = 1625.",
           "DEC-7.02/s2": "You counted 2 decimal places in 3.25.",
           "DEC-7.02/s3": "325 × 5 = 1625. Then give it 2 decimal places: 16.25.",
-          "DEC-7.02/s4": "You rounded 3.25 to 3, and 3 × 5 is near 16.25."
+          "DEC-7.02/s4": "3.25 is between 3 and 4, so the answer is between 3 × 5 = 15 and 4 × 5 = 20."
         },
         "templateId": "DEC-7.02/t-exam-cows",
         "numbers": [
@@ -10758,6 +10980,12 @@
             "ml",
             "KSh"
           ]
+        },
+        "whys": {
+          "DEC-7.02/s1": "You multiplied your answer to (a) by 10: 16.25 × 10 = 162.5.",
+          "DEC-7.02/s2": "You multiplied your answer to (a) by 10: 16.25 × 10 = 162.5.",
+          "DEC-7.02/s3": "You multiplied your answer to (a) by 10: 16.25 × 10 = 162.5.",
+          "DEC-7.02/s4": "You multiplied your answer to (a) by 10: 16.25 × 10 = 162.5."
         },
         "templateId": "DEC-7.02/t-exam-cows",
         "numbers": [

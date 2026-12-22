@@ -128,6 +128,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "What part of the wall does Grace paint in 1 hour?",
@@ -149,6 +152,10 @@
       }
     },
     {
+      "stepsInExample": [
+        "s2",
+        "s3"
+      ],
       "instruction": "@tap [[Press]] the button to find the rates.",
       "reveal": [
         {
@@ -290,6 +297,11 @@
     },
     {
       "instruction": "@tap [[Press]] the buttons for the tap and the leak.",
+      "lines": [
+        "A tap fills a tank in 4 hours.",
+        "A leak empties it in 12 hours.",
+        "How long to fill it with both open?"
+      ],
       "reveal": [
         {
           "button": "Rates",
@@ -433,6 +445,9 @@
       }
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "Both pipes are open. Should the time be more or fewer than 10 hours?",
@@ -685,35 +700,35 @@
       "did": "added the times instead of the rates",
       "stepId": "RATIO-9.03/s1",
       "prereqNodeId": null,
-      "feedback": "One of them alone already finishes in that time. Two people together cannot take longer than one. Add what they do in one hour, not how long they take."
+      "feedback": "Do not just use the times. Find the share of the job each one does in one hour or one day. Add the shares that help. Subtract any share that is taken away."
     },
     {
       "id": "RATIO-9.03/m2",
       "did": "added the tops and the bottoms of the fractions and then flipped",
       "stepId": "RATIO-9.03/s2",
       "prereqNodeId": "FRAC-7.02",
-      "feedback": "You need the same denominator before you add. What is the smallest number both denominators go into?"
+      "feedback": "You need the same denominator before you add or subtract. What is the smallest number both denominators go into?"
     },
     {
       "id": "RATIO-9.03/m3",
-      "did": "stopped at the share of the job done in one hour and did not flip it",
+      "did": "stopped at the share of the job and did not turn it into what was asked",
       "stepId": "RATIO-9.03/s3",
       "prereqNodeId": null,
-      "feedback": "That is the share done in ONE hour. How many hours does the whole job need? Divide 1 by that share."
+      "feedback": "Check what the question asks for. Is it a share of the job or a time? Is it the whole job, a part, or what is left?"
     },
     {
       "id": "RATIO-9.03/m4",
       "did": "stopped at the common denominator",
       "stepId": "RATIO-9.03/s2",
       "prereqNodeId": "FRAC-7.02",
-      "feedback": "The common denominator is a label on the fractions, not a time. Add the shares first."
+      "feedback": "The common denominator is a label on the fractions, not a time. First add the shares that help and subtract any taken away."
     },
     {
       "id": "RATIO-9.03/m5",
       "did": "read the top number of the fraction as the answer",
       "stepId": "RATIO-9.03/s3",
       "prereqNodeId": null,
-      "feedback": "The top number only counts parts out of the whole. A share of the job in one hour is not a number of hours."
+      "feedback": "The top number of a fraction only counts parts. It is not the whole answer. Check what the question asks for."
     }
   ],
   "nudges": [],

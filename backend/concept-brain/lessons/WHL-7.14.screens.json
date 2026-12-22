@@ -6,6 +6,7 @@
       "tap": {"role":"num","done":"Prime factors first: 12 = 2² × 3, 18 = 2 × 3².","notes":["factors first"],"say":"Write each number as a product of primes first.","wrong":"Tap 12 and 18."}
     },
     {
+      "steps": ["s2"],
       "instruction": "Which primes are in both 12 and 18?",
       "check": {"choices": [
         {"t":"2 and 3","ok":true,"why":"Yes. Each list has a 2 and a 3."},
@@ -14,6 +15,7 @@
       ]}
     },
     {
+      "stepsInExample": ["s1", "s3", "s4"],
       "instruction": "Find the GCD of 12 and 18. [[Press]] the buttons.",
       "big": [[{"t":"12"},{"t":" and "},{"t":"18"}]],
       "reveal": [
@@ -28,7 +30,7 @@
       "check": {"choices": [
         {"t":"it is bigger than 12","ok":true,"why":"Yes. A factor of 12 is 12 or smaller."},
         {"t":"it uses the lowest powers","why":"36 uses the highest powers: that is the LCM."},
-        {"t":"36 is not a factor of 12","why":"Yes: a factor of 12 cannot be bigger than 12."}
+        {"t":"36 is not a prime","why":"A GCD does not have to be a prime."}
       ]},
       "rule": {"text":"Write each number as primes.\nKeep primes in every number.\nTake the lowest power of each, then multiply.","say":"Common primes only, lowest powers, multiply."}
     },
@@ -46,7 +48,7 @@
       "big": [[{"t":"20"},{"t":" and "},{"t":"45"}]],
       "check": {"choices": [
         {"t":"5","ok":true,"why":"Yes. Only 5 is shared: 20 = 2² × 5."},
-        {"t":"90","why":"90 is bigger than 20: that is the LCM."},
+        {"t":"180","why":"180 is bigger than 20: that is the LCM."},
         {"t":"900","why":"900 is 20 × 45. Only 5 is shared."}
       ]}
     },

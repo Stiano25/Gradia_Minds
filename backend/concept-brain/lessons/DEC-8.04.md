@@ -31,7 +31,7 @@ Family: Decimals (DEC) · Level 8.04 · Hard prerequisites: DEC-7.01 (place valu
 - Wrong → show the step table, highlight the failing step from the mistake map, go to We do.
 
 ## We do
-1. Round 47.86 (a) to the nearest 10, (b) to 1 d.p. (s1) → (a) the tens place is 4, the decider is 7, round up: **50**. (b) the tenths place is 8, the decider is 6, round up: **47.9**.
+1. Round 47.86 to 1 decimal place (s1) → the tenths place is 8, the decider is 6, round up: **47.9**.
 2. Round 0.0996 to 2 d.p. (s3) → keep 0.09, decider 9, so 9 becomes 10, carry: **0.10**.
 3. Round 3.9996 to 3 d.p. (s4) → keep 3.999, decider 6, round up: 3.999 becomes 4.000. Write **4.000** to show 3 places.
 

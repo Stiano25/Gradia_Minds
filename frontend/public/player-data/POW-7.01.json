@@ -113,6 +113,10 @@
       }
     },
     {
+      "steps": [
+        "s1",
+        "s2"
+      ],
       "instruction": "[[Build]] 6². Tap the 6 tile.",
       "big": [
         [
@@ -149,6 +153,9 @@
       }
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "6 × 6 = ?",
       "big": [
         [
@@ -433,8 +440,8 @@
             "why": "Yes. 6² is 6 × 6 = 36."
           },
           {
-            "t": "added 6 + 6",
-            "why": "6 + 6 is 12 too, but that is doubling, not squaring."
+            "t": "added 6 + 2",
+            "why": "6 + 2 is 8, not 12."
           },
           {
             "t": "used 6 × 6",
@@ -624,38 +631,38 @@
   "mistakes": [
     {
       "id": "POW-7.01/m1",
-      "did": "multiplied the number by the index (7 × 2)",
+      "did": "multiplied the number by the index",
       "stepId": "POW-7.01/s1",
       "prereqNodeId": null,
-      "feedback": "The small 2 says how many 7s to multiply. 7 × 7 is a square of 7 rows of 7."
+      "feedback": "Squaring means the number times itself. Do not multiply it by the small raised figure."
     },
     {
       "id": "POW-7.01/m2",
-      "did": "added the number and the index (7 + 2)",
+      "did": "added the number and the index",
       "stepId": "POW-7.01/s1",
       "prereqNodeId": null,
-      "feedback": "The small 2 is not added. It means two copies of 7 are multiplied."
+      "feedback": "Squaring is not adding. Multiply the number by itself."
     },
     {
       "id": "POW-7.01/m3",
       "did": "wrote the index next to the number",
       "stepId": "POW-7.01/s2",
       "prereqNodeId": null,
-      "feedback": "7^2 is not 7 and 2 side by side. Write 7 × 7 first."
+      "feedback": "Squaring does not put two figures side by side. Multiply the number by itself first."
     },
     {
       "id": "POW-7.01/m4",
-      "did": "used the multiplication fact one row down (7 × 6)",
+      "did": "used the multiplication fact one row down",
       "stepId": "POW-7.01/s3",
       "prereqNodeId": "ROOT-multiplication-facts",
-      "feedback": "Check 7 × 7 on the table. 7 × 6 is the one before."
+      "feedback": "Check the times table. You may have used the fact just before the one you need."
     },
     {
       "id": "POW-7.01/m5",
       "did": "added the two numbers before squaring",
       "stepId": "POW-7.01/s2",
       "prereqNodeId": null,
-      "feedback": "Each number is squared on its own: work out a^2 and b^2, then add the two squares."
+      "feedback": "Do not add the numbers first. Square each number on its own, then add the two squares."
     },
     {
       "id": "POW-7.01/m6",
@@ -676,7 +683,7 @@
       "did": "squared only the first number and left the second as it was",
       "stepId": "POW-7.01/s2",
       "prereqNodeId": null,
-      "feedback": "Both numbers carry a small 2. Square each one before adding."
+      "feedback": "Both numbers are squared. Square each one before adding."
     },
     {
       "id": "POW-7.01/m9",
@@ -690,7 +697,7 @@
       "did": "subtracted the sides instead of the squares",
       "stepId": "POW-7.01/s3",
       "prereqNodeId": null,
-      "feedback": "Both answers are areas. Subtract the two areas, not the two sides."
+      "feedback": "Square each number first. Then take the smaller square away from the bigger one."
     },
     {
       "id": "POW-7.01/m11",
@@ -704,7 +711,7 @@
       "did": "thought doubling the side doubles the area",
       "stepId": "POW-7.01/s3",
       "prereqNodeId": null,
-      "feedback": "Double the side gives four times the area, because the length and the width both double."
+      "feedback": "When the side is doubled, the area is four times as big, because the length and the width both double."
     },
     {
       "id": "POW-7.01/m13",
@@ -6303,14 +6310,6 @@
             "reveals": [
               "POW-7.01"
             ]
-          },
-          {
-            "value": "8",
-            "mistakeId": "POW-7.01/m12",
-            "failingStep": "POW-7.01/s3",
-            "reveals": [
-              "POW-7.01"
-            ]
           }
         ]
       },
@@ -6502,14 +6501,6 @@
           },
           {
             "value": "2",
-            "mistakeId": "POW-7.01/m12",
-            "failingStep": "POW-7.01/s3",
-            "reveals": [
-              "POW-7.01"
-            ]
-          },
-          {
-            "value": "8",
             "mistakeId": "POW-7.01/m12",
             "failingStep": "POW-7.01/s3",
             "reveals": [
@@ -6903,14 +6894,6 @@
           },
           {
             "value": "2",
-            "mistakeId": "POW-7.01/m12",
-            "failingStep": "POW-7.01/s3",
-            "reveals": [
-              "POW-7.01"
-            ]
-          },
-          {
-            "value": "8",
             "mistakeId": "POW-7.01/m12",
             "failingStep": "POW-7.01/s3",
             "reveals": [
@@ -7363,14 +7346,6 @@
             "reveals": [
               "POW-7.01"
             ]
-          },
-          {
-            "value": "8",
-            "mistakeId": "POW-7.01/m12",
-            "failingStep": "POW-7.01/s3",
-            "reveals": [
-              "POW-7.01"
-            ]
           }
         ]
       },
@@ -7511,7 +7486,7 @@
       },
       {
         "id": "POW-7.01/f8-01.3",
-        "prompt": "A square maize plot has sides of 25 m.\n(c) How much bigger is the exact area than your estimate?",
+        "prompt": "A square maize plot has sides of 25 m.\n(c) The estimate was 30 × 30. What is the difference between the exact area and this estimate?",
         "group": "POW-7.01/f8-01",
         "part": 3,
         "parts": 3,
@@ -7527,14 +7502,12 @@
           }
         ],
         "context": "maize-plot",
-        "answer": "-275",
+        "answer": "275",
         "accepted": [
-          "-275",
-          "−275",
-          "-275.0",
-          "−275.0",
-          "-275.00",
-          "−275.00"
+          "275",
+          "275.0",
+          "+275",
+          "275.00"
         ],
         "form": null,
         "unit": {
@@ -7549,13 +7522,15 @@
         "whys": {
           "POW-7.01/s1": "Each area is a side used twice: the 25 and the 30 each squared.",
           "POW-7.01/s2": "You wrote both lengths twice with × between: 25 × 25 and 30 × 30.",
-          "POW-7.01/s3": "625 − 900 = -275."
+          "POW-7.01/s3": "900 − 625 = 275."
         },
         "templateId": "POW-7.01/t-exam-estimate-area",
         "numbers": [
           "25",
           "900",
-          "625"
+          "625",
+          "30",
+          "30"
         ],
         "distractors": [
           {
@@ -7575,7 +7550,7 @@
             ]
           },
           {
-            "value": "-5",
+            "value": "5",
             "mistakeId": "POW-7.01/m10",
             "failingStep": "POW-7.01/s3",
             "reveals": [
@@ -8023,7 +7998,7 @@
       },
       {
         "id": "POW-7.01/f11-01.3",
-        "prompt": "A square maize plot has sides of 36 m.\n(c) How much bigger is the exact area than your estimate?",
+        "prompt": "A square maize plot has sides of 36 m.\n(c) The estimate was 40 × 40. What is the difference between the exact area and this estimate?",
         "group": "POW-7.01/f11-01",
         "part": 3,
         "parts": 3,
@@ -8039,14 +8014,12 @@
           }
         ],
         "context": "maize-plot",
-        "answer": "-304",
+        "answer": "304",
         "accepted": [
-          "-304",
-          "−304",
-          "-304.0",
-          "−304.0",
-          "-304.00",
-          "−304.00"
+          "304",
+          "304.0",
+          "+304",
+          "304.00"
         ],
         "form": null,
         "unit": {
@@ -8061,13 +8034,15 @@
         "whys": {
           "POW-7.01/s1": "Each area is a side used twice: the 36 and the 40 each squared.",
           "POW-7.01/s2": "You wrote both lengths twice with × between: 36 × 36 and 40 × 40.",
-          "POW-7.01/s3": "1296 − 1600 = -304."
+          "POW-7.01/s3": "1600 − 1296 = 304."
         },
         "templateId": "POW-7.01/t-exam-estimate-area",
         "numbers": [
           "36",
           "1600",
-          "1296"
+          "1296",
+          "40",
+          "40"
         ],
         "distractors": [
           {
@@ -8087,7 +8062,7 @@
             ]
           },
           {
-            "value": "-4",
+            "value": "4",
             "mistakeId": "POW-7.01/m10",
             "failingStep": "POW-7.01/s3",
             "reveals": [
@@ -8775,7 +8750,7 @@
       },
       {
         "id": "POW-7.01/f17-01.3",
-        "prompt": "A square maize plot has sides of 35 m.\n(c) How much bigger is the exact area than your estimate?",
+        "prompt": "A square maize plot has sides of 35 m.\n(c) The estimate was 40 × 40. What is the difference between the exact area and this estimate?",
         "group": "POW-7.01/f17-01",
         "part": 3,
         "parts": 3,
@@ -8791,14 +8766,12 @@
           }
         ],
         "context": "maize-plot",
-        "answer": "-375",
+        "answer": "375",
         "accepted": [
-          "-375",
-          "−375",
-          "-375.0",
-          "−375.0",
-          "-375.00",
-          "−375.00"
+          "375",
+          "375.0",
+          "+375",
+          "375.00"
         ],
         "form": null,
         "unit": {
@@ -8813,13 +8786,15 @@
         "whys": {
           "POW-7.01/s1": "Each area is a side used twice: the 35 and the 40 each squared.",
           "POW-7.01/s2": "You wrote both lengths twice with × between: 35 × 35 and 40 × 40.",
-          "POW-7.01/s3": "1225 − 1600 = -375."
+          "POW-7.01/s3": "1600 − 1225 = 375."
         },
         "templateId": "POW-7.01/t-exam-estimate-area",
         "numbers": [
           "35",
           "1600",
-          "1225"
+          "1225",
+          "40",
+          "40"
         ],
         "distractors": [
           {
@@ -8839,7 +8814,7 @@
             ]
           },
           {
-            "value": "-5",
+            "value": "5",
             "mistakeId": "POW-7.01/m10",
             "failingStep": "POW-7.01/s3",
             "reveals": [
@@ -9415,14 +9390,6 @@
             "reveals": [
               "POW-7.01"
             ]
-          },
-          {
-            "value": "8",
-            "mistakeId": "POW-7.01/m12",
-            "failingStep": "POW-7.01/s3",
-            "reveals": [
-              "POW-7.01"
-            ]
           }
         ]
       },
@@ -9614,14 +9581,6 @@
           },
           {
             "value": "2",
-            "mistakeId": "POW-7.01/m12",
-            "failingStep": "POW-7.01/s3",
-            "reveals": [
-              "POW-7.01"
-            ]
-          },
-          {
-            "value": "8",
             "mistakeId": "POW-7.01/m12",
             "failingStep": "POW-7.01/s3",
             "reveals": [
@@ -10765,7 +10724,7 @@
       },
       {
         "id": "POW-7.01/f31-01.3",
-        "prompt": "A square maize plot has sides of 34 m.\n(c) How much bigger is the exact area than your estimate?",
+        "prompt": "A square maize plot has sides of 34 m.\n(c) The estimate was 30 × 30. What is the difference between the exact area and this estimate?",
         "group": "POW-7.01/f31-01",
         "part": 3,
         "parts": 3,
@@ -10807,7 +10766,9 @@
         "numbers": [
           "34",
           "900",
-          "1156"
+          "1156",
+          "30",
+          "30"
         ],
         "distractors": [
           {
@@ -10838,7 +10799,5 @@
       }
     ]
   },
-  "keys": [
-    "minus"
-  ]
+  "keys": []
 }

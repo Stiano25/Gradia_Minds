@@ -6,6 +6,7 @@
       "tap": {"role":"decimal","done":"2.4 is the decimal. One place after the point.","notes":["1 decimal place"],"say":"Ignore the point first, then count places.","wrong":"Tap the decimal number, 2.4."}
     },
     {
+      "stepsInExample": ["s1"],
       "instruction": "Work 2.4 × 3. [[Press]] the buttons.",
       "big": [[{"t":"2.4 × 3"}]],
       "reveal": [
@@ -15,6 +16,7 @@
       ]
     },
     {
+      "steps": ["s2"],
       "instruction": "How many decimal places does 2.4 have?",
       "check": {"choices": [
         {"t":"1","ok":true,"why":"Yes. One digit after the point."},
@@ -23,7 +25,8 @@
       ]}
     },
     {
-      "instruction": "345 × 6 = 2070. So where does the point go?",
+      "steps": ["s3"],
+      "instruction": "345 × 6 = 2070. Where's the point in 3.45 × 6?",
       "check": {"choices": [
         {"t":"20.70: 2 places","ok":true,"why":"Yes. 3.45 has 2 places, so the answer needs 2."},
         {"t":"2070: no point","why":"3.45 is about 3, so 6 lots is about 18."},
@@ -92,9 +95,10 @@
         {"t":"forgot the point","why":"That gives 2070. He put the point too far left."},
         {"t":"did not carry","why":"Missing a carry gives 18.4, not 2.07."}
       ]},
-      "mistake": {"wrong":"3.45 × 6 = 2.07","note":"3.45 is about 3. Five lots of 3 is 15, so 20.7 fits."}
+      "mistake": {"wrong":"3.45 × 6 = 2.07","note":"3.45 is about 3. Six lots of 3 is 18, so 20.7 fits."}
     },
     {
+      "steps": ["s4"],
       "instruction": "Careful. Is 0.7 × 5 bigger or smaller than 0.7?",
       "check": {"choices": [
         {"t":"bigger: 3.5","ok":true,"why":"Yes. 5 lots of 0.7 is 3.5."},

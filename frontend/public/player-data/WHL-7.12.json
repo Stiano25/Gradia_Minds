@@ -99,6 +99,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "2717: which digits are minus in the 11 test?",
       "check": {
         "choices": [
@@ -119,6 +122,10 @@
       }
     },
     {
+      "stepsInExample": [
+        "s2",
+        "s3"
+      ],
       "instruction": "Test 2717 for 11. [[Press]] the buttons.",
       "big": [
         [
@@ -165,7 +172,7 @@
       "check": {
         "choices": [
           {
-            "t": "17 is the test for 3 and 9",
+            "t": "The digit sum is the test for 3 and 9",
             "ok": true,
             "why": "Yes. For 11 the digits take turns."
           },
@@ -297,11 +304,14 @@
       ]
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "52614: 15 − 3 = 12. Is it divisible by 11?",
       "check": {
         "choices": [
           {
-            "t": "no: 12 is not 0 or 22",
+            "t": "no: 12 is not 0, 11 or 22",
             "ok": true,
             "why": "Yes. Only 0 or multiples of 11 pass."
           },
@@ -335,7 +345,7 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "Ama said d = 8, since 7 + 8 + 2 + 5 = 22. What did she do?",
+        "question": "7d25 is divisible by 11. Ama said d = 8, since 7 + 8 + 2 + 5 = 22. What did she do?",
         "choices": [
           {
             "t": "added all the digits",
@@ -360,7 +370,7 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "Ben said d = 9, since 7 + 2 = 9. What did he do?",
+        "question": "7d25 is divisible by 11. Ben said d = 9, since 7 + 2 = 9. What did he do?",
         "choices": [
           {
             "t": "stopped after the plus digits",
@@ -519,31 +529,31 @@
   "mistakes": [
     {
       "id": "WHL-7.12/m1",
-      "did": "added all the digits and looked for a multiple of 11",
+      "did": "added all the digits, as in a digit sum test",
       "stepId": "WHL-7.12/s1",
       "prereqNodeId": "WHL-7.09",
-      "feedback": "That is the digit sum test, the one for 3 and 9. For 11 the digits take turns: plus, minus, plus."
+      "feedback": "That is the digit sum. In this test the digits take turns: plus, minus, plus."
     },
     {
       "id": "WHL-7.12/m2",
       "did": "paired the digits the wrong way round",
       "stepId": "WHL-7.12/s1",
       "prereqNodeId": null,
-      "feedback": "Alternate: the 1st and 3rd digits go together, the 2nd and 4th go together."
+      "feedback": "Take turns from the left: plus, minus, plus, minus. Keep the two groups apart."
     },
     {
       "id": "WHL-7.12/m3",
-      "did": "used the test for 3",
+      "did": "used the test for three",
       "stepId": "WHL-7.12/s4",
       "prereqNodeId": "WHL-7.09",
-      "feedback": "A digit sum in the 3 times table says nothing about 11. Subtract the two totals."
+      "feedback": "The three times table tells you nothing here. Use the plus total and the minus total."
     },
     {
       "id": "WHL-7.12/m4",
       "did": "stopped after adding one set of digits and never subtracted",
       "stepId": "WHL-7.12/s3",
       "prereqNodeId": "ROOT-add-and-subtract-whole-numbers",
-      "feedback": "One total is only half the test. Take the minus digits away from the plus digits."
+      "feedback": "One total is only half the test. Take the minus total away from the plus total."
     }
   ],
   "nudges": [],
@@ -963,7 +973,7 @@
           "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus.",
           "WHL-7.12/s2": "The digits you can see: the plus ones add to 5, the minus ones to 8.",
           "WHL-7.12/s3": "The plus digits add to 5 and the minus digits to 16: 5 − 16 = -11.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 5 − 16 = -11, and 11 divides that exactly."
+          "WHL-7.12/s4": "The minus digits must reach 16, so ■ = 16 − 8 = 8. 5 − 16 = -11: 11 divides it."
         },
         "templateId": "WHL-7.12/t-easy-digit",
         "numbers": [
@@ -982,20 +992,21 @@
             ]
           },
           {
-            "value": "11",
-            "mistakeId": "WHL-7.12/m2",
-            "failingStep": "WHL-7.12/s1",
-            "reveals": [
-              "WHL-7.12"
-            ]
-          },
-          {
             "value": "2",
             "mistakeId": "WHL-7.12/m3",
             "failingStep": "WHL-7.12/s4",
             "reveals": [
               "WHL-7.12",
               "WHL-7.09"
+            ]
+          },
+          {
+            "value": "5",
+            "mistakeId": "WHL-7.12/m4",
+            "failingStep": "WHL-7.12/s3",
+            "reveals": [
+              "WHL-7.12",
+              "ROOT-add-and-subtract-whole-numbers"
             ]
           }
         ]
@@ -1016,7 +1027,7 @@
           "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus.",
           "WHL-7.12/s2": "The digits you can see: the plus ones add to 11, the minus ones to 8.",
           "WHL-7.12/s3": "The plus digits add to 11 and the minus digits to 11: 11 − 11 = 0.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 11 − 11 = 0, and 11 divides that exactly."
+          "WHL-7.12/s4": "The minus digits must reach 11, so ■ = 11 − 8 = 3. 11 − 11 = 0: 11 divides it."
         },
         "templateId": "WHL-7.12/t-easy-digit",
         "numbers": [
@@ -1151,7 +1162,7 @@
           "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus.",
           "WHL-7.12/s2": "The digits you can see: the plus ones add to 9, the minus ones to 12.",
           "WHL-7.12/s3": "The plus digits add to 12 and the minus digits to 12: 12 − 12 = 0.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 12 − 12 = 0, and 11 divides that exactly."
+          "WHL-7.12/s4": "The plus digits must reach 12, so ■ = 12 − 9 = 3. 12 − 12 = 0: 11 divides it."
         },
         "templateId": "WHL-7.12/t-easy-digit",
         "numbers": [
@@ -1195,7 +1206,7 @@
           "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus.",
           "WHL-7.12/s2": "The digits you can see: the plus ones add to 8, the minus ones to 2.",
           "WHL-7.12/s3": "The plus digits add to 8 and the minus digits to 8: 8 − 8 = 0.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 8 − 8 = 0, and 11 divides that exactly."
+          "WHL-7.12/s4": "The minus digits must reach 8, so ■ = 8 − 2 = 6. 8 − 8 = 0: 11 divides it."
         },
         "templateId": "WHL-7.12/t-easy-digit",
         "numbers": [
@@ -1247,7 +1258,7 @@
           "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus.",
           "WHL-7.12/s2": "The digits you can see: the plus ones add to 6, the minus ones to 3.",
           "WHL-7.12/s3": "The plus digits add to 14 and the minus digits to 3: 14 − 3 = 11.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 14 − 3 = 11, and 11 divides that exactly."
+          "WHL-7.12/s4": "The plus digits must reach 14, so ■ = 14 − 6 = 8. 14 − 3 = 11: 11 divides it."
         },
         "templateId": "WHL-7.12/t-easy-digit",
         "numbers": [
@@ -1291,7 +1302,7 @@
           "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus.",
           "WHL-7.12/s2": "The digits you can see: the plus ones add to 12, the minus ones to 6.",
           "WHL-7.12/s3": "The plus digits add to 12 and the minus digits to 12: 12 − 12 = 0.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 12 − 12 = 0, and 11 divides that exactly."
+          "WHL-7.12/s4": "The minus digits must reach 12, so ■ = 12 − 6 = 6. 12 − 12 = 0: 11 divides it."
         },
         "templateId": "WHL-7.12/t-easy-digit",
         "numbers": [
@@ -1306,14 +1317,6 @@
             "reveals": [
               "WHL-7.12",
               "WHL-7.09"
-            ]
-          },
-          {
-            "value": "10",
-            "mistakeId": "WHL-7.12/m2",
-            "failingStep": "WHL-7.12/s1",
-            "reveals": [
-              "WHL-7.12"
             ]
           },
           {
@@ -1395,7 +1398,7 @@
           "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus.",
           "WHL-7.12/s2": "The digits you can see: the plus ones add to 5, the minus ones to 10.",
           "WHL-7.12/s3": "The plus digits add to 10 and the minus digits to 10: 10 − 10 = 0.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 10 − 10 = 0, and 11 divides that exactly."
+          "WHL-7.12/s4": "The plus digits must reach 10, so ■ = 10 − 5 = 5. 10 − 10 = 0: 11 divides it."
         },
         "templateId": "WHL-7.12/t-easy-digit",
         "numbers": [
@@ -1654,7 +1657,7 @@
           "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus.",
           "WHL-7.12/s2": "The digits you can see: the plus ones add to 8, the minus ones to 3.",
           "WHL-7.12/s3": "The plus digits add to 14 and the minus digits to 3: 14 − 3 = 11.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 14 − 3 = 11, and 11 divides that exactly."
+          "WHL-7.12/s4": "The plus digits must reach 14, so ■ = 14 − 8 = 6. 14 − 3 = 11: 11 divides it."
         },
         "templateId": "WHL-7.12/t-easy-digit",
         "numbers": [
@@ -1790,7 +1793,7 @@
           "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus.",
           "WHL-7.12/s2": "The digits you can see: the plus ones add to 8, the minus ones to 2.",
           "WHL-7.12/s3": "The plus digits add to 8 and the minus digits to 8: 8 − 8 = 0.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 8 − 8 = 0, and 11 divides that exactly."
+          "WHL-7.12/s4": "The minus digits must reach 8, so ■ = 8 − 2 = 6. 8 − 8 = 0: 11 divides it."
         },
         "templateId": "WHL-7.12/t-easy-digit",
         "numbers": [
@@ -1924,7 +1927,7 @@
           "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus.",
           "WHL-7.12/s2": "The digits you can see: the plus ones add to 4, the minus ones to 7.",
           "WHL-7.12/s3": "The plus digits add to 7 and the minus digits to 7: 7 − 7 = 0.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 7 − 7 = 0, and 11 divides that exactly."
+          "WHL-7.12/s4": "The plus digits must reach 7, so ■ = 7 − 4 = 3. 7 − 7 = 0: 11 divides it."
         },
         "templateId": "WHL-7.12/t-easy-digit",
         "numbers": [
@@ -2059,7 +2062,7 @@
           "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus.",
           "WHL-7.12/s2": "The digits you can see: the plus ones add to 1, the minus ones to 9.",
           "WHL-7.12/s3": "The plus digits add to 9 and the minus digits to 9: 9 − 9 = 0.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 9 − 9 = 0, and 11 divides that exactly."
+          "WHL-7.12/s4": "The plus digits must reach 9, so ■ = 9 − 1 = 8. 9 − 9 = 0: 11 divides it."
         },
         "templateId": "WHL-7.12/t-easy-digit",
         "numbers": [
@@ -2195,7 +2198,7 @@
           "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus.",
           "WHL-7.12/s2": "The digits you can see: the plus ones add to 3, the minus ones to 7.",
           "WHL-7.12/s3": "The plus digits add to 7 and the minus digits to 7: 7 − 7 = 0.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 7 − 7 = 0, and 11 divides that exactly."
+          "WHL-7.12/s4": "The plus digits must reach 7, so ■ = 7 − 3 = 4. 7 − 7 = 0: 11 divides it."
         },
         "templateId": "WHL-7.12/t-easy-digit",
         "numbers": [
@@ -2544,7 +2547,7 @@
           "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus.",
           "WHL-7.12/s2": "The digits you can see: the plus ones add to 16, the minus ones to 2.",
           "WHL-7.12/s3": "The plus digits add to 16 and the minus digits to 5: 16 − 5 = 11.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 16 − 5 = 11, and 11 divides that exactly."
+          "WHL-7.12/s4": "The minus digits must reach 5, so ■ = 5 − 2 = 3. 16 − 5 = 11: 11 divides it."
         },
         "templateId": "WHL-7.12/t-easy-digit",
         "numbers": [
@@ -2803,7 +2806,7 @@
           "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus.",
           "WHL-7.12/s2": "The digits you can see: the plus ones add to 8, the minus ones to 16.",
           "WHL-7.12/s3": "The plus digits add to 16 and the minus digits to 16: 16 − 16 = 0.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 16 − 16 = 0, and 11 divides that exactly."
+          "WHL-7.12/s4": "The plus digits must reach 16, so ■ = 16 − 8 = 8. 16 − 16 = 0: 11 divides it."
         },
         "templateId": "WHL-7.12/t-easy-digit",
         "numbers": [
@@ -3030,7 +3033,7 @@
           "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus.",
           "WHL-7.12/s2": "The digits you can see: the plus ones add to 7, the minus ones to 10.",
           "WHL-7.12/s3": "The plus digits add to 10 and the minus digits to 10: 10 − 10 = 0.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 10 − 10 = 0, and 11 divides that exactly."
+          "WHL-7.12/s4": "The plus digits must reach 10, so ■ = 10 − 7 = 3. 10 − 10 = 0: 11 divides it."
         },
         "templateId": "WHL-7.12/t-easy-digit",
         "numbers": [
@@ -3266,8 +3269,8 @@
           ]
         },
         "whys": {
-          "WHL-7.12/s3": "The plus digits add to 13 and the minus digits to 6: 13 − 6 = 7.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 13 − 6 = 7. Then 7 + 4 = 11, a multiple of 11, so the remainder is 4."
+          "WHL-7.12/s3": "For a remainder, start the plus signs from the RIGHT: 6 − 13 = -7.",
+          "WHL-7.12/s4": "From the right: 6 − 13 = -7, add 11 to get the remainder 4."
         },
         "templateId": "WHL-7.12/t-std-rem-word",
         "numbers": [
@@ -3375,7 +3378,7 @@
           "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus.",
           "WHL-7.12/s2": "The digits you can see: the plus ones add to 16, the minus ones to 8.",
           "WHL-7.12/s3": "The plus digits add to 16 and the minus digits to 16: 16 − 16 = 0.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 16 − 16 = 0, and 11 divides that exactly."
+          "WHL-7.12/s4": "The minus digits must reach 16, so ■ = 16 − 8 = 8. 16 − 16 = 0: 11 divides it."
         },
         "templateId": "WHL-7.12/t-std-digit5",
         "numbers": [
@@ -3420,7 +3423,7 @@
           "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus.",
           "WHL-7.12/s2": "The digits you can see: the plus ones add to 6, the minus ones to 0.",
           "WHL-7.12/s3": "The plus digits add to 6 and the minus digits to 6: 6 − 6 = 0.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 6 − 6 = 0, and 11 divides that exactly."
+          "WHL-7.12/s4": "The minus digits must reach 6, so ■ = 6 − 0 = 6. 6 − 6 = 0: 11 divides it."
         },
         "templateId": "WHL-7.12/t-std-digit5",
         "numbers": [
@@ -3465,7 +3468,7 @@
           "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus.",
           "WHL-7.12/s2": "The digits you can see: the plus ones add to 11, the minus ones to 8.",
           "WHL-7.12/s3": "The plus digits add to 19 and the minus digits to 8: 19 − 8 = 11.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 19 − 8 = 11, and 11 divides that exactly."
+          "WHL-7.12/s4": "The plus digits must reach 19, so ■ = 19 − 11 = 8. 19 − 8 = 11: 11 divides it."
         },
         "templateId": "WHL-7.12/t-std-digit5",
         "numbers": [
@@ -4016,8 +4019,8 @@
           ]
         },
         "whys": {
-          "WHL-7.12/s3": "The plus digits add to 13 and the minus digits to 9: 13 − 9 = 4.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 13 − 9 = 4. Then 4 − 4 = 0, a multiple of 11, so the remainder is 4."
+          "WHL-7.12/s3": "For a remainder, start the plus signs from the RIGHT: 13 − 9 = 4.",
+          "WHL-7.12/s4": "From the right: 13 − 9 = 4, so the remainder is 4."
         },
         "templateId": "WHL-7.12/t-std-rem-word",
         "numbers": [
@@ -4070,7 +4073,7 @@
           "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus.",
           "WHL-7.12/s2": "The digits you can see: the plus ones add to 23, the minus ones to 4.",
           "WHL-7.12/s3": "The plus digits add to 23 and the minus digits to 12: 23 − 12 = 11.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 23 − 12 = 11, and 11 divides that exactly."
+          "WHL-7.12/s4": "The minus digits must reach 12, so ■ = 12 − 4 = 8. 23 − 12 = 11: 11 divides it."
         },
         "templateId": "WHL-7.12/t-std-digit5",
         "numbers": [
@@ -4115,7 +4118,7 @@
           "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus.",
           "WHL-7.12/s2": "The digits you can see: the plus ones add to 12, the minus ones to 8.",
           "WHL-7.12/s3": "The plus digits add to 12 and the minus digits to 12: 12 − 12 = 0.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 12 − 12 = 0, and 11 divides that exactly."
+          "WHL-7.12/s4": "The minus digits must reach 12, so ■ = 12 − 8 = 4. 12 − 12 = 0: 11 divides it."
         },
         "templateId": "WHL-7.12/t-std-digit5",
         "numbers": [
@@ -4215,7 +4218,7 @@
           "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus.",
           "WHL-7.12/s2": "The digits you can see: the plus ones add to 14, the minus ones to 1.",
           "WHL-7.12/s3": "The plus digits add to 14 and the minus digits to 3: 14 − 3 = 11.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 14 − 3 = 11, and 11 divides that exactly."
+          "WHL-7.12/s4": "The minus digits must reach 3, so ■ = 3 − 1 = 2. 14 − 3 = 11: 11 divides it."
         },
         "templateId": "WHL-7.12/t-std-digit5",
         "numbers": [
@@ -4374,8 +4377,8 @@
           ]
         },
         "whys": {
-          "WHL-7.12/s3": "The plus digits add to 16 and the minus digits to 1: 16 − 1 = 15.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 16 − 1 = 15. Then 15 − 4 = 11, a multiple of 11, so the remainder is 4."
+          "WHL-7.12/s3": "For a remainder, start the plus signs from the RIGHT: 16 − 1 = 15.",
+          "WHL-7.12/s4": "From the right: 16 − 1 = 15, take away 11 to get the remainder 4."
         },
         "templateId": "WHL-7.12/t-std-rem-word",
         "numbers": [
@@ -4474,7 +4477,7 @@
           "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus.",
           "WHL-7.12/s2": "The digits you can see: the plus ones add to 11, the minus ones to 14.",
           "WHL-7.12/s3": "The plus digits add to 14 and the minus digits to 14: 14 − 14 = 0.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 14 − 14 = 0, and 11 divides that exactly."
+          "WHL-7.12/s4": "The plus digits must reach 14, so ■ = 14 − 11 = 3. 14 − 14 = 0: 11 divides it."
         },
         "templateId": "WHL-7.12/t-std-digit5",
         "numbers": [
@@ -4580,8 +4583,8 @@
           ]
         },
         "whys": {
-          "WHL-7.12/s3": "The plus digits add to 10 and the minus digits to 6: 10 − 6 = 4.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 10 − 6 = 4. Then 4 + 7 = 11, a multiple of 11, so the remainder is 7."
+          "WHL-7.12/s3": "For a remainder, start the plus signs from the RIGHT: 6 − 10 = -4.",
+          "WHL-7.12/s4": "From the right: 6 − 10 = -4, add 11 to get the remainder 7."
         },
         "templateId": "WHL-7.12/t-std-rem-word",
         "numbers": [
@@ -4783,8 +4786,8 @@
           ]
         },
         "whys": {
-          "WHL-7.12/s3": "The plus digits add to 14 and the minus digits to 0: 14 − 0 = 14.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 14 − 0 = 14. Then 14 + 8 = 22, a multiple of 11, so the remainder is 8."
+          "WHL-7.12/s3": "For a remainder, start the plus signs from the RIGHT: 0 − 14 = -14.",
+          "WHL-7.12/s4": "From the right: 0 − 14 = -14, add 22 to get the remainder 8."
         },
         "templateId": "WHL-7.12/t-std-rem-word",
         "numbers": [
@@ -4979,8 +4982,8 @@
           ]
         },
         "whys": {
-          "WHL-7.12/s3": "The plus digits add to 10 and the minus digits to 11: 10 − 11 = -1.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 10 − 11 = -1. Then -1 + 1 = 0, a multiple of 11, so the remainder is 1."
+          "WHL-7.12/s3": "For a remainder, start the plus signs from the RIGHT: 11 − 10 = 1.",
+          "WHL-7.12/s4": "From the right: 11 − 10 = 1, so the remainder is 1."
         },
         "templateId": "WHL-7.12/t-std-rem-word",
         "numbers": [
@@ -5132,7 +5135,7 @@
           "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus.",
           "WHL-7.12/s2": "The digits you can see: the plus ones add to 20, the minus ones to 1.",
           "WHL-7.12/s3": "The plus digits add to 20 and the minus digits to 9: 20 − 9 = 11.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 20 − 9 = 11, and 11 divides that exactly."
+          "WHL-7.12/s4": "The minus digits must reach 9, so ■ = 9 − 1 = 8. 20 − 9 = 11: 11 divides it."
         },
         "templateId": "WHL-7.12/t-std-digit5",
         "numbers": [
@@ -5183,8 +5186,8 @@
           ]
         },
         "whys": {
-          "WHL-7.12/s3": "The plus digits add to 7 and the minus digits to 12: 7 − 12 = -5.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 7 − 12 = -5. Then -5 + 5 = 0, a multiple of 11, so the remainder is 5."
+          "WHL-7.12/s3": "For a remainder, start the plus signs from the RIGHT: 12 − 7 = 5.",
+          "WHL-7.12/s4": "From the right: 12 − 7 = 5, so the remainder is 5."
         },
         "templateId": "WHL-7.12/t-std-rem-word",
         "numbers": [
@@ -5239,7 +5242,7 @@
           "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus.",
           "WHL-7.12/s2": "The digits you can see: the plus ones add to 3, the minus ones to 6.",
           "WHL-7.12/s3": "The plus digits add to 6 and the minus digits to 6: 6 − 6 = 0.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 6 − 6 = 0, and 11 divides that exactly."
+          "WHL-7.12/s4": "The plus digits must reach 6, so ■ = 6 − 3 = 3. 6 − 6 = 0: 11 divides it."
         },
         "templateId": "WHL-7.12/t-std-digit5",
         "numbers": [
@@ -5349,8 +5352,8 @@
           ]
         },
         "whys": {
-          "WHL-7.12/s3": "The plus digits add to 14 and the minus digits to 5: 14 − 5 = 9.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 14 − 5 = 9. Then 9 + 2 = 11, a multiple of 11, so the remainder is 2."
+          "WHL-7.12/s3": "For a remainder, start the plus signs from the RIGHT: 5 − 14 = -9.",
+          "WHL-7.12/s4": "From the right: 5 − 14 = -9, add 11 to get the remainder 2."
         },
         "templateId": "WHL-7.12/t-std-rem-word",
         "numbers": [
@@ -5411,8 +5414,8 @@
           ]
         },
         "whys": {
-          "WHL-7.12/s3": "The plus digits add to 13 and the minus digits to 9: 13 − 9 = 4.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 13 − 9 = 4. Then 4 + 7 = 11, a multiple of 11, so the remainder is 7."
+          "WHL-7.12/s3": "For a remainder, start the plus signs from the RIGHT: 9 − 13 = -4.",
+          "WHL-7.12/s4": "From the right: 9 − 13 = -4, add 11 to get the remainder 7."
         },
         "templateId": "WHL-7.12/t-std-rem-word",
         "numbers": [
@@ -5522,7 +5525,7 @@
           "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus.",
           "WHL-7.12/s2": "The digits you can see: the plus ones add to 10, the minus ones to 3.",
           "WHL-7.12/s3": "The plus digits add to 10 and the minus digits to 10: 10 − 10 = 0.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 10 − 10 = 0, and 11 divides that exactly."
+          "WHL-7.12/s4": "The minus digits must reach 10, so ■ = 10 − 3 = 7. 10 − 10 = 0: 11 divides it."
         },
         "templateId": "WHL-7.12/t-std-digit5",
         "numbers": [
@@ -5573,8 +5576,8 @@
           ]
         },
         "whys": {
-          "WHL-7.12/s3": "The plus digits add to 10 and the minus digits to 2: 10 − 2 = 8.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 10 − 2 = 8. Then 8 − 8 = 0, a multiple of 11, so the remainder is 8."
+          "WHL-7.12/s3": "For a remainder, start the plus signs from the RIGHT: 10 − 2 = 8.",
+          "WHL-7.12/s4": "From the right: 10 − 2 = 8, so the remainder is 8."
         },
         "templateId": "WHL-7.12/t-std-rem-word",
         "numbers": [
@@ -5734,8 +5737,8 @@
           ]
         },
         "whys": {
-          "WHL-7.12/s3": "The plus digits add to 13 and the minus digits to 10: 13 − 10 = 3.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 13 − 10 = 3. Then 3 + 8 = 11, a multiple of 11, so the remainder is 8."
+          "WHL-7.12/s3": "For a remainder, start the plus signs from the RIGHT: 10 − 13 = -3.",
+          "WHL-7.12/s4": "From the right: 10 − 13 = -3, add 11 to get the remainder 8."
         },
         "templateId": "WHL-7.12/t-std-rem-word",
         "numbers": [
@@ -5780,7 +5783,7 @@
           "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus.",
           "WHL-7.12/s2": "The digits you can see: the plus ones add to 12, the minus ones to 1.",
           "WHL-7.12/s3": "The plus digits add to 12 and the minus digits to 1: 12 − 1 = 11.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 12 − 1 = 11, and 11 divides that exactly."
+          "WHL-7.12/s4": "The minus digits must reach 1, so ■ = 1 − 1 = 0. 12 − 1 = 11: 11 divides it."
         },
         "templateId": "WHL-7.12/t-std-digit5",
         "numbers": [
@@ -5879,7 +5882,7 @@
           "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus.",
           "WHL-7.12/s2": "The digits you can see: the plus ones add to 3, the minus ones to 18.",
           "WHL-7.12/s3": "The plus digits add to 7 and the minus digits to 18: 7 − 18 = -11.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 7 − 18 = -11, and 11 divides that exactly."
+          "WHL-7.12/s4": "The plus digits must reach 7, so ■ = 7 − 3 = 4. 7 − 18 = -11: 11 divides it."
         },
         "templateId": "WHL-7.12/t-std-digit5",
         "numbers": [
@@ -6082,7 +6085,7 @@
           "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus.",
           "WHL-7.12/s2": "The digits you can see: the plus ones add to 8, the minus ones to 17.",
           "WHL-7.12/s3": "The plus digits add to 17 and the minus digits to 17: 17 − 17 = 0.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 17 − 17 = 0, and 11 divides that exactly."
+          "WHL-7.12/s4": "The plus digits must reach 17, so ■ = 17 − 8 = 9. 17 − 17 = 0: 11 divides it."
         },
         "templateId": "WHL-7.12/t-std-digit5",
         "numbers": [
@@ -6169,7 +6172,7 @@
           "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus.",
           "WHL-7.12/s2": "The digits you can see: the plus ones add to 19, the minus ones to 1.",
           "WHL-7.12/s3": "The plus digits add to 19 and the minus digits to 8: 19 − 8 = 11.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 19 − 8 = 11, and 11 divides that exactly."
+          "WHL-7.12/s4": "The minus digits must reach 8, so ■ = 8 − 1 = 7. 19 − 8 = 11: 11 divides it."
         },
         "templateId": "WHL-7.12/t-std-digit5",
         "numbers": [
@@ -6220,8 +6223,8 @@
           ]
         },
         "whys": {
-          "WHL-7.12/s3": "The plus digits add to 13 and the minus digits to 5: 13 − 5 = 8.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 13 − 5 = 8. Then 8 + 3 = 11, a multiple of 11, so the remainder is 3."
+          "WHL-7.12/s3": "For a remainder, start the plus signs from the RIGHT: 5 − 13 = -8.",
+          "WHL-7.12/s4": "From the right: 5 − 13 = -8, add 11 to get the remainder 3."
         },
         "templateId": "WHL-7.12/t-std-rem-word",
         "numbers": [
@@ -6496,7 +6499,7 @@
           "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus.",
           "WHL-7.12/s2": "The digits you can see: the plus ones add to 9, the minus ones to 6.",
           "WHL-7.12/s3": "The plus digits add to 17 and the minus digits to 6: 17 − 6 = 11.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 17 − 6 = 11, and 11 divides that exactly."
+          "WHL-7.12/s4": "The plus digits must reach 17, so ■ = 17 − 9 = 8. 17 − 6 = 11: 11 divides it."
         },
         "templateId": "WHL-7.12/t-exam-digit-which",
         "numbers": [
@@ -6817,8 +6820,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.12/s3": "The plus digits add to 21 and the minus digits to 16: 21 − 16 = 5.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 21 − 16 = 5. Then 5 − 5 = 0, a multiple of 11, so the remainder is 5."
+          "WHL-7.12/s3": "For a remainder, start the plus signs from the RIGHT: 21 − 16 = 5.",
+          "WHL-7.12/s4": "From the right: 21 − 16 = 5, so the remainder is 5."
         },
         "templateId": "WHL-7.12/t-exam-alt-rem",
         "numbers": [
@@ -6875,7 +6878,7 @@
           "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus.",
           "WHL-7.12/s2": "The digits you can see: the plus ones add to 3, the minus ones to 9.",
           "WHL-7.12/s3": "The plus digits add to 9 and the minus digits to 9: 9 − 9 = 0.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 9 − 9 = 0, and 11 divides that exactly."
+          "WHL-7.12/s4": "The plus digits must reach 9, so ■ = 9 − 3 = 6. 9 − 9 = 0: 11 divides it."
         },
         "templateId": "WHL-7.12/t-exam-digit-which",
         "numbers": [
@@ -7039,8 +7042,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.12/s3": "The plus digits add to 8 and the minus digits to 5: 8 − 5 = 3.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 8 − 5 = 3. Then 3 − 3 = 0, a multiple of 11, so the remainder is 3."
+          "WHL-7.12/s3": "For a remainder, start the plus signs from the RIGHT: 8 − 5 = 3.",
+          "WHL-7.12/s4": "From the right: 8 − 5 = 3, so the remainder is 3."
         },
         "templateId": "WHL-7.12/t-exam-story",
         "numbers": [
@@ -7259,7 +7262,7 @@
           "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus.",
           "WHL-7.12/s2": "The digits you can see: the plus ones add to 5, the minus ones to 2.",
           "WHL-7.12/s3": "The plus digits add to 13 and the minus digits to 2: 13 − 2 = 11.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 13 − 2 = 11, and 11 divides that exactly."
+          "WHL-7.12/s4": "The plus digits must reach 13, so ■ = 13 − 5 = 8. 13 − 2 = 11: 11 divides it."
         },
         "templateId": "WHL-7.12/t-exam-digit-which",
         "numbers": [
@@ -7589,8 +7592,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.12/s3": "The plus digits add to 4 and the minus digits to 6: 4 − 6 = -2.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 4 − 6 = -2. Then -2 − 9 = -11, a multiple of 11, so the remainder is 9."
+          "WHL-7.12/s3": "For a remainder, start the plus signs from the RIGHT: 4 − 6 = -2.",
+          "WHL-7.12/s4": "From the right: 4 − 6 = -2, add 11 to get the remainder 9."
         },
         "templateId": "WHL-7.12/t-exam-story",
         "numbers": [
@@ -7707,8 +7710,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.12/s3": "The plus digits add to 8 and the minus digits to 12: 8 − 12 = -4.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 8 − 12 = -4. Then -4 − 7 = -11, a multiple of 11, so the remainder is 7."
+          "WHL-7.12/s3": "For a remainder, start the plus signs from the RIGHT: 8 − 12 = -4.",
+          "WHL-7.12/s4": "From the right: 8 − 12 = -4, add 11 to get the remainder 7."
         },
         "templateId": "WHL-7.12/t-exam-alt-rem",
         "numbers": [
@@ -7822,8 +7825,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.12/s3": "The plus digits add to 18 and the minus digits to 8: 18 − 8 = 10.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 18 − 8 = 10. Then 10 − 10 = 0, a multiple of 11, so the remainder is 10."
+          "WHL-7.12/s3": "For a remainder, start the plus signs from the RIGHT: 18 − 8 = 10.",
+          "WHL-7.12/s4": "From the right: 18 − 8 = 10, so the remainder is 10."
         },
         "templateId": "WHL-7.12/t-exam-alt-rem",
         "numbers": [
@@ -7945,8 +7948,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.12/s3": "The plus digits add to 8 and the minus digits to 16: 8 − 16 = -8.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 8 − 16 = -8. Then -8 − 3 = -11, a multiple of 11, so the remainder is 3."
+          "WHL-7.12/s3": "For a remainder, start the plus signs from the RIGHT: 8 − 16 = -8.",
+          "WHL-7.12/s4": "From the right: 8 − 16 = -8, add 11 to get the remainder 3."
         },
         "templateId": "WHL-7.12/t-exam-story",
         "numbers": [
@@ -8063,8 +8066,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.12/s3": "The plus digits add to 8 and the minus digits to 13: 8 − 13 = -5.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 8 − 13 = -5. Then -5 − 6 = -11, a multiple of 11, so the remainder is 6."
+          "WHL-7.12/s3": "For a remainder, start the plus signs from the RIGHT: 8 − 13 = -5.",
+          "WHL-7.12/s4": "From the right: 8 − 13 = -5, add 11 to get the remainder 6."
         },
         "templateId": "WHL-7.12/t-exam-alt-rem",
         "numbers": [
@@ -8344,8 +8347,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.12/s3": "The plus digits add to 13 and the minus digits to 8: 13 − 8 = 5.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 13 − 8 = 5. Then 5 − 5 = 0, a multiple of 11, so the remainder is 5."
+          "WHL-7.12/s3": "For a remainder, start the plus signs from the RIGHT: 13 − 8 = 5.",
+          "WHL-7.12/s4": "From the right: 13 − 8 = 5, so the remainder is 5."
         },
         "templateId": "WHL-7.12/t-exam-story",
         "numbers": [
@@ -8460,8 +8463,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.12/s3": "The plus digits add to 11 and the minus digits to 9: 11 − 9 = 2.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 11 − 9 = 2. Then 2 − 2 = 0, a multiple of 11, so the remainder is 2."
+          "WHL-7.12/s3": "For a remainder, start the plus signs from the RIGHT: 11 − 9 = 2.",
+          "WHL-7.12/s4": "From the right: 11 − 9 = 2, so the remainder is 2."
         },
         "templateId": "WHL-7.12/t-exam-alt-rem",
         "numbers": [
@@ -8572,8 +8575,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.12/s3": "The plus digits add to 16 and the minus digits to 9: 16 − 9 = 7.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 16 − 9 = 7. Then 7 − 7 = 0, a multiple of 11, so the remainder is 7."
+          "WHL-7.12/s3": "For a remainder, start the plus signs from the RIGHT: 16 − 9 = 7.",
+          "WHL-7.12/s4": "From the right: 16 − 9 = 7, so the remainder is 7."
         },
         "templateId": "WHL-7.12/t-exam-story",
         "numbers": [
@@ -8794,7 +8797,7 @@
           "WHL-7.12/s1": "From the left the digits go plus, minus, plus, minus.",
           "WHL-7.12/s2": "The digits you can see: the plus ones add to 2, the minus ones to 7.",
           "WHL-7.12/s3": "The plus digits add to 7 and the minus digits to 7: 7 − 7 = 0.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 7 − 7 = 0, and 11 divides that exactly."
+          "WHL-7.12/s4": "The plus digits must reach 7, so ■ = 7 − 2 = 5. 7 − 7 = 0: 11 divides it."
         },
         "templateId": "WHL-7.12/t-exam-digit-which",
         "numbers": [
@@ -8965,8 +8968,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.12/s3": "The plus digits add to 13 and the minus digits to 14: 13 − 14 = -1.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 13 − 14 = -1. Then -1 − 10 = -11, a multiple of 11, so the remainder is 10."
+          "WHL-7.12/s3": "For a remainder, start the plus signs from the RIGHT: 13 − 14 = -1.",
+          "WHL-7.12/s4": "From the right: 13 − 14 = -1, add 11 to get the remainder 10."
         },
         "templateId": "WHL-7.12/t-exam-alt-rem",
         "numbers": [
@@ -9080,8 +9083,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.12/s3": "The plus digits add to 8 and the minus digits to 3: 8 − 3 = 5.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 8 − 3 = 5. Then 5 − 5 = 0, a multiple of 11, so the remainder is 5."
+          "WHL-7.12/s3": "For a remainder, start the plus signs from the RIGHT: 8 − 3 = 5.",
+          "WHL-7.12/s4": "From the right: 8 − 3 = 5, so the remainder is 5."
         },
         "templateId": "WHL-7.12/t-exam-alt-rem",
         "numbers": [
@@ -9358,8 +9361,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.12/s3": "The plus digits add to 10 and the minus digits to 9: 10 − 9 = 1.",
-          "WHL-7.12/s4": "Plus digits take away minus digits: 10 − 9 = 1. Then 1 − 1 = 0, a multiple of 11, so the remainder is 1."
+          "WHL-7.12/s3": "For a remainder, start the plus signs from the RIGHT: 10 − 9 = 1.",
+          "WHL-7.12/s4": "From the right: 10 − 9 = 1, so the remainder is 1."
         },
         "templateId": "WHL-7.12/t-exam-alt-rem",
         "numbers": [

@@ -35,6 +35,7 @@
    ]
   },
   {
+   "steps": ["s1"],
    "instruction": "Tap every number that repeats.",
    "big": [
     [
@@ -78,6 +79,7 @@
    }
   },
   {
+   "steps": ["s1"],
    "instruction": "Quick check.",
    "big": [
     [
@@ -168,6 +170,7 @@
    }
   },
   {
+   "steps": ["s2"],
    "instruction": "Quick check.",
    "big": [
     [
@@ -216,6 +219,7 @@
    }
   },
   {
+   "stepsInExample": ["s3"],
    "instruction": "Write it short. Press the buttons.",
    "big": [
     [

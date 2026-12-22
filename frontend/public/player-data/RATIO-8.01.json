@@ -131,6 +131,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "Before dividing, what must you do to 600 g and 2 kg?",
@@ -152,6 +155,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "@tap [[Press]] the button. Same unit first.",
       "reveal": [
         {
@@ -183,6 +189,9 @@
       ]
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "What is the GCD of 600 and 2000?",
@@ -254,6 +263,12 @@
       }
     },
     {
+      "stepsInExample": [
+        "s3"
+      ],
+      "steps": [
+        "s4"
+      ],
       "instruction": "@tap [[Press]] the buttons to simplify 12 : 18.",
       "reveal": [
         {
@@ -409,6 +424,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "Which number is the GCD of 600 and 2000?",
@@ -809,7 +827,7 @@
       "did": "changed the bigger unit to the wrong number of smaller units",
       "stepId": "RATIO-8.01/s1",
       "prereqNodeId": "ROOT-grams-and-kilograms",
-      "feedback": "1 kg is 1000 g and 1 hour is 60 minutes. Work the conversion out again."
+      "feedback": "Check how many small units make one big unit. Then work the conversion out again."
     },
     {
       "id": "RATIO-8.01/m3",

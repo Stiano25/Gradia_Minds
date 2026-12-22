@@ -27,7 +27,7 @@ export default {
       did: 'changed the bigger unit to the wrong number of smaller units',
       step: S(1),
       reveals: ['ROOT-grams-and-kilograms'],
-      feedback: '1 kg is 1000 g and 1 hour is 60 minutes. Work the conversion out again.',
+      feedback: 'Check how many small units make one big unit. Then work the conversion out again.',
     },
     [M(3)]: {
       id: M(3),

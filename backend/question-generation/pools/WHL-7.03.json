@@ -15,39 +15,39 @@
   "mistakes": [
     {
       "id": "WHL-7.03/m1",
-      "did": "cut the number off and never rounded up",
+      "did": "did not finish a step, or cut the number off without rounding up",
       "step": "WHL-7.03/s3",
       "reveals": [
         "WHL-7.03"
       ],
-      "feedback": "The next digit is 8. Is the number nearer the lower or the higher hundred thousand?"
+      "feedback": "Have you done every step? When you round, check the next digit: five or more rounds up."
     },
     {
       "id": "WHL-7.03/m2",
-      "did": "rounded to the nearest million, the wrong place",
+      "did": "used the wrong place or the wrong number",
       "step": "WHL-7.03/s1",
       "reveals": [
         "WHL-7.01"
       ],
-      "feedback": "The question asks for hundred thousands. Underline that digit first."
+      "feedback": "Read the question again. Which place or number does it ask for?"
     },
     {
       "id": "WHL-7.03/m3",
-      "did": "rounded to the nearest ten thousand, the wrong place",
+      "did": "used the wrong place value",
       "step": "WHL-7.03/s1",
       "reveals": [
         "WHL-7.01"
       ],
-      "feedback": "Count the places again: ones, tens, hundreds, thousands, ten thousands, hundred thousands."
+      "feedback": "Count the places from the right again. Check each zero."
     },
     {
       "id": "WHL-7.03/m4",
-      "did": "rounded to the nearest thousand, the wrong place",
+      "did": "used a place that is too small, or added a wrong amount",
       "step": "WHL-7.03/s1",
       "reveals": [
         "WHL-7.01"
       ],
-      "feedback": "How many zeros should a number rounded to hundred thousands end with?"
+      "feedback": "Check the place you need and count your zeros."
     }
   ],
   "questions": [
@@ -1290,47 +1290,47 @@
       "wording": "Round to the nearest hundred thousand",
       "context": null,
       "params": {
-        "n": 4466692
+        "n": 55891010
       },
-      "stem": "The number is 4,466,692.",
+      "stem": "The number is 55,891,010.",
       "parts": [
         {
           "label": "(a)",
           "prompt": "Round the number to the nearest hundred thousand.",
           "marks": 1,
           "why": {
-            "WHL-7.03/s1": "You underlined the hundred thousands digit: the 4 in 4,466,692.",
-            "WHL-7.03/s2": "You looked at the digit just to its right: 6.",
-            "WHL-7.03/s3": "The 6 next to it is 5 or more, so the 4 became 5.",
-            "WHL-7.03/s4": "You turned every digit after it into 0: 4,500,000."
+            "WHL-7.03/s1": "You underlined the hundred thousands digit: the 8 in 55,891,010.",
+            "WHL-7.03/s2": "You looked at the digit just to its right: 9.",
+            "WHL-7.03/s3": "The 9 next to it is 5 or more, so the 8 became 9.",
+            "WHL-7.03/s4": "You turned every digit after it into 0: 55,900,000."
           },
           "round": {
             "nearest": 100000
           },
-          "exact": "4466692",
+          "exact": "55891010",
           "answer": {
             "value": {
               "t": "rat",
-              "n": 4500000,
+              "n": 55900000,
               "d": 1
             },
-            "display": "4500000",
-            "display_sup": "4500000"
+            "display": "55900000",
+            "display_sup": "55900000"
           },
           "accepted": [
-            "4500000",
-            "4500000.0",
-            "+4500000",
-            "4500000.00"
+            "55900000",
+            "55900000.0",
+            "+55900000",
+            "55900000.00"
           ],
           "distractors": [
             {
               "value": {
                 "t": "rat",
-                "n": 4400000,
+                "n": 55800000,
                 "d": 1
               },
-              "display": "4400000",
+              "display": "55800000",
               "mistakeId": "WHL-7.03/m1",
               "reveals": [
                 "WHL-7.03"
@@ -1340,10 +1340,10 @@
             {
               "value": {
                 "t": "rat",
-                "n": 4470000,
+                "n": 55890000,
                 "d": 1
               },
-              "display": "4470000",
+              "display": "55890000",
               "mistakeId": "WHL-7.03/m3",
               "reveals": [
                 "WHL-7.01"
@@ -1353,10 +1353,10 @@
             {
               "value": {
                 "t": "rat",
-                "n": 4000000,
+                "n": 56000000,
                 "d": 1
               },
-              "display": "4000000",
+              "display": "56000000",
               "mistakeId": "WHL-7.03/m2",
               "reveals": [
                 "WHL-7.01"
@@ -1370,32 +1370,32 @@
           "prompt": "Hence round your answer to (a) to the nearest million.",
           "marks": 2,
           "why": {
-            "WHL-7.03/s1": "You underlined the millions digit of 4,500,000: the 4.",
-            "WHL-7.03/s3": "You rounded 4,500,000 to the nearest million: 5,000,000."
+            "WHL-7.03/s1": "You underlined the millions digit of 55,900,000: the 5.",
+            "WHL-7.03/s3": "You rounded 55,900,000 to the nearest million: 56,000,000."
           },
           "answer": {
             "value": {
               "t": "rat",
-              "n": 5000000,
+              "n": 56000000,
               "d": 1
             },
-            "display": "5000000",
-            "display_sup": "5000000"
+            "display": "56000000",
+            "display_sup": "56000000"
           },
           "accepted": [
-            "5000000",
-            "5000000.0",
-            "+5000000",
-            "5000000.00"
+            "56000000",
+            "56000000.0",
+            "+56000000",
+            "56000000.00"
           ],
           "distractors": [
             {
               "value": {
                 "t": "rat",
-                "n": 4500000,
+                "n": 55900000,
                 "d": 1
               },
-              "display": "4500000",
+              "display": "55900000",
               "mistakeId": "WHL-7.03/m1",
               "reveals": [
                 "WHL-7.03"
@@ -1405,10 +1405,10 @@
             {
               "value": {
                 "t": "rat",
-                "n": 4000000,
+                "n": 60000000,
                 "d": 1
               },
-              "display": "4000000",
+              "display": "60000000",
               "mistakeId": "WHL-7.03/m2",
               "reveals": [
                 "WHL-7.01"

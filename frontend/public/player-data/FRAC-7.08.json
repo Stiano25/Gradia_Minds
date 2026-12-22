@@ -79,6 +79,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "5/6 ÷ 4: which one do you flip?",
       "check": {
         "choices": [
@@ -99,6 +102,10 @@
       }
     },
     {
+      "stepsInExample": [
+        "s1",
+        "s3"
+      ],
       "instruction": "Work 3/4 ÷ 2. [[Press]] the buttons.",
       "big": [
         [
@@ -229,6 +236,9 @@
       }
     },
     {
+      "stepsInExample": [
+        "s4"
+      ],
       "instruction": "Work 2 1/4 ÷ 3. [[Press]] the buttons.",
       "big": [
         [
@@ -671,7 +681,7 @@
           "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/4 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
           "FRAC-7.08/s3": "3/4 ÷ 3 = 3/4 × 1/3 = 3/12.",
-          "FRAC-7.08/s4": "3/4 ÷ 3 = 1/4. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "3/4 ÷ 3 = 3/12. 3/12 simplifies to 1/4."
         },
         "templateId": "FRAC-7.08/t-easy-plain",
         "numbers": [
@@ -1001,7 +1011,7 @@
           "FRAC-7.08/s1": "You wrote the whole number 6 as 6/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/3 as it was and flipped 6/1 to 1/6, and ÷ became ×.",
           "FRAC-7.08/s3": "2/3 ÷ 6 = 2/3 × 1/6 = 2/18.",
-          "FRAC-7.08/s4": "2/3 ÷ 6 = 1/9. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "2/3 ÷ 6 = 2/18. 2/18 simplifies to 1/9."
         },
         "templateId": "FRAC-7.08/t-easy-simplest",
         "numbers": [
@@ -1175,7 +1185,7 @@
           "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/5 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
           "FRAC-7.08/s3": "3/5 ÷ 3 = 3/5 × 1/3 = 3/15.",
-          "FRAC-7.08/s4": "3/5 ÷ 3 = 1/5. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "3/5 ÷ 3 = 3/15. 3/15 simplifies to 1/5."
         },
         "templateId": "FRAC-7.08/t-easy-simplest",
         "numbers": [
@@ -1449,7 +1459,7 @@
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/3 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
           "FRAC-7.08/s3": "2/3 ÷ 4 = 2/3 × 1/4 = 2/12.",
-          "FRAC-7.08/s4": "2/3 ÷ 4 = 1/6. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "2/3 ÷ 4 = 2/12. 2/12 simplifies to 1/6."
         },
         "templateId": "FRAC-7.08/t-easy-plain",
         "numbers": [
@@ -1767,7 +1777,7 @@
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/3 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
           "FRAC-7.08/s3": "2/3 ÷ 4 = 2/3 × 1/4 = 2/12.",
-          "FRAC-7.08/s4": "2/3 ÷ 4 = 1/6. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "2/3 ÷ 4 = 2/12. 2/12 simplifies to 1/6."
         },
         "templateId": "FRAC-7.08/t-easy-simplest",
         "numbers": [
@@ -1881,7 +1891,7 @@
           "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/4 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
           "FRAC-7.08/s3": "3/4 ÷ 3 = 3/4 × 1/3 = 3/12.",
-          "FRAC-7.08/s4": "3/4 ÷ 3 = 1/4. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "3/4 ÷ 3 = 3/12. 3/12 simplifies to 1/4."
         },
         "templateId": "FRAC-7.08/t-easy-share-word",
         "numbers": [
@@ -2209,7 +2219,7 @@
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/5 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
           "FRAC-7.08/s3": "2/5 ÷ 4 = 2/5 × 1/4 = 2/20.",
-          "FRAC-7.08/s4": "2/5 ÷ 4 = 1/10. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "2/5 ÷ 4 = 2/20. 2/20 simplifies to 1/10."
         },
         "templateId": "FRAC-7.08/t-easy-simplest",
         "numbers": [
@@ -2999,7 +3009,7 @@
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 4/5 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
           "FRAC-7.08/s3": "4/5 ÷ 4 = 4/5 × 1/4 = 4/20.",
-          "FRAC-7.08/s4": "4/5 ÷ 4 = 1/5. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "4/5 ÷ 4 = 4/20. 4/20 simplifies to 1/5."
         },
         "templateId": "FRAC-7.08/t-easy-simplest",
         "numbers": [
@@ -3057,7 +3067,7 @@
           "FRAC-7.08/s1": "You wrote the whole number 2 as 2/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/5 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
           "FRAC-7.08/s3": "2/5 ÷ 2 = 2/5 × 1/2 = 2/10.",
-          "FRAC-7.08/s4": "2/5 ÷ 2 = 1/5. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "2/5 ÷ 2 = 2/10. 2/10 simplifies to 1/5."
         },
         "templateId": "FRAC-7.08/t-easy-simplest",
         "numbers": [
@@ -3113,7 +3123,7 @@
           "FRAC-7.08/s1": "You wrote the whole number 2 as 2/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/3 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
           "FRAC-7.08/s3": "2/3 ÷ 2 = 2/3 × 1/2 = 2/6.",
-          "FRAC-7.08/s4": "2/3 ÷ 2 = 1/3. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "2/3 ÷ 2 = 2/6. 2/6 simplifies to 1/3."
         },
         "templateId": "FRAC-7.08/t-easy-share-word",
         "numbers": [
@@ -3501,7 +3511,7 @@
           "FRAC-7.08/s1": "You wrote the whole number 6 as 6/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/5 as it was and flipped 6/1 to 1/6, and ÷ became ×.",
           "FRAC-7.08/s3": "2/5 ÷ 6 = 2/5 × 1/6 = 2/30.",
-          "FRAC-7.08/s4": "2/5 ÷ 6 = 1/15. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "2/5 ÷ 6 = 2/30. 2/30 simplifies to 1/15."
         },
         "templateId": "FRAC-7.08/t-easy-simplest",
         "numbers": [
@@ -3663,7 +3673,7 @@
           "FRAC-7.08/s1": "You wrote the whole number 2 as 2/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/3 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
           "FRAC-7.08/s3": "2/3 ÷ 2 = 2/3 × 1/2 = 2/6.",
-          "FRAC-7.08/s4": "2/3 ÷ 2 = 1/3. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "2/3 ÷ 2 = 2/6. 2/6 simplifies to 1/3."
         },
         "templateId": "FRAC-7.08/t-easy-simplest",
         "numbers": [
@@ -3831,7 +3841,7 @@
           "FRAC-7.08/s1": "You wrote the whole number 2 as 2/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/3 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
           "FRAC-7.08/s3": "2/3 ÷ 2 = 2/3 × 1/2 = 2/6.",
-          "FRAC-7.08/s4": "2/3 ÷ 2 = 1/3. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "2/3 ÷ 2 = 2/6. 2/6 simplifies to 1/3."
         },
         "templateId": "FRAC-7.08/t-easy-plain",
         "numbers": [
@@ -4015,7 +4025,7 @@
           "FRAC-7.08/s1": "You wrote the whole number 2 as 2/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/3 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
           "FRAC-7.08/s3": "2/3 ÷ 2 = 2/3 × 1/2 = 2/6.",
-          "FRAC-7.08/s4": "2/3 ÷ 2 = 1/3. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "2/3 ÷ 2 = 2/6. 2/6 simplifies to 1/3."
         },
         "templateId": "FRAC-7.08/t-std-simplify",
         "numbers": [
@@ -4545,7 +4555,7 @@
           "FRAC-7.08/s1": "You wrote the whole number 2 as 2/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/9 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
           "FRAC-7.08/s3": "2/9 ÷ 2 = 2/9 × 1/2 = 2/18.",
-          "FRAC-7.08/s4": "2/9 ÷ 2 = 1/9. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "2/9 ÷ 2 = 2/18. 2/18 simplifies to 1/9."
         },
         "templateId": "FRAC-7.08/t-std-simplify",
         "numbers": [
@@ -4601,7 +4611,7 @@
           "FRAC-7.08/s1": "You wrote the whole number 2 as 2/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 8/9 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
           "FRAC-7.08/s3": "8/9 ÷ 2 = 8/9 × 1/2 = 8/18.",
-          "FRAC-7.08/s4": "8/9 ÷ 2 = 4/9. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "8/9 ÷ 2 = 8/18. 8/18 simplifies to 4/9."
         },
         "templateId": "FRAC-7.08/t-std-simplify",
         "numbers": [
@@ -4715,7 +4725,7 @@
           "FRAC-7.08/s1": "You wrote the whole number 6 as 6/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/8 as it was and flipped 6/1 to 1/6, and ÷ became ×.",
           "FRAC-7.08/s3": "3/8 ÷ 6 = 3/8 × 1/6 = 3/48.",
-          "FRAC-7.08/s4": "3/8 ÷ 6 = 1/16. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "3/8 ÷ 6 = 3/48. 3/48 simplifies to 1/16."
         },
         "templateId": "FRAC-7.08/t-std-plain",
         "numbers": [
@@ -5125,7 +5135,7 @@
           "FRAC-7.08/s1": "You wrote the whole number 5 as 5/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 5/8 as it was and flipped 5/1 to 1/5, and ÷ became ×.",
           "FRAC-7.08/s3": "5/8 ÷ 5 = 5/8 × 1/5 = 5/40.",
-          "FRAC-7.08/s4": "5/8 ÷ 5 = 1/8. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "5/8 ÷ 5 = 5/40. 5/40 simplifies to 1/8."
         },
         "templateId": "FRAC-7.08/t-std-simplify",
         "numbers": [
@@ -5352,7 +5362,7 @@
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/9 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
           "FRAC-7.08/s3": "2/9 ÷ 4 = 2/9 × 1/4 = 2/36.",
-          "FRAC-7.08/s4": "2/9 ÷ 4 = 1/18. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "2/9 ÷ 4 = 2/36. 2/36 simplifies to 1/18."
         },
         "templateId": "FRAC-7.08/t-std-simplify",
         "numbers": [
@@ -5469,7 +5479,7 @@
           "FRAC-7.08/s1": "You turned 1 2/3 into 5/3, then wrote 5 as 5/1.",
           "FRAC-7.08/s2": "1 2/3 = 5/3. Keep it, flip 5/1 to 1/5, and change ÷ to ×.",
           "FRAC-7.08/s3": "1 2/3 ÷ 5 = 5/3 × 1/5 = 5/15.",
-          "FRAC-7.08/s4": "1 2/3 ÷ 5 = 1/3. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "1 2/3 ÷ 5 = 5/15. 5/15 simplifies to 1/3."
         },
         "templateId": "FRAC-7.08/t-std-mixed-word",
         "numbers": [
@@ -5590,7 +5600,7 @@
           "FRAC-7.08/s1": "You turned 2 1/4 into 9/4, then wrote 3 as 3/1.",
           "FRAC-7.08/s2": "2 1/4 = 9/4. Keep it, flip 3/1 to 1/3, and change ÷ to ×.",
           "FRAC-7.08/s3": "2 1/4 ÷ 3 = 9/4 × 1/3 = 9/12.",
-          "FRAC-7.08/s4": "2 1/4 ÷ 3 = 3/4. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "2 1/4 ÷ 3 = 9/12. 9/12 simplifies to 3/4."
         },
         "templateId": "FRAC-7.08/t-std-mixed-word",
         "numbers": [
@@ -5708,7 +5718,7 @@
           "FRAC-7.08/s1": "You wrote the whole number 6 as 6/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/5 as it was and flipped 6/1 to 1/6, and ÷ became ×.",
           "FRAC-7.08/s3": "3/5 ÷ 6 = 3/5 × 1/6 = 3/30.",
-          "FRAC-7.08/s4": "3/5 ÷ 6 = 1/10. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "3/5 ÷ 6 = 3/30. 3/30 simplifies to 1/10."
         },
         "templateId": "FRAC-7.08/t-std-method-word",
         "numbers": [
@@ -5828,7 +5838,7 @@
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/5 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
           "FRAC-7.08/s3": "2/5 ÷ 4 = 2/5 × 1/4 = 2/20.",
-          "FRAC-7.08/s4": "2/5 ÷ 4 = 1/10. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "2/5 ÷ 4 = 2/20. 2/20 simplifies to 1/10."
         },
         "templateId": "FRAC-7.08/t-std-simplify",
         "numbers": [
@@ -5886,7 +5896,7 @@
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/5 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
           "FRAC-7.08/s3": "2/5 ÷ 4 = 2/5 × 1/4 = 2/20.",
-          "FRAC-7.08/s4": "2/5 ÷ 4 = 1/10. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "2/5 ÷ 4 = 2/20. 2/20 simplifies to 1/10."
         },
         "templateId": "FRAC-7.08/t-std-method-word",
         "numbers": [
@@ -5945,7 +5955,7 @@
           "FRAC-7.08/s1": "You wrote the whole number 6 as 6/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 4/5 as it was and flipped 6/1 to 1/6, and ÷ became ×.",
           "FRAC-7.08/s3": "4/5 ÷ 6 = 4/5 × 1/6 = 4/30.",
-          "FRAC-7.08/s4": "4/5 ÷ 6 = 2/15. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "4/5 ÷ 6 = 4/30. 4/30 simplifies to 2/15."
         },
         "templateId": "FRAC-7.08/t-std-simplify",
         "numbers": [
@@ -6184,7 +6194,7 @@
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 4/5 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
           "FRAC-7.08/s3": "4/5 ÷ 4 = 4/5 × 1/4 = 4/20.",
-          "FRAC-7.08/s4": "4/5 ÷ 4 = 1/5. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "4/5 ÷ 4 = 4/20. 4/20 simplifies to 1/5."
         },
         "templateId": "FRAC-7.08/t-std-simplify",
         "numbers": [
@@ -6365,7 +6375,7 @@
           "FRAC-7.08/s1": "You turned 1 1/2 into 3/2, then wrote 3 as 3/1.",
           "FRAC-7.08/s2": "1 1/2 = 3/2. Keep it, flip 3/1 to 1/3, and change ÷ to ×.",
           "FRAC-7.08/s3": "1 1/2 ÷ 3 = 3/2 × 1/3 = 3/6.",
-          "FRAC-7.08/s4": "1 1/2 ÷ 3 = 1/2. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "1 1/2 ÷ 3 = 3/6. 3/6 simplifies to 1/2."
         },
         "templateId": "FRAC-7.08/t-std-mixed-word",
         "numbers": [
@@ -6424,7 +6434,7 @@
           "FRAC-7.08/s1": "You wrote the whole number 2 as 2/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/5 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
           "FRAC-7.08/s3": "2/5 ÷ 2 = 2/5 × 1/2 = 2/10.",
-          "FRAC-7.08/s4": "2/5 ÷ 2 = 1/5. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "2/5 ÷ 2 = 2/10. 2/10 simplifies to 1/5."
         },
         "templateId": "FRAC-7.08/t-std-simplify",
         "numbers": [
@@ -6541,7 +6551,7 @@
           "FRAC-7.08/s1": "You wrote the whole number 6 as 6/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/3 as it was and flipped 6/1 to 1/6, and ÷ became ×.",
           "FRAC-7.08/s3": "2/3 ÷ 6 = 2/3 × 1/6 = 2/18.",
-          "FRAC-7.08/s4": "2/3 ÷ 6 = 1/9. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "2/3 ÷ 6 = 2/18. 2/18 simplifies to 1/9."
         },
         "templateId": "FRAC-7.08/t-std-simplify",
         "numbers": [
@@ -6722,7 +6732,7 @@
           "FRAC-7.08/s1": "You turned 2 1/2 into 5/2, then wrote 5 as 5/1.",
           "FRAC-7.08/s2": "2 1/2 = 5/2. Keep it, flip 5/1 to 1/5, and change ÷ to ×.",
           "FRAC-7.08/s3": "2 1/2 ÷ 5 = 5/2 × 1/5 = 5/10.",
-          "FRAC-7.08/s4": "2 1/2 ÷ 5 = 1/2. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "2 1/2 ÷ 5 = 5/10. 5/10 simplifies to 1/2."
         },
         "templateId": "FRAC-7.08/t-std-mixed",
         "numbers": [
@@ -6781,7 +6791,7 @@
           "FRAC-7.08/s1": "You turned 1 1/4 into 5/4, then wrote 5 as 5/1.",
           "FRAC-7.08/s2": "1 1/4 = 5/4. Keep it, flip 5/1 to 1/5, and change ÷ to ×.",
           "FRAC-7.08/s3": "1 1/4 ÷ 5 = 5/4 × 1/5 = 5/20.",
-          "FRAC-7.08/s4": "1 1/4 ÷ 5 = 1/4. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "1 1/4 ÷ 5 = 5/20. 5/20 simplifies to 1/4."
         },
         "templateId": "FRAC-7.08/t-std-mixed",
         "numbers": [
@@ -6840,7 +6850,7 @@
           "FRAC-7.08/s1": "You wrote the whole number 3 as 3/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/4 as it was and flipped 3/1 to 1/3, and ÷ became ×.",
           "FRAC-7.08/s3": "3/4 ÷ 3 = 3/4 × 1/3 = 3/12.",
-          "FRAC-7.08/s4": "3/4 ÷ 3 = 1/4. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "3/4 ÷ 3 = 3/12. 3/12 simplifies to 1/4."
         },
         "templateId": "FRAC-7.08/t-std-simplify",
         "numbers": [
@@ -6959,7 +6969,7 @@
           "FRAC-7.08/s1": "You wrote the whole number 2 as 2/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/5 as it was and flipped 2/1 to 1/2, and ÷ became ×.",
           "FRAC-7.08/s3": "2/5 ÷ 2 = 2/5 × 1/2 = 2/10.",
-          "FRAC-7.08/s4": "2/5 ÷ 2 = 1/5. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "2/5 ÷ 2 = 2/10. 2/10 simplifies to 1/5."
         },
         "templateId": "FRAC-7.08/t-std-plain",
         "numbers": [
@@ -7188,7 +7198,7 @@
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 8/9 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
           "FRAC-7.08/s3": "8/9 ÷ 4 = 8/9 × 1/4 = 8/36.",
-          "FRAC-7.08/s4": "8/9 ÷ 4 = 2/9. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "8/9 ÷ 4 = 8/36. 8/36 simplifies to 2/9."
         },
         "templateId": "FRAC-7.08/t-std-simplify",
         "numbers": [
@@ -7662,7 +7672,7 @@
           "FRAC-7.08/s1": "You wrote the whole number 9 as 9/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/4 as it was and flipped 9/1 to 1/9, and ÷ became ×.",
           "FRAC-7.08/s3": "3/4 ÷ 9 = 3/4 × 1/9 = 3/36.",
-          "FRAC-7.08/s4": "3/4 ÷ 9 = 1/12. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "3/4 ÷ 9 = 3/36. 3/36 simplifies to 1/12."
         },
         "templateId": "FRAC-7.08/t-exam-milk",
         "numbers": [
@@ -8029,7 +8039,7 @@
           "FRAC-7.08/s1": "You wrote the whole number 6 as 6/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/5 as it was and flipped 6/1 to 1/6, and ÷ became ×.",
           "FRAC-7.08/s3": "3/5 ÷ 6 = 3/5 × 1/6 = 3/30.",
-          "FRAC-7.08/s4": "3/5 ÷ 6 = 1/10. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "3/5 ÷ 6 = 3/30. 3/30 simplifies to 1/10."
         },
         "templateId": "FRAC-7.08/t-exam-battery",
         "numbers": [
@@ -8095,7 +8105,7 @@
           "FRAC-7.08/s1": "You wrote the whole number 9 as 9/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/5 as it was and flipped 9/1 to 1/9, and ÷ became ×.",
           "FRAC-7.08/s3": "3/5 ÷ 9 = 3/5 × 1/9 = 3/45.",
-          "FRAC-7.08/s4": "3/5 ÷ 9 = 1/15. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "3/5 ÷ 9 = 3/45. 3/45 simplifies to 1/15."
         },
         "templateId": "FRAC-7.08/t-exam-battery",
         "numbers": [
@@ -8520,7 +8530,7 @@
           "FRAC-7.08/s1": "You wrote the whole number 12 as 12/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 4/5 as it was and flipped 12/1 to 1/12, and ÷ became ×.",
           "FRAC-7.08/s3": "4/5 ÷ 12 = 4/5 × 1/12 = 4/60.",
-          "FRAC-7.08/s4": "4/5 ÷ 12 = 1/15. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "4/5 ÷ 12 = 4/60. 4/60 simplifies to 1/15."
         },
         "templateId": "FRAC-7.08/t-exam-ribbon",
         "numbers": [
@@ -8793,7 +8803,7 @@
           "FRAC-7.08/s1": "You turned 1 1/2 into 3/2, then wrote 6 as 6/1.",
           "FRAC-7.08/s2": "1 1/2 = 3/2. Keep it, flip 6/1 to 1/6, and change ÷ to ×.",
           "FRAC-7.08/s3": "1 1/2 ÷ 6 = 3/2 × 1/6 = 3/12.",
-          "FRAC-7.08/s4": "1 1/2 ÷ 6 = 1/4. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "1 1/2 ÷ 6 = 3/12. 3/12 simplifies to 1/4."
         },
         "templateId": "FRAC-7.08/t-exam-jerrycan",
         "numbers": [
@@ -8945,7 +8955,7 @@
           "FRAC-7.08/s1": "You wrote the whole number 10 as 10/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 4/5 as it was and flipped 10/1 to 1/10, and ÷ became ×.",
           "FRAC-7.08/s3": "4/5 ÷ 10 = 4/5 × 1/10 = 4/50.",
-          "FRAC-7.08/s4": "4/5 ÷ 10 = 2/25. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "4/5 ÷ 10 = 4/50. 4/50 simplifies to 2/25."
         },
         "templateId": "FRAC-7.08/t-exam-milk",
         "numbers": [
@@ -9377,7 +9387,7 @@
           "FRAC-7.08/s1": "You wrote the whole number 6 as 6/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/3 as it was and flipped 6/1 to 1/6, and ÷ became ×.",
           "FRAC-7.08/s3": "2/3 ÷ 6 = 2/3 × 1/6 = 2/18.",
-          "FRAC-7.08/s4": "2/3 ÷ 6 = 1/9. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "2/3 ÷ 6 = 2/18. 2/18 simplifies to 1/9."
         },
         "templateId": "FRAC-7.08/t-exam-ribbon",
         "numbers": [
@@ -9452,7 +9462,7 @@
           "FRAC-7.08/s1": "You wrote the whole number 12 as 12/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/3 as it was and flipped 12/1 to 1/12, and ÷ became ×.",
           "FRAC-7.08/s3": "2/3 ÷ 12 = 2/3 × 1/12 = 2/36.",
-          "FRAC-7.08/s4": "2/3 ÷ 12 = 1/18. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "2/3 ÷ 12 = 2/36. 2/36 simplifies to 1/18."
         },
         "templateId": "FRAC-7.08/t-exam-ribbon",
         "numbers": [
@@ -10432,7 +10442,7 @@
           "FRAC-7.08/s1": "You turned 1 3/4 into 7/4, then wrote 7 as 7/1.",
           "FRAC-7.08/s2": "1 3/4 = 7/4. Keep it, flip 7/1 to 1/7, and change ÷ to ×.",
           "FRAC-7.08/s3": "1 3/4 ÷ 7 = 7/4 × 1/7 = 7/28.",
-          "FRAC-7.08/s4": "1 3/4 ÷ 7 = 1/4. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "1 3/4 ÷ 7 = 7/28. 7/28 simplifies to 1/4."
         },
         "templateId": "FRAC-7.08/t-exam-jerrycan",
         "numbers": [
@@ -10507,7 +10517,7 @@
           "FRAC-7.08/s1": "You turned 1 1/2 into 3/2, then wrote 3 as 3/1.",
           "FRAC-7.08/s2": "1 1/2 = 3/2. Keep it, flip 3/1 to 1/3, and change ÷ to ×.",
           "FRAC-7.08/s3": "1 1/2 ÷ 3 = 3/2 × 1/3 = 3/6.",
-          "FRAC-7.08/s4": "1 1/2 ÷ 3 = 1/2. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "1 1/2 ÷ 3 = 3/6. 3/6 simplifies to 1/2."
         },
         "templateId": "FRAC-7.08/t-exam-jerrycan",
         "numbers": [
@@ -10803,7 +10813,7 @@
           "FRAC-7.08/s1": "You wrote the whole number 9 as 9/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 3/5 as it was and flipped 9/1 to 1/9, and ÷ became ×.",
           "FRAC-7.08/s3": "3/5 ÷ 9 = 3/5 × 1/9 = 3/45.",
-          "FRAC-7.08/s4": "3/5 ÷ 9 = 1/15. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "3/5 ÷ 9 = 3/45. 3/45 simplifies to 1/15."
         },
         "templateId": "FRAC-7.08/t-exam-ribbon",
         "numbers": [
@@ -10877,7 +10887,7 @@
           "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
           "FRAC-7.08/s2": "You kept 2/5 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
           "FRAC-7.08/s3": "2/5 ÷ 4 = 2/5 × 1/4 = 2/20.",
-          "FRAC-7.08/s4": "2/5 ÷ 4 = 1/10. Nothing cancels, so it is already simplest."
+          "FRAC-7.08/s4": "2/5 ÷ 4 = 2/20. 2/20 simplifies to 1/10."
         },
         "templateId": "FRAC-7.08/t-exam-ribbon",
         "numbers": [

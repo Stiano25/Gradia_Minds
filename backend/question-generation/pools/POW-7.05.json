@@ -20,7 +20,7 @@
       "reveals": [
         "POW-7.02"
       ],
-      "feedback": "√ goes the opposite way from squaring. A root of a fraction below 1 is bigger than the fraction, not smaller."
+      "feedback": "A root goes the opposite way from squaring. Find what multiplies by itself to give the number."
     },
     {
       "id": "POW-7.05/m2",
@@ -29,7 +29,7 @@
       "reveals": [
         "POW-7.04"
       ],
-      "feedback": "The bottom is a perfect square too. What is √49?"
+      "feedback": "The bottom is a square number too. Take its square root as well."
     },
     {
       "id": "POW-7.05/m3",
@@ -38,7 +38,7 @@
       "reveals": [
         "POW-7.04"
       ],
-      "feedback": "The top is a perfect square too. What is √16?"
+      "feedback": "The top is a square number too. Take its square root as well."
     },
     {
       "id": "POW-7.05/m4",
@@ -56,7 +56,7 @@
       "reveals": [
         "POW-7.03"
       ],
-      "feedback": "The digits 9 have root 3, and 0.09 has 2 places, so the answer has 1 place: 0.3."
+      "feedback": "A square root has half as many decimal places as the number you are rooting."
     },
     {
       "id": "POW-7.05/m6",
@@ -65,7 +65,7 @@
       "reveals": [
         "POW-7.03"
       ],
-      "feedback": "The root of 0.09 is close to 0.3, not to 3. Keep a point in the answer."
+      "feedback": "Keep the decimal point. Your answer times itself must give the number you are rooting."
     },
     {
       "id": "POW-7.05/m7",
@@ -74,7 +74,7 @@
       "reveals": [
         "POW-7.03"
       ],
-      "feedback": "Half of 2 places is 1 place, so √0.09 = 0.3: one place, not two."
+      "feedback": "The point is one place too far left. A square root has half as many decimal places."
     },
     {
       "id": "POW-7.05/m8",
@@ -83,7 +83,7 @@
       "reveals": [
         "POW-7.03"
       ],
-      "feedback": "√ asks what multiplies by itself. 0.045 × 0.045 is not 0.09."
+      "feedback": "A square root is not half. Find what multiplies by itself to give the number."
     },
     {
       "id": "POW-7.05/m9",
@@ -155,7 +155,7 @@
       "reveals": [
         "POW-7.05"
       ],
-      "feedback": "A square bed of n rows of n tiles takes n × n tiles, not n + n."
+      "feedback": "A square of tiles has as many rows as tiles in one row, so multiply. Do not add."
     }
   ],
   "questions": [
@@ -968,19 +968,6 @@
                 "POW-7.05"
               ],
               "failingStep": "POW-7.05/s4"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 3,
-                "d": 5
-              },
-              "display": "0.6",
-              "mistakeId": "POW-7.05/m14",
-              "reveals": [
-                "POW-7.05"
-              ],
-              "failingStep": "POW-7.05/s3"
             }
           ]
         }
@@ -1136,19 +1123,6 @@
                 "POW-7.05"
               ],
               "failingStep": "POW-7.05/s4"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 17,
-                "d": 5
-              },
-              "display": "3.4",
-              "mistakeId": "POW-7.05/m14",
-              "reveals": [
-                "POW-7.05"
-              ],
-              "failingStep": "POW-7.05/s3"
             }
           ]
         },
@@ -1447,15 +1421,15 @@
             {
               "value": {
                 "t": "rat",
-                "n": 3,
-                "d": 2
+                "n": 9,
+                "d": 20
               },
-              "display": "1.5",
-              "mistakeId": "POW-7.05/m10",
+              "display": "0.45",
+              "mistakeId": "POW-7.05/m14",
               "reveals": [
                 "POW-7.05"
               ],
-              "failingStep": "POW-7.05/s4"
+              "failingStep": "POW-7.05/s3"
             }
           ]
         },
@@ -1928,14 +1902,14 @@
               "value": {
                 "t": "rat",
                 "n": 3,
-                "d": 7
+                "d": 49
               },
-              "display": "3/7",
-              "mistakeId": "POW-7.05/m10",
+              "display": "3/49",
+              "mistakeId": "POW-7.05/m14",
               "reveals": [
                 "POW-7.05"
               ],
-              "failingStep": "POW-7.05/s4"
+              "failingStep": "POW-7.05/s3"
             }
           ]
         },
