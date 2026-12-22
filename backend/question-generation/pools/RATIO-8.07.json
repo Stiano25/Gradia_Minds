@@ -713,12 +713,17 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Find the percentage decrease in the battery life. Type the number only, without the % sign.",
+          "prompt": "Find the percentage decrease in the battery life. Give your answer to 1 decimal place. Type the number only, without the % sign.",
           "why": {
             "RATIO-8.07/s1": "You found the change: 1232 − 1120 = 112.",
-            "RATIO-8.07/s2": "You divided the change by the original 1120: 112 ÷ 1120 = 0.1.",
-            "RATIO-8.07/s3": "You multiplied by 100: 0.1 × 100 = 10. The amount went up, so it is a percentage increase."
+            "RATIO-8.07/s2": "You divided the change by the original 1232: 112 ÷ 1232 = 0.0909...",
+            "RATIO-8.07/s3": "You multiplied by 100 and got 9.09..., which is 9.1 to 1 decimal place. It is a decrease."
           },
+          "round": {
+            "places": 1
+          },
+          "exact": "9.090909090909092",
+          "dp": 1,
           "unit": {
             "want": "%",
             "choices": [
@@ -731,19 +736,45 @@
           "answer": {
             "value": {
               "t": "rat",
-              "n": 10,
-              "d": 1
+              "n": 91,
+              "d": 10
             },
-            "display": "10",
-            "display_sup": "10"
+            "display": "9.1",
+            "display_sup": "9.1"
           },
           "accepted": [
-            "10",
-            "10.0",
-            "+10",
-            "10.00"
+            "91/10",
+            "9 1/10",
+            "9.1",
+            "9.10"
           ],
           "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 10,
+                "d": 1
+              },
+              "display": "10",
+              "mistakeId": "RATIO-8.07/m1",
+              "reveals": [
+                "RATIO-8.07"
+              ],
+              "failingStep": "RATIO-8.07/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 909,
+                "d": 10
+              },
+              "display": "90.9",
+              "mistakeId": "RATIO-8.07/m2",
+              "reveals": [
+                "RATIO-8.07"
+              ],
+              "failingStep": "RATIO-8.07/s1"
+            },
             {
               "value": {
                 "t": "rat",
@@ -756,32 +787,6 @@
                 "RATIO-R.01"
               ],
               "failingStep": "RATIO-8.07/s3"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 112,
-                "d": 1
-              },
-              "display": "112",
-              "mistakeId": "RATIO-8.07/m4",
-              "reveals": [
-                "RATIO-R.01"
-              ],
-              "failingStep": "RATIO-8.07/s2"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 110,
-                "d": 1
-              },
-              "display": "110",
-              "mistakeId": "RATIO-8.07/m2",
-              "reveals": [
-                "RATIO-8.07"
-              ],
-              "failingStep": "RATIO-8.07/s1"
             }
           ]
         }
