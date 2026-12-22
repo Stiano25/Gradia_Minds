@@ -189,3 +189,9 @@ DEC-7.01 s10. RATIO-8.02 s10. WHL-7.01 s12, 7.03 s12, 7.06 s12, 7.07 s9, s10, s1
 | WHL-7.16/m3 | kept one shared prime and lost another | lost a prime or a power |
 | WHL-7.16/m4 | gave the amount in each group, not the number of groups | answered a different question from the one asked |
 | WHL-7.16/m5 | added the two amounts | added the two numbers |
+
+## Drawn parts on RATIO-8.05 screen 5 (shared code)
+
+- `frontend/src/components/learner/lessonplayer/TileParts.tsx`: a line made only of `[A] [B]` markers is now drawn as equal boxes. Before, learners saw the raw text "[A] [A] [B] [B] [B]".
+- `frontend/src/components/learner/lessonplayer/tile.css`: styles for those boxes (first letter filled yellow, the rest outlined).
+- Every player-data file was searched for similar raw markers; this was the only one a learner could see.
