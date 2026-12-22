@@ -10,7 +10,7 @@ Every served question in the other 79 lessons gets the approved rich breakdown, 
 Approved pictures: `/mnt/project-files/app-concepts/finishing-moments/round3/`. Our renders: `/mnt/project-files/handover/show-me/renders-breakdown-v1/`.
 
 ## Where things are
-Branch `feat/show-me-breakdown` (contains `fix/lesson-mistakes` and `fix/deeper-lesson-check` up to 3fd2589; not merged anywhere). Last commit: see `git log`.
+Branch `feat/show-me-breakdown` (contains `fix/lesson-mistakes` up to b09066a and `fix/deeper-lesson-check` up to 3fd2589; not merged anywhere). Last commit: see `git log`.
 | What | Where |
 |---|---|
 | Data format | `handover/show-me/breakdown-format.md` |
