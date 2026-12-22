@@ -97,7 +97,7 @@ export const SAMPLE_REPORTS: Record<string, ParentWeeklyReport> = {
     fam('FRAC', 'Fractions', 'likely_gap', ['Combined operations on fractions with brackets']),
     fam('RATIO', 'Ratio', 'on_track'),
   ], 3),
-  'sample-zuri': report('sample-zuri', 'Zuri', 1, [fam('INT', 'Integers', 'not_enough_data')], 1),
+  'sample-zuri': report('sample-zuri', 'Zuri', 1, [fam('FRAC', 'Fractions', 'likely_gap', ['Order of steps'])], 9),
   'sample-baraka': report('sample-baraka', 'Baraka', 0, []),
 }
 
@@ -128,13 +128,13 @@ export const SAMPLE_SUBJECTS: Record<string, SubjectSummary[]> = withTopics({
       lessons: [{ title: 'Past tense of irregular verbs', state: 'help' }, { title: 'Writing a letter', state: 'way' }],
     },
     {
-      key: 'science', name: 'Integrated Science', total: 40, started: 12, mastered: 5, gaps: [],
-      lessons: [{ title: 'The water cycle', state: 'way' }],
+      key: 'science', name: 'Integrated Science', total: 40, started: 12, mastered: 5, gaps: ['Separating mixtures'],
+      lessons: [{ title: 'Separating mixtures', state: 'help' }, { title: 'The water cycle', state: 'way' }],
     },
     { key: 'kiswahili', name: 'Kiswahili', total: 28, started: 9, mastered: 4, gaps: [], lessons: [{ title: 'Msamiati', state: 'way' }] },
   ],
   'sample-zuri': [
-    { key: 'maths', name: 'Maths', total: 134, started: 4, mastered: 0, gaps: [], lessons: [{ title: 'Whole numbers', state: 'way' }] },
+    { key: 'maths', name: 'Maths', total: 134, started: 10, mastered: 0, gaps: ['Order of steps'], lessons: [{ title: 'Order of steps', state: 'help' }, { title: 'Whole numbers', state: 'way' }] },
   ],
   'sample-baraka': [
     {

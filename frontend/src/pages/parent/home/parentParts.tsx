@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, ChevronRight, Flag } from 'lucide-react'
 import { Avatar } from '@/components/avatars'
 import { SubscriptionBanner } from '@/components/parent/SubscriptionBanner'
 import '@/styles/parent-home.css'
-import { isSampleMode, loadChildHome, loadFamily, pipsOf, subjectLine, type ChildHome, type Pace, type SubjectSummary } from './parentHomeData'
+import { isSampleMode, loadChildHome, loadFamily, pipsOf, roundsByToday, subjectLine, type ChildHome, type Pace, type SubjectSummary } from './parentHomeData'
 
 /** Dark ink stage used by every parent screen in the redesign. Renders the plan banner on top. */
 export const Stage = ({ children, wide }: { children: ReactNode; wide?: boolean }) => {
@@ -39,7 +39,7 @@ export const Dock = ({
 }) => {
   const inner = (
     <>
-      <span className="ph-main-text">{label}{sub && <small className="ph-main-sub">{sub}</small>}</span>
+      <span className="ph-main-text"><span className="ph-main-label">{label}</span>{sub && <small className="ph-main-sub">{sub}</small>}</span>
       {arrow && !disabled && <span className="ph-chip" aria-hidden="true"><ArrowRight size={18} strokeWidth={2.5} /></span>}
     </>
   )
@@ -152,20 +152,25 @@ export const SubjectRow = ({ subject, to }: { subject: SubjectSummary; to: strin
 /** The pace track: the child stands where this week's rounds reached; the hatched stretch is where they should be by today. */
 export const PaceTrack = ({ pace, avatar, name, to }: { pace: Pace; avatar?: string | null; name: string; to?: string }) => {
   const reached = Math.min(1, pace.rounds / pace.target)
-  const dayFrom = (pace.dayOfWeek - 1) / 7
-  const dayTo = pace.dayOfWeek / 7
+  // The "by today" stretch covers the whole round either side of today's share.
+  const zoneStart = Math.min(Math.floor(roundsByToday(pace)), pace.target - 1)
+  const dayFrom = zoneStart / pace.target
+  const dayTo = (zoneStart + 1) / pace.target
   const who = Math.min(0.94, Math.max(0.06, reached))
+  // "by today" sits under its stretch. Near either end it gets its own line so it does not run into the counts.
+  const byAt = Math.min(0.91, Math.max(0.09, (dayFrom + dayTo) / 2))
+  const byOwnLine = byAt < 0.38 || byAt > 0.66
   const inner = (
     <>
       <div className="ph-pace-track">
         <i className="ph-pace-fill" style={{ width: `${reached * 100}%` }} />
         <i className="ph-pace-zone" style={{ left: `${dayFrom * 100}%`, width: `${(dayTo - dayFrom) * 100}%` }} />
-        <span className="ph-pace-who" style={{ left: `${who * 100}%` }}><Avatar id={avatar || undefined} name={name} size={30} /></span>
-        <Flag className="ph-pace-flag" size={18} aria-hidden="true" />
+        <span className="ph-pace-who" style={{ left: `${who * 100}%` }}><span className="ph-pace-av"><Avatar id={avatar || undefined} name={name} size={30} /></span></span>
+        {reached < 1 && <Flag className="ph-pace-flag" size={18} fill="currentColor" aria-hidden="true" />}
       </div>
-      <div className="ph-pace-labels">
+      <div className={byOwnLine ? 'ph-pace-labels is-below' : 'ph-pace-labels'}>
         <span>{pace.rounds} this week</span>
-        <span className="ph-pace-by" style={{ left: `${Math.min(0.7, Math.max(0.38, (dayFrom + dayTo) / 2)) * 100}%` }}>by today</span>
+        <span className="ph-pace-by" style={{ left: `${byAt * 100}%` }}>by today</span>
         <span>{pace.target} a week</span>
       </div>
     </>
