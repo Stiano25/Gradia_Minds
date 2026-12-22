@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, Check, CircleHelp, Eye } from 'lucide-react'
+import { ArrowLeft, Check, CircleHelp, Eye } from 'lucide-react'
 import { Dock } from './Dock'
 import { MathText } from './MathText'
 import { Build, Join } from './BuildJoin'
@@ -18,6 +18,7 @@ import type { ReadRow } from '@/pages/learner/player/readLog'
 import type { IDoScreen, ScreenPart } from '@/pages/learner/player/types'
 import './tile.css'
 import './player.css'
+import { MainButton } from '@/components/ui/MainButton'
 
 interface Props {
   screen: IDoScreen
@@ -543,13 +544,12 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
           </div>
         )}
         {showCheck && screen.check && picked !== null && !checkOk ? (
-          <button type="button" className="tl-btn" onClick={() => setPicked(null)}>
+          <MainButton className="tl-btn" onClick={() => setPicked(null)}>
             Try again
-            <ArrowRight size={22} strokeWidth={3} aria-hidden="true" />
-          </button>
+          </MainButton>
         ) : (
-          <button
-            type="button"
+          <MainButton
+           
             className={`tl-next ${ready ? 'show' : ''}`}
             disabled={!ready}
             aria-hidden={!ready}
@@ -557,8 +557,7 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
             onClick={onNext}
           >
             {last && !isReplay ? 'Your turn' : 'Next'}
-            <ArrowRight size={22} strokeWidth={3} aria-hidden="true" />
-          </button>
+          </MainButton>
         )}
       </Dock>
     </section>
