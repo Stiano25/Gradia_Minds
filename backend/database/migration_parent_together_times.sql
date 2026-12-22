@@ -10,6 +10,7 @@ CREATE TABLE IF NOT EXISTS parent_together_times (
   obstacle TEXT CHECK (obstacle IN ('no_time','child_tired','forgot','no_phone_or_data','other')),
   answered_at TIMESTAMPTZ,
   closed_at TIMESTAMPTZ,                                           -- NULL = the current slot
+  stopped_at TIMESTAMPTZ,                                          -- set when the parent stops Together time
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   CONSTRAINT parent_together_link_fk FOREIGN KEY (parent_id, child_id)

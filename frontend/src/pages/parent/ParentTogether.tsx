@@ -5,7 +5,7 @@ import { useAuthStore } from '@/store/useAuthStore'
 import { isSampleMode, loadFamily, setSelectedChildId } from './home/parentHomeData'
 import { Dock, LoadError, Skeleton, Stage } from './home/parentParts'
 import {
-  DAY_NAMES, formatSlot, formatTime, getTogether, saveTogether, togetherLink, type Together,
+  DAY_NAMES, formatSlot, formatTime, getTogether, saveTogether, stopTogether, togetherLink, type Together,
 } from './home/togetherApi'
 
 const HOURS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(String)
@@ -141,6 +141,22 @@ export const ParentTogether = () => {
       })
   }
 
+  const stop = () => {
+    if (!childId) return
+    setSaving(true)
+    setFailed(false)
+    stopTogether(childId, sample)
+      .then(() => {
+        setSelectedChildId(childId)
+        navigate(home)
+      })
+      .catch((error) => {
+        console.error('Failed to stop together time:', error)
+        setFailed(true)
+        setSaving(false)
+      })
+  }
+
   return (
     <Stage className="ph-w-together">
       <div className="ph-top ph-top-title">
@@ -172,7 +188,7 @@ export const ParentTogether = () => {
           <p className="ph-tg-why">
             Ask {name} to show you how to work it out.{together.remindersOn && <> We&rsquo;ll remind you on WhatsApp.</>}
           </p>
-          {failed && <p className="ph-tg-error" role="alert">We couldn&rsquo;t save that time. Please try again.</p>}
+          {failed && <p className="ph-tg-error" role="alert">We couldn&rsquo;t save that. Please try again.</p>}
         </div>
       </div>
       <Dock
@@ -180,6 +196,7 @@ export const ParentTogether = () => {
         onClick={save}
         disabled={day === null || saving}
         arrow={day !== null}
+        ghost={together.slot && <button type="button" className="ph-ghost" onClick={stop} disabled={saving}>Stop Together time</button>}
       />
     </Stage>
   )

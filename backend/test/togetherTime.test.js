@@ -7,7 +7,7 @@ process.env.SUPABASE_ANON_KEY ||= 'test-anon-key';
 process.env.FRONTEND_URL = 'http://localhost:5173';
 
 const {
-  answerTogetherTime, getTogetherTime, nextSessionAt, saveTogetherTime,
+  answerTogetherTime, getTogetherTime, nextSessionAt, saveTogetherTime, stopTogetherTime,
   togetherRemindersEnabled, usualPractiseTime, validateTogetherSlot
 } = await import('../parent/services/togetherTimeService.js');
 const { queueTogetherTimeReminders } = await import('../whatsapp/schedulerService.js');
@@ -262,4 +262,22 @@ test('the reminder line is only promised to a parent who opted in', async () => 
     if (before === undefined) delete process.env.TOGETHER_REMINDERS_ENABLED;
     else process.env.TOGETHER_REMINDERS_ENABLED = before;
   }
+});
+
+test('stopping closes the open time, keeps past answers and does not reopen', async () => {
+  const db = fakeDb({});
+  const deps = { checkLink: linked(db), now: new Date('2026-12-22T09:00:00Z') };
+  await saveTogetherTime('p1', 'c1', { weekday: 3, time: '16:30' }, deps);
+  const later = { ...deps, now: new Date('2026-12-24T14:00:00Z') };
+  await answerTogetherTime('p1', 'c1', { outcome: 'happened' }, later);
+  await assert.rejects(stopTogetherTime('p2', 'c1', later), { status: 404 });
+  const stopAt = { ...deps, now: new Date('2026-12-24T14:05:00Z') };
+  await stopTogetherTime('p1', 'c1', stopAt);
+  assert.equal((await getTogetherTime('p1', 'c1', stopAt)).slot, null);
+  const rows = db.tables.parent_together_times;
+  assert.equal(rows.length, 2);
+  assert.equal(rows[0].outcome, 'happened');
+  assert.ok(rows.every((row) => row.closed_at));
+  const again = await saveTogetherTime('p1', 'c1', { weekday: 4, time: '17:00' }, stopAt);
+  assert.equal(again.slot.weekday, 4);
 });

@@ -466,6 +466,7 @@ a.ph-pace:active { opacity: 0.85; }
   .ph-split-home .ph-pane-left:has(.ph-tg-set) .ph-tg-set { min-height: 28px; }
   .ph-split-home .ph-pane-left:has(.ph-tg-set) > .ph-fade .ph-pips { display: none; }
   .ph-split-home .ph-pane-left > .ph-tg-ask { margin-top: 0; }
+  .ph-split-home .ph-pane-left > .ph-tg-ask ~ .ph-fade .ph-pace { display: none; }
   .ph-split-home .ph-pane-left > .ph-tg-ask:not(.is-why) { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px; }
   .ph-split-home .ph-pane-left > .ph-tg-ask:not(.is-why) .ph-tg-askq { margin: 0; }
   /* The panel is full while asking: the button's halo would fade the last subject. */

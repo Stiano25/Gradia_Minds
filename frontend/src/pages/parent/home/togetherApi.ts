@@ -71,6 +71,14 @@ export const saveTogether = async (childId: string, weekday: number, time: strin
   sampleSaved.set(childId, { ...sampleSlot(2), weekday, time })
 }
 
+export const stopTogether = async (childId: string, sample: boolean) => {
+  if (!sample) {
+    await api['request'](url(childId), { method: 'DELETE' })
+    return
+  }
+  sampleSaved.set(childId, null)
+}
+
 export const answerTogether = async (childId: string, outcome: Outcome, obstacle: Obstacle | undefined, sample: boolean): Promise<TogetherSlot> => {
   if (!sample) {
     const result = await api['request']<{ slot: TogetherSlot }>(`${url(childId)}/answer`, {

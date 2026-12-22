@@ -13,7 +13,7 @@ const MIN_LEAD_MS = 30 * 60 * 1000;
 export const TOGETHER_ASK_MS = 3 * DAY_MS;
 const USUAL_WINDOW_DAYS = 28;
 const USUAL_MIN_DAYS = 3;
-const SLOT_FIELDS = 'id, weekday, local_time, next_session_at, outcome, obstacle, answered_at';
+const SLOT_FIELDS = 'id, weekday, local_time, next_session_at, outcome, obstacle, answered_at, stopped_at';
 
 /** One switch for reminders. Only the exact value "true" turns it on. */
 export const togetherRemindersEnabled = () => process.env.TOGETHER_REMINDERS_ENABLED === 'true';
@@ -156,7 +156,7 @@ const currentSlot = async (db, parentId, childId, open, now) => {
     .limit(1)
     .maybeSingle();
   if (error) throw dbError(error);
-  return last ? openNextSession(db, parentId, childId, last, now) : null;
+  return last && !last.stopped_at ? openNextSession(db, parentId, childId, last, now) : null;
 };
 
 // The screen only promises a reminder to a parent who would get one.
@@ -208,6 +208,15 @@ export const saveTogetherTime = async (parentId, childId, body, { checkLink = li
     if (error.code !== '23505') throw dbError(error);
   }
   throw fail('That time could not be saved. Please try again.', 409);
+};
+
+/** Ends the weekly time. The open session is closed and marked, past answers stay. */
+export const stopTogetherTime = async (parentId, childId, { checkLink = linkedChild, now = new Date() } = {}) => {
+  const { db } = await checkLink(parentId, childId);
+  const { data: open, error } = await readOpenSlot(db, parentId, childId);
+  if (error) throw dbError(error);
+  if (open) await closeSession(db, open.id, now, { stopped_at: now.toISOString() });
+  return { slot: null };
 };
 
 export const answerTogetherTime = async (parentId, childId, body = {}, { checkLink = linkedChild, now = new Date() } = {}) => {

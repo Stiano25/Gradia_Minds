@@ -10,7 +10,8 @@ import {
   postParentWeeklyActionResponse,
   getParentTogetherTime,
   putParentTogetherTime,
-  postParentTogetherAnswer
+  postParentTogetherAnswer,
+  deleteParentTogetherTime
 } from '../controllers/parentController.js';
 
 const router = express.Router();
@@ -23,6 +24,7 @@ router.get('/child/:id/weekly-report', getParentChildWeeklyReport);
 router.post('/child/:id/weekly-action', postParentWeeklyActionResponse);
 router.get('/child/:id/together', getParentTogetherTime);
 router.put('/child/:id/together', putParentTogetherTime);
+router.delete('/child/:id/together', deleteParentTogetherTime);
 router.post('/child/:id/together/answer', postParentTogetherAnswer);
 router.use('/whatsapp', parentWhatsAppRouter);
 

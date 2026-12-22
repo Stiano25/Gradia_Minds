@@ -35,3 +35,5 @@ Not committed. The migration has not been run. `vercel.json` is unchanged.
 - Every answer is kept. Answering closes that row and opens next week's. An unanswered session can be answered for 3 days, then it is closed with no outcome and the next future one is opened (on the next read, or by the reminder function). Missed weeks get no rows. A new time updates a future session in place; a passed one is closed and a new row added. Answered rows are not changed.
 - Home: the question names the child and day. The stuck-lesson dock shows "Pick a time together" when nothing is set. The line over the button is no longer faded by the button's shade.
 - Picker: arrow on the "Set ..." button. From 768px the button sits under the picker; from 1024px the question, day and words are on the left and the time on the right. Enter on the chosen day saves.
+
+- Stop Together time: DELETE /child/:id/together closes the open session and sets stopped_at (new column); the picker shows the button when a time is set. Pace track hidden on short laptop windows while the question is open.
