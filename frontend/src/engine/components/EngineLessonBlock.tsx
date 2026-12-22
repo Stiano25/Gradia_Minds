@@ -228,7 +228,7 @@ export const EngineLessonBlock = ({
           footer={
             <>
               <span />
-              <SunButton young={focus.young} onClick={next} disabled={!finished}>
+              <SunButton young={focus.young} onClick={next} disabled={!finished} arrow={!isLast}>
                 {isLast ? 'Done' : 'Next'}
               </SunButton>
             </>
