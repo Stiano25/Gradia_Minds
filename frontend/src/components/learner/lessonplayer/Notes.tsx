@@ -339,6 +339,13 @@ function resetRoom(stage: HTMLElement | null) {
   for (const k of ['noteBaseT', 'noteBaseB', 'noteExtraT', 'noteExtraB', 'noteGap']) delete stage.dataset[k]
 }
 
+/** The widest a note may be on this card, so a long one wraps instead of running off it. */
+function widthFor(stage: HTMLElement) {
+  // Recap notes on a phone also wrap early, which leaves a way past them for the other notes' arrows.
+  if (stage.querySelector('.tl-recap')) return Math.min(stage.clientWidth - 28, stage.clientWidth < 440 ? 240 : 420)
+  return stage.clientWidth - 12
+}
+
 function NoteView({ spec, stageRef, tick }: { spec: NoteSpec; stageRef: RefObject<HTMLDivElement | null>; tick: number }) {
   const noteRef = useRef<HTMLDivElement>(null)
   const [placed, setPlaced] = useState<Placed | null>(null)
@@ -357,8 +364,7 @@ function NoteView({ spec, stageRef, tick }: { spec: NoteSpec; stageRef: RefObjec
     const stage = stageRef.current, el = noteRef.current
     if (!stage || !el) return
     // Room for the margin kept at each side, so a long note wraps instead of running off the card.
-    // Recap notes on a phone also wrap early, which leaves a way past them for the other notes' arrows.
-    setMaxW(stage.querySelector('.tl-recap') ? Math.min(stage.clientWidth - 28, stage.clientWidth < 440 ? 240 : 420) : stage.clientWidth - 12)
+    setMaxW(widthFor(stage))
     const p = place(stage, el, spec)
     if (p) {
       settle(p)
@@ -377,6 +383,8 @@ function NoteView({ spec, stageRef, tick }: { spec: NoteSpec; stageRef: RefObjec
       raf = requestAnimationFrame(() => {
         const el = noteRef.current
         if (!el) return
+        // The card can get narrower after the note was written (the phone auto-fit).
+        setMaxW(widthFor(stage))
         const p = place(stage, el, spec)
         if (p) {
           settle(p)
