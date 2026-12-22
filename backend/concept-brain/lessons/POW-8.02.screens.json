@@ -39,6 +39,7 @@
       "rule": {"text":"One root over the sum:\nkey the bracket first,\nthen press √.","say":"Everything under the root goes in one bracket."}
     },
     {
+      "steps": ["s2", "s3"],
       "instruction": "Use a calculator for √(8² + 15²).",
       "big": [[{"t":"√(8^2 + 15^2)"}]],
       "check": {"choices": [
@@ -49,6 +50,7 @@
       ]}
     },
     {
+      "steps": ["s2"],
       "instruction": "Which keys find √(6² + 8²)?",
       "check": {"choices": [
         {"t":"√ ( 6 x² + 8 x² ) =","ok":true,"why":"Yes. Everything inside one bracket: √100 = 10."},
@@ -57,6 +59,7 @@
       ]}
     },
     {
+      "steps": ["s2", "s3"],
       "instruction": "√(6² + 8²) = ?",
       "big": [[{"t":"√(6^2 + 8^2)"}]],
       "check": {"choices": [
@@ -66,6 +69,7 @@
       ]}
     },
     {
+      "steps": ["s1"],
       "instruction": "Use the x² key: 13.4².",
       "big": [[{"t":"13.4","role":"base","id":"a-base"},{"t":"^2","role":"index","id":"a-idx"}]],
       "check": {"choices": [
@@ -75,6 +79,7 @@
       ]}
     },
     {
+      "steps": ["s3"],
       "instruction": "Round only at the end. [[Press]] the buttons.",
       "big": [[{"t":"√50"}]],
       "reveal": [
@@ -84,6 +89,7 @@
       ]
     },
     {
+      "steps": ["s3"],
       "instruction": "√50 = 7.0710678. Round to 2 d.p.",
       "big": [[{"t":"√50"}]],
       "check": {"choices": [
@@ -93,6 +99,7 @@
       ]}
     },
     {
+      "steps": ["s3"],
       "instruction": "√200 = 14.142.... Round to 1 d.p.",
       "big": [[{"t":"√200"}]],
       "check": {"choices": [

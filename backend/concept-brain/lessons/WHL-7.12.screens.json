@@ -6,6 +6,7 @@
       "tap": {"role":"plus","done":"Plus digits: 2 and 1. Minus digits: 7 and 7.","notes":["plus, minus, plus, minus"],"say":"The digits take turns: plus, minus, plus, minus.","wrong":"Tap the 1st and 3rd digits, 2 and 1."}
     },
     {
+      "steps": ["s1"],
       "instruction": "2717: which digits are minus in the 11 test?",
       "check": {"choices": [
         {"t":"the 2nd and 4th","ok":true,"why":"Yes. Plus, minus, plus, minus from the left."},
@@ -60,6 +61,7 @@
       ]
     },
     {
+      "steps": ["s4"],
       "instruction": "52614: 15 − 3 = 12. Is it divisible by 11?",
       "check": {"choices": [
         {"t":"no: 12 is not 0 or 22","ok":true,"why":"Yes. Only 0 or multiples of 11 pass."},

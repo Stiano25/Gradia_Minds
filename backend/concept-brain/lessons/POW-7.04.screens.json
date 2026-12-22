@@ -15,11 +15,13 @@
       ]}
     },
     {
+      "steps": ["s2"],
       "instruction": "[[Build]] 81 as two 9s. Tap the 9 tile.",
       "big": [[{"t":"√"},{"t":"81","role":"number","id":"a-num"}]],
       "build": {"base":"9","count":2,"slots":true,"counter":false,"color":"green","done":"Two 9s make 81. So √81 = 9.","note":{"text":"9 × 9 = 81","targets":["a-num"],"side":"right","tone":"green","tilt":4,"dist":30}}
     },
     {
+      "steps": ["s2"],
       "instruction": "9 × 9 = 81. So what is √81?",
       "big": [[{"t":"√"},{"t":"81","id":"a-num"}]],
       "check": {"choices": [
@@ -29,6 +31,7 @@
       ]}
     },
     {
+      "steps": ["s1", "s4"],
       "instruction": "Ask, root, then check. [[Press]] the buttons.",
       "big": [[{"t":"√"},{"t":"49","id":"a-num"}]],
       "reveal": [
@@ -56,6 +59,7 @@
       ]}
     },
     {
+      "steps": ["s2"],
       "instruction": "Find √144.",
       "big": [[{"t":"√"},{"t":"144","id":"a-num"}]],
       "check": {"choices": [
@@ -65,6 +69,7 @@
       ]}
     },
     {
+      "steps": ["s2", "s3"],
       "instruction": "What is √144 from these prime factors?",
       "big": [[{"t":"144 = 2 × 2 × 2 × 2 × 3 × 3"}]],
       "check": {"choices": [
@@ -74,6 +79,7 @@
       ]}
     },
     {
+      "steps": ["s2"],
       "instruction": "Find √64.",
       "big": [[{"t":"√"},{"t":"64","id":"a-num"}]],
       "check": {"choices": [
@@ -83,6 +89,7 @@
       ]}
     },
     {
+      "steps": ["s2", "s3"],
       "instruction": "Find √225. Use factor pairs.",
       "big": [[{"t":"√"},{"t":"225","id":"a-num"}]],
       "check": {"choices": [
@@ -92,6 +99,7 @@
       ]}
     },
     {
+      "steps": ["s2", "s3"],
       "instruction": "Find √900. Use factor pairs.",
       "big": [[{"t":"√"},{"t":"900","id":"a-num"}]],
       "check": {"choices": [

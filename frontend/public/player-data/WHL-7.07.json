@@ -233,6 +233,10 @@
       }
     },
     {
+      "steps": [
+        "s1",
+        "s2"
+      ],
       "instruction": "91 beads in equal rows? [[Press]] the buttons.",
       "big": [
         [
@@ -305,6 +309,9 @@
       }
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "Smallest prime bigger than 90?",
       "check": {
         "choices": [

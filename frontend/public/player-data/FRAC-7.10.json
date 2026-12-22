@@ -79,6 +79,10 @@
       }
     },
     {
+      "steps": [
+        "s1",
+        "s2"
+      ],
       "instruction": "3/4 ÷ 2/5 becomes which times sum?",
       "check": {
         "choices": [

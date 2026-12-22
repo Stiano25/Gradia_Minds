@@ -24,11 +24,13 @@
       ]}
     },
     {
+      "steps": ["s2"],
       "instruction": "[[Build]] the top: 3². Tap the 3 tile.",
       "big": [[{"t":"3","role":"base","id":"a-base"},{"t":"^2","role":"index","id":"a-idx"}]],
       "build": {"base":"3","count":2,"slots":true,"counter":true,"color":"green","done":"Two 3s: 3 × 3 = 9.","note":{"text":"top: 3² = 9","targets":["a-idx"],"side":"right","tone":"green","tilt":4,"dist":34}}
     },
     {
+      "steps": ["s2", "s3"],
       "instruction": "Square top and bottom. [[Press]] the buttons.",
       "big": [[{"t":"("},{"t":"3/5"},{"t":")"},{"t":"^2","role":"index","id":"a-idx"}]],
       "reveal": [
@@ -58,6 +60,7 @@
       ]}
     },
     {
+      "steps": ["s1"],
       "instruction": "Work out (1½)².",
       "big": [[{"t":"(1½)²"}]],
       "check": {"choices": [
@@ -68,6 +71,7 @@
       ]}
     },
     {
+      "steps": ["s4"],
       "instruction": "Work out (4/6)². Simplify if you can.",
       "big": [[{"t":"("},{"t":"4/6"},{"t":")"},{"t":"^2","role":"index","id":"a-idx"}]],
       "check": {"choices": [

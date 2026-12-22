@@ -125,6 +125,9 @@
       ]
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "How many decimal places does 2.4 have?",
       "check": {
         "choices": [
@@ -145,6 +148,9 @@
       }
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "345 × 6 = 2070. So where does the point go?",
       "check": {
         "choices": [
@@ -372,6 +378,9 @@
       }
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "Careful. Is 0.7 × 5 bigger or smaller than 0.7?",
       "check": {
         "choices": [

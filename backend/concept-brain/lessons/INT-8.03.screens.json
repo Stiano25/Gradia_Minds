@@ -49,6 +49,7 @@
    }
   },
   {
+   "steps": ["s2"],
    "instruction": "Quick check.",
    "check": {
     "question": "The move is (−5). Which way do you go?",
@@ -94,6 +95,7 @@
    }
   },
   {
+   "steps": ["s3", "s4"],
    "instruction": "Press the buttons to jump along the line.",
    "reveal": [
     {
@@ -152,6 +154,7 @@
    ]
   },
   {
+   "steps": ["s3"],
    "instruction": "Count jumps, not dots.",
    "check": {
     "question": "We started on 2 and ended on −3. How many jumps were there?",
@@ -273,6 +276,7 @@
    }
   },
   {
+   "steps": ["s1"],
    "instruction": "Work out (−5) + 3. Press the buttons.",
    "reveal": [
     {

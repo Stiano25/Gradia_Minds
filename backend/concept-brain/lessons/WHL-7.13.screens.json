@@ -6,6 +6,7 @@
       "tap": {"role":"prime","done":"132 is even, so start by dividing by 2.","notes":["start with 2"],"say":"Start with the smallest prime that divides the number.","wrong":"Tap the 2: 132 is even."}
     },
     {
+      "steps": ["s1"],
       "instruction": "Which prime do you try first on 132?",
       "check": {"choices": [
         {"t":"2","ok":true,"why":"Yes. 132 is even and 2 is the smallest prime."},
@@ -24,6 +25,7 @@
       ]
     },
     {
+      "steps": ["s3"],
       "instruction": "Why is 132 = 2 × 66 not the answer?",
       "check": {"choices": [
         {"t":"66 is not prime","ok":true,"why":"Yes. 66 is even: 66 = 2 × 33."},

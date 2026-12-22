@@ -51,6 +51,7 @@
       ]}
     },
     {
+      "steps": ["s1", "s2"],
       "instruction": "91 beads in equal rows? [[Press]] the buttons.",
       "big": [[{"t":"91"}]],
       "reveal": [
@@ -69,6 +70,7 @@
       ]}
     },
     {
+      "steps": ["s4"],
       "instruction": "Smallest prime bigger than 90?",
       "check": {"choices": [
         {"t":"97","ok":true,"why":"Yes. 91, 93 and 95 are composite."},

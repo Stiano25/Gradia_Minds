@@ -6,6 +6,7 @@
       "tap": {"role":"base","done":"The number is 43.7. Its square is big.","notes":["big square"],"say":"Which table number is 43.7 near?","wrong":"That is the small 2. Tap the number."}
     },
     {
+      "steps": ["s1"],
       "instruction": "43.7 is which table number × 10?",
       "big": [[{"t":"43.7 = 4.37 × 10"}]],
       "check": {"choices": [
@@ -15,6 +16,7 @@
       ]}
     },
     {
+      "steps": ["s2"],
       "instruction": "Table: which row and column holds 4.37?",
       "check": {"choices": [
         {"t":"row 4.3, column 7","ok":true,"why":"Yes. First two digits are the row, third is the column."},
@@ -23,6 +25,7 @@
       ]}
     },
     {
+      "steps": ["s3"],
       "instruction": "The table gives 4.37² = 19.10. What is 43.7²?",
       "big": [[{"t":"43.7^2 = 4.37^2 × 100"}]],
       "check": {"choices": [
@@ -33,11 +36,13 @@
       ]}
     },
     {
+      "steps": ["s3"],
       "instruction": "[[Build]] 10² to scale back. Tap the 10 tile.",
       "big": [[{"t":"43.7","role":"base","id":"a-base"},{"t":"^2","role":"index","id":"a-idx"},{"t":" = "},{"t":"4.37","role":"base","id":"b-base"},{"t":"^2","role":"index","id":"b-idx"},{"t":" × "},{"t":"10","role":"base","id":"c-base"},{"t":"^2","role":"index","id":"c-idx"}]],
       "build": {"base":"10","count":2,"slots":true,"counter":true,"color":"green","done":"Two 10s: 10² = 100. Scale the answer.","note":{"text":"× 100","targets":["c-idx"],"side":"right","tone":"green","tilt":4,"dist":34}}
     },
     {
+      "steps": ["s3"],
       "instruction": "Square 62.8 = 6.28 × 10. What happens to 10?",
       "big": [[{"t":"62.8 = 6.28 × 10"}]],
       "check": {"choices": [
@@ -57,6 +62,7 @@
       ]
     },
     {
+      "steps": ["s2"],
       "instruction": "Table: row 3.8, column 5. What is 3.85²?",
       "big": [[{"t":"3.85","role":"base","id":"a-base"},{"t":"^2","role":"index","id":"a-idx"}]],
       "check": {"choices": [
@@ -84,6 +90,7 @@
       ]}
     },
     {
+      "steps": ["s3"],
       "instruction": "√6500 = √65 × √100. What is √100?",
       "check": {"choices": [
         {"t":"10","ok":true,"why":"Yes. 10² = 100."},
@@ -92,6 +99,7 @@
       ]}
     },
     {
+      "steps": ["s3"],
       "instruction": "Table: √65 = 8.062. What is √6500?",
       "big": [[{"t":"√6500 = √65 × 10"}]],
       "check": {"choices": [

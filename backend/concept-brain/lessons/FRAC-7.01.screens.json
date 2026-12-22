@@ -6,6 +6,7 @@
       "tap": {"role":"bottom","done":"3 and 5 are the bottoms. Different sized pieces.","notes":["3 and 5"],"say":"Make the pieces the same size first.","wrong":"Tap the 3 and the 5 below the lines."}
     },
     {
+      "steps": ["s1"],
       "instruction": "What is the LCM of 3 and 5?",
       "check": {"choices": [
         {"t":"15","ok":true,"why":"Yes. Threes and fives both go into 15."},
@@ -68,6 +69,7 @@
       ]}
     },
     {
+      "steps": ["s2"],
       "instruction": "Write 2/3 and 3/5 with bottom 15.",
       "check": {"choices": [
         {"t":"10/15 and 9/15","ok":true,"why":"Yes. Multiply top and bottom by 5, then by 3."},
@@ -94,6 +96,7 @@
       "mistake": {"wrong":"2/3 or 3/5: answer 9/15","note":"10/15 and 9/15: 10 is more, so 2/3 is bigger."}
     },
     {
+      "steps": ["s4"],
       "instruction": "Careful. Must you answer with 10/15?",
       "check": {"choices": [
         {"t":"No: give the original fraction","ok":true,"why":"Yes. 10/15 = 2/3. Write 2/3 as asked."},

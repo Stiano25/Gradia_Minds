@@ -1,11 +1,13 @@
 {
   "iDoScreens": [
     {
+      "steps": ["s1"],
       "instruction": "Round 3.2468 to 2 d.p. [[Tap]] the last digit you keep.",
       "big": [[{"t":"3."},{"t":"2"},{"t":"4","role":"keep","id":"a-k"},{"t":"68","id":"a-rest"}]],
       "tap": {"role":"keep","done":"Keep the 4. The next digit, 6, decides.","notes":["decider: 6"],"say":"Look only at the next digit.","wrong":"Tap the 2nd digit after the point, the 4."}
     },
     {
+      "steps": ["s2"],
       "instruction": "Round 3.2468 to 2 d.p. Which digit decides?",
       "big": [[{"t":"3.24"},{"t":"6","id":"dec"},{"t":"8"}]],
       "check": {"choices": [
@@ -98,6 +100,7 @@
       "mistake": {"wrong":"4.6973 to 2 d.p. = 4.60","note":"9 + 1 = 10. Write 0 and carry 1 to the 6: 4.70."}
     },
     {
+      "steps": ["s4"],
       "instruction": "Careful. Is 4.7 right for 2 d.p.?",
       "check": {"choices": [
         {"t":"No: write 4.70 for 2 d.p.","ok":true,"why":"Yes. Two decimal places needs two digits."},

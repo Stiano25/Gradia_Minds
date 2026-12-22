@@ -204,6 +204,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Breaking into primes is quicker. Press the buttons.",
       "reveal": [
         {
@@ -232,6 +235,9 @@
       ]
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "Think about the 2s.",
       "check": {
         "question": "A number that is a multiple of both 12 and 18 needs at least how many 2s?",
@@ -253,6 +259,9 @@
       }
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "Now the 3s.",
       "check": {
         "question": "At least how many 3s?",
@@ -274,6 +283,9 @@
       }
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "Put the rule together. Press the buttons.",
       "rule": {
         "text": "Write each number as primes.\nKeep the highest power of each prime.\nMultiply them.",
@@ -349,6 +361,9 @@
       }
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "The same idea works with three numbers. Press the buttons.",
       "reveal": [
         {

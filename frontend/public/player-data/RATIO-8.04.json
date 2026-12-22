@@ -129,6 +129,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "Find the price per kg. Which amount goes on the bottom?",
@@ -150,6 +153,9 @@
       }
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "@tap [[Press]] the buttons to find the rate.",
       "reveal": [
         {
@@ -281,6 +287,9 @@
       ]
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "@tap [[Press]] the buttons for shop A and shop B.",
       "reveal": [
         {
@@ -322,6 +331,9 @@
       ]
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "Shop A is KSh 150 per kg and shop B is KSh 140 per kg. Which is cheaper?",
@@ -425,6 +437,10 @@
       }
     },
     {
+      "steps": [
+        "s1",
+        "s2"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "How many km per litre? Which division gives the rate?",
@@ -446,6 +462,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "100 km on 8 litres. How many km per litre?",

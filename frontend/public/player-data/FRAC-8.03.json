@@ -85,6 +85,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "2/3 × (1/2 + 1/4): what comes first?",
       "check": {
         "choices": [

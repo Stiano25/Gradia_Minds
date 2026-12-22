@@ -123,6 +123,9 @@
       }
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "Multiply them. Press the buttons.",
       "reveal": [
         {
@@ -219,6 +222,10 @@
       ]
     },
     {
+      "steps": [
+        "s1",
+        "s2"
+      ],
       "instruction": "Write 7 over 1, then flip it.",
       "check": {
         "question": "What is the reciprocal of 7?",
@@ -266,6 +273,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Think about the two parts.",
       "big": [
         [
@@ -294,6 +304,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Count the halves in 3 1/2.",
       "big": [
         [
@@ -380,6 +393,9 @@
       ]
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "Why do we want reciprocals? Check.",
       "check": {
         "question": "6 ÷ 3 is the same as 6 × what?",

@@ -142,6 +142,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "3 workers plant 180 trees in 4 days. What is one worker's work in one day?",

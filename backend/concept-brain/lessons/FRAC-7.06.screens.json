@@ -6,6 +6,7 @@
       "tap": {"role":"whole","done":"Wholes 2 and 1: change both to improper fractions.","notes":["change both first"],"say":"Change each mixed number to an improper fraction.","wrong":"Tap the 2 and the 1 that stand alone."}
     },
     {
+      "steps": ["s1"],
       "instruction": "2 1/2 as an improper fraction is?",
       "check": {"choices": [
         {"t":"5/2","ok":true,"why":"Yes. 2 wholes hold 4 halves, plus 1 more."},
@@ -96,6 +97,7 @@
       "mistake": {"wrong":"2 1/2 × 1 1/3 = 1","note":"2 1/2 = 5/2 and 1 1/3 = 4/3: 5/2 × 4/3 = 20/6 = 3 1/3."}
     },
     {
+      "steps": ["s4"],
       "instruction": "Careful. Is 2 1/2 × 1 1/3 more than 2 1/2?",
       "check": {"choices": [
         {"t":"yes: 3 1/3 is more","ok":true,"why":"Yes. 1 1/3 lots is more than one lot."},

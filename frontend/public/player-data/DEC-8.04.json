@@ -63,6 +63,9 @@
   },
   "iDoScreens": [
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Round 3.2468 to 2 d.p. [[Tap]] the last digit you keep.",
       "big": [
         [
@@ -94,6 +97,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Round 3.2468 to 2 d.p. Which digit decides?",
       "big": [
         [
@@ -414,6 +420,9 @@
       }
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "Careful. Is 4.7 right for 2 d.p.?",
       "check": {
         "choices": [

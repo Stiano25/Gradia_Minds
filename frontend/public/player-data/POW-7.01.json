@@ -113,6 +113,10 @@
       }
     },
     {
+      "steps": [
+        "s1",
+        "s2"
+      ],
       "instruction": "[[Build]] 6². Tap the 6 tile.",
       "big": [
         [
@@ -149,6 +153,9 @@
       }
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "6 × 6 = ?",
       "big": [
         [

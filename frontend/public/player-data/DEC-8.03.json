@@ -90,6 +90,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "How many digits repeat in 0.(7)?",
       "check": {
         "choices": [
@@ -378,6 +381,9 @@
       }
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "Spot the mistake.",
       "check": {
         "question": "Ben wrote 0.(45) = 45/99. What is still to do?",
@@ -403,6 +409,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Careful. Which block needs multiplying by 100?",
       "check": {
         "choices": [

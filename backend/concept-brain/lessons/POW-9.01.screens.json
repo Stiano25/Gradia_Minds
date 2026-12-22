@@ -79,6 +79,7 @@
    }
   },
   {
+   "steps": ["s1"],
    "instruction": "See what 2^3 means. Press the button.",
    "big": [
     [
@@ -107,6 +108,7 @@
    ]
   },
   {
+   "steps": ["s1"],
    "instruction": "Quick check.",
    "check": {
     "question": "What does 4^3 mean?",
@@ -185,6 +187,7 @@
    ]
   },
   {
+   "steps": ["s3"],
    "instruction": "Quick check.",
    "check": {
     "question": "3 × 3 = 9 is only one layer. What finishes 3^3?",
@@ -239,7 +242,7 @@
     ]
    }
   },
-  {"instruction":"[[Build]] 3^3 to check the cube.","big":[[{"t":"3","role":"base","id":"hb"},{"t":"^3","role":"index","id":"hi"}]],"build":{"base":"3","count":3,"slots":true,"counter":true,"done":"Three 3s: 3^3 = 27."}},
+  {"steps": ["s1"], "instruction":"[[Build]] 3^3 to check the cube.","big":[[{"t":"3","role":"base","id":"hb"},{"t":"^3","role":"index","id":"hi"}]],"build":{"base":"3","count":3,"slots":true,"counter":true,"done":"Three 3s: 3^3 = 27."}},
   {
    "instruction": "You found the rule. Press the buttons.",
    "rule": {"text":"A power counts repeated multiplication.\nn^3 means n × n × n.\nThe index says how many copies.","say":"The index tells you how many copies to multiply."},

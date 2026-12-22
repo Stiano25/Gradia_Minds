@@ -375,6 +375,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "@point When is the answer plus? [[Pick]].",
       "size": "sm",
       "big": [
@@ -661,6 +664,9 @@
       }
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "@point [[Pick]] how to catch it.",
       "size": "sm",
       "big": [

@@ -85,6 +85,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "3124: which digits do you test for 8?",
       "check": {
         "choices": [
@@ -225,6 +228,10 @@
       }
     },
     {
+      "steps": [
+        "s1",
+        "s3"
+      ],
       "instruction": "2016 books in boxes of 8. [[Press]] the buttons.",
       "big": [
         [
@@ -277,6 +284,9 @@
       ]
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "2016 books: do boxes of 8 work? How many?",
       "check": {
         "choices": [

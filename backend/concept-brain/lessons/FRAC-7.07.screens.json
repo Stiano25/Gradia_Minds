@@ -32,6 +32,7 @@
       "rule": {"text":"Swap top and bottom.\nWhole numbers: write over 1 first.\nCheck: it times the number gives 1.","say":"Swap the top and the bottom, then check it gives 1."}
     },
     {
+      "steps": ["s1"],
       "instruction": "What is the reciprocal of 4/9?",
       "check": {"choices": [
         {"t":"9/4","ok":true,"why":"Yes. 4/9 × 9/4 = 1."},
@@ -40,6 +41,7 @@
       ]}
     },
     {
+      "steps": ["s2"],
       "instruction": "What is the reciprocal of 6?",
       "check": {"choices": [
         {"t":"1/6","ok":true,"why":"Yes. 6 = 6/1, swap to 1/6."},
@@ -58,6 +60,7 @@
       ]
     },
     {
+      "steps": ["s3"],
       "instruction": "7/10 times 10/7 gives what?",
       "check": {"choices": [
         {"t":"1","ok":true,"why":"Yes. 70/70 = 1, so they are reciprocals."},
@@ -66,6 +69,7 @@
       ]}
     },
     {
+      "steps": ["s4"],
       "instruction": "What is the reciprocal of 1/7?",
       "check": {"choices": [
         {"t":"7","ok":true,"why":"Yes. 1/7 swaps to 7/1 = 7."},

@@ -87,6 +87,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "What is the LCM of 6 and 4?",
       "check": {
         "choices": [
@@ -383,6 +386,9 @@
       }
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "Careful. What if the fraction part is too small?",
       "check": {
         "choices": [

@@ -6,6 +6,7 @@
       "tap": {"role":"end","done":"Last two 24: test for 4. Last three 124: test for 8.","notes":["last two for 4", "last three for 8"],"say":"For 4 use two digits, for 8 use three.","wrong":"Tap the 2 and the 4 at the end."}
     },
     {
+      "steps": ["s1"],
       "instruction": "3124: which digits do you test for 8?",
       "check": {"choices": [
         {"t":"the last three: 124","ok":true,"why":"Yes. For 8 you need the last three digits."},
@@ -50,6 +51,7 @@
       ]}
     },
     {
+      "steps": ["s1", "s3"],
       "instruction": "2016 books in boxes of 8. [[Press]] the buttons.",
       "big": [[{"t":"2016"}]],
       "reveal": [
@@ -60,6 +62,7 @@
       ]
     },
     {
+      "steps": ["s3"],
       "instruction": "2016 books: do boxes of 8 work? How many?",
       "check": {"choices": [
         {"t":"yes: 252 boxes","ok":true,"why":"Yes. 2016 ÷ 8 = 252."},

@@ -257,6 +257,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "What did we do to the indices?",
       "big": [
         [
@@ -379,6 +382,10 @@
       ]
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "What is a^8 ÷ a?",
       "big": [
         [
@@ -421,6 +428,10 @@
       }
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "Simplify 18x^6 ÷ 6x^2.",
       "big": [
         [
@@ -480,6 +491,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Bases differ. Work out 2^5 ÷ 3^2.",
       "big": [
         [
@@ -552,6 +566,10 @@
       }
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "Simplify p^7 ÷ p^3.",
       "big": [
         [
@@ -603,6 +621,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Evaluate 2^7 ÷ 2^3.",
       "big": [
         [
@@ -654,6 +675,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Which subtraction is right for p^7 ÷ p^3?",
       "big": [
         [

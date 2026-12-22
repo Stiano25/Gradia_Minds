@@ -6,6 +6,7 @@
       "tap": {"role":"bottom","done":"8 names the size of the pieces. It stays.","notes":["pieces: eighths"],"say":"The bottom names the piece size, so it stays.","wrong":"That is the top. Tap the 8."}
     },
     {
+      "steps": ["s1"],
       "instruction": "4 × 3/8 means how many lots?",
       "check": {"choices": [
         {"t":"4 lots of 3/8","ok":true,"why":"Yes. The whole number counts the lots."},
@@ -33,6 +34,7 @@
       "rule": {"text":"Whole × top.\nThe bottom stays the same.\nSimplify or write a mixed number.","say":"Multiply the top and keep the bottom."}
     },
     {
+      "steps": ["s2", "s4"],
       "instruction": "Work out 5 × 2/9.",
       "big": [[{"t":"5 × 2/9"}]],
       "check": {"choices": [

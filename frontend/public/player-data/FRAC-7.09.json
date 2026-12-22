@@ -79,6 +79,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "6 ÷ 2/3 asks what?",
       "check": {
         "choices": [
@@ -151,6 +154,9 @@
       ]
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "3 ÷ 1/2 = 6. Why is it bigger than 3?",
       "check": {
         "choices": [
@@ -378,6 +384,9 @@
       }
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "Careful. Should the answer be bigger than 6?",
       "check": {
         "choices": [

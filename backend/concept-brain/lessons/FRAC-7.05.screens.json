@@ -6,6 +6,7 @@
       "tap": {"role":"top","done":"Tops 3 and 2 multiply. Bottoms 4 and 5 too.","notes":["tops: 3 and 2"],"say":"Multiply the tops and multiply the bottoms.","wrong":"Tap the 3 and the 2 above the lines."}
     },
     {
+      "steps": ["s2"],
       "instruction": "3/4 × 2/5: what do you do with the bottoms?",
       "check": {"choices": [
         {"t":"multiply 4 × 5","ok":true,"why":"Yes. Both bottoms multiply to make 20."},
@@ -95,6 +96,7 @@
       "mistake": {"wrong":"3/4 × 2/5 = 3/2","note":"6/4 is more than 1. Multiply both bottoms: 6/20 = 3/10."}
     },
     {
+      "steps": ["s4"],
       "instruction": "Careful. Is 3/4 × 2/5 smaller than 3/4?",
       "check": {"choices": [
         {"t":"Yes: 3/10 is smaller","ok":true,"why":"Yes. A part of 3/4 is less than 3/4."},

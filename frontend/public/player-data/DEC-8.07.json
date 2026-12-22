@@ -87,6 +87,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "3.6 + 2.4 ÷ 0.4: what comes first?",
       "big": [
         [
@@ -190,6 +193,10 @@
       }
     },
     {
+      "steps": [
+        "s1",
+        "s2"
+      ],
       "instruction": "Work out 2.5 × (4.2 − 1.7).",
       "big": [
         [
@@ -217,6 +224,10 @@
       }
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "Work out 9.6 ÷ 0.3 − 0.8 × 5.",
       "big": [
         [
@@ -316,6 +327,10 @@
       }
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "Work out 8.4 − 0.6 × 2.5.",
       "big": [
         [

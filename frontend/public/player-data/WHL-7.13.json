@@ -96,6 +96,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Which prime do you try first on 132?",
       "check": {
         "choices": [
@@ -168,6 +171,9 @@
       ]
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "Why is 132 = 2 × 66 not the answer?",
       "check": {
         "choices": [

@@ -209,6 +209,9 @@
       }
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "Count 4 marks down from 0.",
       "check": {
         "question": "Where do you land?",
@@ -313,6 +316,9 @@
       ]
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "Think before counting.",
       "check": {
         "question": "Will the lift end above or below the ground floor?",
@@ -334,6 +340,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Press the buttons to follow the lift.",
       "reveal": [
         {
@@ -385,6 +394,9 @@
       ]
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "A lift starts on floor 3 and goes down 7. How many floors below ground?",
@@ -406,6 +418,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Find the rule yourself.",
       "check": {
         "question": "What did we do with 3 and 7 to get the size 4?",
@@ -477,6 +492,9 @@
       ]
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "When is the answer not below zero?",
       "check": {
         "question": "Imagine Peter has KSh 8 and owes KSh 3. Is his position below zero?",

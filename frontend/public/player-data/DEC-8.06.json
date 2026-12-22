@@ -91,6 +91,10 @@
       }
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "0.00052 = 5.2 × what power of 10?",
       "big": [
         [
@@ -170,6 +174,9 @@
       ]
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "0.00052 is below 1. What sign is the power?",
       "check": {
         "choices": [

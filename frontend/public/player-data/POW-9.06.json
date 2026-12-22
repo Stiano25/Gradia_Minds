@@ -245,6 +245,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "For (a^3)^2, what happened to 3 and 2?",
       "big": [
         [
@@ -294,6 +297,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Simplify (p^2)^5.",
       "big": [
         [
@@ -625,6 +631,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Simplify (a^2)^3 × a^2.",
       "big": [
         [

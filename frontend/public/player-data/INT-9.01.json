@@ -190,6 +190,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "@tap Your turn. [[Build]] −2 − 3.",
       "big": [
         [
@@ -224,6 +227,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "@point Look at the sizes. [[Pick]] the rule.",
       "size": "sm",
       "big": [
@@ -295,6 +301,10 @@
       }
     },
     {
+      "steps": [
+        "s3",
+        "s4"
+      ],
       "instruction": "@point You owe 9, pay back 4. [[Pick]].",
       "size": "sm",
       "big": [
@@ -336,6 +346,10 @@
       }
     },
     {
+      "steps": [
+        "s3",
+        "s4"
+      ],
       "instruction": "@point Now try. [[Pick]] the answer.",
       "size": "sm",
       "big": [
@@ -418,6 +432,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "@point So what is it? [[Pick]] the answer.",
       "size": "sm",
       "big": [
@@ -500,6 +517,10 @@
       }
     },
     {
+      "steps": [
+        "s3",
+        "s4"
+      ],
       "instruction": "@point Three numbers. [[Start]] with two.",
       "size": "sm",
       "big": [

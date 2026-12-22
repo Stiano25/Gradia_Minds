@@ -1,11 +1,13 @@
 {
   "iDoScreens": [
     {
+      "steps": ["s1"],
       "instruction": "Don't solve it yet. [[Tap]] the first significant figure.",
       "big": [[{"t":"0.0","role":"lead","id":"a-lead"},{"t":"4","role":"first","id":"a-first"},{"t":"56","id":"a-rest"}]],
       "tap": {"role":"first","done":"4 is the first digit that is not zero.","notes":["start here"],"say":"Leading zeros do not count as significant.","wrong":"Tap the 4, the first digit not zero."}
     },
     {
+      "steps": ["s1", "s2"],
       "instruction": "Round 0.0456 to 2 s.f. Which digits do you keep?",
       "big": [[{"t":"0.0"},{"t":"4","id":"a-first"},{"t":"5","id":"a-second"},{"t":"6","id":"a-rest"}]],
       "check": {"choices": [
@@ -89,6 +91,7 @@
       "mistake": {"wrong":"0.004068 to 2 s.f. = 0.041","note":"Count the zeros after the point: 0.0041."}
     },
     {
+      "steps": ["s1"],
       "instruction": "Careful. Do leading zeros count as significant figures?",
       "check": {"choices": [
         {"t":"No: start at the first non-zero digit","ok":true,"why":"Yes. 0.0456 has 2 s.f., not 5."},

@@ -7,6 +7,7 @@
    ]
   },
   {
+   "steps": ["s1", "s2"],
    "instruction": "Find the gaps. Press the buttons.",
    "reveal": [
     { "button": "First gap", "rows": [ [ { "t": "9 − 5 = 4" } ] ] },
@@ -15,6 +16,7 @@
    ]
   },
   {
+   "steps": ["s1"],
    "instruction": "Check. The gap stays the same.",
    "check": {
     "question": "What is the gap between neighbours?",
@@ -26,6 +28,7 @@
    }
   },
   {
+   "steps": ["s3"],
    "instruction": "Find the rule.",
    "check": {
     "question": "What is the rule of this sequence?",
@@ -37,6 +40,7 @@
    }
   },
   {
+   "steps": ["s4"],
    "instruction": "Use the rule. Press the buttons.",
    "reveal": [
     { "button": "Next term", "rows": [ [ { "t": "17 + 4 = 21" } ] ] },
@@ -72,6 +76,7 @@
    ]
   },
   {
+   "steps": ["s4"],
    "instruction": "Count the steps to a far term.",
    "check": {
     "question": "From term 1 to term 10, how many steps are there?",
@@ -83,6 +88,7 @@
    }
   },
   {
+   "steps": ["s4"],
    "instruction": "Jump to the 10th term. Press the buttons.",
    "reveal": [
     { "button": "9 steps of 6", "rows": [ [ { "t": "9 × 6 = 54" } ] ] },
@@ -102,6 +108,7 @@
    }
   },
   {
+   "steps": ["s4"],
    "instruction": "Ready to try alone?",
    "check": {
     "question": "In 4, 11, 18, 25, the rule is add 7. What comes next?",

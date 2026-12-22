@@ -7,6 +7,7 @@
    ]
   },
   {
+   "steps": ["s1"],
    "instruction": "Split at the words. Press the buttons.",
    "reveal": [
     { "button": "Millions part", "rows": [ [ { "t": "3 million" } ] ] },
@@ -15,6 +16,7 @@
    ]
   },
   {
+   "steps": ["s1"],
    "instruction": "Check. Which word marks the thousands part?",
    "check": {
     "question": "Which word marks the thousands part?",
@@ -26,6 +28,7 @@
    }
   },
   {
+   "steps": ["s2"],
    "instruction": "Each part becomes three digits. Press the buttons.",
    "reveal": [
     { "button": "Millions", "rows": [ [ { "t": "3" } ] ] },
@@ -34,6 +37,7 @@
    ]
   },
   {
+   "steps": ["s2"],
    "instruction": "Check. Why 205?",
    "check": {
     "question": "Two hundred and five thousand. What goes in the thousands group?",
@@ -45,6 +49,7 @@
    }
   },
   {
+   "steps": ["s3"],
    "instruction": "Join the groups. Press the buttons.",
    "reveal": [
     {
@@ -73,6 +78,7 @@
    }
   },
   {
+   "steps": ["s4"],
    "instruction": "Other way: digits to words. Press the buttons.",
    "big": [
     [ { "t": "Write 40,507,060 in words." } ]
@@ -83,6 +89,7 @@
    ]
   },
   {
+   "steps": ["s4"],
    "instruction": "Check. Read a group.",
    "check": {
     "question": "In 40,507,060, what does the 507 say?",
@@ -106,6 +113,7 @@
    }
   },
   {
+   "steps": ["s2"],
    "instruction": "Ready to try alone?",
    "check": {
     "question": "Four million, twenty-six thousand and eight. The thousands group is?",

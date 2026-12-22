@@ -100,6 +100,9 @@
       ]
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Decide the operation.",
       "check": {
         "question": "2,350 a day for 30 days. Which operation finds the total?",
@@ -121,6 +124,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Multiply. Press the buttons.",
       "reveal": [
         {
@@ -146,6 +152,9 @@
       ]
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "Check by rounding.",
       "check": {
         "question": "About how big should the answer be?",
@@ -202,6 +211,10 @@
       }
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "Two steps. Press the buttons.",
       "big": [
         [
@@ -290,6 +303,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Sometimes you subtract. Press the buttons.",
       "big": [
         [
@@ -322,6 +338,9 @@
       ]
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Ready to try alone?",
       "check": {
         "question": "The next question collects 4,500 kg a day for 18 days, then packs into 90 kg bags. What is the first step?",

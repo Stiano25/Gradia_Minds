@@ -6,6 +6,7 @@
       "tap": {"role":"divisor","done":"2/3 is the fraction. Flip it to 3/2.","notes":["flip 2/3"],"say":"Ask: how many 2/3 fit into 6?","wrong":"Tap the 2/3 after the ÷ sign."}
     },
     {
+      "steps": ["s1"],
       "instruction": "6 ÷ 2/3 asks what?",
       "check": {"choices": [
         {"t":"how many 2/3 fit in 6","ok":true,"why":"Yes. Small pieces fit many times."},
@@ -24,6 +25,7 @@
       ]
     },
     {
+      "steps": ["s4"],
       "instruction": "3 ÷ 1/2 = 6. Why is it bigger than 3?",
       "check": {"choices": [
         {"t":"halves are small, many fit","ok":true,"why":"Yes. Six halves fit into 3 wholes."},
@@ -96,6 +98,7 @@
       "mistake": {"wrong":"6 ÷ 2/3 = 3","note":"6 ÷ 2 ignores the 3. Each whole holds 3 thirds."}
     },
     {
+      "steps": ["s4"],
       "instruction": "Careful. Should the answer be bigger than 6?",
       "check": {"choices": [
         {"t":"yes: 2/3 is less than 1","ok":true,"why":"Yes. Small pieces fit more than 6 times."},

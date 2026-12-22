@@ -83,6 +83,10 @@
       }
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "4725: which tests does ending in 5 pass?",
       "check": {
         "choices": [
@@ -285,6 +289,10 @@
       ]
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "2580 pencils: which box sizes work?",
       "check": {
         "choices": [
@@ -305,6 +313,9 @@
       }
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "Smallest number bigger than 3862 divisible by 5?",
       "check": {
         "choices": [

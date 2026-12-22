@@ -37,6 +37,7 @@
       ]
     },
     {
+      "steps": ["s2"],
       "instruction": "So what is 7^0?",
       "big": [[{"t":"7","role":"base","id":"a-base"},{"t":"^0","role":"index","id":"a-idx"}]],
       "check": {"choices": [
@@ -47,6 +48,7 @@
       "rule": {"text":"Any non-zero base\nto the 0 is 1.\na^0 = 1","say":"Not 0. One."}
     },
     {
+      "steps": ["s1"],
       "instruction": "Which part does the 0 touch in 4x^0?",
       "big": [[{"t":"4","id":"n1"},{"t":"x","role":"base","id":"a-base"},{"t":"^0","role":"index","id":"a-idx"}]],
       "check": {"choices": [
@@ -56,6 +58,7 @@
       ]}
     },
     {
+      "steps": ["s1", "s2"],
       "instruction": "What is (4x)^0?",
       "big": [[{"t":"("},{"t":"4","id":"n1"},{"t":"x","role":"base","id":"a-base"},{"t":")"},{"t":"^0","role":"index","id":"b-idx"}]],
       "check": {"choices": [
@@ -83,6 +86,7 @@
       ]}
     },
     {
+      "steps": ["s2", "s3"],
       "instruction": "Work out 2^0 + 3^0.",
       "big": [[{"t":"2^0 + 3^0"}]],
       "check": {"choices": [
@@ -101,6 +105,7 @@
       ]}
     },
     {
+      "steps": ["s1", "s2"],
       "instruction": "Work out (5a)^0.",
       "big": [[{"t":"("},{"t":"5","id":"n1"},{"t":"a","role":"base","id":"a-base"},{"t":")"},{"t":"^0","role":"index","id":"b-idx"}]],
       "check": {"choices": [

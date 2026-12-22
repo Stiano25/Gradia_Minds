@@ -114,6 +114,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "[[Build]] 81 as two 9s. Tap the 9 tile.",
       "big": [
         [
@@ -147,6 +150,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "9 × 9 = 81. So what is √81?",
       "big": [
         [
@@ -178,6 +184,10 @@
       }
     },
     {
+      "steps": [
+        "s1",
+        "s4"
+      ],
       "instruction": "Ask, root, then check. [[Press]] the buttons.",
       "big": [
         [
@@ -279,6 +289,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Find √144.",
       "big": [
         [
@@ -310,6 +323,10 @@
       }
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "What is √144 from these prime factors?",
       "big": [
         [
@@ -337,6 +354,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Find √64.",
       "big": [
         [
@@ -368,6 +388,10 @@
       }
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "Find √225. Use factor pairs.",
       "big": [
         [
@@ -399,6 +423,10 @@
       }
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "Find √900. Use factor pairs.",
       "big": [
         [

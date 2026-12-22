@@ -99,6 +99,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "2717: which digits are minus in the 11 test?",
       "check": {
         "choices": [
@@ -297,6 +300,9 @@
       ]
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "52614: 15 − 3 = 12. Is it divisible by 11?",
       "check": {
         "choices": [

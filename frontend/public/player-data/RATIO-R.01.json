@@ -316,6 +316,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "@point [[Think]]: which fraction is 30%?",
       "check": {
         "question": "30% of 350. Which fraction should you use?",

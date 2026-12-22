@@ -128,6 +128,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "What part of the wall does Grace paint in 1 hour?",
@@ -433,6 +436,9 @@
       }
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "Both pipes are open. Should the time be more or fewer than 10 hours?",

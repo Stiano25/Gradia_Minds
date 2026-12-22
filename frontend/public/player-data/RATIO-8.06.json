@@ -126,6 +126,9 @@
       }
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "The ratio is 3 : 2 and it says increase. What must be true of the answer?",
@@ -147,6 +150,10 @@
       }
     },
     {
+      "steps": [
+        "s1",
+        "s2"
+      ],
       "instruction": "@tap [[Press]] the buttons to read the ratio.",
       "reveal": [
         {
@@ -322,6 +329,10 @@
       ]
     },
     {
+      "steps": [
+        "s1",
+        "s2"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "A school roll of 450 grows in 8 : 5. What is the multiplier?",
@@ -407,6 +418,10 @@
       }
     },
     {
+      "steps": [
+        "s1",
+        "s2"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "Increase 60 in the ratio 5 : 3. What is the multiplier?",

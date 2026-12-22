@@ -63,6 +63,9 @@
   },
   "iDoScreens": [
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Don't solve it yet. [[Tap]] the first significant figure.",
       "big": [
         [
@@ -93,6 +96,10 @@
       }
     },
     {
+      "steps": [
+        "s1",
+        "s2"
+      ],
       "instruction": "Round 0.0456 to 2 s.f. Which digits do you keep?",
       "big": [
         [
@@ -391,6 +398,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Careful. Do leading zeros count as significant figures?",
       "check": {
         "choices": [

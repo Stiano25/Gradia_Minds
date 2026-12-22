@@ -6,6 +6,7 @@
       "tap": {"role":"whole","done":"Change both mixed numbers to improper fractions first.","notes":["change both"],"say":"Turn every mixed number into an improper fraction.","wrong":"Tap the 2 and the 1 that stand alone."}
     },
     {
+      "steps": ["s1"],
       "instruction": "1 3/4 as an improper fraction is?",
       "check": {"choices": [
         {"t":"7/4","ok":true,"why":"Yes. 1 whole holds 4 quarters, plus 3."},

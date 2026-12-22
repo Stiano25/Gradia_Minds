@@ -83,6 +83,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "How many places to make 0.3 whole?",
       "check": {
         "choices": [
@@ -145,6 +148,9 @@
       ]
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "Is 6 ÷ 0.3 bigger or smaller than 6?",
       "big": [
         [
@@ -379,6 +385,9 @@
       }
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "Careful. Does dividing always make a number smaller?",
       "check": {
         "choices": [

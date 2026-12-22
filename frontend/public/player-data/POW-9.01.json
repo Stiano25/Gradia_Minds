@@ -131,6 +131,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "See what 2^3 means. Press the button.",
       "big": [
         [
@@ -159,6 +162,9 @@
       ]
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "What does 4^3 mean?",
@@ -237,6 +243,9 @@
       ]
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "3 × 3 = 9 is only one layer. What finishes 3^3?",
@@ -292,6 +301,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "[[Build]] 3^3 to check the cube.",
       "big": [
         [

@@ -79,6 +79,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "4 × 3/8 means how many lots?",
       "check": {
         "choices": [
@@ -175,6 +178,10 @@
       }
     },
     {
+      "steps": [
+        "s2",
+        "s4"
+      ],
       "instruction": "Work out 5 × 2/9.",
       "big": [
         [

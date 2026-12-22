@@ -123,6 +123,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "3 books cost KSh 180. What is the cost of 1 book?",
@@ -144,6 +147,10 @@
       }
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "@tap [[Press]] the button to find one book.",
       "reveal": [
         {
@@ -214,6 +221,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "@tap [[Press]] the buttons for the books.",
       "reveal": [
         {
@@ -325,6 +335,10 @@
       ]
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "A bus goes 180 km in 3 hours at a steady speed. How far in 5 hours?",
@@ -420,6 +434,9 @@
       }
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "8 kg is more than 5 kg. Should the cost be more or less than KSh 600?",
@@ -441,6 +458,10 @@
       }
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "5 kg of sugar costs KSh 600. How much do 8 kg cost?",

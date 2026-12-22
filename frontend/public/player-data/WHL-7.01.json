@@ -67,6 +67,10 @@
       ]
     },
     {
+      "steps": [
+        "s1",
+        "s2"
+      ],
       "instruction": "Split the number into groups of three. Press the buttons.",
       "reveal": [
         {
@@ -98,6 +102,9 @@
       ]
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Check. Which place is the 7 in?",
       "check": {
         "question": "Which place is the digit 7 in?",
@@ -119,6 +126,9 @@
       }
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "Work out what the 7 is worth.",
       "big": [
         [
@@ -165,6 +175,10 @@
       }
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "Same digit, different place. Press the buttons.",
       "big": [
         [
@@ -224,6 +238,9 @@
       }
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "Compare two digits. Press the buttons.",
       "big": [
         [

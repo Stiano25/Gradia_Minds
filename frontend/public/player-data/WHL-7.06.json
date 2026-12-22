@@ -65,6 +65,9 @@
       ]
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Look at one digit only. Press the buttons.",
       "reveal": [
         {
@@ -93,6 +96,9 @@
       ]
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Check. Which digit decides?",
       "check": {
         "question": "Which digit decides if 6,513 is even or odd?",
@@ -114,6 +120,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Check. Use the rule.",
       "check": {
         "question": "The ones digit is 3. So 6,513 is?",
@@ -215,6 +224,9 @@
       ]
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "Check. Use the sum rule.",
       "rule": {
         "text": "Only the ones digit decides even or odd.\nEven + odd = odd.\nOdd + odd = even.",
@@ -240,6 +252,10 @@
       }
     },
     {
+      "steps": [
+        "s1",
+        "s2"
+      ],
       "instruction": "Check by adding. Press the buttons.",
       "big": [
         [
@@ -275,6 +291,9 @@
       ]
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "Check. Find the next even number.",
       "check": {
         "question": "After an odd number, how do you reach the next even?",
@@ -317,6 +336,9 @@
       }
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "Ready to try alone?",
       "check": {
         "question": "The next even number after 4,837 is?",

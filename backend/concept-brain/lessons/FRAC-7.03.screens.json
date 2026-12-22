@@ -6,6 +6,7 @@
       "tap": {"role":"bottom","done":"6 and 4 are the bottoms. Make them match first.","notes":["6 and 4"],"say":"Subtract the tops only after the bottoms match.","wrong":"Tap the 6 and the 4 below the lines."}
     },
     {
+      "steps": ["s1"],
       "instruction": "What is the LCM of 6 and 4?",
       "check": {"choices": [
         {"t":"12","ok":true,"why":"Yes. Sixes and fours both go into 12."},
@@ -96,6 +97,7 @@
       "mistake": {"wrong":"5/6 − 1/4 = 4/12","note":"5/6 is 10/12 and 1/4 is 3/12, so the answer is 7/12."}
     },
     {
+      "steps": ["s4"],
       "instruction": "Careful. What if the fraction part is too small?",
       "check": {"choices": [
         {"t":"borrow one whole, then subtract","ok":true,"why":"Yes. 3 3/12 becomes 2 15/12."},

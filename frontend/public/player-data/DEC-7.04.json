@@ -83,6 +83,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Where does the point in the answer go?",
       "big": [
         [
@@ -166,6 +169,9 @@
       ]
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "756 ÷ 4 = 189. So what is 7.56 ÷ 4?",
       "big": [
         [
@@ -197,6 +203,10 @@
       }
     },
     {
+      "steps": [
+        "s1",
+        "s2"
+      ],
       "instruction": "Work out 6.4 ÷ 2.",
       "big": [
         [
@@ -224,6 +234,10 @@
       }
     },
     {
+      "steps": [
+        "s1",
+        "s2"
+      ],
       "instruction": "Work out 0.72 ÷ 8.",
       "big": [
         [
@@ -400,6 +414,9 @@
       }
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "Careful. Does a remainder mean you stop?",
       "check": {
         "choices": [

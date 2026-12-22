@@ -166,6 +166,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "What is the reciprocal of 4/9?",
       "check": {
         "choices": [
@@ -186,6 +189,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "What is the reciprocal of 6?",
       "check": {
         "choices": [
@@ -264,6 +270,9 @@
       ]
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "7/10 times 10/7 gives what?",
       "check": {
         "choices": [
@@ -284,6 +293,9 @@
       }
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "What is the reciprocal of 1/7?",
       "check": {
         "choices": [

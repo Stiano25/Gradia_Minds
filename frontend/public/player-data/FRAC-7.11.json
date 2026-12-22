@@ -87,6 +87,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "1 3/4 as an improper fraction is?",
       "check": {
         "choices": [

@@ -36,6 +36,7 @@
       }
     },
     {
+      "steps": ["s2"],
       "instruction": "Quick check.",
       "check": {
         "question": "6 workers become 9 workers. Do the days go up or down?",
@@ -47,6 +48,7 @@
       }
     },
     {
+      "steps": ["s2", "s3"],
       "instruction": "@tap [[Press]] the button. More workers, fewer days.",
       "reveal": [
         {
@@ -60,6 +62,7 @@
       ]
     },
     {
+      "steps": ["s2", "s3"],
       "instruction": "@tap [[Press]] the button. More boxes, more days.",
       "reveal": [
         {
@@ -91,6 +94,7 @@
       }
     },
     {
+      "steps": ["s3", "s4"],
       "instruction": "@tap [[Press]] the buttons. Cancel before you multiply.",
       "reveal": [
         {
@@ -165,6 +169,7 @@
       }
     },
     {
+      "steps": ["s2", "s3"],
       "instruction": "Quick check.",
       "check": {
         "question": "More tractors than 5 plough the same field. Which way do the days go?",
@@ -176,6 +181,7 @@
       }
     },
     {
+      "steps": ["s2", "s3"],
       "instruction": "@point [[Pick]] the factor for the hours.",
       "check": {
         "question": "Hours go from 8 to 10 every day. What does that do to the days?",
@@ -187,6 +193,7 @@
       }
     },
     {
+      "steps": ["s4"],
       "instruction": "Quick check.",
       "check": {
         "question": "Days = 12 × 5/6 × 8/10. What is the answer?",

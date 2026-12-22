@@ -79,6 +79,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "5/6 ÷ 4: which one do you flip?",
       "check": {
         "choices": [

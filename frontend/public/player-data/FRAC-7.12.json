@@ -87,6 +87,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Common difference of 1/2, 5/6, 7/6?",
       "check": {
         "choices": [
@@ -289,6 +292,9 @@
       ]
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "First term 1/2, jump 1/6. What is the 5th term?",
       "check": {
         "choices": [

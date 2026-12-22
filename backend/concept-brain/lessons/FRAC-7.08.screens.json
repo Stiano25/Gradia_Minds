@@ -6,6 +6,7 @@
       "tap": {"role":"divisor","done":"4 is the number you divide by. Write it as 4/1.","notes":["flip the 4"],"say":"Flip the number you divide by, not the first fraction.","wrong":"Tap the 4 after the ÷ sign."}
     },
     {
+      "steps": ["s2"],
       "instruction": "5/6 ÷ 4: which one do you flip?",
       "check": {"choices": [
         {"t":"the 4","ok":true,"why":"Yes. Write it as 4/1 and flip to 1/4."},

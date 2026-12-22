@@ -15,11 +15,13 @@
       ]}
     },
     {
+      "steps": ["s1", "s2"],
       "instruction": "[[Build]] 6². Tap the 6 tile.",
       "big": [[{"t":"6","role":"base","id":"a-base"},{"t":"^2","role":"index","id":"a-idx"}]],
       "build": {"base":"6","count":2,"slots":true,"counter":true,"color":"green","done":"Two 6s: 6 × 6 = 36.","note":{"text":"two 6s","targets":["a-idx"],"side":"right","tone":"green","tilt":4,"dist":34},"full":"Full! 6² means two 6s multiplied."}
     },
     {
+      "steps": ["s3"],
       "instruction": "6 × 6 = ?",
       "big": [[{"t":"6 × 6"}]],
       "check": {"choices": [

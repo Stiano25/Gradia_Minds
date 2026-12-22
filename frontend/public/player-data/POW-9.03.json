@@ -87,6 +87,9 @@
       ]
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Tap every number that repeats.",
       "big": [
         [
@@ -130,6 +133,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Quick check.",
       "big": [
         [
@@ -220,6 +226,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Quick check.",
       "big": [
         [
@@ -333,6 +342,10 @@
       ]
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "Which one is 3 × 3 × 3 × 3 × 3?",
@@ -514,6 +527,10 @@
       ]
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "Which one is 2 × 2 × 2 × 5 × 5?",
@@ -638,6 +655,10 @@
       ]
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "Write a × a × a × a as a power.",

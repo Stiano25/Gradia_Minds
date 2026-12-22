@@ -121,6 +121,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Zero is in the middle. Tap the numbers right of zero.",
       "big": [
         [
@@ -160,6 +163,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Now tap the numbers left of zero.",
       "big": [
         [
@@ -199,6 +205,9 @@
       }
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "Look at the line.",
       "check": {
         "question": "Which is further left, −3 or −1?",
@@ -263,6 +272,9 @@
       }
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "Find the rule yourself.",
       "check": {
         "question": "Going left on the line, do numbers get bigger or smaller?",
@@ -320,6 +332,9 @@
       }
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "Here is the rule. Press the buttons.",
       "rule": {
         "text": "Further left is smaller.\nFurther right is bigger.\nCompare sizes: −3 is further left than −1.",
@@ -388,6 +403,9 @@
       ]
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "A digit can fool you.",
       "check": {
         "question": "Which is greater, −8 or −2?",

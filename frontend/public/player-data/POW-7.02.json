@@ -165,6 +165,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "[[Build]] the top: 3². Tap the 3 tile.",
       "big": [
         [
@@ -200,6 +203,10 @@
       }
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "Square top and bottom. [[Press]] the buttons.",
       "big": [
         [
@@ -337,6 +344,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Work out (1½)².",
       "big": [
         [
@@ -368,6 +378,9 @@
       }
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "Work out (4/6)². Simplify if you can.",
       "big": [
         [

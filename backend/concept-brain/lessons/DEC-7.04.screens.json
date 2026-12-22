@@ -6,6 +6,7 @@
       "tap": {"role":"decimal","done":"8.4 is being divided into 3 equal parts.","notes":["8.4 ÷ 3"],"say":"The point in 8.4 goes straight up.","wrong":"Tap the decimal number, 8.4."}
     },
     {
+      "steps": ["s1"],
       "instruction": "Where does the point in the answer go?",
       "big": [[{"t":"8.4","id":"a-d"},{"t":" ÷ 3"}]],
       "check": {"choices": [
@@ -25,6 +26,7 @@
       ]
     },
     {
+      "steps": ["s1"],
       "instruction": "756 ÷ 4 = 189. So what is 7.56 ÷ 4?",
       "big": [[{"t":"7.56 ÷ 4"}]],
       "check": {"choices": [
@@ -35,6 +37,7 @@
       "rule": {"text":"Point straight above the point.\nDivide digit by digit.\nBring down every digit.","say":"The point goes straight up into the answer."}
     },
     {
+      "steps": ["s1", "s2"],
       "instruction": "Work out 6.4 ÷ 2.",
       "big": [[{"t":"6.4 ÷ 2"}]],
       "check": {"choices": [
@@ -44,6 +47,7 @@
       ]}
     },
     {
+      "steps": ["s1", "s2"],
       "instruction": "Work out 0.72 ÷ 8.",
       "big": [[{"t":"0.72 ÷ 8"}]],
       "check": {"choices": [
@@ -98,6 +102,7 @@
       "mistake": {"wrong":"7.56 ÷ 4 = 1.14","note":"7 ÷ 4 leaves 3. Bring down 5: 35 ÷ 4 = 8 r 3, then 36 ÷ 4 = 9."}
     },
     {
+      "steps": ["s3"],
       "instruction": "Careful. Does a remainder mean you stop?",
       "check": {"choices": [
         {"t":"No: add a zero and carry on","ok":true,"why":"Yes. 7.50 ÷ 6 keeps going to 1.25."},

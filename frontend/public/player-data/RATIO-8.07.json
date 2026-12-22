@@ -127,6 +127,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "The price goes from KSh 200 to KSh 250. What is the change?",
@@ -148,6 +151,10 @@
       }
     },
     {
+      "steps": [
+        "s1",
+        "s2"
+      ],
       "instruction": "@tap [[Press]] the buttons to find the change.",
       "reveal": [
         {
@@ -332,6 +339,9 @@
       ]
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "A mass goes from 60 kg to 75 kg. What is the change?",
@@ -430,6 +440,9 @@
       }
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "The price goes up from 40 to 50. Is the change an increase or decrease?",

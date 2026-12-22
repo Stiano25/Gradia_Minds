@@ -24,6 +24,7 @@
       ]}
     },
     {
+      "steps": ["s2"],
       "instruction": "[[Build]] 49 as two 7s. Tap the 7 tile.",
       "big": [[{"t":"49","role":"base","id":"a-base"},{"t":"^(1/2)","role":"index","id":"a-idx"}]],
       "build": {"base":"7","count":2,"slots":true,"counter":false,"color":"green","done":"Two 7s make 49. So 49^(1/2) = 7.","note":{"text":"√49 = 7","targets":["a-idx"],"side":"right","tone":"green","tilt":4,"dist":30}}
@@ -38,6 +39,7 @@
       ]
     },
     {
+      "steps": ["s1", "s2"],
       "instruction": "What does 16^(1/2) equal?",
       "big": [[{"t":"16","role":"base","id":"a-base"},{"t":"^(1/2)","role":"index","id":"a-idx"}]],
       "check": {"choices": [

@@ -253,6 +253,10 @@
       }
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "Use a calculator for √(8² + 15²).",
       "big": [
         [
@@ -284,6 +288,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Which keys find √(6² + 8²)?",
       "check": {
         "choices": [
@@ -304,6 +311,10 @@
       }
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "√(6² + 8²) = ?",
       "big": [
         [
@@ -331,6 +342,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Use the x² key: 13.4².",
       "big": [
         [
@@ -365,6 +379,9 @@
       }
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "Round only at the end. [[Press]] the buttons.",
       "big": [
         [
@@ -407,6 +424,9 @@
       ]
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "√50 = 7.0710678. Round to 2 d.p.",
       "big": [
         [
@@ -434,6 +454,9 @@
       }
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "√200 = 14.142.... Round to 1 d.p.",
       "big": [
         [

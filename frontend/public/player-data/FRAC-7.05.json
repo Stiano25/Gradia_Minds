@@ -87,6 +87,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "3/4 × 2/5: what do you do with the bottoms?",
       "check": {
         "choices": [
@@ -379,6 +382,9 @@
       }
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "Careful. Is 3/4 × 2/5 smaller than 3/4?",
       "check": {
         "choices": [

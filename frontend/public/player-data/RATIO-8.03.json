@@ -126,6 +126,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "How do you write 2 : 3 as a fraction?",
@@ -147,6 +150,10 @@
       }
     },
     {
+      "steps": [
+        "s1",
+        "s2"
+      ],
       "instruction": "@tap [[Press]] the buttons to write fractions.",
       "reveal": [
         {
@@ -183,6 +190,9 @@
       ]
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "Quick check.",
       "big": [
         [
@@ -433,6 +443,9 @@
       }
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "Over 84, which of 3 : 4, 5 : 6 and 4 : 7 is smallest?",
@@ -454,6 +467,10 @@
       }
     },
     {
+      "steps": [
+        "s3",
+        "s4"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "What is the order of 3 : 4, 5 : 6 and 4 : 7, smallest first?",

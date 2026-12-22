@@ -87,6 +87,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "3/4 means which division?",
       "check": {
         "choices": [
@@ -159,6 +162,9 @@
       ]
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "0.34 is less than half. Is 3/4 less than half?",
       "check": {
         "choices": [

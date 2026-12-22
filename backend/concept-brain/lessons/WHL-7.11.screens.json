@@ -61,6 +61,7 @@
       ]
     },
     {
+      "steps": ["s4"],
       "instruction": "Which of 534, 2718 and 3915 divide by 6?",
       "check": {"choices": [
         {"t":"534 and 2718","ok":true,"why":"Yes. 3915 fails the 2 test."},

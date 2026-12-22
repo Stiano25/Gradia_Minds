@@ -159,6 +159,9 @@
       ]
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "The remainder 2 keeps coming back. What does that mean?",
       "check": {
         "choices": [

@@ -6,6 +6,7 @@
       "tap": {"role":"top","done":"3/4 means 3 ÷ 4.","notes":["3 ÷ 4"],"say":"A fraction is a division: top ÷ bottom.","wrong":"That is the bottom. Tap the 3 on top."}
     },
     {
+      "steps": ["s1"],
       "instruction": "3/4 means which division?",
       "check": {"choices": [
         {"t":"3 ÷ 4","ok":true,"why":"Yes. Top divided by bottom."},
@@ -24,6 +25,7 @@
       ]
     },
     {
+      "steps": ["s4"],
       "instruction": "0.34 is less than half. Is 3/4 less than half?",
       "check": {"choices": [
         {"t":"No: 3/4 = 0.75","ok":true,"why":"Yes. 0.75 is more than 0.5."},

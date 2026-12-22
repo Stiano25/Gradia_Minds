@@ -150,6 +150,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "@tap Guess first. [[Join]] them: how many 2s?",
       "big": [
         [
@@ -209,6 +212,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "3 twos and 2 twos made 5. What did we do?",
       "big": [
         [
@@ -445,6 +451,10 @@
       ]
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "@point [[Simplify]] 3^2 × 3^4.",
       "check": {
         "choices": [
@@ -511,6 +521,10 @@
       }
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "@point [[Evaluate]] 2^2 × 2^1.",
       "check": {
         "choices": [
@@ -572,6 +586,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "@drag Try this one. [[Drag]] the 3s onto the 2s.",
       "big": [
         [
@@ -638,6 +655,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "id": "same-base-twin",
       "twinOf": "different-bases-lure",
       "instruction": "@point [[Pick]] the pair with the same base.",
@@ -660,6 +680,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "id": "different-bases-lure",
       "lure": true,
       "instruction": "@point [[Pick]] the pair with different bases.",
@@ -726,6 +749,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "id": "each-twin",
       "twinOf": "each-lure",
       "instruction": "How many 3s do both groups make?",
@@ -771,6 +797,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "id": "each-lure",
       "lure": true,
       "instruction": "Each power is a group. How many 4s in all?",
@@ -926,6 +955,10 @@
       ]
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "id": "right-answer-twin",
       "twinOf": "not-right-lure",
       "instruction": "@point [[Pick]] the right answer.",
@@ -1018,6 +1051,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "id": "works-twin",
       "twinOf": "not-works-lure",
       "instruction": "@point [[Pick]] the pair the rule works for.",
@@ -1040,6 +1076,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "id": "not-works-lure",
       "lure": true,
       "instruction": "@point [[Pick]] the pair the rule does NOT work for.",

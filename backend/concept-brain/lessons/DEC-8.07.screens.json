@@ -6,6 +6,7 @@
       "tap": {"role":"sign","done":"Divide before you add.","notes":["÷ first"],"say":"Multiply and divide come before add and subtract.","wrong":"Tap the ÷ sign. It goes first."}
     },
     {
+      "steps": ["s2"],
       "instruction": "3.6 + 2.4 ÷ 0.4: what comes first?",
       "big": [[{"t":"3.6 + 2.4 ÷ 0.4"}]],
       "check": {"choices": [
@@ -34,6 +35,7 @@
       "rule": {"text":"Brackets first.\nThen × and ÷, left to right.\nThen + and −, left to right.","say":"Multiply and divide before you add and subtract."}
     },
     {
+      "steps": ["s1", "s2"],
       "instruction": "Work out 2.5 × (4.2 − 1.7).",
       "big": [[{"t":"2.5 × (4.2 − 1.7)"}]],
       "check": {"choices": [
@@ -43,6 +45,7 @@
       ]}
     },
     {
+      "steps": ["s2", "s3"],
       "instruction": "Work out 9.6 ÷ 0.3 − 0.8 × 5.",
       "big": [[{"t":"9.6 ÷ 0.3 − 0.8 × 5"}]],
       "check": {"choices": [
@@ -70,6 +73,7 @@
       ]}
     },
     {
+      "steps": ["s2", "s3"],
       "instruction": "Work out 8.4 − 0.6 × 2.5.",
       "big": [[{"t":"8.4 − 0.6 × 2.5"}]],
       "check": {"choices": [

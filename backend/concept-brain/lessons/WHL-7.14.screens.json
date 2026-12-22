@@ -6,6 +6,7 @@
       "tap": {"role":"num","done":"Prime factors first: 12 = 2² × 3, 18 = 2 × 3².","notes":["factors first"],"say":"Write each number as a product of primes first.","wrong":"Tap 12 and 18."}
     },
     {
+      "steps": ["s2"],
       "instruction": "Which primes are in both 12 and 18?",
       "check": {"choices": [
         {"t":"2 and 3","ok":true,"why":"Yes. Each list has a 2 and a 3."},

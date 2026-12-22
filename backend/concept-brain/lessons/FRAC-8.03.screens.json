@@ -6,6 +6,7 @@
       "tap": {"role":"bracket","done":"Brackets come first: work out 1/2 + 1/4.","notes":["brackets first"],"say":"The brackets say add before multiplying.","wrong":"Tap the part inside the brackets."}
     },
     {
+      "steps": ["s2"],
       "instruction": "2/3 × (1/2 + 1/4): what comes first?",
       "check": {"choices": [
         {"t":"1/2 + 1/4","ok":true,"why":"Yes. Work inside the brackets first."},

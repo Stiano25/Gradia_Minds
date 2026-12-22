@@ -99,6 +99,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Identical bracelets, as many as possible. GCD or LCM?",
       "check": {
         "choices": [
@@ -119,6 +122,10 @@
       }
     },
     {
+      "steps": [
+        "s3",
+        "s4"
+      ],
       "instruction": "72 red and 108 blue beads. [[Press]] the buttons.",
       "big": [
         [

@@ -6,6 +6,7 @@
       "tap": {"role":"first","done":"The 5 is the first digit that is not zero.","notes":["start here"],"say":"The point goes just after the 5.","wrong":"Tap the 5, the first digit not zero."}
     },
     {
+      "steps": ["s2", "s3"],
       "instruction": "0.00052 = 5.2 × what power of 10?",
       "big": [[{"t":"0.00052"}]],
       "check": {"choices": [
@@ -25,6 +26,7 @@
       ]
     },
     {
+      "steps": ["s3"],
       "instruction": "0.00052 is below 1. What sign is the power?",
       "check": {"choices": [
         {"t":"negative","ok":true,"why":"Yes. Small numbers below 1 get a negative power."},

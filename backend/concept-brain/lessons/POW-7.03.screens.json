@@ -15,6 +15,7 @@
       ]}
     },
     {
+      "steps": ["s1"],
       "instruction": "[[Build]] 4² to get the digits. Tap the 4 tile.",
       "big": [[{"t":"4","role":"base","id":"a-base"},{"t":"^2","role":"index","id":"a-idx"}]],
       "build": {"base":"4","count":2,"slots":true,"counter":true,"color":"green","done":"Two 4s: 4² = 16.","note":{"text":"digits: 16","targets":["a-idx"],"side":"right","tone":"green","tilt":4,"dist":34},"full":"Full! 4² = 16. Now place the point."}
@@ -29,6 +30,7 @@
       ]
     },
     {
+      "steps": ["s2", "s3"],
       "instruction": "0.3²: 1 place doubled gives how many places?",
       "big": [[{"t":"0.3","role":"base","id":"a-base"},{"t":"^2","role":"index","id":"a-idx"}]],
       "check": {"choices": [

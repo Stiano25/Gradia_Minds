@@ -297,6 +297,10 @@
       ]
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "4155: divisible by 3, by 9, or neither?",
       "check": {
         "choices": [
@@ -317,6 +321,9 @@
       }
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "The number 4 7 ■ is divisible by 9. Find ■.",
       "check": {
         "choices": [

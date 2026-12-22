@@ -120,6 +120,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "[[Build]] 49 as two 7s. Tap the 7 tile.",
       "big": [
         [
@@ -153,6 +156,10 @@
       }
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "Find √(16/49).",
       "big": [
         [
@@ -192,6 +199,9 @@
       }
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "Root the top, root the bottom. [[Press]] the buttons.",
       "big": [
         [
@@ -265,6 +275,10 @@
       }
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "Find √0.16.",
       "big": [
         [
@@ -296,6 +310,10 @@
       }
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "A square mat has area 1.44 m². [[Press]] to find the side.",
       "big": [
         [
@@ -338,6 +356,10 @@
       ]
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "Find √0.0025.",
       "big": [
         [
@@ -369,6 +391,10 @@
       }
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "Find √0.09.",
       "big": [
         [
@@ -396,6 +422,10 @@
       }
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "Find √(49/81).",
       "big": [
         [

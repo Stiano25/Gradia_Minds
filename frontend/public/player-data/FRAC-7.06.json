@@ -87,6 +87,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "2 1/2 as an improper fraction is?",
       "check": {
         "choices": [
@@ -386,6 +389,9 @@
       }
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "Careful. Is 2 1/2 × 1 1/3 more than 2 1/2?",
       "check": {
         "choices": [

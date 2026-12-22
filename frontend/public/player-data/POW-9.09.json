@@ -147,6 +147,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "[[Build]] 49 as two 7s. Tap the 7 tile.",
       "big": [
         [
@@ -231,6 +234,10 @@
       ]
     },
     {
+      "steps": [
+        "s1",
+        "s2"
+      ],
       "instruction": "What does 16^(1/2) equal?",
       "big": [
         [

@@ -131,6 +131,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "Before dividing, what must you do to 600 g and 2 kg?",
@@ -152,6 +155,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "@tap [[Press]] the button. Same unit first.",
       "reveal": [
         {
@@ -183,6 +189,9 @@
       ]
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "What is the GCD of 600 and 2000?",
@@ -254,6 +263,9 @@
       }
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "@tap [[Press]] the buttons to simplify 12 : 18.",
       "reveal": [
         {
@@ -409,6 +421,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "Which number is the GCD of 600 and 2000?",

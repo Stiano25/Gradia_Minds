@@ -144,6 +144,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Find the rule. Which part comes first?",
       "big": [
         [
@@ -224,6 +227,9 @@
       ]
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Tap the part you do first.",
       "big": [
         [
@@ -253,6 +259,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Now work out the ÷ part.",
       "check": {
         "question": "What is 1/2 ÷ 1/4?",
@@ -274,6 +283,9 @@
       }
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "Now + and - from the left. Press the buttons.",
       "reveal": [
         {
@@ -307,6 +319,9 @@
       ]
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "When there is no × or ÷, go left to right.",
       "big": [
         [
@@ -356,6 +371,9 @@
       }
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "Now add pieces of different sizes. Press the buttons.",
       "reveal": [
         {

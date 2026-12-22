@@ -117,6 +117,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "[[Build]] 4² to get the digits. Tap the 4 tile.",
       "big": [
         [
@@ -202,6 +205,10 @@
       ]
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "0.3²: 1 place doubled gives how many places?",
       "big": [
         [

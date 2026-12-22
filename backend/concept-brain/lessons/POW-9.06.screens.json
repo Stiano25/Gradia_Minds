@@ -29,6 +29,7 @@
       "build": {"base":"p","count":10,"slots":true,"counter":false,"color":"green","done":"Ten p's: five groups of two.","note":{"text":"five groups of two","targets":["tiles"],"side":"above","tone":"green","tilt":-3,"dist":40}}
     },
     {
+      "steps": ["s2"],
       "instruction": "For (a^3)^2, what happened to 3 and 2?",
       "big": [[{"t":"("},{"t":"a","role":"base","id":"a-base"},{"t":"^3","role":"index","id":"a-idx"},{"t":")"},{"t":"^2","role":"index","id":"b-idx"}]],
       "check": {"choices": [
@@ -39,6 +40,7 @@
       "rule": {"text":"Power of a power?\nMultiply the indices.\n(a^m)^n = a^(m × n)","say":"Multiply the indices, do not add them."}
     },
     {
+      "steps": ["s2"],
       "instruction": "Simplify (p^2)^5.",
       "big": [[{"t":"("},{"t":"p","role":"base","id":"a-base"},{"t":"^2","role":"index","id":"a-idx"},{"t":")"},{"t":"^5","role":"index","id":"b-idx"}]],
       "check": {"choices": [
@@ -114,6 +116,7 @@
       ]}
     },
     {
+      "steps": ["s2"],
       "instruction": "Simplify (a^2)^3 × a^2.",
       "big": [[{"t":"("},{"t":"a","role":"base","id":"a-base"},{"t":"^2","role":"index","id":"a-idx"},{"t":")"},{"t":"^3","role":"index","id":"b-idx"},{"t":" × "},{"t":"a","role":"base","id":"c-base"},{"t":"^2","role":"index","id":"c-idx"}]],
       "check": {"choices": [

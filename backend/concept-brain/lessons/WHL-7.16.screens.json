@@ -6,6 +6,7 @@
       "tap": {"role":"amt","done":"Equal bracelets, none left: this is a GCD story.","notes":["equal groups: GCD"],"say":"Equal groups and no leftovers means GCD.","wrong":"Tap 72 and 108."}
     },
     {
+      "steps": ["s2"],
       "instruction": "Identical bracelets, as many as possible. GCD or LCM?",
       "check": {"choices": [
         {"t":"GCD","ok":true,"why":"Yes. Split into equal groups, biggest number."},
@@ -14,6 +15,7 @@
       ]}
     },
     {
+      "steps": ["s3", "s4"],
       "instruction": "72 red and 108 blue beads. [[Press]] the buttons.",
       "big": [[{"t":"72 red, 108 blue"}]],
       "reveal": [

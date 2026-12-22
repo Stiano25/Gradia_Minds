@@ -15,11 +15,13 @@
       ]}
     },
     {
+      "steps": ["s3"],
       "instruction": "[[Build]] the bottom: 2^3. Tap the 2 tile.",
       "big": [[{"t":"2","role":"base","id":"a-base"},{"t":"^−3","role":"index","id":"a-idx"}]],
       "build": {"base":"2","count":3,"slots":true,"counter":false,"color":"plum","done":"Three 2s on the bottom: 8.","note":{"text":"1 over 2^3","targets":["a-idx"],"side":"right","tone":"plum","tilt":4,"dist":30}}
     },
     {
+      "steps": ["s2"],
       "instruction": "2^-3 means 1 over what?",
       "big": [[{"t":"2","role":"base","id":"a-base"},{"t":"^−3","role":"index","id":"a-idx"}]],
       "check": {"choices": [
@@ -48,6 +50,7 @@
       "rule": {"text":"Negative index?\nFlip: a^-n = 1/a^n.\nThe answer stays positive.","say":"Flip, then make the index positive."}
     },
     {
+      "steps": ["s2", "s3"],
       "instruction": "Work out 5^-2.",
       "big": [[{"t":"5","role":"base","id":"a-base"},{"t":"^−2","role":"index","id":"a-idx"}]],
       "check": {"choices": [
@@ -68,6 +71,7 @@
       ]}
     },
     {
+      "steps": ["s2", "s3"],
       "instruction": "Work out 2^-4.",
       "big": [[{"t":"2","role":"base","id":"a-base"},{"t":"^−4","role":"index","id":"a-idx"}]],
       "check": {"choices": [
@@ -88,6 +92,7 @@
       ]}
     },
     {
+      "steps": ["s2", "s3"],
       "instruction": "Work out (1/2)^-3.",
       "big": [[{"t":"(1/2)^-3"}]],
       "check": {"choices": [
@@ -124,6 +129,7 @@
       "mistake": {"wrong":"2^-4 = 16","note":"A negative index means flip. 2^-4 = 1/2^4 = 1/16."}
     },
     {
+      "steps": ["s2"],
       "instruction": "Write a^-3 with a positive index.",
       "big": [[{"t":"a","role":"base","id":"a-base"},{"t":"^−3","role":"index","id":"a-idx"}]],
       "check": {"choices": [

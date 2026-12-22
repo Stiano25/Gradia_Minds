@@ -197,6 +197,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Count the digits after the points. Tap each one.",
       "big": [
         [
@@ -222,6 +225,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "How many decimal places will the answer have?",
@@ -312,6 +318,10 @@
       }
     },
     {
+      "steps": [
+        "s1",
+        "s3"
+      ],
       "instruction": "Try a harder one. Press the buttons.",
       "reveal": [
         {

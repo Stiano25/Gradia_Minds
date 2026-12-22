@@ -6,6 +6,7 @@
       "tap": {"role":"flip","done":"Flip only 2/5 to 5/2. Keep 3/4.","notes":["flip 2/5"],"say":"Keep the first, flip the second, change to times.","wrong":"Tap 2/5, the one after the ÷ sign."}
     },
     {
+      "steps": ["s1", "s2"],
       "instruction": "3/4 ÷ 2/5 becomes which times sum?",
       "check": {"choices": [
         {"t":"3/4 × 5/2","ok":true,"why":"Yes. Flip only the second fraction."},

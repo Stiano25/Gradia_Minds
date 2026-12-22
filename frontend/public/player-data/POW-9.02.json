@@ -175,6 +175,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Big numbers need a better way. Press the buttons.",
       "big": [
         [
@@ -262,6 +265,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Count the 2s in each pile.",
       "big": [
         [
@@ -302,6 +308,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Find the rule. What happened to the indices?",
       "big": [
         [
@@ -458,6 +467,9 @@
       ]
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Quick check.",
       "big": [
         [
@@ -639,6 +651,10 @@
       ]
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "Your turn. Find this cube root.",
       "big": [
         [

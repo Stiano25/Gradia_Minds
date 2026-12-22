@@ -123,6 +123,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "More men plough the same field. Do they take more or fewer days?",
@@ -268,6 +271,10 @@
       ]
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "@tap [[Press]] the buttons for the pumps.",
       "reveal": [
         {
@@ -327,6 +334,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "@point [[Think]]: faster speed is direct or indirect?",
       "check": {
         "question": "A bus at 60 km/h takes 4 hours. At 80 km/h, is it direct or indirect?",
@@ -401,6 +411,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "9 workers is more than 6 workers. Should the days be more or fewer?",
