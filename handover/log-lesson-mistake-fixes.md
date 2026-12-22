@@ -16,3 +16,8 @@ Second round of question fixes (approved 22 Dec):
 - RATIO-R.01, WHL-7.16, DEC-7.04: wording made to read one way.
 - FRAC-7.07: worked steps for improper and mixed numbers.
 - Side effect: because the generator draws numbers in sequence, other questions in FRAC-7.11 and FRAC-8.03 also got new numbers. Same templates and checks.
+
+Fraction spacing (shared player, its own commit, 22 Dec):
+- frontend/src/components/learner/lessonplayer/tile.css: stacked fractions had a negative top and bottom margin, so they ran into the lines around them. They now take their own height. Affects every screen that shows a fraction.
+- frontend/src/components/learner/lessonplayer/IDoScreens.tsx: text on answer and step buttons is wrapped in one element, so the spaces around a fraction are kept.
+- frontend/src/components/learner/lessonplayer/useAutoFit.ts: the small-phone shrink no longer accepts a 1px overflow, which had left one screen scrolling by 1px.
