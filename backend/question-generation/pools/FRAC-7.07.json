@@ -420,8 +420,8 @@
           "why": {
             "FRAC-7.07/s1": "You swapped the top 11 and the bottom 5 to get 5/11.",
             "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-            "FRAC-7.07/s3": "You checked by multiplying: 2 1/5 × 5/11 = 1.",
-            "FRAC-7.07/s4": "The reciprocal of 1/5 is the whole number 5, so no fraction is left."
+            "FRAC-7.07/s3": "You checked by multiplying: 11/5 × 5/11 = 1.",
+            "FRAC-7.07/s4": "You wrote the reciprocal as 5/11."
           },
           "answer": {
             "value": {
@@ -753,7 +753,7 @@
           "why": {
             "FRAC-7.07/s1": "You swapped the top 12 and the bottom 5 to get 5/12.",
             "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-            "FRAC-7.07/s3": "You checked by multiplying: 2 2/5 × 5/12 = 1.",
+            "FRAC-7.07/s3": "You checked by multiplying: 12/5 × 5/12 = 1.",
             "FRAC-7.07/s4": "You wrote the reciprocal as 5/12."
           },
           "answer": {

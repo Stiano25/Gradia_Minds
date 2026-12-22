@@ -2116,7 +2116,7 @@
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 7 and the bottom 5 to get 5/7.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 1 2/5 × 5/7 = 1.",
+          "FRAC-7.07/s3": "You checked by multiplying: 7/5 × 5/7 = 1.",
           "FRAC-7.07/s4": "You wrote the reciprocal as 5/7."
         },
         "templateId": "FRAC-7.07/t-std-improper",
@@ -2255,7 +2255,7 @@
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 7 and the bottom 4 to get 4/7.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 1 3/4 × 4/7 = 1.",
+          "FRAC-7.07/s3": "You checked by multiplying: 7/4 × 4/7 = 1.",
           "FRAC-7.07/s4": "You wrote the reciprocal as 4/7."
         },
         "templateId": "FRAC-7.07/t-std-improper",
@@ -2302,8 +2302,8 @@
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 13 and the bottom 6 to get 6/13.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 2 1/6 × 6/13 = 1.",
-          "FRAC-7.07/s4": "The reciprocal of 1/6 is the whole number 6, so no fraction is left."
+          "FRAC-7.07/s3": "You checked by multiplying: 13/6 × 6/13 = 1.",
+          "FRAC-7.07/s4": "You wrote the reciprocal as 6/13."
         },
         "templateId": "FRAC-7.07/t-std-improper-proper",
         "numbers": [
@@ -2443,8 +2443,8 @@
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 7 and the bottom 6 to get 6/7.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 1 1/6 × 6/7 = 1.",
-          "FRAC-7.07/s4": "The reciprocal of 1/6 is the whole number 6, so no fraction is left."
+          "FRAC-7.07/s3": "You checked by multiplying: 7/6 × 6/7 = 1.",
+          "FRAC-7.07/s4": "You wrote the reciprocal as 6/7."
         },
         "templateId": "FRAC-7.07/t-std-improper-proper",
         "numbers": [
@@ -2679,8 +2679,8 @@
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 4 and the bottom 3 to get 3/4.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 1 1/3 × 3/4 = 1.",
-          "FRAC-7.07/s4": "The reciprocal of 1/3 is the whole number 3, so no fraction is left."
+          "FRAC-7.07/s3": "You checked by multiplying: 4/3 × 3/4 = 1.",
+          "FRAC-7.07/s4": "You wrote the reciprocal as 3/4."
         },
         "templateId": "FRAC-7.07/t-std-improper",
         "numbers": [
@@ -2726,7 +2726,7 @@
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 9 and the bottom 5 to get 5/9.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 1 4/5 × 5/9 = 1.",
+          "FRAC-7.07/s3": "You checked by multiplying: 9/5 × 5/9 = 1.",
           "FRAC-7.07/s4": "You wrote the reciprocal as 5/9."
         },
         "templateId": "FRAC-7.07/t-std-improper",
@@ -2824,8 +2824,8 @@
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 7 and the bottom 3 to get 3/7.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 2 1/3 × 3/7 = 1.",
-          "FRAC-7.07/s4": "The reciprocal of 1/3 is the whole number 3, so no fraction is left."
+          "FRAC-7.07/s3": "You checked by multiplying: 7/3 × 3/7 = 1.",
+          "FRAC-7.07/s4": "You wrote the reciprocal as 3/7."
         },
         "templateId": "FRAC-7.07/t-std-improper",
         "numbers": [
@@ -2873,7 +2873,7 @@
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 8 and the bottom 3 to get 3/8.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 2 2/3 × 3/8 = 1.",
+          "FRAC-7.07/s3": "You checked by multiplying: 8/3 × 3/8 = 1.",
           "FRAC-7.07/s4": "You wrote the reciprocal as 3/8."
         },
         "templateId": "FRAC-7.07/t-std-improper",
@@ -2920,7 +2920,7 @@
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 11 and the bottom 6 to get 6/11.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 1 5/6 × 6/11 = 1.",
+          "FRAC-7.07/s3": "You checked by multiplying: 11/6 × 6/11 = 1.",
           "FRAC-7.07/s4": "You wrote the reciprocal as 6/11."
         },
         "templateId": "FRAC-7.07/t-std-improper-proper",
@@ -2967,7 +2967,7 @@
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 9 and the bottom 7 to get 7/9.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 1 2/7 × 7/9 = 1.",
+          "FRAC-7.07/s3": "You checked by multiplying: 9/7 × 7/9 = 1.",
           "FRAC-7.07/s4": "You wrote the reciprocal as 7/9."
         },
         "templateId": "FRAC-7.07/t-std-improper-proper",
@@ -3016,7 +3016,7 @@
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 5 and the bottom 3 to get 3/5.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 1 2/3 × 3/5 = 1.",
+          "FRAC-7.07/s3": "You checked by multiplying: 5/3 × 3/5 = 1.",
           "FRAC-7.07/s4": "You wrote the reciprocal as 3/5."
         },
         "templateId": "FRAC-7.07/t-std-improper",
@@ -3063,7 +3063,7 @@
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 13 and the bottom 5 to get 5/13.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 2 3/5 × 5/13 = 1.",
+          "FRAC-7.07/s3": "You checked by multiplying: 13/5 × 5/13 = 1.",
           "FRAC-7.07/s4": "You wrote the reciprocal as 5/13."
         },
         "templateId": "FRAC-7.07/t-std-improper-proper",
@@ -3251,7 +3251,7 @@
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 17 and the bottom 6 to get 6/17.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 2 5/6 × 6/17 = 1.",
+          "FRAC-7.07/s3": "You checked by multiplying: 17/6 × 6/17 = 1.",
           "FRAC-7.07/s4": "You wrote the reciprocal as 6/17."
         },
         "templateId": "FRAC-7.07/t-std-improper-proper",
@@ -3300,7 +3300,7 @@
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 10 and the bottom 7 to get 7/10.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 1 3/7 × 7/10 = 1.",
+          "FRAC-7.07/s3": "You checked by multiplying: 10/7 × 7/10 = 1.",
           "FRAC-7.07/s4": "You wrote the reciprocal as 7/10."
         },
         "templateId": "FRAC-7.07/t-std-improper-proper",
@@ -3398,8 +3398,8 @@
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 9 and the bottom 4 to get 4/9.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 2 1/4 × 4/9 = 1.",
-          "FRAC-7.07/s4": "The reciprocal of 1/4 is the whole number 4, so no fraction is left."
+          "FRAC-7.07/s3": "You checked by multiplying: 9/4 × 4/9 = 1.",
+          "FRAC-7.07/s4": "You wrote the reciprocal as 4/9."
         },
         "templateId": "FRAC-7.07/t-std-improper",
         "numbers": [
@@ -3639,8 +3639,8 @@
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 15 and the bottom 7 to get 7/15.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 2 1/7 × 7/15 = 1.",
-          "FRAC-7.07/s4": "The reciprocal of 1/7 is the whole number 7, so no fraction is left."
+          "FRAC-7.07/s3": "You checked by multiplying: 15/7 × 7/15 = 1.",
+          "FRAC-7.07/s4": "You wrote the reciprocal as 7/15."
         },
         "templateId": "FRAC-7.07/t-std-improper-proper",
         "numbers": [
@@ -3737,7 +3737,7 @@
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 11 and the bottom 4 to get 4/11.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 2 3/4 × 4/11 = 1.",
+          "FRAC-7.07/s3": "You checked by multiplying: 11/4 × 4/11 = 1.",
           "FRAC-7.07/s4": "You wrote the reciprocal as 4/11."
         },
         "templateId": "FRAC-7.07/t-std-improper",
@@ -3880,8 +3880,8 @@
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 6 and the bottom 5 to get 5/6.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 1 1/5 × 5/6 = 1.",
-          "FRAC-7.07/s4": "The reciprocal of 1/5 is the whole number 5, so no fraction is left."
+          "FRAC-7.07/s3": "You checked by multiplying: 6/5 × 5/6 = 1.",
+          "FRAC-7.07/s4": "You wrote the reciprocal as 5/6."
         },
         "templateId": "FRAC-7.07/t-std-improper-proper",
         "numbers": [
@@ -4024,7 +4024,7 @@
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 7 and the bottom 5 to get 5/7.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 1 2/5 × 5/7 = 1.",
+          "FRAC-7.07/s3": "You checked by multiplying: 7/5 × 5/7 = 1.",
           "FRAC-7.07/s4": "You wrote the reciprocal as 5/7."
         },
         "templateId": "FRAC-7.07/t-std-improper-proper",
@@ -4071,8 +4071,8 @@
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 11 and the bottom 5 to get 5/11.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 2 1/5 × 5/11 = 1.",
-          "FRAC-7.07/s4": "The reciprocal of 1/5 is the whole number 5, so no fraction is left."
+          "FRAC-7.07/s3": "You checked by multiplying: 11/5 × 5/11 = 1.",
+          "FRAC-7.07/s4": "You wrote the reciprocal as 5/11."
         },
         "templateId": "FRAC-7.07/t-std-improper",
         "numbers": [
@@ -4118,7 +4118,7 @@
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 14 and the bottom 5 to get 5/14.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 2 4/5 × 5/14 = 1.",
+          "FRAC-7.07/s3": "You checked by multiplying: 14/5 × 5/14 = 1.",
           "FRAC-7.07/s4": "You wrote the reciprocal as 5/14."
         },
         "templateId": "FRAC-7.07/t-std-improper-proper",
@@ -4216,8 +4216,8 @@
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 6 and the bottom 5 to get 5/6.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 1 1/5 × 5/6 = 1.",
-          "FRAC-7.07/s4": "The reciprocal of 1/5 is the whole number 5, so no fraction is left."
+          "FRAC-7.07/s3": "You checked by multiplying: 6/5 × 5/6 = 1.",
+          "FRAC-7.07/s4": "You wrote the reciprocal as 5/6."
         },
         "templateId": "FRAC-7.07/t-std-improper",
         "numbers": [
@@ -4314,7 +4314,7 @@
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 19 and the bottom 7 to get 7/19.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 2 5/7 × 7/19 = 1.",
+          "FRAC-7.07/s3": "You checked by multiplying: 19/7 × 7/19 = 1.",
           "FRAC-7.07/s4": "You wrote the reciprocal as 7/19."
         },
         "templateId": "FRAC-7.07/t-std-improper-proper",
@@ -4363,7 +4363,7 @@
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 16 and the bottom 7 to get 7/16.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 2 2/7 × 7/16 = 1.",
+          "FRAC-7.07/s3": "You checked by multiplying: 16/7 × 7/16 = 1.",
           "FRAC-7.07/s4": "You wrote the reciprocal as 7/16."
         },
         "templateId": "FRAC-7.07/t-std-improper-proper",
@@ -4553,7 +4553,7 @@
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 13 and the bottom 7 to get 7/13.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 1 6/7 × 7/13 = 1.",
+          "FRAC-7.07/s3": "You checked by multiplying: 13/7 × 7/13 = 1.",
           "FRAC-7.07/s4": "You wrote the reciprocal as 7/13."
         },
         "templateId": "FRAC-7.07/t-std-improper-proper",
@@ -4600,7 +4600,7 @@
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 12 and the bottom 5 to get 5/12.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 2 2/5 × 5/12 = 1.",
+          "FRAC-7.07/s3": "You checked by multiplying: 12/5 × 5/12 = 1.",
           "FRAC-7.07/s4": "You wrote the reciprocal as 5/12."
         },
         "templateId": "FRAC-7.07/t-std-improper",
@@ -4696,7 +4696,7 @@
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 11 and the bottom 7 to get 7/11.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 1 4/7 × 7/11 = 1.",
+          "FRAC-7.07/s3": "You checked by multiplying: 11/7 × 7/11 = 1.",
           "FRAC-7.07/s4": "You wrote the reciprocal as 7/11."
         },
         "templateId": "FRAC-7.07/t-std-improper-proper",
@@ -4743,7 +4743,7 @@
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 14 and the bottom 5 to get 5/14.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 2 4/5 × 5/14 = 1.",
+          "FRAC-7.07/s3": "You checked by multiplying: 14/5 × 5/14 = 1.",
           "FRAC-7.07/s4": "You wrote the reciprocal as 5/14."
         },
         "templateId": "FRAC-7.07/t-std-improper",
@@ -4792,8 +4792,8 @@
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 5 and the bottom 4 to get 4/5.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 1 1/4 × 4/5 = 1.",
-          "FRAC-7.07/s4": "The reciprocal of 1/4 is the whole number 4, so no fraction is left."
+          "FRAC-7.07/s3": "You checked by multiplying: 5/4 × 4/5 = 1.",
+          "FRAC-7.07/s4": "You wrote the reciprocal as 4/5."
         },
         "templateId": "FRAC-7.07/t-std-improper",
         "numbers": [
@@ -4839,7 +4839,7 @@
         "whys": {
           "FRAC-7.07/s1": "You swapped the top 9 and the bottom 5 to get 5/9.",
           "FRAC-7.07/s2": "There was no whole number here, so you swapped the top and the bottom straight away.",
-          "FRAC-7.07/s3": "You checked by multiplying: 1 4/5 × 5/9 = 1.",
+          "FRAC-7.07/s3": "You checked by multiplying: 9/5 × 5/9 = 1.",
           "FRAC-7.07/s4": "You wrote the reciprocal as 5/9."
         },
         "templateId": "FRAC-7.07/t-std-improper-proper",

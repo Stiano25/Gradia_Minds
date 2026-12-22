@@ -7137,7 +7137,7 @@
       },
       {
         "id": "DEC-7.01/f2-01.3",
-        "prompt": "Imagine a kitchen scale shows 4.9385 kg of chapati flour.\n(c) Hence, find how much bigger your first total value is than your second.",
+        "prompt": "Imagine a kitchen scale shows 4.9385 kg of chapati flour.\n(c) Hence, find the difference between your two total values.",
         "group": "DEC-7.01/f2-01",
         "part": 3,
         "parts": 3,
@@ -7160,15 +7160,6 @@
           "0.0220"
         ],
         "form": null,
-        "unit": {
-          "want": "kg",
-          "choices": [
-            "g",
-            "kg",
-            "KSh",
-            "tonnes"
-          ]
-        },
         "templateId": "DEC-7.01/t-exam-mass",
         "numbers": [
           "4.9385",
@@ -7827,7 +7818,7 @@
       },
       {
         "id": "DEC-7.01/f7-01.3",
-        "prompt": "Imagine a kitchen scale shows 2.3417 kg of chapati flour.\n(c) Hence, find how much bigger your first total value is than your second.",
+        "prompt": "Imagine a kitchen scale shows 2.3417 kg of chapati flour.\n(c) Hence, find the difference between your two total values.",
         "group": "DEC-7.01/f7-01",
         "part": 3,
         "parts": 3,
@@ -7850,15 +7841,6 @@
           "0.0390"
         ],
         "form": null,
-        "unit": {
-          "want": "kg",
-          "choices": [
-            "g",
-            "kg",
-            "KSh",
-            "tonnes"
-          ]
-        },
         "templateId": "DEC-7.01/t-exam-mass",
         "numbers": [
           "2.3417",
@@ -8196,7 +8178,7 @@
       },
       {
         "id": "DEC-7.01/f9-01.3",
-        "prompt": "Imagine a kitchen scale shows 8.9618 kg of chapati flour.\n(c) Hence, find how much bigger your first total value is than your second.",
+        "prompt": "Imagine a kitchen scale shows 8.9618 kg of chapati flour.\n(c) Hence, find the difference between your two total values.",
         "group": "DEC-7.01/f9-01",
         "part": 3,
         "parts": 3,
@@ -8219,15 +8201,6 @@
           "0.0590"
         ],
         "form": null,
-        "unit": {
-          "want": "kg",
-          "choices": [
-            "g",
-            "kg",
-            "KSh",
-            "tonnes"
-          ]
-        },
         "templateId": "DEC-7.01/t-exam-mass",
         "numbers": [
           "8.9618",
@@ -8608,7 +8581,7 @@
       },
       {
         "id": "DEC-7.01/f12-01.3",
-        "prompt": "Imagine a kitchen scale shows 7.1462 kg of chapati flour.\n(c) Hence, find how much bigger your first total value is than your second.",
+        "prompt": "Imagine a kitchen scale shows 7.1462 kg of chapati flour.\n(c) Hence, find the difference between your two total values.",
         "group": "DEC-7.01/f12-01",
         "part": 3,
         "parts": 3,
@@ -8631,15 +8604,6 @@
           "0.0340"
         ],
         "form": null,
-        "unit": {
-          "want": "kg",
-          "choices": [
-            "g",
-            "kg",
-            "KSh",
-            "tonnes"
-          ]
-        },
         "templateId": "DEC-7.01/t-exam-mass",
         "numbers": [
           "7.1462",
@@ -9405,7 +9369,7 @@
       },
       {
         "id": "DEC-7.01/f18-01.3",
-        "prompt": "Imagine a kitchen scale shows 2.6194 kg of chapati flour.\n(c) Hence, find how much bigger your first total value is than your second.",
+        "prompt": "Imagine a kitchen scale shows 2.6194 kg of chapati flour.\n(c) Hence, find the difference between your two total values.",
         "group": "DEC-7.01/f18-01",
         "part": 3,
         "parts": 3,
@@ -9428,15 +9392,6 @@
           "0.0010"
         ],
         "form": null,
-        "unit": {
-          "want": "kg",
-          "choices": [
-            "g",
-            "kg",
-            "KSh",
-            "tonnes"
-          ]
-        },
         "templateId": "DEC-7.01/t-exam-mass",
         "numbers": [
           "2.6194",

@@ -153,6 +153,24 @@ function exprPart(nd, prompt, extra = {}) {
   return { ...extra, prompt, answer: ans, check, why, distractors: take(ans, rotate(cands, seed), 4) };
 }
 
+// Only full plots count, so the division is rounded down.
+function fullPlots(nd, prompt, extra = {}) {
+  const exact = exprPart(nd, prompt);
+  const q = exact.answer;
+  const n = Math.floor(q.n / q.d);
+  const check = rat((exact.check.n - (exact.check.n % exact.check.d)) / exact.check.d);
+  const why = {
+    ...exact.why,
+    [S(5)]: q.d === 1 ? `The division gives ${n} exactly, so that is ${n} full plots.` : `The division gives ${mixedTxt(q)}. Only full plots count, so the answer is ${n}.`,
+  };
+  const cands = [
+    q.d !== 1 && { value: q, mistake: M(5) },
+    q.d !== 1 && { value: rat(n + 1), mistake: M(5) },
+    ...exact.distractors,
+  ].filter(Boolean);
+  return { ...extra, prompt, answer: rat(n), check, why, distractors: take(rat(n), cands, 4) };
+}
+
 export default {
   nodeId: N,
   displayStyle: 'mixed',
@@ -340,12 +358,19 @@ export default {
       band: 'exam',
       kind: 'word',
       wording: 'Farmer with plots',
-      sample: (rng) => ({
-        total: frac(rng, [2], rng.int(7, 9)),
-        u1: frac(rng, [4], rng.int(2, 3)),
-        u2: frac(rng, [4], 1),
-        plot: frac(rng, [2, 4], 1),
-      }),
+      sample: (rng) => {
+        // the land left must hold at least one full plot
+        for (;;) {
+          const x = {
+            total: frac(rng, [2], rng.int(7, 9)),
+            u1: frac(rng, [4], rng.int(2, 3)),
+            u2: frac(rng, [4], 1),
+            plot: frac(rng, [2, 4], 1),
+          };
+          const q = ev(br(op('÷', restTree(x.total, x.u1, x.u2), leaf(x.plot))));
+          if (q.n >= q.d) return x;
+        }
+      },
       build({ total, u1, u2, plot }) {
         const rest = restTree(total, u1, u2);
         return {
@@ -354,7 +379,7 @@ export default {
           stem: `Imagine a farmer has ${mixedTxt(val(total))} hectares. He plants maize on ${mixedTxt(val(u1))} hectares and beans on ${mixedTxt(val(u2))} hectares. The rest is divided into plots of ${mixedTxt(val(plot))} hectares each.`,
           parts: [
             exprPart(rest, `Find the area of land left. Type the answer in hectares.`, { label: 'a', marks: 2 }),
-            exprPart(br(op('÷', rest, leaf(plot))), `Hence find how many plots the farmer makes.`, {
+            fullPlots(br(op('÷', rest, leaf(plot))), `Hence find how many full plots the farmer makes.`, {
               label: 'b',
               marks: 2,
             }),

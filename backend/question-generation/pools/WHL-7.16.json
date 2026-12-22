@@ -1301,7 +1301,7 @@
         },
         {
           "label": "(b)",
-          "prompt": "In that time, how many times has matatu A left the stage?",
+          "prompt": "After 6:00 am, up to and including that time, how many times has matatu A left the stage?",
           "marks": 1,
           "why": {
             "WHL-7.16/s1": "You circled what is asked: how many of the 8 fit into the time, not the time itself.",
