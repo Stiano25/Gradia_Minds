@@ -25,6 +25,8 @@ const f1 = (n: number) => n.toFixed(1)
 
 /** The arrows each note on a stage has drawn (as polylines in stage coordinates), so later notes keep their text and arrows off them. */
 const arrowReg = new WeakMap<Element, Map<Element, Pt[][]>>()
+/** Each note's last placement, with a summary of everything it was placed against. */
+const lastPlaced = new WeakMap<Element, { sig: string; placed: Placed; dx: number; dy: number }>()
 
 /** Points along a quadratic curve. */
 function qPts(sx: number, sy: number, cx: number, cy: number, ex: number, ey: number, n = 14): Pt[] {
@@ -114,39 +116,27 @@ function obstacles(stage: HTMLElement, sr: DOMRect, z: number, self: HTMLElement
   }
   stage.querySelectorAll(sel).forEach(add)
   stage.ownerDocument.querySelectorAll('input, textarea, [data-avoid]').forEach(add)
-  return out
-}
-
-/**
- * Move a note until it clears every obstacle by CLEAR px. Tries right, left, above, then below, each time stepping
- * past whatever it still overlaps. Returns the first position with nothing overlapping, or null if every direction fails.
- */
-function nudge(x: number, y: number, w: number, h: number, obs: Box[], minX: number, maxX: number): { x: number; y: number } | null {
-  const free = (cx: number, cy: number) => !obs.some((o) => hits({ l: cx, t: cy, r: cx + w, b: cy + h }, o, CLEAR))
-  if (free(x, y)) return { x, y }
-  for (const dir of ['right', 'left', 'above', 'below'] as const) {
-    let cx = x, cy = y
-    for (let i = 0; i < 14; i++) {
-      const hit = obs.find((o) => hits({ l: cx, t: cy, r: cx + w, b: cy + h }, o, CLEAR))
-      if (!hit) return { x: cx, y: cy }
-      const px = cx, py = cy
-      if (dir === 'right') cx = hit.r + CLEAR + 1
-      else if (dir === 'left') cx = hit.l - w - CLEAR - 1
-      else if (dir === 'above') cy = hit.t - h - CLEAR - 1
-      else cy = hit.b + CLEAR + 1
-      cx = Math.max(minX, Math.min(maxX, cx))
-      cy = Math.max(0, cy)
-      if (cx === px && cy === py) break
+  // Every other word on the card (lines, the question, "and", the found-it sentence): line by line, not whole paragraphs.
+  const walker = stage.ownerDocument.createTreeWalker(stage, NodeFilter.SHOW_TEXT)
+  const range = stage.ownerDocument.createRange()
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    const el = n.parentElement
+    if (!n.textContent?.trim() || !el || el.closest('[data-note], .tl-annosvg, .tl-toast, .sr-only, .tl-sr')) continue
+    range.selectNodeContents(n)
+    for (const r of range.getClientRects()) {
+      if (r.width < 2 || r.height < 2) continue
+      // The line box is taller than the letters.
+      const cut = r.height * 0.15
+      out.push({ l: (r.left - sr.left) / z, t: (r.top + cut - sr.top) / z, r: (r.right - sr.left) / z, b: (r.bottom - cut - sr.top) / z })
     }
-    if (free(cx, cy)) return { x: cx, y: cy }
   }
-  return null
+  return out
 }
 
 /**
  * Place a note beside its targets and compute one curved arrow per target, from the note edge to that
  * target's real position in the DOM. Arrows fan outward: two targets fan left and right, many fan from one point.
- * The note never covers a number: it is nudged clear of every part, tile and input, and arrows stop short of their target.
+ * The note never covers a word or a number, its arrows run over nothing, and they stop short of their target.
  */
 function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec): Placed | null {
   const sr = stage.getBoundingClientRect()
@@ -164,7 +154,9 @@ function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec): Placed 
   U.cx = (U.l + U.r) / 2
   const dist = spec.dist ?? 44
   const gap = TIP_GAP
-  const w = noteEl.offsetWidth, h = noteEl.offsetHeight
+  // A tilted note reaches above and below its own box, so it is placed as the taller box that holds it.
+  const lean = Math.ceil((Math.sin((Math.abs(spec.tilt ?? -4) * Math.PI) / 180) * noteEl.offsetWidth) / 2)
+  const w = noteEl.offsetWidth, h = noteEl.offsetHeight + 2 * lean
   // Recap notes keep a margin from the card edge (their rows are wide, so a note over an end would otherwise touch it).
   const minX = stage.querySelector('.tl-recap') ? 12 : 2
   const maxX = Math.max(minX, SW - w - minX)
@@ -178,85 +170,128 @@ function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec): Placed 
   x = Math.max(minX, Math.min(maxX, x))
   y = Math.max(0, y)
   const obs = obstacles(stage, sr, z, noteEl)
-  const moved = nudge(x, y, w, h, obs, minX, maxX)
-  if (moved) { x = moved.x; y = moved.y }
   // Arrows other notes have already drawn: this note and its arrows keep clear of them.
   const others: Pt[][] = []
   arrowReg.get(stage)?.forEach((lines, el) => { if (el !== noteEl) others.push(...lines) })
   const otherBoxes: Box[] = others.flatMap((l) => l.slice(1).map((p, i) => ({ l: Math.min(p[0], l[i][0]) - 2, t: Math.min(p[1], l[i][1]) - 2, r: Math.max(p[0], l[i][0]) + 2, b: Math.max(p[1], l[i][1]) + 2 })))
-  const otherNotes: Box[] = [...stage.querySelectorAll<HTMLElement>('[data-note]')]
-    .filter((e) => e !== noteEl && getComputedStyle(e).visibility !== 'hidden')
-    .map((e) => { const r = e.getBoundingClientRect(); return { l: (r.left - sr.left) / z, t: (r.top - sr.top) / z, r: (r.right - sr.left) / z, b: (r.bottom - sr.top) / z } })
-  const blockers = obs.filter((o) => !rs.some((r) => o.l <= r.l + 1 && o.t <= r.t + 1 && o.r >= r.r - 1 && o.b >= r.b - 1))
-  /** The arrows for a note placed at (px,py). The side they leave from follows where the note really is. */
+  // Nothing moved since this note was last placed: keep it where it is.
+  const sig = JSON.stringify([w, h, SW, SH, rs, obs, others], (_, v) => (typeof v === 'number' ? Math.round(v) : v))
+  const last = lastPlaced.get(noteEl)
+  if (last && last.sig === sig) return last.placed
+  // What each arrow must not run over: everything except the box that holds its own target.
+  const blockers = rs.map((r) => obs.filter((o) => !(o.l <= r.l + 1 && o.t <= r.t + 1 && o.r >= r.r - 1 && o.b >= r.b - 1)))
+  /**
+   * The arrows for a note placed at (px,py). Each leaves from the side of the note that faces its own target, so a note
+   * between two rows points up to one and down to the other. A few curves are tried until one runs over nothing.
+   */
   const build = (px: number, py: number) => {
-    const side: 'above' | 'below' | 'right' | 'left' =
-      py + h <= U.t + 2 ? 'above' : py >= U.b - 2 ? 'below' : px >= U.r - 2 ? 'right' : px + w <= U.l + 2 ? 'left' : want
-    const arrows: Arrow[] = rs.map((r, k) => {
+    const own: Box = { l: px, t: py, r: px + w, b: py + h }
+    let bad = 0
+    const arrows: Arrow[] = []
+    rs.forEach((r, k) => {
+      const side = py + h <= r.t + 2 ? 'above' : py >= r.b - 2 ? 'below' : px >= r.r - 2 ? 'right' : px + w <= r.l + 2 ? 'left' : want
+      const vertical = side === 'above' || side === 'below'
+      const inNote = (v: number) => Math.max(px + 12, Math.min(px + w - 12, v))
       const spread = rs.length > 2 ? 0 : rs.length > 1 ? (k / (rs.length - 1) - 0.5) * Math.min(w * 0.7, (U.r - U.l) * 0.8) : 0
-      let sx: number, sy: number, ex: number, ey: number
-      // One target: the arrow leaves the note just beside the target, so it runs down (or up) to it and not back across the words.
-      const from = rs.length > 1 ? px + w / 2 + spread : Math.max(px + 12, Math.min(px + w - 12, r.cx + (px + w / 2 > r.cx ? 16 : -16)))
-      if (side === 'above') { sx = from; sy = py + h + 1; ex = r.cx; ey = r.t - gap }
-      else if (side === 'below') { sx = from; sy = py + 1; ex = r.cx; ey = r.b + gap }
-      else if (side === 'right') { sx = px - 2; sy = py + h * 0.65; ex = r.r + gap; ey = r.t + (r.b - r.t) * 0.3 }
-      else { sx = px + w + 2; sy = py + h * 0.65; ex = r.l - gap; ey = r.t + (r.b - r.t) * 0.3 }
-      const dx = ex - sx, dy = ey - sy, len = Math.hypot(dx, dy) || 1
-      let sign: number
-      if (side === 'above') sign = dx < -3 ? 1 : dx > 3 ? -1 : 1
-      else if (side === 'below') sign = dx < -3 ? -1 : 1
-      else sign = dx / len < 0 ? 1 : -1
-      const bow = (rs.length > 2 ? Math.min(10, len * 0.15) : Math.min(34, len * 0.4)) * sign
-      const cx = (sx + ex) / 2 + (-dy / len) * bow
-      const cy = (sy + ey) / 2 + (dx / len) * bow
-      const a = Math.atan2(ey - cy, ex - cx), L = 11
-      return {
-        d: `M${f1(sx)},${f1(sy)} Q${f1(cx)},${f1(cy)} ${f1(ex)},${f1(ey)}`,
-        head: `M${f1(ex - L * Math.cos(a - 0.55))},${f1(ey - L * Math.sin(a - 0.55))} L${f1(ex)},${f1(ey)} L${f1(ex - L * Math.cos(a + 0.55))},${f1(ey - L * Math.sin(a + 0.55))}`,
-        len: qLen(sx, sy, cx, cy, ex, ey),
-        pts: qPts(sx, sy, cx, cy, ex, ey),
+      // Where on the note's edge the arrow may start. First choice: just beside the target, so it does not run back across the words.
+      const starts = vertical
+        ? [rs.length > 1 ? px + w / 2 + spread : inNote(r.cx + (px + w / 2 > r.cx ? 16 : -16)), inNote(r.cx), px + w / 2, px + 12, px + w - 12]
+        : [py + h * 0.65, py + h * 0.3, py + h * 0.9]
+      let best: Arrow | null = null, bestBad = Infinity
+      // Wider bends last: a long arrow may have to swing round something in its way.
+      for (const bend of Math.abs(py - r.t) > 90 ? [1, -1, 0.35, -0.35, 2.2, -2.2] : [1, -1, 0.35, -0.35]) {
+        for (const at of starts) {
+          let sx: number, sy: number, ex: number, ey: number
+          if (side === 'above') { sx = at; sy = py + h + 1; ex = r.cx; ey = r.t - gap }
+          else if (side === 'below') { sx = at; sy = py - 1; ex = r.cx; ey = r.b + gap }
+          else if (side === 'right') { sx = px - 2; sy = at; ex = r.r + gap; ey = r.t + (r.b - r.t) * 0.3 }
+          else { sx = px + w + 2; sy = at; ex = r.l - gap; ey = r.t + (r.b - r.t) * 0.3 }
+          const dx = ex - sx, dy = ey - sy, len = Math.hypot(dx, dy) || 1
+          let sign: number
+          if (side === 'above') sign = dx < -3 ? 1 : dx > 3 ? -1 : 1
+          else if (side === 'below') sign = dx < -3 ? -1 : 1
+          else sign = dx / len < 0 ? 1 : -1
+          const bow = (rs.length > 2 ? Math.min(10, len * 0.15) : Math.min(34, len * 0.4)) * sign * bend
+          const cx = (sx + ex) / 2 + (-dy / len) * bow
+          const cy = (sy + ey) / 2 + (dx / len) * bow
+          const pts = qPts(sx, sy, cx, cy, ex, ey)
+          const box = { l: Math.min(sx, cx, ex) - 6, t: Math.min(sy, cy, ey) - 6, r: Math.max(sx, cx, ex) + 6, b: Math.max(sy, cy, ey) + 6 }
+          let n = 0
+          for (const o of blockers[k]) if (hits(box, o, 0) && lineHitsBox(pts, o)) n++
+          // Nor may it sweep through the words of what it points at, on the way to the tip.
+          for (const t of rs) if (lineHitsBox(pts, t)) n++
+          for (const l of others) if (linesMeet(pts, l, 6)) n++
+          for (const a of arrows) if (linesMeet(pts.slice(0, -3), a.pts.slice(0, -3), 4)) n++
+          if (pts.some(([qx]) => qx < 2 || qx > SW - 2)) n++
+          if (lineHitsBox(pts, { l: own.l - 3, t: own.t - 1, r: own.r + 3, b: own.b + 1 })) n++
+          // A very short arrow is only a tick, and its head reaches back into the words.
+          if (len < 26) n++
+          // It has to travel away from the note: a flat arrow from a note tight against its target runs back over it.
+          if ((side === 'above' ? dy : side === 'below' ? -dy : side === 'right' ? -dx : dx) < 14) n++
+          if (n >= bestBad) continue
+          const a = Math.atan2(ey - cy, ex - cx), L = 11
+          bestBad = n
+          best = {
+            d: `M${f1(sx)},${f1(sy)} Q${f1(cx)},${f1(cy)} ${f1(ex)},${f1(ey)}`,
+            head: `M${f1(ex - L * Math.cos(a - 0.55))},${f1(ey - L * Math.sin(a - 0.55))} L${f1(ex)},${f1(ey)} L${f1(ex - L * Math.cos(a + 0.55))},${f1(ey - L * Math.sin(a + 0.55))}`,
+            len: qLen(sx, sy, cx, cy, ex, ey),
+            pts,
+          }
+          if (n === 0) break
+        }
+        if (bestBad === 0) break
       }
+      bad += bestBad
+      arrows.push(best!)
     })
-    return { side, arrows }
+    return { arrows, bad }
   }
-  const boxFree = (cx: number, cy: number) => {
+  const boxFree = (cx: number, cy: number, clr: number) => {
     const b = { l: cx, t: cy, r: cx + w, b: cy + h }
-    return !obs.some((o) => hits(b, o, CLEAR)) && !otherBoxes.some((o) => hits(b, o, 4))
+    return !obs.some((o) => hits(b, o, clr)) && !otherBoxes.some((o) => hits(b, o, 4))
   }
-  // Tier 1: the note box is clear and every arrow, as drawn, misses all other text, notes and arrows.
-  const tier1 = (cx: number, cy: number) =>
-    boxFree(cx, cy) &&
-    build(cx, cy).arrows.every((a) => !blockers.some((o) => lineHitsBox(a.pts, o)) && !others.some((l) => linesMeet(a.pts, l, 6)))
-  // Tier 2: box clear of everything and the straight line to each target is clear.
-  const tier2 = (cx: number, cy: number) =>
-    boxFree(cx, cy) && rs.every((r) => !blockers.some((o) => segHitsBox(cx + w / 2, cy + h / 2, r.cx, (r.t + r.b) / 2, o)))
-  const search = (ok: (cx: number, cy: number) => boolean) => {
+  /** At least how long the arrows from (cx,cy) must be, plus a little for straying from where the note wants to be. */
+  const stacked = Math.max(...rs.map((r) => r.t)) > Math.min(...rs.map((r) => r.b))
+  const cost = (cx: number, cy: number) =>
+    rs.reduce((t, r) => t + Math.hypot(Math.max(r.l - cx - w, 0, cx - r.r), Math.max(r.t - cy - h, 0, cy - r.b)), 0) / (stacked ? 1 : rs.length) +
+    // A note about two rows belongs between them, so the side it asked for counts for less.
+    (stacked ? 0.2 : 0.6) * Math.hypot(cx - x, cy - y)
+  /** The closest spot where the note has `clr` px of room and its arrows run over nothing; failing that, the one that runs over least. */
+  const search = () => {
+    const spots: { x: number; y: number; c: number }[] = [{ x, y, c: -1 }]
     const top = Math.max(0, SH - h - 2)
-    let best: { x: number; y: number } | null = null, bestD = Infinity
-    for (let cy = 0; cy <= top; cy += 6) {
-      for (let cx = minX; cx <= maxX; cx += 6) {
-        const d = Math.hypot(cx - x, cy - y)
-        if (d < bestD && ok(cx, cy)) { best = { x: cx, y: cy }; bestD = d }
+    for (let cy = 0; cy <= top; cy += 7) for (let cx = minX; cx <= maxX; cx += 7) spots.push({ x: cx, y: cy, c: cost(cx, cy) })
+    spots.sort((a, b) => a.c - b.c)
+    let least: { x: number; y: number } | null = null, leastBad = Infinity
+    // A note already placed stays beside its target as long as that spot is still clear, so notes do not jump about.
+    if (last?.placed.ok) {
+      const px = Math.max(minX, Math.min(maxX, rs[0].l + last.dx)), py = Math.max(0, Math.min(top, rs[0].t + last.dy))
+      if (boxFree(px, py, 4) && !build(px, py).bad) return { x: px, y: py }
+    }
+    for (const clr of [CLEAR, 4]) {
+      let tried = 0
+      for (const p of spots) {
+        if (!boxFree(p.x, p.y, clr)) continue
+        const { bad } = build(p.x, p.y)
+        if (!bad) return p
+        if (bad < leastBad) { least = p; leastBad = bad }
+        if (++tried > 2500) break
       }
     }
-    return best
+    return least
   }
-  /** Settled: the note box is clear of everything and no arrow crosses another note or arrow. */
-  const settled = (cx: number, cy: number) =>
-    boxFree(cx, cy) &&
-    build(cx, cy).arrows.every((a) => !otherNotes.some((o) => lineHitsBox(a.pts, o)) && !others.some((l) => linesMeet(a.pts, l, 6)))
-  if (!tier1(x, y)) {
-    const best = search(tier1) ?? (tier2(x, y) ? null : search(tier2)) ?? (boxFree(x, y) ? null : search(boxFree))
-    if (best) { x = best.x; y = best.y }
-  }
+  const best = search()
+  if (best) { x = best.x; y = best.y }
   // Never let a nudge push the note out of the bottom of the stage.
   y = Math.max(0, Math.min(y, SH - h - 2))
-  const { arrows } = build(x, y)
-  const ok = settled(x, y)
+  const { arrows, bad } = build(x, y)
+  const ok = !bad && boxFree(x, y, 4)
   let reg = arrowReg.get(stage)
   if (!reg) arrowReg.set(stage, (reg = new Map()))
   reg.set(noteEl, arrows.map((a) => a.pts))
-  return { x, y, arrows, ok }
+  const placed = { x, y: y + lean, arrows, ok }
+  lastPlaced.set(noteEl, { sig, placed, dx: x - rs[0].l, dy: y - rs[0].t })
+  return placed
 }
 
 /** Most extra room a stage may be given, on each of its top and bottom, for its notes. */
@@ -267,20 +302,41 @@ function growRoom(stage: HTMLElement, below: boolean): boolean {
   const key = below ? 'noteExtraB' : 'noteExtraT'
   const extra = Number(stage.dataset[key] || 0)
   if (extra >= ROOM_MAX) return false
-  const pad = below ? 'paddingBottom' : 'paddingTop'
+  // Room above the maths goes under the "I do" label, not over it, so a note never has to point across the label.
+  const tag = below ? null : stage.querySelector<HTMLElement>(':scope > .tl-stage-tag')
+  const el = tag && getComputedStyle(tag).position === 'static' ? tag : stage
+  const prop = el === tag ? 'marginBottom' : below ? 'paddingBottom' : 'paddingTop'
   const baseKey = below ? 'noteBaseB' : 'noteBaseT'
-  if (!stage.dataset[baseKey]) stage.dataset[baseKey] = String(parseFloat(getComputedStyle(stage)[pad]) || 0)
+  if (!stage.dataset[baseKey]) stage.dataset[baseKey] = String(parseFloat(getComputedStyle(el)[prop]) || 0)
   const next = extra + 30
   stage.dataset[key] = String(next)
-  stage.style[pad] = `${Number(stage.dataset[baseKey]) + next}px`
+  el.style[prop] = `${Number(stage.dataset[baseKey]) + next}px`
+  // Stacked rows of a recap also move apart: a note that belongs to both goes between them.
+  const recap = stage.querySelector<HTMLElement>('.tl-recap')
+  if (recap) {
+    if (!stage.dataset.noteGap) stage.dataset.noteGap = String(parseFloat(getComputedStyle(recap).rowGap) || 0)
+    const grown = Number(stage.dataset.noteExtraT || 0) + Number(stage.dataset.noteExtraB || 0)
+    recap.style.rowGap = `${Number(stage.dataset.noteGap) + Math.min(ROOM_MAX, grown * 0.7)}px`
+  }
   return true
+}
+
+/** Room on the side the note wants first, then on the other. */
+function makeRoom(stage: HTMLElement, spec: NoteSpec) {
+  const below = spec.side === 'below'
+  // Everything on the stage has moved: every note looks again.
+  if (growRoom(stage, below) || growRoom(stage, !below)) stage.dispatchEvent(new Event('tl-room'))
 }
 
 function resetRoom(stage: HTMLElement | null) {
   if (!stage || !(stage.dataset.noteBaseT || stage.dataset.noteBaseB)) return
   stage.style.paddingTop = ''
   stage.style.paddingBottom = ''
-  for (const k of ['noteBaseT', 'noteBaseB', 'noteExtraT', 'noteExtraB']) delete stage.dataset[k]
+  const tag = stage.querySelector<HTMLElement>(':scope > .tl-stage-tag')
+  if (tag) tag.style.marginBottom = ''
+  const recap = stage.querySelector<HTMLElement>('.tl-recap')
+  if (recap) recap.style.rowGap = ''
+  for (const k of ['noteBaseT', 'noteBaseB', 'noteExtraT', 'noteExtraB', 'noteGap']) delete stage.dataset[k]
 }
 
 function NoteView({ spec, stageRef, tick }: { spec: NoteSpec; stageRef: RefObject<HTMLDivElement | null>; tick: number }) {
@@ -300,11 +356,13 @@ function NoteView({ spec, stageRef, tick }: { spec: NoteSpec; stageRef: RefObjec
   useLayoutEffect(() => {
     const stage = stageRef.current, el = noteRef.current
     if (!stage || !el) return
-    setMaxW(stage.clientWidth - 4)
+    // Room for the margin kept at each side, so a long note wraps instead of running off the card.
+    // Recap notes on a phone also wrap early, which leaves a way past them for the other notes' arrows.
+    setMaxW(stage.querySelector('.tl-recap') ? Math.min(stage.clientWidth - 28, stage.clientWidth < 440 ? 240 : 420) : stage.clientWidth - 12)
     const p = place(stage, el, spec)
     if (p) {
       settle(p)
-      if (!p.ok) growRoom(stage, spec.side === 'below')
+      if (!p.ok) makeRoom(stage, spec)
     }
   }, [spec, stageRef, tick, maxW])
 
@@ -322,7 +380,7 @@ function NoteView({ spec, stageRef, tick }: { spec: NoteSpec; stageRef: RefObjec
         const p = place(stage, el, spec)
         if (p) {
           settle(p)
-          if (!p.ok) growRoom(stage, spec.side === 'below')
+          if (!p.ok) makeRoom(stage, spec)
         }
       })
     }
@@ -344,11 +402,13 @@ function NoteView({ spec, stageRef, tick }: { spec: NoteSpec; stageRef: RefObjec
     // Things can also slide into place without changing size (centred content, entrance animations): look again when
     // an animation or transition ends and a few times while the screen settles.
     stage.addEventListener('animationend', rerun, true)
+    stage.addEventListener('tl-room', rerun)
     stage.addEventListener('transitionend', rerun, true)
     const poll = window.setInterval(rerun, 300)
     const stopPoll = window.setTimeout(() => window.clearInterval(poll), 4500)
     return () => {
       stage.removeEventListener('animationend', rerun, true)
+      stage.removeEventListener('tl-room', rerun)
       stage.removeEventListener('transitionend', rerun, true)
       window.clearInterval(poll)
       window.clearTimeout(stopPoll)
