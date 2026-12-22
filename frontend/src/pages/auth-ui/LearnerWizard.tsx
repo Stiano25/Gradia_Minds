@@ -43,7 +43,7 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
   const [confirming, setConfirming] = useState(false)
   const [name, setName] = useState('')
   const [gid, setGid] = useState('')
-  const [grade, setGrade] = useState(7)
+  const [grade, setGrade] = useState<number | null>(null)
   const [month, setMonth] = useState(1)
   const [year, setYear] = useState(2012)
   const [consent, setConsent] = useState(false)
@@ -60,7 +60,6 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
 
   const order: Step[] = [...(unlocked && !relock ? [] : (['pin'] as Step[])), 'name', 'gid', 'grade', 'confirm']
   const at = order.indexOf(step)
-  const dots = order.length
 
   const side: Parameters<typeof AuthFrame>[0]['side'] =
     mode === 'onboard'
@@ -156,6 +155,7 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
     setError('')
     if (!first) return setError('Child name is required')
     if (!consent) return setError('Parental consent is required to create a profile')
+    if (grade === null) return go('grade')
     setBusy(true)
     try {
       const created = await onCreate({
@@ -183,18 +183,21 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
     }
   }
 
-  const dotRow = step !== 'done' && (
-    <div className="ax-dots" role="img" aria-label={`Step ${at + 1} of ${dots}`}>
-      {order.map((s, i) => (
-        <i key={s} className={i === at ? 'on' : ''} />
-      ))}
+  const progress = step !== 'done' && (
+    <div className="ax-bar" role="img" aria-label={`Step ${at + 1} of ${order.length}`}>
+      <i style={{ width: `${((at + 1) / order.length) * 100}%` }} />
     </div>
+  )
+  const chip = (
+    <span className="ax-chip" aria-hidden="true">
+      &rarr;
+    </span>
   )
 
   const frame = (p: { title: string; lead?: React.ReactNode; children: React.ReactNode }) => (
     <AuthFrame {...p} forceDark className="ax-wiz" icon={null} side={side} back={back} overlay={mode === 'add'}>
+      {progress}
       {p.children}
-      {dotRow}
     </AuthFrame>
   )
 
@@ -217,7 +220,7 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
           <AxError message={error} />
           <div className="ax-btns">
             <button type="submit" className="ax-btn" disabled={busy}>
-              {busy ? 'Saving...' : 'Next'}
+              {busy ? 'Saving...' : <>Next {chip}</>}
             </button>
             {!pinSaved && confirming && (
               <button type="button" className="ax-textbtn" onClick={() => { setConfirming(false); setParentPin2(''); setError('') }}>
@@ -252,7 +255,7 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
           <AxError message={error} />
           <div className="ax-btns">
             <button type="submit" className="ax-btn">
-              Next
+              Next {chip}
             </button>
           </div>
         </form>
@@ -281,10 +284,10 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
             spellCheck={false}
             autoFocus
           />
-          {error ? <AxError message={error} /> : <p className="ax-note">3 to 20 characters. Start with a letter, then only letters or numbers. Lowercase, no spaces.</p>}
+          {error ? <AxError message={error} /> : <p className="ax-hint">3 to 20 characters. Start with a letter, then only letters or numbers. Lowercase, no spaces.</p>}
           <div className="ax-btns">
             <button type="submit" className="ax-btn" disabled={busy}>
-              {busy ? 'Checking...' : gid.trim() ? 'Next' : 'Skip for now'}
+              {busy ? 'Checking...' : gid.trim() ? <>Next {chip}</> : 'Skip for now'}
             </button>
           </div>
         </form>
@@ -300,13 +303,14 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
         <form
           onSubmit={(e) => {
             e.preventDefault()
+            if (grade === null) return setError('Choose a grade')
             go('confirm')
           }}
           className="ax-form"
         >
           <div className="ax-grades" role="group" aria-label="Grade">
             {[7, 8, 9].map((g) => (
-              <button key={g} type="button" className="ax-grade" aria-pressed={grade === g} onClick={() => setGrade(g)}>
+              <button key={g} type="button" className="ax-grade" aria-pressed={grade === g} onClick={() => { setGrade(g); setError('') }}>
                 {g}
                 <small>Grade</small>
               </button>
@@ -334,9 +338,10 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
               </select>
             </div>
           </div>
+          <AxError message={error} />
           <div className="ax-btns">
             <button type="submit" className="ax-btn">
-              Next
+              Next {chip}
             </button>
           </div>
         </form>
@@ -357,7 +362,7 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
             <dt>Grade</dt>
             <dd>{grade}</dd>
           </dl>
-          <p className="ax-note">{first || 'Your learner'} picks their own picture and PIN the first time they log in.</p>
+          <p className="ax-hint">{first || 'Your learner'} picks their own picture and PIN the first time they log in.</p>
           <AxTick checked={consent} onChange={setConsent}>
             I agree that Gradia Minds records {first || 'my child'}’s learning progress, as set out in the{' '}
             <Link to="/privacy" target="_blank" rel="noreferrer">
@@ -381,6 +386,7 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
     <AuthFrame
       forceDark
       className="ax-wiz"
+      overlay={mode === 'add'}
       title={`${first} is added`}
       lead={
         createdId
