@@ -152,7 +152,10 @@ export const ParentTogether = () => {
         <h1 className="ph-h ph-tg-q">When are you free to sit with {name}?</h1>
         <div className="ph-tg-days" role="group" aria-label="Day">
           {DAY_NAMES.map((dayName, index) => (
-            <button key={dayName} type="button" className="ph-tg-day" aria-pressed={day === index} aria-label={dayName} onClick={() => setDay(index)}>
+            <button key={dayName} type="button" className="ph-tg-day" aria-pressed={day === index} aria-label={dayName} onClick={() => setDay(index)}
+              // Enter on the day already chosen is the green button.
+              onKeyDown={(event) => { if (event.key === 'Enter' && day === index && !event.repeat && !saving) { event.preventDefault(); save() } }}
+            >
               <i aria-hidden="true">{day === index ? initial : ''}</i>
               <span aria-hidden="true">{dayName.charAt(0)}</span>
             </button>
@@ -176,7 +179,7 @@ export const ParentTogether = () => {
         label={day === null ? 'Pick a day' : `Set ${formatSlot(day, time)}`}
         onClick={save}
         disabled={day === null || saving}
-        arrow={false}
+        arrow={day !== null}
       />
     </Stage>
   )

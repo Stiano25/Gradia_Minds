@@ -7,7 +7,9 @@ import {
 import {
   TOGETHER_TABLE,
   isMissingTogetherTable,
-  togetherRemindersEnabled
+  togetherRemindersEnabled,
+  rollOverSession,
+  TOGETHER_ASK_MS
 } from '../parent/services/togetherTimeService.js';
 
 const TIME_ZONE = 'Africa/Nairobi';
@@ -219,10 +221,21 @@ export const queueTogetherTimeReminders = async (now = new Date(), {
 } = {}) => {
   if (!togetherRemindersEnabled()) return { queued: 0 };
 
+  // Sessions nobody answered are closed here too, so next week's reminder still goes out.
+  const { data: stale, error: staleError } = await db.from(TOGETHER_TABLE)
+    .select('id, parent_id, child_id, weekday, local_time, next_session_at')
+    .is('closed_at', null)
+    .lt('next_session_at', new Date(now.getTime() - TOGETHER_ASK_MS).toISOString());
+  if (staleError) {
+    if (isMissingTogetherTable(staleError)) return { queued: 0 };
+    throw staleError;
+  }
+  for (const row of stale || []) await rollOverSession(db, row, now);
+
   const { data: rows, error } = await db.from(TOGETHER_TABLE)
     .select('id, parent_id, child_id, next_session_at')
     .is('reminded_at', null)
-    .is('outcome', null)
+    .is('closed_at', null)
     .gte('next_session_at', new Date(now.getTime() - TOGETHER_OVERDUE_MS).toISOString())
     .lte('next_session_at', new Date(now.getTime() + TOGETHER_AHEAD_MS).toISOString());
   if (error) {

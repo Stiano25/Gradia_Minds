@@ -78,7 +78,9 @@ export const answerTogether = async (childId: string, outcome: Outcome, obstacle
     })
     return result.slot
   }
-  const slot = { ...sampleTogether(childId).slot!, outcome, obstacle: obstacle ?? null, answeredAt: new Date().toISOString() }
+  // Like the server: the answer is filed away and next week's session comes back.
+  const { weekday, time } = sampleTogether(childId).slot!
+  const slot = { ...sampleSlot(6), weekday, time }
   sampleSaved.set(childId, slot)
   return slot
 }

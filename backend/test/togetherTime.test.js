@@ -18,21 +18,27 @@ const fakeDb = (tables, { missing = false } = {}) => ({
   from(name) {
     const filters = [];
     let update = null;
-    let upsert = null;
+    let insert = null;
+    let order = null;
+    let limit = null;
     const rows = () => (tables[name] ||= []);
     const run = () => {
       if (missing && name === 'parent_together_times') {
         return { data: null, error: { code: 'PGRST205', message: "Could not find the table 'public.parent_together_times'" } };
       }
-      if (upsert) {
-        let row = rows().find((r) => r.parent_id === upsert.parent_id && r.child_id === upsert.child_id);
-        if (!row) rows().push(row = { id: 'row-1' });
-        Object.assign(row, upsert);
-        return { data: [row], error: null };
+      if (insert) {
+        const open = (row) => (row.closed_at ?? null) === null;
+        if (rows().some((r) => open(r) && r.parent_id === insert.parent_id && r.child_id === insert.child_id)) {
+          return { data: null, error: { code: '23505', message: 'duplicate key value violates unique constraint "parent_together_one_open"' } };
+        }
+        const row = { id: `row-${rows().length + 1}`, ...insert };
+        rows().push(row);
+        return { data: [{ ...row }], error: null };
       }
-      const found = rows().filter((row) => filters.every((filter) => filter(row)));
+      let found = rows().filter((row) => filters.every((filter) => filter(row)));
       if (update) found.forEach((row) => Object.assign(row, update));
-      return { data: found, error: null };
+      if (order) found = [...found].sort((a, b) => String(a[order.key]).localeCompare(String(b[order.key])) * (order.ascending ? 1 : -1));
+      return { data: found.slice(0, limit ?? found.length).map((row) => ({ ...row })), error: null };
     };
     const one = () => {
       const { data, error } = run();
@@ -40,14 +46,15 @@ const fakeDb = (tables, { missing = false } = {}) => ({
     };
     const query = {
       select: () => query,
-      order: () => query,
-      limit: () => query,
+      order: (key, { ascending = true } = {}) => { order = { key, ascending }; return query; },
+      limit: (count) => { limit = count; return query; },
       eq: (key, value) => { filters.push((r) => r[key] === value); return query; },
       is: (key, value) => { filters.push((r) => (r[key] ?? null) === value); return query; },
       gte: (key, value) => { filters.push((r) => r[key] >= value); return query; },
       lte: (key, value) => { filters.push((r) => r[key] <= value); return query; },
       update: (values) => { update = values; return query; },
-      upsert: (values) => { upsert = values; return query; },
+      lt: (key, value) => { filters.push((r) => r[key] < value); return query; },
+      insert: (values) => { insert = values; return query; },
       single: one,
       maybeSingle: one,
       then: (resolve, reject) => Promise.resolve(run()).then(resolve, reject)
@@ -107,13 +114,83 @@ test('save, then answer only after the time has passed, and only once', async ()
   await assert.rejects(answerTogetherTime('p1', 'c1', { outcome: 'happened', obstacle: 'forgot' }, later), { status: 400 });
   await assert.rejects(answerTogetherTime('p1', 'c1', { outcome: 'did_not_happen', obstacle: 'lazy' }, later), { status: 400 });
   const answered = await answerTogetherTime('p1', 'c1', { outcome: 'did_not_happen', obstacle: 'forgot' }, later);
-  assert.equal(answered.slot.outcome, 'did_not_happen');
-  assert.equal(answered.slot.obstacle, 'forgot');
+  assert.equal(answered.slot.outcome, null);
+  assert.equal(db.tables.parent_together_times[0].outcome, 'did_not_happen');
+  assert.equal(db.tables.parent_together_times[0].obstacle, 'forgot');
   await assert.rejects(answerTogetherTime('p1', 'c1', { outcome: 'happened' }, later), { status: 409 });
 
-  const again = await saveTogetherTime('p1', 'c1', { weekday: 4, time: '17:00' }, later);
-  assert.equal(again.slot.outcome, null);
-  assert.equal(again.slot.obstacle, null);
+});
+
+// Thursday 24 Dec 2026, 16:30 in Nairobi, picked on the Tuesday before.
+const picked = async () => {
+  const db = fakeDb({});
+  const at = (iso) => ({ checkLink: linked(db), now: new Date(iso) });
+  await saveTogetherTime('p1', 'c1', { weekday: 3, time: '16:30' }, at('2026-12-22T09:00:00Z'));
+  return { db, at, rows: () => db.tables.parent_together_times };
+};
+
+test('answering opens next week, and the answer survives it and a new pick', async () => {
+  const { at, rows } = await picked();
+  const { slot } = await answerTogetherTime('p1', 'c1', { outcome: 'happened' }, at('2026-12-24T14:00:00Z'));
+  assert.equal(slot.nextSessionAt, '2026-12-31T13:30:00.000Z');
+  assert.equal(slot.outcome, null);
+  assert.equal(rows().length, 2);
+  await saveTogetherTime('p1', 'c1', { weekday: 4, time: '17:00' }, at('2026-12-25T09:00:00Z'));
+  await answerTogetherTime('p1', 'c1', { outcome: 'did_not_happen', obstacle: 'no_time' }, at('2026-12-25T15:00:00Z'));
+  assert.deepEqual(rows().map((row) => row.outcome ?? null), ['happened', 'did_not_happen', null]);
+});
+
+test('an unanswered session can be answered for 3 days', async () => {
+  const { at, rows } = await picked();
+  const late = at('2026-12-27T13:30:00Z');
+  assert.equal((await getTogetherTime('p1', 'c1', late)).slot.nextSessionAt, '2026-12-24T13:30:00.000Z');
+  await answerTogetherTime('p1', 'c1', { outcome: 'happened' }, late);
+  assert.equal(rows()[0].outcome, 'happened');
+});
+
+test('after 3 days it is closed without an answer and missed weeks are skipped', async () => {
+  const { at, rows } = await picked();
+  await assert.rejects(answerTogetherTime('p1', 'c1', { outcome: 'happened' }, at('2026-12-27T14:00:00Z')), { status: 409 });
+  const { slot } = await getTogetherTime('p1', 'c1', at('2027-01-12T09:00:00Z'));
+  assert.equal(slot.nextSessionAt, '2027-01-14T13:30:00.000Z');
+  assert.equal(rows().length, 2);
+  assert.ok(rows()[0].closed_at);
+  assert.equal(rows()[0].outcome, undefined);
+});
+
+test('a new pick updates a future session in place and replaces a passed one', async () => {
+  const { at, rows } = await picked();
+  rows()[0].reminded_at = '2026-12-22T09:00:00.000Z';
+  await saveTogetherTime('p1', 'c1', { weekday: 4, time: '17:00' }, at('2026-12-23T09:00:00Z'));
+  assert.equal(rows().length, 1);
+  assert.equal(rows()[0].next_session_at, '2026-12-25T14:00:00.000Z');
+  assert.equal(rows()[0].reminded_at, null);
+  await saveTogetherTime('p1', 'c1', { weekday: 0, time: '10:00' }, at('2026-12-26T09:00:00Z'));
+  assert.equal(rows().length, 2);
+  assert.ok(rows()[0].closed_at);
+  assert.equal(rows()[0].next_session_at, '2026-12-25T14:00:00.000Z');
+});
+
+test('with history but no open session, reading opens the next one', async () => {
+  const { at, rows } = await picked();
+  rows()[0].closed_at = '2026-12-24T14:00:00.000Z';
+  const { slot } = await getTogetherTime('p1', 'c1', at('2026-12-25T09:00:00Z'));
+  assert.equal(slot.nextSessionAt, '2026-12-31T13:30:00.000Z');
+  assert.equal(rows().length, 2);
+});
+
+test('the reminder job rolls a stale session over', async () => {
+  const before = process.env.TOGETHER_REMINDERS_ENABLED;
+  process.env.TOGETHER_REMINDERS_ENABLED = 'true';
+  try {
+    const { db, rows } = await picked();
+    await queueTogetherTimeReminders(new Date('2026-12-28T09:00:00Z'), { db, queue: async () => assert.fail('must not queue') });
+    assert.equal(rows().length, 2);
+    assert.equal(rows()[1].next_session_at, '2026-12-31T13:30:00.000Z');
+  } finally {
+    if (before === undefined) delete process.env.TOGETHER_REMINDERS_ENABLED;
+    else process.env.TOGETHER_REMINDERS_ENABLED = before;
+  }
 });
 
 test('a missing table gives a clear result, not a crash', async () => {

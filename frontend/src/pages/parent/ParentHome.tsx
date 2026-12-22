@@ -111,9 +111,11 @@ export const ParentHome = () => {
   const setLine = upcoming ? `Together time set: ${formatSlot(upcoming.weekday, upcoming.time)}` : null
   const pickPath = togetherLink(`/parent/child/${childId}/together`, sample)
 
+  const setLink = setLine || (together && !together.slot) ? <Link to={pickPath} className="ph-tg-set">{setLine || 'Pick a time together'}</Link> : null
+
   let dock = null
   if (moment?.lesson && moment.subjectKey) {
-    dock = <Dock label={`Sit with ${name}`} sub={moment.lesson} to={withSample(`/parent/child/${childId}/subject/${moment.subjectKey}/stuck?lesson=0`, sample)} above={setLine && <Link to={pickPath} className="ph-tg-set">{setLine}</Link>} />
+    dock = <Dock label={`Sit with ${name}`} sub={moment.lesson} to={withSample(`/parent/child/${childId}/subject/${moment.subjectKey}/stuck?lesson=0`, sample)} above={setLink} />
   } else if (subjects[0]) {
     const label = moment?.kind === 'away' ? `Sit with ${name} for one lesson` : `Sit with ${name} this week`
     dock = together
@@ -125,7 +127,7 @@ export const ParentHome = () => {
     <>
       {row}
       {moment && childId && slot && !upcoming && (
-        <TogetherAsk key={`ask-${childId}`} childId={childId} name={name} sample={sample} onAnswered={setTogetherSlot} />
+        <TogetherAsk key={`ask-${childId}`} childId={childId} name={name} weekday={slot.weekday} sample={sample} onAnswered={setTogetherSlot} />
       )}
       {homeLoading && !current ? (
         <Skeleton />

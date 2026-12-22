@@ -1,10 +1,12 @@
 import { useState } from 'react'
-import { answerTogether, type Obstacle, type Outcome, type TogetherSlot } from './togetherApi'
+import { answerTogether, DAY_NAMES, type Obstacle, type Outcome, type TogetherSlot } from './togetherApi'
 
-/** "Did it happen?" on the parent home, once the chosen time has passed. */
-export const TogetherAsk = ({ childId, name, sample, onAnswered }: {
+/** "Did you sit together?" on the parent home, once the chosen time has passed. */
+export const TogetherAsk = ({ childId, name, weekday, sample, onAnswered }: {
   childId: string
   name: string
+  /** Day of the session being asked about, 0 = Monday. */
+  weekday: number
   sample: boolean
   onAnswered: (childId: string, slot: TogetherSlot) => void
 }) => {
@@ -34,7 +36,7 @@ export const TogetherAsk = ({ childId, name, sample, onAnswered }: {
 
   return (
     <section className={why ? 'ph-tg-ask is-why' : 'ph-tg-ask'}>
-      <p className="ph-tg-askq">Did it happen?</p>
+      <p className="ph-tg-askq">{why ? 'What got in the way?' : `Did you sit with ${name} on ${DAY_NAMES[weekday]}?`}</p>
       <div className="ph-tg-answers">
         {why
           ? obstacles.map(([key, label]) => (
@@ -42,7 +44,7 @@ export const TogetherAsk = ({ childId, name, sample, onAnswered }: {
           ))
           : (
             <>
-              <button type="button" className="ph-tg-btn" disabled={saving} onClick={() => answer('happened')}>We did it</button>
+              <button type="button" className="ph-tg-btn" disabled={saving} onClick={() => answer('happened')}>We did</button>
               <button type="button" className="ph-tg-btn" disabled={saving} onClick={() => setWhy(true)}>Not this time</button>
             </>
           )}

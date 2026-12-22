@@ -9,10 +9,16 @@ CREATE TABLE IF NOT EXISTS parent_together_times (
   outcome TEXT CHECK (outcome IN ('happened','did_not_happen')),
   obstacle TEXT CHECK (obstacle IN ('no_time','child_tired','forgot','no_phone_or_data','other')),
   answered_at TIMESTAMPTZ,
+  closed_at TIMESTAMPTZ,                                           -- NULL = the current slot
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   CONSTRAINT parent_together_link_fk FOREIGN KEY (parent_id, child_id)
     REFERENCES parent_child_links(parent_id, child_id) ON DELETE CASCADE,
-  CONSTRAINT parent_together_one_open UNIQUE (parent_id, child_id)   -- one current slot per child; the answer is kept on the same row until a new slot replaces it
+  CONSTRAINT parent_together_answer_closed CHECK (outcome IS NULL OR closed_at IS NOT NULL)
 );
+-- One row per session, so every answer is kept. Only one row per child is open at a time.
+CREATE UNIQUE INDEX IF NOT EXISTS parent_together_one_open
+  ON parent_together_times (parent_id, child_id) WHERE closed_at IS NULL;
+CREATE INDEX IF NOT EXISTS parent_together_history
+  ON parent_together_times (parent_id, child_id, closed_at DESC);
 ALTER TABLE parent_together_times ENABLE ROW LEVEL SECURITY;

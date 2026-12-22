@@ -468,6 +468,8 @@ a.ph-pace:active { opacity: 0.85; }
   .ph-split-home .ph-pane-left > .ph-tg-ask { margin-top: 0; }
   .ph-split-home .ph-pane-left > .ph-tg-ask:not(.is-why) { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px; }
   .ph-split-home .ph-pane-left > .ph-tg-ask:not(.is-why) .ph-tg-askq { margin: 0; }
+  /* The panel is full while asking: the button's halo would fade the last subject. */
+  .ph-split-home .ph-pane-left:has(> .ph-tg-ask) .ph-main { box-shadow: none; }
   .ph-split-home .ph-pane-left > .ph-tg-ask ~ .ph-fade .ph-h-home { margin-top: 4px !important; }
   .ph-split-home .ph-pane-left > .ph-tg-ask ~ .ph-fade .ph-subj { padding-top: 2px !important; padding-bottom: 2px !important; }
   .ph-split-home .ph-pane-left > .ph-tg-ask ~ .ph-fade .ph-tray { margin-top: 4px !important; }
@@ -531,6 +533,8 @@ a.ph-pace:active { opacity: 0.85; }
 
 /* ---------- Together time: on the parent home ---------- */
 .ph-tg-set { display: flex; align-items: center; justify-content: center; min-height: 36px; text-align: center; font-size: 15px; line-height: 1.3; color: var(--ph-green); text-decoration: none; }
+/* Over the button's soft halo, which would otherwise fade it. */
+.ph-tg-set { position: relative; z-index: 1; }
 @media (max-width: 767px) {
   .ph-col:has(.ph-dock .ph-tg-set) { padding-bottom: 128px; }
   /* The line sits higher than the button, so the fade behind it has to be solid. */
@@ -581,13 +585,20 @@ a.ph-pace:active { opacity: 0.85; }
   .ph-tg-days { padding: 0 24px; }
   .ph-tg-why { font-size: 17px; }
 }
-/* Laptop: the question and what it is for on the left, the day and time on the right. */
+/* Tablet and laptop: the button sits right under the picker, not at the foot of the window. */
+@media (min-width: 768px) {
+  .ph-col.ph-w-together { padding-bottom: 24px; }
+  .ph-w-together > .ph-tg-body { margin: auto 0 0; }
+  .ph-w-together > .ph-dock { position: static; margin-bottom: auto; padding: 32px 0 0; background: none; }
+}
+/* Laptop: the question and the day on the left, the time on the right. */
 @media (min-width: 1024px) {
-  .ph-col.ph-w-together { max-width: 1000px; }
-  .ph-w-together > .ph-tg-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); grid-template-areas: 'q days' 'q wheel' 'words wheel'; column-gap: 64px; align-items: center; }
-  .ph-tg-body > .ph-tg-q { grid-area: q; align-self: end; margin: 0; }
-  .ph-tg-body > .ph-tg-days { grid-area: days; margin: 0; }
-  .ph-tg-body > .ph-tg-wheel { grid-area: wheel; }
-  .ph-tg-body > .ph-tg-words { grid-area: words; align-self: start; }
-  .ph-tg-body .ph-tg-why { margin-top: 20px; }
+  .ph-col.ph-w-together { max-width: 880px; }
+  .ph-w-together > .ph-tg-body { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 320px); grid-template-areas: 'q wheel' 'days wheel' 'words wheel'; column-gap: 48px; justify-content: center; align-items: center; }
+  .ph-tg-body > .ph-tg-q { grid-area: q; margin: 0; }
+  .ph-tg-body > .ph-tg-days { grid-area: days; margin: 24px 0 0; }
+  .ph-tg-body > .ph-tg-wheel { grid-area: wheel; margin: 0; }
+  .ph-tg-body > .ph-tg-words { grid-area: words; }
+  .ph-tg-body .ph-tg-usual { margin-top: 20px; }
+  .ph-tg-body .ph-tg-why { margin-top: 12px; }
 }

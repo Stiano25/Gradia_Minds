@@ -1,5 +1,5 @@
 // "Together time": the weekday and time a parent picked to sit with their child.
-// One row per parent and child. Times are Africa/Nairobi, which is UTC+3 all year.
+// One row per session; the open row (closed_at is null) is the current slot. Times are Africa/Nairobi, which is UTC+3 all year.
 
 import { getDbClient } from '../../config/supabase.js';
 import { linkedChild } from './parentWeeklyReportService.js';
@@ -9,9 +9,11 @@ const OBSTACLES = ['no_time', 'child_tired', 'forgot', 'no_phone_or_data', 'othe
 const NAIROBI_OFFSET_MS = 3 * 60 * 60 * 1000;
 const DAY_MS = 86400000;
 const MIN_LEAD_MS = 30 * 60 * 1000;
+// How long a session that was never answered can still be answered.
+export const TOGETHER_ASK_MS = 3 * DAY_MS;
 const USUAL_WINDOW_DAYS = 28;
 const USUAL_MIN_DAYS = 3;
-const SLOT_FIELDS = 'weekday, local_time, next_session_at, outcome, obstacle, answered_at';
+const SLOT_FIELDS = 'id, weekday, local_time, next_session_at, outcome, obstacle, answered_at';
 
 /** One switch for reminders. Only the exact value "true" turns it on. */
 export const togetherRemindersEnabled = () => process.env.TOGETHER_REMINDERS_ENABLED === 'true';
@@ -93,11 +95,69 @@ const shapeSlot = (row) => (row ? {
   answeredAt: row.answered_at || null
 } : null);
 
-const readSlot = (db, parentId, childId) => db.from(TOGETHER_TABLE)
+const readOpenSlot = (db, parentId, childId) => db.from(TOGETHER_TABLE)
   .select(SLOT_FIELDS)
   .eq('parent_id', parentId)
   .eq('child_id', childId)
+  .is('closed_at', null)
   .maybeSingle();
+
+const newSessionRow = (parentId, childId, weekday, time, now) => ({
+  parent_id: parentId,
+  child_id: childId,
+  weekday,
+  local_time: time,
+  next_session_at: nextSessionAt(weekday, time, now).toISOString(),
+  updated_at: now.toISOString()
+});
+
+const insertSession = (db, row) => db.from(TOGETHER_TABLE).insert(row).select(SLOT_FIELDS).single();
+
+/** Opens the next future occurrence. If another request has just opened one, that one is returned. */
+const openNextSession = async (db, parentId, childId, previous, now) => {
+  const time = String(previous.local_time).slice(0, 5);
+  const { data, error } = await insertSession(db, newSessionRow(parentId, childId, previous.weekday, time, now));
+  if (!error) return data;
+  if (error.code !== '23505') throw dbError(error);
+  const { data: open, error: readError } = await readOpenSlot(db, parentId, childId);
+  if (readError) throw dbError(readError);
+  return open;
+};
+
+// Matching on an empty closed_at means a second request changes nothing.
+const closeSession = async (db, id, now, values = {}) => {
+  const { data, error } = await db.from(TOGETHER_TABLE)
+    .update({ ...values, closed_at: now.toISOString(), updated_at: now.toISOString() })
+    .eq('id', id)
+    .is('closed_at', null)
+    .select(SLOT_FIELDS)
+    .maybeSingle();
+  if (error) throw dbError(error);
+  return data;
+};
+
+/** Closes a session that was never answered and opens the next one. Missed weeks get no rows. */
+export const rollOverSession = async (db, row, now = new Date()) => {
+  await closeSession(db, row.id, now);
+  return openNextSession(db, row.parent_id, row.child_id, row, now);
+};
+
+/** The open session, after closing a stale one or reopening where the last insert failed. */
+const currentSlot = async (db, parentId, childId, open, now) => {
+  if (open) {
+    if (now.getTime() - new Date(open.next_session_at).getTime() <= TOGETHER_ASK_MS) return open;
+    return rollOverSession(db, { ...open, parent_id: parentId, child_id: childId }, now);
+  }
+  const { data: last, error } = await db.from(TOGETHER_TABLE)
+    .select(SLOT_FIELDS)
+    .eq('parent_id', parentId)
+    .eq('child_id', childId)
+    .order('closed_at', { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (error) throw dbError(error);
+  return last ? openNextSession(db, parentId, childId, last, now) : null;
+};
 
 // The screen only promises a reminder to a parent who would get one.
 const parentTakesReminders = async (db, parentId) => {
@@ -113,61 +173,68 @@ const parentTakesReminders = async (db, parentId) => {
 export const getTogetherTime = async (parentId, childId, { checkLink = linkedChild, now = new Date() } = {}) => {
   const { db } = await checkLink(parentId, childId);
   const remindersOn = togetherRemindersEnabled() && await parentTakesReminders(db, parentId);
-  const { data, error } = await readSlot(db, parentId, childId);
+  const { data, error } = await readOpenSlot(db, parentId, childId);
   if (error) {
     if (isMissingTogetherTable(error)) return { available: false, remindersOn, slot: null, usualTime: null };
     throw error;
   }
-  return { available: true, remindersOn, slot: shapeSlot(data), usualTime: await loadUsualTime(db, childId, now) };
+  const slot = await currentSlot(db, parentId, childId, data, now);
+  return { available: true, remindersOn, slot: shapeSlot(slot), usualTime: await loadUsualTime(db, childId, now) };
 };
 
 export const saveTogetherTime = async (parentId, childId, body, { checkLink = linkedChild, now = new Date() } = {}) => {
   const { db } = await checkLink(parentId, childId);
   const { weekday, time } = validateTogetherSlot(body);
-  const { data, error } = await db.from(TOGETHER_TABLE)
-    .upsert({
-      parent_id: parentId,
-      child_id: childId,
-      weekday,
-      local_time: time,
-      next_session_at: nextSessionAt(weekday, time, now).toISOString(),
-      reminded_at: null,
-      outcome: null,
-      obstacle: null,
-      answered_at: null,
-      updated_at: now.toISOString()
-    }, { onConflict: 'parent_id,child_id' })
-    .select(SLOT_FIELDS)
-    .single();
-  if (error) throw dbError(error);
-  return { slot: shapeSlot(data) };
+  const next = newSessionRow(parentId, childId, weekday, time, now);
+
+  // A second pass only happens when another request changed the open row in between.
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    const { data: open, error: readError } = await readOpenSlot(db, parentId, childId);
+    if (readError) throw dbError(readError);
+    if (open && new Date(open.next_session_at).getTime() > now.getTime()) {
+      const { data, error } = await db.from(TOGETHER_TABLE)
+        .update({ weekday, local_time: time, next_session_at: next.next_session_at, reminded_at: null, updated_at: next.updated_at })
+        .eq('id', open.id)
+        .is('closed_at', null)
+        .select(SLOT_FIELDS)
+        .maybeSingle();
+      if (error) throw dbError(error);
+      if (data) return { slot: shapeSlot(data) };
+      continue;
+    }
+    if (open) await closeSession(db, open.id, now);
+    const { data, error } = await insertSession(db, next);
+    if (!error) return { slot: shapeSlot(data) };
+    if (error.code !== '23505') throw dbError(error);
+  }
+  throw fail('That time could not be saved. Please try again.', 409);
 };
 
 export const answerTogetherTime = async (parentId, childId, body = {}, { checkLink = linkedChild, now = new Date() } = {}) => {
   const { db } = await checkLink(parentId, childId);
   const { outcome } = body;
   const obstacle = body.obstacle ?? null;
-  if (!['happened', 'did_not_happen'].includes(outcome)) throw fail('Choose “We did it” or “Not this time”', 400);
+  if (!['happened', 'did_not_happen'].includes(outcome)) throw fail('Choose “We did” or “Not this time”', 400);
   if (obstacle !== null && (outcome !== 'did_not_happen' || !OBSTACLES.includes(obstacle))) {
     throw fail('That reason cannot be saved', 400);
   }
 
-  const { data: row, error: readError } = await readSlot(db, parentId, childId);
+  const { data: row, error: readError } = await readOpenSlot(db, parentId, childId);
   if (readError) throw dbError(readError);
   if (!row) throw fail('No time has been picked', 404);
-  if (row.outcome) throw fail('This time has already been answered', 409);
-  if (new Date(row.next_session_at).getTime() > now.getTime()) throw fail('That time has not come yet', 409);
+  const age = now.getTime() - new Date(row.next_session_at).getTime();
+  if (age < 0) throw fail('That time has not come yet', 409);
+  if (age > TOGETHER_ASK_MS) throw fail('It is too late to answer for that day', 409);
 
-  // The time and empty outcome are matched again so a second tap or a new time is not overwritten.
-  const { data, error } = await db.from(TOGETHER_TABLE)
-    .update({ outcome, obstacle, answered_at: now.toISOString(), updated_at: now.toISOString() })
-    .eq('parent_id', parentId)
-    .eq('child_id', childId)
-    .eq('next_session_at', row.next_session_at)
-    .is('outcome', null)
-    .select(SLOT_FIELDS)
-    .maybeSingle();
-  if (error) throw dbError(error);
-  if (!data) throw fail('This time has already been answered', 409);
-  return { slot: shapeSlot(data) };
+  const answered = await closeSession(db, row.id, now, { outcome, obstacle, answered_at: now.toISOString() });
+  if (!answered) throw fail('This time has already been answered', 409);
+  // The answer is saved by now. If opening next week fails, the next read opens it.
+  let next;
+  try {
+    next = await openNextSession(db, parentId, childId, answered, now);
+  } catch (error) {
+    console.error(`Together time: could not open the next session: ${error.message}`);
+    next = newSessionRow(parentId, childId, answered.weekday, String(answered.local_time).slice(0, 5), now);
+  }
+  return { slot: shapeSlot(next) };
 };
