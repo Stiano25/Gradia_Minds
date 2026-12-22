@@ -46,7 +46,7 @@ export function useLearnedMoment(opts: { nodeId: string; title: string; steps: s
     let dead = false
     void (async () => {
       const base = await before.current
-      const was = base?.lessons.find((l) => l.nodeId === nodeId)
+      const was = base?.lessons?.find((l) => l.nodeId === nodeId)
       if (!base || !was || isLearned(was)) return
       try {
         await flush()
