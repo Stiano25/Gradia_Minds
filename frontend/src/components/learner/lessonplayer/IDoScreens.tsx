@@ -506,7 +506,8 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
                     }}
                     className={`tl-chip ${c.t.length > 8 ? 'small' : ''} ${isPicked ? 'picked' : wrong && !c.ok ? 'wrong' : ''}`}
                   >
-                    <Fx text={pp(c.t)} />
+                    {/* one child: the button lays out as flex, which would swallow the spaces around a fraction */}
+                    <span><Fx text={pp(c.t)} /></span>
                   </button>
                 )
               })}
@@ -528,13 +529,13 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
           <div className="tl-opts" role="group" aria-label="Steps to press">
             {screen.reveal.slice(0, revealed).map((r, k) => (
               <div key={k} className="tl-chip small done">
-                <Fx text={pp(r.button)} />
+                <span><Fx text={pp(r.button)} /></span>
                 <Check size={16} strokeWidth={3} aria-hidden="true" />
               </div>
             ))}
             {revealed < screen.reveal.length && (
               <button type="button" className="tl-chip small tl-chip-go" onClick={() => setRevealed((n) => n + 1)}>
-                <Fx text={pp(screen.reveal[revealed].button)} />
+                <span><Fx text={pp(screen.reveal[revealed].button)} /></span>
               </button>
             )}
           </div>
