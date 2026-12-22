@@ -357,6 +357,23 @@
 .ph-end-avatar { width: 80px; height: 80px; border-radius: 22px; overflow: hidden; border: 3px solid var(--ph-green); display: inline-flex; align-items: center; justify-content: center; }
 .ph-h-step + .ph-paper { margin-top: 20px; }
 
+/* Real answers: sentence-length questions, step labels and reasons. */
+.ph-h.ph-h-long { font-size: 20px; line-height: 1.3; text-wrap: balance; }
+.ph-qtext { font-family: var(--font-heading, 'Encode Sans', sans-serif); font-weight: 600; font-size: 19px; line-height: 1.5; text-align: center; white-space: pre-line; overflow-wrap: break-word; text-wrap: pretty; margin: 0; color: var(--ph-ink); }
+.ph-why { font-size: 16px; line-height: 1.5; text-align: center; text-wrap: pretty; margin: 12px 0 0; color: #4A465C; }
+.ph-answer { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 12px; }
+.ph-answer .ph-note-hand { white-space: normal; text-align: center; }
+.ph-answer svg { width: 16px; height: 30px; }
+.ph-answer .ph-answer-value { min-width: 56px; max-width: 100%; margin: 0; padding: 6px 16px; border-radius: 999px; box-shadow: 0 0 0 2px #C99200; }
+.ph-listen.ph-listen-long { font-size: 20px; line-height: 1.35; text-wrap: balance; }
+/* A maths expression stays on one line; one too long for the screen scrolls on its own. */
+.ph-run { white-space: nowrap; }
+.ph-run.is-long { display: inline-block; max-width: 100%; overflow-x: auto; vertical-align: middle; }
+/* Inside a sum the parts keep the same spacing as before they were grouped. */
+.ph-math > .ph-run { display: inline-flex; align-items: center; gap: 0 8px; }
+.ph-math > .ph-run.is-long { min-width: 0; }
+.ph-seen { font-size: 14px; line-height: 1.4; color: var(--ph-muted); margin: 8px 0 0; }
+
 /* ---------- Pace screen ---------- */
 a.ph-pace { display: block; color: inherit; text-decoration: none; }
 a.ph-pace:active { opacity: 0.85; }
@@ -419,7 +436,7 @@ a.ph-pace:active { opacity: 0.85; }
 
   .ph-split-home .ph-pane-left { padding-top: 4px; }
   .ph-split-home .ph-pane-left > .ph-row ~ .ph-fade .ph-h-home { margin-top: 24px; font-size: 32px; }
-  .ph-split-home .ph-pane-right { border-left: 1px solid var(--ph-line); padding-left: 24px; justify-content: center; }
+  :is(.ph-split-home, .ph-split-subject) .ph-pane-right { border-left: 1px solid var(--ph-line); padding-left: 24px; justify-content: center; }
   .ph-detail { width: 100%; max-width: 420px; margin: 0 auto; }
   .ph-detailhead { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.35; text-align: center; color: var(--ph-text-2); }
   .ph-detail .ph-group { margin-top: 20px; }
@@ -435,7 +452,7 @@ a.ph-pace:active { opacity: 0.85; }
 }
 @media (min-width: 1024px) {
   .ph-split { grid-template-columns: minmax(0, 440px) minmax(0, 600px); gap: 56px; }
-  .ph-split-home .ph-pane-right { padding-left: 56px; margin-left: -28px; }
+  :is(.ph-split-home, .ph-split-subject) .ph-pane-right { padding-left: 56px; margin-left: -28px; }
   .ph-split-home .ph-pane-left > .ph-row ~ .ph-fade .ph-h-home { font-size: 36px; }
 }
 @media (min-width: 768px) and (min-height: 860px) {

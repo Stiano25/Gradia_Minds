@@ -1,6 +1,6 @@
 # Together time: what changed and why (22 Dec 2026, branch feat/together-time)
 
-Not committed. The migration has not been run. `vercel.json` is unchanged.
+Not committed. Update 22 Dec: Stiano has run the migration and the app can read the table, so nobody needs to ask for it again. `vercel.json` is unchanged.
 
 ## Backend
 - `backend/database/migration_parent_together_times.sql` (new): one row per session with `closed_at`; a partial unique index allows one open row per parent and child.

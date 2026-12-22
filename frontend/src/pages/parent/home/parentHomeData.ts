@@ -1,9 +1,10 @@
 import { api, type ParentWeeklyReport } from '@/lib/api'
 import type { FamilyProfile, ParentChild } from '@/types'
 import { sortChildren } from '@/components/learner/progress/useParentChild'
-import { SAMPLE_CHILDREN, SAMPLE_REPORTS, SAMPLE_SUBJECTS, SAMPLE_WALKTHROUGH, type WalkthroughData } from './parentSample'
+import { SAMPLE_CHILDREN, SAMPLE_REPORTS, SAMPLE_SUBJECTS, SAMPLE_WALKTHROUGH, type SampleWalkthrough, type WalkthroughData } from './parentSample'
+import { buildWalkthrough, mistakeLists } from './parentStuck'
 
-export type { WalkthroughData }
+export type { SampleWalkthrough, WalkthroughData }
 
 export type LessonState = 'help' | 'way' | 'mastered'
 
@@ -22,8 +23,10 @@ export interface SubjectSummary {
   /** Names the report says need help: stuck, due a refresh, low scores, or the earlier lesson behind a stuck one. It does not say which. */
   gaps: string[]
   lessons: SubjectLesson[]
-  /** Grouped wrong answers per gap name. Dev sample only: no parent endpoint sends them yet. */
+  /** Grouped wrong answers per gap name, from the child's saved answers. */
   mistakes?: Record<string, { label: string; count: number }[]>
+  /** Per gap name: the later lesson whose answers show those mistakes, when it is not the gap lesson itself. */
+  mistakesFrom?: Record<string, string>
   /** Topics (lesson families) the weekly report mentions for this subject. */
   topics: { name: string; status: 'on_track' | 'likely_gap' | 'not_enough_data'; gaps: string[] }[]
 }
@@ -151,9 +154,10 @@ export const loadChildHome = async (child: HomeChild, sample: boolean, force = f
   }
   const cached = homeCache.get(child.id)
   if (!force && cached && Date.now() - cached.at < TTL) return cached.data
-  const [reportResult, catalogResult] = await Promise.allSettled([
+  const [reportResult, catalogResult, stuckResult] = await Promise.allSettled([
     api.parent.getChildWeeklyReport(child.id),
     api.parent.getChildLessonCatalog(child.id),
+    api.parent.getChildStuckLessons(child.id).then(({ lessons }) => mistakeLists(lessons)),
   ])
   const report = reportResult.status === 'fulfilled' ? reportResult.value : null
   if (reportResult.status === 'rejected') console.error('Failed to load weekly parent report:', reportResult.reason)
@@ -161,21 +165,49 @@ export const loadChildHome = async (child: HomeChild, sample: boolean, force = f
   const lessons = catalogResult.status === 'fulfilled'
     ? (catalogResult.value.lessons as unknown as CatalogLesson[])
     : null
+  const subjects = buildSubjects(report, lessons)
+  // No mistakes to show is fine: the screens leave them out.
+  if (stuckResult.status === 'rejected') console.error('Failed to load stuck lessons:', stuckResult.reason)
+  else {
+    for (const subject of subjects) {
+      const { lists, from } = stuckResult.value
+      const own = subject.gaps.filter((gap) => lists[gap]).map((gap) => [gap, lists[gap]])
+      if (own.length) {
+        subject.mistakes = Object.fromEntries(own)
+        subject.mistakesFrom = from
+      }
+    }
+  }
   const data: ChildHome = {
     child,
     report,
     reportFailed: !report,
     catalogFailed: !lessons,
-    subjects: buildSubjects(report, lessons),
+    subjects,
   }
   if (report) homeCache.set(child.id, { at: Date.now(), data })
   return data
 }
 
-/** STUB: no parent endpoint returns the question, the child's working or the worked fix yet. Returns null outside the dev sample. */
-export const loadWalkthrough = async (childName: string, lessonTitle: string, sample: boolean): Promise<WalkthroughData | null> => {
-  if (!sample) return null
-  return { ...SAMPLE_WALKTHROUGH, lessonTitle, ask: SAMPLE_WALKTHROUGH.ask.replace('{name}', childName), needFor: SAMPLE_WALKTHROUGH.needFor?.replace('{name}', childName) }
+/**
+ * The dev sample, or for a real family the walk-through built from the child's own saved answer.
+ * Null when there is nothing we can back up (and for real families when no `childId` is given).
+ */
+export function loadWalkthrough(childName: string, lessonTitle: string, sample: boolean): Promise<SampleWalkthrough | null>
+export function loadWalkthrough(childName: string, lessonTitle: string, sample: boolean, childId: string | undefined): Promise<WalkthroughData | null>
+export async function loadWalkthrough(childName: string, lessonTitle: string, sample: boolean, childId?: string): Promise<WalkthroughData | null> {
+  if (sample) {
+    return { ...SAMPLE_WALKTHROUGH, lessonTitle, ask: SAMPLE_WALKTHROUGH.ask.replace('{name}', childName), needFor: SAMPLE_WALKTHROUGH.needFor?.replace('{name}', childName) }
+  }
+  if (!childId) return null
+  try {
+    const { lessons } = await api.parent.getChildStuckLessons(childId)
+    const lesson = lessons.find((item) => item.title === lessonTitle)
+    return lesson ? await buildWalkthrough(childName, lesson) : null
+  } catch (error) {
+    console.error('Failed to load the walk-through:', error)
+    return null
+  }
 }
 
 /* ---------- The home message (parent-home-lines-v1.md) ---------- */

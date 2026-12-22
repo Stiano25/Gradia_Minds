@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react'
+import { Fragment, useCallback, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, ChevronRight, Flag } from 'lucide-react'
 import { Avatar } from '@/components/avatars'
 import { SubscriptionBanner } from '@/components/parent/SubscriptionBanner'
 import '@/styles/parent-home.css'
+import { mathPieces } from './mathRuns'
 import { isSampleMode, loadChildHome, loadFamily, pipsOf, roundsByToday, subjectLine, type ChildHome, type Pace, type SubjectSummary } from './parentHomeData'
 
 const WIDE_QUERY = '(min-width: 768px)'
@@ -62,8 +63,7 @@ export const Stage = ({ children, wide, className }: { children: ReactNode; wide
   )
 }
 
-/** Writes "2/3 + 1 1/2" with the fractions stacked, the way the lesson draws them. */
-export const Maths = ({ text }: { text: string }) => {
+const fractions = (text: string) => {
   const parts: ReactNode[] = []
   const re = /(\d+)\/(\d+)/g
   let last = 0
@@ -74,8 +74,17 @@ export const Maths = ({ text }: { text: string }) => {
     last = match.index + match[0].length
   }
   if (last < text.length) parts.push(text.slice(last))
-  return <>{parts}</>
+  return parts
 }
+
+/** Writes "2/3 + 1 1/2" with the fractions stacked, the way the lesson draws them, and keeps each expression on one line. */
+export const Maths = ({ text }: { text: string }) => (
+  <>
+    {mathPieces(text).map((piece, i) => piece.math
+      ? <span key={i} className={piece.long ? 'ph-run is-long' : 'ph-run'}>{fractions(piece.text)}</span>
+      : <Fragment key={i}>{fractions(piece.text)}</Fragment>)}
+  </>
+)
 
 /** The child's line with the slipped sign circled, the note above it and the arrow pointing down at it. */
 export const Marked = ({ text, note }: { text: string; note: string }) => {

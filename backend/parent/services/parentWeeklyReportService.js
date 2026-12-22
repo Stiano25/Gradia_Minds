@@ -92,8 +92,11 @@ const parseRoundTime = (at) => {
   return new Date(at);
 };
 
-export const linkedChild = async (parentId, childId) => {
-  const db = getDbClient();
+/** The linked-child check. `db` and `findUser` can be injected by tests. */
+export const linkedChild = async (parentId, childId, {
+  db = getDbClient(),
+  findUser = (id) => User.findById(id)
+} = {}) => {
   const { data: link, error: linkError } = await db.from('parent_child_links')
     .select('child_id')
     .eq('parent_id', parentId)
@@ -102,7 +105,7 @@ export const linkedChild = async (parentId, childId) => {
   if (linkError) throw linkError;
   if (!link) throw Object.assign(new Error('Child is not linked to this parent'), { status: 404 });
 
-  const child = await User.findById(childId);
+  const child = await findUser(childId);
   if (!child || child.role !== 'learner') {
     throw Object.assign(new Error('Learner account not found'), { status: 404 });
   }

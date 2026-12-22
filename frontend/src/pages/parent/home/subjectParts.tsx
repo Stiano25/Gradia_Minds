@@ -43,6 +43,9 @@ export const NeedsHelp = ({ name, subject, index, onNext }: { name: string; subj
           ))}
         </ul>
       )}
+      {mistakes.length > 0 && subject.mistakesFrom?.[lesson] && (
+        <p className="ph-seen">Seen in {name}&rsquo;s answers on {subject.mistakesFrom[lesson]}.</p>
+      )}
       {count > 1 && (
         <button type="button" className="ph-more" onClick={onNext}>
           {index + 1 < count ? `Next: ${subject.gaps[index + 1]}` : 'Back to the first'}

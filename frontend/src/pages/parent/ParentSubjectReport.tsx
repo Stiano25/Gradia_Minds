@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { Avatar } from '@/components/avatars'
 import { Logo } from '@/components/brand/Logo'
-import { isSampleMode, loadWalkthrough, withSample, type SubjectSummary, type WalkthroughData } from './home/parentHomeData'
+import { isSampleMode, loadWalkthrough, withSample, type SubjectSummary, type SampleWalkthrough } from './home/parentHomeData'
 import { BackLink, Dock, LoadError, Marked, Maths, Skeleton, Stage, useChildHome } from './home/parentParts'
 
 /** Longest a step-by-step section can be: never more than two stuck lessons get their own pages. */
@@ -35,7 +35,7 @@ export const ParentSubjectReport = () => {
   const { childId, subject: subjectKey } = useParams()
   const sample = isSampleMode(useLocation().search)
   const [state, retry] = useChildHome(childId)
-  const [steps, setSteps] = useState<(WalkthroughData | null)[] | null>(null)
+  const [steps, setSteps] = useState<(SampleWalkthrough | null)[] | null>(null)
 
   const home = state.status === 'ready' ? state.home : null
   const subject: SubjectSummary | undefined = home?.subjects.find((item) => item.key === subjectKey)

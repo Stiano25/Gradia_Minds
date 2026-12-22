@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { loadWalkthrough, type ChildHome, type Moment, type WalkthroughData } from './parentHomeData'
+import { loadWalkthrough, type ChildHome, type Moment, type SampleWalkthrough } from './parentHomeData'
 import { Marked, Maths } from './parentParts'
 import { GoingWell, NeedsHelp, goingWellOf } from './subjectParts'
 
@@ -15,14 +15,14 @@ export const HomeDetail = ({ home, moment, sample }: { home: ChildHome; moment: 
   const subject = home.subjects.find((item) => item.key === moment.subjectKey && item.gaps.length) || home.subjects.find((item) => item.gaps.length)
   const lesson = moment.lesson && subject?.gaps.includes(moment.lesson) ? moment.lesson : subject?.gaps[0]
   const [issue, setIssue] = useState(() => Math.max(0, subject?.gaps.indexOf(lesson || '') ?? 0))
-  const [data, setData] = useState<WalkthroughData | null>(null)
+  const [data, setData] = useState<SampleWalkthrough | null>(null)
   const shownLesson = subject?.gaps[issue] ?? lesson
 
   useEffect(() => {
     setData(null)
     if (!shownLesson || !SAMPLE_QUESTION_LESSONS.includes(shownLesson)) return
     let active = true
-    // Returns null for real families: no parent endpoint sends the question yet.
+    // Returns null for real families: this panel shows their grouped mistakes instead.
     loadWalkthrough(name, shownLesson, sample).then((result) => { if (active) setData(result) })
     return () => { active = false }
   }, [name, shownLesson, sample])
