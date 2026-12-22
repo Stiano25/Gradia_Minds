@@ -321,6 +321,8 @@
 /* step-back on the voice note: the lead button across, the other two share the row under it */
 .fm-voice .fm-chips.sb .fm-chip { flex: 1 1 auto; }
 .fm-voice .fm-chips.sb .fm-chip.pri { flex-basis: 100%; }
+/* the step-back line is longer, so on a phone the avatar's area gives it the room */
+@media (max-width: 699px) and (min-height: 701px) { .fm-voice.fm-long .fm-vtop { height: 176px; } }
 
 /* story: the pencil card, its note, and the last frame */
 .fm-inked { display: flex; align-items: flex-start; justify-content: center; gap: 4px; margin: 0; font: 500 16px/1.3 'Shantell Sans', Caveat, cursive; color: #038A43; animation: fm-in .4s .5s both; }

@@ -504,7 +504,7 @@ function Voice(p: RoundMomentProps) {
   let barAt = 0
   let wordAt = 0
   return (
-    <div ref={root} className={`fm-in-root fm-ph fm-voice${!done ? ' fm-talk' : ''}${start.lift ? ' fm-lift' : ''}`}>
+    <div ref={root} className={`fm-in-root fm-ph fm-voice${sb ? ' fm-long' : ''}${!done ? ' fm-talk' : ''}${start.lift ? ' fm-lift' : ''}`}>
       <div className="fm-lh">
         <Close onClick={p.onBack} />
         <span>{p.data.lessonTitle}</span>
