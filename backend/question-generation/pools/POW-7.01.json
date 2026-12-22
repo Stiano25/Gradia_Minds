@@ -1493,7 +1493,7 @@
         },
         {
           "label": "(c)",
-          "prompt": "How much bigger is the exact area than your estimate?",
+          "prompt": "What is the difference between the exact area and your estimate?",
           "marks": 1,
           "why": {
             "POW-7.01/s1": "Each area is a side used twice: the 32 and the 30 each squared.",

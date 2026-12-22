@@ -25,7 +25,7 @@
     {
       "instruction": "Why is digit sum 17 no use for the 11 test?",
       "check": {"choices": [
-        {"t":"17 is the test for 3 and 9","ok":true,"why":"Yes. For 11 the digits take turns."},
+        {"t":"The digit sum is the test for 3 and 9","ok":true,"why":"Yes. For 11 the digits take turns."},
         {"t":"17 is not in the 11 table","why":"True, but the 11 test is not a digit sum."},
         {"t":"11 is odd","why":"For 11 the digits take turns: plus, minus, plus, minus."}
       ]},
@@ -62,7 +62,7 @@
     {
       "instruction": "52614: 15 − 3 = 12. Is it divisible by 11?",
       "check": {"choices": [
-        {"t":"no: 12 is not 0 or 22","ok":true,"why":"Yes. Only 0 or multiples of 11 pass."},
+        {"t":"no: 12 is not 0, 11 or 22","ok":true,"why":"Yes. Only 0 or multiples of 11 pass."},
         {"t":"yes: 12 is even","why":"These tests are not about even or odd."}
       ]}
     },

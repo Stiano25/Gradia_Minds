@@ -347,7 +347,7 @@ export default {
           parts: [
             { label: '(a)', marks: 1, prompt: `How many tins were sold on Monday? ${NUM}`, unit: 'tins', ...pctKit(p, q) },
             { label: '(b)', marks: 2, prompt: `How many tins were left after Monday? ${NUM}`, unit: 'tins', ...restKit(p, q) },
-            { label: '(c)', marks: 2, prompt: `Next week the duka gets a new stock of ${nf(q2)} tins. ${p}% of that stock is sold. How many tins are left? ${NUM}`, unit: 'tins', ...restKit(p, q2) },
+            { label: '(c)', marks: 2, prompt: `Next week the duka gets a new stock of ${nf(q2)} tins. ${p}% of that stock is sold. How many tins of the new stock are left? ${NUM}`, unit: 'tins', ...restKit(p, q2) },
           ],
         };
       },

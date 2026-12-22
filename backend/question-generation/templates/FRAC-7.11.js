@@ -45,6 +45,34 @@ function divMix(a, b, prompt, extra = {}) {
   return { ...extra, prompt, answer: ans, check, why, distractors: take(ans, cands, 4) };
 }
 
+// A story that needs a whole number: only full pieces count ('down'), or a part left over needs one more ('up').
+function wholeMix(a, b, way, prompt, extra = {}) {
+  const exact = divMix(a, b, prompt);
+  const q = exact.answer;
+  const down = Math.floor(q.n / q.d);
+  const n = way === 'up' ? Math.ceil(q.n / q.d) : down;
+  // second route: both lengths in same-size pieces, then whole-number division with a remainder
+  const L = lcm2(a.d, b.d);
+  const t1 = (top(a) * L) / a.d, t2 = (top(b) * L) / b.d;
+  const rem = t1 % t2;
+  const check = rat((t1 - rem) / t2 + (way === 'up' && rem ? 1 : 0));
+  const sum = `${show(a)} ÷ ${show(b)} = ${mixedTxt(q)}`;
+  const why = {
+    ...exact.why,
+    [S(4)]: q.d === 1
+      ? `${sum} exactly, so the answer is ${n}.`
+      : way === 'up'
+        ? `${sum}. The part left over needs one more, so the answer is ${n}.`
+        : `${sum}. Only full ones count, so the answer is ${n}.`,
+  };
+  const cands = [
+    q.d !== 1 && { value: q, mistake: M(5) },
+    q.d !== 1 && { value: rat(way === 'up' ? down : down + 1), mistake: M(5) },
+    ...exact.distractors,
+  ].filter(Boolean);
+  return { ...extra, prompt, answer: rat(n), check, why, distractors: take(rat(n), cands, 4) };
+}
+
 export default {
   nodeId: N,
   displayStyle: 'mixed',
@@ -77,6 +105,13 @@ export default {
       step: S(2),
       reveals: ['FRAC-7.10'],
       feedback: 'Flip only the second fraction. Flipping both makes the answer far too small.',
+    },
+    [M(5)]: {
+      id: M(5),
+      did: 'did not turn the division into the whole number the story needs',
+      step: S(4),
+      reveals: [N],
+      feedback: 'The question needs a whole number. Think about what happens to the part left over.',
     },
   },
   templates: [
@@ -202,13 +237,13 @@ export default {
       band: 'standard',
       kind: 'word',
       wording: 'How many pieces',
-      sample: (rng) => ({ a: frac(rng, [3, 4, 5], 1), b: frac(rng, [2, 3], 1) }),
+      sample: (rng) => ({ a: frac(rng, [3, 4, 5], rng.int(4, 9)), b: frac(rng, [2, 3], 1) }),
       build({ a, b }) {
         return {
           wording: 'How many pieces',
           context: `wire-${top(a)}-${a.d}-${top(b)}-${b.d}`,
           stem: `Imagine a roll of fencing wire is ${show(a)} metres long. It is cut into pieces ${show(b)} metres long.`,
-          parts: [divMix(a, b, `How many pieces can be cut from the roll? Type the answer.`)],
+          parts: [wholeMix(a, b, 'down', `How many full pieces can be cut from the roll? Type the answer.`)],
         };
       },
     },
@@ -221,7 +256,9 @@ export default {
       sample: (rng) => {
         const a = frac(rng, [3, 4, 5], 1);
         const b = proper(rng, [3, 4]);
-        const b2 = unit(rng.pick([3, 4, 6]));
+        // the second cup must differ from the first, or part (b) repeats part (a)
+        let b2 = unit(rng.pick([3, 4, 6]));
+        while (top(b2) * b.d === top(b) * b2.d) b2 = unit(rng.pick([3, 4, 6]));
         return { a, b, b2 };
       },
       build({ a, b, b2 }) {
@@ -230,8 +267,8 @@ export default {
           context: `juice-${top(a)}-${a.d}-${b.n}-${b.d}`,
           stem: `Imagine a jug holds ${show(a)} litres of juice. Each cup holds ${show(b)} of a litre.`,
           parts: [
-            divMix(a, b, `How many cups can be filled from the jug? Type the answer.`, { label: 'a', marks: 2 }),
-            divMix(a, b2, `How many cups could be filled if each cup held ${show(b2)} of a litre?`, {
+            wholeMix(a, b, 'down', `How many full cups can be filled from the jug? Type the answer.`, { label: 'a', marks: 2 }),
+            wholeMix(a, b2, 'down', `How many full cups could be filled if each cup held ${show(b2)} of a litre?`, {
               label: 'b',
               marks: 2,
             }),
@@ -247,7 +284,7 @@ export default {
       sample: (rng) => {
         // The roll must be longer than one piece, or the story makes no sense.
         for (let i = 0; i < 80; i++) {
-          const a = frac(rng, [3, 4, 5], 1);
+          const a = frac(rng, [3, 4, 5], rng.int(4, 9));
           const b = frac(rng, [2, 3], 1);
           const b2 = { w: 1, n: 1, d: rng.pick([2, 3]) };
           if (top(a) * b.d <= top(b) * a.d) continue;
@@ -263,8 +300,8 @@ export default {
           context: `wire2-${top(a)}-${a.d}-${top(b)}-${b.d}`,
           stem: `Imagine a roll of fencing wire is ${show(a)} metres long. Pieces of ${show(b)} metres are cut from it.`,
           parts: [
-            divMix(a, b, `How many pieces are cut from the roll? Type the answer.`, { label: 'a', marks: 2 }),
-            divMix(a, b2, `How many pieces would be cut if each piece were ${show(b2)} metres long?`, {
+            wholeMix(a, b, 'down', `How many full pieces are cut from the roll? Type the answer.`, { label: 'a', marks: 2 }),
+            wholeMix(a, b2, 'down', `How many full pieces would be cut if each piece were ${show(b2)} metres long?`, {
               label: 'b',
               marks: 2,
             }),
@@ -280,7 +317,8 @@ export default {
       sample: (rng) => {
         const a = frac(rng, [2, 3, 4], 1);
         const b = proper(rng, [3, 4, 5]);
-        const b2 = proper(rng, [5, 6, 8]);
+        let b2 = proper(rng, [5, 6, 8]);
+        while (b2.n * b.d === b.n * b2.d) b2 = proper(rng, [5, 6, 8]);
         return { a, b, b2 };
       },
       build({ a, b, b2 }) {
@@ -289,8 +327,8 @@ export default {
           context: `shifts-${top(a)}-${a.d}-${b.n}-${b.d}`,
           stem: `Imagine a rover has ${show(a)} hours of power left. Each work shift uses ${show(b)} of an hour of power.`,
           parts: [
-            divMix(a, b, `How many full shifts can the rover work? Type the answer.`, { label: 'a', marks: 2 }),
-            divMix(a, b2, `How many shifts could it work if each shift used ${show(b2)} of an hour?`, {
+            wholeMix(a, b, 'down', `How many full shifts can the rover work? Type the answer.`, { label: 'a', marks: 2 }),
+            wholeMix(a, b2, 'down', `How many full shifts could it work if each shift used ${show(b2)} of an hour?`, {
               label: 'b',
               marks: 2,
             }),
@@ -328,11 +366,11 @@ export default {
           context: `bus-${top(a)}-${a.d}-${top(b)}-${b.d}`,
           stem: `Imagine a bus route is ${show(a)} kilometres long. On each trip the bus covers ${show(b)} kilometres.`,
           parts: [
-            divMix(a, b, `How many trips are needed to cover the route? Type the answer.`, {
+            wholeMix(a, b, 'up', `How many trips are needed to cover the route? Type the answer.`, {
               label: 'a',
               marks: 2,
             }),
-            divMix(a, b2, `How many trips would be needed if each trip covered ${show(b2)} km?`, {
+            wholeMix(a, b2, 'up', `How many trips would be needed if each trip covered ${show(b2)} km?`, {
               label: 'b',
               marks: 2,
             }),

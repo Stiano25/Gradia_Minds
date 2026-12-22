@@ -332,6 +332,10 @@ export function IDoScreens({ screen, pos, total, lastLabel = 'Your turn', plain,
     (!screen.rule || ruleShown)
 
   const showCheck = !!screen.check && (!screen.join || bounced) && resultStage < 2
+  /** A check with nothing else for the card: its instruction is the question, shown on the card and not repeated in the sheet. */
+  const cardInstruction =
+    !!screen.check && !screen.check.question && rows.length === 0 && !screen.lines?.length &&
+    !screen.build && !screen.join && !screen.counters && !screen.reveal
   const eqProps = { size, hl, tapRole, onTap: onTapPart, onWrong: onWrongPart, rings: new Set(tapped) }
 
   useEffect(() => {
@@ -355,7 +359,7 @@ export function IDoScreens({ screen, pos, total, lastLabel = 'Your turn', plain,
           </button>
         </div>
       )}
-      <div ref={stageRef} className={`tl-stage ${reread ? 'tl-blur' : ''} ${screen.check && ruleShown && screen.rule ? 'tl-has-rule' : ''} ${screen.mistake && checkOk ? 'tl-has-mistake' : ''} ${screen.check && !screen.notes?.length && !screen.tap && !screen.build && !screen.join && !screen.counters ? 'tl-stage-plain' : ''}`}>
+      <div ref={stageRef} className={`tl-stage ${reread && !cardInstruction ? 'tl-blur' : ''} ${screen.check && ruleShown && screen.rule ? 'tl-has-rule' : ''} ${screen.mistake && checkOk ? 'tl-has-mistake' : ''} ${screen.check && !screen.notes?.length && !screen.tap && !screen.build && !screen.join && !screen.counters ? 'tl-stage-plain' : ''}`}>
         {(screen.check || !plain) && <span className="tl-stage-tag" data-avoid>{screen.check ? 'Quick check' : `I do · ${pos} of ${total}`}</span>}
         {!lookLines &&
           screen.lines?.map((l, i) => (
@@ -401,6 +405,20 @@ export function IDoScreens({ screen, pos, total, lastLabel = 'Your turn', plain,
           </div>
         )}
 
+        {showCheck && cardInstruction && (
+          <div ref={checkRef} style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
+            <div className="tl-qrow tl-qinstr" onClick={() => reread && endReread()}>
+              <GlossLine
+                text={screen.instruction}
+                hideVerb
+                highlight={reread}
+                onGloss={() => log({ gloss: (rec.current?.row.gloss ?? 0) + 1 })}
+              />
+              <HearButton text={plainInstruction(screen.instruction)} onUse={() => log({ hear: (rec.current?.row.hear ?? 0) + 1 })} label="Hear the question" />
+            </div>
+          </div>
+        )}
+
         {ruleShown && screen.rule && <Rule text={screen.rule.text} />}
 
         {screen.mistake && (!screen.check || checkOk) && (
@@ -426,10 +444,10 @@ export function IDoScreens({ screen, pos, total, lastLabel = 'Your turn', plain,
           </span>
           <GlossLine
             key={say}
-            text={screen.check && picked === null && /^(Quick|Last) check\.?$/.test(say) ? 'Tap your answer' : say}
+            text={screen.check && picked === null && (/^(Quick|Last) check\.?$/.test(say) || (cardInstruction && say === screen.instruction)) ? 'Tap your answer' : say}
             animate
             hideVerb
-            highlight={reread}
+            highlight={reread && !cardInstruction}
             onGloss={() => log({ gloss: (rec.current?.row.gloss ?? 0) + 1 })}
           />
           <HearButton text={plainInstruction(say)} onUse={() => log({ hear: (rec.current?.row.hear ?? 0) + 1 })} label="Hear the top line" />
@@ -446,7 +464,7 @@ export function IDoScreens({ screen, pos, total, lastLabel = 'Your turn', plain,
         {reread && (
           <p className="tl-readagain" role="status">
             <Eye size={20} strokeWidth={2.4} aria-hidden="true" />
-            Read the top line again
+            {cardInstruction ? 'Read the question again' : 'Read the top line again'}
           </p>
         )}
 
@@ -493,7 +511,8 @@ export function IDoScreens({ screen, pos, total, lastLabel = 'Your turn', plain,
                     }}
                     className={`tl-chip ${c.t.length > 8 ? 'small' : ''} ${isPicked ? 'picked' : wrong && !c.ok ? 'wrong' : ''}`}
                   >
-                    <Fx text={pp(c.t)} />
+                    {/* one child: the button lays out as flex, which would swallow the spaces around a fraction */}
+                    <span><Fx text={pp(c.t)} /></span>
                   </button>
                 )
               })}
@@ -515,13 +534,13 @@ export function IDoScreens({ screen, pos, total, lastLabel = 'Your turn', plain,
           <div className="tl-opts" role="group" aria-label="Steps to press">
             {screen.reveal.slice(0, revealed).map((r, k) => (
               <div key={k} className="tl-chip small done">
-                <Fx text={pp(r.button)} />
+                <span><Fx text={pp(r.button)} /></span>
                 <Check size={16} strokeWidth={3} aria-hidden="true" />
               </div>
             ))}
             {revealed < screen.reveal.length && (
               <button type="button" className="tl-chip small tl-chip-go" onClick={() => setRevealed((n) => n + 1)}>
-                <Fx text={pp(screen.reveal[revealed].button)} />
+                <span><Fx text={pp(screen.reveal[revealed].button)} /></span>
               </button>
             )}
           </div>
