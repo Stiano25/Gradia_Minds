@@ -811,6 +811,7 @@ class ApiClient {
       birthYear?: number;
       avatar?: string;
       consent: boolean;
+      notice_version: string;
       gradiaId?: string;
     }, parentProfileToken?: string) =>
       this.request<{ message: string; child: FamilyProfile }>('/profiles/children', {

@@ -26,3 +26,15 @@ Adding a child needs a parent profile token, which does not exist right after si
 
 ## Checks
 `npm run build` passes. Playwright with a mocked API walked the whole flow including the whole `RATIO-8.01` lesson: no `/api` request and no `localStorage` write during the sample. Renders of each step at 360, 390, 768, 1280x800 and 1280x640 are in the project files, `handover/onboarding-v2-renders/`. Not run against a real backend. Only `RATIO-8.01` was played; lessons with drag screens were not tried in sample mode. No real phone.
+
+## Single consent after sign-up (branch `fix/onboarding-single-consent`)
+
+Replaces "The wizard still asks its own consent tick" and the prefilled wizard steps above.
+
+- After sign-up and the parent PIN, the child is added from what onboarding collected (`consent: true` from the onboarding ticks), then the hand-over screen. No repeat screens.
+- The consent mark is held in memory only and tied to the parent who registered; it is never stored. After a refresh, one screen asks for the tick again.
+- A missing or taken Gradia ID asks for the ID only. A failed add shows "Try again"; the parent's children are checked first, so no second child is made.
+- Adding a later child uses the full form as before. Birth month and year now start empty and are sent only if chosen (before, Jan 2012 was sent silently).
+- `createChild` now sends `notice_version` from `frontend/src/lib/noticeVersion.ts` (before, the server recorded its default `2026-11-27`). No backend change.
+- The child's name needs at least 2 characters on the first onboarding screen, as the server requires.
+- Checked with a mocked API only. Renders: project files `handover/single-consent-renders/`.
