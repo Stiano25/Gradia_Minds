@@ -17,7 +17,7 @@ function recip(a, prompt, extra = {}) {
   const why = {
     [S(1)]: isWhole
       ? `You swapped ${show(a)} written over 1: the 1 went to the top and ${top(a)} went to the bottom.`
-      : `You swapped the top ${a.n} and the bottom ${a.d} to get ${pair(ans)}.`,
+      : `You swapped the top ${top(a)} and the bottom ${a.d} to get ${pair(ans)}.`,
     [S(2)]: isWhole
       ? `You wrote the whole number ${show(a)} over 1 first, then swapped.`
       : `There was no whole number here, so you swapped the top and the bottom straight away.`,
@@ -273,7 +273,8 @@ export default {
           stem: `Imagine a dairy sells milk in small jugs that hold ${show(a)} of a litre.`,
           parts: [
             recip(a, `How many jugs fill exactly 1 litre? Type the answer.`, { label: 'a', marks: 2 }),
-            recip(b, `The reciprocal of a whole number of litres is 1/${b.w}. What is the whole number?`, {
+            // the answer is the whole number, so it is found by flipping 1/b
+            recip({ w: 0, n: 1, d: b.w }, `The reciprocal of a whole number of litres is 1/${b.w}. What is the whole number?`, {
               label: 'b',
               marks: 2,
             }),
