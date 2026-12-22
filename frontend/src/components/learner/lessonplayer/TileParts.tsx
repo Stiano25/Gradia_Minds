@@ -72,6 +72,8 @@ export interface EqProps {
   className?: string
 }
 
+const PARTS = /^\s*(\[[A-Z]\]\s*)+$/
+
 /** One equation on one line: if it is wider than its box, the font shrinks (never wraps) until it fits. */
 function EqRow({ className, children }: { className: string; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null)
@@ -134,7 +136,15 @@ export function Eq({ rows, rowOffset = 0, size, values, hl, rings, tapRole, onTa
                 }
               : {}),
           })
-          if (isIndex(part)) {
+          if (PARTS.test(part.t)) {
+            // "[A] [A] [B]" in a lesson file means drawn, equal parts: one box for each, never the brackets.
+            const letters = part.t.match(/[A-Z]/g) ?? []
+            nodes.push(
+              <span key={i} className="tl-parts" role="img" aria-label={`${letters.length} equal parts: ${letters.join(', ')}`}>
+                {letters.map((l, k) => <span key={k} className={`tl-part ${l === letters[0] ? 'first' : ''}`}>{l}</span>)}
+              </span>
+            )
+          } else if (isIndex(part)) {
             nodes.push(
               <span key={i} {...props('tl-idx')}>
                 <Roll value={values?.[pid] ?? indexText(part)} />

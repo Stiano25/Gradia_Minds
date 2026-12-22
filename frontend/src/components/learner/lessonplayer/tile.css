@@ -79,6 +79,9 @@
 .tl-op { color: var(--muted); font-weight: 600; margin-top: .1em; }
 .tl-txt { white-space: pre-wrap; }
 .tl-eq .tl-txt { white-space: pre; }
+.tl-eq .tl-parts { display: inline-flex; gap: .2em; }
+.tl-eq .tl-part { display: inline-grid; place-items: center; width: 1.5em; height: 1.5em; border: 2px solid currentColor; border-radius: .25em; font-size: .9em; }
+.tl-eq .tl-part.first { background: var(--yellow); border-color: var(--yellow); color: #1d1a2e; }
 /* A comma or full stop that starts a part stays against the number before it. */
 .tl-eq .tl-txt.glue { margin-left: calc(-1 * var(--g)); }
 /* Circle round a number: behind the digits (z-index -1 inside the number's own stacking context), reaching 14px past the
