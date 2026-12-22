@@ -102,6 +102,9 @@
       }
     },
     {
+      "stepsInExample": [
+        "s2"
+      ],
       "instruction": "Work 3 × 1/4. [[Press]] the buttons.",
       "big": [
         [
@@ -178,10 +181,6 @@
       }
     },
     {
-      "steps": [
-        "s2",
-        "s4"
-      ],
       "instruction": "Work out 5 × 2/9.",
       "big": [
         [
@@ -236,6 +235,10 @@
       }
     },
     {
+      "stepsInExample": [
+        "s3",
+        "s4"
+      ],
       "instruction": "6 jugs of 3/4 L. [[Press]] the buttons.",
       "big": [
         [

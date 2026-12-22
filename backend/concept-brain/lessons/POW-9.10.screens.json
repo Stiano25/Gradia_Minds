@@ -40,7 +40,6 @@
       ]
     },
     {
-      "steps": ["s1", "s2"],
       "instruction": "Work out log 0.01.",
       "big": [[{"t":"log "},{"t":"0.01","id":"n"}]],
       "check": {"choices": [
@@ -60,7 +59,6 @@
       "rule": {"text":"log of 10^n\nis the index n.","say":"Write as 10^n; read the index."}
     },
     {
-      "steps": ["s1", "s2"],
       "instruction": "Work out log 100 000.",
       "big": [[{"t":"log "},{"t":"100 000","id":"n"}]],
       "check": {"choices": [
@@ -71,7 +69,6 @@
       ]}
     },
     {
-      "steps": ["s1", "s2"],
       "instruction": "Work out log 0.1.",
       "big": [[{"t":"log "},{"t":"0.1","id":"n"}]],
       "check": {"choices": [
@@ -81,7 +78,6 @@
       ]}
     },
     {
-      "steps": ["s1", "s2"],
       "instruction": "Find x if 10^x = 0.00001.",
       "big": [[{"t":"10^x = 0.00001"}]],
       "check": {"choices": [

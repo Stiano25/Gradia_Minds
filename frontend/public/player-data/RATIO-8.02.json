@@ -143,6 +143,10 @@
       }
     },
     {
+      "stepsInExample": [
+        "s1",
+        "s2"
+      ],
       "instruction": "@tap [[Press]] the buttons to see the parts.",
       "reveal": [
         {
@@ -174,10 +178,6 @@
       ]
     },
     {
-      "steps": [
-        "s1",
-        "s2"
-      ],
       "instruction": "Quick check.",
       "big": [
         [
@@ -428,10 +428,6 @@
       }
     },
     {
-      "steps": [
-        "s1",
-        "s2"
-      ],
       "instruction": "Quick check.",
       "check": {
         "question": "3 boys' parts and 5 girls' parts. Which fraction are girls?",
@@ -457,10 +453,6 @@
       }
     },
     {
-      "steps": [
-        "s1",
-        "s2"
-      ],
       "instruction": "Quick check.",
       "check": {
         "question": "The ratio of boys to girls is 3 : 5. What fraction are girls?",

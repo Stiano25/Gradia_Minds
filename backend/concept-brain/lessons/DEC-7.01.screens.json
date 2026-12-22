@@ -6,7 +6,6 @@
       "tap": {"role":"digit","done":"The 2 sits one place after the point.","notes":["1st place after the point"],"say":"Count places from the point, not the end.","wrong":"That is not the 2. Tap the 2."}
     },
     {
-      "steps": ["s2", "s3"],
       "instruction": "What does the 2 in 5.28 stand for?",
       "big": [[{"t":"5."},{"t":"2","id":"a-d"},{"t":"8"}]],
       "check": {"choices": [
@@ -16,6 +15,7 @@
       ]}
     },
     {
+      "stepsInExample": ["s2"],
       "steps": ["s1"],
       "instruction": "Value the 2. [[Press]] the buttons.",
       "big": [[{"t":"5."},{"t":"2","id":"a-d"},{"t":"8"}]],
@@ -26,7 +26,6 @@
       ]
     },
     {
-      "steps": ["s2", "s3"],
       "instruction": "The 7 in 4.0753: what is it worth?",
       "big": [[{"t":"4.0"},{"t":"7","id":"a-d"},{"t":"53","id":"a-rest"}]],
       "check": {"choices": [
@@ -37,7 +36,6 @@
       "rule": {"text":"Count from the point,\nzeros too.\nValue = digit × column.","say":"Count places from the point, zeros too."}
     },
     {
-      "steps": ["s2", "s3"],
       "instruction": "Total value of 9 in 0.093?",
       "big": [[{"t":"0.0"},{"t":"9","id":"a-d"},{"t":"3"}]],
       "check": {"choices": [
@@ -47,7 +45,6 @@
       ]}
     },
     {
-      "steps": ["s2", "s3"],
       "instruction": "Total value of 8 in 15.678?",
       "big": [[{"t":"15.67"},{"t":"8","id":"a-d"}]],
       "check": {"choices": [

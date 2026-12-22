@@ -152,6 +152,10 @@
       }
     },
     {
+      "stepsInExample": [
+        "s2",
+        "s3"
+      ],
       "instruction": "@tap [[Press]] the button to find the rates.",
       "reveal": [
         {

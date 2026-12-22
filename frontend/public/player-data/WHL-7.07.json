@@ -103,6 +103,9 @@
       }
     },
     {
+      "stepsInExample": [
+        "s3"
+      ],
       "instruction": "Is 29 prime? [[Press]] the buttons.",
       "big": [
         [

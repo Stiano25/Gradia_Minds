@@ -89,7 +89,6 @@
       ]}
     },
     {
-      "steps": ["s2", "s3"],
       "instruction": "Find √225. Use factor pairs.",
       "big": [[{"t":"√"},{"t":"225","id":"a-num"}]],
       "check": {"choices": [
@@ -99,7 +98,6 @@
       ]}
     },
     {
-      "steps": ["s2", "s3"],
       "instruction": "Find √900. Use factor pairs.",
       "big": [[{"t":"√"},{"t":"900","id":"a-num"}]],
       "check": {"choices": [

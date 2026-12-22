@@ -39,7 +39,6 @@
       ]
     },
     {
-      "steps": ["s1", "s2"],
       "instruction": "What does 16^(1/2) equal?",
       "big": [[{"t":"16","role":"base","id":"a-base"},{"t":"^(1/2)","role":"index","id":"a-idx"}]],
       "check": {"choices": [
@@ -50,6 +49,7 @@
       "rule": {"text":"Fraction index?\nBottom is the root,\ntop is the power.","say":"Root first, then the power."}
     },
     {
+      "stepsInExample": ["s1", "s3"],
       "instruction": "Root first, then the power. [[Press]] the buttons.",
       "big": [[{"t":"27","role":"base","id":"a-base"},{"t":"^(2/3)","role":"index","id":"a-idx"}]],
       "reveal": [

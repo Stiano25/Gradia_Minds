@@ -311,6 +311,9 @@
       }
     },
     {
+      "stepsInExample": [
+        "s3"
+      ],
       "instruction": "Letters and numbers. [[Press]] each button.",
       "big": [
         [
@@ -382,10 +385,6 @@
       ]
     },
     {
-      "steps": [
-        "s2",
-        "s3"
-      ],
       "instruction": "What is a^8 ÷ a?",
       "big": [
         [
@@ -428,10 +427,6 @@
       }
     },
     {
-      "steps": [
-        "s2",
-        "s3"
-      ],
       "instruction": "Simplify 18x^6 ÷ 6x^2.",
       "big": [
         [
@@ -566,10 +561,6 @@
       }
     },
     {
-      "steps": [
-        "s2",
-        "s3"
-      ],
       "instruction": "Simplify p^7 ÷ p^3.",
       "big": [
         [

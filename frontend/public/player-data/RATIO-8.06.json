@@ -228,6 +228,9 @@
       }
     },
     {
+      "stepsInExample": [
+        "s3"
+      ],
       "instruction": "@tap [[Press]] the buttons for 40 in the ratio 3 : 2.",
       "reveal": [
         {

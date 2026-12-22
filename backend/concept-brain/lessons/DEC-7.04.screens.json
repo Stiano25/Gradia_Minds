@@ -16,6 +16,7 @@
       ]}
     },
     {
+      "stepsInExample": ["s2"],
       "instruction": "Divide 8.4 by 3. [[Press]] the buttons.",
       "big": [[{"t":"8.4 ÷ 3"}]],
       "reveal": [
@@ -37,7 +38,6 @@
       "rule": {"text":"Point straight above the point.\nDivide digit by digit.\nBring down every digit.","say":"The point goes straight up into the answer."}
     },
     {
-      "steps": ["s1", "s2"],
       "instruction": "Work out 6.4 ÷ 2.",
       "big": [[{"t":"6.4 ÷ 2"}]],
       "check": {"choices": [
@@ -47,7 +47,6 @@
       ]}
     },
     {
-      "steps": ["s1", "s2"],
       "instruction": "Work out 0.72 ÷ 8.",
       "big": [[{"t":"0.72 ÷ 8"}]],
       "check": {"choices": [

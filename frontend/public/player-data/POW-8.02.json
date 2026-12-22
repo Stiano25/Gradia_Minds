@@ -253,10 +253,6 @@
       }
     },
     {
-      "steps": [
-        "s2",
-        "s3"
-      ],
       "instruction": "Use a calculator for √(8² + 15²).",
       "big": [
         [
@@ -311,10 +307,6 @@
       }
     },
     {
-      "steps": [
-        "s2",
-        "s3"
-      ],
       "instruction": "√(6² + 8²) = ?",
       "big": [
         [

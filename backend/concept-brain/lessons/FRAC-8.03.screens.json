@@ -15,6 +15,7 @@
       ]}
     },
     {
+      "stepsInExample": ["s3"],
       "instruction": "Work 2/3 × (1/2 + 1/4). [[Press]] the buttons.",
       "big": [[{"t":"2/3 × (1/2 + 1/4)"}]],
       "reveal": [
@@ -51,6 +52,7 @@
       ]}
     },
     {
+      "stepsInExample": ["s5"],
       "instruction": "Ribbon 5 1/2 m; uses 1 1/4 and 3/4. [[Press]] the buttons.",
       "big": [[{"t":"(5 1/2 − (1 1/4 + 3/4)) ÷ 1/2"}]],
       "reveal": [

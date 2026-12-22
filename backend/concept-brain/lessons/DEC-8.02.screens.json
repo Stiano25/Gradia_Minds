@@ -14,6 +14,7 @@
       ]}
     },
     {
+      "stepsInExample": ["s1", "s3"],
       "instruction": "Write 2/3 as a decimal. [[Press]] the buttons.",
       "big": [[{"t":"2/3"}]],
       "reveal": [

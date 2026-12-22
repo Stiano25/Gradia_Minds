@@ -1,4 +1,6 @@
 // Checks the "steps" labels on teaching screens (used by "Show me step N").
+// "steps" is the screen's own step; "stepsInExample" is the fallback, a worked example that shows
+// a step on its own button when no screen is labelled with it.
 // Fails on a label that is not one of the lesson's steps; lists steps that no screen teaches.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -17,7 +19,7 @@ export function checkStepLabels(dir = DIR) {
     lessons++;
     const ids = new Set(node.steps.map((s) => s.id.split('/')[1]));
     const seen = new Set();
-    node.iDoScreens.forEach((sc, i) => (sc.steps || []).forEach((id) => {
+    node.iDoScreens.forEach((sc, i) => [...(sc.steps || []), ...(sc.stepsInExample || [])].forEach((id) => {
       if (ids.has(id)) seen.add(id);
       else unknown.push(`${node.nodeId} screen ${i + 1}: ${id}`);
     }));

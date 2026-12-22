@@ -239,7 +239,6 @@
    }
   },
   {
-   "steps": ["s3", "s4"],
    "instruction": "@point You owe 9, pay back 4. [[Pick]].",
    "size": "sm",
    "big": [
@@ -281,7 +280,6 @@
    }
   },
   {
-   "steps": ["s3", "s4"],
    "instruction": "@point Now try. [[Pick]] the answer.",
    "size": "sm",
    "big": [
@@ -447,7 +445,6 @@
    }
   },
   {
-   "steps": ["s3", "s4"],
    "instruction": "@point Three numbers. [[Start]] with two.",
    "size": "sm",
    "big": [

@@ -17,6 +17,7 @@
       ]}
     },
     {
+      "stepsInExample": ["s3"],
       "instruction": "Round 0.0456 to 2 s.f. [[Press]] the buttons.",
       "big": [[{"t":"0.0456"}]],
       "reveal": [
@@ -45,6 +46,7 @@
       ]}
     },
     {
+      "stepsInExample": ["s4"],
       "instruction": "Write 45962 to 3 s.f. [[Press]] the buttons.",
       "big": [[{"t":"45962"}]],
       "reveal": [

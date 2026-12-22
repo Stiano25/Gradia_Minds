@@ -45,6 +45,7 @@
       "rule": {"text":"Same base?\nSubtract the indices.\nTop minus bottom.","say":"Divide: subtract the bottom index from the top."}
     },
     {
+      "stepsInExample": ["s3"],
       "instruction": "Letters and numbers. [[Press]] each button.",
       "big": [[{"t":"12","id":"n1"},{"t":"a","role":"base","id":"a-base"},{"t":"^8","role":"index","id":"a-idx"},{"t":" ÷ "},{"t":"4","id":"n2"},{"t":"a","role":"base","id":"b-base"}]],
       "reveal": [
@@ -54,7 +55,6 @@
       ]
     },
     {
-      "steps": ["s2", "s3"],
       "instruction": "What is a^8 ÷ a?",
       "big": [[{"t":"a","role":"base","id":"a-base"},{"t":"^8","role":"index","id":"a-idx"},{"t":" ÷ "},{"t":"a","role":"base","id":"b-base"}]],
       "check": {"choices": [
@@ -64,7 +64,6 @@
       ]}
     },
     {
-      "steps": ["s2", "s3"],
       "instruction": "Simplify 18x^6 ÷ 6x^2.",
       "big": [[{"t":"18","id":"n1"},{"t":"x","role":"base","id":"a-base"},{"t":"^6","role":"index","id":"a-idx"},{"t":" ÷ "},{"t":"6","id":"n2"},{"t":"x","role":"base","id":"b-base"},{"t":"^2","role":"index","id":"b-idx"}]],
       "check": {"choices": [
@@ -94,7 +93,6 @@
       "mistake": {"wrong":"p^7 ÷ p^3 = p^10","note":"Dividing cancels p's. Adding is for multiplying."}
     },
     {
-      "steps": ["s2", "s3"],
       "instruction": "Simplify p^7 ÷ p^3.",
       "big": [[{"t":"p","role":"base","id":"a-base"},{"t":"^7","role":"index","id":"a-idx"},{"t":" ÷ "},{"t":"p","role":"base","id":"b-base"},{"t":"^3","role":"index","id":"b-idx"}]],
       "check": {"choices": [

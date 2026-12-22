@@ -117,6 +117,9 @@
       }
     },
     {
+      "stepsInExample": [
+        "s3"
+      ],
       "instruction": "Work out 3.6 + 2.4 ÷ 0.4. [[Press]] the buttons.",
       "big": [
         [
@@ -193,10 +196,6 @@
       }
     },
     {
-      "steps": [
-        "s1",
-        "s2"
-      ],
       "instruction": "Work out 2.5 × (4.2 − 1.7).",
       "big": [
         [
@@ -224,10 +223,6 @@
       }
     },
     {
-      "steps": [
-        "s2",
-        "s3"
-      ],
       "instruction": "Work out 9.6 ÷ 0.3 − 0.8 × 5.",
       "big": [
         [
@@ -255,6 +250,9 @@
       }
     },
     {
+      "stepsInExample": [
+        "s1"
+      ],
       "instruction": "4 pencils, 2 erasers, pay 100. [[Press]] the buttons.",
       "big": [
         [
@@ -327,10 +325,6 @@
       }
     },
     {
-      "steps": [
-        "s2",
-        "s3"
-      ],
       "instruction": "Work out 8.4 − 0.6 × 2.5.",
       "big": [
         [

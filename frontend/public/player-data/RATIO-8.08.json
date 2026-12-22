@@ -335,10 +335,6 @@
       ]
     },
     {
-      "steps": [
-        "s2",
-        "s3"
-      ],
       "instruction": "Quick check.",
       "check": {
         "question": "A bus goes 180 km in 3 hours at a steady speed. How far in 5 hours?",
@@ -458,10 +454,6 @@
       }
     },
     {
-      "steps": [
-        "s2",
-        "s3"
-      ],
       "instruction": "Quick check.",
       "check": {
         "question": "5 kg of sugar costs KSh 600. How much do 8 kg cost?",

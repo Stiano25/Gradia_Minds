@@ -108,6 +108,9 @@
       }
     },
     {
+      "stepsInExample": [
+        "s3"
+      ],
       "instruction": "Work 2/3 × (1/2 + 1/4). [[Press]] the buttons.",
       "big": [
         [
@@ -228,6 +231,9 @@
       }
     },
     {
+      "stepsInExample": [
+        "s5"
+      ],
       "instruction": "Ribbon 5 1/2 m; uses 1 1/4 and 3/4. [[Press]] the buttons.",
       "big": [
         [

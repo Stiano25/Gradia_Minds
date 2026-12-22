@@ -467,10 +467,6 @@
       }
     },
     {
-      "steps": [
-        "s3",
-        "s4"
-      ],
       "instruction": "Quick check.",
       "check": {
         "question": "What is the order of 3 : 4, 5 : 6 and 4 : 7, smallest first?",
@@ -497,6 +493,9 @@
       }
     },
     {
+      "stepsInExample": [
+        "s4"
+      ],
       "instruction": "@tap [[Press]] the buttons for the full working.",
       "reveal": [
         {

@@ -107,6 +107,9 @@
       }
     },
     {
+      "stepsInExample": [
+        "s2"
+      ],
       "instruction": "Work 3.4 × 10. [[Press]] the buttons.",
       "big": [
         [
@@ -180,10 +183,6 @@
       }
     },
     {
-      "steps": [
-        "s1",
-        "s2"
-      ],
       "instruction": "Work out 0.82 × 10.",
       "big": [
         [
@@ -211,10 +210,6 @@
       }
     },
     {
-      "steps": [
-        "s1",
-        "s2"
-      ],
       "instruction": "Work out 4.07 × 1000.",
       "big": [
         [
@@ -242,6 +237,9 @@
       }
     },
     {
+      "stepsInExample": [
+        "s3"
+      ],
       "instruction": "25 g in kg. [[Press]] the buttons.",
       "big": [
         [
@@ -294,10 +292,6 @@
       ]
     },
     {
-      "steps": [
-        "s1",
-        "s3"
-      ],
       "instruction": "Write 93 ÷ 100.",
       "big": [
         [
@@ -325,10 +319,6 @@
       }
     },
     {
-      "steps": [
-        "s1",
-        "s3"
-      ],
       "instruction": "Write 25 g in kg.",
       "check": {
         "choices": [

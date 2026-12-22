@@ -155,6 +155,10 @@
       }
     },
     {
+      "stepsInExample": [
+        "s2",
+        "s3"
+      ],
       "instruction": "@tap [[Press]] the buttons to find 10% of 350.",
       "reveal": [
         {
@@ -443,6 +447,9 @@
       }
     },
     {
+      "stepsInExample": [
+        "s4"
+      ],
       "instruction": "@tap [[Press]] the buttons for the full working.",
       "reveal": [
         {

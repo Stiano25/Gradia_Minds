@@ -15,6 +15,7 @@
       ]}
     },
     {
+      "stepsInExample": ["s1"],
       "instruction": "Work 1/2 × 3/4. [[Press]] the buttons.",
       "big": [[{"t":"1/2 × 3/4"}]],
       "reveal": [
@@ -52,6 +53,7 @@
       ]}
     },
     {
+      "stepsInExample": ["s3"],
       "instruction": "3/5 of a class are girls; 2/3 walk. [[Press]] the buttons.",
       "big": [[{"t":"3/5 × 2/3"}]],
       "reveal": [

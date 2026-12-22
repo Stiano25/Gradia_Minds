@@ -15,6 +15,7 @@
       ]}
     },
     {
+      "stepsInExample": ["s2", "s3"],
       "instruction": "Change 3/4 to a decimal. [[Press]] the buttons.",
       "big": [[{"t":"3/4"}]],
       "reveal": [

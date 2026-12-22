@@ -166,6 +166,10 @@
       }
     },
     {
+      "stepsInExample": [
+        "s2",
+        "s3"
+      ],
       "instruction": "@tap [[Press]] the button to find the rate.",
       "reveal": [
         {
@@ -493,6 +497,9 @@
       }
     },
     {
+      "stepsInExample": [
+        "s4"
+      ],
       "instruction": "@tap [[Press]] the buttons for the full working.",
       "reveal": [
         {

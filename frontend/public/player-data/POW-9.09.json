@@ -234,10 +234,6 @@
       ]
     },
     {
-      "steps": [
-        "s1",
-        "s2"
-      ],
       "instruction": "What does 16^(1/2) equal?",
       "big": [
         [
@@ -276,6 +272,10 @@
       }
     },
     {
+      "stepsInExample": [
+        "s1",
+        "s3"
+      ],
       "instruction": "Root first, then the power. [[Press]] the buttons.",
       "big": [
         [

@@ -6,6 +6,7 @@
       "tap": {"role":"decimal","done":"2.4 is the decimal. One place after the point.","notes":["1 decimal place"],"say":"Ignore the point first, then count places.","wrong":"Tap the decimal number, 2.4."}
     },
     {
+      "stepsInExample": ["s1"],
       "instruction": "Work 2.4 × 3. [[Press]] the buttons.",
       "big": [[{"t":"2.4 × 3"}]],
       "reveal": [

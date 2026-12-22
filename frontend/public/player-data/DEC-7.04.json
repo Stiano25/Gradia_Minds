@@ -117,6 +117,9 @@
       }
     },
     {
+      "stepsInExample": [
+        "s2"
+      ],
       "instruction": "Divide 8.4 by 3. [[Press]] the buttons.",
       "big": [
         [
@@ -203,10 +206,6 @@
       }
     },
     {
-      "steps": [
-        "s1",
-        "s2"
-      ],
       "instruction": "Work out 6.4 ÷ 2.",
       "big": [
         [
@@ -234,10 +233,6 @@
       }
     },
     {
-      "steps": [
-        "s1",
-        "s2"
-      ],
       "instruction": "Work out 0.72 ÷ 8.",
       "big": [
         [

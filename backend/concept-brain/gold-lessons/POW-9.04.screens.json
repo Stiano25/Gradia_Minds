@@ -399,7 +399,6 @@
       ]
     },
     {
-      "steps": ["s2", "s3"],
       "instruction": "@point [[Simplify]] 3^2 × 3^4.",
       "check": {
         "choices": [
@@ -466,7 +465,6 @@
       }
     },
     {
-      "steps": ["s2", "s3"],
       "instruction": "@point [[Evaluate]] 2^2 × 2^1.",
       "check": {
         "choices": [
@@ -826,6 +824,7 @@
       }
     },
     {
+      "stepsInExample": ["s3"],
       "instruction": "@tap Letters work the same way. [[Press]] the buttons.",
       "reveal": [
         {
@@ -887,7 +886,6 @@
       ]
     },
     {
-      "steps": ["s2", "s3"],
       "id": "right-answer-twin",
       "twinOf": "not-right-lure",
       "instruction": "@point [[Pick]] the right answer.",

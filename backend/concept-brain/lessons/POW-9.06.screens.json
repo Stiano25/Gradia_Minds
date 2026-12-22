@@ -60,6 +60,7 @@
       "mistake": {"wrong":"(p^2)^5 = p^25","note":"Do not raise one index to the other. Multiply: 2 × 5 = 10."}
     },
     {
+      "stepsInExample": ["s1", "s3"],
       "instruction": "Numbers and letters. [[Press]] each button.",
       "big": [[{"t":"("},{"t":"2","role":"base","id":"n-base"},{"t":"a","role":"base","id":"a-base"},{"t":"^3","role":"index","id":"a-idx"},{"t":")"},{"t":"^2","role":"index","id":"b-idx"}]],
       "reveal": [

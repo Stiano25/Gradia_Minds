@@ -15,6 +15,7 @@
       ]}
     },
     {
+      "stepsInExample": ["s1", "s3"],
       "instruction": "Work 3/4 ÷ 2. [[Press]] the buttons.",
       "big": [[{"t":"3/4 ÷ 2"}]],
       "reveal": [
@@ -52,6 +53,7 @@
       ]}
     },
     {
+      "stepsInExample": ["s4"],
       "instruction": "Work 2 1/4 ÷ 3. [[Press]] the buttons.",
       "big": [[{"t":"2 1/4 ÷ 3"}]],
       "reveal": [

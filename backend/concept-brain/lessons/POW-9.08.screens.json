@@ -50,7 +50,6 @@
       "rule": {"text":"Negative index?\nFlip: a^-n = 1/a^n.\nThe answer stays positive.","say":"Flip, then make the index positive."}
     },
     {
-      "steps": ["s2", "s3"],
       "instruction": "Work out 5^-2.",
       "big": [[{"t":"5","role":"base","id":"a-base"},{"t":"^−2","role":"index","id":"a-idx"}]],
       "check": {"choices": [
@@ -71,7 +70,6 @@
       ]}
     },
     {
-      "steps": ["s2", "s3"],
       "instruction": "Work out 2^-4.",
       "big": [[{"t":"2","role":"base","id":"a-base"},{"t":"^−4","role":"index","id":"a-idx"}]],
       "check": {"choices": [
@@ -92,7 +90,6 @@
       ]}
     },
     {
-      "steps": ["s2", "s3"],
       "instruction": "Work out (1/2)^-3.",
       "big": [[{"t":"(1/2)^-3"}]],
       "check": {"choices": [

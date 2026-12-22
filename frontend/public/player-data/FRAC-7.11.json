@@ -110,6 +110,10 @@
       }
     },
     {
+      "stepsInExample": [
+        "s2",
+        "s3"
+      ],
       "instruction": "Work 1 1/2 ÷ 3/4. [[Press]] the buttons.",
       "big": [
         [
@@ -240,6 +244,9 @@
       }
     },
     {
+      "stepsInExample": [
+        "s4"
+      ],
       "instruction": "Work 2 1/4 ÷ 1 1/2. [[Press]] the buttons.",
       "big": [
         [

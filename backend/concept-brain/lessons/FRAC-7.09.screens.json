@@ -53,6 +53,7 @@
       ]}
     },
     {
+      "stepsInExample": ["s2", "s3"],
       "instruction": "4 L into 2/3 L cups. [[Press]] the buttons.",
       "big": [[{"t":"4 ÷ 2/3"}]],
       "reveal": [

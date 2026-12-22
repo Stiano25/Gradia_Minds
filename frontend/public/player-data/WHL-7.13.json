@@ -119,6 +119,10 @@
       }
     },
     {
+      "stepsInExample": [
+        "s2",
+        "s4"
+      ],
       "instruction": "Write 132 as a product of primes. [[Press]] the buttons.",
       "big": [
         [

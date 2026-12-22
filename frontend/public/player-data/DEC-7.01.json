@@ -86,10 +86,6 @@
       }
     },
     {
-      "steps": [
-        "s2",
-        "s3"
-      ],
       "instruction": "What does the 2 in 5.28 stand for?",
       "big": [
         [
@@ -124,6 +120,9 @@
       }
     },
     {
+      "stepsInExample": [
+        "s2"
+      ],
       "steps": [
         "s1"
       ],
@@ -176,10 +175,6 @@
       ]
     },
     {
-      "steps": [
-        "s2",
-        "s3"
-      ],
       "instruction": "The 7 in 4.0753: what is it worth?",
       "big": [
         [
@@ -219,10 +214,6 @@
       }
     },
     {
-      "steps": [
-        "s2",
-        "s3"
-      ],
       "instruction": "Total value of 9 in 0.093?",
       "big": [
         [
@@ -257,10 +248,6 @@
       }
     },
     {
-      "steps": [
-        "s2",
-        "s3"
-      ],
       "instruction": "Total value of 8 in 15.678?",
       "big": [
         [

@@ -17,6 +17,7 @@
       ]}
     },
     {
+      "stepsInExample": ["s3"],
       "instruction": "Round 3.2468 to 2 d.p. [[Press]] the buttons.",
       "big": [[{"t":"3.2468"}]],
       "reveal": [

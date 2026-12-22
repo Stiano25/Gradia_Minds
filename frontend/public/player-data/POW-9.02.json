@@ -566,6 +566,9 @@
       }
     },
     {
+      "stepsInExample": [
+        "s3"
+      ],
       "instruction": "Find ∛1728. Press the buttons.",
       "big": [
         [
@@ -651,10 +654,6 @@
       ]
     },
     {
-      "steps": [
-        "s2",
-        "s3"
-      ],
       "instruction": "Your turn. Find this cube root.",
       "big": [
         [

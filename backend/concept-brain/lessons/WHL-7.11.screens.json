@@ -14,6 +14,7 @@
       ]}
     },
     {
+      "stepsInExample": ["s1", "s2", "s3"],
       "instruction": "Test 462 for 6. [[Press]] the buttons.",
       "big": [[{"t":"462"}]],
       "reveal": [

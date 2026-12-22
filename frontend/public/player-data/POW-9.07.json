@@ -333,10 +333,6 @@
       }
     },
     {
-      "steps": [
-        "s1",
-        "s2"
-      ],
       "instruction": "What is (4x)^0?",
       "big": [
         [
@@ -381,6 +377,9 @@
       }
     },
     {
+      "stepsInExample": [
+        "s3"
+      ],
       "instruction": "Bracket or no bracket? [[Press]] the buttons.",
       "big": [
         [
@@ -484,10 +483,6 @@
       }
     },
     {
-      "steps": [
-        "s2",
-        "s3"
-      ],
       "instruction": "Work out 2^0 + 3^0.",
       "big": [
         [
@@ -553,10 +548,6 @@
       }
     },
     {
-      "steps": [
-        "s1",
-        "s2"
-      ],
       "instruction": "Work out (5a)^0.",
       "big": [
         [

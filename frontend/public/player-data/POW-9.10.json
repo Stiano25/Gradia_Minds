@@ -223,10 +223,6 @@
       ]
     },
     {
-      "steps": [
-        "s1",
-        "s2"
-      ],
       "instruction": "Work out log 0.01.",
       "big": [
         [
@@ -289,10 +285,6 @@
       }
     },
     {
-      "steps": [
-        "s1",
-        "s2"
-      ],
       "instruction": "Work out log 100 000.",
       "big": [
         [
@@ -328,10 +320,6 @@
       }
     },
     {
-      "steps": [
-        "s1",
-        "s2"
-      ],
       "instruction": "Work out log 0.1.",
       "big": [
         [
@@ -363,10 +351,6 @@
       }
     },
     {
-      "steps": [
-        "s1",
-        "s2"
-      ],
       "instruction": "Find x if 10^x = 0.00001.",
       "big": [
         [

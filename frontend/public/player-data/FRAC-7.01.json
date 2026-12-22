@@ -110,6 +110,9 @@
       }
     },
     {
+      "stepsInExample": [
+        "s3"
+      ],
       "instruction": "Compare 2/3 and 3/5. [[Press]] the buttons.",
       "big": [
         [

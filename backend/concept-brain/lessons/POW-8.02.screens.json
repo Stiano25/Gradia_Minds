@@ -39,7 +39,6 @@
       "rule": {"text":"One root over the sum:\nkey the bracket first,\nthen press √.","say":"Everything under the root goes in one bracket."}
     },
     {
-      "steps": ["s2", "s3"],
       "instruction": "Use a calculator for √(8² + 15²).",
       "big": [[{"t":"√(8^2 + 15^2)"}]],
       "check": {"choices": [
@@ -59,7 +58,6 @@
       ]}
     },
     {
-      "steps": ["s2", "s3"],
       "instruction": "√(6² + 8²) = ?",
       "big": [[{"t":"√(6^2 + 8^2)"}]],
       "check": {"choices": [

@@ -249,6 +249,9 @@
       }
     },
     {
+      "stepsInExample": [
+        "s4"
+      ],
       "instruction": "Here is the rule. Press the buttons.",
       "rule": {
         "text": "Ignore the points and multiply.\nCount the places in both numbers.\nPut in that many places.",

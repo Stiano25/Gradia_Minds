@@ -15,6 +15,7 @@
       ]}
     },
     {
+      "stepsInExample": ["s2", "s3"],
       "instruction": "Work 6 ÷ 0.3. [[Press]] the buttons.",
       "big": [[{"t":"6 ÷ 0.3"}]],
       "reveal": [

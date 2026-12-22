@@ -119,6 +119,11 @@
       }
     },
     {
+      "stepsInExample": [
+        "s1",
+        "s3",
+        "s4"
+      ],
       "instruction": "Find the GCD of 12 and 18. [[Press]] the buttons.",
       "big": [
         [

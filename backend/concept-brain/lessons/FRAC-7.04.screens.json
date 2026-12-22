@@ -15,6 +15,7 @@
       ]}
     },
     {
+      "stepsInExample": ["s2"],
       "instruction": "Work 3 × 1/4. [[Press]] the buttons.",
       "big": [[{"t":"3 × 1/4"}]],
       "reveal": [
@@ -34,7 +35,6 @@
       "rule": {"text":"Whole × top.\nThe bottom stays the same.\nSimplify or write a mixed number.","say":"Multiply the top and keep the bottom."}
     },
     {
-      "steps": ["s2", "s4"],
       "instruction": "Work out 5 × 2/9.",
       "big": [[{"t":"5 × 2/9"}]],
       "check": {"choices": [
@@ -53,6 +53,7 @@
       ]}
     },
     {
+      "stepsInExample": ["s3", "s4"],
       "instruction": "6 jugs of 3/4 L. [[Press]] the buttons.",
       "big": [[{"t":"6 × 3/4"}]],
       "reveal": [

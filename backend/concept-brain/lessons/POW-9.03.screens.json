@@ -219,6 +219,7 @@
    }
   },
   {
+   "stepsInExample": ["s3"],
    "instruction": "Write it short. Press the buttons.",
    "big": [
     [
@@ -284,7 +285,6 @@
    ]
   },
   {
-   "steps": ["s2", "s3"],
    "instruction": "Quick check.",
    "check": {
     "question": "Which one is 3 × 3 × 3 × 3 × 3?",
@@ -440,7 +440,6 @@
    ]
   },
   {
-   "steps": ["s2", "s3"],
    "instruction": "Quick check.",
    "check": {
     "question": "Which one is 2 × 2 × 2 × 5 × 5?",
@@ -565,7 +564,6 @@
    ]
   },
   {
-   "steps": ["s2", "s3"],
    "instruction": "Quick check.",
    "check": {
     "question": "Write a × a × a × a as a power.",
