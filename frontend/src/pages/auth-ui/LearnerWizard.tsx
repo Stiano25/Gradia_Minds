@@ -153,7 +153,7 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
 
   const submitName = (e: React.FormEvent) => {
     e.preventDefault()
-    if (!first) return setError('Child name is required')
+    if (first.length < 2) return setError('Please enter at least 2 letters.')
     go('gid')
   }
 
@@ -201,7 +201,8 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
       if (err?.status === 401 || err?.status === 403) {
         askPinAgain()
       } else {
-        setError(err?.message || 'Failed to create child profile')
+        // A short server explanation (taken ID, plan limit) is shown; a server or network failure gets plain words.
+        setError(err?.status && err.status < 500 && err.message ? err.message : `We couldn’t add ${first} just now. What you entered is still here, so tap the button to try again.`)
       }
     } finally {
       setBusy(false)
@@ -239,7 +240,11 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
         setNeedGid(true)
         setError(err.message)
       } else {
-        setError(err?.status && err.message ? err.message : 'We could not reach Gradia Minds. Check your connection and try again.')
+        setError(
+          err?.status && err.status < 500 && err.message
+            ? err.message
+            : `${err?.status ? 'Something went wrong on our side.' : 'We couldn’t reach Gradia Minds. Check your connection.'} What you entered is still here. Tap Try again.`,
+        )
       }
     } finally {
       creating.current = false
