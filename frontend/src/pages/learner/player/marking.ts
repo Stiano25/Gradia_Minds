@@ -1,5 +1,11 @@
 export type MarkStatus = 'correct' | 'nudge' | 'wrong' | 'empty'
 
+/**
+ * A listed method mistake is never "So close!", even when it is only a sign or a decimal point.
+ * Set to false to let a listed sign, point, places or rounding slip be called close again.
+ */
+export const LISTED_MISTAKE_NEVER_CLOSE: boolean = true
+
 /** What the small number line on the close sheet draws, from this question's own numbers. */
 export type SlipLine =
   | { kind: 'sign'; size: string; typedNegative: boolean }
@@ -43,6 +49,8 @@ export interface MarkTarget {
   /** Wrong answers that are a small slip, and part-way results. Both are written by the player export. */
   nearOk?: string[]
   partials?: string[]
+  /** The question's listed wrong answers. */
+  distractors?: { value: string }[]
 }
 
 /** What the unit chips say about an answer: no chips, right chip, wrong chip, or none picked. */
@@ -210,6 +218,7 @@ export function markAnswer(
   if (!list && sameValueOtherShape(input, target.answer)) {
     return { status: 'nudge', text: 'That is the right value. Write it in the form the question asks for.' }
   }
+  if (LISTED_MISTAKE_NEVER_CLOSE && isListed(input, target)) return { status: 'wrong' }
   if (oneOf(input, target.partials, target)) return { status: 'wrong', part: true }
   const close = closeSlip(input, target) ?? nearSlip(input, target)
   return close ? { status: 'wrong', close } : { status: 'wrong' }
@@ -236,6 +245,15 @@ function roundingLine(ex: number, lo: number, hi: number, step: number): SlipLin
     exact: minusSign(exact),
     at: Math.min(1, Math.max(0, (ex - lo) / (hi - lo))),
   }
+}
+
+/** The typed answer is one of the question's listed wrong answers, however the number is spelled. */
+export function isListed(input: string, target: MarkTarget): boolean {
+  const typed = plainNumber(input, target.form)
+  return (target.distractors ?? []).some((d) => {
+    const listed = plainNumber(d.value, target.form)
+    return sameValue(d.value, input, target.form) || (typed !== null && listed !== null && near(typed, listed))
+  })
 }
 
 /** The typed plain number is one of these values. */

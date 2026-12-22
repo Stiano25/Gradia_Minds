@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { markAnswer } from '../../frontend/src/pages/learner/player/marking.ts';
+import { markAnswer, LISTED_MISTAKE_NEVER_CLOSE } from '../../frontend/src/pages/learner/player/marking.ts';
 
 const mark = (typed, answer, extra = {}) => markAnswer(typed, { answer, accepted: [], ...extra });
 
@@ -68,4 +68,20 @@ test('one or ten out is not close where counting the start dot is the method mis
       }
     }
   }
+});
+
+test('no listed mistake in the exported lessons is called close', { skip: !LISTED_MISTAKE_NEVER_CLOSE }, () => {
+  const dir = new URL('../../frontend/public/player-data/', import.meta.url);
+  const called = [];
+  for (const file of fs.readdirSync(dir).filter((f) => f !== 'index.json')) {
+    const d = lesson(file.replace('.json', ''));
+    for (const q of [d.youDoCheck, ...Object.values(d.bands).flat(), ...Object.values(d.partners).flat()]) {
+      for (const x of q.distractors) if (markAnswer(x.value, q).close) called.push(`${d.nodeId} ${q.id ?? 'check'}: ${x.value}`);
+    }
+  }
+  assert.deepEqual(called.slice(0, 10), [], `${called.length} listed mistakes called close`);
+});
+
+test('a listed sign slip is not called close', { skip: !LISTED_MISTAKE_NEVER_CLOSE }, () => {
+  assert.equal(mark('5', '-5', { distractors: [{ value: '5' }] }).close, undefined);
 });
