@@ -487,10 +487,8 @@ function Voice(p: RoundMomentProps) {
     return undefined
   }, [])
   const sb = p.stepBack
-  // A step-back takes the third line: it says why the lead button goes back a step.
-  const third = sb
-    ? [sb.earlierTitle ? `This one builds on ${sb.earlierTitle}. A quick look there will help.` : "Let's keep practising this one.", stepBackText(sb)].filter(Boolean).join(' ')
-    : c.v3
+  // A step-back takes the third line: one short sentence on what to do next. "Show me" has the missed step.
+  const third = sb ? (sb.earlierTitle ? `Take a quick look at ${sb.earlierTitle} first.` : "Let's keep practising this one.") : c.v3
   const lines = [c.head, c.v2, third].map((l) => l.split(' '))
   const totalWords = lines.reduce((n, l) => n + l.length, 0)
   const lit = Math.floor(prog * totalWords * 1.08)
@@ -504,7 +502,7 @@ function Voice(p: RoundMomentProps) {
   let barAt = 0
   let wordAt = 0
   return (
-    <div ref={root} className={`fm-in-root fm-ph fm-voice${sb ? ' fm-long' : ''}${!done ? ' fm-talk' : ''}${start.lift ? ' fm-lift' : ''}`}>
+    <div ref={root} className={`fm-in-root fm-ph fm-voice${!done ? ' fm-talk' : ''}${start.lift ? ' fm-lift' : ''}`}>
       <div className="fm-lh">
         <Close onClick={p.onBack} />
         <span>{p.data.lessonTitle}</span>
