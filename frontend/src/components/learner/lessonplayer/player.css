@@ -491,6 +491,8 @@ button.tl-seg::before { content: ""; position: absolute; inset: -16px -1.5px; }
 .tl-root.tl-dark .tl-meta { order: 0; }
 .tl-root.tl-dark .tl-prompt { order: 1; font: 600 clamp(24px, 7.6vw, 30px)/1.28 var(--head); letter-spacing: -.02em; color: #14111F; text-align: center; text-wrap: balance; }
 .tl-root.tl-dark .tl-prompt.long { font-size: clamp(19px, 5.6vw, 23px); line-height: 1.35; }
+.tl-root.tl-dark .tl-prompt.sum { font-size: clamp(36px, 12vw, 52px); line-height: 1.15; }
+.tl-root.tl-dark .tl-lead { order: 1; margin: 0 0 6px; font: 600 20px/1.3 var(--head); color: #6b6879; text-align: center; }
 .tl-root.tl-dark .tl-prompt .tl-pn { font: inherit; letter-spacing: inherit; }
 .tl-root.tl-dark .tl-tag { order: 2; display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin: 16px 0 0; padding: 0; border: 0; }
 .tl-root.tl-dark .tl-tag:has(.tl-tag-text) { order: -1; margin: 0 0 14px; }

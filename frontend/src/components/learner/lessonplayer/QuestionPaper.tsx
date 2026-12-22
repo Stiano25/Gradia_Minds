@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react'
 import { prettyPowers as pp } from '@/pages/learner/player/prettyPowers'
 import { partLetters } from '@/pages/learner/player/prettyOps'
+import { isShortSum, splitQuestion } from '@/pages/learner/player/splitQuestion'
 import { GlossLine, HearButton, plainInstruction } from './ReadAid'
 import { splitDigits } from './handwritten'
 import './player.css'
@@ -19,7 +20,9 @@ interface Props {
 
 /** The question on a clear white paper panel: small tagged instruction, then a large Encode Sans prompt with Lexend numbers. */
 export function QuestionPaper({ icon: Icon, instruction, tagText, meta, prompt }: Props) {
-  const shown = partLetters(pp(prompt))
+  // We do / You do (they pass an instruction): the question shows once, big, with only what is left of the line under it.
+  const split = instruction !== undefined ? splitQuestion(prompt, instruction) : null
+  const shown = partLetters(pp(split?.big ?? prompt))
   return (
     <div className="tl-paper tl-qcard">
       {meta && <p className="tl-meta">{meta}</p>}
@@ -29,14 +32,15 @@ export function QuestionPaper({ icon: Icon, instruction, tagText, meta, prompt }
         </span>
         {instruction !== undefined ? (
           <>
-            <GlossLine text={instruction} />
+            {split?.under ? <GlossLine text={split.under} /> : null}
             <HearButton text={plainInstruction(instruction)} label="Hear the top line" />
           </>
         ) : (
           <p className="tl-tag-text">{tagText}</p>
         )}
       </div>
-      <p className={`tl-prompt ${shown.length > 140 ? 'long' : ''}`}>{splitDigits(shown, 'tl-pn')}</p>
+      {split?.lead ? <p className="tl-lead">{split.lead}</p> : null}
+      <p className={`tl-prompt ${shown.length > 140 ? 'long' : ''}${split && isShortSum(shown) ? ' sum' : ''}`}>{splitDigits(shown, 'tl-pn')}</p>
     </div>
   )
 }

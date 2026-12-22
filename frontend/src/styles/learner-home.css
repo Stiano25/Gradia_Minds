@@ -36,7 +36,7 @@
 /* top row: avatar + first name left, card count right */
 .lh-top { position: relative; z-index: 5; padding: calc(10px + env(safe-area-inset-top)) 0 0; color: #F3F2F7; }
 .lh-top[data-guard] .lh-top-in { padding-right: 140px; }
-@media (min-width: 1000px) { .lh-top[data-guard] .lh-top-in { padding-right: 32px; } }
+@media (min-width: 1000px) { .lh-top[data-guard] .lh-top-in { padding-right: max(32px, 140px - max(0px, (100vw - var(--col)) / 2)); } }
 .lh-top-in { display: flex; align-items: center; justify-content: space-between; min-height: 44px; max-width: var(--col); margin: 0 auto; padding: 0 20px; }
 .lh-who { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .lh-av { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; }
