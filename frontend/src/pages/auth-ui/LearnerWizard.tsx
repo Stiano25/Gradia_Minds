@@ -1,4 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { Handover } from '../landing/onboarding/Handover'
+import { clearChildPrefill, readChildPrefill } from '../landing/onboarding/prefill'
 import { PinKeypad } from '../../components/auth/PinKeypad'
 import { Link } from 'react-router-dom'
 import { api } from '@/lib/api'
@@ -51,6 +53,14 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
   const [busy, setBusy] = useState(false)
   const [relock, setRelock] = useState(false)
   const [createdId, setCreatedId] = useState('')
+  // Straight after sign-up: the child's name, Gradia ID and grade were already asked.
+  const [prefill] = useState(() => (mode === 'onboard' ? readChildPrefill() : null))
+  useEffect(() => {
+    if (!prefill) return
+    setName(prefill.name)
+    setGid(prefill.gid)
+    setGrade(prefill.grade)
+  }, [prefill])
 
   const first = name.trim()
   const go = (s: Step) => {
@@ -90,7 +100,7 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
       ? undefined
       : prev[step]
         ? { label: 'Back', onClick: () => go(prev[step] as Step) }
-        : { label: backLabel, onClick: onBack }
+        : { label: backLabel, onClick: () => { clearChildPrefill(); onBack() } }
 
   const submitPin = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -167,6 +177,7 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
         ...(gid.trim() ? { gradiaId: gid.trim().toLowerCase() } : {}),
       })
       setCreatedId((created && created.gradiaId) || '')
+      clearChildPrefill()
       go('done')
     } catch (err: any) {
       if (err?.status === 401 || err?.status === 403) {
@@ -375,6 +386,8 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
       ),
     })
   }
+
+  if (prefill) return <Handover name={first} gradiaId={createdId} onLater={onFinish} />
 
   // done (onboard only)
   return (
