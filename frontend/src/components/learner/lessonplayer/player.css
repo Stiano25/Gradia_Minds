@@ -508,6 +508,7 @@ button.tl-seg::before { content: ""; position: absolute; inset: -16px -1.5px; }
 .tl-root.tl-dark .tl-eq { font-family: var(--head); font-weight: 600; letter-spacing: -.02em; }
 .tl-root.tl-dark .tl-eq.xs.tl-qbig { font: 600 clamp(22px, 6.6vw, 28px)/1.28 var(--head); letter-spacing: -.02em; }
 .tl-root.tl-dark .tl-eq.xs.tl-qbig .tl-pn { font: inherit; }
+.tl-root.tl-dark .tl-qinstr .tl-instr { margin: 0; min-height: 0; text-align: center; font: 600 clamp(22px, 6.6vw, 28px)/1.28 var(--head); letter-spacing: -.02em; color: inherit; text-wrap: balance; }
 .tl-root.tl-dark .tl-top { position: absolute; left: 26px; top: 20px; z-index: 6; margin: 0; }
 .tl-root.tl-dark .tl-back { min-height: 40px; margin: 0; background: #F1F0F5; border-color: #E2E0EC; }
 .tl-root.tl-dark .tl-line { font-size: 16px; }
@@ -858,6 +859,8 @@ button.tl-seg::before { content: ""; position: absolute; inset: -16px -1.5px; }
 /* Recap rows: room for the highlight at both ends, so the fit-to-width shrink does not run to its floor. */
 .tl-root.tl-dark .tl-stage .tl-recap .tl-eq { padding-inline: 10px; box-sizing: border-box; }
 .tl-root.tl-dark .tl-stage .tl-recap { margin-top: 56px; }
+/* Room between an explainer and the button under it, so a stacked fraction does not look tight. */
+.tl-root.tl-dark .tl-sheet5 :is(.tl-yesbar, .tl-note.sun.panel) { padding-bottom: 10px; }
 /* On a phone the answered check steps aside for the rule or the worked mistake (group2 l3, l5). */
 @media (max-width: 767px) {
   .tl-root.tl-dark .tl-stage.tl-has-rule :is(.tl-stage-tag, .tl-eq),
@@ -878,7 +881,7 @@ button.tl-seg::before { content: ""; position: absolute; inset: -16px -1.5px; }
   .tl-root.tl-dark .tl-meta, .tl-root.tl-dark .tl-tag-text, .tl-root.tl-dark .tl-stage .tl-stage-tag { font-size: 16px; }
   .tl-root.tl-dark .tl-paper .tl-instr { font-size: 18px; }
   .tl-root.tl-dark .tl-stage .tl-eq:not(.md):not(.xs) { font-size: 72px; }
-  .tl-root.tl-dark .tl-stage .tl-eq.md, .tl-root.tl-dark .tl-stage .tl-eq.xs, .tl-root.tl-dark .tl-stage .tl-eq.xs.tl-qbig { font-size: clamp(30px, 3vw, 38px); }
+  .tl-root.tl-dark .tl-stage .tl-eq.md, .tl-root.tl-dark .tl-stage .tl-eq.xs, .tl-root.tl-dark .tl-stage .tl-eq.xs.tl-qbig, .tl-root.tl-dark .tl-stage .tl-qinstr .tl-instr { font-size: clamp(30px, 3vw, 38px); }
   .tl-root.tl-dark .tl-stage .tl-rule { font-size: clamp(28px, 3vw, 36px); }
   .tl-root.tl-dark .tl-stage:has(.tl-eq) .tl-rule { font-size: 26px; }
   .tl-root.tl-dark .tl-stage.tl-has-rule .tl-eq:not(.md):not(.xs) { font-size: 48px; }
