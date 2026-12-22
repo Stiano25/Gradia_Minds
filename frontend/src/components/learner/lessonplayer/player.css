@@ -487,7 +487,7 @@ button.tl-seg::before { content: ""; position: absolute; inset: -16px -1.5px; }
 /* The white card: question paper and I do stage */
 .tl-root.tl-dark .tl-paper, .tl-root.tl-dark .tl-stage { margin: 14px 14px 0; border: 0; border-radius: 26px; background: linear-gradient(180deg, #fff, #F7F6F2); color: #14111F; box-shadow: 0 1px 0 #fff inset, 0 30px 60px -20px rgba(0, 0, 0, .8); }
 .tl-root.tl-dark .tl-paper { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 26px 20px 22px; animation: tl-fadeUp .35s both; }
-.tl-root.tl-dark .tl-meta, .tl-root.tl-dark .tl-tag-text, .tl-root.tl-dark .tl-stage-tag { margin: 0 0 14px; font: 400 13px/1.3 var(--body); color: #6b6879; text-align: center; text-transform: none; }
+.tl-root.tl-dark .tl-meta, .tl-root.tl-dark .tl-tag-text, .tl-root.tl-dark .tl-stage-tag { margin: 0 0 14px; font: 400 14px/1.3 var(--body); color: #6b6879; text-align: center; text-transform: none; }
 .tl-root.tl-dark .tl-meta { order: 0; }
 .tl-root.tl-dark .tl-prompt { order: 1; font: 600 clamp(24px, 7.6vw, 30px)/1.28 var(--head); letter-spacing: -.02em; color: #14111F; text-align: center; text-wrap: balance; }
 .tl-root.tl-dark .tl-prompt.long { font-size: clamp(19px, 5.6vw, 23px); line-height: 1.35; }
@@ -566,6 +566,10 @@ button.tl-seg::before { content: ""; position: absolute; inset: -16px -1.5px; }
 .tl-root.tl-dark .tl-ansbox.sc-close .tl-answer:not(:focus) { color: transparent; -webkit-text-fill-color: transparent; }
 .tl-root.tl-dark .tl-cir path { stroke: #14111F; }
 .tl-root.tl-dark .tl-car path { stroke: #14111F; }
+/* So close: a small ring centred on the slipped digit, clear of its neighbours. */
+.tl-root.tl-dark .tl-slp:not(.gap) .tl-cir { left: 50%; transform: translateX(-50%); width: calc(100% + 12px); min-width: 26px; height: 36px; margin-top: -18px; }
+.tl-root.tl-dark .tl-cir path { stroke-width: 3; }
+.tl-root.tl-dark .tl-car { top: calc(100% + 7px); }
 .tl-root.tl-dark .tl-sdisc, .tl-root.tl-dark .tl-stab { display: none; }
 .tl-root.tl-dark .tl-units { margin: 0; justify-content: center; }
 .tl-root.tl-dark .tl-units-label { color: #9a97aa; font-size: 14px; letter-spacing: .04em; }
@@ -644,7 +648,7 @@ button.tl-seg::before { content: ""; position: absolute; inset: -16px -1.5px; }
 .tl-root.tl-dark .tl-intro { background: none; }
 .tl-root.tl-dark .tl-open { margin: 14px 14px 0; padding: 24px 20px 22px; width: auto; max-width: none; flex: 1 1 auto; border-radius: 26px; background: linear-gradient(180deg, #fff, #F7F6F2); color: #14111F; box-shadow: 0 1px 0 #fff inset, 0 30px 60px -20px rgba(0, 0, 0, .8); animation: tl-fadeUp .4s both; display: flex; flex-direction: column; justify-content: center; }
 .tl-root.tl-dark .tl-open .tl-band-title { margin: 0 auto; color: #14111F; text-align: center; font: 600 28px/1.2 var(--head); letter-spacing: -.02em; }
-.tl-root.tl-dark .tl-open-h { margin: 18px 0 14px; text-align: center; font: 400 13px/1.3 var(--body); color: #6b6879; letter-spacing: 0; }
+.tl-root.tl-dark .tl-open-h { margin: 18px 0 14px; text-align: center; font: 400 14px/1.3 var(--body); color: #6b6879; letter-spacing: 0; }
 .tl-root.tl-dark .tl-path li { padding-bottom: 14px; gap: 12px; }
 .tl-root.tl-dark .tl-path li:not(:last-child)::before { top: 38px; bottom: 2px; background: #E2E0EC; }
 .tl-root.tl-dark .tl-pc { width: 34px; height: 34px; font-size: 15px; }
@@ -707,7 +711,7 @@ button.tl-seg::before { content: ""; position: absolute; inset: -16px -1.5px; }
 /* Tapped amount: yellow marker box. Amount still to tap: small yellow curve underneath. */
 .tl-root.tl-dark .tl-stage .tl-eq .tl-base.ring-on { margin: 0; background: #FFC81E; color: #14111F; }
 .tl-root.tl-dark .tl-stage .tl-eq .tl-base .tl-ring { display: none; }
-.tl-root.tl-dark .tl-stage .tl-eq .tl-base.want:not(.ring-on) { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 8'%3E%3Cpath d='M2 2 Q12 10 22 2' fill='none' stroke='%23FFC81E' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center calc(100% + 4px) / .8em .3em; }
+.tl-root.tl-dark .tl-stage .tl-eq .tl-base.want:not(.ring-on) { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 8'%3E%3Cpath d='M2 2 Q12 10 22 2' fill='none' stroke='%23FFC81E' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center bottom / .8em .3em; padding-bottom: .16em; }
 
 /* Sheet: no icon chip in front of the instruction; the explainer replaces the instruction and the other options */
 .tl-root.tl-dark .tl-sheet5 .tl-hd-ico { display: none; }
@@ -789,16 +793,24 @@ button.tl-seg::before { content: ""; position: absolute; inset: -16px -1.5px; }
 .tl-root.tl-dark .tl-mistake .wrongtxt { display: inline-block; padding: 2px 10px; border-radius: 8px; background: #FFC81E; }
 .tl-root.tl-dark .tl-mistake .why { margin-top: 12px; font: 500 18px/1.4 var(--hand); color: #027A3B; text-wrap: balance; }
 .tl-root.tl-dark .tl-stage .tl-recap { width: 100%; max-width: 100%; }
+/* A fixed row width, so the fit-to-width shrink can finish (a shrink-to-fit row always overflowed by its highlight). */
+.tl-root.tl-dark .tl-stage .tl-recap .tl-eq { align-self: stretch; --g: .45em; }
+.tl-root.tl-dark .tl-cempty { font-size: 14px; }
 .tl-root.tl-dark .tl-slp.gap { width: 34px; }
 .tl-root.tl-dark .tl-slp.gap .tl-cir { width: 46px; height: 40px; margin-top: -21px; margin-left: -23px; }
 .tl-root.tl-dark .tl-stage .tl-txt.tl-hl { padding: 0 6px; margin: 0 2px; }
 
 /* The rule (app-concepts/group2 l3): set like the question text, not handwritten. */
 .tl-root.tl-dark .tl-stage .tl-rule { width: 100%; box-sizing: border-box; padding: 0; font: 600 clamp(24px, 7.6vw, 30px)/1.3 var(--head); letter-spacing: -.02em; color: #14111F; transform: none; text-wrap: balance; }
-.tl-root.tl-dark .tl-stage .tl-rule::before { content: 'The rule'; display: block; margin-bottom: 14px; font: 400 13px/1.3 var(--body); letter-spacing: 0; color: #6b6879; }
+.tl-root.tl-dark .tl-stage .tl-rule::before { content: 'The rule'; display: block; margin-bottom: 14px; font: 400 14px/1.3 var(--body); letter-spacing: 0; color: #6b6879; }
 .tl-root.tl-dark .tl-stage .tl-rule span { font-family: inherit; font-size: inherit; font-weight: inherit; color: inherit; }
 .tl-root.tl-dark .tl-stage .tl-rule .txt { display: block; }
 .tl-root.tl-dark .tl-stage .tl-rule .ul { display: none; }
+/* Short wide screens have no phone auto-fit: a rule under its check is set smaller so it is not cut off by the dock. */
+@media (min-width: 768px) and (max-height: 860px) {
+  .tl-root.tl-dark .tl-stage:has(.tl-eq) .tl-rule { font-size: 21px; }
+  .tl-root.tl-dark .tl-stage:has(.tl-eq) .tl-rule::before { margin-bottom: 4px; }
+}
 .tl-root.tl-dark .tl-stage:has(.tl-rule):not(:has(.tl-eq)) .tl-stage-tag { display: none; }
 
 /* Leave sheet (group2 l15): dark like the dock. It is drawn beside .tl-root, not inside it. */
