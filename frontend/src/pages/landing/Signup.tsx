@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuthStore } from '@/store/useAuthStore'
+import { NOTICE_VERSION } from '@/lib/noticeVersion'
 import type { PlayerIndexEntry, PlayerNode } from '@/pages/learner/player/types'
 import { GradeStep, NameStep, SubjectStep } from './onboarding/ChildSteps'
 import { PickStep } from './onboarding/PickStep'
@@ -9,7 +10,7 @@ import { RecapStep } from './onboarding/RecapStep'
 import { PasswordStep, TextStep } from './onboarding/AccountSteps'
 import { GidStep } from './onboarding/GidStep'
 import { ConsentStep } from './onboarding/ConsentStep'
-import { writeChildPrefill } from './onboarding/prefill'
+import { markConsented, writeChildPrefill } from './onboarding/prefill'
 
 const DRAFT_KEY = 'gradia-signup-draft'
 const STEPS = ['child', 'grade', 'subject', 'pick', 'sample', 'recap', 'name', 'email', 'phone', 'password', 'gid', 'consent'] as const
@@ -129,6 +130,7 @@ export const Signup = () => {
 
   const check = (s: Step): string => {
     if (s === 'child' && !child) return "Please enter your child's first name."
+    if (s === 'child' && child.length < 2) return 'Please enter at least 2 letters.'
     if (s === 'name' && !name.trim()) return 'Please enter your full name.'
     if (s === 'email' && !email.trim()) return 'Please enter your email address.'
     if (s === 'email' && !/^\S+@\S+\.\S+$/.test(email.trim())) return 'Please check your email address.'
@@ -167,7 +169,7 @@ export const Signup = () => {
         whatsapp_opt_in: whatsappOptIn,
         is_adult: true,
         privacy_accepted: true,
-        privacy_version: '2026-12-18',
+        privacy_version: NOTICE_VERSION,
       })
 
       if (!result.success) {
@@ -177,7 +179,10 @@ export const Signup = () => {
       }
 
       // Adding the child needs the parent PIN, set on the next page: carry the child's details there.
-      writeChildPrefill({ name: child, gid, grade })
+      if (result.user) {
+        writeChildPrefill({ name: child, gid, grade, parentId: result.user.id })
+        markConsented(result.user.id)
+      }
       try {
         sessionStorage.removeItem(DRAFT_KEY)
       } catch {
