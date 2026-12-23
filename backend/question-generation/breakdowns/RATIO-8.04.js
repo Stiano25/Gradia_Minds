@@ -19,7 +19,7 @@ function walk({ text, qty, amt, qtyT, amtT, after = {}, asked, top, per, many, b
   ]);
   const found = seg.filter((x) => typeof x !== 'string').map((x) => x.k);
   const taps = {
-    qty: tap('qty', `Tap the number of ${many}.`, `${qtyT} is how many ${many} there are.`),
+    qty: tap('qty', `Tap the number of ${many}.`, `${qtyT}: the ${many} to share between.`),
     amt: tap('amt', money ? 'Tap the money paid.' : `Tap the number of ${top}.`, money ? `${amtT} pays for all ${num(qty)} ${many}.` : `${amtT} covers all ${num(qty)} ${many}.`),
     asked: tap('asked', 'Tap what the question asks for.', money ? `The price of just one ${per}.` : `How many ${top} for just one ${per}.`, { dim: 1 }),
   };

@@ -114,7 +114,7 @@ const example = arrange(make('t-easy-mangoes', { p: 20, q: 60 }, { answer: '12',
 
 export default {
   nodeId: 'RATIO-R.01',
-  steps: ['Write the percent as a fraction', 'Divide by the bottom number', 'Multiply by the top number', 'Check the size makes sense'],
+  steps: ['Write the percent as a fraction', 'Divide by the bottom number', 'Take the parts you need', 'Check the size makes sense'],
   example,
   build,
 };

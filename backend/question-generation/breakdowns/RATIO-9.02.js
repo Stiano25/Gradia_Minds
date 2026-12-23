@@ -262,7 +262,7 @@ const example = arrange(make('t-easy-trees', { n1: 3, d1: 4, j1: 60, n2: 5, j2: 
 
 export default {
   nodeId: 'RATIO-9.02',
-  steps: ['Find one worker for one day', 'Build up the new group', 'Divide or multiply to finish', 'Check it builds back'],
+  steps: ['Find one worker for one day', 'Work out what a group does', 'Work out what is asked', 'Check it builds back'],
   example,
   build,
 };

@@ -2,7 +2,7 @@
 import { num, segment, tap, check, work, mineFor, arrange, key, shorten } from './lib.js';
 
 // from / to: the amount at the start and at the end; fromT / toT their words in the question.
-function walk({ text, from, to, fromT, toT, fromLead, toLead, asked, brief, thing, served }) {
+function walk({ text, from, to, fromT, toT, fromLead, toLead, asked, brief, thing, last, served }) {
   const up = to > from;
   const [hi, lo] = up ? [to, from] : [from, to];
   const change = hi - lo;
@@ -55,7 +55,7 @@ function walk({ text, from, to, fromT, toT, fromLead, toLead, asked, brief, thin
     text: seg,
     ...shorten(seg, ['From ', key('from', fromT, 'g'), ' to ', key('to', toT, 'y'), '. Find ', key('asked', brief, 'u'), '.']),
     s,
-    done: { draw: { lines }, sub: rounded ? `The ${word} is about ${ans}%.` : `That is a ${ans}% ${word}.` },
+    done: { draw: { lines }, sub: rounded ? `The ${word} is about ${ans}%.` : last?.(ans) ?? `That is a ${ans}% ${word}.` },
     ans,
   };
 }
@@ -90,8 +90,8 @@ function make(id, p, served, index, text) {
         : run(p.a.old, p.a.next, num, { thing: 'the population' });
     case 't-exam-trader':
       return index
-        ? run(p.buy, p.sold2, money, { toLead: 'same price', asked: 'percentage loss', brief: 'the percentage loss', thing: 'the money' })
-        : run(p.buy, p.sold, money, { asked: 'percentage profit', brief: 'the percentage profit', thing: 'the money' });
+        ? run(p.buy, p.sold2, money, { toLead: 'same price', asked: 'percentage loss', brief: 'the percentage loss', last: (v) => `The loss is ${v}%.` })
+        : run(p.buy, p.sold, money, { asked: 'percentage profit', brief: 'the percentage profit', last: (v) => `The profit is ${v}%.` });
     default: throw new Error(`no recipe for ${id}`);
   }
 }

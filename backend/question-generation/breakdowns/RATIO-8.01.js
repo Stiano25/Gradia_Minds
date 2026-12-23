@@ -43,8 +43,8 @@ function walk({ text, amounts, order, asked, small, served, brief }) {
   if (convert.length) {
     const c = convert[0];
     const f = c.by;
-    const [opts, is] = f === 1000 ? [['10', '100', '1000'], '10 × 100'] : f === 100 ? [['10', '100', '1000'], '10 × 10'] : f === 60 ? [['6', '10', '60', '100'], '6 × 10'] : [['10', '100', '1000'], '1000 ÷ 100'];
-    s.push(check(`How many ${small} make 1 ${c.unitOne}?`, opts, String(f), `${num(f)} ${small} make 1 ${c.unitOne}.`,
+    const [opts, is] = f === 1000 ? [['10', '100', '1,000'], '10 × 100'] : f === 100 ? [['10', '100', '1000'], '10 × 10'] : f === 60 ? [['6', '10', '60', '100'], '6 × 10'] : [['10', '100', '1000'], '1000 ÷ 100'];
+    s.push(check(`How many ${small} make 1 ${c.unitOne}?`, opts, num(f), `${num(f)} ${small} make 1 ${c.unitOne}.`,
       `Think of one ${c.unitOne} cut into ${small}.`, { step: 0, is }));
     s.push(work(`Write every amount in ${small}.`,
       { lines: [...convert.map((a) => `${a.v} × ${num(a.by)} = *${num(a.v * a.by)}* ${small}`)] },

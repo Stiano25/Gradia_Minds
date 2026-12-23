@@ -9,8 +9,8 @@ function walk({ text, kind, n1, unit, n2, pay, many, one, val, n1T, c1T, asked, 
   const pair = `${num(n1)} ${n1 === 1 ? one : many} ↔ ${val(c1)}`;
   const seg = segment(text, [{ k: 'n1', t: n1T, m: 'y' }, { k: 'c1', t: c1T, m: 'g' }, { k: 'asked', t: asked, m: 'u', last: true }]);
   const taps = {
-    n1: tap('n1', `Tap the number of ${many} you know.`, `${n1T} goes with one known amount.`),
-    c1: tap('c1', `Tap what goes with those ${many}.`, `${c1T} belongs to all ${num(n1)} ${many} together.`),
+    n1: tap('n1', `Tap the number of ${many} you know.`, `${n1T}: keep it with its own amount.`),
+    c1: tap('c1', 'Tap the other amount you know.', `${c1T} goes with ${num(n1)} ${many}.`),
     asked: tap('asked', 'Tap what the question asks for.', askSay, { dim: 1 }),
   };
   const s = [

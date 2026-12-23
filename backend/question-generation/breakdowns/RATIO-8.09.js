@@ -144,7 +144,7 @@ function make(id, p, served, index, text) {
       if (index === 1) return crew('pumps', `needed to empty the same tank in ${d2} hours`);
       return time('pumps', 'how long will the remaining pumps take', p.left3, {
         more: [{ k: 'extra', t: `${p.broken} of the ${n1} pumps`, m: 'y' }],
-        extra: { say: `${p.broken} of them stop working.`, ins: 'Count the pumps still working.', line: `${n1} − ${p.broken} = *${p.left3}*`, after: `Now ${p.left3} ${p.left3 === 1 ? 'pump does' : 'pumps do'} the work.` },
+        extra: { say: `${p.broken} of them ${p.broken === 1 ? 'stops' : 'stop'} working.`, ins: 'Count the pumps still working.', line: `${n1} − ${p.broken} = *${p.left3}*`, after: `Now ${p.left3} ${p.left3 === 1 ? 'pump does' : 'pumps do'} the work.` },
       });
     case 't-exam-food':
       if (index === 0) return time('learners', `for ${n2} learners`, n2);

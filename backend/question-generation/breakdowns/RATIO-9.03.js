@@ -47,16 +47,17 @@ function walk({ text, times, goal, unit, units, job, asked, brief, askSay, extra
       `${right}. Top and bottom were multiplied alike.`, 'Whatever the bottom was multiplied by, do to the top.',
       { step: 1, only: 1, is: `1/${f.t}`, draw: { lines: [`1/${f.t} = ?`] } }));
   }
-  s.push(work(f ? 'Give the shares the same bottom.' : 'The bottoms already match.', { lines: used.map((x, i) => `1/${x.t} = ${tops[i]}/${L}`) },
+  s.push(work(f ? 'Give the shares the same bottom.' : 'The bottoms already match.', { lines: used.map((x, i) => (x.t === L ? `1/${L} stays the same` : `1/${x.t} = ${tops[i]}/${L}`)) },
     'Same size pieces, so they can be combined.', { step: 1, ...mineFor(served, { 4: 'That is just the shared bottom. Now use the tops.' }) }));
   const out = `${total}/${L}`;
-  const chain = [sum, ...new Set([out, rTxt])].join(' = ');
+  // Two short lines rather than one that wraps in the middle.
+  const chain = [`${sum} = ${out}`, ...(out === rTxt ? [] : [`${out} = ${rTxt}`])];
   const isShare = goal === 'share';
   s.push(check(`What is ${sum}?`, [...new Set([out, `${total}/${2 * L}`, `${total + 1}/${L}`])], out, `${out}: the tops combine, the bottom stays.`,
     'Keep the bottom. Work with the tops only.', { step: 1, only: 1, is: sum }));
-  s.push(work(used.some((x) => x.sign < 0) ? 'Take the shares away.' : 'Add the shares.', { lines: [isShare ? `${[sum, ...(out === rTxt ? [] : [out])].join(' = ')} = [${rTxt}]` : chain] },
+  s.push(work(used.some((x) => x.sign < 0) ? 'Take the shares away.' : 'Add the shares.', { lines: isShare ? [...chain.slice(0, -1), chain.at(-1).replace(/= ([^=]*)$/, '= [$1]')] : chain },
     `That is ${rTxt} of the ${job} each ${unit}.`, { step: 1, ...(isShare ? { ans } : {}), ...mineFor(served, { 2: 'Do not add the bottoms. Make them match, then add tops.' }) }));
-  let lines = [chain], sub;
+  let lines = chain, sub;
   if (isShare) {
     s.push(work('Keep it as a share.', { lines: [`${rTxt} of the ${job}`] }, `The question asks for a share, not a time.`,
       { step: 2, ...mineFor(served, { 3: 'No time is asked here. Keep the share of one.' }) }));
@@ -72,7 +73,7 @@ function walk({ text, times, goal, unit, units, job, asked, brief, askSay, extra
     s.push(work('Take it from the whole job.', { lines: [`1 − ${fracTxt(did)} = [${fracTxt(left)}]`] }, 'The whole job counts as 1.',
       { step: 2, ans, ...mineFor(served, { 3: 'That is the share done. Take it from the whole.', 5: 'Give the whole fraction, not only the top number.' }) }));
     s.push(work('Check the two shares.', { lines: [`${fracTxt(did)} + ${fracTxt(left)} = 1`] }, 'Done and left make the whole job.', { step: 3 }));
-    lines = [chain, `${k} × ${rTxt} = ${fracTxt(did)}`, `1 − ${fracTxt(did)} = [${fracTxt(left)}]`];
+    lines = [...chain, `${k} × ${rTxt} = ${fracTxt(did)}`, `1 − ${fracTxt(did)} = [${fracTxt(left)}]`];
     sub = `${fracTxt(left)} of the ${job} is still left.`;
   } else {
     s.push(check(`How many ${units} for the whole ${job}?`, [...new Set([num(T), num(T + 1), num(L === T ? T * 2 : L)])], num(T), `${num(T)}: each ${unit} does ${rTxt}.`,
@@ -83,7 +84,7 @@ function walk({ text, times, goal, unit, units, job, asked, brief, askSay, extra
         3: half ? `That is for the whole ${job}. Only half is needed.` : `That is the share each ${unit}. Now find the time.`,
         5: 'The top number is not the time. Divide 1 by the share.',
       }) }));
-    lines = [chain, `1 ÷ ${rTxt} = [${num(T)}]`];
+    lines = [...chain, `1 ÷ ${rTxt} = [${num(T)}]`];
     if (half) {
       const h = T / 2;
       s.push(check('How many halves make a whole?', ['1', '2', '4'], '2', 'Two halves make one whole.', 'Cut one thing into halves and count them.', { step: 2, is: '1 + 1' }));

@@ -18,6 +18,9 @@ function question(text, shown, asked, askSay, ratioSays) {
   return { seg, taps };
 }
 
+// A fraction and what it becomes, or that it needs no change.
+const rewritten = (x, y, to) => (`${x}/${y}` === to ? `${to} stays the same` : `${x}/${y} = ${to}`);
+
 // Screens that turn the ratios into fractions with one bottom.
 function sameBottom(rs, served) {
   const fr = rs.map(([n, d]) => ({ n, d }));
@@ -33,7 +36,7 @@ function sameBottom(rs, served) {
   s.push(work('Write each ratio as a fraction.', { lines: rs.map(([x, y]) => `${x} ÷ ${y} = ${x}/${y}`) }, 'First number on top, second number below, every time.',
     { step: 0, ...mineFor(served, { 4: 'Keep the first number on top for every ratio.' }) }));
   const i = fr.findIndex((f) => f.d !== c.L);
-  const lines = rs.map(([x, y], j) => `${x}/${y} = ${raw[j]}`);
+  const lines = rs.map(([x, y], j) => rewritten(x, y, raw[j]));
   if (i >= 0) {
     const f = fr[i];
     const right = raw[i];
@@ -73,7 +76,7 @@ function pick({ text, rs, shown, brief, asked, small, whose, say, ratioSays, ser
     text: q.seg,
     ...shortQ(q.seg, shown, asked, 'Question: ', brief),
     s,
-    done: { draw: { lines: rs.map(([x, y], j) => `${x}/${y} = ${c.raw[j]}`) }, sub: whose(best, colon(win), size) },
+    done: { draw: { lines: rs.map(([x, y], j) => rewritten(x, y, c.raw[j])) }, sub: whose(best, colon(win), size) },
     ans: served.answer,
   };
 }
@@ -98,7 +101,7 @@ function order({ text, rs, shown, brief, asked, desc, say, ratioSays, served }) 
     text: q.seg,
     ...shortQ(q.seg, shown, asked, 'Order: ', brief),
     s,
-    done: { draw: { lines: idx.map((i) => `${rs[i][0]}/${rs[i][1]} = ${c.raw[i]}`) }, sub: `${cap(first)} first: ${idx.map((i) => colon(rs[i])).join(', ')}.` },
+    done: { draw: { lines: idx.map((i) => rewritten(rs[i][0], rs[i][1], c.raw[i])) }, sub: `${cap(first)} first: ${idx.map((i) => colon(rs[i])).join(', ')}.` },
     ans: served.answer,
   };
 }

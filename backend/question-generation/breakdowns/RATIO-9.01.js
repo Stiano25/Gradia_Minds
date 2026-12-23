@@ -26,8 +26,8 @@ function walk({ text, start, want, changes, asked, ans, served }) {
     start: ['Tap the amount you start from.', `${start.t} is the amount that will change.`],
     asked: ['Tap what the question asks for.', `The ${want} after the change.`],
     ...Object.fromEntries(changes.flatMap((c, i) => [
-      [`from${i}`, [`Tap the ${c.name} at first.`, `${c.fromT}: the old value.`]],
-      [`to${i}`, [`Tap the new ${c.name}.`, `${c.toT}: the new value.`]],
+      [`from${i}`, [`Tap the first number of ${c.name}.`, `${c.fromT}: the old value.`]],
+      [`to${i}`, [`Tap the new number of ${c.name}.`, `${c.toT}: the new value.`]],
     ])),
   };
   const s = seg.filter((x) => typeof x !== 'string').map((x) => tap(x.k, ...say[x.k], x.k === 'asked' ? { dim: 1 } : {}));
