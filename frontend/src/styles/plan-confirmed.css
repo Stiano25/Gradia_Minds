@@ -76,6 +76,11 @@
   .plc.is-multi .plc-q { margin: 16px 0 10px; }
   .plc-h { font-size: 26px; }
 }
+/* The smallest phones: a smaller picture for one child, so the whole name shows above the head */
+@container plc (max-width: 340px) and (max-height: 600px) {
+  .plc-world .plc-kid.is-one { width: 76%; }
+  .plc-world .plc-initial.is-one { width: 52%; }
+}
 /* Tablet held upright: the phone layout, larger */
 @container plc (min-width: 700px) and (orientation: portrait) {
   .plc-h { font-size: 42px; }

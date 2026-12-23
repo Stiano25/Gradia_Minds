@@ -43,13 +43,20 @@ const withLids = (character: string, skin: string | null) =>
 
 /** For a child with no drawn picture: green rings and their initial, standing where the character would. */
 const letterLayers = (name: string, p: string) => {
-  const letter = (Array.from(name.trim())[0] ?? '?').toUpperCase().replace(/[<>&"]/g, '?')
+  // Accents are dropped so no mark pokes out of the letter's box.
+  const letter = (Array.from(name.trim().normalize('NFD'))[0] ?? '?').toUpperCase().replace(/[<>&"]/g, '?')
   const rings = [150, 115, 80].map((r) => `<circle cx="126" cy="128" r="${r}" fill="#fff" opacity=".1"/>`).join('')
+  // J and Q hang below the line (22 units against a 92 cap height), so they are made smaller and lifted
+  // until their lowest point stands on the floor shadow like every other letter.
+  const tail = /[JQ]/.test(letter) ? 22 : 0
+  const scale = 92 / (92 + tail)
+  const base = 138 - tail * scale
+  const size = `style="font-size:${124 * scale}px"`
   // Its own box (see LETTER_BOX): the whole letter, its thickness and floor shadow are always inside it.
-  const depth = Array.from({ length: 12 }, (_, i) => `<text x="100" y="${150 - i}" fill="#026B34">${letter}</text>`).join('')
+  const depth = Array.from({ length: 12 }, (_, i) => `<text x="100" y="${base + 12 - i}" ${size} fill="#026B34">${letter}</text>`).join('')
   return {
     background: `<defs><linearGradient id="${p}b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3BE38A"/><stop offset="1" stop-color="#038A43"/></linearGradient></defs><rect x="-200" y="-200" width="600" height="600" fill="url(#${p}b)"/>${rings}`,
-    character: `<defs><linearGradient id="${p}f" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#D5F3E2"/></linearGradient></defs><ellipse cx="100" cy="151" rx="58" ry="9" fill="#14111F" opacity=".22"/><g class="plc-letter" text-anchor="middle">${depth}<text x="100" y="138" fill="url(#${p}f)">${letter}</text></g>`,
+    character: `<defs><linearGradient id="${p}f" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#D5F3E2"/></linearGradient></defs><ellipse cx="100" cy="151" rx="58" ry="9" fill="#14111F" opacity=".22"/><g class="plc-letter" text-anchor="middle">${depth}<text x="100" y="${base}" ${size} fill="url(#${p}f)">${letter}</text></g>`,
   }
 }
 
@@ -86,6 +93,49 @@ const BigName = ({ name, className }: { name: string; className: string }) => {
   return <span ref={ref} className={className}>{name}</span>
 }
 
+/**
+ * A band's name stops short of the picture: it is measured against the leftmost thing actually drawn
+ * (mane, star point, hat brim), and shrinks, or breaks at a hyphen, to leave a clear gap.
+ */
+const BandName = ({ name, className }: { name: string; className: string }) => {
+  const ref = useRef<HTMLSpanElement>(null)
+  useLayoutEffect(() => {
+    const el = ref.current
+    const band = el?.parentElement
+    if (!el || !band) return
+    let active = true
+    const fit = () => {
+      if (!active) return
+      el.style.cssText = ''
+      // Four or more children: the name is on its own strip under the picture, nothing to avoid.
+      const art = band.querySelector('.plc-art')
+      if (!art || band.closest('.is-k4')) return
+      const room = art.getBoundingClientRect().left - el.getBoundingClientRect().left - 16
+      el.style.maxWidth = 'none'
+      el.style.overflow = 'visible'
+      const max = parseFloat(getComputedStyle(el).fontSize)
+      const sizeFor = () => Math.min(max, (max * room) / el.getBoundingClientRect().width)
+      let size = sizeFor()
+      // A long double name reads better on two lines than very small on one.
+      if (size < max * 0.65 && name.includes('-')) {
+        el.style.whiteSpace = 'normal'
+        el.style.width = 'min-content'
+        size = sizeFor()
+      }
+      el.style.fontSize = `${size}px`
+    }
+    fit()
+    void document.fonts.ready.then(fit)
+    const observer = new ResizeObserver(fit)
+    observer.observe(band)
+    return () => {
+      active = false
+      observer.disconnect()
+    }
+  }, [name])
+  return <span ref={ref} className={className}>{name}</span>
+}
+
 /** One child's picture: background, name, character, soft shade. `big` is the single-child screen. */
 const World = ({ child, big }: { child: FamilyProfile; big?: boolean }) => {
   const prefix = useSvgPrefix()
@@ -103,13 +153,13 @@ const World = ({ child, big }: { child: FamilyProfile; big?: boolean }) => {
       dangerouslySetInnerHTML={{ __html: layers.background }}
     />
   )
-  const nameTag = big ? <BigName name={name} className={nameClass} /> : <span className={nameClass}>{name}</span>
+  const nameTag = big ? <BigName name={name} className={nameClass} /> : <BandName name={name} className={nameClass} />
   const character = (
     <svg
       className={art ? `plc-kid ${big ? 'is-one' : 'is-col'}` : `plc-initial ${big ? 'is-one' : 'is-col'}`}
       viewBox={art ? (big ? '26 44 200 156' : '52 58 148 142') : LETTER_BOX}
       aria-hidden="true"
-      dangerouslySetInnerHTML={{ __html: layers.character }}
+      dangerouslySetInnerHTML={{ __html: `<g class="plc-art">${layers.character}</g>` }}
     />
   )
   return (
