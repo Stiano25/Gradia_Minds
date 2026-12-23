@@ -342,8 +342,10 @@ export function checkBreakdown(bd, { text, answer, earlier, distractors, steps }
   // 1. The question, and the tap keys.
   let appended = ''; // the earlier answer added to the question, once it is proved to be the stored one
   // A part (b) may carry the stored part (a) question in front of its own words, word for word.
-  const asked = earlier?.[0]?.prompt ? shownText(earlier[0].prompt) : null;
-  const lead = text !== undefined && asked && joined.startsWith(`${asked} ${text}`) ? `${asked} ` : '';
+  // Part (c) may carry the stored (a) and (b) in front, in order.
+  const fronts = (earlier ?? []).filter((e) => e.prompt).map((_, i, all) => all.slice(0, i + 1).map((e) => shownText(e.prompt)).join(' '));
+  const asked = text === undefined ? undefined : fronts.find((f) => joined.startsWith(`${f} ${text}`));
+  const lead = asked ? `${asked} ` : '';
   const body = joined.slice(lead.length);
   if (text !== undefined && body !== text) {
     const extra = body.startsWith(text) ? body.slice(text.length) : null;
