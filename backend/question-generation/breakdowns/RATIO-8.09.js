@@ -33,14 +33,14 @@ function walk({ text, kind, mode, n1, d1, n2, d2, extra, marks, brief, ans, serv
   const up = mode === 'time' ? n2 > n1 : d2 < d1;
   let q, opts, right, why;
   if (mode === 'time') {
-    q = k.speed ? (up ? 'A faster bus: what about the time?' : 'A slower speed: what about the time?') : `${up ? 'Extra' : 'Fewer'} ${k.who}: what about the ${k.what}?`;
+    q = k.speed ? (up ? 'A faster bus: what about the time?' : 'A slower speed: what about the time?') : `${up ? 'More' : 'Fewer'} ${k.who}: what about the ${k.what}?`;
     if (k.speed) q = up ? 'A higher speed: what about the time?' : 'A lower speed: what about the time?';
-    opts = [`Fewer ${k.what}`, `Extra ${k.what}`];
+    opts = [`Fewer ${k.what}`, `More ${k.what}`];
     right = opts[up ? 0 : 1];
     why = k.speed ? 'Going faster covers the same road in less time.' : `The same job shared ${up ? 'by more' : 'by fewer'} ${k.who}.`;
   } else {
-    q = `${up ? 'Less' : 'Extra'} time: what about the ${k.speed ? 'speed' : k.who}?`;
-    opts = k.speed ? ['Faster', 'Slower'] : [`Extra ${k.who}`, `Fewer ${k.who}`];
+    q = `${up ? 'Less' : 'More'} time: what about the ${k.speed ? 'speed' : k.who}?`;
+    opts = k.speed ? ['Faster', 'Slower'] : [`More ${k.who}`, `Fewer ${k.who}`];
     right = opts[up ? 0 : 1];
     why = k.speed ? 'Less time for the same road needs more speed.' : `Finishing ${up ? 'sooner' : 'later'} needs ${up ? 'more' : 'fewer'} ${k.who}.`;
   }
@@ -128,7 +128,7 @@ function make(id, p, served, index, text) {
     case 't-easy-learners': return time('learners', `if it feeds ${n2} learners`, n2);
     case 't-easy-pumps': return crew('pumps', `empty the same tank in ${d2} hours`);
     case 't-std-workers': return time('workers', `How long will ${n2} workers take`, n2);
-    case 't-std-machines': return time('machines', `${n2} such machines`, n2);
+    case 't-std-machines': return time('machines', `How many days will ${n2} such machines take`, n2);
     case 't-std-crew': return crew('workers', `repair the same road in ${d2} days`);
     case 't-std-join': return time('learners', 'How many days', n2, {
       more: [{ k: 'extra', t: `${p.extra} more learners`, m: 'y' }],

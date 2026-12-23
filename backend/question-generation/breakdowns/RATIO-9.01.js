@@ -39,7 +39,7 @@ function walk({ text, start, want, changes, asked, ans, served }) {
   changes.forEach((c, i) => {
     const more = c.to > c.from;
     const goesUp = more === (c.dir === 'direct');
-    s.push(check(`${more ? 'Extra' : 'Fewer'} ${c.name}: what about the ${want}?`, ['They go up', 'They go down'], goesUp ? 'They go up' : 'They go down',
+    s.push(check(`${more ? 'More' : 'Fewer'} ${c.name}: what about the ${want}?`, ['They go up', 'They go down'], goesUp ? 'They go up' : 'They go down',
       c.dir === 'direct' ? 'Yes. They move the same way: direct.' : 'Yes. They move opposite ways: indirect.', 'Picture it with everything else kept the same.', { step: 1 }));
   });
   s.push(work('Say how each one moves.', { lines: changes.map((c) => `${c.name}: ${c.dir}`) }, 'Direct moves the same way. Indirect moves the opposite way.',

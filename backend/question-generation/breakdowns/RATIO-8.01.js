@@ -91,7 +91,7 @@ function walk({ text, amounts, order, asked, small, served, brief }) {
     s,
     done: {
       draw: { lines: ns.map((n, i) => `${num(n)} ÷ ${num(g)} = ${num(out[i])}`) },
-      sub: word ? `${names.join(' to ')} is ${ratio}.` : `${before} in simplest form is ${ratio}.`,
+      sub: word ? `${names.join(' to ').replace(/^./, (c) => c.toUpperCase())} is ${ratio}.` : `${before} in simplest form is ${ratio}.`,
     },
     ans: served.answer,
   };

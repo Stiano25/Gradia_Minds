@@ -49,7 +49,7 @@ function sameBottom(rs, served) {
     1: 'Single numbers cannot decide it. Use the same bottom first.',
     2: 'The second numbers alone cannot decide. Use the same bottom.',
   });
-  s.push(work(c.changed.length ? 'Give them all the same bottom.' : 'Check the bottom numbers.', { lines },
+  s.push(work(c.changed.length ? (tops.length > 2 ? 'Give them all the same bottom.' : 'Give both the same bottom.') : 'Check the bottom numbers.', { lines },
     c.changed.length ? 'Same size pieces now, so the tops can be compared.' : 'The bottoms already match, so the tops can be compared.', { step: 1, ...mine }));
   return { s, L: c.L, tops, raw };
 }
@@ -117,7 +117,7 @@ function make(id, p, served, index, text) {
   const mixes = id === 't-exam-paint' ? { brief: rs.map(([a, b]) => `${a} to ${b}`) } : {};
   const oneList = (asked, desc) => order({
     text, rs, shown: id === 't-exam-paint' ? paint : rs.length === 3 ? [list.join(', ')] : list, ...mixes, asked, desc, served,
-    say: desc ? 'All of them, biggest first.' : 'All of them, smallest first.',
+    say: `${rs.length > 2 ? 'All of them' : 'Both of them'}, ${desc ? 'biggest' : 'smallest'} first.`,
     ratioSays: rs.length === 3 ? () => `${COUNT[3][0].toUpperCase()}${COUNT[3].slice(1)} ratios, each with a first and second number.` : parts,
   });
   switch (id) {
