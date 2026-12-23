@@ -30,3 +30,20 @@ Round-done and celebration screens, end-of-round feedback questions, keypad, ans
 `npm run build` passes. Screenshots before and after at 360, 390, 768, 1280 in the project handover folder, `buttons-overlaps-renders/buttons/`.
 Not rendered: add-learner name and later steps, Not me sheet, shared-phone idle warning, Show me breakdown, quick-check small Next, Grade 1 to 3 learn path, delete/save/reset sheets in settings.
 The lesson preview page draws the light player; for the pictures the dark class was added to match the real one.
+
+## Merge of the app redesign review branch (23 Dec 2026)
+Rule used: the review branch's flow, wording and removed things win; this branch's shared buttons and layout fixes are kept.
+
+| File | Conflict | Resolved |
+|---|---|---|
+| lessonplayer/IDoScreens.tsx (stage) | our `tl-has-notes` class against their `plain` (no "I do" tag in the sign-up sample) | Both kept |
+| lessonplayer/IDoScreens.tsx (last button) | our `MainButton` against their `lastLabel` on the old button | `MainButton` with `lastLabel` |
+| lessonplayer/LessonPlayer.tsx (icons) | `Star` (ours) against `Play` (theirs) | Neither: the question that used `Star` is removed, and the shared button draws the play triangle |
+| auth-ui/LearnerWizard.tsx | our `MainButton` with the Gradia ID check against their button without it | `MainButton`, disabled when busy or not consented (Gradia ID step is gone) |
+| onboarding/onboarding.css | their old `.ob-btn` and `.ob-ghost` looks against our shared stylesheet | Old looks left out; `.ob-link` added to the focus outline rule |
+
+After the merge: Save and Cancel for changing the Gradia ID at handover now use the shared buttons (Save small, no arrow), and the small main button without an arrow got even side padding (`main-button.css`).
+
+Renders: project handover folder, `buttons-overlaps-renders/onboarding-merged/` (whole parent flow at 360, 390, 768, 1280; grade 7 and 9 short lessons at 360 and 390; player buttons at 360 and 390).
+
+Found, not changed: on the single "You do" check the answer locks after one go, so "Fix it" on a near miss only closes the sheet and leaves "Work through it together". The review branch does the same.
