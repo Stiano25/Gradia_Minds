@@ -14,7 +14,7 @@ import { oneLine } from '@/pages/learner/player/oneLine'
  * Round done, the approved finishing moments (handover handoff-finishing-moments-build-2026-12-19):
  *   1A the thread (a chat with the learner's own avatar), 1B the voice note, 1C the story.
  * Headings and sub lines come from round-done-lines-v1.md. Every line names the round's real work.
- * One variant per round, in turn (thread, voice note, story) by round number. Wide screens: finishing.css.
+ * Only the voice note shows for now (Stiano, Dec 22); SHOWN below says which ones do. Wide screens: finishing.css.
  */
 
 export type Mark = 'right' | 'wrong' | 'close'
@@ -445,12 +445,15 @@ function Voice(p: RoundMomentProps) {
   const { marks } = p.data
   const [prog, setProg] = useState(0)
   const [done, setDone] = useState(false)
+  // Once the choices are up they stay up: "Play again" only replays the note.
+  const [ready, setReady] = useState(false)
+  const [asked] = useState(p.askCheckin)
   const [tip, setTip] = useState<number | null>(null)
   const raf = useRef(0)
   const root = useRef<HTMLDivElement>(null)
   const start = useLift(p.onStartNext)
-  const run = (a: (typeof acts)[number]) => (a.kind === 'next' ? start.go : a.run)
-  useMomentKeys(root, () => { if (done) run(acts[0])() }, p.onBack)
+  const run = (a: (typeof acts)[number]) => (a.kind === 'next' || a.label === 'Keep practising here' ? start.go : a.run)
+  useMomentKeys(root, () => { if (ready) run(acts[0])() }, p.onBack)
   const items = p.data.items && p.data.items.length === marks.length ? p.data.items : []
   const play = () => {
     cancelAnimationFrame(raf.current)
@@ -460,7 +463,10 @@ function Voice(p: RoundMomentProps) {
       const q = Math.min(1, (now - t0) / D)
       setProg(q)
       if (q < 1) raf.current = requestAnimationFrame(tick)
-      else setDone(true)
+      else {
+        setDone(true)
+        setReady(true)
+      }
     }
     setDone(false)
     raf.current = requestAnimationFrame(tick)
@@ -470,6 +476,7 @@ function Voice(p: RoundMomentProps) {
     if (reduce) {
       setProg(1)
       setDone(true)
+      setReady(true)
     } else {
       const t = window.setTimeout(play, 600)
       return () => {
@@ -479,7 +486,10 @@ function Voice(p: RoundMomentProps) {
     }
     return undefined
   }, [])
-  const lines = [c.head, c.v2, c.v3].map((l) => l.split(' '))
+  const sb = p.stepBack
+  // A step-back takes the third line: one short sentence on what to do next. "Show me" has the missed step.
+  const third = sb ? (sb.earlierTitle ? `Take a quick look at ${sb.earlierTitle} first.` : "Let's keep practising this one.") : c.v3
+  const lines = [c.head, c.v2, third].map((l) => l.split(' '))
   const totalWords = lines.reduce((n, l) => n + l.length, 0)
   const lit = Math.floor(prog * totalWords * 1.08)
   // One cluster per question: bigger for a harder one, split for a part of a multi-part question.
@@ -491,8 +501,6 @@ function Voice(p: RoundMomentProps) {
   const nb = bars.reduce((t, x) => t + x.length, 0)
   let barAt = 0
   let wordAt = 0
-  const sb = p.stepBack
-  const stepLine = sb ? stepBackText(sb) : null
   return (
     <div ref={root} className={`fm-in-root fm-ph fm-voice${!done ? ' fm-talk' : ''}${start.lift ? ' fm-lift' : ''}`}>
       <div className="fm-lh">
@@ -549,23 +557,16 @@ function Voice(p: RoundMomentProps) {
             </span>
           )
         })}
-        {sb && done && (
-          <span className="ln l2 show">
-            {sb.earlierTitle ? `This one builds on ${sb.earlierTitle}. A quick look there will help.` : ''}
-            {stepLine ? ` ${stepLine}` : ''}
-          </span>
-        )}
-        {done && p.askCheckin && <div style={{ marginTop: 16 }}><RateRow onRate={p.onRate} /></div>}
+        {/* Its space is held before it shows and after a rating, so nothing on the screen moves. */}
+        {asked && <div className={`fm-vask${ready && p.askCheckin ? '' : ' fm-wait'}`}><RateRow onRate={p.onRate} /></div>}
       </div>
-      {done && (
-        <div className="fm-chips st" role="group" aria-label="What next">
-          {acts.map((a, i) => (
-            <button key={a.label} type="button" className={`fm-chip${i === 0 ? ' pri' : ''}`} style={{ animationDelay: `${i * 0.09}s` }} onClick={run(a)}>
-              {a.label}
-            </button>
-          ))}
-        </div>
-      )}
+      <div className={`fm-chips st${sb ? ' sb' : ''}${ready ? '' : ' fm-wait'}`} role="group" aria-label="What next">
+        {acts.map((a, i) => (
+          <button key={a.label} type="button" className={`fm-chip${i === 0 ? ' pri' : ''}`} style={{ animationDelay: `${i * 0.09}s` }} onClick={run(a)}>
+            {a.label}
+          </button>
+        ))}
+      </div>
       <Side me={me} />
     </div>
   )
@@ -717,6 +718,10 @@ function forDisplay(d: RoundMomentData): RoundMomentData {
   }
 }
 
+const MOMENTS = { thread: Thread, voice: Voice, story: Story }
+/** The variants in use, taken in turn by round number. Add 'thread' or 'story' to bring one back. */
+const SHOWN: (keyof typeof MOMENTS)[] = ['voice']
+
 export function RoundMomentStage(props: RoundMomentProps): ReactPortal {
   const data = useMemo(() => forDisplay(props.data), [props.data])
   const sb = props.stepBack
@@ -725,12 +730,11 @@ export function RoundMomentStage(props: RoundMomentProps): ReactPortal {
     data,
     stepBack: sb && { ...sb, earlierTitle: sb.earlierTitle && oneLine(sb.earlierTitle), stepLabel: sb.stepLabel && oneLine(sb.stepLabel) },
   }
-  // The step-back is always on the thread, where there is room for its choices.
-  const variant = p.stepBack ? 0 : (Math.max(1, p.data.round) - 1) % 3
+  const Moment = MOMENTS[SHOWN[(Math.max(1, p.data.round) - 1) % SHOWN.length]]
   const label = 'Round done'
   return createPortal(
     <div className="fm" role="dialog" aria-modal="true" aria-label={label}>
-      {variant === 0 ? <Thread {...p} /> : variant === 1 ? <Voice {...p} /> : <Story {...p} />}
+      <Moment {...p} />
     </div>,
     document.body,
   )
