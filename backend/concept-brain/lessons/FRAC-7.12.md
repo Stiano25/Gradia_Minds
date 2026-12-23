@@ -12,14 +12,14 @@ Family: Fractions (FRAC) · Level 7.12 · Hard prerequisites: FRAC-7.02 (add fra
 
 ## I do
 **Example A (plain): Find the common difference and the next term of 1/3, 5/6, 4/3, ...**
-1. A sequence goes up (or down) by the same amount each time. Find it: 5/6 - 1/3. Common bottom 6: 5/6 - 2/6 = 3/6 = 1/2.
-2. Check the next pair: 4/3 - 5/6 = 8/6 - 5/6 = 3/6 = 1/2. Same, so the difference is **1/2**.
+1. A sequence goes up (or down) by the same amount each time. Find it: 5/6 − 1/3. Common bottom 6: 5/6 − 2/6 = 3/6 = 1/2.
+2. Check the next pair: 4/3 − 5/6 = 8/6 − 5/6 = 3/6 = 1/2. Same, so the difference is **1/2**.
 3. Next term = 4/3 + 1/2 = 8/6 + 3/6 = 11/6 = **1 5/6**.
-4. ~~5/6 - 1/3 = (5 - 1)/(6 - 3) = 4/3~~ (margin note: "The terms only grow a little, from 1/3 to 5/6. A difference of 4/3 would give 1/3 + 4/3 = 5/3, not 5/6. Rewrite with the same bottom first.")
+4. ~~5/6 − 1/3 = (5 − 1)/(6 − 3) = 4/3~~ (margin note: "The terms only grow a little, from 1/3 to 5/6. A difference of 4/3 would give 1/3 + 4/3 = 5/3, not 5/6. Rewrite with the same bottom first.")
 
 **Example B (mixed numbers): Find the 6th term of 3/4, 1 1/6, 1 7/12, ...**
-1. Difference: 1 1/6 - 3/4. Common bottom 12: 1 1/6 = 1 2/12 = 14/12, and 3/4 = 9/12. 14/12 - 9/12 = **5/12**.
-2. Check: 1 7/12 - 1 1/6 = 7/12 - 2/12 = 5/12. Same.
+1. Difference: 1 1/6 − 3/4. Common bottom 12: 1 1/6 = 1 2/12 = 14/12, and 3/4 = 9/12. 14/12 − 9/12 = **5/12**.
+2. Check: 1 7/12 − 1 1/6 = 7/12 − 2/12 = 5/12. Same.
 3. Keep adding 5/12: 4th term 1 7/12 + 5/12 = 2. 5th term 2 + 5/12 = 2 5/12. 6th term 2 5/12 + 5/12 = 2 10/12 = **2 5/6**.
 4. Shortcut check: 6th term = first term + 5 steps of 5/12 = 3/4 + 25/12 = 9/12 + 25/12 = 34/12 = 2 5/6.
 
@@ -29,8 +29,8 @@ Family: Fractions (FRAC) · Level 7.12 · Hard prerequisites: FRAC-7.02 (add fra
 - Wrong → show the step table, highlight the failing step from the mistake map, go to We do.
 
 ## We do
-1. Next term of 2/5, 7/10, 1, ... (s1) → 7/10 - 2/5 = 7/10 - 4/10 = 3/10. Check 1 - 7/10 = 3/10. Next = 1 + 3/10 = **1 3/10**.
-2. Next term of 2 1/2, 1 5/6, 1 1/6, ... (s3, goes down) → 2 1/2 - 1 5/6 = 2/3 and 1 5/6 - 1 1/6 = 2/3. Subtract: 1 1/6 - 2/3 = 7/6 - 4/6 = 3/6 = **1/2**.
+1. Next term of 2/5, 7/10, 1, ... (s1) → 7/10 − 2/5 = 7/10 − 4/10 = 3/10. Check 1 − 7/10 = 3/10. Next = 1 + 3/10 = **1 3/10**.
+2. Next term of 2 1/2, 1 5/6, 1 1/6, ... (s3, goes down) → 2 1/2 − 1 5/6 = 2/3 and 1 5/6 − 1 1/6 = 2/3. Subtract: 1 1/6 − 2/3 = 7/6 − 4/6 = 3/6 = **1/2**.
 3. First term 1/2, common difference 1/6. Find the 5th term (s3, s4) → 4 steps of 1/6 is 4/6. 1/2 + 4/6 = 3/6 + 4/6 = 7/6 = **1 1/6**.
 
 ## You do — rounds of 5 (illustration)

@@ -85,7 +85,7 @@ function calc(root, served, { sub, unitWords, full }) {
 
   const addSubCheck = (sym, m, step, extra = {}) => {
     const other = sym === '−' ? m.x.n + m.y.n : (Math.abs(m.x.n - m.y.n) || m.res.n + 1);
-    return check(`What is ${m.ready}?`, [m.out, sym === '−' ? `${m.res.n}/0` : `${m.res.n}/${2 * m.L}`, `${other === m.res.n ? other + 1 : other}/${m.L}`], m.out,
+    return check(`What is ${m.ready}?`, [m.out, `${m.res.n}/${2 * m.L}`, `${other === m.res.n ? other + 1 : other}/${m.L}`], m.out,
       `${m.out}. ${sym === '−' ? 'Take the tops away' : 'Add the tops'}, keep the bottom.`,
       sym === '−' ? `Keep the bottom, ${m.L}. Take ${m.y.n} from ${m.x.n}.` : `Keep the bottom, ${m.L}. Add ${m.x.n} and ${m.y.n}.`,
       { step, ...extra, is: m.ready, draw: { lines: [`${m.ready} = ?`] } });

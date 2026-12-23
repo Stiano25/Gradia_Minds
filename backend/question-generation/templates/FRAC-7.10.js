@@ -90,7 +90,13 @@ export default {
       band: 'easy',
       kind: 'plain',
       wording: 'Work out',
-      sample: (rng) => ({ a: unit(rng.pick([2, 3, 4])), b: unit(rng.pick([3, 4, 5, 6, 8])) }),
+      sample: (rng) => {
+        const a = unit(rng.pick([2, 3, 4]));
+        for (;;) {
+          const b = unit(rng.pick([3, 4, 5, 6, 8]));
+          if (b.d !== a.d) return { a, b };
+        }
+      },
       build({ a, b }) {
         return { wording: 'Work out', parts: [divFF(a, b, `Work out ${show(a)} ÷ ${show(b)}. Type the answer.`)] };
       },
@@ -101,7 +107,8 @@ export default {
       kind: 'plain',
       wording: 'How many fit',
       sample: (rng) => {
-        const a = proper(rng, [3, 4, 5, 6]);
+        let a;
+        do { a = proper(rng, [3, 4, 5, 6]); } while (a.n === 1);
         return { a, b: unit(a.d) };
       },
       build({ a, b }) {
@@ -134,7 +141,8 @@ export default {
       kind: 'word',
       wording: 'Cut into pieces',
       sample: (rng) => {
-        const a = proper(rng, [2, 3, 4, 5, 6, 8]);
+        let a;
+        do { a = proper(rng, [2, 3, 4, 5, 6, 8]); } while (a.n === 1);
         return { a, b: unit(a.d) };
       },
       build({ a, b }) {
@@ -152,7 +160,13 @@ export default {
       band: 'standard',
       kind: 'plain',
       wording: 'Work out',
-      sample: (rng) => ({ a: proper(rng, [2, 3, 4, 5, 6, 8]), b: proper(rng, [3, 4, 5, 6, 7]) }),
+      sample: (rng) => {
+        const a = proper(rng, [2, 3, 4, 5, 6, 8]);
+        for (;;) {
+          const b = proper(rng, [3, 4, 5, 6, 7]);
+          if (a.n !== b.n || a.d !== b.d) return { a, b };
+        }
+      },
       build({ a, b }) {
         return { wording: 'Work out', parts: [divFF(a, b, `Work out ${show(a)} ÷ ${show(b)}. Type the answer.`)] };
       },
@@ -166,7 +180,7 @@ export default {
         for (let i = 0; i < 200; i++) {
           const a = proper(rng, [6, 8, 10, 12, 16, 21]);
           const b = proper(rng, [4, 6, 8, 9, 10, 14]);
-          if (gcd(a.n, b.n) > 1 || gcd(a.d, b.d) > 1) return { a, b }; // there must be something to cancel
+          if ((a.n !== b.n || a.d !== b.d) && (gcd(a.n, b.n) > 1 || gcd(a.d, b.d) > 1)) return { a, b }; // there must be something to cancel
         }
         return { a: { w: 0, n: 5, d: 6 }, b: { w: 0, n: 5, d: 8 } };
       },

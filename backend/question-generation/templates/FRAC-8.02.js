@@ -211,6 +211,8 @@ function good(spec, { maxAns = 8, maxDen = 60, minAns = 0, whole: needWhole = fa
   if (terms.some((t) => val(t).n / val(t).d > 12)) return false;
   const inter = terms.length === 3 && (ops[0] === '+' || ops[0] === '-') ? apply(val(terms[1]), ops[1], val(terms[2])) : null;
   if (inter && inter.d > maxDen) return false;
+  // a - b (x|/) c + d is read left to right: never below 0 on the way
+  if (terms.length === 4 && sub(val(terms[0]), apply(val(terms[1]), ops[1], val(terms[2]))).n < 0) return false;
   // a wrong-route candidate can divide by zero (e.g. B - C = 0): reject that spec
   try { return take(ans, wrongAnswers(terms, ops)).length >= 3; } catch { return false; }
 }
