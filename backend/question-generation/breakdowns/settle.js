@@ -204,6 +204,9 @@ function howTaps(bd) {
   for (const sc of bd.s) {
     if (sc.t !== 'tap' || !/what the question asks/.test(sc.ins)) continue;
     const phrase = bd.text.find((x) => x.k === sc.k)?.t ?? '';
+    // A bare command word is the instruction, not the thing asked for.
+    if (/^(work out|find|simplify|share|evaluate|multiply|divide|solve|calculate|estimate)$/i.test(phrase)) sc.ins = 'Tap the word that says what to do.';
+    else
     if (/^(cancel|quick method)|before you/i.test(phrase)) sc.ins = 'Tap how it wants you to work.';
     else if (/^(giving|(in )?(its )?(simplest form|lowest terms)|as an? (mixed number|improper fraction|decimal|percentage))/i.test(phrase)) sc.ins = 'Tap how to write the answer.';
   }

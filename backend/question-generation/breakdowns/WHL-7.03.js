@@ -18,7 +18,7 @@ function rounding(n, u, served, { last = true, find = true } = {}) {
   const all = digits(n), i = all.length - 1 - Math.log10(u);
   const s = [
     ...(find ? [work(`Find the ${NAME[u]}s place.`, { chart: chart([num(n)], { hide: 'digits' }) }, 'Count from the last digit: ones first.', { step: 0, ...notes(served, NOTES) }),
-      check(`Which digit is in the ${NAME[u]}s place?`, near(d, [r, all[i - 1] ?? (d + 1) % 10, (d + 2) % 10]), String(d), `${d}. Keep your eye on it.`, 'Count the places from the right.', { step: 0, is: String(d), draw: u === M ? { chart: chart([num(n)], { hide: 'names' }) } : { lines: [num(n)] }, ...notes(served, NOTES) })] : []),
+      check(`Which digit is in the ${NAME[u]}s place?`, near(d, [r, all[i - 1] ?? (d + 1) % 10, (d + 2) % 10]), String(d), `${d}. It is in the ${NAME[u]}s place.`, 'Count the places from the right.', { step: 0, is: String(d), draw: u === M ? { chart: chart([num(n)], { hide: 'names' }) } : { lines: [num(n)] }, ...notes(served, NOTES) })] : []),
     check('Which digit is just to its right?', near(r, [d, all[i + 2] ?? (r + 1) % 10, (r + 3) % 10]), String(r), `${r}. This digit decides.`, 'Go one place to the right.', { step: 1, is: String(r), draw: { lines: [num(n)] }, ...notes(served, NOTES) }),
     yn('Is that digit five or more?', up(n, u), up(n, u) ? `Yes. ${r} is five or more.` : `No. ${r} is four or less.`, 'Five, six, seven, eight and nine are five or more.', { step: 2, draw: { lines: [String(r)] } }),
     work(up(n, u) ? 'Round up: add one to the place.' : 'Round down: the place digit stays.', { lines: [up(n, u) ? `${d} + 1 = ${d + 1}` : `${d} stays ${d}`] },
@@ -46,34 +46,34 @@ function one(n, part, text) {
 // (b): use the rounded number from (a).
 function after(n, part, text, kind) {
   const r = roundTo(n, H);
-  const from = work('Your answer to (a).', { lines: lines(n, H) }, `${num(n)} to the nearest hundred thousand.`, { step: 3 });
+  const was = ['(a) rounded ', key('n', num(n), 'g'), ` to ${num(r)}. `];
   let s, marks, sub, line, short;
   if (kind === 'plus') {
     const ans = r + M;
     line = `${num(r)} + ${num(M)} = [${num(ans)}]`;
-    s = [from,
+    s = [
       check('What does "more" tell you to do?', ['Add', 'Take away', 'Divide'], 'Add', 'Yes. More means add.', 'More makes the number bigger.', {}),
       work('Add to your answer.', { lines: [line] }, 'Only the millions change.', { ans: String(ans) })];
     marks = [nmark(n), asks(`${num(M)} more`, 'Add that much to your rounded number.')];
-    short = [key('asked', `${num(M)} more`, 'u'), ' than your answer to (a). Start: ', key('n', num(n), 'g'), '.'];
+    short = [...was, 'Write ', key('asked', `${num(M)} more`, 'u'), '.'];
     sub = `The number is ${num(ans)}.`;
   } else if (kind === 'groups') {
     const ans = r / 50;
     line = `${num(r)} ÷ 50 = [${num(ans)}]`;
-    s = [from,
+    s = [
       check('How do you find how many groups?', ['Divide by 50', 'Multiply by 50', 'Take away 50'], 'Divide by 50', 'Yes. Count how many fifties fit.', 'Each group holds fifty people. How many fit?', {}),
       work('Divide the rounded number by 50.', { lines: [line] }, 'This is an estimate, not an exact count.', { ans: String(ans) })];
     marks = [nmark(n), mark('g', 'groups of 50', 'y', 'Tap the size of each group.', 'Each group has 50 people.'), asks('estimate how many', 'A number of groups, using (a).')];
-    short = [key('asked', 'estimate how many', 'u'), ' ', key('g', 'groups of 50', 'y'), '. People: ', key('n', num(n), 'g'), '.'];
+    short = [...was, 'Now ', key('asked', 'estimate how many', 'u'), ' ', key('g', 'groups of 50', 'y'), '.'];
     sub = `There are about ${num(ans)} groups.`;
   } else if (kind === 'above') {
     const ans = r - n;
     line = `${num(r)} − ${num(n)} = [${num(ans)}]`;
-    s = [from,
+    s = [
       check('How do you find how much above?', ['Rounded take away real', 'Add the two numbers', 'Multiply them'], 'Rounded take away real', 'Yes. It is the gap between them.', 'You want the gap between the two.', {}),
       work('Take the real number away.', { lines: [line] }, 'The rounded number is that much bigger.', { ans: String(ans) })];
     marks = [nmark(n), asks('how much the rounded number is above the real number', 'The gap between the two.')];
-    short = [key('asked', 'how much the rounded number is above the real number', 'u'), '?'];
+    short = [key('n', num(n), 'g'), ` became ${num(r)}. Find `, key('asked', 'how much the rounded number is above the real number', 'u'), '.'];
     sub = `It is ${num(ans)} above the real number.`;
   } else {
     const ans = roundTo(r, M);
@@ -81,12 +81,12 @@ function after(n, part, text, kind) {
     s = rounding(r, M, {}, { find: true });
     line = lines(r, M).at(-1);
     marks = [mark('n', num(n), 'g', 'Tap the number (a) began with.', `(a) rounded it to ${num(r)}. Start from that.`), mark('p', NAME[M], 'y', 'Tap the new place to round to.', 'This time it is the nearest million.', { last: true }), asks('round your answer to (a)', 'Round the answer you already have.')];
-    short = [key('asked', 'round your answer to (a)', 'u'), ' to the nearest ', key('p', NAME[M], 'y'), `. Start: ${num(r)}.`];
+    short = [...was, 'Now ', key('asked', 'round your answer to (a)', 'u'), ' to the nearest ', key('p', NAME[M], 'y'), '.'];
     sub = `To the nearest million it is ${num(ans)}.`;
   }
   // The stored part (a) goes in front: it names the place to round to.
   const shown = `${part.earlier[0].prompt.replace(/^([a-h]) /, '($1) ')} ${text}`;
-  return build({ part, shown, marks, short, s, lines: [line], sub });
+  return Object.assign(build({ part, shown, marks, short, s, lines: [line], sub }), { leans: 1 });
 }
 
 function recipe({ template, params, part, index, text }) {
