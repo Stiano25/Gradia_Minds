@@ -10,7 +10,7 @@ function walk({ text, kind, n1, unit, n2, pay, many, one, val, n1T, c1T, asked, 
   const seg = segment(text, [{ k: 'n1', t: n1T, m: 'y' }, { k: 'c1', t: c1T, m: 'g' }, { k: 'asked', t: asked, m: 'u', last: true }]);
   const taps = {
     n1: tap('n1', `Tap the number of ${many} you know.`, `${n1T}: keep it with its own amount.`),
-    c1: tap('c1', 'Tap the other amount you know.', `${c1T} goes with ${num(n1)} ${many}.`),
+    c1: tap('c1', text.indexOf(c1T) < text.indexOf(n1T) ? 'Tap the first amount you know.' : 'Tap the other amount you know.', `${c1T} goes with ${num(n1)} ${many}.`),
     asked: tap('asked', 'Tap what the question asks for.', askSay, { dim: 1 }),
   };
   const s = [

@@ -44,7 +44,7 @@ function walk({ text, start, want, changes, asked, ans, served }) {
   });
   s.push(work('Say how each one moves.', { lines: changes.map((c) => `${c.name}: ${c.dir}`) }, 'Direct moves the same way. Indirect moves the opposite way.',
     { step: 1, ...mineFor(served, {
-      1: 'One of these moves the opposite way. Check each one.',
+      1: 'Check each change alone: does the answer rise or fall?',
       4: 'Check the direction: should the answer go up or down?',
       5: 'The second one moves differently. Check it on its own.',
     }) }));
