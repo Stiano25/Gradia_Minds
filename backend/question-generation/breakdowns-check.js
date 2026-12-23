@@ -131,7 +131,7 @@ export function monomial(expr) {
 // A line that is wholly an equality between terms with letters, or null.
 export function letterSides(line) {
   const clean = line.replace(/[*[\]]/g, '').trim();
-  if (!/^[\da-z^()×÷/ −-]+(=[\da-z^()×÷/ −-]+)+$/.test(clean) || /[a-z]{3}|[a-z]{2} |\b[a-z] [a-z]\b/.test(clean)) return null;
+  if (!/^[\da-z^()×÷/ −-]+(=[\da-z^()×÷/ −-]+)+$/.test(clean) || /[a-z]{2}|\b[a-z] [a-z]\b|\d\s+[a-z]\b/.test(clean)) return null; // units such as mm are not letters
   if (!/[a-z]/.test(clean) || !/[\^×÷/]/.test(clean)) return null;
   return clean.split('=').map((x) => x.trim());
 }

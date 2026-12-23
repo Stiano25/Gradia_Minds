@@ -32,7 +32,7 @@ function logOf(s, part, { final = true, ask = true } = {}) {
   return [
     ...asPower(s, part),
     ...(ask ? [check('What does a log ask for?', ['The index on 10', 'The number ÷ 10'], 'The index on 10', 'Yes. 10 to what power gives it?', 'A log looks for a power.', { step: 1 })] : []),
-    work('The log is that index.', { lines: [`log ${s} is [${n}]`] }, '10 to that power gives the number.', { step: 1, ...(final ? { ans: part.answer } : {}), ...mineFor(part, slips(s)) }),
+    work('The log is that index.', { lines: [`log ${s} is`] }, '10 to that power gives the number.', { step: 1, ...(final ? { ans: part.answer } : {}), ...mineFor(part, slips(s)) }),
   ];
 }
 // log a ± log b: each log first, then the sum.
@@ -63,8 +63,8 @@ function single(s, part, text, { marks, asLog = true, short } = {}) {
   const n = indexOf(s);
   return build({
     part, shown: text, marks, short,
-    s: asLog ? logOf(s, part) : [...asPower(s, part), work('The index is what was asked.', { lines: [`10^${n} = ${s}`, `so it is [${n}]`] }, '10 to that power gives the number.', { step: 1, ans: part.answer, ...mineFor(part, slips(s)) })],
-    lines: [`${s} = 10^${n}`, asLog ? `log ${s} is [${n}]` : `so it is [${n}]`], sub: `The answer is ${part.answer}.`,
+    s: asLog ? logOf(s, part) : [...asPower(s, part), work('The index is what was asked.', { lines: [`10^${n} = ${s}`, `so the index is`] }, '10 to that power gives the number.', { step: 1, ans: part.answer, ...mineFor(part, slips(s)) })],
+    lines: [`${s} = 10^${n}`, asLog ? `log ${s} is [${num(n)}]` : `so it is [${num(n)}]`], sub: `The answer is ${part.answer}.`,
   });
 }
 const NUM = String.raw`\d+(?:\.\d+)?`;

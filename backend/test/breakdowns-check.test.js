@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { checkBreakdown, checkFile, evaluate, fact, factsFor, wordNumbers, servedQuestions, shownText, PLAYER, OUT } from '../question-generation/breakdowns-check.js';
+import { checkBreakdown, checkFile, evaluate, fact, factsFor, wordNumbers, servedQuestions, shownText, PLAYER, OUT, letterSides } from '../question-generation/breakdowns-check.js';
 import fractions from '../question-generation/templates/FRAC-8.03.js';
 import fractionsRecipe from '../question-generation/breakdowns/FRAC-8.03.js';
 import { stripTypingInstructions } from '../question-generation/export-player.js';
@@ -335,6 +335,12 @@ test('an equality with letters is verified, and a wrong index is rejected', () =
   const broken = structuredClone(bd);
   broken.done.draw.lines = broken.done.draw.lines.map((l) => l.replace(/(\d+)\]$/, (_, n) => `${Number(n) + 1}]`));
   assert.ok(checkBreakdown(broken, facts).some((e) => e.includes('false sum')));
+});
+
+test('a unit after a number is not read as a letter', () => {
+  assert.equal(letterSides('4 × 10 = 40 mm'), null);
+  assert.equal(letterSides('3 × 4 = 12 m^2'), null);
+  assert.deepEqual(letterSides('a^7 × a^2 = [a^9]'), ['a^7 × a^2', 'a^9']);
 });
 
 test('a check whose chart names the place it asks for is rejected', () => {

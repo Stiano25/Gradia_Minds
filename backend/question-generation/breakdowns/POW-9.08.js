@@ -68,7 +68,7 @@ function letters(v, i, j, part, text, { answerIs, ins = 'Tap the whole sum.' }) 
     part, shown: text, marks: [given('n', written, ins, `The base is ${v} both times.`)],
     s: [
       check('Same base: what do the indices do?', ['Add', 'Multiply'], 'Add', 'Yes. Even when one is below 0.', 'Multiplying powers joins their copies.', { step: 0 }),
-      work('Add the two indices.', { lines: [`${num(i)} + ${num(j)} = ${num(total)}`] }, 'A minus index takes copies away.', { step: 1, ...mineFor(part, { 2: 'Add the indices with their signs.' }) }),
+      work('Add the two indices.', { lines: [`${num(i)} + ${j < 0 ? `(${num(j)})` : num(j)} = ${num(total)}`] }, 'A minus index takes copies away.', { step: 3, ...mineFor(part, { 2: 'Add the indices with their signs.' }) }),
       work(total ? 'Write the single power.' : 'An index of 0 gives 1.', { lines: total ? [`[${v}^${total}]`] : [`${v}^0 = [1]`] }, total ? `The base stays ${v}.` : 'Nothing is left over to count.', { step: 3, ans: part.answer, ...mineFor(part, { 1: `The answer keeps the ${v}.`, 2: 'Add the indices with their signs.' }) }),
     ],
     lines: [`${written} = [${answerIs}]`], sub: `The answer is ${part.answer}.`,

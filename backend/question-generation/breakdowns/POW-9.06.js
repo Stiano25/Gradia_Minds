@@ -17,7 +17,7 @@ function unfold(t, a, o, part, { final = true, teach = true } = {}) {
       check(`What does the outside ${o} mean?`, [`${times(o)} the whole bracket`, `Add ${o} to ${a}`], `${times(o)} the whole bracket`, `Yes. ${o} brackets, multiplied.`, 'An index counts copies of what is under it.', { step: 0 }),
     ] : []),
     work('Unfold each bracket into its copies.', copies(rows(t, a, o)), `${o} groups with ${a} in each.`, { step: 1 }),
-    check(`How many ${t}s are there now?`, [`${p}`, `${a + o}`, `${a ** o === p ? p + 2 : a ** o}`], `${p}`, `Yes. ${a} × ${o} = ${p}.`, `Count ${o} groups of ${a}.`, { step: 1, is: `${a} × ${o}`, draw: copies(rows(t, a, o), { join: true }) }),
+    check(`How many ${/[a-z]/.test(t) ? `${t} tiles` : `${t}s`} are there now?`, [`${p}`, `${a + o}`, `${a ** o === p ? p + 2 : a ** o}`], `${p}`, `Yes. ${a} × ${o} = ${p}.`, `Count ${o} groups of ${a}.`, { step: 1, is: `${a} × ${o}`, draw: copies(rows(t, a, o), { join: true }) }),
     work('Power of a power: multiply the indices.', { lines: [`${a} × ${o} = ${p}`, final ? `[${t}^${p}]` : `${t}^${p}`] }, `The base stays ${t}.`, { step: 1, ...(final ? { ans: part.answer } : {}), ...mineFor(part, slips(a, o)) }),
   ];
 }
@@ -29,7 +29,7 @@ function mixed(v, c, a, o, part, { final = true } = {}) {
     check(`Does the outside ${o} reach the ${c}?`, ['Yes', 'No'], 'Yes', `Yes. The ${c} is inside the bracket.`, 'Everything inside the bracket gets copied.', { step: 0 }),
     work(`Work out the number: ${c}^${o}.`, { lines: grow(c, o) }, `${num(big)} goes in front.`, { step: 2, ...mineFor(part, { 2: `${c}^${o} is not ${c} × ${o}.` }) }),
     work(`Now the ${v} tiles.`, copies(rows(v, a, o)), `${o} groups with ${a} in each.`, { step: 1 }),
-    check(`How many ${v}s are there now?`, [`${p}`, `${a + o}`, `${a ** o === p ? p + 2 : a ** o}`], `${p}`, `Yes. ${a} × ${o} = ${p}.`, `Count ${o} groups of ${a}.`, { step: 1, is: `${a} × ${o}`, draw: copies(rows(v, a, o), { join: true }) }),
+    check(`How many ${v} tiles are there now?`, [`${p}`, `${a + o}`, `${a ** o === p ? p + 2 : a ** o}`], `${p}`, `Yes. ${a} × ${o} = ${p}.`, `Count ${o} groups of ${a}.`, { step: 1, is: `${a} × ${o}`, draw: copies(rows(v, a, o), { join: true }) }),
     work('Write the number, then the power.', { lines: [...(grow(c, o).some((l) => l.replace(/[[\]]/g, '') === `${a} × ${o} = ${p}`) ? [] : [`${a} × ${o} = ${p}`]), `[${num(big).replace(/,/g, '')}${v}^${p}]`] }, 'Multiply the indices. Work out the number.', { step: 2, ...(final ? { ans: part.answer } : {}), ...mineFor(part, {
       1: `Multiply ${a} by ${o}.`, 2: `The ${c} is raised to the power ${o} too.`, 3: `The ${c} gets the outside index too.`,
     }) }),

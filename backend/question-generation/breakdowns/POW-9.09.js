@@ -37,12 +37,12 @@ function term(x, part, { final = false, ask = true, known = false } = {}) {
     ] : []),
     work(`Take the ${NAME[d]} of ${N} first.`, { lines: [`${chain(r, d)} = ${N}`, `${SIGN[d]}${N} = ${m === 1 && final ? `[${r}]` : r}`] }, `${r} used ${d === 2 ? 'twice' : 'three times'} makes ${N}.`, { step: 1, ...(m === 1 ? last : {}), ...said }),
     ...(m > 1 ? [
-      work(t.startsWith('(') ? `Now use the outside ${m}.` : `Now use the top number, ${m}.`, { lines: grow(r, m, true) }, 'The root is raised to that power.', { step: 2, ...last, ...said }),
+      work(t.startsWith('(') ? `Now use the outside ${m}.` : `Now use the top number, ${m}.`, { lines: t.startsWith('(') ? [`${r}^${m} = [${v}]`] : grow(r, m, true) }, 'The root is raised to that power.', { step: 2, ...last, ...said }),
     ] : []),
   ];
 }
 const value = (x) => rootOf(x.N, x.d) ** x.m;
-const done = (x) => (x.m === 1 ? `${SIGN[x.d]}${x.N} = [${value(x)}]` : grow(rootOf(x.N, x.d), x.m, true).at(-1));
+const done = (x) => (x.m === 1 ? `${SIGN[x.d]}${x.N} = [${value(x)}]` : x.t.startsWith('(') ? `${rootOf(x.N, x.d)}^${x.m} = [${value(x)}]` : grow(rootOf(x.N, x.d), x.m, true).at(-1));
 
 function single(t, part, text, { marks, short, say, known } = {}) {
   const x = read(t);
@@ -57,15 +57,17 @@ function joined(ts, op, part, text, { marks, short } = {}) {
   const [p, q] = [value(a), value(b)];
   const out = op === '+' ? p + q : op === '−' ? p - q : p * q;
   const written = `${a.t} ${op} ${b.t}`;
+  // The wrong answer typed belongs to the whole sum, so its note waits for the last screen.
+  const quiet = { ...part, distractors: [] };
   const word = op === '+' ? 'Add' : op === '−' ? 'Take away' : 'Multiply';
   return build({
     part, shown: text, short,
     marks: marks ?? [given('n', written, 'Tap the whole sum.', 'Two powers, worked one at a time.')],
     s: [
-      ...term(a, part),
+      ...term(a, quiet),
       ...(b.N === a.N && b.d === a.d
         ? [work('The second has the same root.', { lines: [`${SIGN[b.d]}${b.N} = ${rootOf(b.N, b.d)}`, ...(b.m > 1 ? grow(rootOf(b.N, b.d), b.m) : [])] }, 'Only the power can differ.', { step: 1 })]
-        : term(b, part, { ask: false })),
+        : term(b, quiet, { ask: false })),
       check('When do you join the two?', ['After both are worked out', 'Add the numbers first'], 'After both are worked out', 'Yes. Each root stands on its own.', 'A root does not share over a sum.', { step: 2 }),
       work(`${word} the two values.`, { lines: [`${num(p)} ${op} ${num(q)} = [${num(out).replace(/,/g, '')}]`] }, 'That is the answer.', { step: 2, ans: part.answer, ...mineFor(part, { 1: 'A fraction index asks for a root.', 2: 'Find each root first.', 3: 'Raise the root to the top number too.' }) }),
     ],

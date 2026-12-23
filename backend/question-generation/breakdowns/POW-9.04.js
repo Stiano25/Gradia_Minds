@@ -47,8 +47,8 @@ function front(v, terms, part, { final = true } = {}) {
     work('Sort the front numbers from the letters.', { lines: [`Front numbers: ${listed(real)}`, `Powers: ${listed(es.map((e) => pow(v, e)))}`] }, es.includes(1) ? `A lone ${v} has index 1.` : `The base is ${v} every time.`, { step: 0 }),
     check('What do you do with the front numbers?', ['Multiply them', 'Add them'], 'Multiply them', 'Yes. There is a times sign between them.', 'Look at the sign between the terms.', { step: 2 }),
     work('Multiply the front numbers.', { lines }, `${c} goes in front.`, { step: 2, ...mineFor(part, { 7: 'Multiply the front numbers. Do not add them.' }) }),
-    work(`Now join the ${v} tiles.`, copies(es.map((e, k) => group(v, e, colour(k)))), 'Each tile is one copy.', { step: 1 }),
-    check(`How many ${v}s are there now?`, [`${n}`, `${es.reduce((a, x) => a * x, 1) === n ? n + 2 : es.reduce((a, x) => a * x, 1)}`, `${Math.max(...es)}`], `${n}`, `Yes. ${plus(es)} = ${n}.`, 'Count every tile.', { step: 1, is: plus(es), draw: copies(es.map((e, k) => group(v, e, colour(k))), { join: true }) }),
+    work(`Unfold the ${v} tiles.`, copies(es.map((e, k) => group(v, e, colour(k)))), 'Each tile is one copy.', { step: 1 }),
+    check(`How many ${v} tiles are there now?`, [`${n}`, `${es.reduce((a, x) => a * x, 1) === n ? n + 2 : es.reduce((a, x) => a * x, 1)}`, `${Math.max(...es)}`], `${n}`, `Yes. ${plus(es)} = ${n}.`, 'Count every tile.', { step: 1, is: plus(es), draw: copies(es.map((e, k) => group(v, e, colour(k))), { join: true }) }),
     work('Write the front number, then the power.', { lines: [`${plus(es)} = ${n}`, `[${c}${pow(v, n)}]`] }, 'Add the indices. Keep the base.', { step: 2, ...(final ? { ans: part.answer } : {}), ...mineFor(part, {
       1: 'Do not times the indices. Add them.', 2: `Do not write the indices side by side. Add them.`, 7: `The front number is ${c}: multiply, do not add.`, 8: `On its own, ${v} counts once.`, 10: `Use every index: ${plus(es)}.`, 14: 'The index belongs to the letter only.',
     }) }),
@@ -110,9 +110,9 @@ function twoLetters(p, part, text) {
     marks: [given('n', written, 'Tap the two terms.', `Each term has a number, ${u} and ${w}.`)],
     s: [
       work('Multiply the front numbers first.', { lines: [`${c1} × ${c2} = ${k}`] }, `${k} goes in front.`, { step: 2, ...mineFor(part, { 7: 'Multiply the front numbers. Do not add them.' }) }),
-      work(`Join the ${u} tiles.`, copies([group(u, a), group(u, c, 'y')]), `Only ${u} joins ${u}.`, { step: 1 }),
-      check(`How many ${u}s are there now?`, [`${i}`, `${a * c === i ? i + 2 : a * c}`, `${Math.max(a, c)}`], `${i}`, `Yes. ${a} + ${c} = ${i}.`, `Count the ${u} tiles.`, { step: 1, is: `${a} + ${c}`, draw: copies([group(u, a), group(u, c, 'y')], { join: true }) }),
-      work(`Now join the ${w} tiles.`, copies([group(w, b), group(w, d, 'y')]), `${b} + ${d} = ${j} of the ${w}s.`, { step: 1 }),
+      work(`Unfold the ${u} tiles.`, copies([group(u, a), group(u, c, 'y')]), `Only ${u} joins ${u}.`, { step: 1 }),
+      check(`How many ${u} tiles are there now?`, [`${i}`, `${a * c === i ? i + 2 : a * c}`, `${Math.max(a, c)}`], `${i}`, `Yes. ${a} + ${c} = ${i}.`, `Count the ${u} tiles.`, { step: 1, is: `${a} + ${c}`, draw: copies([group(u, a), group(u, c, 'y')], { join: true }) }),
+      work(`Now unfold the ${w} tiles.`, copies([group(w, b), group(w, d, 'y')]), `${b} + ${d} = ${j} of the ${w}s.`, { step: 1 }),
       check(`Can ${u} and ${w} join into one power?`, ['Yes', 'No'], 'No', 'No. They are different bases.', 'Only the same letter can join.', { step: 0 }),
       work('Put the three parts together.', { lines: [`[${k}${u}^${i}${w}^${j}]`] }, 'Number, then each letter with its index.', { step: 2, ans: part.answer, ...mineFor(part, {
         1: 'Do not times the indices. Add them.', 7: `The front number is ${k}.`, 15: `Add the ${w} indices too: ${b} + ${d}.`,

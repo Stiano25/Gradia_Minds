@@ -14,7 +14,7 @@ function cancel(t, m, n, part, { final = true, teach = true } = {}) {
       work('Division: one power over the other.', { lines: [`Top: ${pow(t, m)}`, `Bottom: ${pow(t, n)}`] }, n === 1 ? `A lone ${t} has index 1.` : `The big ones are the bases: both ${t}.`, { step: 0 }),
       check('Are the bases the same?', ['Yes', 'No'], 'Yes', `Yes. Both bases are ${t}.`, 'Look at the big ones only.', { step: 0 }),
     ] : []),
-    work('Each one below cancels one above.', copies([group(t, m)], { bottom: [group(t, n, 'y')], cut: n }), `A ${t} divided by a ${t} is just 1.`, { step: 1 }),
+    work('Each one below cancels one above.', copies([group(t, m)], { bottom: [group(t, n, 'y')], cut: n }), `One ${t} divided by one ${t} is 1.`, { step: 1 }),
     check(`How many ${t} tiles stay on top?`, [`${d}`, `${m + n}`, `${n}`], `${d}`, `Yes. ${m} − ${n} = ${d}. We subtracted.`, 'Count only the tiles not struck off.', { step: 1, is: `${m} − ${n}`, draw: copies([group(t, m)], { bottom: [group(t, n, 'y')], cut: n }) }),
     work('Same base: keep it, subtract the indices.', { lines: [`${m} − ${n} = ${d}`, final ? `[${pow(t, d)}]` : pow(t, d)] }, `Top index minus bottom index. The base stays ${t}.`, { step: 2, ...(final ? { ans: part.answer } : {}), ...mineFor(part, slips(t, m, n)) }),
   ];
