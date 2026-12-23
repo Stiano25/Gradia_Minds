@@ -42,7 +42,7 @@ function walkScreens(n, dir, served) {
       `Yes. Walk ${dir > 0 ? 'up' : 'down'} one number at a time.`, 'Read the question: bigger or smaller?', { step: 3, ...notes(served, NOTES) }),
     ...method(served),
     evens(served),
-    work('Go to the first odd number.', { lines: [`${n} ${dir > 0 ? '+' : '−'} ${gap} = ${cands[0]}`] }, 'Test it first.', { step: 3, ...notes(served, NOTES) }),
+    work('Go to the first odd number.', { lines: [`${n} ${dir > 0 ? '+' : '−'} ${gap} = ${cands[0]}`] }, `Walk ${dir > 0 ? 'up' : 'down'} from ${n}, then test it.`, { step: 3, ...notes(served, NOTES) }),
   ];
   cands.forEach((k, i) => {
     if (i) s.push(work('Move to the next odd number.', { lines: [`${cands[i - 1]} ${dir > 0 ? '+' : '−'} 2 = ${k}`] }, 'Skip the even one between.', { step: 3 }));

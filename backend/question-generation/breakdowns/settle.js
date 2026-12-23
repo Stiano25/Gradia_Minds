@@ -35,7 +35,19 @@ function once(sc) {
   delete sc.ans;
 }
 
-// A reminder of the learner's own mistake belongs on the step that slipped, and nowhere else.
+// What a note and a screen can share: a telling word, or a number. Words that any
+// screen uses say nothing about fit.
+const COMMON = new Set(('check that this each with number first then same look step from your what which both only have more than '
+  + 'into every them they does will when here just must need still also again next last count the and not you for its are was '
+  + 'can out how did too any but has had get put use').split(' '));
+const words = (t) => new Set([
+  ...(t.toLowerCase().match(/[a-z]{3,}/g) || []).map((w) => w.replace(/(?<=...)s$/, '')).filter((w) => !COMMON.has(w)).map((w) => w.slice(0, 5)),
+  ...(t.replace(/,/g, '').match(/\d+(?:\.\d+)?/g) || []),
+]);
+const onScreen = (sc) => words([sc.ins, sc.after, ...(sc.draw.lines ?? []), sc.draw.cap ?? ''].join(' '));
+
+// A reminder of the learner's own mistake is said once, on a working screen of the step that slipped that
+// talks about the same thing. A wrong option on a check is answered about that option, never with this.
 function placeNotes(bd, served) {
   const slipped = (wrote) => (served?.distractors || []).filter((d) => plain(d.value) === plain(wrote) && d.failingStep)
     .map((d) => Number(/s(\d+)$/.exec(d.failingStep)?.[1]) - 1);
@@ -45,24 +57,21 @@ function placeNotes(bd, served) {
     delete sc.mine;
   }
   const stepped = new Set(bd.s.map((sc) => sc.step).filter((s) => s !== undefined));
-  const put = (sc, wrote, line) => { sc.mine = { ...sc.mine, [wrote]: line }; };
-  // How much a screen talks about what the note talks about.
-  const words = (t) => new Set((t.toLowerCase().match(/[a-z]{4,}/g) || []).map((w) => w.slice(0, 5)));
-  const fit = (sc, line) => { const own = words(`${sc.ins} ${sc.after}`); return [...words(line)].filter((w) => own.has(w)).length; };
   for (const [wrote, at] of notes) {
     const steps = slipped(wrote);
-    // A part with no steps at all keeps its notes where the recipe put them.
-    if (!steps.some((s) => stepped.has(s))) {
-      for (const { sc, line } of at) if (sc.step === undefined) put(sc, wrote, line);
-      continue;
+    // A part with no steps at all keeps its notes to screens with no step.
+    const anywhere = !steps.some((s) => stepped.has(s));
+    const homes = bd.s.filter((sc) => sc.t === 'work' && (anywhere ? sc.step === undefined : steps.includes(sc.step)));
+    let best = null;
+    let top = 0;
+    for (const sc of homes) {
+      for (const { sc: from, line } of at) {
+        const fit = [...words(line)].filter((w) => onScreen(sc).has(w)).length;
+        const rank = fit * 2 + (sc === from ? 1 : 0);
+        if (fit && rank >= top) { top = rank; best = { sc, line }; }
+      }
     }
-    // A check keeps its own note when it is on the right step. The one said after working goes to the best screen of that step.
-    for (const { sc, line } of at) if (sc.t === 'check' && steps.includes(sc.step)) put(sc, wrote, line);
-    const said = at.find(({ sc }) => sc.t === 'work') ?? at[0];
-    const rank = (sc) => fit(sc, said.line) * 2 + (sc === said.sc ? 1 : 0);
-    const homes = bd.s.filter((sc) => sc.t === 'work' && steps.includes(sc.step));
-    const home = homes.reduce((best, sc) => (!best || rank(sc) >= rank(best) ? sc : best), null);
-    if (home) put(home, wrote, said.line);
+    if (best) best.sc.mine = { ...best.sc.mine, [wrote]: best.line };
   }
 }
 

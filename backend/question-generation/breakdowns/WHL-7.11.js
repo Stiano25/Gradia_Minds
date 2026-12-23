@@ -20,7 +20,7 @@ function test(n, served, ask) {
     return [work(`Test ${num(n)}.`, { lines }, !even ? 'It is odd, so it fails.' : t % 3 ? 'The sum is not in threes: fails.' : 'Even, and in threes: passes.', { step: even ? 2 : 0, ...notes(served, NOTES) })];
   }
   const s = [
-    ...(ask ? [yn(`Is ${num(n)} even?`, even, even ? `Yes. It ends in ${d}.` : `No. It ends in ${d}.`, 'Look at the last digit only.', { step: 0, draw: { lines: [num(n)] }, ...notes(served, NOTES) })] : []),
+    ...(ask ? [yn(`Is ${num(n)} even?`, even, even ? `Yes. It ends in ${d}.` : `No. It ends in ${d}.`, `Look at the last digit: ${d}.`, { step: 0, draw: { lines: [num(n)] }, ...notes(served, NOTES) })] : []),
     work('Look at the last digit.', { lines: [`Last digit of ${num(n)}: ${d}`] }, even ? 'It is even, so it passes test one.' : 'It is odd, so it fails.', { step: 0, ...notes(served, NOTES) }),
   ];
   if (!even) return s;

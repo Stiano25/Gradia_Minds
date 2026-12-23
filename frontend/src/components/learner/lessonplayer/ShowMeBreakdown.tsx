@@ -337,7 +337,7 @@ export function ShowMeBreakdown({ show, nextRound, dockEl, onStartNext, onSeen, 
     tone = mine ? 'y' : ''
   } else if (page.t === 'check' && picked !== null) {
     const ok = picked === page.r
-    say = <Rich text={ok ? page.ok : mineOf(page.mine) ?? page.no} />
+    say = <Rich text={ok ? page.ok : page.no} />
     tone = ok ? '' : 'y'
   }
 
