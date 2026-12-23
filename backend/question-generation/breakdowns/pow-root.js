@@ -17,6 +17,12 @@ export const MEANING = (n) => [
     'Yes. It goes backwards from a square.', 'A root asks what was squared.', { step: 0 }),
 ];
 
+// At most five divisions on one screen, or the card scrolls on a tablet.
+const chunks = (lines) => {
+  const size = Math.ceil(lines.length / Math.ceil(lines.length / 5));
+  return Array.from({ length: Math.ceil(lines.length / size) }, (_, i) => lines.slice(i * size, (i + 1) * size));
+};
+
 /** The steps that find √n = r, ending on the answer (`final` false when more screens follow). */
 export function findRoot(n, r, part, { final = true, notes = rootSlips(n, r), answer = String(r) } = {}) {
   const ps = factors(r);
@@ -36,7 +42,7 @@ export function findRoot(n, r, part, { final = true, notes = rootSlips(n, r), an
     for (const p of ps.flatMap((x) => [x, x]).sort((a, b) => a - b)) { lines.push(`${num(m)} ÷ ${p} = ${num(m / p)}`); m /= p; }
     const pairs = ps.map((p) => `(${p} × ${p})`).join(' × ');
     return [
-      work(`Split ${num(n)} into small primes.`, { lines }, 'Divide until only 1 is left.', { step: 1 }),
+      ...chunks(lines).map((some, i, all) => work(i ? 'Carry on dividing.' : `Split ${num(n)} into small primes.`, { lines: some }, i === all.length - 1 ? 'Now only 1 is left.' : 'Divide until only 1 is left.', { step: 1 })),
       work('Put the same primes in pairs.', { lines: [`${num(n)} = ${pairs}`] }, 'Each pair is one number twice.', { step: 1, ...mineFor(part, notes) }),
       check('How many from each pair do you take?', ['One', 'Both'], 'One', 'One. The other one is its twin.', 'The root is used only once here.', { step: 2 }),
       work('Multiply the ones you took.', { lines: [`${ps.join(' × ')} = ${r}`] }, 'One from every pair.', { step: 2, ...mineFor(part, { ...notes, 3: 'Take one from every pair, then multiply them all.' }) }),
@@ -65,11 +71,7 @@ export function indexForm(n, part, { answer, notes, step }) {
     const lines = [];
     for (let j = 0; j < k; j++) { lines.push(`${num(m)} ÷ ${p} = ${num(m / p)}`); m /= p; }
     const end = m === 1 ? 'You reached one, so stop.' : `${p} does not go in again.`;
-    if (lines.length > 6) {
-      const half = Math.ceil(lines.length / 2);
-      s.push(work(`Divide by ${p} while it goes.`, { lines: lines.slice(0, half) }, `${p} still goes in.`, { step, ...mineFor(part, notes) }));
-      s.push(work(`Keep dividing by ${p}.`, { lines: lines.slice(half) }, end, { step, ...mineFor(part, notes) }));
-    } else s.push(work(`Divide by ${p} while it goes.`, { lines }, end, { step, ...mineFor(part, notes) }));
+    chunks(lines).forEach((part_, i, all) => s.push(work(i ? `Keep dividing by ${p}.` : `Divide by ${p} while it goes.`, { lines: part_ }, i === all.length - 1 ? end : `${p} still goes in.`, { step, ...mineFor(part, notes) })));
   }
   const { p, k } = groups.find((g) => g.k > 1);
   s.push(check(`How many times did you divide by ${p}?`, ['two', 'four', 'six', 'eight'].includes(WORDS[k]) ? ['two', 'four', 'six', 'eight'] : [WORDS[k - 1], WORDS[k], WORDS[k + 1]], WORDS[k],

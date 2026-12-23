@@ -64,7 +64,7 @@ function decimal(k, part, text) {
     marks: [given('n', `${x}^3`, 'Tap the power you must work out.', `The base is ${x}. It is cubed.`)],
     s: [
       ...MEANING(x),
-      work('Multiply the first two.', { lines: [...(k > 12 || k === 12 ? [`${x} = ${k}/10`] : []), ...mul(k, k), `${x} × ${x} = ${sq}`] }, 'One decimal place each makes two places.', { step: 1, ...said }),
+      work('Multiply the first two.', { lines: [...(k > 12 || k === 12 ? [`${x} = ${k}/10`] : []), `${k} × ${k} = ${k * k}`, `${x} × ${x} = ${sq}`] }, 'One decimal place each makes two places.', { step: 1, ...said }),
       check(`How many decimal places in ${sq} × ${x}?`, ['one', 'two', 'three'], 'three', 'Three. Two places and one more.', 'Add the places of both numbers.', { step: 2 }),
       work('Multiply the digits without points.', { lines: mul(k * k, k) }, 'The point goes back in next.', { step: 2, ...said }),
       work('Put three decimal places back.', { lines: [`${sq} × ${x} = [${part.answer}]`] }, 'Add zeros in front if you need them.', { step: 2, ans: part.answer, ...said }),

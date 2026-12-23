@@ -30,7 +30,7 @@ function share(gs, part, { under, notes = slips, final = true } = {}) {
   const values = third.filter(([, k]) => k > 1).map(([p, k]) => `${p}^${k} = ${p ** k}`);
   const left = third.map(([p, k]) => p ** k);
   const last = left.length === 1 ? (third[0][1] > 1 ? [`${show(...third[0])} = [${r}]`] : [`∛(${formOf(gs)}) = [${r}]`])
-    : [...values, ...mul(left[0], left[1], left.length === 2), ...(left.length > 2 ? mul(left[0] * left[1], left[2], true) : [])];
+    : [...values, ...(left.length === 2 && Math.max(...left) <= 25 && Math.min(...left) <= 5 ? [`${left[0]} × ${left[1]} = [${r}]`] : mul(left[0], left[1], left.length === 2)), ...(left.length > 2 ? mul(left[0] * left[1], left[2], true) : [])];
   return [
     work('A cube root takes a third.', { lines: gs.map(([p, k]) => `${p}^${k}: ${k} ÷ 3 = ${k / 3}`) }, 'Three equal shares, and you keep one.', { step: 1, ...said }),
     check('What happens to each small number?', ['Divide it by 3', 'Halve it', 'Take 3 away'], 'Divide it by 3', 'Yes. One share of three.', 'A cube has three equal parts.', { step: 1 }),
