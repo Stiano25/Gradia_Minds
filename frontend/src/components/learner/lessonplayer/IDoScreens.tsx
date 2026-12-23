@@ -52,7 +52,7 @@ export function Rule({ text }: { text: string }) {
       <span className="txt">
         {lines.map((l, i) => (
           <span key={i} className="ln">
-            <Hand text={pp(l)} />
+            <Hand text={keepSums(pp(l))} />
           </span>
         ))}
         <svg className="ul" viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true">
@@ -63,9 +63,15 @@ export function Rule({ text }: { text: string }) {
   )
 }
 
-/** Keeps a sum such as 12 − 6 : 18 − 6 on one line: it may only break before the equals sign. */
-const keepSums = (t: string) =>
-  t.replace(/(?<=\d) (?=[−+×÷:] \d)/g, '\u00a0').replace(/(?<=\d[ \u00a0][−+×÷:]|=) (?=\d)/g, '\u00a0')
+/**
+ * Keeps a sum such as 12 − 6 : 18 − 6 on one line: it may only break before the equals sign. A sum too long for a
+ * phone may also break before an operator, never between an operator and its number.
+ */
+const keepSums = (t: string) => {
+  const glued = t.replace(/(?<=\d) (?=[−+×÷:] \d)/g, '\u00a0').replace(/(?<=\d[ \u00a0][−+×÷:]|=) (?=\d)/g, '\u00a0')
+  const tooLong = glued.split(/[ \n]/).some((run) => run.length > 18)
+  return tooLong ? t.replace(/(?<=\d[ \u00a0][−+×÷:]|=) (?=\d)/g, '\u00a0') : glued
+}
 
 let seq = 0
 let visits = 0
@@ -357,7 +363,7 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
           </button>
         </div>
       )}
-      <div ref={stageRef} className={`tl-stage ${reread && !cardInstruction ? 'tl-blur' : ''} ${screen.check && ruleShown && screen.rule ? 'tl-has-rule' : ''} ${screen.mistake && checkOk ? 'tl-has-mistake' : ''} ${screen.check && !screen.notes?.length && !screen.tap && !screen.build && !screen.join && !screen.counters ? 'tl-stage-plain' : ''}`}>
+      <div ref={stageRef} className={`tl-stage ${reread && !cardInstruction ? 'tl-blur' : ''} ${screen.check && ruleShown && screen.rule ? 'tl-has-rule' : ''} ${screen.mistake && checkOk ? 'tl-has-mistake' : ''} ${screen.notes?.length || screen.tap?.notes || screen.recap ? 'tl-has-notes' : ''} ${screen.check && !screen.notes?.length && !screen.tap && !screen.build && !screen.join && !screen.counters ? 'tl-stage-plain' : ''}`}>
         {(screen.check || !isReplay) && <span className="tl-stage-tag" data-avoid>{screen.check ? 'Quick check' : `I do · ${pos} of ${total}`}</span>}
         {!lookLines &&
           screen.lines?.map((l, i) => (
