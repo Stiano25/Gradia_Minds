@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react'
-import { ArrowRight } from 'lucide-react'
 import { EmptyPage, ProblemPage, useSlow, type DrawnKind, type EmptyProps } from '@/components/learner/states/States'
 import '@/styles/learner-pages.css'
+import { MainButton } from '@/components/ui/MainButton'
 
 /** A piece of the screen that has not arrived yet (loading C: pieces arrive, one after another). */
 export const Pulse = ({ className = '', style }: { className?: string; style?: CSSProperties }) => (
@@ -40,12 +40,9 @@ export const SlowNote = ({ label = 'Getting your lesson ready…' }: { label?: s
   return slow ? <p className="st-root st-slow">{label}</p> : null
 }
 
-/** Yellow button with an ink arrow chip. */
+/** The main button on the learner pages. */
 export const Cta = ({ children, onClick, disabled }: { children: ReactNode; onClick?: () => void; disabled?: boolean }) => (
-  <button type="button" className="lp-cta" onClick={onClick} disabled={disabled}>
+  <MainButton className="lp-cta" onClick={onClick} disabled={disabled}>
     {children}
-    <span className="ar">
-      <ArrowRight strokeWidth={2.4} aria-hidden />
-    </span>
-  </button>
+  </MainButton>
 )

@@ -134,7 +134,7 @@
       ],
       "recap": [
         {"text":"square the top","targets":["f"],"side":"above","tilt":-3},
-        {"text":"square the bottom too","targets":["a-idx"],"highlight":["f","a-idx"],"tone":"green","side":"below","tilt":2},
+        {"text":"square the bottom too","targets":["f"],"highlight":["f","a-idx"],"tone":"green","side":"below","tilt":2},
         {"text":"fractions below 1 get smaller","targets":["res2"],"tone":"red","side":"below","tilt":-2,"show":1}
       ]
     }

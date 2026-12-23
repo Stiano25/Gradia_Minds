@@ -2,6 +2,7 @@ import { Avatar } from '@/components/avatars'
 import { useAuthStore } from '@/store/useAuthStore'
 import type { FamilyProfile } from '@/types'
 import '@/styles/stage.css'
+import { GhostButton, MainButton } from '@/components/ui/MainButton'
 
 interface NotMeSheetProps {
   name: string
@@ -46,12 +47,12 @@ export const NotMeSheet = ({ name, others = [], onPick, onConfirm, onCancel, lea
           <p className="gs-p">You'll leave this profile. Your parent stays signed in.</p>
         )}
         <div className="gs-foot">
-          <button type="button" className="gs-btn" onClick={onConfirm}>
+          <MainButton className="gs-btn" arrow={false} onClick={onConfirm}>
             {leaveLabel}
-          </button>
-          <button type="button" className="gs-ghost" onClick={onCancel}>
+          </MainButton>
+          <GhostButton className="gs-ghost" onClick={onCancel}>
             Stay here
-          </button>
+          </GhostButton>
         </div>
       </div>
     </div>

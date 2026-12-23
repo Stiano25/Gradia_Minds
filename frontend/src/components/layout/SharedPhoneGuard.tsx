@@ -3,6 +3,7 @@ import { Avatar } from '@/components/avatars'
 import { useAuthStore } from '@/store/useAuthStore'
 import '@/styles/login-flow.css'
 import '@/styles/stage.css'
+import { GhostButton, MainButton } from '@/components/ui/MainButton'
 
 const IDLE_MS = 5 * 60 * 1000
 const WARN_SECONDS = 30
@@ -88,12 +89,12 @@ export const SharedPhoneGuard = ({ name, onSignOut }: { name: string; onSignOut:
             We'll sign you out in {secondsLeft} {secondsLeft === 1 ? 'second' : 'seconds'} so nobody else uses your lessons.
           </p>
           <div className="gs-foot">
-            <button type="button" className="gs-btn" onClick={stay}>
+            <MainButton className="gs-btn" onClick={stay}>
               I'm here
-            </button>
-            <button type="button" className="gs-ghost" onClick={() => signOut.current()}>
+            </MainButton>
+            <GhostButton className="gs-ghost" onClick={() => signOut.current()}>
               Not me
-            </button>
+            </GhostButton>
           </div>
         </div>
       )}

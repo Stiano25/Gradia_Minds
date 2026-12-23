@@ -114,8 +114,6 @@
 .pl-trial { margin-top: 32px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.12); text-align: center; }
 .pl-trial h2 { margin: 0; font-family: var(--font-heading, 'Encode Sans', sans-serif); font-weight: 600; font-size: 19px; }
 .pl-trial p { margin: 4px 0 16px; font-size: 15px; color: #B9B6C6; }
-.pl-trial button { min-height: 52px; padding: 0 28px; border: 1.5px solid #4a4659; border-radius: 999px; background: transparent; color: #F3F2F7; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
-.pl-trial button:disabled { color: #8B889B; cursor: default; }
 
 .pl-state { position: relative; }
 .pl-state .ph-sub { margin: 0; }
@@ -134,7 +132,7 @@
 
 @media (hover: hover) and (min-width: 768px) {
   button.pl-row:not(:disabled):hover { transform: translateY(-2px); }
-  .pl-trial button:not(:disabled):hover, .pst-copy:hover, .pst-grade:hover { border-color: #B9B6C6; }
+  .pst-copy:hover, .pst-grade:hover { border-color: #B9B6C6; }
 }
 
 /* ---------- Tablet and laptop ---------- */

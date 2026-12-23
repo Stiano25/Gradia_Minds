@@ -14,6 +14,7 @@ import { answerBoxes, joinValue, splitValue } from '@/pages/learner/player/answe
 import { fractionNodes } from './mathFraction'
 import { SavingMark } from '@/components/learner/states/States'
 import './player.css'
+import { MainButton } from '@/components/ui/MainButton'
 
 interface Props {
   value: string
@@ -262,15 +263,14 @@ export function AnswerInput({ value, onChange, onSubmit, keys, form, disabled, s
       )}
       {feedback}
         {collapse && onRetry && !disabled && (
-          <button type="button" onClick={onRetry} className="tl-enter green">
+          <MainButton onClick={onRetry} className="tl-enter green">
             Try again
-            <ArrowRight size={22} strokeWidth={3} aria-hidden="true" />
-          </button>
+          </MainButton>
         )}
         {!hideKeys && (
           <div className={hideKeysNow ? 'hidden' : ''}>
             <Keypad keys={keys} value={boxes ? parts[active] ?? '' : value} onChange={boxes ? (v) => setPart(active, v) : onChange} disabled={disabled} prompt={prompt} needs={needs} noList={!!boxes} />
-            <button type="button" disabled={disabled || !hasText} onClick={advance} className="tl-enter">
+            <MainButton arrow={false} disabled={disabled || !hasText} onClick={advance} className="tl-enter">
               {boxes && nextBox >= 0 ? (
                 <>
                   Next
@@ -282,7 +282,7 @@ export function AnswerInput({ value, onChange, onSubmit, keys, form, disabled, s
                   <CornerDownLeft size={20} strokeWidth={2.5} aria-hidden="true" />
                 </>
               )}
-            </button>
+            </MainButton>
           </div>
         )}
       </Dock>

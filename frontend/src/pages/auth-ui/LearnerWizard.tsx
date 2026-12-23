@@ -7,6 +7,7 @@ import { api } from '@/lib/api'
 import { NOTICE_VERSION } from '@/lib/noticeVersion'
 import { useAuthStore } from '@/store/useAuthStore'
 import { AuthFrame, AxError, AxField, AxTick, type SideStep } from './AuthFrame'
+import { GhostButton, MainButton } from '@/components/ui/MainButton'
 
 /** 'auto': straight after sign-up, the child is made from what was already given. */
 type Step = 'pin' | 'name' | 'gid' | 'grade' | 'confirm' | 'auto' | 'done'
@@ -277,11 +278,6 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
       <i style={{ width: `${((at + 1) / order.length) * 100}%` }} />
     </div>
   )
-  const chip = (
-    <span className="ax-chip" aria-hidden="true">
-      &rarr;
-    </span>
-  )
 
   const frame = (p: { title: string; lead?: React.ReactNode; children: React.ReactNode }) => (
     <AuthFrame {...p} forceDark className="ax-wiz" icon={null} side={side} back={back} overlay={mode === 'add'}>
@@ -318,13 +314,13 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
           )}
           <AxError message={error} />
           <div className="ax-btns">
-            <button type="submit" className="ax-btn" disabled={busy}>
-              {busy ? 'Saving...' : <>Next {chip}</>}
-            </button>
+            <MainButton className="ax-btn" type="submit" disabled={busy}>
+              {busy ? 'Saving...' : 'Next'}
+            </MainButton>
             {!pinSaved && confirming && (
-              <button type="button" className="ax-textbtn" onClick={() => { setConfirming(false); setParentPin2(''); setError('') }}>
+              <GhostButton className="ax-textbtn" onClick={() => { setConfirming(false); setParentPin2(''); setError('') }}>
                 Back
-              </button>
+              </GhostButton>
             )}
           </div>
         </form>
@@ -353,9 +349,9 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
           />
           <AxError message={error} />
           <div className="ax-btns">
-            <button type="submit" className="ax-btn">
-              Next {chip}
-            </button>
+            <MainButton className="ax-btn" type="submit">
+              Next
+            </MainButton>
           </div>
         </form>
       ),
@@ -385,9 +381,9 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
           />
           {error ? <AxError message={error} /> : <p className="ax-hint">3 to 20 characters. Start with a letter, then only letters or numbers. Lowercase, no spaces.</p>}
           <div className="ax-btns">
-            <button type="submit" className="ax-btn" disabled={busy}>
-              {busy ? 'Checking...' : gid.trim() ? <>Next {chip}</> : 'Skip for now'}
-            </button>
+            <MainButton className="ax-btn" type="submit" disabled={busy}>
+              {busy ? 'Checking...' : gid.trim() ? 'Next' : 'Skip for now'}
+            </MainButton>
           </div>
         </form>
       ),
@@ -442,9 +438,9 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
           <p className="ax-hint">Birth month and year are optional.</p>
           <AxError message={error} />
           <div className="ax-btns">
-            <button type="submit" className="ax-btn">
-              Next {chip}
-            </button>
+            <MainButton className="ax-btn" type="submit">
+              Next
+            </MainButton>
           </div>
         </form>
       ),
@@ -468,9 +464,9 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
           {consentTick}
           <AxError message={error} />
           <div className="ax-btns">
-            <button type="submit" className="ax-btn" disabled={busy || !consent}>
+            <MainButton className="ax-btn" type="submit" disabled={busy || !consent}>
               {busy ? 'Adding...' : `Add ${first || 'learner'}`}
-            </button>
+            </MainButton>
           </div>
         </form>
       ),
@@ -486,9 +482,9 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
             {consentTick}
             <AxError message={error} />
             <div className="ax-btns">
-              <button type="submit" className="ax-btn" disabled={busy || !consent}>
+              <MainButton className="ax-btn" type="submit" disabled={busy || !consent}>
                 Add {first}
-              </button>
+              </MainButton>
             </div>
           </form>
         ),
@@ -507,9 +503,9 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
         >
           <AxError message={error} />
           <div className="ax-btns">
-            <button type="submit" className="ax-btn" disabled={!failed}>
+            <MainButton className="ax-btn" type="submit" disabled={!failed} arrow={false}>
               {failed ? 'Try again' : 'Adding...'}
-            </button>
+            </MainButton>
           </div>
         </form>
       ),
@@ -548,9 +544,9 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
     >
       <div className="ax-form">
         <div className="ax-btns">
-          <button type="button" className="ax-btn" onClick={onFinish} autoFocus>
+          <MainButton className="ax-btn" onClick={onFinish} autoFocus arrow={mode === 'onboard'}>
             {mode === 'onboard' ? 'Go to Gradia' : 'Done'}
-          </button>
+          </MainButton>
         </div>
       </div>
     </AuthFrame>

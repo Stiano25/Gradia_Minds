@@ -35,23 +35,12 @@
 
 .lg-brand { display: flex; align-items: center; min-height: 44px; }
 .lg-brand img { height: 28px; width: auto; display: block; }
-.lg-back {
-  font: 400 15px 'Lexend', sans-serif; color: var(--lg-mut); min-height: 48px;
-  display: inline-flex; align-items: center; margin-left: -4px; padding: 0 4px 0 0;
-  background: none; border: 0; cursor: pointer; align-self: flex-start;
-}
+.lg-back.lg-back { align-self: flex-start; margin-left: -8px; }
 .lg-h1 { font: 600 32px/1.08 'Encode Sans', 'Lexend', sans-serif; letter-spacing: -.025em; margin: 0; }
 .lg-sub { font-size: 16px; line-height: 1.45; color: var(--lg-mut); margin: 8px 0 0; }
 .lg-hand { font: 600 16px 'Shantell Sans', 'Caveat', cursive; color: var(--lg-ink); text-align: center; transform: rotate(-2deg); }
 .lg-sp { flex: 1; min-height: 12px; }
 
-.lg-btn {
-  min-height: 56px; width: 100%; border-radius: 16px; border: 0; background: var(--lg-g); color: var(--lg-ink);
-  font: 600 19px 'Encode Sans', 'Lexend', sans-serif; display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 4px 0 var(--lg-dg); cursor: pointer; transition: transform .08s, box-shadow .08s;
-}
-.lg-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--lg-dg); }
-.lg-btn:disabled { background: #E3E1EA; box-shadow: none; color: #8a8697; cursor: default; }
 .lg-ghost {
   min-height: 48px; display: flex; align-items: center; justify-content: center; text-align: center;
   font: 600 16px 'Lexend', sans-serif; color: var(--lg-dg); background: none; border: 0; cursor: pointer; width: 100%;
@@ -123,7 +112,7 @@
 .lg-k:active:not(:disabled) { background: var(--lg-md); }
 .lg-k:disabled { opacity: .45; cursor: default; }
 .lg-k.s { background: none; font: 400 15px 'Lexend', sans-serif; color: var(--lg-mut); }
-@media (prefers-reduced-motion: reduce) { .lg-dots.shake { animation: none; } .lg-btn, .lg-door { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .lg-dots.shake { animation: none; } .lg-door { transition: none; } }
 
 /* Who's learning */
 .lg-bar { display: flex; align-items: center; justify-content: space-between; min-height: 48px; }
@@ -253,7 +242,6 @@
 }
 .lg-dark .lg-h1 { font-size: 28px; line-height: 1.15; letter-spacing: -.02em; color: #F3F2F7; text-align: center; }
 .lg-dark .lg-sub { text-align: center; }
-.lg-dark .lg-back { align-self: flex-start; }
 .lg-dark .lg-dots.bad i, .gs-stage .lg-dots.bad i, .st-sheet.lg-root .lg-dots.bad i { border-color: #FF6B73; }
 .lg-dark .lg-dots.bad i.on, .gs-stage .lg-dots.bad i.on, .st-sheet.lg-root .lg-dots.bad i.on { background: #FF6B73; }
 .lg-dark .lg-pin-msg.bad, .gs-stage .lg-pin-msg.bad, .st-sheet.lg-root .lg-pin-msg.bad { color: #FF6B73; }
@@ -266,18 +254,14 @@
 .lg-dark .lg-pin-msg.bad, .gs-stage .lg-pin-msg.bad, .st-sheet.lg-root .lg-pin-msg.bad { color: #FF6B73; }
 .lg-dark .lg-ghost, .lg-dark .lg-ghostbtn { color: #14D466; }
 .lg-dark .lg-ghost.mut, .lg-dark .lg-ghostbtn { color: #B9B6C6; }
-.lg-dark .lg-back { color: #B9B6C6; }
 .lg-dark .lg-in { background: rgba(255,255,255,.08); color: #F3F2F7; border-color: #4a4659; }
 .lg-dark .lg-prog { background: rgba(255,255,255,.14); }
 .st-sheet.lg-root { background: #1d1930; color: #F3F2F7; min-height: 0; display: block; align-items: stretch; padding: 62px 22px 22px; }
 .st-sheet.lg-root h2, .st-sheet.lg-root p { color: #F3F2F7; }
 .st-sheet.lg-root .st-av { background: #1d1930; box-shadow: 0 0 0 4px #1d1930, 0 8px 20px rgba(0,0,0,.4); }
-.lg-dark .lg-btn {
-  min-height: 58px; border-radius: 999px; background: linear-gradient(to bottom, #14D466, #04AE4D); color: #14111F; box-shadow: none;
-}
 .lg-dark .lg-first { flex: 1; }
 .lg-dark .lg-first .lg-btn {
-  position: sticky; bottom: calc(16px + env(safe-area-inset-bottom)); margin-top: auto; max-width: 440px; align-self: center;
+  position: sticky; bottom: calc(16px + env(safe-area-inset-bottom)); margin-top: auto; align-self: center;
 }
 .lg-dark .lg-avpick button[aria-pressed="true"] { border-color: #14D466; }
 .lg-dark button:focus-visible { outline: 3px solid #FFC81E; outline-offset: 3px; }

@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight, Check, Dumbbell, ListOrdered, Shapes, Shuffle, type LucideIcon } from 'lucide-react'
+import { Check, Dumbbell, ListOrdered, Shapes, Shuffle, type LucideIcon } from 'lucide-react'
 import { api } from '@/lib/api'
 import type { LearnerModality } from '@/types'
 import { Sheet } from '@/components/learner/catalog/Sheet'
 import '@/styles/learner-pages.css'
+import { MainButton } from '@/components/ui/MainButton'
 
 const OPTIONS: { id: LearnerModality; label: string; hint: string; icon: LucideIcon; tone: string }[] = [
   { id: 'visual', label: 'Pictures & diagrams', hint: 'I understand best with graphics and labeled figures', icon: Shapes, tone: 'c-y' },
@@ -96,11 +97,8 @@ export const ModalityPromptSheet = ({
         )
       })}
     </div>
-    <button type="button" className="lp-cta" disabled={saving} onClick={onContinue}>
+    <MainButton className="lp-cta" disabled={saving} onClick={onContinue}>
       {saving ? 'Saving...' : 'Continue'}
-      <span className="ar">
-        <ArrowRight strokeWidth={2.4} aria-hidden />
-      </span>
-    </button>
+    </MainButton>
   </Sheet>
 )
