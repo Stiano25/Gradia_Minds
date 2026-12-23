@@ -2,7 +2,8 @@
 // Labelled answer boxes and the shortened instructions, over every question in the player data.
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
-import { answerBoxes, joinValue, shownPrompt, splitValue, shownWrote } from './answerBoxes.ts'
+import { answerBoxes, joinValue, shownEarlier, shownPrompt, shownSharePhrase, splitValue, shownWrote } from './answerBoxes.ts'
+import { oneLine } from './oneLine.ts'
 import { composePrompt } from './parts.ts'
 import { markAnswer } from './marking.ts'
 
@@ -25,6 +26,9 @@ const unboxedRatio = new Set()
 const shapes = new Map()
 const shape = (t) => t.replace(/\b(Sarah|Ruth|Anna|Peter|John|Mary|Samuel|Joseph|David|James|Faith|Grace|Esther|Daniel)\b/g, 'P').replace(/\d[\d,.]*\d|\d/g, 'N').replace(/\n/g, ' / ')
 let shownChanged = 0
+let earlierReworded = 0
+const lists = new Set()
+const UNIT_SPLIT = /\d (°C|m²|kg|g|km|cm|m|ml|metres|litres?|hours|minutes|degrees)(?![A-Za-z])|KSh \d/
 
 for (const file of files) {
   const node = file.replace('breakdowns/', '').replace('.json', '')
@@ -34,6 +38,22 @@ for (const file of files) {
     const asked = q.earlier?.length ? composePrompt(q) : q.prompt
     const boxes = answerBoxes(asked, answer)
     const where = `${file}: ${asked} => ${answer}`
+
+    // Earlier-part lines as shown: ratios with colons, shares with names; only lists keep "and".
+    if (q.earlier?.length) {
+      const shown = composePrompt(q, undefined, (v, e) => shownEarlier(v, e, q.stem))
+      for (const e of q.earlier) {
+        if (!/ and /.test(e.answer)) continue
+        const line = shownEarlier(e.answer, e, q.stem)
+        assert.ok(shown.includes(`Answer: ${line}`), shown)
+        if (line === e.answer) lists.add(e.prompt)
+        else earlierReworded++
+        if (node.startsWith('RATIO')) assert.match(line, /^\d+( : \d+)+((, | and )\d+( : \d+)+)*$|^[A-Z][a-z]+ \d+, [A-Z][a-z]+ \d+$/, `${file}: ${e.prompt} => ${line}`)
+        else assert.equal(line, e.answer, `${file}: ${e.prompt}`)
+      }
+    }
+    // A number never splits from its unit in the shown question.
+    for (const text of [asked, q.instruction].filter((t) => typeof t === 'string')) assert.doesNotMatch(oneLine(text), UNIT_SPLIT, `${file}: ${text}`)
 
     for (const text of [asked, q.instruction].filter((t) => typeof t === 'string')) {
       const shown = shownPrompt(text, answer, hasUnit, asked)
@@ -89,6 +109,25 @@ for (const file of files) {
   }
 }
 
+// "Show me" question text: part (a)'s shares are shown with names.
+for (const file of files.filter((f) => f.startsWith('breakdowns/'))) {
+  const data = JSON.parse(readFileSync(new URL(file, dir), 'utf8'))
+  for (const b of [data.example, ...Object.values(data.q)]) {
+    for (const segs of [b.text, b.short].filter(Boolean)) {
+      const whole = segs.map((s) => (typeof s === 'string' ? s : s.t)).join('')
+      const shown = segs.map((s) => (typeof s === 'string' ? s : shownSharePhrase(s.t, whole))).join('')
+      assert.doesNotMatch(shown, /answer to \(a\) is \d+ and \d+/, `${file}: ${shown}`)
+    }
+  }
+}
+assert.equal(shownEarlier('4 and 1', { prompt: '(a) Which class has more boys for its girls?', answer: '4 and 1' }, "In Ruth's class the ratio of boys to girls is 10 : 7."), '4 : 1')
+assert.equal(shownEarlier('600 and 200', { prompt: '(a) Find each share.', answer: '600 and 200' }, 'Peter and Sarah share 800 kg of maize in the ratio 3 : 1.'), 'Peter 600, Sarah 200')
+assert.equal(shownEarlier('10 and 7 and 4 and 1', { prompt: 'Write 10 : 7 and 4 : 1 in order.', answer: '10 and 7 and 4 and 1' }), '10 : 7 and 4 : 1')
+assert.equal(shownEarlier('79 and 83', { prompt: '(a) Write down all the prime numbers between 76 and 84.', answer: '79 and 83' }), '79 and 83')
+for (const [text, unit] of [['2 °C', '°C'], ['726 m²', 'm²'], ['KSh 800', '800'], ['400 g', 'g'], ['2 litres', 'litres']]) assert.ok(oneLine(`It is ${text} now.`).includes(`\u00a0${unit}`), text)
+// "You wrote" on a part (b) prompt still reads a boxed ratio with colons.
+assert.equal(shownWrote('9 and 9', 'Write maize : beans as a ratio.\nAnswer: 13 : 2\n(b) Write beans : maize as a ratio.', '2 and 13'), '9 : 9')
+
 // The single box stays where the count would give something away.
 assert.equal(answerBoxes('Write down all the prime numbers between 14 and 28.', '17 and 19 and 23'), null)
 assert.equal(answerBoxes('Write the next two terms of 4, 11, 18, 25, ...', '32, 39'), null)
@@ -101,6 +140,7 @@ assert.ok(Object.keys(perNode).every((n) => n.startsWith('RATIO')), Object.keys(
 
 console.log('boxed per node:', perNode)
 console.log('shown text shortened:', shownChanged)
+console.log('earlier answers reworded:', earlierReworded, `lists left as typed (${lists.size})`)
 console.log(`RATIO list answers left in one box (${unboxedRatio.size}):`, [...unboxedRatio])
 console.log(`boxed with no labels (${unlabelled.size}):`)
 for (const s of [...new Set([...unlabelled].map((u) => shape(u.replace(/^.*?: /, ''))))].sort()) console.log('  ', s)

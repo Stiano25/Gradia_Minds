@@ -118,6 +118,40 @@ export function shownWrote(wrote: string, prompt?: string, answer?: string | nul
   return Array.from({ length: boxes.count / boxes.group }, (_, g) => parts.slice(g * boxes.group, (g + 1) * boxes.group).join(' : ')).join(' and ')
 }
 
+/**
+ * An earlier part's answer as shown under it ("Answer: ..." / "Your answer: ..."): a ratio with colons,
+ * named shares with their names. Lists stay as they are. Display only.
+ */
+export function shownEarlier(value: string, earlier: { prompt: string; answer: string }, stem = ''): string {
+  const { prompt, answer } = earlier
+  if (!/\sand\s/.test(answer)) return value
+  const split = /\s+and\s+|,\s+/
+  const parts = value.split(split)
+  if (parts.length !== answer.split(split).length) return value
+  const context = stem ? `${stem}\n${prompt}` : prompt
+  const boxes = answerBoxes(context, answer)
+  if (boxes?.mark === ':') return shownWrote(parts.join(boxes.joiner), context, answer)
+  if (boxes) {
+    const names = boxes.labels.every(Boolean) ? boxes.labels : sharePair(context)
+    return names?.length === parts.length ? parts.map((p, i) => `${names[i]} ${p}`).join(', ') : value
+  }
+  // "Which class has more boys for its girls?", "Whose mix ...": the two numbers are that ratio.
+  return parts.length === 2 && /^(\([a-h]\) )?(Which|Whose)\b/.test(prompt) ? parts.join(' : ') : value
+}
+
+/** "Ruth and Peter share ...": the two names, in the order their shares are given. */
+function sharePair(text: string): string[] | null {
+  const m = /\b([A-Z][a-z]+) and ([A-Z][a-z]+) share\b/.exec(text)
+  return m ? [m[1], m[2]] : null
+}
+
+/** A "Show me" question repeats part (a)'s shares ("The answer to (a) is 20 and 80."): show them with names. */
+export function shownSharePhrase(phrase: string, question: string): string {
+  const m = /^(\d+) and (\d+)$/.exec(phrase)
+  const names = sharePair(question)
+  return m && names && question.includes(`answer to (a) is ${phrase}`) ? `${names[0]} ${m[1]}, ${names[1]} ${m[2]}` : phrase
+}
+
 /** How to type a list into one box: nothing to say once each number has its own box. */
 const TYPING: RegExp[] = [
   /\bType [A-Z][a-z]+['’]s share first\./g,

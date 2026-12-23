@@ -4,6 +4,8 @@
  */
 import type { ParentStuckLesson } from '@/lib/api'
 import { composePrompt } from '@/pages/learner/player/parts'
+import { oneLine } from '@/pages/learner/player/oneLine'
+import { shownEarlier } from '@/pages/learner/player/answerBoxes'
 import { prettyPowers } from '@/pages/learner/player/prettyPowers'
 import type { PlayerNode, PQ } from '@/pages/learner/player/types'
 import type { WalkthroughData } from './parentSample'
@@ -26,7 +28,7 @@ export const loadLessonFile = (nodeId: string): Promise<PlayerNode | null> => {
 }
 
 /** The question behind a saved answer: only when the id is found and the saved prompt matches the file. */
-const findQuestion = (node: PlayerNode, example: Example): { answer: string; whys?: Record<string, string> } | null => {
+const findQuestion = (node: PlayerNode, example: Example): { answer: string; whys?: Record<string, string>; shown?: string } | null => {
   const { questionId: id, prompt } = example
   if (id === `${node.nodeId}/check`) {
     return node.youDoCheck.prompt === prompt ? { answer: node.youDoCheck.answer } : null
@@ -36,7 +38,10 @@ const findQuestion = (node: PlayerNode, example: Example): { answer: string; why
   // Ids repeat across bands, so the prompt picks the right one.
   const banded: PQ[] = [...Object.values(node.bands).flat(), ...Object.values(node.partners ?? {}).flat()]
   const q = banded.find((item) => item.id === id && (composePrompt(item) === prompt || item.prompt === prompt))
-  return q ? { answer: q.answer, whys: (q as PQ & { whys?: Record<string, string> }).whys } : null
+  if (!q) return null
+  // The saved prompt carries earlier parts' answers as typed; the screen words ratios and shares.
+  const shown = prompt === q.prompt ? prompt : composePrompt(q, undefined, (v, e) => shownEarlier(v, e, q.stem))
+  return { answer: q.answer, whys: (q as PQ & { whys?: Record<string, string> }).whys, shown }
 }
 
 interface MistakeWords {
@@ -94,7 +99,7 @@ export const buildWalkthrough = async (childName: string, lesson: ParentStuckLes
     return {
       lessonTitle: node.title,
       needFor: next?.prereqNodeId === node.nodeId ? `${childName} needs this for the next lesson, ${next.title}.` : undefined,
-      question: prettyPowers(hit.example.prompt),
+      question: oneLine(prettyPowers(hit.question.shown ?? hit.example.prompt)),
       tries: { wrong: mistake.count, total: lesson.tries.total },
       listenFor: entry.listen,
       askLine: 'Show me how you work this one out.',
