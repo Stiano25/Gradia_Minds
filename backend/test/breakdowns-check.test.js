@@ -226,3 +226,21 @@ test('numbers in words are read, and a false digit or times-table fact is reject
   assert.equal(fact('Primes in 2 × 2 × 3: 4').ok, false);
   assert.equal(fact('Primes in 2 × 6: 2').ok, false);
 });
+
+test('a later part that does not show what an earlier part asked is rejected', () => {
+  // Part (c) asks about part (b): the cost of 3 kg.
+  const { bd, facts } = sample('DEC-8.04', (x, q) => q.templateId.endsWith('exam-rice') && q.earlier?.length === 2);
+  assert.deepEqual(checkBreakdown(bd, facts), []);
+  const broken = structuredClone(bd);
+  broken.text.shift();
+  assert.ok(checkBreakdown(broken, facts).some((e) => e.includes('part (b), which is not shown')));
+});
+
+test('two screens in a row that say the same line are rejected', () => {
+  const { bd, facts } = sample('DEC-R.01', (x) => x.s.length > 3);
+  assert.deepEqual(checkBreakdown(bd, facts), []);
+  const broken = structuredClone(bd);
+  const i = broken.s.findIndex((s, n) => s.t === 'work' && broken.s[n - 1]?.t === 'tap');
+  broken.s[i].after = broken.s[i - 1].after;
+  assert.ok(checkBreakdown(broken, facts).some((e) => e.startsWith('two screens in a row')));
+});

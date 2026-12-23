@@ -11,7 +11,6 @@ const NOTES = {
   2: 'Check where the point goes.',
   3: 'Check the point and the rounding.',
   4: 'Take the second from the first, not the other way.',
-  5: 'Take the product away. Do not add it.',
 };
 
 // a × b: without the points, then put the point back.
@@ -41,7 +40,7 @@ function divide(a, b, step, served) {
   ];
 }
 
-const join = (x, op, y, step, served, ins, after, extra = {}) => work(ins, { lines: [`${show(x)} ${op} ${show(y)} = ${extra.final ? `[${extra.final}]` : show(op === '+' ? x + y : x - y)}`] }, after, { step, ...mineFor(served, { 1: NOTES[1], 4: NOTES[4], 5: NOTES[5] }) });
+const join = (x, op, y, step, served, ins, after, extra = {}) => work(ins, { lines: [`${show(x)} ${op} ${show(y)} = ${extra.final ? `[${extra.final}]` : show(op === '+' ? x + y : x - y)}`] }, after, { step, ...mineFor(served, { 1: NOTES[1], 4: NOTES[4], ...(op === '−' && { 5: `Take ${show(y)} away. Don't add it.` }) }) });
 const first = (right, wrong, rule, step, served) => [
   work('There is an order to follow.', { lines: right.includes('brackets')
     ? ['first: brackets', 'next: times and divide', 'last: plus and take away']
@@ -189,9 +188,9 @@ function make(id, p, part, index, text) {
         ], `100 − ${show(cost)} = [${part.answer}]`, `Her change is KSh ${part.answer}.`, ['Change from ', key('b', 'KSh 100 note', 'y'), ' for a cost of ', key('v', show(cost), 'g'), '.']);
       }
       const body = rounding(change, 1, [
-        work('Find the change from 100 first.', { lines: [`100 − ${show(cost)} = ${show(change)}`, `check: 100 − ${show(change)} = ${show(cost)}`] }, 'The note take away the cost. Taking the change away gives the cost.', { step: 2 }),
+        work('(b): her change from a KSh 100 note.', { lines: [`100 − ${show(cost)} = ${show(change)}`, `check: 100 − ${show(change)} = ${show(cost)}`] }, 'The note take away the cost. Taking the change away gives the cost.', { step: 2 }),
       ]);
-      return later(show(cost), [mark('how', '1 significant figure', 'u', 'Tap how to write the answer.', 'Keep one figure.')], body.s, body.line, `Her change is about KSh ${part.answer}.`, ['Her change to ', key('how', '1 significant figure', 'u'), '. Cost: ', key('v', show(cost), 'g'), '.']);
+      return later(show(cost), [mark('how', '1 significant figure', 'u', 'Tap how to write the answer.', 'Keep one figure.')], body.s, body.line, `Her change is about KSh ${part.answer}.`, ['(b) was her change from KSh 100. Round it to ', key('how', '1 significant figure', 'u'), '.']);
     }
     case 'x-tap': {
       const hour = p.v * 60;

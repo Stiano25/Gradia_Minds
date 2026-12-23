@@ -225,7 +225,7 @@ export const asks = (t, say, extra = {}) => mark('asked', t, 'u', 'Tap what the 
 // The whole breakdown from the question, its tap marks and the working screens.
 export function finish({ part, shown, marks, short, s, lines, sub }) {
   const { seg, taps } = phrases(shown, marks);
-  return arrange({ text: seg, ...(short ? shorten(seg, short) : {}), s: [...taps, ...s], done: { draw: { lines }, sub }, ans: part.answer }, part.id ?? 'example');
+  return arrange({ text: seg, ...(short ? shorten(seg, short) : {}), ...(short && part.earlier ? { spare: short } : {}), s: [...taps, ...s], done: { draw: { lines }, sub }, ans: part.answer }, part.id ?? 'example');
 }
 
 // How many b fit into t, said in the order it is worked out: "16 × 9 = 144", then "144 + 6 = 150".

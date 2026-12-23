@@ -70,7 +70,7 @@ function make(id, q, part, index, text) {
         mark('n', N, 'g', 'Tap the number.', `The number is ${N}.`),
         asks('the difference', 'The gap between the two values.'),
       ],
-      short: ['Find the difference between your two values from ', key('n', N, 'g'), '.'],
+      short: [`Difference between the values of ${digit(n, p, k)} and ${digit(n, p, q.q)} in `, key('n', N, 'g'), '.'],
       s, lines: [`${big} − ${small} = [${ans}]`], sub: `The difference is ${ans}.`,
     });
   };

@@ -1,6 +1,6 @@
 // Run on every built breakdown, before the checker: rules that hold for every lesson family.
 // The checker (../breakdowns-check.js) proves them again from the written file with its own code.
-import { givesAway, foundElsewhere, askedMethod } from '../breakdowns-check.js';
+import { givesAway, foundElsewhere, askedMethod, checkBreakdown, factsFor, shownText, spokenTwice } from '../breakdowns-check.js';
 
 // A check must not be answered by its own screen. The short question often writes the sum being asked for:
 // show the full question there. Where the question itself says the answer, there is nothing to ask.
@@ -209,6 +209,25 @@ function unnumber(bd, steps) {
   for (const sc of stepped) sc.nonum = 1;
 }
 
+// A later part that leans on an earlier one shows what that part asked, in the question itself.
+function showParts(bd, served, steps) {
+  const spare = bd.spare;
+  delete bd.spare;
+  if (!served?.earlier?.length || !checkBreakdown(bd, factsFor(served, steps)).some((e) => e.endsWith('which is not shown'))) return;
+  // The working screens keep to the part being asked.
+  bd.short ??= spare ?? bd.text;
+  bd.text = [`${served.earlier.map((e) => shownText(e.prompt)).join(' ')} `, ...bd.text];
+}
+
+// Two screens in a row never say the same line.
+function unsay(bd) {
+  for (let pair = spokenTwice(bd)[0], left = bd.s.length; pair && left; pair = spokenTwice(bd)[0], left--) {
+    const sc = pair[1];
+    const f = sc.t === 'check' ? 'ok' : 'after';
+    sc[f] = sc[f] === 'Do the same for this number.' ? 'This number breaks down the same way.' : `Same again. ${sc[f]}`;
+  }
+}
+
 export function settle(bd, served, steps) {
   wording(bd);
   unask(bd, steps);
@@ -221,5 +240,7 @@ export function settle(bd, served, steps) {
   howTaps(bd);
   unnumber(bd, steps);
   for (const sc of bd.s) if (sc.t === 'work' && sc.ans !== undefined) once(sc);
+  unsay(bd);
+  showParts(bd, served, steps);
   return bd;
 }

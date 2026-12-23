@@ -50,8 +50,9 @@ export function roundScreens({ n, p }, k, served, { shown, notes = {}, drop = []
   if (up) {
     const bumped = k >= 0 ? dec(kept + 1, k) : String((kept + 1) * pow(-k));
     if (k > 0) s.push(unitScreen(k, { step: on.up }));
-    if (k < 0) s.push(work('One step at the last kept place.', { lines: [`${kept} × ${unitText(k)} = ${cut}`] }, `That step is ${unitText(k)}.`, { step: on.up }));
-    s.push(work('Add one to the last kept digit.', { lines: [`${cut} + ${unitText(k)} = ${bumped}`] },
+    // Ten is said on the add-one screen itself. A bigger step is first shown as part of the kept number.
+    if (k < -1) s.push(work('One step at the last kept place.', { lines: [`${kept} × ${unitText(k)} = ${cut}`] }, `That step is ${unitText(k)}.`, { step: on.up }));
+    s.push(work(k === -1 ? 'One more ten.' : 'Add one to the last kept digit.', { lines: [`${cut} + ${unitText(k)} = ${bumped}`] },
       /9$/.test(String(kept)) ? 'A nine becomes ten, so carry one to the left.' : 'Only the last kept digit goes up.', { step: on.up, ...mineFor(served, notes.carry ?? {}) }));
   }
   const zero = /\.\d*0$/.test(ans);
@@ -101,11 +102,11 @@ function make(id, { n, p }, part, index, text) {
     case 'std-probe': return single(`${N} million km`, '1 decimal place', 'Keep one digit after the point.', (v) => `The distance is ${v} million km.`);
   }
   // Exam questions: (a) rounds, (b) multiplies the answer, (c) rounds again.
-  const later = (phrase, say, asked, asksFor, body, sub) => finish({
+  const later = (phrase, say, asked, asksFor, body, sub, short) => finish({
     part,
     shown: `${text} The answer to (a) is ${first}.`,
     marks: [mark('a', first, 'g', 'Tap the answer to (a).', `Start from ${first}.`, { after: 'The answer to (a) is ' }), mark('b', phrase, 'y', 'Tap what the new part adds.', say), ...(asked ? [asks(asked, asksFor)] : [])],
-    short: [key('b', phrase, 'y'), ': use your answer to (a), ', key('a', first, 'g'), '.'],
+    short: short ?? [key('b', phrase, 'y'), ': use your answer to (a), ', key('a', first, 'g'), '.'],
     s: body.s, lines: [body.line], sub: sub(part.answer),
   });
   const times = (f) => lots(first, f, part.answer);
@@ -116,8 +117,8 @@ function make(id, { n, p }, part, index, text) {
       {
         const cost = 3 * rounded;
         const C = dec(cost, 2);
-        const body = roundScreens({ n: cost, p: 2 }, -1, part, { shown: part.answer, notes: NOTES, lead: [work('First find the answer to (b).', { lines: [`${first} + ${first} + ${first} = ${C}`] }, 'Three kilograms is three lots.')] });
-        return later('the nearest 10 shillings', 'Round to whole tens.', null, null, body, (v) => `It is about KSh ${v}.`);
+        const body = roundScreens({ n: cost, p: 2 }, -1, part, { shown: part.answer, notes: NOTES, lead: [work('(b) asked the cost of 3 kg.', { lines: [`${first} + ${first} + ${first} = ${C}`] }, 'Three kilograms is three lots.')] });
+        return later('the nearest 10 shillings', 'Round to whole tens.', null, null, body, (v) => `It is about KSh ${v}.`, ['(b) was the cost of 3 kg. Round it to ', key('b', 'the nearest 10 shillings', 'y'), '.']);
       }
     case 'exam-plain':
       if (index === 0) return single(N, '1 decimal place', 'Keep one digit after the point.', ans);

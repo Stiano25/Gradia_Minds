@@ -67,7 +67,7 @@ function make(id, v, part, index, text) {
   const unit = (p) => out({
     start: x, by: p.by, times: p.times,
     why: ['Read the unit line.', p.rule, p.say],
-    marks: [TAP(p.from, `You have ${p.from}.`), BY(p.link, p.say, 'Tap how the units are linked.'), asks(p.asked, p.asksFor)],
+    marks: [TAP(p.from, `You have ${p.from}.`), BY(p.link, 'This links the two units.', 'Tap how the units are linked.'), asks(p.asked, p.asksFor)],
     short: ['Write ', key('start', p.from, 'g'), ` in ${p.to}.`],
     sub: (a) => p.sub(a),
   });
@@ -99,13 +99,13 @@ function make(id, v, part, index, text) {
       }
       return out({
         start: line, by: 100, times: false,
-        why: ['First, find the line in cm.', `${cm} × 100 = ${line}`, 'That is the answer to (b).'],
+        why: ['(b) asked how long 100 pencils are.', `${cm} × 100 = ${line}`, 'That is the answer to (b).'],
         shown: `${text} The answer to (a) is ${cm}.`,
         marks: [
           mark('start', cm, 'g', 'Tap one pencil in cm.', `One pencil is ${cm} cm.`, { after: 'The answer to (a) is ' }),
           asks('the length of the line in metres', 'The same line, counted in metres.'),
         ],
-        short: ['Write the line of pencils in metres. One is ', key('start', cm, 'g'), ' cm.'],
+        short: ['(b) laid 100 pencils of ', key('start', cm, 'g'), ' cm. Write that line in metres.'],
         sub: (a) => `The line is ${a} m.`,
       });
     }

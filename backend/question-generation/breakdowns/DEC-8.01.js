@@ -23,7 +23,7 @@ function solve(a, b, w, served) {
     work('The line in a fraction means divide.', { lines: ['top ÷ bottom'] }, 'The top is shared by the bottom number.', { step: 0 }),
     check(`Which division does ${frac} mean?`, [`${a} ÷ ${b}`, `${b} ÷ ${a}`], `${a} ÷ ${b}`, `${a} ÷ ${b}. The top comes first.`, 'The top number is the one being shared.',
       { step: 0, ...mineFor(served, NOTES.read) }),
-    work('See how many whole ones fit.', { lines: d.whole.lines }, d.q0 ? `${b} goes into ${a} ${d.q0 === 1 ? 'once' : `${d.q0} times`}. Write ${d.q0}, then the point.` : 'So write 0, then the point.', { step: 1, ...mineFor(served, NOTES.top) }),
+    work('See how many whole ones fit.', { lines: [...d.whole.lines, `[${d.q0}.]`] }, d.q0 ? `${b} goes into ${a} ${d.q0 === 1 ? 'once' : `${d.q0} times`}. Write ${d.q0}, then the point.` : 'So write 0, then the point.', { step: 1, ...mineFor(served, NOTES.top) }),
     tenthsScreen(d.whole.r, { step: 1 }),
   ];
   d.digits.forEach((x, i) => {

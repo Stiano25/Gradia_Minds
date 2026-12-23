@@ -180,7 +180,7 @@ function warmer({ noon, midnight }, part, text) {
     short: ['Noon is how many degrees warmer than ', key('start', num(midnight), 'g'), '?'],
     s: [
       ...taps,
-      work('Look back at part (b).', { lines: [`Noon was ${num(noon)} °C`] }, 'That is the warmer temperature.'),
+      work('(b) asked the temperature at noon.', { lines: [`Noon was ${num(noon)} °C`] }, 'That is the warmer temperature.'),
       check('Which sum finds how much warmer?', [right, `${br(midnight)} − ${br(noon)}`, `${br(noon)} + ${br(midnight)}`], right,
         'Noon take away midnight.', 'Warmer by how much: the later one take away the earlier.'),
       ...body.s,

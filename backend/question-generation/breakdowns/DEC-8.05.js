@@ -62,11 +62,11 @@ function make(id, { n, p }, part, index, text) {
   const sfA = id === 'exam-plain' ? 2 : 3;
   const k = placeOf(n, p, sfA);
   const firstA = written(rounded(n, p, k), k);
-  const later = (phrase, say, asked, asksFor, body, sub) => finish({
+  const later = (phrase, say, asked, asksFor, body, sub, short) => finish({
     part,
     shown: `${text} The answer to (a) is ${firstA}.`,
     marks: [mark('a', firstA, 'g', 'Tap the answer to (a).', `Start from ${firstA}.`, { after: 'The answer to (a) is ' }), mark('b', phrase, 'y', 'Tap what the new part asks.', say), ...(asked ? [asks(asked, asksFor)] : [])],
-    short: [key('b', phrase, 'y'), ': use your answer to (a), ', key('a', firstA, 'g'), '.'],
+    short: short ?? [key('b', phrase, 'y'), ': use your answer to (a), ', key('a', firstA, 'g'), '.'],
     s: body.s, lines: [body.line], sub: sub(part.answer),
   });
   switch (id) {
@@ -88,8 +88,8 @@ function make(id, { n, p }, part, index, text) {
         s: [work('Area is length times width.', { lines: [`${firstA} + ${firstA} = [${part.answer}]`] }, 'Times 2 is the length added twice.')],
         line: `${firstA} + ${firstA} = [${part.answer}]`,
       }, (v) => `The area is ${v} square cm.`);
-      const body = solve({ n: m, p: k }, 2, part, part.answer, [work('First find the answer to (b).', { lines: [`${firstA} + ${firstA} = ${area}`] }, 'The other side is 2 cm, so take it twice.')]);
-      return later('2 significant figures', 'Keep two figures.', null, null, body, (v) => `The area is about ${v} square cm.`);
+      const body = solve({ n: m, p: k }, 2, part, part.answer, [work('(b) asked the area of the rectangle.', { lines: [`${firstA} + ${firstA} = ${area}`] }, 'The other side is 2 cm, so take it twice.')]);
+      return later('2 significant figures', 'Keep two figures.', null, null, body, (v) => `The area is about ${v} square cm.`, ['(b) was the area. Write it to ', key('b', '2 significant figures', 'y'), '.']);
     }
     default: return null;
   }

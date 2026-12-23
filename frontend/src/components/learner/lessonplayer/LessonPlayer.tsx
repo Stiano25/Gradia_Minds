@@ -304,6 +304,7 @@ export function SummaryView({
   log,
   card,
   showMe,
+  namesOnly,
   onShowMe,
 }: {
   score: number
@@ -326,11 +327,12 @@ export function SummaryView({
   log?: RoundLogEntry[]
   card?: RoundCardMeta
   showMe?: RoundMomentData['showMe']
+  namesOnly?: boolean
   onShowMe?: () => void
 }) {
   const navigate = useNavigate()
   const g = gate ?? ((run: () => void) => run)
-  const data = roundMomentData({ score, total, steps, missCounts, failedSteps, marks, lessonTitle, round, visitRound, asked, log, card, showMe })
+  const data = roundMomentData({ score, total, steps, missCounts, failedSteps, marks, lessonTitle, round, visitRound, asked, log, card, showMe, namesOnly })
   return (
     <RoundMomentStage
       data={data}
@@ -356,6 +358,7 @@ export function roundMomentData({
   log,
   card,
   showMe,
+  namesOnly,
 }: {
   score: number
   total: number
@@ -370,6 +373,7 @@ export function roundMomentData({
   log?: RoundLogEntry[]
   card?: RoundCardMeta
   showMe?: RoundMomentData['showMe']
+  namesOnly?: boolean
 }) {
   const wrong = Math.max(0, total - score)
   const m: ('right' | 'wrong' | 'close')[] = marks && marks.length === total ? marks : [...Array(Math.min(score, total)).fill('right'), ...Array(wrong).fill('wrong')]
@@ -399,7 +403,7 @@ export function roundMomentData({
     const name = names[i]
     return { name: name ? pp(name) : null, answer: pp(shownWrote(e.answer, e.prompt, e.answer)), wrong: e.wrong ? oneLine(pp(shownWrote(e.wrong, e.prompt, e.answer))) : null, did: e.did, stepNo: stepNo || null, band: e.band, part: e.part ? 'abcde'[e.part - 1] : null }
   })
-  return { lessonTitle, round, visitRound, score, total, marks: m, questions, items, card, steps: rows, stepCounts, focusStepNo: focus >= 0 ? focus + 1 : null, showMe }
+  return { lessonTitle, round, visitRound, score, total, marks: m, questions, items, card, steps: rows, stepCounts, focusStepNo: focus >= 0 ? focus + 1 : null, showMe, namesOnly }
 }
 
 export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
@@ -436,6 +440,7 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
   const [seenShowMe, setSeenShowMe] = useState<string | null>(null)
   const showMe = offer && seenShowMe !== roundKey ? { label: offer.label, stepNo: offer.mode === 'step' && offer.step !== null ? offer.step + 1 : undefined } : undefined
   const openShowMe = () => setShowing(offer)
+  const namesOnly = !!offer?.bd.s.some((s) => s.t !== 'tap' && s.nonum)
   const [leaving, setLeaving] = useState(false)
   const queueStrip = usePlayerStrip()
   const strip = sample ? null : queueStrip
@@ -906,6 +911,7 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
             log: p.round.log,
             card: lm.card,
             showMe,
+            namesOnly,
           })}
           stepBack={stepBackInfo}
           onStartNext={lm.gate(p.another)}
@@ -932,6 +938,7 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
           log={p.round?.log}
           card={lm.card}
           showMe={showMe}
+          namesOnly={namesOnly}
           onShowMe={openShowMe}
         />
       )}

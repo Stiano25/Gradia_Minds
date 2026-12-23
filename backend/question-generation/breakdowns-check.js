@@ -342,6 +342,57 @@ function shapeErrors(bd, steps) {
   return out;
 }
 
+// ---------- a later part shows the earlier parts it uses ----------
+const LETTERS = 'abcde';
+const BOTH = /\b(?:your two|two answers|your answers|two total values)\b/i;
+function unshownErrors({ bd, text, joined, appended, earlier, strings, chains }) {
+  if (text === undefined || !earlier?.length) return [];
+  // Worked out here: on a later side of a sum and not on its first side, the right answer of a check with a
+  // sum, a listed fact, or a green result line.
+  const keys = (x) => tokensOf(x).flatMap((t) => [t, ...(/^\d+\/\d+$/.test(t) ? t.split('/') : [])]).map((t) => key(valueOf(t)));
+  const made = new Set([
+    ...chains.flatMap(([first, ...rest]) => { const given = new Set(keys(first)); return rest.flatMap(keys).filter((k) => !given.has(k)); }),
+    ...bd.s.filter((sc) => sc.t === 'check' && sc.is !== undefined).flatMap((sc) => keys(sc.o[sc.r] ?? '')),
+    ...strings.flatMap((s) => fact(s)?.gives ?? []).flatMap(keys),
+    ...strings.filter((s) => /^\[[^\]]+\]$/.test(s)).flatMap(keys),
+  ]);
+  // Seen means written: 3/8 is not shown by a question that says 0.375.
+  const written = (t) => t.replace(/,/g, '');
+  const seen = new Set([...tokensOf(joined).map(written), ...wordNumbers(joined).map(String)]);
+  const used = new Set(strings.flatMap(tokensOf).map((t) => key(valueOf(t))));
+  const out = [];
+  earlier.forEach((e, i) => {
+    const prompt = shownText(e.prompt ?? '').replace(/^\([a-h]\) /, '');
+    if (!prompt || joined.includes(prompt)) return;
+    const letter = `(${LETTERS[i]})`;
+    const answered = i === 0 && appended !== '';
+    if (!answered && (text.includes(letter) || BOTH.test(text))) out.push(`the question points at part ${letter}, which is not shown`);
+    // Its own numbers (not single digits) and its answer, unless this breakdown works them out itself.
+    // Single digits are too common to tell apart. An answer counts only when it is one number, and not a place
+    // value such as 1,000.
+    const whole = String(e.answer);
+    const one = /^[−-]?(\d[\d,]*(\.\d+)?|\d+\/\d+)$/.test(whole) && !/^10+$/.test(whole.replace(/,/g, ''));
+    const hidden = [...tokensOf(prompt), ...(answered || !one ? [] : tokensOf(String(e.answer)))].filter((t) => t.length > 1);
+    for (const t of new Set(hidden)) {
+      const k = key(valueOf(t));
+      if (used.has(k) && !seen.has(written(t)) && !made.has(k)) out.push(`${t} is from part ${letter}, which is not shown`);
+    }
+  });
+  return out;
+}
+
+// ---------- two screens in a row never say the same line ----------
+const spoken = (sc) => (sc.t === 'check' ? sc.ok : sc.after);
+// Each way the screens can be shown: all of them, or with one step's own screens.
+export function spokenTwice(bd) {
+  const found = [];
+  for (const step of [null, ...new Set(bd.s.map((s) => s.step))]) {
+    const pages = bd.s.filter((s) => step === null || s.t === 'tap' || !s.only || s.step === step);
+    for (let i = 1; i < pages.length; i++) if (spoken(pages[i]) === spoken(pages[i - 1])) found.push([pages[i - 1], pages[i]]);
+  }
+  return found;
+}
+
 // ---------- the checks ----------
 export function checkBreakdown(bd, { text, answer, earlier, distractors, steps } = {}) {
   const errors = [];
@@ -496,6 +547,9 @@ export function checkBreakdown(bd, { text, answer, earlier, distractors, steps }
     }
   }
 
+  // 4b. A later part shows what the part it leans on asked: never a part or a number the learner has not seen.
+  for (const e of unshownErrors({ bd, text, joined, appended, earlier, strings, chains })) bad(e);
+
   // 5. Bars and number lines.
   const ratio = /(\d+) : (\d+)(?: : (\d+))?/.exec(joined)?.slice(1).filter(Boolean)
     ?? /(\d+) to (\d+)/.exec(joined)?.slice(1)
@@ -608,6 +662,8 @@ export function checkBreakdown(bd, { text, answer, earlier, distractors, steps }
     if (w) errors.push(`check "${sc.ins}" asks what "${w.ins}" works out`);
   }
   errors.push(...againErrors(bd));
+
+  for (const [, sc] of spokenTwice(bd)) errors.push(`two screens in a row say "${spoken(sc)}"`);
 
   // Wording limits.
   if (bd.s.some((sc) => sc.t === 'tap' && sc.after.includes('That is what you must find'))) bad('a tap line says nothing about this question');

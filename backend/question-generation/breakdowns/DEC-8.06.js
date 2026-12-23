@@ -155,8 +155,8 @@ function make(id, p, part, index, text) {
           ['Width of ', key('t', '1000 of these switches', 'y'), '.']);
       }
       const body = toOrdinary(mant, E, part.answer);
-      body.s.unshift(work('First find the answer to (b).', { lines: ['1000 = 10 × 10 × 10', `${mant} × ${pow(e)} × 1000 = ${mant} × ${pow(E)}`] }, 'Times 1000 adds three to the power.'));
-      return later([tail()], body, `The answer is ${part.answer}.`, ['Write part (b) ', key('asked', phrase, 'u'), '.']);
+      body.s.unshift(work('(b) asked for 1000 times as much.', { lines: ['1000 = 10 × 10 × 10', `${mant} × ${pow(e)} × 1000 = ${mant} × ${pow(E)}`] }, 'Times 1000 adds three to the power.'));
+      return later([tail()], body, `The answer is ${part.answer}.`, ['(b) was 1000 times as much. Write it ', key('asked', phrase, 'u'), '.']);
     }
     case 'x-fund': {
       const N = num(p.n, p.p);
