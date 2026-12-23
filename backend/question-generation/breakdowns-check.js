@@ -114,11 +114,16 @@ export function wordNumbers(text) {
 
 // A line that states a list or an end of a number: "Digits of 4,395: 4, 3, 9, 5". Each kind is proved.
 const isPrimeNumber = (n) => n > 1 && Array.from({ length: Math.floor(Math.sqrt(n)) - 1 }, (_, i) => i + 2).every((d) => n % d);
-const FACT = /^(Even ends|Odd ends|Primes|(\d+) times table|Digits of ([\d,■]+)|Groups of ([\d,]+)|Odd numbers between (\d+) and (\d+)|Filled (\d*■\d*)|Last (digit|two digits|three digits) of ([\d,]+)): (\d[\d,]*(?:, \d[\d,]*)*)$/;
+const FACT = /^(?:Primes in ((?:\d+ × )*\d+): (\d+)$)|^(Even ends|Odd ends|Primes|(\d+) times table|Digits of ([\d,■]+)|Groups of ([\d,]+)|Odd numbers between (\d+) and (\d+)|Filled (\d*■\d*)|Last (digit|two digits|three digits) of ([\d,]+)): (\d[\d,]*(?:, \d[\d,]*)*)$/;
 export function fact(line) {
   const m = FACT.exec(line.replace(/[*[\]]/g, ''));
   if (!m) return null;
-  const [, kind, k, whole, grouped, lo, hi, mask, end, of, listed] = m;
+  const [, product, howMany, kind, k, whole, grouped, lo, hi, mask, end, of, listed] = m;
+  // "Primes in 2 × 2 × 3: 3": every factor prime, and counted right.
+  if (product) {
+    const fs = product.split(' × ').map(Number);
+    return { ok: fs.every(isPrimeNumber) && fs.length === Number(howMany), needs: fs.reduce((a, b) => a * b, 1).toLocaleString('en-US'), gives: [howMany] };
+  }
   const list = listed.split(', ');
   const ns = list.map((x) => Number(x.replace(/,/g, '')));
   const plain = (x) => x.replace(/,/g, '');

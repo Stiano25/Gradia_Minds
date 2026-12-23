@@ -222,4 +222,7 @@ test('numbers in words are read, and a false digit or times-table fact is reject
   assert.equal(fact('Filled 3■6: 306, 317').ok, false);
   assert.equal(fact('Digits of 1■48: 1, 4, 8').ok, true);
   assert.equal(fact('Digits of 1■48: 1, 4, 9').ok, false);
+  assert.equal(fact('Primes in 2 × 2 × 3: 3').ok, true);
+  assert.equal(fact('Primes in 2 × 2 × 3: 4').ok, false);
+  assert.equal(fact('Primes in 2 × 6: 2').ok, false);
 });
