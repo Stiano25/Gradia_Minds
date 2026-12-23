@@ -6,8 +6,8 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { loadModules } from './build.js';
 import { freshQuestions } from './lib/engine.js';
-import { stripTypingInstructions, shownAnswer } from './export-player.js';
-import { checkBreakdown, servedQuestions, shownText, factsFor, PLAYER, OUT } from './breakdowns-check.js';
+import { shownAnswer } from './export-player.js';
+import { checkBreakdown, servedQuestions, breakdownText, factsFor, PLAYER, OUT } from './breakdowns-check.js';
 import { settle } from './breakdowns/settle.js';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -50,7 +50,7 @@ for (const file of recipes) {
     if (got.why) { fail(got.why); continue; }
     let bd;
     try {
-      bd = recipe.build({ template: got.template, params: got.built.params, part: question, index: got.index, text: shownText(stripTypingInstructions(question.prompt)) });
+      bd = recipe.build({ template: got.template, params: got.built.params, part: question, index: got.index, text: breakdownText(question.prompt) });
     } catch (e) { fail(`recipe: ${e.message}`); continue; }
     if (!bd) { fail('no recipe for this question'); continue; }
     settle(bd, question, recipe.steps);

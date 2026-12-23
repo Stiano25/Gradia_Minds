@@ -49,7 +49,7 @@ type File = { node: string; steps: string[]; example: Breakdown; q: Record<strin
 ## Checks (`npm run breakdowns:check`)
 
 A breakdown is left out of the file if any of these fail:
-1. Joined `text` equals the question as the player shows it (typing instructions removed), and each tap key is in it once.
+1. Joined `text` equals the question as the player shows it (typing instructions removed, except "Type the two numbers of ... ratio", which says what is asked), and each tap key is in it once.
 2. Every sum in every string is true, worked with exact fractions, by code that does not import the recipes.
 3. The final `ans` equals the stored answer.
 4. Every other number is in the question, comes out of a true sum in the breakdown, or is a wrong option in a check.

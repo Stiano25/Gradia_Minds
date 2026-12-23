@@ -467,8 +467,16 @@ export function checkBreakdown(bd, { text, answer, earlier, distractors, steps }
   return errors;
 }
 
+// The question as a breakdown shows it. "Type the two numbers of that mix's white : blue ratio" says what is
+// asked, and the player keeps it, so it stays; only how to type it goes.
+export function breakdownText(prompt) {
+  const asks = /Type the two numbers of [^.\n]*?(?=, with and between them\.|\.)/.exec(prompt)?.[0];
+  const text = shownText(stripTypingInstructions(prompt));
+  return asks ? `${text} ${asks}.` : text;
+}
+
 // What a served question says a breakdown must agree with.
-export const factsFor = (q, steps) => ({ text: shownText(stripTypingInstructions(q.prompt)), answer: q.answer, earlier: q.earlier, distractors: q.distractors, steps });
+export const factsFor = (q, steps) => ({ text: breakdownText(q.prompt), answer: q.answer, earlier: q.earlier, distractors: q.distractors, steps });
 
 // ---------- re-check the written files ----------
 export function checkFile(file, dir = OUT) {
