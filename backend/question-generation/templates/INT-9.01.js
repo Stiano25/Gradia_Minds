@@ -1,5 +1,6 @@
 // INT-9.01 Add and subtract integers without a number line.
 // answer = signs cleared, then same signs add / different signs take away; check = the printed sum evaluated by JavaScript.
+import { realMinus } from '../lib/minus.js';
 import { rat } from '../lib/answers.js';
 
 const N = 'INT-9.01';
@@ -87,7 +88,7 @@ const part = (e, extra = [], order = [1, 2, 3, 4]) => {
   return { ans, check: ev(text(e)), why: pileWhy(e), distractors: pick([...order.map((k) => own.find(([id]) => id === k)), ...extra], ans), text: text(e) };
 };
 
-export default {
+export default realMinus({
   nodeId: N,
   steps: [`${N}/s1`, `${N}/s2`, `${N}/s3`, `${N}/s4`],
   mistakes: {
@@ -165,7 +166,7 @@ export default {
         return {
           wording: 'Find the floor',
           context: 'lift',
-          stem: `A lift is on floor ${f} of a building with basement floors below the ground. It goes down ${down} floors, then up ${up} floors.`,
+          stem: `A lift is on floor ${f} of a building with basement floors below the ground. It goes down ${down} floors, then up ${up} ${up === 1 ? 'floor' : 'floors'}.`,
           parts: [{
             prompt: 'Find the floor it ends on. Use a negative number for a basement floor. Leave out the units when you type.',
             answer: rat(p.ans), check: rat(p.check), distractors: p.distractors, why: p.why,
@@ -262,4 +263,4 @@ export default {
       },
     },
   ],
-};
+});

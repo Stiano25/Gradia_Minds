@@ -80,7 +80,7 @@ const node = {
     [M(7)]: { id: M(7), did: 'put the point one place too far left', step: S(3), reveals: ['POW-7.03'], feedback: 'The point is one place too far left. A square root has half as many decimal places.' },
     [M(8)]: { id: M(8), did: 'halved the decimal instead of taking its root', step: S(1), reveals: ['POW-7.03'], feedback: 'A square root is not half. Find what multiplies by itself to give the number.' },
     [M(9)]: { id: M(9), did: 'found the distance round the square instead of one side', step: S(1), reveals: [N], feedback: 'The root gives one side. The distance round is four of those sides.' },
-    [M(10)]: { id: M(10), did: 'used the area where a length was asked for', step: S(4), reveals: [N], feedback: 'The area is the number under the root. The side is its root, so the side is smaller.' },
+    [M(10)]: { id: M(10), did: 'used the area where a length was asked for', step: S(1), reveals: [N], feedback: 'The area is the number under the root. The side is its root, so the side is smaller.' },
     [M(11)]: { id: M(11), did: 'costed one side instead of the whole edging', step: S(3), reveals: [N], feedback: 'Edging goes all the way round, so it uses four sides.' },
     [M(12)]: { id: M(12), did: 'stopped at the distance round and forgot the cost', step: S(3), reveals: [N], feedback: 'The distance round is in metres. Every metre costs money, so multiply by the cost.' },
     [M(13)]: { id: M(13), did: 'counted the tiles along one side only', step: S(4), reveals: [N], feedback: 'One row is only one side of the square. The whole square takes row × row tiles.' },

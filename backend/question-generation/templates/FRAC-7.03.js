@@ -175,7 +175,7 @@ export default {
         return {
           wording: 'How much is left',
           context: `cloth-${x.n}-${x.d}-${y.n}`,
-          stem: `Imagine a tailor has ${show(x)} metres of cloth and uses ${show(y)} metres to sew a shirt.`,
+          stem: `Imagine a tailor has ${show(x)} of a metre of cloth and uses ${show(y)} of a metre to sew a shirt.`,
           parts: [subPart(x, y, 'How much cloth is left? Type the answer in metres.')],
         };
       },

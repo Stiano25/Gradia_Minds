@@ -716,7 +716,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Quick method: multiply the bottom of 2/5 by 6. Work out 2/5 ÷ 6 that way and type the answer.",
+          "prompt": "Quick method: multiply the bottom of 2/5 by 6. Work out 2/5 ÷ 6 that way. Type the answer.",
           "why": {
             "FRAC-7.08/s1": "You wrote the whole number 6 as 6/1, so both numbers were fractions.",
             "FRAC-7.08/s2": "You kept 2/5 as it was and flipped 6/1 to 1/6, and ÷ became ×.",

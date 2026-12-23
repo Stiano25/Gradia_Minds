@@ -6,8 +6,9 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { loadModules } from './build.js';
 import { freshQuestions } from './lib/engine.js';
-import { stripTypingInstructions } from './export-player.js';
-import { checkBreakdown, servedQuestions, shownText, PLAYER, OUT } from './breakdowns-check.js';
+import { shownAnswer } from './export-player.js';
+import { checkBreakdown, servedQuestions, breakdownText, factsFor, PLAYER, OUT } from './breakdowns-check.js';
+import { settle } from './breakdowns/settle.js';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const RECIPES = path.join(DIR, 'breakdowns');
@@ -24,12 +25,12 @@ function recover(mod, band, q) {
   if (!part) return { why: 'no such part' };
   const own = onceLabelled(`${part.label ? part.label + ' ' : ''}${part.prompt}`);
   const prompt = [...(built.stem ? [onceLabelled(built.stem)] : []), own].join('\n');
-  if (prompt !== q.prompt || part.answer.display !== q.answer) return { why: 'the rebuilt question differs from the served one' };
+  if (prompt !== q.prompt || shownAnswer(part.prompt, part.answer.display) !== q.answer) return { why: 'the rebuilt question differs from the served one' };
   return { built, index, template: mod.templates.find((t) => t.id === built.templateId) };
 }
 
 const only = process.argv.slice(2);
-const recipes = fs.readdirSync(RECIPES).filter((f) => f.endsWith('.js') && f !== 'lib.js').sort();
+const recipes = fs.readdirSync(RECIPES).filter((f) => !['lib.js', 'settle.js', 'whl-lib.js', 'pow-lib.js', 'pow-root.js'].includes(f) && f.endsWith('.js')).sort();
 const mods = await loadModules();
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -49,14 +50,16 @@ for (const file of recipes) {
     if (got.why) { fail(got.why); continue; }
     let bd;
     try {
-      bd = recipe.build({ template: got.template, params: got.built.params, part: question, index: got.index, text: shownText(stripTypingInstructions(question.prompt)) });
+      bd = recipe.build({ template: got.template, params: got.built.params, part: question, index: got.index, text: breakdownText(question.prompt) });
     } catch (e) { fail(`recipe: ${e.message}`); continue; }
     if (!bd) { fail('no recipe for this question'); continue; }
-    const errors = checkBreakdown(bd, { text: shownText(stripTypingInstructions(question.prompt)), answer: question.answer, earlier: question.earlier });
+    settle(bd, question, recipe.steps);
+    const errors = checkBreakdown(bd, factsFor(question, recipe.steps));
     if (errors.length) { fail(errors.join('; ')); continue; }
     q[`${band}|${question.id}`] = bd;
   }
-  const exampleErrors = checkBreakdown(recipe.example, { answer: recipe.example.ans });
+  settle(recipe.example, null, recipe.steps);
+  const exampleErrors = checkBreakdown(recipe.example, { answer: recipe.example.ans, steps: recipe.steps });
   if (exampleErrors.length) throw new Error(`${node} example: ${exampleErrors.join('; ')}`);
   const target = path.join(OUT, `${node}.json`);
   fs.writeFileSync(target, JSON.stringify({ node, steps: recipe.steps, example: recipe.example, q }));

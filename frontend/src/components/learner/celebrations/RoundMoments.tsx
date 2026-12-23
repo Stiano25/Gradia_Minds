@@ -4,6 +4,7 @@ import type { CSSProperties, ReactNode, ReactPortal } from 'react'
 import { createPortal } from 'react-dom'
 import { Avatar } from '@/components/avatars'
 import { didPhraseForCheck as didPhrase } from '@/pages/learner/player/firstMissLead'
+import { shownWrote } from '@/pages/learner/player/answerBoxes'
 import { useAuthStore } from '@/store/useAuthStore'
 import { GhostButton, MainButton } from '@/components/ui/MainButton'
 import { LessonCard } from './CardMoments'
@@ -66,6 +67,8 @@ export interface RoundMomentData {
   focusStepNo: number | null
   /** The "Show me" button, only when its breakdown exists. stepNo is set when the button names a step. */
   showMe?: { label: string; stepNo?: number }
+  /** Set when the missed question's breakdown shows step names without numbers: that step's name there. */
+  slipName?: string
 }
 
 /** The step-back, folded in as one extra choice. */
@@ -199,7 +202,7 @@ export function roundLines(d: RoundMomentData) {
   const slipped = wrongIdx.filter((i) => items[i]?.stepNo === step)
   const why = one && one.wrong ? (
     <>
-      {' '}You wrote <span className="fm-ytx"><Fx text={one.wrong} /></span>
+      {' '}You wrote <span className="fm-ytx"><Fx text={shownWrote(one.wrong)} /></span>
       {one.did ? `: ${oneLine(lowerFirst(plain(didPhrase(one.did))))}.` : '.'}
     </>
   ) : null
@@ -211,12 +214,13 @@ export function roundLines(d: RoundMomentData) {
     b3 = one ? <>Question {wrongIdx[0] + 1} was not yet.{why} Ready for round {next}?</> : right <= 1 ? `Ready for round ${next}?` : `Ready for round ${next}?`
     v3 = right <= 1 ? `Ready for round ${next}?` : `Ready for round ${next}?`
   } else if (one) {
+    const where = d.slipName ? `the step “${plain(d.slipName)}”` : at
     b3 = (
       <>
-        Question {wrongIdx[0] + 1} slipped at {at}.{why} Next round practises it.
+        Question {wrongIdx[0] + 1} slipped at {where}.{why} Next round practises it.
       </>
     )
-    v3 = `Question ${wrongIdx[0] + 1} slipped at step ${step}.`
+    v3 = `Question ${wrongIdx[0] + 1} slipped at ${d.slipName ? where : `step ${step}`}.`
   } else if (right >= 3) {
     b3 = `${slipped.length > 1 ? `Questions ${slipped.map((i) => i + 1).join(' and ')} slipped. ` : ''}Next round practises ${at}.`
     v3 = `Next round practises step ${step}.`

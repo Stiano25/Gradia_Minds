@@ -14,6 +14,8 @@ const MAX = 42
 export function questionName(prompt: string): string | null {
   const text = prompt
     .replace(/\n/g, ' ')
+    // Times written as a letter, "9.54 x 2.6", is part of the sum: without this the name starts halfway.
+    .replace(/([\d)])\s+x\s+(?=[\d(])/g, '$1 × ')
     .replace(/\s*(?:Type|Leave out|Give your answer)\b.*$/i, '')
     .replace(/(^|\s)\(?[a-c]\)\s/g, ' ')
     .trim()

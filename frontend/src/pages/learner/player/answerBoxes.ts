@@ -11,7 +11,7 @@ export interface AnswerBoxes {
   /** Boxes per group: 4 and 6 numbers are two or three ratios of 2. */
   group: number
   /** How the boxes join into the answer string. */
-  joiner: ' and ' | ', '
+  joiner: ' and ' | ', ' | ' : '
 }
 
 const NUMBER = /^-?(\d{1,3}(,\d{3})+|\d+)(\.\d+)?$/
@@ -100,7 +100,7 @@ function partNames(prompt: string): string[] | null {
 /** Null: keep the single box (lists, primes, anything where the number of boxes would give something away). */
 export function answerBoxes(prompt?: string, answer?: string | null): AnswerBoxes | null {
   if (!prompt || !answer) return null
-  const numbers = answer.split(/\s+and\s+|,\s+/)
+  const numbers = answer.split(/\s+and\s+|,\s+|\s+:\s+/)
   const count = numbers.length
   if (![2, 3, 4, 6].includes(count) || !numbers.every((n) => NUMBER.test(n))) return null
   const shares = SHARES.test(prompt) && count <= 3
@@ -111,7 +111,7 @@ export function answerBoxes(prompt?: string, answer?: string | null): AnswerBoxe
     ? shareNames(prompt) ?? partNames(prompt)
     : colonNames(own, group) ?? (group === 2 ? toNames(own) : null) ?? colonNames(stem, group) ?? (group === 2 ? toNames(stem) : null) ?? (count > 3 ? colonNames(prompt, group) : null) ?? (group === 2 ? mixNames(prompt) : null)
   const labels = Array.from({ length: count }, (_, i) => (names && names.length === group ? capital(names[i % group]) : null))
-  return { count, labels, mark: shares ? '' : ':', group, joiner: /\sand\s/.test(answer) ? ' and ' : ', ' }
+  return { count, labels, mark: shares ? '' : ':', group, joiner: /\sand\s/.test(answer) ? ' and ' : /,\s/.test(answer) ? ', ' : ' : ' }
 }
 
 /** The boxes' text from the answer string, and back. All boxes empty is the empty string. */
@@ -121,13 +121,15 @@ export function splitValue(value: string, boxes: AnswerBoxes): string[] {
 }
 export const joinValue = (parts: string[], boxes: AnswerBoxes): string => (parts.some(Boolean) ? parts.join(boxes.joiner) : '')
 
-/** A boxed ratio answer as read back in feedback: "9 : 9", "9 : 9 and 9 : 9". Anything else is left as typed. */
+/** A boxed ratio answer as read back in feedback: "9 : 9", "9 : 9, 9 : 9". Anything else is left as typed. */
 export function shownWrote(wrote: string, prompt?: string, answer?: string | null): string {
+  // Large numbers are read back with their commas. Digits after a point are left alone.
+  wrote = wrote.replace(/(?<![\d.,])\d{5,}|(?<![\d.,])\d{4}(?![\d,])/g, (n) => n.replace(/\B(?=(\d{3})+(?!\d))/g, ','))
   const boxes = answerBoxes(prompt, answer)
   if (!boxes || boxes.mark !== ':') return wrote
   const parts = wrote.split(boxes.joiner)
   if (parts.length !== boxes.count) return wrote
-  return Array.from({ length: boxes.count / boxes.group }, (_, g) => parts.slice(g * boxes.group, (g + 1) * boxes.group).join(' : ')).join(' and ')
+  return Array.from({ length: boxes.count / boxes.group }, (_, g) => parts.slice(g * boxes.group, (g + 1) * boxes.group).join(' : ')).join(', ')
 }
 
 /**

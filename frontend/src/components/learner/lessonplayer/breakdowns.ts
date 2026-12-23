@@ -7,7 +7,21 @@ export type Seg = string | { k: string; t: string; m: 'g' | 'y' | 'u' | 'n' }
 
 export interface Bar { n: number; c: 'g' | 'y' | 'w'; l?: string; lit?: 1; who?: string; solid?: 1; part?: number }
 
+/** A place value chart. cols are places after the point: 0 ones, 1 tenths, -1 tens. Two rows: before and after a move. */
+export interface PlaceChart { cols: number[]; rows: { n: string; d: string[]; tag?: string }[]; lit?: number[]; hide?: 'names' | 'digits' }
+
+/** `n` copies of the base `t`, one tile each, all in one colour. */
+export interface Copies { t: string; n: number; c: 'g' | 'y' | 'b' }
+
 export type Draw =
+  | { copies: { top: Copies[]; bottom?: Copies[]; cut?: number; join?: 1 }; cap?: string }
+  | { grid: { side: number; unit?: string }; cap?: string }
+  | { cube: { side: number; unit?: string }; cap?: string }
+  | { ladder: { long: number; out: number; up: string; unit: string }; cap?: string }
+  | { square: { side: string; inside?: string }; cap?: string }
+  | { box: { side: string; inside?: string }; cap?: string }
+  | { tri: { a: number; b: number; unit: string }; cap?: string }
+  | { chart: PlaceChart; cap?: string }
   | { bars: Bar[]; cap?: string }
   | { lines: string[]; dim?: 1 }
   | { line: { from: number; jumps: number; dir: 1 | -1 | 0; unit: number; land?: 1; arrow?: 1 }; cap?: string }
@@ -16,8 +30,8 @@ export type Mine = Record<string, string>
 
 export type Screen =
   | { t: 'tap'; k: string; ins: string; after: string; dim?: 1 }
-  | { t: 'check'; ins: string; o: string[]; r: number; ok: string; no: string; step?: number; draw?: Draw; only?: 1; is?: string; mine?: Mine }
-  | { t: 'work'; step?: number; ins: string; draw: Draw; after: string; ans?: string; mine?: Mine; only?: 1 }
+  | { t: 'check'; ins: string; o: string[]; r: number; ok: string; no: string; step?: number; draw?: Draw; only?: 1; is?: string; mine?: Mine; full?: 1; nonum?: 1; name?: string }
+  | { t: 'work'; step?: number; ins: string; draw: Draw; after: string; ans?: string; mine?: Mine; only?: 1; nonum?: 1; rule?: string; name?: string }
 
 export interface Breakdown { text: Seg[]; short?: Seg[]; s: Screen[]; done: { draw: Draw; sub: string }; ans: string }
 

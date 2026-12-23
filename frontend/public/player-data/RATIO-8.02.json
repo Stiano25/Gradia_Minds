@@ -640,8 +640,9 @@
     {
       "prompt": "5/12 of a farm is maize and the rest is beans. Write maize : beans",
       "stepId": "RATIO-8.02/s3",
-      "answer": "5 and 7",
+      "answer": "5 : 7",
       "accepted": [
+        "5 : 7",
         "5 and 7",
         "5 and 7.0",
         "5 and +7",
@@ -884,8 +885,9 @@
         "id": "RATIO-8.02/f4-01",
         "prompt": "A farmer plants 4/5 of a plot with maize and the rest with beans.\nWrite maize : beans as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "maize-and-beans-on-a-plot",
-        "answer": "4 and 1",
+        "answer": "4 : 1",
         "accepted": [
+          "4 : 1",
           "4 and 1",
           "4 and 1.0",
           "4 and +1",
@@ -947,7 +949,7 @@
         ],
         "distractors": [
           {
-            "value": "4 and 5",
+            "value": "4 : 5",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -955,7 +957,7 @@
             ]
           },
           {
-            "value": "1 and 4",
+            "value": "1 : 4",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -963,7 +965,7 @@
             ]
           },
           {
-            "value": "5 and 4",
+            "value": "5 : 4",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -1168,8 +1170,9 @@
         "id": "RATIO-8.02/f9-01",
         "prompt": "A farmer plants 7/8 of a plot with maize and the rest with beans.\nWrite maize : beans as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "maize-and-beans-on-a-plot",
-        "answer": "7 and 1",
+        "answer": "7 : 1",
         "accepted": [
+          "7 : 1",
           "7 and 1",
           "7 and 1.0",
           "7 and +1",
@@ -1231,7 +1234,7 @@
         ],
         "distractors": [
           {
-            "value": "7 and 8",
+            "value": "7 : 8",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -1239,7 +1242,7 @@
             ]
           },
           {
-            "value": "1 and 7",
+            "value": "1 : 7",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -1247,7 +1250,7 @@
             ]
           },
           {
-            "value": "8 and 7",
+            "value": "8 : 7",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -1260,8 +1263,9 @@
         "id": "RATIO-8.02/f10-01",
         "prompt": "A farmer plants 5/9 of a plot with maize and the rest with beans.\nWrite maize : beans as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "maize-and-beans-on-a-plot",
-        "answer": "5 and 4",
+        "answer": "5 : 4",
         "accepted": [
+          "5 : 4",
           "5 and 4",
           "5 and 4.0",
           "5 and +4",
@@ -1323,7 +1327,7 @@
         ],
         "distractors": [
           {
-            "value": "5 and 9",
+            "value": "5 : 9",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -1331,7 +1335,7 @@
             ]
           },
           {
-            "value": "4 and 5",
+            "value": "4 : 5",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -1339,7 +1343,7 @@
             ]
           },
           {
-            "value": "9 and 5",
+            "value": "9 : 5",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -1736,8 +1740,9 @@
         "id": "RATIO-8.02/f21-01",
         "prompt": "A farmer plants 5/8 of a plot with maize and the rest with beans.\nWrite maize : beans as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "maize-and-beans-on-a-plot",
-        "answer": "5 and 3",
+        "answer": "5 : 3",
         "accepted": [
+          "5 : 3",
           "5 and 3",
           "5 and 3.0",
           "5 and +3",
@@ -1799,7 +1804,7 @@
         ],
         "distractors": [
           {
-            "value": "5 and 8",
+            "value": "5 : 8",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -1807,7 +1812,7 @@
             ]
           },
           {
-            "value": "3 and 5",
+            "value": "3 : 5",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -1815,7 +1820,7 @@
             ]
           },
           {
-            "value": "8 and 5",
+            "value": "8 : 5",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -2260,8 +2265,9 @@
         "id": "RATIO-8.02/f35-01",
         "prompt": "A farmer plants 8/10 of a plot with maize and the rest with beans.\nWrite maize : beans as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "maize-and-beans-on-a-plot",
-        "answer": "4 and 1",
+        "answer": "4 : 1",
         "accepted": [
+          "4 : 1",
           "4 and 1",
           "4 and 1.0",
           "4 and +1",
@@ -2323,7 +2329,7 @@
         ],
         "distractors": [
           {
-            "value": "4 and 5",
+            "value": "4 : 5",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -2331,7 +2337,7 @@
             ]
           },
           {
-            "value": "1 and 4",
+            "value": "1 : 4",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -2339,7 +2345,7 @@
             ]
           },
           {
-            "value": "5 and 4",
+            "value": "5 : 4",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -2544,8 +2550,9 @@
         "id": "RATIO-8.02/f42-01",
         "prompt": "A farmer plants 3/5 of a plot with maize and the rest with beans.\nWrite maize : beans as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "maize-and-beans-on-a-plot",
-        "answer": "3 and 2",
+        "answer": "3 : 2",
         "accepted": [
+          "3 : 2",
           "3 and 2",
           "3 and 2.0",
           "3 and +2",
@@ -2607,7 +2614,7 @@
         ],
         "distractors": [
           {
-            "value": "3 and 5",
+            "value": "3 : 5",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -2615,7 +2622,7 @@
             ]
           },
           {
-            "value": "2 and 3",
+            "value": "2 : 3",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -2623,7 +2630,7 @@
             ]
           },
           {
-            "value": "5 and 3",
+            "value": "5 : 3",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -2636,8 +2643,9 @@
         "id": "RATIO-8.02/f44-01",
         "prompt": "A farmer plants 2/6 of a plot with maize and the rest with beans.\nWrite maize : beans as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "maize-and-beans-on-a-plot",
-        "answer": "1 and 2",
+        "answer": "1 : 2",
         "accepted": [
+          "1 : 2",
           "1 and 2",
           "1 and 2.0",
           "1 and +2",
@@ -2699,7 +2707,7 @@
         ],
         "distractors": [
           {
-            "value": "1 and 3",
+            "value": "1 : 3",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -2707,7 +2715,7 @@
             ]
           },
           {
-            "value": "2 and 1",
+            "value": "2 : 1",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -2715,7 +2723,7 @@
             ]
           },
           {
-            "value": "3 and 1",
+            "value": "3 : 1",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -2728,8 +2736,9 @@
         "id": "RATIO-8.02/f46-01",
         "prompt": "A farmer plants 7/10 of a plot with maize and the rest with beans.\nWrite maize : beans as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "maize-and-beans-on-a-plot",
-        "answer": "7 and 3",
+        "answer": "7 : 3",
         "accepted": [
+          "7 : 3",
           "7 and 3",
           "7 and 3.0",
           "7 and +3",
@@ -2791,7 +2800,7 @@
         ],
         "distractors": [
           {
-            "value": "7 and 10",
+            "value": "7 : 10",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -2799,7 +2808,7 @@
             ]
           },
           {
-            "value": "3 and 7",
+            "value": "3 : 7",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -2807,7 +2816,7 @@
             ]
           },
           {
-            "value": "10 and 7",
+            "value": "10 : 7",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -2868,8 +2877,9 @@
         "id": "RATIO-8.02/f52-01",
         "prompt": "A farmer plants 1/8 of a plot with maize and the rest with beans.\nWrite maize : beans as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "maize-and-beans-on-a-plot",
-        "answer": "1 and 7",
+        "answer": "1 : 7",
         "accepted": [
+          "1 : 7",
           "1 and 7",
           "1 and 7.0",
           "1 and +7",
@@ -2931,7 +2941,7 @@
         ],
         "distractors": [
           {
-            "value": "1 and 8",
+            "value": "1 : 8",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -2939,7 +2949,7 @@
             ]
           },
           {
-            "value": "7 and 1",
+            "value": "7 : 1",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -2947,7 +2957,7 @@
             ]
           },
           {
-            "value": "8 and 1",
+            "value": "8 : 1",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -2960,8 +2970,9 @@
         "id": "RATIO-8.02/f55-01",
         "prompt": "A farmer plants 3/8 of a plot with maize and the rest with beans.\nWrite maize : beans as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "maize-and-beans-on-a-plot",
-        "answer": "3 and 5",
+        "answer": "3 : 5",
         "accepted": [
+          "3 : 5",
           "3 and 5",
           "3 and 5.0",
           "3 and +5",
@@ -3023,7 +3034,7 @@
         ],
         "distractors": [
           {
-            "value": "3 and 8",
+            "value": "3 : 8",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -3031,7 +3042,7 @@
             ]
           },
           {
-            "value": "5 and 3",
+            "value": "5 : 3",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -3039,7 +3050,7 @@
             ]
           },
           {
-            "value": "8 and 3",
+            "value": "8 : 3",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -3100,8 +3111,9 @@
         "id": "RATIO-8.02/f59-01",
         "prompt": "A farmer plants 6/9 of a plot with maize and the rest with beans.\nWrite maize : beans as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "maize-and-beans-on-a-plot",
-        "answer": "2 and 1",
+        "answer": "2 : 1",
         "accepted": [
+          "2 : 1",
           "2 and 1",
           "2 and 1.0",
           "2 and +1",
@@ -3163,7 +3175,7 @@
         ],
         "distractors": [
           {
-            "value": "2 and 3",
+            "value": "2 : 3",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -3171,7 +3183,7 @@
             ]
           },
           {
-            "value": "1 and 2",
+            "value": "1 : 2",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -3179,7 +3191,7 @@
             ]
           },
           {
-            "value": "3 and 2",
+            "value": "3 : 2",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -3192,8 +3204,9 @@
         "id": "RATIO-8.02/f60-01",
         "prompt": "A farmer plants 1/6 of a plot with maize and the rest with beans.\nWrite maize : beans as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "maize-and-beans-on-a-plot",
-        "answer": "1 and 5",
+        "answer": "1 : 5",
         "accepted": [
+          "1 : 5",
           "1 and 5",
           "1 and 5.0",
           "1 and +5",
@@ -3255,7 +3268,7 @@
         ],
         "distractors": [
           {
-            "value": "1 and 6",
+            "value": "1 : 6",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -3263,7 +3276,7 @@
             ]
           },
           {
-            "value": "5 and 1",
+            "value": "5 : 1",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -3271,7 +3284,7 @@
             ]
           },
           {
-            "value": "6 and 1",
+            "value": "6 : 1",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -3284,8 +3297,9 @@
         "id": "RATIO-8.02/f61-01",
         "prompt": "A farmer plants 3/9 of a plot with maize and the rest with beans.\nWrite maize : beans as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "maize-and-beans-on-a-plot",
-        "answer": "1 and 2",
+        "answer": "1 : 2",
         "accepted": [
+          "1 : 2",
           "1 and 2",
           "1 and 2.0",
           "1 and +2",
@@ -3347,7 +3361,7 @@
         ],
         "distractors": [
           {
-            "value": "1 and 3",
+            "value": "1 : 3",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -3355,7 +3369,7 @@
             ]
           },
           {
-            "value": "2 and 1",
+            "value": "2 : 1",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -3363,7 +3377,7 @@
             ]
           },
           {
-            "value": "3 and 1",
+            "value": "3 : 1",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -3472,8 +3486,9 @@
         "id": "RATIO-8.02/f72-01",
         "prompt": "A farmer plants 1/10 of a plot with maize and the rest with beans.\nWrite maize : beans as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "maize-and-beans-on-a-plot",
-        "answer": "1 and 9",
+        "answer": "1 : 9",
         "accepted": [
+          "1 : 9",
           "1 and 9",
           "1 and 9.0",
           "1 and +9",
@@ -3535,7 +3550,7 @@
         ],
         "distractors": [
           {
-            "value": "1 and 10",
+            "value": "1 : 10",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -3543,7 +3558,7 @@
             ]
           },
           {
-            "value": "9 and 1",
+            "value": "9 : 1",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -3551,7 +3566,7 @@
             ]
           },
           {
-            "value": "10 and 1",
+            "value": "10 : 1",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -3564,8 +3579,9 @@
         "id": "RATIO-8.02/f75-01",
         "prompt": "A farmer plants 6/10 of a plot with maize and the rest with beans.\nWrite maize : beans as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "maize-and-beans-on-a-plot",
-        "answer": "3 and 2",
+        "answer": "3 : 2",
         "accepted": [
+          "3 : 2",
           "3 and 2",
           "3 and 2.0",
           "3 and +2",
@@ -3627,7 +3643,7 @@
         ],
         "distractors": [
           {
-            "value": "3 and 5",
+            "value": "3 : 5",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -3635,7 +3651,7 @@
             ]
           },
           {
-            "value": "2 and 3",
+            "value": "2 : 3",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -3643,7 +3659,7 @@
             ]
           },
           {
-            "value": "5 and 3",
+            "value": "5 : 3",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -3656,8 +3672,9 @@
         "id": "RATIO-8.02/f76-01",
         "prompt": "A farmer plants 1/5 of a plot with maize and the rest with beans.\nWrite maize : beans as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "maize-and-beans-on-a-plot",
-        "answer": "1 and 4",
+        "answer": "1 : 4",
         "accepted": [
+          "1 : 4",
           "1 and 4",
           "1 and 4.0",
           "1 and +4",
@@ -3719,7 +3736,7 @@
         ],
         "distractors": [
           {
-            "value": "1 and 5",
+            "value": "1 : 5",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -3727,7 +3744,7 @@
             ]
           },
           {
-            "value": "4 and 1",
+            "value": "4 : 1",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -3735,7 +3752,7 @@
             ]
           },
           {
-            "value": "5 and 1",
+            "value": "5 : 1",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -4084,8 +4101,9 @@
         "id": "RATIO-8.02/f96-01",
         "prompt": "A farmer plants 5/6 of a plot with maize and the rest with beans.\nWrite maize : beans as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "maize-and-beans-on-a-plot",
-        "answer": "5 and 1",
+        "answer": "5 : 1",
         "accepted": [
+          "5 : 1",
           "5 and 1",
           "5 and 1.0",
           "5 and +1",
@@ -4147,7 +4165,7 @@
         ],
         "distractors": [
           {
-            "value": "5 and 6",
+            "value": "5 : 6",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -4155,7 +4173,7 @@
             ]
           },
           {
-            "value": "1 and 5",
+            "value": "1 : 5",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -4163,7 +4181,7 @@
             ]
           },
           {
-            "value": "6 and 5",
+            "value": "6 : 5",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -4176,8 +4194,9 @@
         "id": "RATIO-8.02/f98-01",
         "prompt": "A farmer plants 2/5 of a plot with maize and the rest with beans.\nWrite maize : beans as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "maize-and-beans-on-a-plot",
-        "answer": "2 and 3",
+        "answer": "2 : 3",
         "accepted": [
+          "2 : 3",
           "2 and 3",
           "2 and 3.0",
           "2 and +3",
@@ -4239,7 +4258,7 @@
         ],
         "distractors": [
           {
-            "value": "2 and 5",
+            "value": "2 : 5",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -4247,7 +4266,7 @@
             ]
           },
           {
-            "value": "3 and 2",
+            "value": "3 : 2",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -4255,7 +4274,7 @@
             ]
           },
           {
-            "value": "5 and 2",
+            "value": "5 : 2",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -4414,8 +4433,9 @@
         "id": "RATIO-8.02/f1-01",
         "prompt": "A tin of paint is 8/15 white and the rest is blue.\nWrite white : blue as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "paint-mix",
-        "answer": "8 and 7",
+        "answer": "8 : 7",
         "accepted": [
+          "8 : 7",
           "8 and 7",
           "8 and 7.0",
           "8 and +7",
@@ -4477,7 +4497,7 @@
         ],
         "distractors": [
           {
-            "value": "8 and 15",
+            "value": "8 : 15",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -4485,7 +4505,7 @@
             ]
           },
           {
-            "value": "7 and 8",
+            "value": "7 : 8",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -4493,7 +4513,7 @@
             ]
           },
           {
-            "value": "15 and 8",
+            "value": "15 : 8",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -4506,8 +4526,9 @@
         "id": "RATIO-8.02/f2-01",
         "prompt": "Esther makes a drink that is 4/15 mango juice and the rest water.\nWrite water : mango juice as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "jug-of-mango-juice",
-        "answer": "11 and 4",
+        "answer": "11 : 4",
         "accepted": [
+          "11 : 4",
           "11 and 4",
           "11 and 4.0",
           "11 and +4",
@@ -4569,7 +4590,7 @@
         ],
         "distractors": [
           {
-            "value": "4 and 11",
+            "value": "4 : 11",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -4577,7 +4598,7 @@
             ]
           },
           {
-            "value": "11 and 15",
+            "value": "11 : 15",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -4585,7 +4606,7 @@
             ]
           },
           {
-            "value": "15 and 11",
+            "value": "15 : 11",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -4646,8 +4667,9 @@
         "id": "RATIO-8.02/f4-01",
         "prompt": "Daniel makes a drink that is 11/30 mango juice and the rest water.\nWrite water : mango juice as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "jug-of-mango-juice",
-        "answer": "19 and 11",
+        "answer": "19 : 11",
         "accepted": [
+          "19 : 11",
           "19 and 11",
           "19 and 11.0",
           "19 and +11",
@@ -4709,7 +4731,7 @@
         ],
         "distractors": [
           {
-            "value": "11 and 19",
+            "value": "11 : 19",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -4717,7 +4739,7 @@
             ]
           },
           {
-            "value": "19 and 30",
+            "value": "19 : 30",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -4725,7 +4747,7 @@
             ]
           },
           {
-            "value": "30 and 19",
+            "value": "30 : 19",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -4738,8 +4760,9 @@
         "id": "RATIO-8.02/f5-01",
         "prompt": "A tin of paint is 12/16 white and the rest is blue.\nWrite white : blue as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "paint-mix",
-        "answer": "3 and 1",
+        "answer": "3 : 1",
         "accepted": [
+          "3 : 1",
           "3 and 1",
           "3 and 1.0",
           "3 and +1",
@@ -4801,7 +4824,7 @@
         ],
         "distractors": [
           {
-            "value": "3 and 4",
+            "value": "3 : 4",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -4809,7 +4832,7 @@
             ]
           },
           {
-            "value": "1 and 3",
+            "value": "1 : 3",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -4817,7 +4840,7 @@
             ]
           },
           {
-            "value": "4 and 3",
+            "value": "4 : 3",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -4830,8 +4853,9 @@
         "id": "RATIO-8.02/f6-01",
         "prompt": "Daniel makes a drink that is 16/25 mango juice and the rest water.\nWrite water : mango juice as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "jug-of-mango-juice",
-        "answer": "9 and 16",
+        "answer": "9 : 16",
         "accepted": [
+          "9 : 16",
           "9 and 16",
           "9 and 16.0",
           "9 and +16",
@@ -4893,7 +4917,7 @@
         ],
         "distractors": [
           {
-            "value": "16 and 9",
+            "value": "16 : 9",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -4901,7 +4925,7 @@
             ]
           },
           {
-            "value": "9 and 25",
+            "value": "9 : 25",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -4909,7 +4933,7 @@
             ]
           },
           {
-            "value": "25 and 9",
+            "value": "25 : 9",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -4922,8 +4946,9 @@
         "id": "RATIO-8.02/f7-01",
         "prompt": "Joseph makes a drink that is 16/24 mango juice and the rest water.\nWrite water : mango juice as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "jug-of-mango-juice",
-        "answer": "1 and 2",
+        "answer": "1 : 2",
         "accepted": [
+          "1 : 2",
           "1 and 2",
           "1 and 2.0",
           "1 and +2",
@@ -4985,7 +5010,7 @@
         ],
         "distractors": [
           {
-            "value": "2 and 1",
+            "value": "2 : 1",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -4993,7 +5018,7 @@
             ]
           },
           {
-            "value": "1 and 3",
+            "value": "1 : 3",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -5001,7 +5026,7 @@
             ]
           },
           {
-            "value": "3 and 1",
+            "value": "3 : 1",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -5014,8 +5039,9 @@
         "id": "RATIO-8.02/f8-01",
         "prompt": "Peter makes a drink that is 10/15 mango juice and the rest water.\nWrite water : mango juice as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "jug-of-mango-juice",
-        "answer": "1 and 2",
+        "answer": "1 : 2",
         "accepted": [
+          "1 : 2",
           "1 and 2",
           "1 and 2.0",
           "1 and +2",
@@ -5077,7 +5103,7 @@
         ],
         "distractors": [
           {
-            "value": "2 and 1",
+            "value": "2 : 1",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -5085,7 +5111,7 @@
             ]
           },
           {
-            "value": "1 and 3",
+            "value": "1 : 3",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -5093,7 +5119,7 @@
             ]
           },
           {
-            "value": "3 and 1",
+            "value": "3 : 1",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -5106,8 +5132,9 @@
         "id": "RATIO-8.02/f9-01",
         "prompt": "A tin of paint is 3/16 white and the rest is blue.\nWrite white : blue as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "paint-mix",
-        "answer": "3 and 13",
+        "answer": "3 : 13",
         "accepted": [
+          "3 : 13",
           "3 and 13",
           "3 and 13.0",
           "3 and +13",
@@ -5169,7 +5196,7 @@
         ],
         "distractors": [
           {
-            "value": "3 and 16",
+            "value": "3 : 16",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -5177,7 +5204,7 @@
             ]
           },
           {
-            "value": "13 and 3",
+            "value": "13 : 3",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -5185,7 +5212,7 @@
             ]
           },
           {
-            "value": "16 and 3",
+            "value": "16 : 3",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -5295,8 +5322,9 @@
         "id": "RATIO-8.02/f12-01",
         "prompt": "A tin of paint is 2/12 white and the rest is blue.\nWrite white : blue as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "paint-mix",
-        "answer": "1 and 5",
+        "answer": "1 : 5",
         "accepted": [
+          "1 : 5",
           "1 and 5",
           "1 and 5.0",
           "1 and +5",
@@ -5358,7 +5386,7 @@
         ],
         "distractors": [
           {
-            "value": "1 and 6",
+            "value": "1 : 6",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -5366,7 +5394,7 @@
             ]
           },
           {
-            "value": "5 and 1",
+            "value": "5 : 1",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -5374,7 +5402,7 @@
             ]
           },
           {
-            "value": "6 and 1",
+            "value": "6 : 1",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -5387,8 +5415,9 @@
         "id": "RATIO-8.02/f13-01",
         "prompt": "Anna makes a drink that is 12/15 mango juice and the rest water.\nWrite water : mango juice as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "jug-of-mango-juice",
-        "answer": "1 and 4",
+        "answer": "1 : 4",
         "accepted": [
+          "1 : 4",
           "1 and 4",
           "1 and 4.0",
           "1 and +4",
@@ -5450,7 +5479,7 @@
         ],
         "distractors": [
           {
-            "value": "4 and 1",
+            "value": "4 : 1",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -5458,7 +5487,7 @@
             ]
           },
           {
-            "value": "1 and 5",
+            "value": "1 : 5",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -5466,7 +5495,7 @@
             ]
           },
           {
-            "value": "5 and 1",
+            "value": "5 : 1",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -5528,8 +5557,9 @@
         "id": "RATIO-8.02/f15-01",
         "prompt": "A tin of paint is 18/20 white and the rest is blue.\nWrite white : blue as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "paint-mix",
-        "answer": "9 and 1",
+        "answer": "9 : 1",
         "accepted": [
+          "9 : 1",
           "9 and 1",
           "9 and 1.0",
           "9 and +1",
@@ -5591,7 +5621,7 @@
         ],
         "distractors": [
           {
-            "value": "9 and 10",
+            "value": "9 : 10",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -5599,7 +5629,7 @@
             ]
           },
           {
-            "value": "1 and 9",
+            "value": "1 : 9",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -5607,7 +5637,7 @@
             ]
           },
           {
-            "value": "10 and 9",
+            "value": "10 : 9",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -5620,8 +5650,9 @@
         "id": "RATIO-8.02/f16-01",
         "prompt": "Sarah makes a drink that is 6/15 mango juice and the rest water.\nWrite water : mango juice as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "jug-of-mango-juice",
-        "answer": "3 and 2",
+        "answer": "3 : 2",
         "accepted": [
+          "3 : 2",
           "3 and 2",
           "3 and 2.0",
           "3 and +2",
@@ -5683,7 +5714,7 @@
         ],
         "distractors": [
           {
-            "value": "2 and 3",
+            "value": "2 : 3",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -5691,7 +5722,7 @@
             ]
           },
           {
-            "value": "3 and 5",
+            "value": "3 : 5",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -5699,7 +5730,7 @@
             ]
           },
           {
-            "value": "5 and 3",
+            "value": "5 : 3",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -5761,8 +5792,9 @@
         "id": "RATIO-8.02/f18-01",
         "prompt": "Esther makes a drink that is 18/20 mango juice and the rest water.\nWrite water : mango juice as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "jug-of-mango-juice",
-        "answer": "1 and 9",
+        "answer": "1 : 9",
         "accepted": [
+          "1 : 9",
           "1 and 9",
           "1 and 9.0",
           "1 and +9",
@@ -5824,7 +5856,7 @@
         ],
         "distractors": [
           {
-            "value": "9 and 1",
+            "value": "9 : 1",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -5832,7 +5864,7 @@
             ]
           },
           {
-            "value": "1 and 10",
+            "value": "1 : 10",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -5840,7 +5872,7 @@
             ]
           },
           {
-            "value": "10 and 1",
+            "value": "10 : 1",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -5853,8 +5885,9 @@
         "id": "RATIO-8.02/f20-01",
         "prompt": "6/15 of the learners in a class wear glasses and the rest do not.\nWrite glasses : no glasses as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "learners-with-glasses",
-        "answer": "2 and 3",
+        "answer": "2 : 3",
         "accepted": [
+          "2 : 3",
           "2 and 3",
           "2 and 3.0",
           "2 and +3",
@@ -5916,7 +5949,7 @@
         ],
         "distractors": [
           {
-            "value": "2 and 5",
+            "value": "2 : 5",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -5924,7 +5957,7 @@
             ]
           },
           {
-            "value": "3 and 2",
+            "value": "3 : 2",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -5932,7 +5965,7 @@
             ]
           },
           {
-            "value": "5 and 2",
+            "value": "5 : 2",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -5945,8 +5978,9 @@
         "id": "RATIO-8.02/f21-01",
         "prompt": "4/12 of the learners in a class wear glasses and the rest do not.\nWrite glasses : no glasses as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "learners-with-glasses",
-        "answer": "1 and 2",
+        "answer": "1 : 2",
         "accepted": [
+          "1 : 2",
           "1 and 2",
           "1 and 2.0",
           "1 and +2",
@@ -6008,7 +6042,7 @@
         ],
         "distractors": [
           {
-            "value": "1 and 3",
+            "value": "1 : 3",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -6016,7 +6050,7 @@
             ]
           },
           {
-            "value": "2 and 1",
+            "value": "2 : 1",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -6024,7 +6058,7 @@
             ]
           },
           {
-            "value": "3 and 1",
+            "value": "3 : 1",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -6134,8 +6168,9 @@
         "id": "RATIO-8.02/f24-01",
         "prompt": "Esther makes a drink that is 13/25 mango juice and the rest water.\nWrite water : mango juice as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "jug-of-mango-juice",
-        "answer": "12 and 13",
+        "answer": "12 : 13",
         "accepted": [
+          "12 : 13",
           "12 and 13",
           "12 and 13.0",
           "12 and +13",
@@ -6197,7 +6232,7 @@
         ],
         "distractors": [
           {
-            "value": "13 and 12",
+            "value": "13 : 12",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -6205,7 +6240,7 @@
             ]
           },
           {
-            "value": "12 and 25",
+            "value": "12 : 25",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -6213,7 +6248,7 @@
             ]
           },
           {
-            "value": "25 and 12",
+            "value": "25 : 12",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -6226,8 +6261,9 @@
         "id": "RATIO-8.02/f25-01",
         "prompt": "Daniel makes a drink that is 5/20 mango juice and the rest water.\nWrite water : mango juice as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "jug-of-mango-juice",
-        "answer": "3 and 1",
+        "answer": "3 : 1",
         "accepted": [
+          "3 : 1",
           "3 and 1",
           "3 and 1.0",
           "3 and +1",
@@ -6289,7 +6325,7 @@
         ],
         "distractors": [
           {
-            "value": "1 and 3",
+            "value": "1 : 3",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -6297,7 +6333,7 @@
             ]
           },
           {
-            "value": "3 and 4",
+            "value": "3 : 4",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -6305,7 +6341,7 @@
             ]
           },
           {
-            "value": "4 and 3",
+            "value": "4 : 3",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -6367,8 +6403,9 @@
         "id": "RATIO-8.02/f28-01",
         "prompt": "A tin of paint is 13/16 white and the rest is blue.\nWrite white : blue as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "paint-mix",
-        "answer": "13 and 3",
+        "answer": "13 : 3",
         "accepted": [
+          "13 : 3",
           "13 and 3",
           "13 and 3.0",
           "13 and +3",
@@ -6430,7 +6467,7 @@
         ],
         "distractors": [
           {
-            "value": "13 and 16",
+            "value": "13 : 16",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -6438,7 +6475,7 @@
             ]
           },
           {
-            "value": "3 and 13",
+            "value": "3 : 13",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -6446,7 +6483,7 @@
             ]
           },
           {
-            "value": "16 and 13",
+            "value": "16 : 13",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -6508,8 +6545,9 @@
         "id": "RATIO-8.02/f31-01",
         "prompt": "A tin of paint is 10/12 white and the rest is blue.\nWrite white : blue as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "paint-mix",
-        "answer": "5 and 1",
+        "answer": "5 : 1",
         "accepted": [
+          "5 : 1",
           "5 and 1",
           "5 and 1.0",
           "5 and +1",
@@ -6571,7 +6609,7 @@
         ],
         "distractors": [
           {
-            "value": "5 and 6",
+            "value": "5 : 6",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -6579,7 +6617,7 @@
             ]
           },
           {
-            "value": "1 and 5",
+            "value": "1 : 5",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -6587,7 +6625,7 @@
             ]
           },
           {
-            "value": "6 and 5",
+            "value": "6 : 5",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -6600,8 +6638,9 @@
         "id": "RATIO-8.02/f32-01",
         "prompt": "A tin of paint is 8/12 white and the rest is blue.\nWrite white : blue as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "paint-mix",
-        "answer": "2 and 1",
+        "answer": "2 : 1",
         "accepted": [
+          "2 : 1",
           "2 and 1",
           "2 and 1.0",
           "2 and +1",
@@ -6663,7 +6702,7 @@
         ],
         "distractors": [
           {
-            "value": "2 and 3",
+            "value": "2 : 3",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -6671,7 +6710,7 @@
             ]
           },
           {
-            "value": "1 and 2",
+            "value": "1 : 2",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -6679,7 +6718,7 @@
             ]
           },
           {
-            "value": "3 and 2",
+            "value": "3 : 2",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -6740,8 +6779,9 @@
         "id": "RATIO-8.02/f34-01",
         "prompt": "A tin of paint is 1/10 white and the rest is blue.\nWrite white : blue as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "paint-mix",
-        "answer": "1 and 9",
+        "answer": "1 : 9",
         "accepted": [
+          "1 : 9",
           "1 and 9",
           "1 and 9.0",
           "1 and +9",
@@ -6803,7 +6843,7 @@
         ],
         "distractors": [
           {
-            "value": "1 and 10",
+            "value": "1 : 10",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -6811,7 +6851,7 @@
             ]
           },
           {
-            "value": "9 and 1",
+            "value": "9 : 1",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -6819,7 +6859,7 @@
             ]
           },
           {
-            "value": "10 and 1",
+            "value": "10 : 1",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -6832,8 +6872,9 @@
         "id": "RATIO-8.02/f35-01",
         "prompt": "Ruth makes a drink that is 1/15 mango juice and the rest water.\nWrite water : mango juice as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "jug-of-mango-juice",
-        "answer": "14 and 1",
+        "answer": "14 : 1",
         "accepted": [
+          "14 : 1",
           "14 and 1",
           "14 and 1.0",
           "14 and +1",
@@ -6895,7 +6936,7 @@
         ],
         "distractors": [
           {
-            "value": "1 and 14",
+            "value": "1 : 14",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -6903,7 +6944,7 @@
             ]
           },
           {
-            "value": "14 and 15",
+            "value": "14 : 15",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -6911,7 +6952,7 @@
             ]
           },
           {
-            "value": "15 and 14",
+            "value": "15 : 14",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -6924,8 +6965,9 @@
         "id": "RATIO-8.02/f36-01",
         "prompt": "A tin of paint is 11/16 white and the rest is blue.\nWrite white : blue as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "paint-mix",
-        "answer": "11 and 5",
+        "answer": "11 : 5",
         "accepted": [
+          "11 : 5",
           "11 and 5",
           "11 and 5.0",
           "11 and +5",
@@ -6987,7 +7029,7 @@
         ],
         "distractors": [
           {
-            "value": "11 and 16",
+            "value": "11 : 16",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -6995,7 +7037,7 @@
             ]
           },
           {
-            "value": "5 and 11",
+            "value": "5 : 11",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -7003,7 +7045,7 @@
             ]
           },
           {
-            "value": "16 and 11",
+            "value": "16 : 11",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -7016,8 +7058,9 @@
         "id": "RATIO-8.02/f37-01",
         "prompt": "David makes a drink that is 3/20 mango juice and the rest water.\nWrite water : mango juice as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "jug-of-mango-juice",
-        "answer": "17 and 3",
+        "answer": "17 : 3",
         "accepted": [
+          "17 : 3",
           "17 and 3",
           "17 and 3.0",
           "17 and +3",
@@ -7079,7 +7122,7 @@
         ],
         "distractors": [
           {
-            "value": "3 and 17",
+            "value": "3 : 17",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -7087,7 +7130,7 @@
             ]
           },
           {
-            "value": "17 and 20",
+            "value": "17 : 20",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -7095,7 +7138,7 @@
             ]
           },
           {
-            "value": "20 and 17",
+            "value": "20 : 17",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -7108,8 +7151,9 @@
         "id": "RATIO-8.02/f38-01",
         "prompt": "A tin of paint is 2/10 white and the rest is blue.\nWrite white : blue as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "paint-mix",
-        "answer": "1 and 4",
+        "answer": "1 : 4",
         "accepted": [
+          "1 : 4",
           "1 and 4",
           "1 and 4.0",
           "1 and +4",
@@ -7171,7 +7215,7 @@
         ],
         "distractors": [
           {
-            "value": "1 and 5",
+            "value": "1 : 5",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -7179,7 +7223,7 @@
             ]
           },
           {
-            "value": "4 and 1",
+            "value": "4 : 1",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -7187,7 +7231,7 @@
             ]
           },
           {
-            "value": "5 and 1",
+            "value": "5 : 1",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -7200,8 +7244,9 @@
         "id": "RATIO-8.02/f39-01",
         "prompt": "20/25 of the learners in a class wear glasses and the rest do not.\nWrite glasses : no glasses as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "learners-with-glasses",
-        "answer": "4 and 1",
+        "answer": "4 : 1",
         "accepted": [
+          "4 : 1",
           "4 and 1",
           "4 and 1.0",
           "4 and +1",
@@ -7263,7 +7308,7 @@
         ],
         "distractors": [
           {
-            "value": "4 and 5",
+            "value": "4 : 5",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -7271,7 +7316,7 @@
             ]
           },
           {
-            "value": "1 and 4",
+            "value": "1 : 4",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -7279,7 +7324,7 @@
             ]
           },
           {
-            "value": "5 and 4",
+            "value": "5 : 4",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -7437,8 +7482,9 @@
         "id": "RATIO-8.02/f44-01",
         "prompt": "A tin of paint is 4/20 white and the rest is blue.\nWrite white : blue as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "paint-mix",
-        "answer": "1 and 4",
+        "answer": "1 : 4",
         "accepted": [
+          "1 : 4",
           "1 and 4",
           "1 and 4.0",
           "1 and +4",
@@ -7500,7 +7546,7 @@
         ],
         "distractors": [
           {
-            "value": "1 and 5",
+            "value": "1 : 5",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -7508,7 +7554,7 @@
             ]
           },
           {
-            "value": "4 and 1",
+            "value": "4 : 1",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -7516,7 +7562,7 @@
             ]
           },
           {
-            "value": "5 and 1",
+            "value": "5 : 1",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -7626,8 +7672,9 @@
         "id": "RATIO-8.02/f48-01",
         "prompt": "9/16 of the learners in a class wear glasses and the rest do not.\nWrite glasses : no glasses as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "learners-with-glasses",
-        "answer": "9 and 7",
+        "answer": "9 : 7",
         "accepted": [
+          "9 : 7",
           "9 and 7",
           "9 and 7.0",
           "9 and +7",
@@ -7689,7 +7736,7 @@
         ],
         "distractors": [
           {
-            "value": "9 and 16",
+            "value": "9 : 16",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -7697,7 +7744,7 @@
             ]
           },
           {
-            "value": "7 and 9",
+            "value": "7 : 9",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -7705,7 +7752,7 @@
             ]
           },
           {
-            "value": "16 and 9",
+            "value": "16 : 9",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -7766,8 +7813,9 @@
         "id": "RATIO-8.02/f50-01",
         "prompt": "Daniel makes a drink that is 8/24 mango juice and the rest water.\nWrite water : mango juice as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "jug-of-mango-juice",
-        "answer": "2 and 1",
+        "answer": "2 : 1",
         "accepted": [
+          "2 : 1",
           "2 and 1",
           "2 and 1.0",
           "2 and +1",
@@ -7829,7 +7877,7 @@
         ],
         "distractors": [
           {
-            "value": "1 and 2",
+            "value": "1 : 2",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -7837,7 +7885,7 @@
             ]
           },
           {
-            "value": "2 and 3",
+            "value": "2 : 3",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -7845,7 +7893,7 @@
             ]
           },
           {
-            "value": "3 and 2",
+            "value": "3 : 2",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -7858,8 +7906,9 @@
         "id": "RATIO-8.02/f51-01",
         "prompt": "Sarah makes a drink that is 5/25 mango juice and the rest water.\nWrite water : mango juice as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "jug-of-mango-juice",
-        "answer": "4 and 1",
+        "answer": "4 : 1",
         "accepted": [
+          "4 : 1",
           "4 and 1",
           "4 and 1.0",
           "4 and +1",
@@ -7921,7 +7970,7 @@
         ],
         "distractors": [
           {
-            "value": "1 and 4",
+            "value": "1 : 4",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -7929,7 +7978,7 @@
             ]
           },
           {
-            "value": "4 and 5",
+            "value": "4 : 5",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -7937,7 +7986,7 @@
             ]
           },
           {
-            "value": "5 and 4",
+            "value": "5 : 4",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -8095,8 +8144,9 @@
         "id": "RATIO-8.02/f58-01",
         "prompt": "7/12 of the learners in a class wear glasses and the rest do not.\nWrite glasses : no glasses as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "learners-with-glasses",
-        "answer": "7 and 5",
+        "answer": "7 : 5",
         "accepted": [
+          "7 : 5",
           "7 and 5",
           "7 and 5.0",
           "7 and +5",
@@ -8158,7 +8208,7 @@
         ],
         "distractors": [
           {
-            "value": "7 and 12",
+            "value": "7 : 12",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -8166,7 +8216,7 @@
             ]
           },
           {
-            "value": "5 and 7",
+            "value": "5 : 7",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -8174,7 +8224,7 @@
             ]
           },
           {
-            "value": "12 and 7",
+            "value": "12 : 7",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -8187,8 +8237,9 @@
         "id": "RATIO-8.02/f59-01",
         "prompt": "A tin of paint is 10/16 white and the rest is blue.\nWrite white : blue as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "paint-mix",
-        "answer": "5 and 3",
+        "answer": "5 : 3",
         "accepted": [
+          "5 : 3",
           "5 and 3",
           "5 and 3.0",
           "5 and +3",
@@ -8250,7 +8301,7 @@
         ],
         "distractors": [
           {
-            "value": "5 and 8",
+            "value": "5 : 8",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -8258,7 +8309,7 @@
             ]
           },
           {
-            "value": "3 and 5",
+            "value": "3 : 5",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -8266,7 +8317,7 @@
             ]
           },
           {
-            "value": "8 and 5",
+            "value": "8 : 5",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -8279,8 +8330,9 @@
         "id": "RATIO-8.02/f61-01",
         "prompt": "A tin of paint is 3/10 white and the rest is blue.\nWrite white : blue as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "paint-mix",
-        "answer": "3 and 7",
+        "answer": "3 : 7",
         "accepted": [
+          "3 : 7",
           "3 and 7",
           "3 and 7.0",
           "3 and +7",
@@ -8342,7 +8394,7 @@
         ],
         "distractors": [
           {
-            "value": "3 and 10",
+            "value": "3 : 10",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -8350,7 +8402,7 @@
             ]
           },
           {
-            "value": "7 and 3",
+            "value": "7 : 3",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -8358,7 +8410,7 @@
             ]
           },
           {
-            "value": "10 and 3",
+            "value": "10 : 3",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -8371,8 +8423,9 @@
         "id": "RATIO-8.02/f64-01",
         "prompt": "Samuel makes a drink that is 7/15 mango juice and the rest water.\nWrite water : mango juice as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "jug-of-mango-juice",
-        "answer": "8 and 7",
+        "answer": "8 : 7",
         "accepted": [
+          "8 : 7",
           "8 and 7",
           "8 and 7.0",
           "8 and +7",
@@ -8434,7 +8487,7 @@
         ],
         "distractors": [
           {
-            "value": "7 and 8",
+            "value": "7 : 8",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -8442,7 +8495,7 @@
             ]
           },
           {
-            "value": "8 and 15",
+            "value": "8 : 15",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -8450,7 +8503,7 @@
             ]
           },
           {
-            "value": "15 and 8",
+            "value": "15 : 8",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -8511,8 +8564,9 @@
         "id": "RATIO-8.02/f66-01",
         "prompt": "11/16 of the learners in a class wear glasses and the rest do not.\nWrite glasses : no glasses as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "learners-with-glasses",
-        "answer": "11 and 5",
+        "answer": "11 : 5",
         "accepted": [
+          "11 : 5",
           "11 and 5",
           "11 and 5.0",
           "11 and +5",
@@ -8574,7 +8628,7 @@
         ],
         "distractors": [
           {
-            "value": "11 and 16",
+            "value": "11 : 16",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -8582,7 +8636,7 @@
             ]
           },
           {
-            "value": "5 and 11",
+            "value": "5 : 11",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -8590,7 +8644,7 @@
             ]
           },
           {
-            "value": "16 and 11",
+            "value": "16 : 11",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -8603,8 +8657,9 @@
         "id": "RATIO-8.02/f69-01",
         "prompt": "3/18 of the learners in a class wear glasses and the rest do not.\nWrite glasses : no glasses as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "learners-with-glasses",
-        "answer": "1 and 5",
+        "answer": "1 : 5",
         "accepted": [
+          "1 : 5",
           "1 and 5",
           "1 and 5.0",
           "1 and +5",
@@ -8666,7 +8721,7 @@
         ],
         "distractors": [
           {
-            "value": "1 and 6",
+            "value": "1 : 6",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -8674,7 +8729,7 @@
             ]
           },
           {
-            "value": "5 and 1",
+            "value": "5 : 1",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -8682,7 +8737,7 @@
             ]
           },
           {
-            "value": "6 and 1",
+            "value": "6 : 1",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -8695,8 +8750,9 @@
         "id": "RATIO-8.02/f74-01",
         "prompt": "Mary makes a drink that is 28/30 mango juice and the rest water.\nWrite water : mango juice as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "jug-of-mango-juice",
-        "answer": "1 and 14",
+        "answer": "1 : 14",
         "accepted": [
+          "1 : 14",
           "1 and 14",
           "1 and 14.0",
           "1 and +14",
@@ -8758,7 +8814,7 @@
         ],
         "distractors": [
           {
-            "value": "14 and 1",
+            "value": "14 : 1",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -8766,7 +8822,7 @@
             ]
           },
           {
-            "value": "1 and 15",
+            "value": "1 : 15",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -8774,7 +8830,7 @@
             ]
           },
           {
-            "value": "15 and 1",
+            "value": "15 : 1",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -8787,8 +8843,9 @@
         "id": "RATIO-8.02/f75-01",
         "prompt": "14/18 of the learners in a class wear glasses and the rest do not.\nWrite glasses : no glasses as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "learners-with-glasses",
-        "answer": "7 and 2",
+        "answer": "7 : 2",
         "accepted": [
+          "7 : 2",
           "7 and 2",
           "7 and 2.0",
           "7 and +2",
@@ -8850,7 +8907,7 @@
         ],
         "distractors": [
           {
-            "value": "7 and 9",
+            "value": "7 : 9",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -8858,7 +8915,7 @@
             ]
           },
           {
-            "value": "2 and 7",
+            "value": "2 : 7",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -8866,7 +8923,7 @@
             ]
           },
           {
-            "value": "9 and 7",
+            "value": "9 : 7",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -8879,8 +8936,9 @@
         "id": "RATIO-8.02/f77-01",
         "prompt": "23/25 of the learners in a class wear glasses and the rest do not.\nWrite glasses : no glasses as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "learners-with-glasses",
-        "answer": "23 and 2",
+        "answer": "23 : 2",
         "accepted": [
+          "23 : 2",
           "23 and 2",
           "23 and 2.0",
           "23 and +2",
@@ -8942,7 +9000,7 @@
         ],
         "distractors": [
           {
-            "value": "23 and 25",
+            "value": "23 : 25",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -8950,7 +9008,7 @@
             ]
           },
           {
-            "value": "2 and 23",
+            "value": "2 : 23",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -8958,7 +9016,7 @@
             ]
           },
           {
-            "value": "25 and 23",
+            "value": "25 : 23",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -8971,8 +9029,9 @@
         "id": "RATIO-8.02/f78-01",
         "prompt": "James makes a drink that is 7/30 mango juice and the rest water.\nWrite water : mango juice as a ratio in its simplest form. Type the two numbers in order, with and between them.",
         "context": "jug-of-mango-juice",
-        "answer": "23 and 7",
+        "answer": "23 : 7",
         "accepted": [
+          "23 : 7",
           "23 and 7",
           "23 and 7.0",
           "23 and +7",
@@ -9034,7 +9093,7 @@
         ],
         "distractors": [
           {
-            "value": "7 and 23",
+            "value": "7 : 23",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -9042,7 +9101,7 @@
             ]
           },
           {
-            "value": "23 and 30",
+            "value": "23 : 30",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -9050,7 +9109,7 @@
             ]
           },
           {
-            "value": "30 and 23",
+            "value": "30 : 23",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -9183,8 +9242,9 @@
         "parts": 2,
         "stem": "Mary has a farm where 13/15 of the land grows maize and the rest grows beans.",
         "context": "farm-in-two-crops",
-        "answer": "13 and 2",
+        "answer": "13 : 2",
         "accepted": [
+          "13 : 2",
           "13 and 2",
           "13 and 2.0",
           "13 and +2",
@@ -9246,7 +9306,7 @@
         ],
         "distractors": [
           {
-            "value": "13 and 15",
+            "value": "13 : 15",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -9254,7 +9314,7 @@
             ]
           },
           {
-            "value": "2 and 13",
+            "value": "2 : 13",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -9262,7 +9322,7 @@
             ]
           },
           {
-            "value": "15 and 13",
+            "value": "15 : 13",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -9281,12 +9341,13 @@
         "earlier": [
           {
             "prompt": "(a) Write maize : beans as a ratio in its simplest form.",
-            "answer": "13 and 2"
+            "answer": "13 : 2"
           }
         ],
         "context": "farm-in-two-crops",
-        "answer": "2 and 13",
+        "answer": "2 : 13",
         "accepted": [
+          "2 : 13",
           "2 and 13",
           "2 and 13.0",
           "2 and +13",
@@ -9350,7 +9411,7 @@
         ],
         "distractors": [
           {
-            "value": "13 and 2",
+            "value": "13 : 2",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -9358,7 +9419,7 @@
             ]
           },
           {
-            "value": "2 and 15",
+            "value": "2 : 15",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -9366,7 +9427,7 @@
             ]
           },
           {
-            "value": "15 and 2",
+            "value": "15 : 2",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -9441,8 +9502,9 @@
           }
         ],
         "context": "paint-in-a-tin",
-        "answer": "1 and 11",
+        "answer": "1 : 11",
         "accepted": [
+          "1 : 11",
           "1 and 11",
           "1 and 11.0",
           "1 and +11",
@@ -9506,7 +9568,7 @@
         ],
         "distractors": [
           {
-            "value": "1 and 12",
+            "value": "1 : 12",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -9514,7 +9576,7 @@
             ]
           },
           {
-            "value": "11 and 1",
+            "value": "11 : 1",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -9522,7 +9584,7 @@
             ]
           },
           {
-            "value": "12 and 1",
+            "value": "12 : 1",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -9765,8 +9827,9 @@
         "parts": 2,
         "stem": "Faith has a farm where 17/20 of the land grows maize and the rest grows beans.",
         "context": "farm-in-two-crops",
-        "answer": "17 and 3",
+        "answer": "17 : 3",
         "accepted": [
+          "17 : 3",
           "17 and 3",
           "17 and 3.0",
           "17 and +3",
@@ -9828,7 +9891,7 @@
         ],
         "distractors": [
           {
-            "value": "17 and 20",
+            "value": "17 : 20",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -9836,7 +9899,7 @@
             ]
           },
           {
-            "value": "3 and 17",
+            "value": "3 : 17",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -9844,7 +9907,7 @@
             ]
           },
           {
-            "value": "20 and 17",
+            "value": "20 : 17",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -9863,12 +9926,13 @@
         "earlier": [
           {
             "prompt": "(a) Write maize : beans as a ratio in its simplest form.",
-            "answer": "17 and 3"
+            "answer": "17 : 3"
           }
         ],
         "context": "farm-in-two-crops",
-        "answer": "3 and 17",
+        "answer": "3 : 17",
         "accepted": [
+          "3 : 17",
           "3 and 17",
           "3 and 17.0",
           "3 and +17",
@@ -9932,7 +9996,7 @@
         ],
         "distractors": [
           {
-            "value": "17 and 3",
+            "value": "17 : 3",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -9940,7 +10004,7 @@
             ]
           },
           {
-            "value": "3 and 20",
+            "value": "3 : 20",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -9948,7 +10012,7 @@
             ]
           },
           {
-            "value": "20 and 3",
+            "value": "20 : 3",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -10023,8 +10087,9 @@
           }
         ],
         "context": "paint-in-a-tin",
-        "answer": "1 and 4",
+        "answer": "1 : 4",
         "accepted": [
+          "1 : 4",
           "1 and 4",
           "1 and 4.0",
           "1 and +4",
@@ -10088,7 +10153,7 @@
         ],
         "distractors": [
           {
-            "value": "1 and 5",
+            "value": "1 : 5",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -10096,7 +10161,7 @@
             ]
           },
           {
-            "value": "4 and 1",
+            "value": "4 : 1",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -10104,7 +10169,7 @@
             ]
           },
           {
-            "value": "5 and 1",
+            "value": "5 : 1",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -10121,8 +10186,9 @@
         "parts": 2,
         "stem": "Mary has a farm where 3/10 of the land grows maize and the rest grows beans.",
         "context": "farm-in-two-crops",
-        "answer": "3 and 7",
+        "answer": "3 : 7",
         "accepted": [
+          "3 : 7",
           "3 and 7",
           "3 and 7.0",
           "3 and +7",
@@ -10184,7 +10250,7 @@
         ],
         "distractors": [
           {
-            "value": "3 and 10",
+            "value": "3 : 10",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -10192,7 +10258,7 @@
             ]
           },
           {
-            "value": "7 and 3",
+            "value": "7 : 3",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -10200,7 +10266,7 @@
             ]
           },
           {
-            "value": "10 and 3",
+            "value": "10 : 3",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -10219,12 +10285,13 @@
         "earlier": [
           {
             "prompt": "(a) Write maize : beans as a ratio in its simplest form.",
-            "answer": "3 and 7"
+            "answer": "3 : 7"
           }
         ],
         "context": "farm-in-two-crops",
-        "answer": "7 and 3",
+        "answer": "7 : 3",
         "accepted": [
+          "7 : 3",
           "7 and 3",
           "7 and 3.0",
           "7 and +3",
@@ -10288,7 +10355,7 @@
         ],
         "distractors": [
           {
-            "value": "3 and 7",
+            "value": "3 : 7",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -10296,7 +10363,7 @@
             ]
           },
           {
-            "value": "7 and 10",
+            "value": "7 : 10",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -10304,7 +10371,7 @@
             ]
           },
           {
-            "value": "10 and 7",
+            "value": "10 : 7",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -11061,8 +11128,9 @@
           }
         ],
         "context": "paint-in-a-tin",
-        "answer": "3 and 1",
+        "answer": "3 : 1",
         "accepted": [
+          "3 : 1",
           "3 and 1",
           "3 and 1.0",
           "3 and +1",
@@ -11126,7 +11194,7 @@
         ],
         "distractors": [
           {
-            "value": "3 and 4",
+            "value": "3 : 4",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -11134,7 +11202,7 @@
             ]
           },
           {
-            "value": "1 and 3",
+            "value": "1 : 3",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -11142,7 +11210,7 @@
             ]
           },
           {
-            "value": "4 and 3",
+            "value": "4 : 3",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -11441,8 +11509,9 @@
           }
         ],
         "context": "paint-in-a-tin",
-        "answer": "5 and 3",
+        "answer": "5 : 3",
         "accepted": [
+          "5 : 3",
           "5 and 3",
           "5 and 3.0",
           "5 and +3",
@@ -11506,7 +11575,7 @@
         ],
         "distractors": [
           {
-            "value": "5 and 8",
+            "value": "5 : 8",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -11514,7 +11583,7 @@
             ]
           },
           {
-            "value": "3 and 5",
+            "value": "3 : 5",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -11522,7 +11591,7 @@
             ]
           },
           {
-            "value": "8 and 5",
+            "value": "8 : 5",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -11653,8 +11722,9 @@
         "parts": 2,
         "stem": "Samuel has a farm where 11/12 of the land grows maize and the rest grows beans.",
         "context": "farm-in-two-crops",
-        "answer": "11 and 1",
+        "answer": "11 : 1",
         "accepted": [
+          "11 : 1",
           "11 and 1",
           "11 and 1.0",
           "11 and +1",
@@ -11716,7 +11786,7 @@
         ],
         "distractors": [
           {
-            "value": "11 and 12",
+            "value": "11 : 12",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -11724,7 +11794,7 @@
             ]
           },
           {
-            "value": "1 and 11",
+            "value": "1 : 11",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -11732,7 +11802,7 @@
             ]
           },
           {
-            "value": "12 and 11",
+            "value": "12 : 11",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -11751,12 +11821,13 @@
         "earlier": [
           {
             "prompt": "(a) Write maize : beans as a ratio in its simplest form.",
-            "answer": "11 and 1"
+            "answer": "11 : 1"
           }
         ],
         "context": "farm-in-two-crops",
-        "answer": "1 and 11",
+        "answer": "1 : 11",
         "accepted": [
+          "1 : 11",
           "1 and 11",
           "1 and 11.0",
           "1 and +11",
@@ -11820,7 +11891,7 @@
         ],
         "distractors": [
           {
-            "value": "11 and 1",
+            "value": "11 : 1",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -11828,7 +11899,7 @@
             ]
           },
           {
-            "value": "1 and 12",
+            "value": "1 : 12",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -11836,7 +11907,7 @@
             ]
           },
           {
-            "value": "12 and 1",
+            "value": "12 : 1",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -11853,8 +11924,9 @@
         "parts": 2,
         "stem": "Grace has a farm where 6/15 of the land grows maize and the rest grows beans.",
         "context": "farm-in-two-crops",
-        "answer": "2 and 3",
+        "answer": "2 : 3",
         "accepted": [
+          "2 : 3",
           "2 and 3",
           "2 and 3.0",
           "2 and +3",
@@ -11916,7 +11988,7 @@
         ],
         "distractors": [
           {
-            "value": "2 and 5",
+            "value": "2 : 5",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -11924,7 +11996,7 @@
             ]
           },
           {
-            "value": "3 and 2",
+            "value": "3 : 2",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -11932,7 +12004,7 @@
             ]
           },
           {
-            "value": "5 and 2",
+            "value": "5 : 2",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -11951,12 +12023,13 @@
         "earlier": [
           {
             "prompt": "(a) Write maize : beans as a ratio in its simplest form.",
-            "answer": "2 and 3"
+            "answer": "2 : 3"
           }
         ],
         "context": "farm-in-two-crops",
-        "answer": "3 and 2",
+        "answer": "3 : 2",
         "accepted": [
+          "3 : 2",
           "3 and 2",
           "3 and 2.0",
           "3 and +2",
@@ -12020,7 +12093,7 @@
         ],
         "distractors": [
           {
-            "value": "2 and 3",
+            "value": "2 : 3",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -12028,7 +12101,7 @@
             ]
           },
           {
-            "value": "3 and 5",
+            "value": "3 : 5",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -12036,7 +12109,7 @@
             ]
           },
           {
-            "value": "5 and 3",
+            "value": "5 : 3",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -12167,8 +12240,9 @@
         "parts": 2,
         "stem": "Ruth has a farm where 6/10 of the land grows maize and the rest grows beans.",
         "context": "farm-in-two-crops",
-        "answer": "3 and 2",
+        "answer": "3 : 2",
         "accepted": [
+          "3 : 2",
           "3 and 2",
           "3 and 2.0",
           "3 and +2",
@@ -12230,7 +12304,7 @@
         ],
         "distractors": [
           {
-            "value": "3 and 5",
+            "value": "3 : 5",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -12238,7 +12312,7 @@
             ]
           },
           {
-            "value": "2 and 3",
+            "value": "2 : 3",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -12246,7 +12320,7 @@
             ]
           },
           {
-            "value": "5 and 3",
+            "value": "5 : 3",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -12265,12 +12339,13 @@
         "earlier": [
           {
             "prompt": "(a) Write maize : beans as a ratio in its simplest form.",
-            "answer": "3 and 2"
+            "answer": "3 : 2"
           }
         ],
         "context": "farm-in-two-crops",
-        "answer": "2 and 3",
+        "answer": "2 : 3",
         "accepted": [
+          "2 : 3",
           "2 and 3",
           "2 and 3.0",
           "2 and +3",
@@ -12334,7 +12409,7 @@
         ],
         "distractors": [
           {
-            "value": "3 and 2",
+            "value": "3 : 2",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -12342,7 +12417,7 @@
             ]
           },
           {
-            "value": "2 and 5",
+            "value": "2 : 5",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -12350,7 +12425,7 @@
             ]
           },
           {
-            "value": "5 and 2",
+            "value": "5 : 2",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -12425,8 +12500,9 @@
           }
         ],
         "context": "paint-in-a-tin",
-        "answer": "1 and 7",
+        "answer": "1 : 7",
         "accepted": [
+          "1 : 7",
           "1 and 7",
           "1 and 7.0",
           "1 and +7",
@@ -12490,7 +12566,7 @@
         ],
         "distractors": [
           {
-            "value": "1 and 8",
+            "value": "1 : 8",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -12498,7 +12574,7 @@
             ]
           },
           {
-            "value": "7 and 1",
+            "value": "7 : 1",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -12506,7 +12582,7 @@
             ]
           },
           {
-            "value": "8 and 1",
+            "value": "8 : 1",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -12523,8 +12599,9 @@
         "parts": 2,
         "stem": "Faith has a farm where 4/12 of the land grows maize and the rest grows beans.",
         "context": "farm-in-two-crops",
-        "answer": "1 and 2",
+        "answer": "1 : 2",
         "accepted": [
+          "1 : 2",
           "1 and 2",
           "1 and 2.0",
           "1 and +2",
@@ -12586,7 +12663,7 @@
         ],
         "distractors": [
           {
-            "value": "1 and 3",
+            "value": "1 : 3",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -12594,7 +12671,7 @@
             ]
           },
           {
-            "value": "2 and 1",
+            "value": "2 : 1",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -12602,7 +12679,7 @@
             ]
           },
           {
-            "value": "3 and 1",
+            "value": "3 : 1",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -12621,12 +12698,13 @@
         "earlier": [
           {
             "prompt": "(a) Write maize : beans as a ratio in its simplest form.",
-            "answer": "1 and 2"
+            "answer": "1 : 2"
           }
         ],
         "context": "farm-in-two-crops",
-        "answer": "2 and 1",
+        "answer": "2 : 1",
         "accepted": [
+          "2 : 1",
           "2 and 1",
           "2 and 1.0",
           "2 and +1",
@@ -12690,7 +12768,7 @@
         ],
         "distractors": [
           {
-            "value": "1 and 2",
+            "value": "1 : 2",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -12698,7 +12776,7 @@
             ]
           },
           {
-            "value": "2 and 3",
+            "value": "2 : 3",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -12706,7 +12784,7 @@
             ]
           },
           {
-            "value": "3 and 2",
+            "value": "3 : 2",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -12895,8 +12973,9 @@
           }
         ],
         "context": "paint-in-a-tin",
-        "answer": "2 and 3",
+        "answer": "2 : 3",
         "accepted": [
+          "2 : 3",
           "2 and 3",
           "2 and 3.0",
           "2 and +3",
@@ -12960,7 +13039,7 @@
         ],
         "distractors": [
           {
-            "value": "2 and 5",
+            "value": "2 : 5",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -12968,7 +13047,7 @@
             ]
           },
           {
-            "value": "3 and 2",
+            "value": "3 : 2",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -12976,7 +13055,7 @@
             ]
           },
           {
-            "value": "5 and 2",
+            "value": "5 : 2",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -13105,8 +13184,9 @@
         "parts": 2,
         "stem": "David has a farm where 1/15 of the land grows maize and the rest grows beans.",
         "context": "farm-in-two-crops",
-        "answer": "1 and 14",
+        "answer": "1 : 14",
         "accepted": [
+          "1 : 14",
           "1 and 14",
           "1 and 14.0",
           "1 and +14",
@@ -13168,7 +13248,7 @@
         ],
         "distractors": [
           {
-            "value": "1 and 15",
+            "value": "1 : 15",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -13176,7 +13256,7 @@
             ]
           },
           {
-            "value": "14 and 1",
+            "value": "14 : 1",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -13184,7 +13264,7 @@
             ]
           },
           {
-            "value": "15 and 1",
+            "value": "15 : 1",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -13203,12 +13283,13 @@
         "earlier": [
           {
             "prompt": "(a) Write maize : beans as a ratio in its simplest form.",
-            "answer": "1 and 14"
+            "answer": "1 : 14"
           }
         ],
         "context": "farm-in-two-crops",
-        "answer": "14 and 1",
+        "answer": "14 : 1",
         "accepted": [
+          "14 : 1",
           "14 and 1",
           "14 and 1.0",
           "14 and +1",
@@ -13272,7 +13353,7 @@
         ],
         "distractors": [
           {
-            "value": "1 and 14",
+            "value": "1 : 14",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -13280,7 +13361,7 @@
             ]
           },
           {
-            "value": "14 and 15",
+            "value": "14 : 15",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -13288,7 +13369,7 @@
             ]
           },
           {
-            "value": "15 and 14",
+            "value": "15 : 14",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -13363,8 +13444,9 @@
           }
         ],
         "context": "paint-in-a-tin",
-        "answer": "3 and 13",
+        "answer": "3 : 13",
         "accepted": [
+          "3 : 13",
           "3 and 13",
           "3 and 13.0",
           "3 and +13",
@@ -13428,7 +13510,7 @@
         ],
         "distractors": [
           {
-            "value": "3 and 16",
+            "value": "3 : 16",
             "mistakeId": "RATIO-8.02/m1",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -13436,7 +13518,7 @@
             ]
           },
           {
-            "value": "13 and 3",
+            "value": "13 : 3",
             "mistakeId": "RATIO-8.02/m2",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [
@@ -13444,7 +13526,7 @@
             ]
           },
           {
-            "value": "16 and 3",
+            "value": "16 : 3",
             "mistakeId": "RATIO-8.02/m4",
             "failingStep": "RATIO-8.02/s2",
             "reveals": [

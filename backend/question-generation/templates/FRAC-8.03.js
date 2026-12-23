@@ -475,7 +475,7 @@ export default {
         return {
           wording: 'Rover battery',
           context: `rover-bat-${total.w}-${u1.w}-${piece.d}`,
-          stem: `Imagine a rover battery holds ${mixedTxt(val(total))} hours of charge. One mission uses ${mixedTxt(val(u1))} hours and another uses ${mixedTxt(val(u2))} hours. The rest is shared equally among tools that each need ${mixedTxt(val(piece))} hours.`,
+          stem: `Imagine a rover battery holds ${mixedTxt(val(total))} hours of charge. One mission uses ${mixedTxt(val(u1))} hours and another uses ${mixedTxt(val(u2))} hours. The rest is shared equally among tools that each need ${mixedTxt(val(piece))}${val(piece).n < val(piece).d ? ' of an hour' : ' hours'}.`,
           parts: [
             exprPart(rest, `How many hours of charge are left? Type the answer.`, { label: 'a', marks: 2 }),
             exprPart(br(op('÷', rest, leaf(piece))), `How many tools can share the charge that is left?`, {

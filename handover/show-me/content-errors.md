@@ -25,3 +25,20 @@ Screen numbers count from 1 in each lesson's `.screens.json`.
 | FRAC-8.03 t-exam-farmer (b), after the full-plots fix | `fullPlots` tags its wrong answers with mistake m5, but the lesson has only m1 to m4. The generator silently drops every version with a part plot, so all 7 served versions divide exactly and the rounding down is never practised. Suggested: add mistake m5 (step s5), then rebuild the questions and the breakdowns; the breakdown for a part plot is ready |
 
 The farmer (m5) and INT-8.03 m4 rows are fixed on fix/deeper-lesson-check, which is merged into feat/show-me-breakdown.
+
+## Found while building the FRAC-7.01 to 7.07 breakdowns (23 Dec), not changed
+| Where | Problem |
+|---|---|
+| FRAC-7.01 ordering questions (t-std-ascending, t-std-descending, t-exam-order-three) | The question says "Type them with a comma between each", but the stored answer is shown as "2/5 and 1/2 and 3/4". Commas are accepted; only the shown answer disagrees. The breakdown's answer line has to show the stored string |
+| FRAC-7.03 t-easy-cloth-word | "has 5/6 metres of cloth and uses 1/6 metres" reads wrongly. Suggested: "5/6 of a metre ... 1/6 of a metre" |
+
+## Found while building the FRAC-7.08 to 8.02 breakdowns (23 Dec), not changed
+| Where | Problem |
+|---|---|
+| FRAC-7.08 t-std-method-word | "Work out 1/3 ÷ 4 that way and type the answer." The words "and type the answer" are a typing instruction that is not removed |
+| FRAC-7.10 t-easy-same-unit | Can ask "How many 1/3 fit into 1/3?", which needs no dividing. Suggested: keep the first fraction bigger than the piece |
+| FRAC-8.02 expression questions | The take-away sign is a hyphen ("3 1/4 - 3/4"), not a minus sign (−) |
+| FRAC-8.02 t-std-three-operations | Some versions go below 0 on the way when worked left to right (3 1/4 − 15/4). The breakdown adds first instead |
+
+## Breakdowns not built
+FRAC-7.12: two question types, t-exam-two-more-terms (b) and t-exam-diff-then-next (b), do not carry the sequence in their own words. A breakdown's text must be the question's own words plus "The answer to (a) is ...", so the numbers have nowhere to come from. The player shows part (a) above part (b). Suggested: let the checker accept the stored part (a) question, word for word, in front of the text, with a test that a changed copy fails.

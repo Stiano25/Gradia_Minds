@@ -1,5 +1,6 @@
 // INT-9.03 Divide integers.
 // answer = sign rule on the sizes; check = multiply back (find the whole number x with x times the divisor equal to the first number).
+import { realMinus } from '../lib/minus.js';
 import { rat } from '../lib/answers.js';
 
 const N = 'INT-9.03';
@@ -70,7 +71,7 @@ const divWhy = (a, d, e) => {
   return out;
 };
 
-export default {
+export default realMinus({
   nodeId: N,
   steps: [`${N}/s1`, `${N}/s2`, `${N}/s3`],
   mistakes: {
@@ -342,4 +343,4 @@ export default {
       },
     },
   ],
-};
+});

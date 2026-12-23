@@ -51,7 +51,8 @@ export function unquote(s) {
 export function stripTypingInstructions(s) {
   return s
     .replace(/,\s*then type the answer/gi, '')
-    .replace(/\s*\(?\b(?:Leave out|Type)\b(?:[^.]|\.(?![\s)]|$))*\.\)?/g, '')
+    // A bracket opened before the instruction ("(Area = length × width. Leave out ....)") keeps its closing half.
+    .replace(/\s*\(?\b(?:Leave out|Type)\b(?:[^.]|\.(?![\s)]|$))*\.\)?/g, (cut) => (cut.endsWith(')') && !cut.includes('(') ? ')' : ''))
     .trim();
 }
 
@@ -60,10 +61,33 @@ export function stripTypingInstructions(s) {
 function earlierPart(e) {
   const label = e.label ? e.label + ' ' : '';
   const text = stripTypingInstructions(e.label && e.prompt.startsWith(e.label) ? e.prompt.slice(e.label.length) : e.prompt);
-  return { prompt: onceLabelled(`${label}${text}`), answer: e.answer.display };
+  return { prompt: onceLabelled(`${label}${text}`), answer: shownAnswer(e.prompt, e.answer.display) };
 }
 // "(b) (b) ...": the part's own wording sometimes repeats its label.
 const onceLabelled = (s) => s.replace(/(\([a-h]\))(?: \1)+/g, '$1');
+
+// ---------- how a list answer is shown ----------
+// "5 and 6" reads wrongly where the question asks for commas or a ratio: show it the way it is asked.
+// Display only: every spelling accepted before is still accepted.
+const ASKS_COMMAS = /\bwith (?:a )?commas?(?: between)?\b/i;
+const ASKS_SHARES = /\bshare[ds]?\b|\bdivide\b|\bfor every \d|\bfor each crop\b/i;
+const ASKS_RATIO = /\bratios?\b|\S\s:\s\S|\d:\d|\bwrite the .+ to the .+/i;
+const LIST_BREAK = /\s+and\s+|,\s+/;
+export function shownAnswer(prompt, answer) {
+  const items = String(answer).split(LIST_BREAK);
+  if (items.length < 2) return answer;
+  if (ASKS_COMMAS.test(prompt)) return items.join(', ');
+  if (ASKS_SHARES.test(prompt) || !ASKS_RATIO.test(prompt) || ![2, 3, 4, 6].includes(items.length)) return answer;
+  if (!items.every((x) => /^\d[\d,]*(\.\d+)?$/.test(x))) return answer;
+  // Four or six numbers are two or three ratios of two.
+  const size = items.length > 3 ? 2 : items.length;
+  return Array.from({ length: items.length / size }, (_, i) => items.slice(i * size, (i + 1) * size).join(' : ')).join(', ');
+}
+// The shown answer first, then every form that was accepted before the change of display.
+function shownForms(prompt, answer, accepted) {
+  const shown = shownAnswer(prompt, answer);
+  return { answer: shown, accepted: shown === answer ? accepted : uniq([shown, ...accepted]) };
+}
 
 // ---------- accepted-form helpers ----------
 function cartesian(boxes, sep) {
@@ -197,7 +221,8 @@ function parseCheck(body, nodeId = '') {
   const text = unquote(strip(prompt[1]));
   const unit = unitAnswerOk(answer) ? unitFor(`${nodeId}/check`, 0, { prompt: text, nodeId }) : null;
   const asked = formsAsked(text, answer, accepted);
-  return { youDoCheck: { prompt: text, answer, accepted: asked.accepted, ...(asked.round ? { round: asked.round } : {}), form, ...(unit ? { unit } : {}) }, nudges };
+  const shown = shownForms(text, answer, asked.accepted);
+  return { youDoCheck: { prompt: text, answer: shown.answer, accepted: shown.accepted, ...(asked.round ? { round: asked.round } : {}), form, ...(unit ? { unit } : {}) }, nudges };
 }
 
 function parseWeDo(body, nodeId = '') {
@@ -221,7 +246,8 @@ function parseWeDo(body, nodeId = '') {
     const n = out.length + 1;
     const unit = answer && unitAnswerOk(answer) ? unitFor(`${nodeId}/we${n}`, 0, { prompt, nodeId }) : null;
     const asked = answer ? formsAsked(prompt, answer, accepted) : { accepted: [] };
-    out.push({ prompt, stepId: null, aimed: aimed ? aimed[1] : null, answer, accepted: asked.accepted, ...(asked.round ? { round: asked.round } : {}), ...(unit ? { unit } : {}) });
+    const shown = answer ? shownForms(prompt, answer, asked.accepted) : { answer, accepted: asked.accepted };
+    out.push({ prompt, stepId: null, aimed: aimed ? aimed[1] : null, answer: shown.answer, accepted: shown.accepted, ...(asked.round ? { round: asked.round } : {}), ...(unit ? { unit } : {}) });
   }
   return out;
 }
@@ -273,6 +299,7 @@ function flatten(q) {
     const accepted = withVariants(flattenAccepted(p.accepted));
     if (!accepted.includes(p.answer.display)) accepted.unshift(p.answer.display);
     const asked = formsAsked(p.prompt, p.answer.display, accepted, p.round);
+    const shown = shownForms(p.prompt, p.answer.display, asked.accepted);
     out.push({
       id: q.parts.length > 1 ? `${q.id}.${i + 1}` : q.id,
       prompt,
@@ -285,8 +312,8 @@ function flatten(q) {
       } : {}),
       dedupeKey: bits.join('\n'),
       context: q.context ?? null,
-      answer: p.answer.display,
-      accepted: asked.accepted,
+      answer: shown.answer,
+      accepted: shown.accepted,
       form: p.form ?? null,
       ...(p.unit ? { unit: p.unit } : {}),
       ...(asked.round ? { round: asked.round } : {}),
@@ -294,7 +321,7 @@ function flatten(q) {
       ...(p.why ? { whys: p.why } : {}),
       templateId: q.templateId ?? null,
       numbers: numbersOf(bits.join(' ')),
-      distractors: p.distractors.map((d) => ({ value: d.display, mistakeId: d.mistakeId, failingStep: d.failingStep, reveals: Array.isArray(d.reveals) ? [...d.reveals] : [] })),
+      distractors: p.distractors.map((d) => ({ value: shownAnswer(p.prompt, d.display), mistakeId: d.mistakeId, failingStep: d.failingStep, reveals: Array.isArray(d.reveals) ? [...d.reveals] : [] })),
     });
   });
   return out;
@@ -636,7 +663,8 @@ function buildNode(mod, node, byId, edges, warnings, nodes) {
   const steps = parseSteps(section(md, 'Step boxes') || '', mod.nodeId);
   const iDoParsed = parseIDo(section(md, 'I do') || '');
   const { youDoCheck, nudges } = parseCheck(section(md, 'You do (check)') || '', mod.nodeId);
-  youDoCheck.distractors = parseCheckDistractors(section(md, 'Mistake map'), mod, warnings);
+  youDoCheck.distractors = parseCheckDistractors(section(md, 'Mistake map'), mod, warnings)
+    .map((d) => ({ ...d, value: shownAnswer(youDoCheck.prompt, d.value) }));
   const weDo = parseWeDo(section(md, 'We do') || '', mod.nodeId);
   // gold lessons use the hand-set map; generated lessons mark each line "(aimed at sN)"
   const wsteps = WE_DO_STEPS[mod.nodeId] || (weDo.every((w) => w.aimed) ? weDo.map((w) => w.aimed) : null);

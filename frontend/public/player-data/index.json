@@ -357,7 +357,7 @@
     "nodeId": "RATIO-8.07",
     "title": "Percentage change (increase and decrease)",
     "prereqNodeId": "RATIO-R.01",
-    "prereqTitle": "basic percentages (e.g. 10% of 350, 25% as a fraction)"
+    "prereqTitle": "Basic percentages (e.g. 10% of 350, 25% as a fraction)"
   },
   {
     "nodeId": "RATIO-8.08",
@@ -391,7 +391,7 @@
   },
   {
     "nodeId": "RATIO-R.01",
-    "title": "basic percentages (e.g. 10% of 350, 25% as a fraction)",
+    "title": "Basic percentages (e.g. 10% of 350, 25% as a fraction)",
     "prereqNodeId": null,
     "prereqTitle": null
   },

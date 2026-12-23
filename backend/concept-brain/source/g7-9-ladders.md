@@ -103,7 +103,7 @@ KICD: 8: 1.5 · 9: 1.4
 
 | Level | Node | Must already (links) |
 |---|---|---|
-| R.1 | Refresher: basic percentages (e.g. 10% of 350, 25% as a fraction) (stand-in until Grade 4-6 content exists) | none |
+| R.1 | Refresher: Basic percentages (e.g. 10% of 350, 25% as a fraction) (stand-in until Grade 4-6 content exists) | none |
 | 8.1 | Express a ratio in simplest form | Whole numbers and factors: GCD by the factor method (H) |
 | 8.2 | Express a fraction as a ratio and a ratio as a fraction | 8.1 (H); Fractions: compare fractions (S) |
 | 8.3 | Compare ratios | 8.1 (H); Fractions: compare fractions (H) |

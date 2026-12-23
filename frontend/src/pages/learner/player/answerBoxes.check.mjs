@@ -66,13 +66,13 @@ for (const file of files) {
     }
 
     if (!boxes) {
-      if (node.startsWith('RATIO') && answer && /\d( and |, )\d/.test(answer)) unboxedRatio.add(where)
+      if (node.startsWith('RATIO') && answer && /\d( and |, | : )\d/.test(answer)) unboxedRatio.add(where)
       continue
     }
-    const numbers = answer.split(/\s+and\s+|,\s+/)
+    const numbers = answer.split(/\s+and\s+|,\s+|\s+:\s+/)
     assert.equal(boxes.count, numbers.length, where)
     assert.equal(boxes.labels.length, numbers.length, where)
-    assert.equal(boxes.joiner, answer.includes(' and ') ? ' and ' : ', ', where)
+    assert.equal(boxes.joiner, answer.includes(' and ') ? ' and ' : answer.includes(', ') ? ', ' : ' : ', where)
     // The boxes hand back a string marked the same as the stored answer.
     const value = joinValue(numbers, boxes)
     assert.deepEqual(splitValue(value, boxes), numbers, where)
@@ -126,7 +126,7 @@ for (const file of files.filter((f) => f.startsWith('breakdowns/'))) {
 }
 assert.equal(shownEarlier('4 and 1', { prompt: '(a) Which class has more boys for its girls?', answer: '4 and 1' }, "In Ruth's class the ratio of boys to girls is 10 : 7."), '4 : 1')
 assert.equal(shownEarlier('600 and 200', { prompt: '(a) Find each share.', answer: '600 and 200' }, 'Peter and Sarah share 800 kg of maize in the ratio 3 : 1.'), 'Peter 600, Sarah 200')
-assert.equal(shownEarlier('10 and 7 and 4 and 1', { prompt: 'Write 10 : 7 and 4 : 1 in order.', answer: '10 and 7 and 4 and 1' }), '10 : 7 and 4 : 1')
+assert.equal(shownEarlier('10 and 7 and 4 and 1', { prompt: 'Write 10 : 7 and 4 : 1 in order.', answer: '10 and 7 and 4 and 1' }), '10 : 7, 4 : 1')
 assert.equal(shownEarlier('79 and 83', { prompt: '(a) Write down all the prime numbers between 76 and 84.', answer: '79 and 83' }), '79 and 83')
 for (const [text, unit] of [['2 °C', '°C'], ['726 m²', 'm²'], ['KSh 800', '800'], ['400 g', 'g'], ['2 litres', 'litres']]) assert.ok(oneLine(`It is ${text} now.`).includes(`\u00a0${unit}`), text)
 // "You wrote" on a part (b) prompt still reads a boxed ratio with colons.
@@ -138,8 +138,11 @@ assert.equal(answerBoxes('Write the next two terms of 4, 11, 18, 25, ...', '32, 
 assert.equal(answerBoxes('Put these fractions in order, largest first: 7/9, 1/4, 2/3.', '7/9 and 2/3 and 1/4'), null)
 // Feedback reads a boxed ratio back with colons; shares stay as typed.
 assert.equal(shownWrote('9 and 9', 'Write 600 g : 2 kg as a ratio in simplest form.', '3 and 10'), '9 : 9')
-assert.equal(shownWrote('9 and 9 and 9 and 9', 'Write 3 : 4 and 5 : 6 in order, smallest first.', '3 and 4 and 5 and 6'), '9 : 9 and 9 : 9')
+assert.equal(shownWrote('9 and 9 and 9 and 9', 'Write 3 : 4 and 5 : 6 in order, smallest first.', '3 and 4 and 5 and 6'), '9 : 9, 9 : 9')
 assert.equal(shownWrote('9 and 9', 'Divide 84 in the ratio 3 : 4.', '36 and 48'), '9 and 9')
+assert.equal(shownWrote('50600000', 'Round the number to the nearest million.', '51000000'), '50,600,000')
+assert.equal(shownWrote('1234.56789', 'Round it.', '1234.6'), '1,234.56789')
+assert.equal(shownWrote('50,600,000', 'Round it.', '51000000'), '50,600,000')
 assert.ok(Object.keys(perNode).every((n) => n.startsWith('RATIO')), Object.keys(perNode).join())
 
 console.log('boxed per node:', perNode)

@@ -67,7 +67,9 @@ const val = (o) => rat(o.w * o.d + o.n, o.d);
 const asText = (o) => (o.n === 0 ? `${o.w}` : `(${o.w}+${o.n}/${o.d})`);
 const OPTXT = { '+': '+', '-': '-', '×': '*', '÷': '/' };
 const exprText = (terms, ops) => terms.map((t, i) => (i ? OPTXT[ops[i - 1]] : '') + asText(t)).join('');
-const exprShow = (terms, ops) => terms.map((t, i) => (i ? ` ${ops[i - 1]} ` : '') + show(t)).join('');
+// The learner reads a real minus sign; '-' stays the operator inside this file.
+const sign = (op) => (op === '-' ? '−' : op);
+const exprShow = (terms, ops) => terms.map((t, i) => (i ? ` ${sign(ops[i - 1])} ` : '') + show(t)).join('');
 function fracOp(rng, ds, w = 0, minTop = 1) {
   for (let i = 0; i < 300; i++) {
     const d = rng.pick(ds);
@@ -135,9 +137,9 @@ function exprWhy(terms, ops, ans) {
   if (terms.length === 4) { // a - b (x|/) c + d
     const P = apply(v[1], ops[1], v[2]);
     return {
-      [S(1)]: `You did the ${ops[1]} in the middle before the - and the +.`,
+      [S(1)]: `You did the ${ops[1]} in the middle before the − and the +.`,
       [S(2)]: `You worked ${show(terms[1])} ${ops[1]} ${show(terms[2])} = ${pair(P)}.`,
-      [S(3)]: `${show(terms[1])} ${ops[1]} ${show(terms[2])} = ${pair(P)}, then ${show(terms[0])} - ${pair(P)} + ${show(terms[3])} = ${pair(ans)}.`,
+      [S(3)]: `${show(terms[1])} ${ops[1]} ${show(terms[2])} = ${pair(P)}, then ${show(terms[0])} − ${pair(P)} + ${show(terms[3])} = ${pair(ans)}.`,
       [S(4)]: simplifyWhy(ans),
     };
   }
@@ -145,22 +147,22 @@ function exprWhy(terms, ops, ans) {
   if (o1 === '+' || o1 === '-') { // a (+|-) b (x|/) c
     const P = apply(v[1], o2, v[2]);
     return {
-      [S(1)]: `You did the ${o2} before the ${o1}: × and ÷ go before + and -.`,
+      [S(1)]: `You did the ${o2} before the ${sign(o1)}: × and ÷ go before + and −.`,
       [S(2)]: `You worked the ${o2} part first: ${show(terms[1])} ${o2} ${show(terms[2])} = ${pair(P)}.`,
       [S(3)]: o1 === '+'
         ? `${show(terms[1])} ${o2} ${show(terms[2])} = ${pair(P)}, then ${show(terms[0])} + ${pair(P)} = ${pair(ans)}.`
-        : `${show(terms[1])} ${o2} ${show(terms[2])} = ${pair(P)}, then ${show(terms[0])} - ${pair(P)} = ${pair(ans)}.`,
+        : `${show(terms[1])} ${o2} ${show(terms[2])} = ${pair(P)}, then ${show(terms[0])} − ${pair(P)} = ${pair(ans)}.`,
       [S(4)]: simplifyWhy(ans),
     };
   }
   // a (x|/) b (+|-) c
   const P = apply(v[0], o1, v[1]);
   return {
-    [S(1)]: `You did the ${o1} before the ${o2}: × and ÷ go before + and -.`,
+    [S(1)]: `You did the ${o1} before the ${sign(o2)}: × and ÷ go before + and −.`,
     [S(2)]: `You worked the ${o1} part first: ${show(terms[0])} ${o1} ${show(terms[1])} = ${pair(P)}.`,
     [S(3)]: o2 === '+'
       ? `${show(terms[0])} ${o1} ${show(terms[1])} = ${pair(P)}, then ${pair(P)} + ${show(terms[2])} = ${pair(ans)}.`
-      : `${show(terms[0])} ${o1} ${show(terms[1])} = ${pair(P)}, then ${pair(P)} - ${show(terms[2])} = ${pair(ans)}.`,
+      : `${show(terms[0])} ${o1} ${show(terms[1])} = ${pair(P)}, then ${pair(P)} − ${show(terms[2])} = ${pair(ans)}.`,
     [S(4)]: simplifyWhy(ans),
   };
 }
@@ -209,6 +211,8 @@ function good(spec, { maxAns = 8, maxDen = 60, minAns = 0, whole: needWhole = fa
   if (terms.some((t) => val(t).n / val(t).d > 12)) return false;
   const inter = terms.length === 3 && (ops[0] === '+' || ops[0] === '-') ? apply(val(terms[1]), ops[1], val(terms[2])) : null;
   if (inter && inter.d > maxDen) return false;
+  // a - b (x|/) c + d is read left to right: never below 0 on the way
+  if (terms.length === 4 && sub(val(terms[0]), apply(val(terms[1]), ops[1], val(terms[2]))).n < 0) return false;
   // a wrong-route candidate can divide by zero (e.g. B - C = 0): reject that spec
   try { return take(ans, wrongAnswers(terms, ops)).length >= 3; } catch { return false; }
 }
