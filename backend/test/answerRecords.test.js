@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { validateAnswer, validateAnswers } from '../learner/services/answerRecordLogic.js';
+import { saveAnswers } from '../learner/services/answerRecordService.js';
 import { createAnswerHandler } from '../learner/controllers/answerController.js';
 
 const goodItem = (overrides = {}) => ({
@@ -211,4 +212,27 @@ test('the handler passes the picked unit chip through to the writer', async () =
   assert.equal(statusCode, 200);
   assert.equal(saved.length, 1);
   assert.equal(saved[0].unit_pick, 'bags');
+});
+
+test('the newer slip names are accepted and kept', () => {
+  for (const slip of ['point', 'sum', 'order']) {
+    assert.equal(validateAnswer('u1', goodItem({ result: 'close', slip })).row.slip, slip);
+  }
+});
+
+test('before the slip migration, newer slips are saved as plain wrong and nothing is lost', async () => {
+  const rows = ['point', 'sign'].map((slip) => ({ client_answer_id: slip, result: 'close', slip }));
+  const writes = [];
+  await saveAnswers(rows, async (batch) => {
+    writes.push(batch);
+    return batch.some((r) => r.slip === 'point') ? { code: '23514' } : null;
+  });
+  assert.deepEqual(writes[1], [{ client_answer_id: 'point', result: 'wrong' }, rows[1]]);
+});
+
+test('other database errors are still raised, with no rewrite', async () => {
+  let writes = 0;
+  const upsert = async () => { writes += 1; return { code: '08006' }; };
+  await assert.rejects(saveAnswers([{ result: 'close', slip: 'sum' }], upsert));
+  assert.equal(writes, 1);
 });
