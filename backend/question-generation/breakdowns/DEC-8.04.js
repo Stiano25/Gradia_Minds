@@ -7,10 +7,8 @@ const pow = (p) => 10 ** p;
 const unitText = (k) => (k > 0 ? dec(1, k) : String(pow(-k)));
 // Lines that show how big one step is at that place.
 function unitLines(k) {
-  if (k === 0) return [];
-  const tens = Array(Math.abs(k)).fill('10').join(' × ');
-  if (k === -1) return ['1 = 10 × 0.1'];
-  return k > 0 ? [`1 = ${tens} × ${unitText(k)}`] : ['1 = 10 × 0.1', `${unitText(k)} = ${tens}`];
+  if (k === 1) return ['1 = 10 × 0.1'];
+  return [`1 = ${Array(k).fill('10').join(' × ')} × ${unitText(k)}`];
 }
 
 /**
@@ -51,7 +49,7 @@ export function roundScreens({ n, p }, k, served, { shown, notes = {}, drop = []
   ];
   if (up) {
     const bumped = k >= 0 ? dec(kept + 1, k) : String((kept + 1) * pow(-k));
-    if (k !== 0) s.push(work('One step at the last kept place.', { lines: unitLines(k) }, `That step is ${unitText(k)}.`, { step: on.up }));
+    if (k !== 0) s.push(work('One step at the last kept place.', { lines: k > 0 ? unitLines(k) : [`${cut} = ${kept} × ${unitText(k)}`] }, `That step is ${unitText(k)}.`, { step: on.up }));
     s.push(work('Add one to the last kept digit.', { lines: [`${cut} + ${unitText(k)} = ${bumped}`] },
       /9$/.test(String(kept)) ? 'A nine becomes ten, so carry one to the left.' : 'Only the last kept digit goes up.', { step: on.up, ...mineFor(served, notes.carry ?? {}) }));
   }

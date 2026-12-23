@@ -52,9 +52,10 @@ function make(id, p, part, index, text) {
   // What to tap: a sum is "part of the sum"; in a story it is money, a count, an amount or a time.
   const what = (t) => (/note$/.test(t) ? 'Tap the note paid with.' : /^KSh/.test(t) ? 'Tap a price.' : /(pencils|mangoes|oranges|tomatoes|onions)$/.test(t) ? 'Tap how many are bought.'
     : /kg$/.test(t) ? 'Tap how much rice.' : /litres$/.test(t) ? 'Tap the water in one minute.' : /^one /.test(t) ? 'Tap the time asked about.' : 'Tap the part of the sum.');
-  const n = (k, t, say, extra = {}) => mark(k, t, k === 'a' ? 'g' : 'y', what(t), say, extra);
+  const nth = { a: 'Tap the first part of the sum.', b: 'Tap the second part of the sum.' };
+  const n = (k, t, say, extra = {}) => mark(k, t, k === 'a' ? 'g' : 'y', what(t) === 'Tap the part of the sum.' ? nth[k] : what(t), say, extra);
   // The whole sum is in the question: tap it in two pieces.
-  const sum = (a, b, s, line, short) => out({ marks: [n('a', a, 'This part of the sum.'), n('b', b, 'And this part.', { after: a })], s, line, short: short ?? ['Work out ', key('a', a, 'g'), ' ', key('b', b, 'y'), '.'] });
+  const sum = (a, b, s, line, short) => out({ marks: [n('a', a, 'This is the first part.'), n('b', b, 'And this part.', { after: a })], s, line, short: short ?? ['Work out ', key('a', a, 'g'), ' ', key('b', b, 'y'), '.'] });
   const addProduct = (a, sign, b, c, extra = {}) => {
     const prod = (b * c) / 1000;
     const res = a + sign * prod;
@@ -146,7 +147,7 @@ function make(id, p, part, index, text) {
         join(prod, '−', p.c, 2, part, 'Now take away. Do not round yet.', 'Keep every digit until the end.'),
       ]);
       return out({
-        marks: [n('a', a, 'This part of the sum.'), n('b', show(p.c), 'This is taken away.', { after: a }), mark('how', '3 significant figures', 'u', 'Tap how to write the answer.', 'Round at the very end.')],
+        marks: [n('a', a, 'This is the first part.'), n('b', show(p.c), 'This is taken away.', { after: a }), mark('how', '3 significant figures', 'u', 'Tap how to write the answer.', 'Round at the very end.')],
         s: body.s, line: body.line, short: ['Work out ', key('a', a, 'g'), ' − ', key('b', show(p.c), 'y'), ' to ', key('how', '3 significant figures', 'u'), '.'],
       });
     }

@@ -34,7 +34,7 @@ function toForm(N, served) {
     work('Big or small gives the sign.', { lines: ['ten or more: positive power', 'below one: negative power'] }, 'A minus power makes a number small.', { step: 2 }),
     check('Is this power positive or negative?', ['Positive', 'Negative'], big ? 'Positive' : 'Negative', `${big ? 'Positive' : 'Negative'}. ${N} is ${big ? 'ten or more' : 'below one'}.`,
       `Is ${N} a big number or a small one?`, { step: 2, ...mineFor(served, NOTES.sign) }),
-    work('Put the two parts together.', { lines: [`${N} = ${mant} × ${pow(e)}`] }, 'First number, then ten to the power.', { step: 3, ans: answer }),
+    work('Put the two parts together.', { lines: [N] }, 'First number, then ten to the power.', { step: 3, ans: answer }),
   ];
   return { s, line: `${N} = ${mant} × ${pow(e)}`, mant, e };
 }
@@ -101,7 +101,7 @@ function make(id, p, part, index, text) {
           check('Which can be the first number?', [mant, wide], mant, `${mant}. It is from one up to ten.`, 'It has one digit before the point.', { step: 0, is: `${wide} ÷ 10`, ...mineFor(part, NOTES.first) }),
           work('See what was taken out.', { lines: [`${wide} = ${mant} × 10`] }, 'One ten must move into the power.', { step: 1 }),
           check('What happens to the power?', ['Goes up by one', 'Goes down by one'], 'Goes up by one', 'Up. The extra ten joins the power.', 'The extra ten has to be kept somewhere.', { step: 2, ...mineFor(part, NOTES.sign) }),
-          work('Write it correctly.', { lines: [`${from} = ${to}`] }, 'Same value, now in standard form.', { step: 3, ans: part.answer }),
+          work('Write it correctly.', { lines: [from] }, 'Same value, now in standard form.', { step: 3, ans: part.answer }),
         ],
         line: `${from} = ${to}`,
       };
@@ -127,7 +127,7 @@ function make(id, p, part, index, text) {
           ...(last.e ? [
             work('The first number must be under ten.', { lines: [`${prod} = ${last.mant} × ${pow(last.e)}`] }, 'Take one ten out and give it to the power.', { step: 0 }),
           ] : []),
-          work('Write the height.', { lines: [`${prod} × ${pow(sum)} = ${last.mant} × ${pow(E)}`] }, 'That is the height in metres.', { step: 3, ans: part.answer }),
+          work('Write the height.', { lines: [`${prod} × ${pow(sum)}`] }, 'That is the height in metres.', { step: 3, ans: part.answer }),
         ],
         line: `${thick} × ${count} = ${last.mant} × ${pow(E)}`,
       };
@@ -143,7 +143,7 @@ function make(id, p, part, index, text) {
         s: [
           work('Write one thousand as a power.', { lines: ['1000 = 10^3'] }, 'Three tens multiplied together.', { step: 1 }),
           check('What happens to the power?', ['It goes up', 'It goes down'], 'It goes up', 'Up. Times 1000 adds three tens.', 'Times 1000 makes the number bigger.', { step: 2 }),
-          work('Add the powers.', { lines: [`${mant} × ${pow(e)} × 1000 = ${mant} × ${pow(E)}`] }, 'The first number stays the same.', { step: 3, ans: part.answer }),
+          work('Add the powers.', { lines: [`${mant} × ${pow(e)} × 1000`] }, 'The first number stays the same.', { step: 3, ans: part.answer }),
         ],
         line: `${mant} × ${pow(e)} × 1000 = ${mant} × ${pow(E)}`,
       };
