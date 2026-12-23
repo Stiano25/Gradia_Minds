@@ -472,10 +472,13 @@ function roundingError(lhs, c) {
 
 // ---------- a later part: the story, the earlier parts with their answers, then the question ----------
 /** What stands between the story and the question, when it is exactly the stored earlier parts. Else null. */
-function earlierBlock(text, joined, earlier) {
+function earlierBlock(text, joined, earlier, stem) {
   if (!earlier?.length || earlier.some((e) => !e.prompt)) return null;
   const label = text.lastIndexOf(`(${LETTERS[earlier.length]}) `);
-  const [story, rest] = [text.slice(0, Math.max(label, 0)), text.slice(Math.max(label, 0))];
+  // With no (b) label, the story is the stored stem, and it still comes first.
+  const told = stem ? shownText(stem) : '';
+  const cut = label >= 0 ? label : told && text.startsWith(`${told} `) ? told.length + 1 : 0;
+  const [story, rest] = [text.slice(0, cut), text.slice(cut)];
   if (!joined.startsWith(story) || !joined.endsWith(rest)) return null;
   const middle = joined.slice(story.length, joined.length - rest.length);
   // The same numbers in the same order (a unit may follow them); an answer with no number, word for word.
@@ -528,7 +531,7 @@ function noteErrors(bd) {
 }
 
 // ---------- the checks ----------
-export function checkBreakdown(bd, { text, answer, earlier, distractors, steps } = {}) {
+export function checkBreakdown(bd, { text, answer, earlier, stem, distractors, steps } = {}) {
   const errors = [];
   const bad = (m) => errors.push(m);
   const segs = bd.text.filter((x) => typeof x !== 'string');
@@ -538,7 +541,7 @@ export function checkBreakdown(bd, { text, answer, earlier, distractors, steps }
   // The stored earlier parts, when they are shown: after the story and before the question.
   let lead = '';
   if (text !== undefined && joined !== text) {
-    lead = earlierBlock(text, joined, earlier) ?? '';
+    lead = earlierBlock(text, joined, earlier, stem) ?? '';
     if (!lead) bad('text is not the question shown');
   }
   if (new Set(segs.map((x) => x.k)).size !== segs.length) bad('a tap key is used twice');
@@ -822,7 +825,7 @@ export function breakdownText(prompt) {
 }
 
 // What a served question says a breakdown must agree with.
-export const factsFor = (q, steps) => ({ text: breakdownText(q.prompt), answer: q.answer, earlier: q.earlier, distractors: q.distractors, steps });
+export const factsFor = (q, steps) => ({ text: breakdownText(q.prompt), answer: q.answer, earlier: q.earlier, stem: q.stem, distractors: q.distractors, steps });
 
 // ---------- re-check the written files ----------
 export function checkFile(file, dir = OUT) {

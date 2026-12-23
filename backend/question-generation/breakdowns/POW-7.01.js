@@ -28,10 +28,15 @@ function plain(n, part, text, id) {
     marks.push(given('n', sq(n), 'Tap the number with a small 2.', `This is ${n} squared.`));
     if (id === 'std-power-form' || id === 'power-form') marks.push(asks('repeated multiplication', `That means ${n} written out with × signs.`));
   }
+  const word = id === 'square-of';
   return build({
     part, shown: text, marks,
-    s: [SMALL(), which(`Which sum means ${sq(n)}?`, n, `Yes. Two copies of ${n}, multiplied.`), multiply(n, part, notesFor(n))],
-    lines: [`${two(n)} = [${num(n * n)}]`], sub: `${sq(n)} is ${num(n * n)}.`,
+    s: word
+      ? [meaning(['To square a number, write two copies', 'Then multiply the two copies'], `${n} squared is written ${sq(n)}.`),
+        which(`Which sum squares ${n}?`, n, `Yes. Two copies of ${n}, multiplied.`),
+        multiply(n, part, { ...notesFor(n), 2: `Squaring is ${two(n)}, not ${n} + 2.`, 3: `Work out ${two(n)}.` })]
+      : [SMALL(), which(`Which sum means ${sq(n)}?`, n, `Yes. Two copies of ${n}, multiplied.`), multiply(n, part, notesFor(n))],
+    lines: [`${two(n)} = [${num(n * n)}]`], sub: word ? `The square of ${n} is ${num(n * n)}.` : `${sq(n)} is ${num(n * n)}.`,
   });
 }
 
@@ -185,8 +190,8 @@ function difference(n, r, part, text) {
     ],
     short: ['Find the ', key('asked', 'difference', 'u'), ': exact area (side ', key('n', `${n} m`, 'g'), ') and ', key('r', two(r), 'y'), '.'],
     s: [
-      work('(b) asked for the exact area.', { lines: [`${two(n)} = ${x}`] }, 'That is the true area.', { step: 1 }),
       work('(a) asked for the estimate.', { lines: [`${two(r)} = ${y}`] }, 'That is the near area.', { step: 1 }),
+      work('(b) asked for the exact area.', { lines: [`${two(n)} = ${x}`] }, 'That is the true area.', { step: 1 }),
       check('How do you find the difference?', ['Take the smaller from the bigger', 'Add the two areas'], 'Take the smaller from the bigger',
         'Yes. A difference is a gap.', 'A difference says how far apart two numbers are.', { step: 2 }),
       work('Take the smaller area from the bigger.', { lines: [`${num(big)} − ${num(small)} = [${num(big - small)}]`] }, 'This is how far off the estimate was.', { step: 2, ans: String(big - small), ...mineFor(part, {

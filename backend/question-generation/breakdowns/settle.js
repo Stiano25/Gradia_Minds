@@ -257,7 +257,8 @@ function showParts(bd, served, steps) {
   if (!lead && !tail && !checkBreakdown(bd, factsFor(served, steps)).some((e) => e.endsWith('which is not shown'))) return;
   const end = tail ? tail.index : joined.length;
   const label = joined.slice(0, end).lastIndexOf(`(${'abcde'[prompts.length]}) `);
-  const cut = Math.max(label, lead);
+  const story = served.stem ? shownText(served.stem) : '';
+  const cut = Math.max(label, lead, story && joined.startsWith(`${story} `) ? story.length + 1 : 0);
   // The working screens keep to the part being asked.
   const whole = between(bd.text, lead, joined.length);
   bd.short ??= spare ?? (flatText(whole).length > 90 ? between(bd.text, lead, end) : whole);

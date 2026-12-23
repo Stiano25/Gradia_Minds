@@ -160,7 +160,7 @@ function recipe({ template, params, part, index, text }) {
   if (id === 'std-prime-form' || id === 'std-prime-power') {
     const gs = k ? [[p, k]] : [[p, i], [q, j]];
     const written = find(text, /∛\([^)]*\)/);
-    return handed(null, gs, part, text, { marks: [given('n', written, 'Tap the root you must work out.', 'The ∛ sign covers the whole bracket.')], start: MEANING(written.slice(2, -1)), under: written.slice(2, -1) });
+    return handed(null, gs, part, text, { marks: [given('n', written, 'Tap the root you must work out.', 'The ∛ sign covers the whole bracket.')], start: MEANING(written.slice(1)), under: written.slice(2, -1) });
   }
   if (id === 'exam-times-1000') {
     if (!index) return root(a ** 3, part, text, { phrase: `cube root of ${a ** 3}`, say: `A number cubed makes ${a ** 3}.` });

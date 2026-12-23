@@ -7,7 +7,7 @@ const places = (k) => `${WORDS[k]} decimal ${k === 1 ? 'place' : 'places'}`;
 const br = (x) => `(${x})^2`;
 
 const slips = (x, n, p) => ({
-  1: `Multiply ${x} by itself. Do not double it.`,
+  1: `Square the digits: ${n} × ${n}. Do not double.`,
   2: `${x} × ${x} needs ${places(2 * p)}, not ${WORDS[p]}.`,
   3: `${n * n} has no point yet. Put it back.`,
   4: `That is one place too far. You need ${places(2 * p)}.`,
@@ -15,7 +15,7 @@ const slips = (x, n, p) => ({
   6: `Square all the digits together: ${n} × ${n}.`,
 });
 
-const MEANING = () => work('What squaring a decimal means.', { lines: ['Write the number twice, with × between', 'Multiply the digits, then place the point'] }, 'The small 2 asks for two copies.', { step: 0 });
+const MEANING = (after = 'The small 2 asks for two copies.') => work('What squaring a decimal means.', { lines: ['Write the number twice, with × between', 'Multiply the digits, then place the point'] }, after, { step: 0 });
 const which = (ins, x, ok) => check(ins, [`${x} × ${x}`, `${x} × 2`, `${x} + ${x}`], `${x} × ${x}`, ok, `Two copies of ${x}, with × between.`, { step: 0 });
 
 // The three steps for x^2, x = n / 10^p. `end` puts the answer in green.
@@ -42,12 +42,13 @@ function plain(n, p, part, text, id) {
   if (id === 'find-square') marks.push(mark('h', 'square', 'u', 'Tap the word that says what to do.', `To square is to multiply ${x} by itself.`), given('n', x, 'Tap the decimal to square.', `${x} is the number we use.`));
   else if (id === 'repeat') marks.push(given('n', `${x} × ${x}`, 'Tap the two copies.', `${x} is written twice.`), asks('as a square', 'Use a small 2 for the two copies.'));
   else marks.push(given('n', br(x), 'Tap the number with a small 2.', `This is ${x} squared.`));
+  const word = id === 'find-square';
   return build({
     part, shown: text, marks,
-    s: [MEANING(), id === 'repeat'
+    s: [word ? MEANING('Squaring asks for two copies.') : MEANING(), id === 'repeat'
       ? check('How is this written as a square?', [br(x), `${x} × 2`, `${x} + 2`], br(x), 'Yes. The small 2 counts the copies.', 'A square is two copies multiplied.', { step: 0 })
-      : which(`Which sum means ${br(x)}?`, x, 'Yes. Two copies, multiplied together.'), ...square(n, p, part, slips(x, n, p))],
-    ...done(x, dec(n * n, 2 * p)), sub: `${br(x)} is ${part.answer}.`,
+      : which(word ? `Which sum squares ${x}?` : `Which sum means ${br(x)}?`, x, 'Yes. Two copies, multiplied together.'), ...square(n, p, part, slips(x, n, p))],
+    ...done(x, dec(n * n, 2 * p)), sub: word ? `The square of ${x} is ${part.answer}.` : `${br(x)} is ${part.answer}.`,
   });
 }
 

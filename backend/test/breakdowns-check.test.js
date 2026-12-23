@@ -392,3 +392,26 @@ test('a chart that has already shown the place asked for, or a group named over 
   delete named.s.find(which).draw.chart.hide;
   assert.ok(checkBreakdown(named, facts).some((e) => e.includes('names the places')));
 });
+
+test('an unlabelled later part also reads story first', () => {
+  const { bd, facts } = sample('POW-8.02', (x, q) => q.templateId.endsWith('exam-plot-fence') && q.earlier?.length === 1);
+  const [a] = facts.earlier;
+  const join = (segs) => segs.map((x) => x.t ?? x).join('');
+  const joined = join(bd.text);
+  assert.ok(joined.startsWith('A square plot'), 'the story comes first');
+  assert.deepStrictEqual(checkBreakdown(bd, facts), []);
+  // The old order: the earlier part in front of the story.
+  const block = `${a.prompt} The answer to (a) is ${a.answer}. `;
+  assert.ok(joined.includes(block));
+  const at = joined.indexOf(block);
+  let seen = 0;
+  const cut = bd.text.map((x) => {
+    const t = x.t ?? x;
+    const from = seen;
+    seen += t.length;
+    if (typeof x !== 'string') return x;
+    const [lo, hi] = [Math.max(at - from, 0), Math.min(at + block.length - from, t.length)];
+    return lo < hi ? t.slice(0, lo) + t.slice(hi) : t;
+  });
+  assert.match(checkBreakdown({ ...bd, text: [block, ...cut] }, facts).join('; '), /text is not the question shown/);
+});

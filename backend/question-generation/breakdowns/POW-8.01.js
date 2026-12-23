@@ -24,7 +24,7 @@ const ten = (t) => (t === 1 ? '10' : `10^${t < 0 ? '−' : ''}${Math.abs(t)}`);
 const lookUp = (a, step, part, notes) => {
   const r = read(a);
   return [
-    work('Split the table number to find it.', { lines: [`${r.A} = ${r.row} + ${r.col}`] }, 'First two digits: the row. Third: the column.', { step }),
+    work('Split the table number to find it.', { lines: [r.col === '0' ? `${r.A} ends in 0` : `${r.A} = ${r.row} + ${r.col}`] }, 'First two digits: the row. Third: the column.', { step }),
     check('Where do you read in the table?', [`Row ${r.row}, column ${r.col}`, r.swapped, r.next].filter((x, i, all) => all.indexOf(x) === i), `Row ${r.row}, column ${r.col}`,
       'Yes. Go along the row to that column.', 'Keep the digits in order: row first, then column.', { step, ...mineFor(part, notes) }),
   ];

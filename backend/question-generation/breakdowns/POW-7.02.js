@@ -11,7 +11,7 @@ const SLIPS = {
 };
 
 // The four steps for (o)^2, ending on the stored answer.
-function square(o, part, final) {
+function square(o, part, final, asPower = true) {
   const t = over(o);
   const s = [];
   if (o.w) {
@@ -26,7 +26,7 @@ function square(o, part, final) {
   }
   s.push(
     work('Now square the top.', { lines: [`${t} × ${t} = ${t * t}`] }, `The top of the answer is ${t * t}.`, { step: 1, ...mineFor(part, SLIPS.top(o)) }),
-    work('Square the bottom too.', { lines: [`${o.d} × ${o.d} = ${o.d * o.d}`, `${br(o)} = ${t * t}/${o.d * o.d}`] }, `The bottom of the answer is ${o.d * o.d}.`, { step: 2, ...mineFor(part, SLIPS.top(o)) }),
+    work('Square the bottom too.', { lines: [`${o.d} × ${o.d} = ${o.d * o.d}`, `${asPower ? br(o) : `${mix(o)} × ${mix(o)}`} = ${t * t}/${o.d * o.d}`] }, `The bottom of the answer is ${o.d * o.d}.`, { step: 2, ...mineFor(part, SLIPS.top(o)) }),
   );
   const raw = { n: t * t, d: o.d * o.d };
   const end = tidy(raw, final, 3);
@@ -35,7 +35,7 @@ function square(o, part, final) {
   return s;
 }
 
-const MEANING = () => work('What squaring a fraction means.', { lines: ['Write the fraction twice, with × between', 'Then top × top and bottom × bottom'] }, 'The small 2 asks for two copies.', { step: 0 });
+const MEANING = (after = 'The small 2 asks for two copies.') => work('What squaring a fraction means.', { lines: ['Write the fraction twice, with × between', 'Then top × top and bottom × bottom'] }, after, { step: 0 });
 const which = (o) => check(`Which sum means ${br(o)}?`, [`${mix(o)} × ${mix(o)}`, `${mix(o)} × 2`, `${mix(o)} + ${mix(o)}`], `${mix(o)} × ${mix(o)}`,
   'Yes. Two copies, multiplied together.', 'Two copies of it, with × between them.', { step: 0 });
 
@@ -52,12 +52,16 @@ function plain(o, part, text, id) {
   }
   const open = id === 'repeat'
     ? [MEANING(), check('How is this written as a square?', [br(o), `${mix(o)} × 2`, `${mix(o)} + 2`], br(o), 'Yes. The small 2 counts the copies.', 'A square is two copies multiplied.', { step: 0 })]
-    : [MEANING(), which(o)];
+    : id === 'find-square'
+      ? [MEANING('Squaring asks for two copies.'), check(`Which sum squares ${mix(o)}?`, [`${mix(o)} × ${mix(o)}`, `${mix(o)} × 2`, `${mix(o)} + ${mix(o)}`], `${mix(o)} × ${mix(o)}`, 'Yes. Two copies, multiplied together.', 'Two copies of it, with × between them.', { step: 0 })]
+      : [MEANING(), which(o)];
+  const word = id === 'find-square';
   return build({
     part, shown: text, marks,
     short: [key('n', id === 'repeat' ? `${mix(o)} × ${mix(o)}` : br(o), 'g'), id === 'repeat' ? ' as a square: what is it?' : ': work it out.'].filter(Boolean),
-    s: [...open, ...square(o, part, part.answer)],
-    lines: end(o, part.answer).lines, sub: `${br(o)} is ${part.answer}.`,
+    s: [...open, ...square(o, part, part.answer, !word)],
+    lines: word ? [`${mix(o)} × ${mix(o)} = [${part.answer}]`] : end(o, part.answer).lines,
+    sub: word ? `The square of ${mix(o)} is ${part.answer}.` : `${br(o)} is ${part.answer}.`,
   });
 }
 
@@ -74,7 +78,7 @@ function area(o, part, text, thing, side = `${mix(o)} m`, asked = null) {
     s: [
       work('Area of a square: side × side.', { lines: ['All four sides are the same length'] }, 'So the side is used twice.', { step: 0 }),
       check('Which sum gives the area?', [`${mix(o)} × ${mix(o)}`, `${mix(o)} × 4`, `${mix(o)} + ${mix(o)}`], `${mix(o)} × ${mix(o)}`, 'Yes. Side × side.', 'Area uses two sides, with × between.', { step: 0 }),
-      ...square(o, part, part.answer),
+      ...square(o, part, part.answer, false),
     ],
     lines: [`${mix(o)} × ${mix(o)} = [${part.answer}]`], sub: `The area is ${part.answer} square metres.`,
   });
@@ -186,7 +190,7 @@ function doubled(o, part, text) {
     short: ['Side ', key('n', `${mix(o)} m`, 'y'), ' made ', key('t', 'twice as long', 'y'), '. Find ', key('asked', 'its area', 'u'), '.'],
     s: [
       work('Twice as long means times 2.', { lines: [`${mix(o)} × 2 = ${mix(big)}`] }, `Each new side is ${mix(big)} metres.`),
-      ...square(big, part, part.answer).map((sc) => (sc.t === 'work' && sc.step === 2 ? { ...sc, ...mineFor(part, {
+      ...square(big, part, part.answer, false).map((sc) => (sc.t === 'work' && sc.step === 2 ? { ...sc, ...mineFor(part, {
         13: 'Both sides double, so square the new side.', 12: 'That is the first rug. The new sides are longer.',
       }) } : sc)),
     ],

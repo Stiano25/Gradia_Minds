@@ -27,7 +27,7 @@ const chunks = (lines) => {
 export function findRoot(n, r, part, { final = true, notes = rootSlips(n, r), answer = String(r) } = {}) {
   const ps = factors(r);
   const ans = final ? { ans: answer } : {};
-  const checkBack = (extra = {}) => work('Check: square your answer.', { lines: times(r, r, true) }, `It gives ${num(n)} back, so √${num(n)} = ${r}.`, { step: 3, ...ans, ...mineFor(part, notes), ...extra });
+  const checkBack = (extra = {}) => work('Check: square your answer.', { lines: final ? [...times(r, r), `√${num(n)} = [${r}]`] : times(r, r, true) }, final ? `It gives ${num(n)} back, so ${r} is right.` : `It gives ${num(n)} back, so √${num(n)} = ${r}.`, { step: 3, ...ans, ...mineFor(part, notes), ...extra });
   if (r <= 12) {
     const near = [r - 1, r, r + 1];
     return [

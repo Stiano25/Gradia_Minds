@@ -29,7 +29,7 @@ export function times(a, b, end = false) {
   const tens = small - ones;
   if (!tens) {
     const o = big % 10;
-    return o ? [`${num(big - o)} × ${small} = ${num((big - o) * small)}`, `${o} × ${small} = ${o * small}`, `${num((big - o) * small)} + ${o * small} = ${g(p)}`] : [`${num(big)} × ${small} = ${g(p)}`];
+    return o ? [`${num(big)} = ${num(big - o)} + ${o}`, `${num(big - o)} × ${small} = ${num((big - o) * small)}`, `${o} × ${small} = ${o * small}`, `${num((big - o) * small)} + ${o * small} = ${g(p)}`] : [`${num(big)} × ${small} = ${g(p)}`];
   }
   if (!ones) return [`${num(big)} × ${small / 10} = ${num(big * small / 10)}`, `${num(big * small / 10)} × 10 = ${g(p)}`];
   return [`${small} = ${tens} + ${ones}`, `${num(big)} × ${tens} = ${num(big * tens)}`, `${num(big)} × ${ones} = ${num(big * ones)}`, `${num(big * tens)} + ${num(big * ones)} = ${g(p)}`];
