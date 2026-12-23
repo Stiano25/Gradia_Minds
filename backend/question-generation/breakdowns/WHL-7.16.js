@@ -1,7 +1,7 @@
 // "Show me" for WHL-7.16: stories. Decide between the highest common factor and the lowest common multiple, then use primes.
 import { num, mark, asks, key, check, work, notes, build, long, groupsOf, powers, solve } from './whl-lib.js';
 
-const NOTES = { 1: 'Equal cutting and meeting again need different tools.', 2: 'Do not just multiply the two numbers.', 3: 'Keep every prime you need, with its copies.', 4: 'Check what the last line asks for.', 5: 'Adding the numbers does not answer this.' };
+const NOTES = { 1: 'Equal cutting and meeting again need different tools.', 2: 'Do not just multiply the two numbers.', 3: 'Keep every prime you need, with its copies.', 4: 'Check what the story asks for.', 5: 'Adding the numbers does not answer this.' };
 const TOOL = { hcf: 'Highest common factor', lcm: 'Lowest common multiple' };
 const WHY = { hcf: ['Cutting into equal parts needs', 'the highest common factor'], lcm: ['Meeting together again needs', 'the lowest common multiple'] };
 
@@ -17,20 +17,24 @@ const tool = (kind, xs, served, ask, last = true) => {
   return { s: [...choose(kind, served, ask), ...s], value };
 };
 
-const between = (xs, text) => new RegExp(`${num(xs[0])}[^.?]*?${num(xs[1])}`).exec(text)[0];
-function frame(part, shown, nums, phrase, say, s, line, sub, extra = [], brief) {
+// Both numbers with what they count: "96 bananas and 120 oranges", not "96 bananas and 120".
+const THINGS = 'oranges|bananas|girls|boys|blue beads|red beads|seconds|minutes|metres|m\\b';
+const between = (xs, text) => new RegExp(`${num(xs[0])}[^.?]*?${num(xs[1])}(?: (?:${THINGS}))?`).exec(text)[0];
+function frame(part, shown, nums, phrase, say, s, line, sub, extra = [], brief, xs) {
   return build({
     part, shown,
     marks: [mark('n', nums, 'g', 'Tap the numbers.', 'These are the numbers to use.', { last: !shown.includes('(') }), asks(phrase, say), ...extra],
-    short: brief ?? [key('asked', phrase, 'u'), ': ', key('n', nums, 'g'), ...extra.flatMap((m) => [', ', key(m.k, m.t, 'g')]), '.'],
+    // Two long gaps do not fit the short line: then the two numbers alone.
+    short: brief ?? (phrase.length + nums.length > 86 ? [key('asked', phrase, 'u'), `? Gaps: ${xs[0]} and ${xs[1]} minutes.`]
+      : [key('asked', phrase, 'u'), ': ', key('n', nums, 'g'), ...extra.flatMap((m) => [', ', key(m.k, m.t, 'g')]), '.']),
     s, lines: [line], sub,
   });
 }
 
 // The story is answered by the highest common factor or lowest common multiple itself.
-function direct(kind, xs, part, shown, phrase, sub, ask = false) {
+function direct(kind, xs, part, shown, phrase, sub, ask = false, say = 'This is what the story wants.') {
   const { s, value } = tool(kind, xs, part, ask);
-  return frame(part, shown, between(xs, shown), phrase, 'This is what the story wants.', s, `[${num(value)}]`, sub(num(value)));
+  return frame(part, shown, between(xs, shown), phrase, say, s, `[${num(value)}]`, sub(num(value)), [], undefined, xs);
 }
 // One more sum turns the common factor or multiple into the answer.
 function then(kind, xs, part, shown, phrase, step, sub, ask = true) {
@@ -38,7 +42,7 @@ function then(kind, xs, part, shown, phrase, step, sub, ask = true) {
   const { extra, line, out } = step(value);
   const nums = between(xs, shown);
   const brief = nums.length > 40 ? [key('asked', phrase, 'u'), `? Laps: ${xs[0]} s and ${xs[1]} s.`] : undefined;
-  return frame(part, shown, nums, phrase, 'The last line of the story.', [...s, ...extra], line, sub(out), [], brief);
+  return frame(part, shown, nums, phrase, 'This is what the story asks for.', [...s, ...extra], line, sub(out), [], brief, xs);
 }
 const bananas = (xs, part, shown) => then('hcf', xs, part, shown, 'How many bananas are in each pack', (g) => {
   const q = xs[0] / g;
@@ -119,7 +123,8 @@ function recipe({ template, params, part, index: i, text }) {
     if (i === 2) return direct('hcf', xs, part, text, 'greatest number of packs', (v) => `${name} can make ${v} packs.`, true);
     return bananas(xs, part, text);
   }
-  if (id === 'exam-both') return direct(i ? 'lcm' : 'hcf', xs, part, text, i ? 'LCM' : 'GCD', (v) => `The ${i ? 'LCM' : 'GCD'} is ${v}.`);
+  if (id === 'exam-both') return direct(i ? 'lcm' : 'hcf', xs, part, text, i ? 'LCM' : 'GCD', (v) => `The ${TOOL[i ? 'lcm' : 'hcf'].toLowerCase()} is ${v}.`, false,
+    i ? 'LCM means lowest common multiple.' : 'GCD means highest common factor.');
   if (id === 'exam-wire') return i ? pieces(xs, name, part, text) : direct('hcf', xs, part, text, 'What is the length of each piece', (v) => `Each piece is ${v} m long.`);
   if (id === 'exam-matatus') return i ? trips(xs, part, text) : direct('lcm', xs, part, text, 'After how many minutes do they next leave together', (v) => `They leave together after ${v} minutes.`);
   return null;

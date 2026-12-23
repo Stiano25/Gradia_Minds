@@ -30,8 +30,8 @@ function indexed({ p, q, x, y }, part, shown) {
   const answer = powers(top);
   const s = [
     work('What the lowest common multiple means.', { lines: ['The smallest number that they all go into'] }, 'Here the primes are already written.', { step: 0, ...notes(part, NOTES) }),
-    check('Which primes do you take?', ['Every prime in either number', 'Only one of the primes'], 'Every prime in either number', 'Yes. Each number must fit inside it.', 'Both numbers must go into the answer.', { step: 1, ...notes(part, NOTES) }),
-    check('Which power of each prime do you keep?', ['The higher power', 'The lower power', 'Both powers added'], 'The higher power', 'Yes. It holds both numbers.', 'The answer must hold each number.', { step: 2, ...notes(part, NOTES) }),
+    check('Which primes do you take?', ['Every prime in either number', 'Only one of the primes'], 'Every prime in either number', 'Yes. Each number must fit inside it.', 'Both numbers must go into the answer.', { step: 1, draw: { lines: [side(x), side(y)] }, ...notes(part, NOTES) }),
+    check('Which power of each prime do you keep?', ['The higher power', 'The lower power', 'Both powers added'], 'The higher power', 'Yes. It holds both numbers.', 'The answer must hold each number.', { step: 2, draw: { lines: [side(x), side(y)] }, ...notes(part, NOTES) }),
     work('Compare the powers, prime by prime.', { lines: [p, q].map((v) => `${p === v ? 'First prime' : 'Second prime'} ${v}: ${pw(v, x[v])} or ${pw(v, y[v])}`) }, 'Look at the raised numbers.', { step: 2, ...notes(part, NOTES) }),
     work('Join the higher powers.', { lines: [`[${answer}]`] }, 'Leave it in index form.', { step: 3, ans: answer, ...notes(part, NOTES) }),
   ];
@@ -59,7 +59,7 @@ function hence({ a, b, k }, part, shown) {
   const s = [
     work('Compare with the numbers in (a).', { lines: [`${x} × ${k} = ${x * k}`, `${y} × ${k} = ${y * k}`] }, 'Both numbers grew the same way.', { step: 0, ...notes(part, NOTES) }),
     ...walk.slice(1),
-    check('Both numbers grew alike. What about the answer?', ['It grows the same way', 'It stays the same'], 'It grows the same way', 'Yes. Scale the answer too.', 'Bigger numbers need a bigger multiple.', { step: 3, ...notes(part, NOTES) }),
+    check('Both numbers grew alike. What about the answer?', ['It grows the same way', 'It stays the same'], 'It grows the same way', 'Yes. Scale the answer too.', 'Bigger numbers need a bigger multiple.', { step: 3, draw: { lines: [`${x} × ${k} = ${x * k}`, `${y} × ${k} = ${y * k}`] }, ...notes(part, NOTES) }),
     work('Scale the answer from (a).', { lines: [`${first} × ${k} = [${num(value)}]`] }, 'That is what hence means here.', { step: 3, ans: String(value), ...notes(part, NOTES) }),
   ];
   const nums = `${x * k} and ${y * k}`;

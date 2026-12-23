@@ -1,5 +1,5 @@
 // "Show me" for WHL-7.14: highest common factor. Break into primes, keep the shared ones, lowest count.
-import { num, mark, asks, key, check, work, notes, list, yn, build } from './whl-lib.js';
+import { num, mark, asks, key, check, work, notes, list, yn, build, primeRows } from './whl-lib.js';
 
 const NOTES = { 1: 'For the highest common factor, take the fewer copies.', 2: 'Do not multiply the numbers themselves.', 3: 'Use the fewer copies of each shared prime.', 4: 'Look for every prime that both have.', 5: 'Do not stop at one shared prime.' };
 
@@ -29,7 +29,7 @@ function keep(xs, served) {
   const differ = shared(xs).some(({ p }) => new Set(xs.map((x) => countIn(x, p))).size > 1);
   return [
     ...sharedScreens(xs, served),
-    ...(differ ? [check('The counts differ. Which do you keep?', ['The fewest copies', 'The most copies', 'All copies added'], 'The fewest copies', 'Yes. Each number must hold them.', 'Every number must be able to give them.', { step: 2, ...notes(served, NOTES) })] : []),
+    ...(differ ? [check('The counts differ. Which do you keep?', ['The fewest copies', 'The most copies', 'All copies added'], 'The fewest copies', 'Yes. Each number must hold them.', 'Every number must be able to give them.', { step: 2, draw: primeRows(xs), ...notes(served, NOTES) })] : []),
     ...(shared(xs).every((g) => g.k === 1) ? [] : [work('Keep the shared primes, fewest copies.', { lines: shared(xs).map(({ p, k }) => `${times(p, k).join(' × ')}${k > 1 ? ` = ${p ** k}` : ''}`) }, 'One line for each shared prime.', { step: 2, ...notes(served, NOTES) })]),
   ];
 }

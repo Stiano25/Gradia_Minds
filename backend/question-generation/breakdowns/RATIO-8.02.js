@@ -124,7 +124,7 @@ function toRatio({ text, g, w, taken, other, whole, unit, rev, served }) {
     const p = prime(d);
     const options = d === p ? ['1', String(d)] : [...new Set([p === d / p ? '1' : String(p), String(d / p), String(d)])];
     s.push(check('What is the biggest that divides both?', options, String(d),
-      `${d} goes into both of them.`, 'More than one may divide both. Take the biggest.', { step: 3, only: 1, is: d === p ? `${d} × 1` : `${p} × ${d / p}` }));
+      `${d} goes into both of them.`, 'More than one may divide both. Take the biggest.', { step: 3, ...(!ns.map(Number).includes(d) && { draw: { lines: [ns.join(' : ')] } }), only: 1, is: d === p ? `${d} × 1` : `${p} × ${d / p}` }));
     s.push(work(`Divide both numbers by ${d}.`, { lines: ns.map((n, i) => `${names[i]}: ${n} ÷ ${d} = *${out[i]}*`) },
       `Written ${names[0]} first, then ${names[1]}.`, { step: 3, ans: served.answer }));
   } else {

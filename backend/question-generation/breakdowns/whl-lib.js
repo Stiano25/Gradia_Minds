@@ -22,6 +22,7 @@ export const groupsOf = (n) => [...new Set(factors(n))].map((p) => ({ p, k: coun
 export const chosen = (kind, xs) => [...new Set(xs.flatMap(factors))].sort((a, b) => a - b)
   .map((p) => ({ p, k: (kind === 'lcm' ? Math.max : Math.min)(...xs.map((x) => countIn(x, p))) })).filter((g) => g.k);
 export const valueOf = (kind, xs) => chosen(kind, xs).reduce((v, { p, k }) => v * p ** k, 1);
+export const primeRows = (xs) => ({ lines: xs.map((x) => `${long(x)} = ${num(x)}`) });
 export const primeLines = (xs, served, mistakes, step) => xs.map((x, i) => work(`Break ${num(x)} into primes.`, { lines: [`${long(x)} = ${num(x)}`] },
   i ? 'Do the same for this number.' : 'Divide by small primes until one is left.', { step, ...notes(served, mistakes) }));
 // Primes of each number, which to keep, how many copies, then multiply. `at` gives the four step numbers.
@@ -40,9 +41,9 @@ export function solve(kind, xs, served, mistakes, { at = [0, 1, 2, 3], last = tr
     ...primeLines(xs, served, mistakes, at[0]),
     check('Which primes do you take?', ['Every prime in any number', 'Only primes that all numbers have'], which,
       lcm ? 'Yes. Each number must fit inside it.' : 'Yes. It must divide every number.',
-      lcm ? 'Each number must go into the answer.' : 'The answer must divide every number.', { step: at[1], ...notes(served, mistakes) }),
+      lcm ? 'Each number must go into the answer.' : 'The answer must divide every number.', { step: at[1], draw: primeRows(xs), ...notes(served, mistakes) }),
     ...(differ ? [check('The counts differ. Which do you keep?', ['The fewest copies', 'The most copies', 'All copies added'], count, lcm ? 'Yes. That fits every number.' : 'Yes. Every number can give them.',
-      lcm ? 'The answer must hold each number.' : 'Every number must be able to give them.', { step: at[2], ...notes(served, mistakes) })] : []),
+      lcm ? 'The answer must hold each number.' : 'Every number must be able to give them.', { step: at[2], draw: primeRows(xs), ...notes(served, mistakes) })] : []),
     ...(gs.every((g) => g.k === 1) ? [] : [work(`Keep ${lcm ? 'each prime, most copies' : 'the shared primes, fewest copies'}.`,
       { lines: gs.map(({ p, k }) => copies(p, k).join(' × ')) }, 'One line for each prime.', { step: at[2], ...notes(served, mistakes) })]),
     work('Multiply the primes you kept.', { lines: [`${gs.flatMap(({ p, k }) => copies(p, k)).join(' × ')} = ${end ? `[${num(value)}]` : num(value)}`] },
