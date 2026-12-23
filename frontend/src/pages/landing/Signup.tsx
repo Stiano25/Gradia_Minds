@@ -1,19 +1,15 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuthStore } from '@/store/useAuthStore'
 import { NOTICE_VERSION } from '@/lib/noticeVersion'
-import type { PlayerIndexEntry, PlayerNode } from '@/pages/learner/player/types'
-import { GradeStep, NameStep, SubjectStep } from './onboarding/ChildSteps'
-import { PickStep } from './onboarding/PickStep'
+import { BirthdayStep, GradeStep, NameStep } from './onboarding/ChildSteps'
 import { SampleLesson } from './onboarding/SampleLesson'
-import { RecapStep } from './onboarding/RecapStep'
 import { PasswordStep, TextStep } from './onboarding/AccountSteps'
-import { GidStep } from './onboarding/GidStep'
 import { ConsentStep } from './onboarding/ConsentStep'
 import { markConsented, writeChildPrefill } from './onboarding/prefill'
 
 const DRAFT_KEY = 'gradia-signup-draft'
-const STEPS = ['child', 'grade', 'subject', 'pick', 'sample', 'recap', 'name', 'email', 'phone', 'password', 'gid', 'consent'] as const
+const STEPS = ['child', 'birthday', 'grade', 'sample', 'name', 'email', 'phone', 'password', 'consent'] as const
 type Step = (typeof STEPS)[number]
 
 interface Draft {
@@ -23,11 +19,14 @@ interface Draft {
   step: Step
   childName: string
   grade: number | null
-  nodeId: string
-  gid: string
+  birthMonth: number | ''
+  birthYear: number | ''
   /** The parent finished the sample lesson (rather than skipping it). */
   played: boolean
 }
+
+/** Step ids from the earlier, longer sign-up, so a stored draft resumes close to where it was. */
+const OLD_STEPS: Record<string, Step> = { subject: 'grade', pick: 'grade', recap: 'name', gid: 'password' }
 
 // Passwords and consent ticks are never stored.
 const readDraft = (): Draft => {
@@ -40,14 +39,13 @@ const readDraft = (): Draft => {
   const str = (v: unknown) => (typeof v === 'string' ? v : '')
   const grade = [7, 8, 9].includes(d.grade as number) ? (d.grade as number) : null
   const childName = str(d.childName)
-  const nodeId = str(d.nodeId)
-  let step: Step = STEPS.includes(d.step as Step) ? (d.step as Step) : 'child'
+  const num = (v: unknown): number | '' => (typeof v === 'number' ? v : '')
+  let step: Step = STEPS.includes(d.step as Step) ? (d.step as Step) : OLD_STEPS[str(d.step)] ?? 'child'
   // passwords are not stored, so never resume past the password step
   if (STEPS.indexOf(step) > STEPS.indexOf('password')) step = 'password'
   if (!childName.trim()) step = 'child'
-  else if (!grade && step !== 'child') step = 'grade'
-  else if ((step === 'sample' || step === 'recap') && !nodeId) step = 'pick'
-  return { name: str(d.name), email: str(d.email), phone: str(d.phone), step, childName, grade, nodeId, gid: str(d.gid), played: d.played === true }
+  else if (!grade && step !== 'child' && step !== 'birthday') step = 'grade'
+  return { name: str(d.name), email: str(d.email), phone: str(d.phone), step, childName, grade, birthMonth: num(d.birthMonth), birthYear: num(d.birthYear), played: d.played === true }
 }
 
 export const Signup = () => {
@@ -58,8 +56,8 @@ export const Signup = () => {
   const [step, setStep] = useState<Step>(draft.step)
   const [childName, setChildName] = useState(draft.childName)
   const [grade, setGrade] = useState(draft.grade)
-  const [nodeId, setNodeId] = useState(draft.nodeId)
-  const [gid, setGid] = useState(draft.gid)
+  const [birthMonth, setBirthMonth] = useState(draft.birthMonth)
+  const [birthYear, setBirthYear] = useState(draft.birthYear)
   const [played, setPlayed] = useState(draft.played)
   const [name, setName] = useState(draft.name)
   const [email, setEmail] = useState(draft.email)
@@ -72,54 +70,13 @@ export const Signup = () => {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
-  const [index, setIndex] = useState<PlayerIndexEntry[] | null>(null)
-  const [indexError, setIndexError] = useState('')
-  const [indexTry, setIndexTry] = useState(0)
-  const [node, setNode] = useState<PlayerNode | null>(null)
-
   useEffect(() => {
     try {
-      sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ name, email, phone, step, childName, grade, nodeId, gid, played }))
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ name, email, phone, step, childName, grade, birthMonth, birthYear, played }))
     } catch {
       /* storage unavailable: skip */
     }
-  }, [name, email, phone, step, childName, grade, nodeId, gid, played])
-
-  useEffect(() => {
-    let live = true
-    setIndexError('')
-    fetch('/player-data/index.json')
-      .then((r) => {
-        if (!r.ok) throw new Error('index')
-        return r.json()
-      })
-      .then((j: PlayerIndexEntry[]) => live && setIndex(j))
-      .catch(() => live && setIndexError("The lessons didn't load. Press the button to try again."))
-    return () => {
-      live = false
-    }
-  }, [indexTry])
-
-  // After a refresh on the recap, read the lesson again for its steps.
-  useEffect(() => {
-    if (step !== 'recap' || node?.nodeId === nodeId) return
-    let live = true
-    fetch(`/player-data/${nodeId}.json`)
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('missing'))))
-      .then((j: PlayerNode) => live && setNode(j))
-      .catch(() => live && setStep('pick'))
-    return () => {
-      live = false
-    }
-  }, [step, nodeId, node])
-
-  // The chosen grade's lessons (the grade is the digit after the dash), a ratio lesson first.
-  const lessons = useMemo(() => {
-    const list = (index ?? []).filter((e) => e.nodeId.split('-')[1]?.[0] === String(grade))
-    const lead = list.find((e) => e.nodeId.startsWith('RATIO-')) ?? list[0]
-    return lead ? [lead, ...list.filter((e) => e !== lead)] : []
-  }, [index, grade])
-  const chosen = lessons.find((l) => l.nodeId === nodeId) ?? lessons[0]
+  }, [name, email, phone, step, childName, grade, birthMonth, birthYear, played])
 
   const child = childName.trim()
   const go = (s: Step) => {
@@ -131,6 +88,7 @@ export const Signup = () => {
   const check = (s: Step): string => {
     if (s === 'child' && !child) return "Please enter your child's first name."
     if (s === 'child' && child.length < 2) return 'Please enter at least 2 letters.'
+    if (s === 'birthday' && !birthMonth !== !birthYear) return 'Please choose both the month and the year, or skip.'
     if (s === 'name' && !name.trim()) return 'Please enter your full name.'
     if (s === 'email' && !email.trim()) return 'Please enter your email address.'
     if (s === 'email' && !/^\S+@\S+\.\S+$/.test(email.trim())) return 'Please check your email address.'
@@ -150,7 +108,7 @@ export const Signup = () => {
 
   const createAccount = async () => {
     setError('')
-    for (const s of ['child', 'name', 'email', 'phone', 'password'] as const) {
+    for (const s of ['child', 'birthday', 'name', 'email', 'phone', 'password'] as const) {
       const problem = check(s)
       if (problem) {
         setStep(s)
@@ -180,7 +138,7 @@ export const Signup = () => {
 
       // Adding the child needs the parent PIN, set on the next page: carry the child's details there.
       if (result.user) {
-        writeChildPrefill({ name: child, gid, grade, parentId: result.user.id })
+        writeChildPrefill({ name: child, grade, parentId: result.user.id, ...(birthMonth && birthYear ? { birthMonth, birthYear } : {}) })
         markConsented(result.user.id)
       }
       try {
@@ -203,82 +161,72 @@ export const Signup = () => {
 
   switch (step) {
     case 'child':
-      return <NameStep progress={progress} onBack={() => navigate('/login')} onNext={advance('grade')} value={childName} onChange={edit(setChildName)} error={error} />
+      return <NameStep progress={progress} onBack={() => navigate('/login')} onNext={advance('birthday')} value={childName} onChange={edit(setChildName)} error={error} />
+    case 'birthday':
+      return (
+        <BirthdayStep
+          progress={progress}
+          onBack={() => go('child')}
+          onNext={advance('grade')}
+          onSkip={() => {
+            setBirthMonth('')
+            setBirthYear('')
+            go('grade')
+          }}
+          name={child}
+          month={birthMonth}
+          year={birthYear}
+          onMonth={(v) => {
+            setBirthMonth(v)
+            setError('')
+          }}
+          onYear={(v) => {
+            setBirthYear(v)
+            setError('')
+          }}
+          error={error}
+        />
+      )
     case 'grade':
       return (
         <GradeStep
           progress={progress}
-          onBack={() => go('child')}
-          onNext={() => go('subject')}
-          name={child}
-          grade={grade}
-          onChange={(g) => {
-            if (g !== grade) {
-              setNodeId('')
-              setPlayed(false)
-            }
-            setGrade(g)
-          }}
-        />
-      )
-    case 'subject':
-      return (
-        <SubjectStep
-          progress={progress}
-          onBack={() => go('grade')}
-          onNext={() => (indexError ? setIndexTry((n) => n + 1) : go('pick'))}
+          onBack={() => go('birthday')}
+          onNext={() => go('sample')}
           onSkip={() => {
             setPlayed(false)
             go('name')
           }}
           name={child}
-          grade={grade as number}
-          count={index ? lessons.length : null}
-          error={indexError}
-        />
-      )
-    case 'pick':
-      return (
-        <PickStep
-          progress={progress}
-          onBack={() => go('subject')}
-          onNext={() => {
-            if (!chosen) return
-            setNodeId(chosen.nodeId)
-            go('sample')
+          grade={grade}
+          onChange={(g) => {
+            if (g !== grade) setPlayed(false)
+            setGrade(g)
           }}
-          grade={grade as number}
-          lessons={lessons}
-          selected={chosen?.nodeId ?? ''}
-          onSelect={setNodeId}
-          error={indexError}
         />
       )
     case 'sample':
       return (
         <SampleLesson
-          nodeId={nodeId}
+          grade={grade as number}
           name={child}
-          onExit={() => go('pick')}
-          onFinish={(finished) => {
-            setNode(finished)
+          onExit={() => go('grade')}
+          onFinish={() => {
             setPlayed(true)
-            go('recap')
+            go('name')
           }}
         />
       )
-    case 'recap':
-      return node ? <RecapStep progress={progress} onNext={() => go('name')} name={child} node={node} index={index ?? []} /> : null
     case 'name':
       return (
         <TextStep
           key="name"
           progress={progress}
-          onBack={() => go(played && nodeId ? 'recap' : 'subject')}
+          onBack={() => go('grade')}
           onNext={advance('email')}
           error={error}
           title="And your name?"
-          lead="Now your own account."
+          lead={played ? `That was the start of ${child}'s lesson. Now your own account.` : 'Now your own account.'}
           field={{ label: 'Full name', value: name, onChange: (e) => edit(setName)(e.currentTarget.value), autoComplete: 'name' }}
         />
       )
@@ -314,7 +262,7 @@ export const Signup = () => {
         <PasswordStep
           progress={progress}
           onBack={() => go('phone')}
-          onNext={advance('gid')}
+          onNext={advance('consent')}
           error={error}
           password={password}
           confirm={confirmPassword}
@@ -322,13 +270,11 @@ export const Signup = () => {
           onConfirm={edit(setConfirmPassword)}
         />
       )
-    case 'gid':
-      return <GidStep progress={progress} onBack={() => go('password')} onNext={() => go('consent')} name={child} value={gid} onChange={setGid} />
     case 'consent':
       return (
         <ConsentStep
           progress={progress}
-          onBack={() => go('gid')}
+          onBack={() => go('password')}
           onNext={() => void createAccount()}
           name={child}
           isAdult={isAdult}

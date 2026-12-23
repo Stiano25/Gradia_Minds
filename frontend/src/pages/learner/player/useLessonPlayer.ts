@@ -200,9 +200,6 @@ interface S {
   extraNodes: Record<string, PlayerNode>
   // Check-in state (persisted so a refresh keeps them).
   tappedLine: string | null
-  confidenceAsked: boolean
-  confidencePending: boolean
-  pendingYouDo: PendingYouDo | null
   roundCheckinAsked: boolean
 }
 
@@ -273,9 +270,6 @@ function writeResume(node: PlayerNode, s: S) {
         fix: s.fix,
         weFix: s.weFix,
         tappedLine: s.tappedLine,
-        confidenceAsked: s.confidenceAsked,
-        confidencePending: s.confidencePending,
-        pendingYouDo: s.pendingYouDo,
         roundCheckinAsked: s.roundCheckinAsked,
       },
     }
@@ -390,9 +384,6 @@ function readResume(node: PlayerNode): Partial<S> | null {
       weFix: x.weFix as Fix | null,
       extraNodes: {},
       tappedLine: strOrNull(x.tappedLine) ? (x.tappedLine as string) : null,
-      confidenceAsked: typeof x.confidenceAsked === 'boolean' ? x.confidenceAsked : false,
-      confidencePending: typeof x.confidencePending === 'boolean' ? x.confidencePending : false,
-      pendingYouDo: x.pendingYouDo && typeof x.pendingYouDo === 'object' ? (x.pendingYouDo as PendingYouDo) : null,
       roundCheckinAsked: typeof x.roundCheckinAsked === 'boolean' ? x.roundCheckinAsked : false,
     }
   } catch {
@@ -417,7 +408,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       return n ? Math.floor(Math.random() * n) : 0
     }
     const base: S = {
-      phase: 'intro',
+      phase: sample ? 'iDo' : 'intro',
       iDoShown: 1,
       input: '',
       unitPick: null,
@@ -442,9 +433,6 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       weFix: null,
       extraNodes: {},
       tappedLine: null,
-      confidenceAsked: false,
-      confidencePending: false,
-      pendingYouDo: null,
       roundCheckinAsked: false,
     }
     const restored = sample ? null : readResume(node)
@@ -752,7 +740,6 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     failingStepId: string | null
     roundNumber: number | null
     positionInRound: number | null
-    confidenceStars?: number | null
     tappedLine?: string | null
   }) => {
     if (sample) return
@@ -773,9 +760,6 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     const timeMs = capMs(performance.now() - qr.at)
     qr.attempt = attempt + 1
     qr.at = performance.now()
-    // The server only takes these slip names. Any other close answer is saved as plain wrong, so it is not thrown away.
-    const unsavedSlip = opts.result === 'close' && !['sign', 'rounding', 'places'].includes(opts.slip ?? '')
-    const result = unsavedSlip ? 'wrong' : opts.result
     void recordAnswer({
       session_id: sessionId,
       lesson_node_id: node.nodeId,
@@ -787,15 +771,15 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       band: opts.band,
       is_word_question: null,
       typed_answer: opts.typedAnswer,
-      result,
-      slip: result === 'close' ? opts.slip ?? null : null,
+      result: opts.result,
+      slip: opts.result === 'close' ? opts.slip ?? null : null,
       unit_pick: opts.unitPick ?? null,
       attempt_number: attempt,
       hint_used: attempt > 1,
       mistake_id: opts.mistakeId,
       failing_step_id: opts.failingStepId,
       time_ms: timeMs,
-      confidence_stars: opts.confidenceStars ?? null,
+      confidence_stars: null,
       tapped_line: opts.tappedLine ?? null,
       round_number: opts.roundNumber,
       position_in_round: opts.positionInRound,
@@ -1184,7 +1168,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     // stepId is a node.steps id, or null for "All clear".
     set({ tappedLine: stepId ?? 'all_clear', phase: 'youDo', input: '', unitPick: null, confirmUnit: null, feedback: null, locked: false, activeStep: null })
   }
-  const finishYouDo = (pending: PendingYouDo, confidenceStars: number | null) => {
+  const finishYouDo = (pending: PendingYouDo) => {
     recordTyped({
       questionId: `${node.nodeId}/check`,
       prompt: node.youDoCheck.prompt,
@@ -1200,20 +1184,14 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       failingStepId: pending.failingStepId,
       roundNumber: null,
       positionInRound: null,
-      confidenceStars,
       tappedLine: s.tappedLine,
     })
     const clearTapped = s.tappedLine ? { tappedLine: null as string | null } : {}
     if (pending.result === 'correct') {
-      set({ phase: 'confirm', confirmVia: 'check', confirmWhy: whyLine(whyStepOf(`${node.nodeId}/check`, node.youDoCheck.distractors), { answer: node.youDoCheck.answer }), confirmUnit: pending.unitNote ?? null, checked: true, input: '', unitPick: null, feedback: null, locked: false, activeStep: null, pendingYouDo: null, confidencePending: false, ...clearTapped })
+      set({ phase: 'confirm', confirmVia: 'check', confirmWhy: whyLine(whyStepOf(`${node.nodeId}/check`, node.youDoCheck.distractors), { answer: node.youDoCheck.answer }), confirmUnit: pending.unitNote ?? null, checked: true, input: '', unitPick: null, feedback: null, locked: false, activeStep: null, ...clearTapped })
     } else {
-      set({ feedback: pending.feedback, locked: true, activeStep: pending.activeStep, stepMisses: pending.stepMisses, prereqId: pending.prereqId, pendingYouDo: null, confidencePending: false, confirmUnit: null, ...clearTapped })
+      set({ feedback: pending.feedback, locked: true, activeStep: pending.activeStep, stepMisses: pending.stepMisses, prereqId: pending.prereqId, confirmUnit: null, ...clearTapped })
     }
-  }
-  const submitConfidence = (stars: number) => {
-    const pending = s.pendingYouDo
-    if (!pending) return
-    finishYouDo(pending, stars)
   }
   const submitRoundCheckin = (rating: 'too_easy' | 'just_right' | 'too_hard') => {
     set({ roundCheckinAsked: true })
@@ -1273,10 +1251,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
         unitPick: s.unitPick,
         ...(uv === 'missed' && c.unit ? { unitNote: unitReminder(c.unit) } : {}),
       }
-      if (!s.confidenceAsked) {
-        return set({ confidencePending: true, confidenceAsked: true, pendingYouDo: pending, feedback: null })
-      }
-      finishYouDo(pending, null)
+      finishYouDo(pending)
       return
     }
     if (s.phase === 'weDo' || s.phase === 'practice') {
@@ -1560,7 +1535,6 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     continueAfterStepDown,
     another,
     tapHardestLine,
-    submitConfidence,
     submitRoundCheckin,
   }
 }

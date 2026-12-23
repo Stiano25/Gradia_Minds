@@ -22,7 +22,7 @@ export interface AnswerRecord {
   result: AnswerResult
   /** The unit chip picked when the learner pressed Check, or null when none was picked. */
   unit_pick: string | null
-  /** Only with result 'close': which slip (sign, rounding, places). */
+  /** Only with result 'close': which slip (sign, rounding, places, point, sum, order). */
   slip?: string | null
   attempt_number: number
   hint_used: boolean

@@ -4,7 +4,7 @@ import { useAutoFit } from './useAutoFit'
 import { useKeyboard } from './useKeyboard'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { createPortal } from 'react-dom'
-import { CircleAlert, CircleHelp, ListOrdered, Pencil, PenLine, Star, X } from 'lucide-react'
+import { CircleAlert, CircleHelp, ListOrdered, Pencil, PenLine, X } from 'lucide-react'
 import { RoundMomentStage } from '@/components/learner/celebrations/RoundMoments'
 import type { RoundCardMeta, RoundItem, RoundMomentData, StepBackInfo } from '@/components/learner/celebrations/RoundMoments'
 import { distinctNames } from '@/components/learner/celebrations/questionName'
@@ -48,8 +48,8 @@ interface Props {
   index: PlayerIndexEntry[]
   /** How long the lesson file took to load (ms). Slow loads make the review log ignore timings. */
   loadMs?: number | null
-  /** A parent trying the lesson during sign-up: no server calls, nothing saved; onFinish replaces the end-of-round screens. */
-  sample?: { onFinish: () => void; onExit: () => void; chip: ReactNode }
+  /** A parent trying a few screens during sign-up: no server calls, nothing saved; opens on the first screen and calls onFinish after the last. */
+  sample?: { onFinish: () => void; onExit: () => void; chip: ReactNode; lastLabel: string }
 }
 
 // Same place as the Learn tab in the learner bar.
@@ -286,7 +286,7 @@ function FitTitle({ text }: { text: string }) {
   )
 }
 
-/** The end-of-round screen: the approved round-done finishing moment (thread, voice note or story) on the dark stage. */
+/** The end-of-round screen: the approved round-done finishing moment (the voice note) on the dark stage. */
 export function SummaryView({
   score,
   total,
@@ -411,11 +411,6 @@ export function roundMomentData({
 export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
   const p = useLessonPlayer(node, index, !!sample)
   const lm = useLearnedMoment({ nodeId: node.nodeId, title: pp(node.title), steps: node.steps.map((x) => pp(x.label)), roundDone: p.phase === 'summary', off: !!sample })
-  const sampleDone = !!sample && p.phase === 'summary'
-  useEffect(() => {
-    if (sampleDone) sample?.onFinish()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sampleDone])
   const topRef = useRef<HTMLDivElement>(null)
   // Reading-first pilot: lessons with lure screens show the helper note and log per screen (browser only).
   const pilot = !!node.iDoScreens?.some((sc) => sc.lure || sc.twinOf)
@@ -577,7 +572,7 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
     <div className="tl-main flex flex-1 flex-col">
       <header className="tl-hdr">
         {sample ? (
-          <button type="button" className="tl-exit" aria-label="Back to the lessons" title="Back to the lessons" onClick={sample.onExit}>
+          <button type="button" className="tl-exit" aria-label="Back" title="Back" onClick={sample.onExit}>
             <X size={22} strokeWidth={2.6} aria-hidden="true" />
           </button>
         ) : breakdown ? (
@@ -601,7 +596,13 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
         )}
         <span className="tl-hdr-sp" aria-hidden="true" />
       </header>
-      {!intro && !breakdown && routeLine}
+      {sample ? (
+        <div className="tl-prog tl-sprog" role="progressbar" aria-label="Lesson progress" aria-valuemin={0} aria-valuemax={nScreens} aria-valuenow={p.iDoShown}>
+          <i style={{ width: `${(p.iDoShown / Math.max(1, nScreens)) * 100}%` }} />
+        </div>
+      ) : (
+        !intro && !breakdown && routeLine
+      )}
 
       {showSteps && !breakdown && (
         <div className="tl-stepswrap">
@@ -668,8 +669,10 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
           screen={node.iDoScreens[p.iDoShown - 1]}
           pos={p.iDoShown}
           total={node.iDoScreens.length}
+          lastLabel={sample?.lastLabel}
+          plain={!!sample}
           dockEl={dockEl}
-          onNext={p.nextIDo}
+          onNext={sample && p.iDoShown >= nScreens ? sample.onFinish : p.nextIDo}
           onBack={p.prevIDo}
           onAnswer={p.recordIDoAnswer}
         />
@@ -710,7 +713,7 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
         </section>
       )}
 
-      {p.phase === 'youDo' && !p.confidencePending && (
+      {p.phase === 'youDo' && (
         <section>
           <QuestionPaper
             icon={PenLine}
@@ -746,31 +749,6 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
               </MainButton>
             </Dock>
           )}
-        </section>
-      )}
-
-      {p.phase === 'youDo' && p.confidencePending && (
-        <section className="tl-sec-plain tl-ask">
-          <h2 className="font-heading text-2xl font-bold leading-snug">How sure are you?</h2>
-          {(() => {
-            const choices = ([['Not sure', 1], ['Quite sure', 2], ['Very sure', 3]] as const).map(([text, n]) => (
-              <button key={n} type="button" className={wide ? 'tl-chip' : 'tl-opt'} onClick={() => p.submitConfidence(n)}>
-                <span className="inline-flex gap-0.5" aria-hidden="true">
-                  {Array.from({ length: n }, (_, k) => (
-                    <Star key={k} size={20} strokeWidth={2.4} fill="#FFC81E" />
-                  ))}
-                </span>
-                {text}
-              </button>
-            ))
-            return wide ? (
-              <Dock el={dockEl}>
-                <div className="tl-opts tl-askopts" role="group" aria-label="Choices">{choices}</div>
-              </Dock>
-            ) : (
-              <div className="mt-4 flex flex-col gap-3">{choices}</div>
-            )
-          })()}
         </section>
       )}
 

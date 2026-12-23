@@ -1,4 +1,3 @@
-import { Check } from 'lucide-react'
 import { ObError, OnbFrame } from './OnbFrame'
 
 interface Common {
@@ -33,9 +32,64 @@ export function NameStep({ progress, onBack, onNext, value, onChange, error }: C
   )
 }
 
-export function GradeStep({ progress, onBack, onNext, name, grade, onChange }: Common & { name: string; grade: number | null; onChange: (g: number) => void }) {
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+const YEARS = [2010, 2011, 2012, 2013, 2014, 2015]
+
+export function BirthdayStep({
+  progress,
+  onBack,
+  onNext,
+  onSkip,
+  name,
+  month,
+  year,
+  onMonth,
+  onYear,
+  error,
+}: Common & { onSkip: () => void; name: string; month: number | ''; year: number | ''; onMonth: (v: number | '') => void; onYear: (v: number | '') => void; error: string }) {
   return (
-    <OnbFrame progress={progress} onBack={onBack} onSubmit={onNext} button="Next" disabled={!grade} pic={<NameCard name={name} grade={grade} />}>
+    <OnbFrame progress={progress} onBack={onBack} onSubmit={onNext} button="Next" ghost={{ label: 'Skip', onClick: onSkip }} pic={<NameCard name={name} />}>
+      <h1 className="ob-h">When was {name} born?</h1>
+      <div className="ob-two">
+        <label className="ob-field">
+          <span>Birth month</span>
+          <select className="ob-in" value={month} onChange={(e) => onMonth(e.target.value ? Number(e.target.value) : '')}>
+            <option value="">Month</option>
+            {MONTHS.map((m, i) => (
+              <option key={m} value={i + 1}>
+                {m}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="ob-field">
+          <span>Birth year</span>
+          <select className="ob-in" value={year} onChange={(e) => onYear(e.target.value ? Number(e.target.value) : '')}>
+            <option value="">Year</option>
+            {YEARS.map((y) => (
+              <option key={y} value={y}>
+                {y}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <ObError message={error} />
+    </OnbFrame>
+  )
+}
+
+export function GradeStep({ progress, onBack, onNext, onSkip, name, grade, onChange }: Common & { onSkip: () => void; name: string; grade: number | null; onChange: (g: number) => void }) {
+  return (
+    <OnbFrame
+      progress={progress}
+      onBack={onBack}
+      onSubmit={onNext}
+      button={`Try ${name}'s first step`}
+      disabled={!grade}
+      ghost={grade ? { label: 'Skip the short lesson', onClick: onSkip } : undefined}
+      pic={<NameCard name={name} grade={grade} />}
+    >
       <h1 className="ob-h">Which grade is {name} in?</h1>
       <div className="ob-grades" role="radiogroup" aria-label="Grade">
         {[7, 8, 9].map((g) => (
@@ -45,53 +99,6 @@ export function GradeStep({ progress, onBack, onNext, name, grade, onChange }: C
           </label>
         ))}
       </div>
-    </OnbFrame>
-  )
-}
-
-export function SubjectStep({
-  progress,
-  onBack,
-  onNext,
-  onSkip,
-  name,
-  grade,
-  count,
-  error,
-}: Common & { onSkip: () => void; name: string; grade: number; count: number | null; error: string }) {
-  return (
-    <OnbFrame
-      progress={progress}
-      onBack={onBack}
-      onSubmit={onNext}
-      button={`See Grade ${grade} lessons`}
-      ghost={{ label: 'Skip and set up first', onClick: onSkip }}
-    >
-      <h1 className="ob-h">Try a lesson the way {name} will</h1>
-      <p className="ob-lead">Pick a subject. You'll play one whole lesson, in {name}'s place.</p>
-      <div className="ob-subjects" role="radiogroup" aria-label="Subject">
-        <label>
-          <input type="radio" name="subject" checked readOnly />
-          <span>
-            <b>Mathematics</b>
-            <small>{count === null ? `Grade ${grade}` : `${count} Grade ${grade} lessons`}</small>
-          </span>
-          <i aria-hidden="true">
-            <Check size={16} strokeWidth={3.4} />
-          </i>
-        </label>
-        {['English', 'Science'].map((s) => (
-          <label key={s} className="later">
-            <input type="radio" name="subject" disabled />
-            <span>
-              <b>{s}</b>
-              <small>Coming later</small>
-            </span>
-            <i aria-hidden="true" />
-          </label>
-        ))}
-      </div>
-      <ObError message={error} />
     </OnbFrame>
   )
 }

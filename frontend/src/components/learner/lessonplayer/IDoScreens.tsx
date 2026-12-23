@@ -25,6 +25,10 @@ interface Props {
   /** 1-based position, for the "n of N" label. */
   pos: number
   total: number
+  /** The button on the last screen. */
+  lastLabel?: string
+  /** Sign-up sample: no teaching-stage tag. */
+  plain?: boolean
   dockEl: HTMLElement | null
   onNext: () => void
   onBack: () => void
@@ -86,7 +90,7 @@ const FAST_MS = 4000
 /** How long the gentle "read the top line again" highlight stays. */
 const REREAD_MS = 5000
 
-export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswer, replay: isReplay }: Props) {
+export function IDoScreens({ screen, pos, total, lastLabel = 'Your turn', plain, dockEl, onNext, onBack, onAnswer, replay: isReplay }: Props) {
   const stageRef = useRef<HTMLDivElement>(null)
   const tryCountRef = useRef(0)
   const checkT0Ref = useRef<number | null>(null)
@@ -334,6 +338,7 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
 
   const onTapPart = (pid: string) => {
     if (tapped.includes(pid)) return
+    setToast(null) // a right tap clears the "not that one" message
     const next = [...tapped, pid]
     setTapped(next)
     const k = next.length
@@ -394,7 +399,7 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
         </div>
       )}
       <div ref={stageRef} className={`tl-stage ${reread && !cardInstruction ? 'tl-blur' : ''} ${screen.check && ruleShown && screen.rule ? 'tl-has-rule' : ''} ${screen.mistake && checkOk ? 'tl-has-mistake' : ''} ${screen.notes?.length || screen.tap?.notes || screen.recap ? 'tl-has-notes' : ''} ${screen.check && !screen.notes?.length && !screen.tap && !screen.build && !screen.join && !screen.counters ? 'tl-stage-plain' : ''}`}>
-        {(screen.check || !isReplay) && <span className="tl-stage-tag" data-avoid>{screen.check ? 'Quick check' : `I do · ${pos} of ${total}`}</span>}
+        {(screen.check || (!isReplay && !plain)) && <span className="tl-stage-tag" data-avoid>{screen.check ? 'Quick check' : `I do · ${pos} of ${total}`}</span>}
         {!lookLines &&
           screen.lines?.map((l, i) => (
             <p key={i} className="tl-line">
@@ -593,7 +598,7 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
             tabIndex={ready ? 0 : -1}
             onClick={onNext}
           >
-            {last && !isReplay ? 'Your turn' : 'Next'}
+            {last && !isReplay ? lastLabel : 'Next'}
           </MainButton>
         )}
       </Dock>
