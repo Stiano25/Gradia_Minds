@@ -104,7 +104,9 @@ export const mix = ({ w = 0, n, d }) => (n === 0 ? `${w}` : w ? `${w} ${n}/${d}`
 // The tap line that says what a fraction means.
 export const means = (o) => (o.w
   ? `${mix(o)} is ${o.w} whole ${o.w === 1 ? 'one' : 'ones'} and ${o.n} of ${o.d} pieces.`
-  : `${mix(o)}: cut into ${o.d} equal pieces, take ${o.n}.`);
+  : o.n > o.d
+    ? `${mix(o)}: ${o.n} pieces, and ${o.d} make one whole.`
+    : `${mix(o)}: cut into ${o.d} equal pieces, take ${o.n}.`);
 
 // Find one bottom for several fractions { n, d }. `lines` show each bottom going into it.
 export function commonBottom(fracs) {
