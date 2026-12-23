@@ -124,3 +124,14 @@ for (const [node, name, has, corrupt, says] of FAULTS) {
     assert.match(checkBreakdown(broken, facts).join('; '), says);
   });
 }
+
+test('FRAC-7.12: the stored part (a) question may lead a part (b), word for word only', () => {
+  const { bd, facts } = sample('FRAC-7.12', (b) => b.text.map((x) => x.t ?? x).join('').startsWith('(a) The first three terms'));
+  assert.deepEqual(checkBreakdown(bd, facts), []);
+  const changed = structuredClone(bd);
+  const i = changed.text.findIndex((x) => typeof x === 'string' && x.includes('first three terms'));
+  changed.text[i] = changed.text[i].replace('first three terms', 'first 3 terms');
+  assert.match(checkBreakdown(changed, facts).join('; '), /text is not the question shown/);
+  const earlier = [{ ...facts.earlier[0], prompt: facts.earlier[0].prompt.replace('sequence', 'pattern') }];
+  assert.match(checkBreakdown(bd, { ...facts, earlier }).join('; '), /text is not the question shown/);
+});
