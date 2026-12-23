@@ -1,10 +1,10 @@
 import { Fragment, useEffect, useId, useRef, useState } from 'react'
 import type { CSSProperties, KeyboardEvent, ReactNode } from 'react'
-import { ArrowRight } from 'lucide-react'
 import { prettyPowers } from '@/pages/learner/player/prettyPowers'
 import { Dock } from './Dock'
 import { Fx } from './mathFraction'
 import type { Draw, Screen, Seg, ShowMe } from './breakdowns'
+import { MainButton } from '@/components/ui/MainButton'
 
 const glue = (t: string) => prettyPowers(t).replace(/KSh /g, 'KSh\u00a0').replace(/(\d) : (\d)/g, '$1\u00a0:\u00a0$2').replace(/(\d) (m²?|kg|°C)(?![a-z])/g, '$1\u00a0$2')
 
@@ -347,10 +347,9 @@ export function ShowMeBreakdown({ show, nextRound, dockEl, onStartNext, onSeen, 
         <div className="tl-bd-say" aria-live="polite">
           {say && <p key={`${at}-${tries}-${tapped}-${picked}`} className={tone}>{say}</p>}
         </div>
-        <button ref={goRef} type="button" className={`tl-next show tl-bd-go${goOn ? '' : ' wait'}`} onClick={go}>
-          <span>{page.t === 'done' ? (cardNext ? 'See your card' : `Start round ${nextRound}`) : again ? 'Try again' : 'Next'}</span>
-          <ArrowRight size={22} strokeWidth={3} aria-hidden="true" />
-        </button>
+        <MainButton ref={goRef} className={`tl-next show tl-bd-go${goOn ? '' : ' wait'}`} onClick={go}>
+          {page.t === 'done' ? (cardNext ? 'See your card' : `Start round ${nextRound}`) : again ? 'Try again' : 'Next'}
+        </MainButton>
       </Dock>
     </>
   )

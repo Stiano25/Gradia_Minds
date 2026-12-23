@@ -1,9 +1,10 @@
 import { useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { useAuthStore } from '@/store/useAuthStore'
 import { useSignedInRedirect } from './LoginParts'
 import { Logo } from '@/components/brand/Logo'
 import '@/styles/stage.css'
+import { BackButton, GhostButton, MainButton } from '@/components/ui/MainButton'
 
 /** Screen 4: parent email + password (same login call as before). */
 export const LoginParent = () => {
@@ -55,9 +56,7 @@ export const LoginParent = () => {
     <div className="gs">
       <form onSubmit={handleSubmit} className="gs-main gs-form">
         <div className="gs-bar mid">
-          <button type="button" className="gs-back" onClick={() => navigate('/login')}>
-            &lsaquo; Back
-          </button>
+          <BackButton className="gs-back" onClick={() => navigate('/login')} />
           <Logo tone="dark" alt="Gradia Minds" />
         </div>
         <div className="gs-body">
@@ -103,12 +102,12 @@ export const LoginParent = () => {
           </div>
         </div>
         <div className="gs-foot">
-          <button type="submit" className="gs-btn" disabled={loading}>
+          <MainButton className="gs-btn" type="submit" disabled={loading}>
             {loading ? 'Signing you in...' : 'Sign in'}
-          </button>
-          <Link to="/signup" className="gs-ghost">
+          </MainButton>
+          <GhostButton to="/signup" className="gs-ghost">
             New to Gradia Minds? <b>Create an account</b>
-          </Link>
+          </GhostButton>
         </div>
       </form>
     </div>

@@ -29,6 +29,7 @@ import type { IDoScreen, KeyName, PlayerStep, ScreenPart } from '@/pages/learner
 import type { LearnerModality } from '@/types'
 import '@/components/learner/lessonplayer/tile.css'
 import '@/components/learner/lessonplayer/player.css'
+import { GhostButton, MainButton } from '@/components/ui/MainButton'
 
 /**
  * Dev-only. Renders one lesson-player state with fake data, no store reads that need a login and no API calls,
@@ -377,11 +378,10 @@ function IntroState() {
                   ))}
                 </ol>
                 <div className="tl-open-actions">
-                  <button type="button" className="tl-start" onClick={noop}>
-                    <Play size={22} strokeWidth={2.6} fill="currentColor" aria-hidden="true" />
+                  <MainButton className="tl-start" icon="play" onClick={noop}>
                     Start
-                  </button>
-                  <button type="button" className="tl-btn alt" onClick={noop}>Skip to practice</button>
+                  </MainButton>
+                  <GhostButton className="tl-btn alt" onClick={noop}>Skip to practice</GhostButton>
                 </div>
               </div>
             </div>

@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom'
 import { Avatar } from '@/components/avatars'
 import { didPhraseForCheck as didPhrase } from '@/pages/learner/player/firstMissLead'
 import { useAuthStore } from '@/store/useAuthStore'
+import { GhostButton, MainButton } from '@/components/ui/MainButton'
 import { LessonCard } from './CardMoments'
 import { useMomentKeys } from './useMomentKeys'
 import './celebrations.css'
@@ -474,7 +475,9 @@ function Voice(p: RoundMomentProps) {
   // A step-back takes the third line: one short sentence on what to do next. "Show me" has the missed step.
   const earlier = sb?.earlierTitle && (showFirst ? `It also helps to look at ${sb.earlierTitle}.` : `Take a quick look at ${sb.earlierTitle} first.`)
   const third = sb ? earlier || "Let's keep practising this one." : c.v3
-  const lines = [c.head, c.v2, third].map((l) => l.split(' '))
+  // A short question name ("180 kg in 2 : 1") counts as one word, so it never breaks over two lines.
+  const v2 = items.reduce((t, it) => (it.name && it.name.length <= 24 ? t.replace(it.name, it.name.replace(/ /g, '\u00a0')) : t), c.v2)
+  const lines = [c.head, v2, third].map((l) => l.split(' '))
   const totalWords = lines.reduce((n, l) => n + l.length, 0)
   const lit = Math.floor(prog * totalWords * 1.08)
   // One cluster per question: bigger for a harder one, split for a part of a multi-part question.
@@ -544,11 +547,15 @@ function Voice(p: RoundMomentProps) {
         })}
       </div>
       <div className={`fm-chips st${sb ? ' sb' : ''}${showFirst ? ' sm' : ''}${ready ? '' : ' fm-wait'}`} role="group" aria-label="What next">
-        {acts.map((a, i) => (
-          <button key={a.label} type="button" className={`fm-chip${i === 0 ? ' pri' : ''}`} style={{ animationDelay: `${i * 0.09}s` }} onClick={run(a)}>
-            {a.label}
-          </button>
-        ))}
+        {acts.map((a, i) => {
+          // The lead is the shared button. Under "Show me" the others are its words-only choice.
+          if (i > 0 && showFirst) return <GhostButton key={a.label} onClick={run(a)}>{a.label}</GhostButton>
+          return (
+            <MainButton key={a.label} tone={i ? 'outline' : undefined} arrow={i === 0 && a.kind !== 'back'} onClick={run(a)}>
+              {a.label}
+            </MainButton>
+          )
+        })}
       </div>
       <Side me={me} />
     </div>

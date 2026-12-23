@@ -5,6 +5,7 @@ import { Avatar } from '@/components/avatars'
 import { api } from '@/lib/api'
 import { useAuthStore } from '@/store/useAuthStore'
 import { SAMPLE_AVATAR } from './SampleLesson'
+import { GhostButton, MainButton } from '@/components/ui/MainButton'
 import { ObError, OnbFrame } from './OnbFrame'
 
 const VALID = /^[a-z][a-z0-9]{2,19}$/
@@ -150,13 +151,13 @@ export function Handover({ name, gradiaId: initialId, onRename, onLater }: Props
               </div>
               <ObError message={state === 'taken' ? 'That Gradia ID is already taken. Please choose another.' : error} />
               <p className="ob-hint">No full surname, for {name}'s privacy.</p>
-              <div>
-                <button type="button" className="ob-link save" disabled={saving} onClick={() => void save()}>
+              <div className="ob-idacts">
+                <MainButton className="ob-save" small arrow={false} disabled={saving} onClick={() => void save()}>
                   {saving ? 'Saving...' : 'Save'}
-                </button>
-                <button type="button" className="ob-link" disabled={saving} onClick={closeEdit}>
+                </MainButton>
+                <GhostButton disabled={saving} onClick={closeEdit}>
                   Cancel
-                </button>
+                </GhostButton>
               </div>
             </div>
           )}

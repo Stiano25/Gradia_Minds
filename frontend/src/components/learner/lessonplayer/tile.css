@@ -39,15 +39,11 @@
 }
 
 /* Next: the big green button with the darker bottom edge, like Start. Hidden (and keeping its room) until the screen is done. */
-.tl-next { font: 700 1.3rem/1 var(--head); border: 0; border-radius: 14px; min-height: 66px; padding: 0 20px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 12px; background: var(--green); color: var(--ink); box-shadow: 0 5px 0 var(--greenEdge), 0 16px 26px -10px rgba(5, 190, 85, .55); cursor: pointer; transform: translateY(160%); opacity: 0; pointer-events: none; transition: transform .45s cubic-bezier(.2, 1.5, .4, 1), opacity .2s, box-shadow .12s; }
-.tl-next.show { transform: none; opacity: 1; pointer-events: auto; }
-.tl-next.show:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--greenEdge), 0 20px 30px -10px rgba(5, 190, 85, .6); }
-.tl-next:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--greenEdge); }
 /* Back: a small outline pill. */
 .tl-back { font: 600 .9rem/1 var(--head); display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 2px solid var(--lineEdge); border-radius: 999px; color: var(--ink); min-height: 44px; margin: 0 0 6px; padding: 0 16px 0 12px; cursor: pointer; transition: border-color .15s, color .15s; }
 .tl-back:hover { color: var(--greenEdge); border-color: var(--green); }
 .tl-top { display: flex; justify-content: flex-start; align-items: center; margin-top: 4px; }
-.tl-next:focus-visible, .tl-chip:focus-visible, .tl-tile:focus-visible, .tl-base:focus-visible, .tl-idx:focus-visible, .tl-grp:focus-visible, .tl-back:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
+.tl-chip:focus-visible, .tl-tile:focus-visible, .tl-base:focus-visible, .tl-idx:focus-visible, .tl-grp:focus-visible, .tl-back:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
 
 /* Big numbers: Lexend, 72px on a phone and 96px on a laptop, with room round them. */
 .tl-eq { font: 800 4.5rem/1.1 var(--fun); letter-spacing: 0; display: flex; flex-wrap: nowrap; white-space: nowrap; justify-content: center; align-items: flex-start; --g: .2em; gap: var(--g); padding: .12em 0; user-select: none; color: var(--ink); }

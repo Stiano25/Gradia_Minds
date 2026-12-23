@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import type { ReactNode } from 'react'
-import { ArrowRight, Check, X } from 'lucide-react'
+import { Check, X } from 'lucide-react'
 import { prettyPowers as pp } from '@/pages/learner/player/prettyPowers'
 import type { SlipLine } from '@/pages/learner/player/marking'
 import type { Feedback } from '@/pages/learner/player/useLessonPlayer'
@@ -8,6 +8,7 @@ import { Hand } from './handwritten'
 import { MathText } from './MathText'
 import { Fx } from './mathFraction'
 import './player.css'
+import { MainButton } from '@/components/ui/MainButton'
 
 /** A short rotating set. Picked once per sheet, so back-to-back right answers rarely repeat. */
 const HEADLINES = ['Yes!', 'You got it!', 'Nice thinking!', "That's the one!", 'Spot on!']
@@ -96,10 +97,9 @@ export function CorrectSheet({ answer, why, flag, children }: CorrectSheetProps)
 /** The big yellow Next that sits inside the sheet. */
 export function SheetNext({ label, onClick }: { label: string; onClick: () => void }) {
   return (
-    <button type="button" className="tl-yes-next" onClick={onClick}>
+    <MainButton className="tl-yes-next" onClick={onClick}>
       {label}
-      <ArrowRight size={22} strokeWidth={3} aria-hidden="true" />
-    </button>
+    </MainButton>
   )
 }
 
@@ -168,9 +168,9 @@ export function CloseSheet({ hint, line, onFix }: { hint: string; line?: SlipLin
             <NumberLine line={line} />
           </div>
         )}
-        <button type="button" className="tl-yes-next ink" onClick={onFix}>
+        <MainButton className="tl-yes-next ink" onClick={onFix}>
           Fix it
-        </button>
+        </MainButton>
       </div>
     </>
   )
@@ -204,10 +204,9 @@ export function QuickBar({ ok, onNext }: { ok: boolean; onNext?: () => void }) {
       </i>
       <b>{ok ? 'Yes!' : 'Not that one'}</b>
       {ok && onNext && (
-        <button type="button" className="tl-cknext" onClick={onNext}>
+        <MainButton small className="tl-cknext" onClick={onNext}>
           Next
-          <ArrowRight size={20} strokeWidth={3} aria-hidden="true" />
-        </button>
+        </MainButton>
       )}
     </div>
   )

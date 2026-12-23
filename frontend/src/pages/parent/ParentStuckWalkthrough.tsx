@@ -1,9 +1,10 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { ArrowLeft, X } from 'lucide-react'
+import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { X } from 'lucide-react'
 import { Avatar } from '@/components/avatars'
 import { isSampleMode, loadWalkthrough, setSelectedChildId, withSample, type SampleWalkthrough, type WalkthroughData } from './home/parentHomeData'
 import { Dock, LoadError, Marked, Maths, Skeleton, Split, Stage, useChildHome, useWide } from './home/parentParts'
+import { BackButton, GhostButton } from '@/components/ui/MainButton'
 
 /** The question with the part to do first underlined. */
 const Underlined = ({ text, part }: { text: string; part?: string }) => {
@@ -23,7 +24,7 @@ const LABELS = ['The question', 'What {name} does', 'Why', 'The right way', 'How
 const Head = ({ title, step, total, label, onBack }: { title: string; step: number; total: number; label: string; onBack: () => void }) => (
   <header className="ph-wk-head">
     <div className="ph-top ph-top-title">
-      <button type="button" className="ph-back" onClick={onBack} aria-label="Back"><ArrowLeft size={24} aria-hidden="true" /></button>
+      <BackButton className="ph-back" onClick={onBack} />
       <h1 className="ph-h ph-h-bar">{title}</h1>
       <span className="ph-top-space" aria-hidden="true" />
     </div>
@@ -93,7 +94,7 @@ export const ParentStuckWalkthrough = () => {
   const label = (i: number) => LABELS[i].replace('{name}', name)
 
   // The approved ending: the next lesson that needs help, or the rest of the subject, then back to the child's home.
-  const backHome = <Link to={withSample('/parent', sample)} className="ph-ghost" onClick={() => setSelectedChildId(home.child.id)}>Back to {name}</Link>
+  const backHome = <GhostButton to={withSample('/parent', sample)} className="ph-ghost" onClick={() => setSelectedChildId(home.child.id)}>Back to {name}</GhostButton>
   const endDock = nextGap ? (
     <Dock
       label={`Next: ${nextGap}`}
@@ -107,7 +108,7 @@ export const ParentStuckWalkthrough = () => {
 
   const endHead = (onBack: () => void) => (
     <div className="ph-top ph-top-title">
-      <button type="button" className="ph-back" onClick={onBack} aria-label="Back"><ArrowLeft size={24} aria-hidden="true" /></button>
+      <BackButton className="ph-back" onClick={onBack} />
       <p className="ph-h ph-h-bar">{title}</p>
       <span className="ph-top-space" aria-hidden="true" />
     </div>
@@ -176,7 +177,7 @@ export const ParentStuckWalkthrough = () => {
   if (step === 5) {
     return frame(
       <div className="ph-top ph-top-title">
-        <button type="button" className="ph-back" onClick={() => setStep(4)} aria-label="Close"><X size={24} aria-hidden="true" /></button>
+        <button type="button" className="mb-back ph-back" onClick={() => setStep(4)} aria-label="Close"><X size={24} aria-hidden="true" /></button>
         <p className="ph-with">With {name}</p>
         <span className="ph-top-space" aria-hidden="true" />
       </div>,
@@ -292,7 +293,7 @@ export const ParentStuckWalkthrough = () => {
           <p className="ph-hand-note ph-hand-green">&ldquo;{data.askLine}&rdquo;</p>
         </div>
       )
-      dock = <Dock label="Do it now" onClick={() => setStep(5)} ghost={<Link to={subjectPath} className="ph-ghost">Remind me later</Link>} />
+      dock = <Dock label="Do it now" onClick={() => setStep(5)} ghost={<GhostButton to={subjectPath} className="ph-ghost">Remind me later</GhostButton>} />
     }
   } else if (step === 0) {
     heading = `${name} keeps getting this one wrong`
@@ -367,7 +368,7 @@ export const ParentStuckWalkthrough = () => {
       </div>
     )
     foot = <p className="ph-sub">{name} redoes this question in the next lesson. You&rsquo;ll see how it went here.</p>
-    dock = <Dock label="Do it now" onClick={() => setStep(5)} ghost={<Link to={subjectPath} className="ph-ghost">Remind me later</Link>} />
+    dock = <Dock label="Do it now" onClick={() => setStep(5)} ghost={<GhostButton to={subjectPath} className="ph-ghost">Remind me later</GhostButton>} />
   }
 
   return frame(

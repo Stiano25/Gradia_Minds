@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { useSignedInRedirect } from './LoginParts'
 import { AuthFrame } from '../auth-ui/AuthFrame'
+import { MainButton } from '@/components/ui/MainButton'
 
 /** Screen 1: two ways in. The learner way is the big one. */
 export const Login = () => {
@@ -22,12 +23,12 @@ export const Login = () => {
     >
       <div className="ax-form">
         <div className="ax-btns">
-          <button type="button" className="ax-btn" onClick={() => navigate('/login/learner')}>
+          <MainButton className="ax-btn" onClick={() => navigate('/login/learner')}>
             I'm a learner
-          </button>
-          <button type="button" className="ax-btn s" onClick={() => navigate('/login/parent')}>
+          </MainButton>
+          <MainButton className="ax-btn" tone="outline" arrow={false} onClick={() => navigate('/login/parent')}>
             I'm a parent
-          </button>
+          </MainButton>
         </div>
         <p className="ax-note">new here? Your parent sets up your Gradia ID and PIN.</p>
         <div className="ax-links">
