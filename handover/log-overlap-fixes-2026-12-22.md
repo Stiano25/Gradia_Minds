@@ -52,3 +52,16 @@ In the project files, `handover/buttons-overlaps-renders/overlaps/`: `sheet-reca
 - A power after a closing bracket is raised, and the bracket has room after a raised number (POW-9.06).
 
 - Recap follow-up: stacked fractions sit inside their highlight and line up with the signs; the tight short-screen spacing now starts at 740px high; a finished recap rests at the top so the title is not cut off; a tapped top number keeps rounded corners. Checked on all recap screens at 360x640, 360x740, 390x844 and 768x1024: nothing hidden, no title cut off, no highlight a fraction sticks out of.
+
+## Checked (84 recaps, 1ad77448 vs after): notes whose arrow lines differ from the data
+| Size | Before | After |
+| --- | --- | --- |
+| 360x640 | 60 | 0 |
+| 360x740 | 58 | 0 |
+| 390x844 | 52 | 0 |
+| 768x1024 | 51 | 0 |
+
+- After: hidden 0, "More below" 0, title cut 0, no text on text, no arrow through text or a note, no crossing arrows.
+- Arrows over 190px at 768x1024: 9 before, 9 after.
+- Some cards are now taller, so the phone auto-fit shows them slightly smaller (seen on RATIO-9.01 and POW-9.08 at 360x740).
+- Details: `buttons-overlaps-renders/overlaps/note-targets.md` and `sheet-note-targets-{360x640,360x740,768x1024}.png`.
