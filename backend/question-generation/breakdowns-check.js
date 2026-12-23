@@ -90,6 +90,48 @@ function sumsIn(s) {
   return runs.map((r) => r.trim()).filter((r) => r.includes('='));
 }
 
+// ---------- numbers written in words, and facts about digits and multiples ----------
+const UNITS = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
+const TENS = ['twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+const WORD = `(?:${[...UNITS, ...TENS, 'hundred', 'thousand', 'million'].join('|')})`;
+// "sixty nine million, sixty six thousand and ninety four" -> the whole number and the number in each group.
+export function wordNumbers(text) {
+  const runs = text.toLowerCase().match(new RegExp(`\\b${WORD}\\b(?:(?:,? and |, | |-)${WORD}\\b)*`, 'g')) || [];
+  const out = [];
+  for (const run of runs) {
+    let total = 0, group = 0;
+    for (const w of run.split(/[^a-z]+/)) {
+      if (UNITS.includes(w)) group += UNITS.indexOf(w);
+      else if (TENS.includes(w)) group += 20 + 10 * TENS.indexOf(w);
+      else if (w === 'hundred') group = (group || 1) * 100;
+      else if (w === 'thousand' || w === 'million') { out.push(group || 1); total += (group || 1) * (w === 'million' ? 1e6 : 1e3); group = 0; }
+    }
+    out.push(total + group);
+    if (group) out.push(group);
+  }
+  return out;
+}
+
+// A line that states a list or an end of a number: "Digits of 4,395: 4, 3, 9, 5". Each kind is proved.
+const isPrimeNumber = (n) => n > 1 && Array.from({ length: Math.floor(Math.sqrt(n)) - 1 }, (_, i) => i + 2).every((d) => n % d);
+const FACT = /^(Even ends|Odd ends|Primes|(\d+) times table|Digits of ([\d,]+)|Last (digit|two digits|three digits) of ([\d,]+)): (\d[\d,]*(?:, \d[\d,]*)*)$/;
+export function fact(line) {
+  const m = FACT.exec(line.replace(/[*[\]]/g, ''));
+  if (!m) return null;
+  const [, kind, k, whole, end, of, listed] = m;
+  const list = listed.split(', ');
+  const ns = list.map((x) => Number(x.replace(/,/g, '')));
+  const plain = (x) => x.replace(/,/g, '');
+  let ok;
+  if (kind === 'Even ends') ok = ns.every((n) => n < 10 && n % 2 === 0);
+  else if (kind === 'Odd ends') ok = ns.every((n) => n < 10 && n % 2 === 1);
+  else if (kind === 'Primes') ok = ns.every(isPrimeNumber);
+  else if (k) ok = ns.length > 2 && ns.every((n) => n % Number(k) === 0);
+  else if (whole) ok = list.join('') === plain(whole);
+  else ok = list.length === 1 && plain(of).endsWith(list[0]) && list[0].length === { digit: 1, 'two digits': 2, 'three digits': 3 }[end];
+  return { ok, needs: k ?? whole ?? of, gives: list };
+}
+
 // ---------- what a screen shows ----------
 const flat = (t) => String(t).replace(/[*[\]()]/g, '').replace(/-/g, '−').replace(/bigger than/gi, 'more than').replace(/\s+/g, ' ').trim().toLowerCase();
 const segText = (segs) => segs.map((x) => (typeof x === 'string' ? x : x.t)).join('');
@@ -402,6 +444,14 @@ export function checkBreakdown(bd, { text, answer, earlier, distractors, steps }
   tokensOf(`${lead}${text ?? joined} ${appended}`).forEach(allow);
   tokensOf(joined).filter(allowed).forEach(allow);
   if (joined.includes('%')) allow('10');
+  wordNumbers(joined).forEach((n) => allow(String(n)));
+  const facts = [];
+  for (const line of strings) {
+    const f = fact(line);
+    if (!f) continue;
+    if (f.ok) facts.push(f);
+    else bad(`false fact "${line}"`);
+  }
   for (const sc of bd.s) {
     if (sc.t === 'check') sc.o.forEach((o, i) => { if (i !== sc.r) tokensOf(o).forEach(allow); });
     // Jumps and their size are proved by the number line check below.
@@ -411,6 +461,7 @@ export function checkBreakdown(bd, { text, answer, earlier, distractors, steps }
   const take = (t) => { if (!seen.has(t)) { allow(t); seen.add(t); return true; } return false; };
   for (let changed = true; changed;) {
     changed = false;
+    for (const f of facts) if (!f.needs || allowed(f.needs)) for (const t of f.gives) if (take(t)) changed = true;
     for (const [sum, out] of rounded) if (tokensOf(sum).every(allowed) && take(out)) changed = true;
     for (const sides of chains) {
       if (!sides.some((x) => tokensOf(x).every(allowed))) continue;

@@ -30,7 +30,7 @@ function recover(mod, band, q) {
 }
 
 const only = process.argv.slice(2);
-const recipes = fs.readdirSync(RECIPES).filter((f) => !['lib.js', 'settle.js'].includes(f) && f.endsWith('.js')).sort();
+const recipes = fs.readdirSync(RECIPES).filter((f) => !['lib.js', 'settle.js', 'whl-lib.js'].includes(f) && f.endsWith('.js')).sort();
 const mods = await loadModules();
 fs.mkdirSync(OUT, { recursive: true });
 

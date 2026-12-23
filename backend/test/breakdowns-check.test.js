@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { checkBreakdown, checkFile, evaluate, factsFor, servedQuestions, shownText, PLAYER, OUT } from '../question-generation/breakdowns-check.js';
+import { checkBreakdown, checkFile, evaluate, fact, factsFor, wordNumbers, servedQuestions, shownText, PLAYER, OUT } from '../question-generation/breakdowns-check.js';
 import fractions from '../question-generation/templates/FRAC-8.03.js';
 import fractionsRecipe from '../question-generation/breakdowns/FRAC-8.03.js';
 import { stripTypingInstructions } from '../question-generation/export-player.js';
@@ -202,4 +202,16 @@ test('powers in a sum are worked exactly', () => {
   const i = s.draw.lines.findIndex((l) => l.includes('^') && l.includes('='));
   s.draw.lines[i] = s.draw.lines[i].replace(/\^(−?)(\d+)/, (_, m, d) => `^${m}${Number(d) + 1}`);
   assert.ok(checkBreakdown(bd, facts).some((e) => e.startsWith('false sum')));
+});
+
+test('numbers in words are read, and a false digit or times-table fact is rejected', () => {
+  assert.deepEqual(wordNumbers('sixty nine million, sixty six thousand and ninety four'), [69, 66, 69066094, 94]);
+  assert.equal(fact('Digits of 4,395: 4, 3, 9, 5').ok, true);
+  assert.equal(fact('Digits of 4,395: 4, 3, 9, 6').ok, false);
+  assert.equal(fact('6 times table: 6, 12, 18').ok, true);
+  assert.equal(fact('6 times table: 6, 12, 19').ok, false);
+  assert.equal(fact('Primes: 2, 3, 9').ok, false);
+  assert.equal(fact('Even ends: 0, 2, 5').ok, false);
+  assert.equal(fact('Last two digits of 4,659: 59').ok, true);
+  assert.equal(fact('Last two digits of 4,659: 65').ok, false);
 });
