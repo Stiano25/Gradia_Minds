@@ -173,7 +173,7 @@ function ladder(L, F, part, text, pulled) {
       pulled ? used('F', '0.5 m closer', 'Tap how the foot moves.', 'The foot is nearer the wall.') : used('F', `${dec(F, 1)} m out`, 'Tap how far out the foot is.', 'That is along the ground.'),
       asks(phrase, 'The height on the wall.'),
     ],
-    short: pulled ? ['Ladder ', key('L', `${l} m long`, 'y'), ', foot pulled ', key('F', '0.5 m closer', 'y'), '. Find ', key('asked', phrase, 'u'), '.'] : ['Ladder ', key('L', `${l} m long`, 'y'), ', foot ', key('F', `${dec(F, 1)} m out`, 'y'), '. Find ', key('asked', phrase, 'u'), '.'],
+    short: pulled ? ['Ladder ', key('L', `${l} m long`, 'y'), ', foot pulled ', key('F', '0.5 m closer', 'y'), '. Find the ', key('asked', 'new height', 'u'), '.'] : ['Ladder ', key('L', `${l} m long`, 'y'), ', foot ', key('F', `${dec(F, 1)} m out`, 'y'), '. Find ', key('asked', phrase, 'u'), '.'],
     s: [
       work('Wall, ground and ladder make a triangle.', { lines: ['Height squared: ladder squared take away foot squared'] }, 'This is Pythagoras, with a right angle below.', { step: 0 }),
       ...(pulled ? [work('Find the new distance out.', { lines: [`${dec(F, 1)} − 0.5 = ${f}`] }, `The foot is now ${f} metres out.`, { step: 0 })] : []),
