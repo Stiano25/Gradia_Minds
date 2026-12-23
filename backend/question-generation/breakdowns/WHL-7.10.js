@@ -49,7 +49,9 @@ function remainder(n, k, part, text, { marks, short, shown = text } = {}) {
 function which(order, k, part, text) {
   const right = order.find((n) => n % k === 0);
   const list = order.join(', ');
-  const s = [howMany(k, part), ...order.flatMap((n) => [cutScreen(n, k, part), testScreen(Number(tail(n, k)), k, part)]),
+  const s = [howMany(k, part), ...order.flatMap((n, i) => (i
+    ? [work(`Test ${num(n)}.`, { lines: [tailLine(n, k), ...fits(Number(tail(n, k)), k)] }, Number(tail(n, k)) % k ? 'Something is left, so it fails.' : 'Nothing is left, so it passes.', { step: step(k), ...notes(part, NOTES) })]
+    : [cutScreen(n, k, part), testScreen(Number(tail(n, k)), k, part)])),
     check(`Which number passes the ${k} test?`, order.map(String), String(right), `${right}. Its end is in the table.`, 'Find the one with nothing left over.', { step: 3, is: String(right), ...notes(part, NOTES) }),
     work('That one passes.', { lines: [`[${right}]`] }, 'The others have something left over.', { step: 3 })];
   return build({
@@ -64,26 +66,34 @@ function which(order, k, part, text) {
 function missing(mask, k, part, text) {
   const shownMask = mask.map((x) => (x === 'x' ? '■' : x)).join('');
   const end = shownMask.slice(-LEN[k]);
-  const fill = (d) => end.replace('■', d);
+  const fill = (x) => Number(end.replace('■', x));
+  const low = fill(0);
   let d = 0;
-  while (Number(fill(d)) % k) d++;
-  const tried = Array.from({ length: d + 1 }, (_, i) => fill(i));
+  while (fill(d) % k) d++;
+  // With the box last, the next table number is found directly. Elsewhere, try each digit in turn.
+  const atEnd = end.endsWith('■');
+  const line = atEnd && d ? `${fill(d)} − ${low} = [${d}]` : `[${d}]`;
   const s = [
     howMany(k, part),
     work('Cut off the end with the box.', { lines: [shownMask, end] }, 'Only this end decides the test.', { step: 0, ...notes(part, NOTES) }),
-    work('Try zero first, then count up.', { lines: [`Filled ${end}: ${tried.join(', ')}`] }, 'Stop at the first one in the table.', { step: step(k), ...notes(part, NOTES) }),
+    work('Put zero in the box first.', { lines: [`Filled ${end}: ${atEnd ? end.replace('■', '0') : Array.from({ length: 10 }, (_, x) => end.replace('■', x)).join(', ')}`] }, atEnd ? 'Zero is the smallest digit.' : 'Go from the smallest digit upwards.', { step: step(k), ...notes(part, NOTES) }),
+    yn(`Is ${low} in the ${k} table?`, d === 0, d === 0 ? 'Yes. Nothing is left over.' : 'No. Something is left over.', 'Count up in the table.', { step: step(k), draw: { lines: [String(low)] } }),
+    work(`See where ${low} falls in the table.`, { lines: fits(low, k) }, d ? 'Something is left, so go higher.' : 'Nothing is left. Zero works.', { step: step(k) }),
   ];
-  tried.forEach((t, i) => {
-    const pass = i === d;
-    if (i === 0) s.push(yn(`Is ${Number(t)} in the ${k} table?`, pass, pass ? 'Yes. Nothing is left over.' : 'No. Something is left over.', 'Count up in the table.', { step: step(k), draw: { lines: [String(Number(t))] } }));
-    s.push(work(`Test ${Number(t)}.`, { lines: fits(Number(t), k) }, pass ? 'Nothing left. This digit works.' : 'Something is left. Try the next digit.', { step: step(k) }));
-  });
-  s.push(work('Read the digit in the box.', { lines: [shownMask, `Digits of ${Number(fill(d))}: ${String(Number(fill(d))).split('').join(', ')}`, `[${d}]`] }, 'The box holds the first digit that worked.', { step: 3, ans: String(d), ...notes(part, NOTES) }));
+  if (d && atEnd) {
+    s.push(
+      work('Go on to the next table number.', { lines: [`${low} − ${low % k} = ${low - (low % k)}`, `${low - (low % k)} + ${k} = ${fill(d)}`] }, 'This is the first one that fits.', { step: step(k), ...notes(part, NOTES) }),
+      work('Find the digit that was added.', { lines: [line] }, 'That digit goes in the box.', { step: 3, ans: String(d), ...notes(part, NOTES) }),
+    );
+  } else {
+    for (let x = 1; x <= d; x++) s.push(work(`Test ${fill(x)}.`, { lines: fits(fill(x), k) }, x === d ? 'Nothing left. This digit works.' : 'Something is left. Try the next digit.', { step: step(k), ...notes(part, NOTES) }));
+    s.push(work('Read the digit in the box.', { lines: [shownMask, `Digits of ${fill(d)}: ${String(fill(d)).split('').join(', ')}`, line] }, 'It is the first digit that worked.', { step: 3, ans: String(d), ...notes(part, NOTES) }));
+  }
   return build({
     part, shown: text,
     marks: [mark('n', shownMask, 'g', 'Tap the number with the box.', 'One digit is hidden.'), mark('k', `divisible by ${k}`, 'y', 'Tap the test to pass.', `Use the test for ${k}.`), asks('smallest digit', 'The lowest digit that works.')],
     short: [key('n', shownMask, 'g'), ' is ', key('k', `divisible by ${k}`, 'y'), '. The ', key('asked', 'smallest digit', 'u'), ' for ■?'],
-    s, lines: [`[${d}]`], sub: `The smallest digit is ${d}.`,
+    s, lines: [line], sub: `The smallest digit is ${d}.`,
   });
 }
 

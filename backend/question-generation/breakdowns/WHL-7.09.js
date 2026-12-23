@@ -18,10 +18,14 @@ function digitSum(n, served, { ans, ask = true } = {}) {
     work('Add all the digits.', { lines: [digitLine(n), addLine(xs, !!ans)] }, `The digit sum of ${num(n)} is ${t}.`, { step: 0, ...(ans ? { ans: String(t) } : {}), ...notes(served, NOTES) }),
   ];
 }
-const inTable = (t, k, served, { ask = true } = {}) => [
-  ...(ask ? [yn(`Is ${t} in the ${k} times table?`, t % k === 0, t % k === 0 ? `Yes. ${t} is in that table.` : `No. ${t} is not in that table.`, 'Count up in that table.', { step: k === 3 ? 1 : 2, draw: { lines: [table(k, t + k)] }, ...notes(served, NOTES) })] : []),
-  work(`Look for ${t} in the table.`, { lines: [table(k, t + k)] }, t % k === 0 ? `${t} is there, so it passes.` : `${t} is not there, so it fails.`, { step: k === 3 ? 1 : 2, ...notes(served, NOTES) }),
+const inTable = (t, k, served) => [
+  yn(`Is ${t} in the ${k} times table?`, t % k === 0, t % k === 0 ? `Yes. ${t} is there, so it passes.` : `No. ${t} is not there, so it fails.`, 'Count up in that table.', { step: k === 3 ? 1 : 2, draw: { lines: [table(k, t + k)] }, ...notes(served, NOTES) }),
 ];
+// Once the method is shown, each other number takes one screen.
+const testOne = (n, served) => {
+  const t = ds(n);
+  return work(`Test ${num(n)}.`, { lines: [digitLine(n), addLine(digits(n)), table(9, t + 9)] }, t % 9 === 0 ? `${t} is in the table, so it passes.` : `${t} is not in the table, so it fails.`, { step: 2, ...notes(served, NOTES) });
+};
 
 const nmark = (text, t, say = 'This is the number to test.') => mark('n', t, 'g', 'Tap the number.', say);
 
@@ -67,7 +71,7 @@ function count(nums, part, text) {
   const line = hits > 1 ? `${ones(hits)} = [${hits}]` : `[${hits}]`;
   const list = nums.join(', ');
   const s = [rule(9, part)];
-  nums.forEach((n, i) => s.push(...digitSum(n, part, { ask: !i }), ...inTable(ds(n), 9, part, { ask: !i })));
+  nums.forEach((n, i) => s.push(...(i ? [testOne(n, part)] : [...digitSum(n, part), ...inTable(ds(n), 9, part)])));
   s.push(work('Count the ones that pass.', { lines: [line] }, 'Count one for each pass.', { step: 2, ans: String(hits), ...notes(part, NOTES) }));
   return build({
     part, shown: text,
@@ -80,7 +84,7 @@ function count(nums, part, text) {
 function which(order, part, text) {
   const right = order.find((n) => ds(n) % 9 === 0);
   const nums = new RegExp(`${order.slice(0, -1).join(', ')} or ${order.at(-1)}`).exec(text)[0];
-  const s = [rule(9, part), ...order.flatMap((n, i) => [...digitSum(n, part, { ask: !i }), ...inTable(ds(n), 9, part, { ask: false })]),
+  const s = [rule(9, part), ...order.flatMap((n, i) => (i ? [testOne(n, part)] : [...digitSum(n, part), ...inTable(ds(n), 9, part)])),
     check('Which number passes the test for nine?', order.map(String), String(right), `${right}. Its digit sum is in the table.`, 'Find the total that was in the table.', { step: 2, is: String(right), ...notes(part, NOTES) }),
     work('That one passes.', { lines: [`[${right}]`] }, 'The others do not pass.', { step: 2 })];
   return build({

@@ -30,7 +30,7 @@ function keep(xs, served) {
   return [
     ...sharedScreens(xs, served),
     ...(differ ? [check('The counts differ. Which do you keep?', ['The fewest copies', 'The most copies', 'All copies added'], 'The fewest copies', 'Yes. Each number must hold them.', 'Every number must be able to give them.', { step: 2, ...notes(served, NOTES) })] : []),
-    work('Keep the shared primes, fewest copies.', { lines: shared(xs).map(({ p, k }) => `${times(p, k).join(' × ')}${k > 1 ? ` = ${p ** k}` : ''}`) }, 'One line for each shared prime.', { step: 2, ...notes(served, NOTES) }),
+    ...(shared(xs).every((g) => g.k === 1) ? [] : [work('Keep the shared primes, fewest copies.', { lines: shared(xs).map(({ p, k }) => `${times(p, k).join(' × ')}${k > 1 ? ` = ${p ** k}` : ''}`) }, 'One line for each shared prime.', { step: 2, ...notes(served, NOTES) })]),
   ];
 }
 const multiply = (xs, served, last = true) => work('Multiply the primes you kept.', { lines: [last ? `${kept(xs).join(' × ')} = [${num(gcdOf(xs))}]` : `${kept(xs).join(' × ')} = ${num(gcdOf(xs))}`] }, 'This is the highest common factor.', { step: 3, ...(last ? { ans: String(gcdOf(xs)) } : {}), ...notes(served, NOTES) });

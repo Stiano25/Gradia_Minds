@@ -59,8 +59,7 @@ function count(n, part, shown, hence) {
   const s = [
     ...(hence ? divide(n, part, false) : [first(n, part), ...divide(n, part)]),
     check('Which primes do you count?', ['Every one, repeats too', 'Only the different ones'], 'Every one, repeats too', 'Yes. Each copy counts.', 'Read the question about repeats.', { step: 3, ...notes(part, NOTES) }),
-    work('List every prime you divided by.', { lines: [long(n)] }, 'One prime for each division.', { step: 3 }),
-    work('Count the primes in that list.', { lines: [`Primes in ${long(n)}: ${c}`, `[${c}]`] }, 'Each copy counts once.', { step: 3, ans: String(c), ...notes(part, NOTES) }),
+    work('Count every prime you divided by.', { lines: [`Primes in ${long(n)}: ${c}`, `[${c}]`] }, 'Each copy counts once.', { step: 3, ans: String(c), ...notes(part, NOTES) }),
   ];
   const phrase = /[Hh]ow many primes/.exec(shown)[0];
   return build({

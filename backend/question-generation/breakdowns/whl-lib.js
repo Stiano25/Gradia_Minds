@@ -43,8 +43,8 @@ export function solve(kind, xs, served, mistakes, { at = [0, 1, 2, 3], last = tr
       lcm ? 'Each number must go into the answer.' : 'The answer must divide every number.', { step: at[1], ...notes(served, mistakes) }),
     ...(differ ? [check('The counts differ. Which do you keep?', ['The fewest copies', 'The most copies', 'All copies added'], count, lcm ? 'Yes. That fits every number.' : 'Yes. Every number can give them.',
       lcm ? 'The answer must hold each number.' : 'Every number must be able to give them.', { step: at[2], ...notes(served, mistakes) })] : []),
-    work(`Keep ${lcm ? 'each prime, most copies' : 'the shared primes, fewest copies'}.`,
-      { lines: gs.map(({ p, k }) => copies(p, k).join(' × ')) }, 'One line for each prime.', { step: at[2], ...notes(served, mistakes) }),
+    ...(gs.every((g) => g.k === 1) ? [] : [work(`Keep ${lcm ? 'each prime, most copies' : 'the shared primes, fewest copies'}.`,
+      { lines: gs.map(({ p, k }) => copies(p, k).join(' × ')) }, 'One line for each prime.', { step: at[2], ...notes(served, mistakes) })]),
     work('Multiply the primes you kept.', { lines: [`${gs.flatMap(({ p, k }) => copies(p, k)).join(' × ')} = ${end ? `[${num(value)}]` : num(value)}`] },
       lcm ? 'This is the lowest common multiple.' : 'This is the highest common factor.', { step: at[3], ...(last ? { ans: String(value) } : {}), ...notes(served, mistakes) }),
   ];
