@@ -97,3 +97,41 @@ export function mineFor(served, lines) {
   }
   return Object.keys(out).length ? { mine: out } : {};
 }
+
+// ---------- fraction lessons ----------
+// A fraction as the question writes it: { w, n, d } -> "2 1/3".
+export const mix = ({ w = 0, n, d }) => (n === 0 ? `${w}` : w ? `${w} ${n}/${d}` : `${n}/${d}`);
+// The tap line that says what a fraction means.
+export const means = (o) => (o.w
+  ? `${mix(o)} is ${o.w} whole ${o.w === 1 ? 'one' : 'ones'} and ${o.n} of ${o.d} pieces.`
+  : `${mix(o)}: cut into ${o.d} equal pieces, take ${o.n}.`);
+
+// Find one bottom for several fractions { n, d }. `lines` show each bottom going into it.
+export function commonBottom(fracs) {
+  const L = fracs.reduce((l, f) => lcm(l, f.d), 1);
+  const ds = [...new Set(fracs.map((f) => f.d))];
+  const lines = ds.filter((d) => d !== L).map((d) => `${d} × ${L / d} = ${L}`);
+  const after = lines.length < ds.length
+    ? `${L} is already a bottom here, so use ${L}.`
+    : `Every bottom goes into ${L}. That is the smallest such number.`;
+  const raw = fracs.map((f) => f.n * (L / f.d));
+  const changed = fracs.map((f, i) => ({ ...f, raw: raw[i] })).filter((f) => f.d !== L);
+  return { L, raw, lines, after, changed };
+}
+
+// "Cut both into 24ths": a check on the first fraction that changes, then every rewrite.
+export function rewrite(c, step) {
+  if (!c.changed.length) return [];
+  const f = c.changed[0];
+  const k = c.L / f.d;
+  const right = `${f.raw}/${c.L}`;
+  // Slips: kept the top; added the same number to the top; changed the top by one too many.
+  const slips = [`${f.n}/${c.L}`, `${f.n + c.L - f.d}/${c.L}`, `${f.raw + 1}/${c.L}`];
+  return [
+    check(`What is ${f.n}/${f.d} with bottom ${c.L}?`, [...new Set([right, ...slips])].slice(0, 3), right,
+      `${right}. Top and bottom both times ${k}.`, `The bottom was multiplied by ${k}. Do the same to the top.`,
+      { step, only: 1, is: `${f.n}/${f.d}`, draw: { lines: [`${f.n}/${f.d} = ?`] } }),
+    work('Rewrite with the new bottom.', { lines: c.changed.map((x) => `${x.n}/${x.d} = ${x.raw}/${c.L}`) },
+      'Same amount, smaller pieces. Multiply top and bottom alike.', { step }),
+  ];
+}
