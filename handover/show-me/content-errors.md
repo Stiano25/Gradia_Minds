@@ -25,3 +25,9 @@ Screen numbers count from 1 in each lesson's `.screens.json`.
 | FRAC-8.03 t-exam-farmer (b), after the full-plots fix | `fullPlots` tags its wrong answers with mistake m5, but the lesson has only m1 to m4. The generator silently drops every version with a part plot, so all 7 served versions divide exactly and the rounding down is never practised. Suggested: add mistake m5 (step s5), then rebuild the questions and the breakdowns; the breakdown for a part plot is ready |
 
 The farmer (m5) and INT-8.03 m4 rows are fixed on fix/deeper-lesson-check, which is merged into feat/show-me-breakdown.
+
+## Found while building the FRAC-7.01 to 7.07 breakdowns (23 Dec), not changed
+| Where | Problem |
+|---|---|
+| FRAC-7.01 ordering questions (t-std-ascending, t-std-descending, t-exam-order-three) | The question says "Type them with a comma between each", but the stored answer is shown as "2/5 and 1/2 and 3/4". Commas are accepted; only the shown answer disagrees. The breakdown's answer line has to show the stored string |
+| FRAC-7.03 t-easy-cloth-word | "has 5/6 metres of cloth and uses 1/6 metres" reads wrongly. Suggested: "5/6 of a metre ... 1/6 of a metre" |
