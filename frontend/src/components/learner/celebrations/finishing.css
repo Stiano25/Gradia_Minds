@@ -48,11 +48,7 @@
 .fm-chip.pri { background: #05BE55; color: #14111F; border-color: #05BE55; }
 .fm-chips.st { align-items: stretch; }
 .fm-chips.st .fm-chip { text-align: center; }
-.fm-chip:focus-visible, .fm-rate button:focus-visible, .fm-play:focus-visible, .fm-cl:focus-visible { outline: 3px solid #FFC81E; outline-offset: 2px; }
-.fm-rate { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
-.fm-rate button { padding: 12px 16px; min-height: 48px; border-radius: 16px; border: 1.5px solid rgba(255, 255, 255, .35); background: transparent; color: #fff; font: 600 15px Lexend, sans-serif; cursor: pointer; }
-.fm-ask { align-self: stretch; text-align: right; }
-.fm-ask p { margin: 0 0 8px; font-size: 15px; color: #d4d1df; }
+.fm-chip:focus-visible, .fm-play:focus-visible, .fm-cl:focus-visible { outline: 3px solid #FFC81E; outline-offset: 2px; }
 
 /* 1B voice note */
 .fm-voice { background: radial-gradient(70% 34% at 50% 22%, rgba(5, 190, 85, .2) 0, rgba(5, 190, 85, 0) 70%), linear-gradient(180deg, #1C1A27, #14111F); }
@@ -315,13 +311,15 @@
 .fm-head-line { position: absolute; top: 4px; bottom: 4px; width: 2px; border-radius: 2px; background: #fff; pointer-events: none; }
 .fm-vn .fm-tip { position: absolute; bottom: calc(100% - 8px); left: 0; right: 0; margin: 0 auto; width: max-content; max-width: 100%; text-align: left; line-height: 1.35; z-index: 9; box-shadow: 0 10px 20px -8px rgba(0, 0, 0, .6); }
 .fm-voice .fm-chips { padding-top: 8px; }
-.fm-vask { margin-top: 16px; }
 .fm-voice .fm-wait { visibility: hidden; }
 .fm-voice .fm-wait .fm-chip { animation: none; }
 /* step-back on the voice note: the lead button across, the other two share the row under it, at every width */
 .fm-voice .fm-chips.sb { flex-wrap: wrap; }
 .fm-voice .fm-chips.sb .fm-chip { flex: 1 1 auto; }
 .fm-voice .fm-chips.sb .fm-chip.pri { flex-basis: 100%; }
+/* "Show me" offered: it is the one big button, the other choices are quiet words under it */
+.fm-voice .fm-chips.sm .fm-chip.pri { min-height: 72px; font-size: 21px; }
+.fm-voice .fm-chips.sm .fm-chip:not(.pri) { min-height: 44px; padding-top: 10px; padding-bottom: 10px; border-color: transparent; background: transparent; color: #d4d1df; font-size: 15px; }
 
 /* story: the pencil card, its note, and the last frame */
 .fm-inked { display: flex; align-items: flex-start; justify-content: center; gap: 4px; margin: 0; font: 500 16px/1.3 'Shantell Sans', Caveat, cursive; color: #038A43; animation: fm-in .4s .5s both; }
@@ -334,10 +332,6 @@
 .fm-f3 button { position: relative; z-index: 8; }
 .fm-f3 .fm-go.arrow { min-height: 62px; }
 .fm-links { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 20px; }
-.fm-f3 .fm-ask { align-self: center; text-align: center; position: relative; z-index: 8; }
-.fm-f3 .fm-ask .fm-rate { justify-content: center; }
-.fm-f3 .fm-rate button { color: #14111F; border-color: rgba(20, 17, 31, .35); }
-.fm-f3 .fm-ask p { color: #4b4759; }
 .fm-f2 { overflow-y: auto; }
 
 /* round done on a short phone (360 x 640): the avatar and the gaps give way, so nothing is cut off behind the buttons */
@@ -351,21 +345,10 @@
   .fm-voice .fm-cap { margin-top: 12px; margin-left: 20px; margin-right: 20px; }
   .fm-voice .fm-cap .l0 { font-size: 26px; margin-bottom: 4px; }
   .fm-voice .fm-cap .l1, .fm-voice .fm-cap .l2 { font-size: 16px; line-height: 1.35; margin-top: 4px; }
-  .fm-voice .fm-ask p { margin-bottom: 6px; }
-  .fm-voice .fm-rate { gap: 6px; flex-wrap: nowrap; }
-  .fm-voice .fm-rate button { padding-left: 12px; padding-right: 12px; white-space: nowrap; }
   /* the chat and the voice note: tighter buttons */
-  .fm-rate button { min-height: 44px; padding-top: 8px; padding-bottom: 8px; }
   .fm-voice .fm-chips, .fm-chat .fm-chips { gap: 8px; padding-top: 8px; padding-bottom: calc(env(safe-area-inset-bottom) + 12px); }
   .fm-voice .fm-chip, .fm-chat .fm-chip { min-height: 48px; padding-top: 12px; padding-bottom: 12px; }
   .fm-chat .fm-msgs { gap: 8px; }
-  /* story, the last frame: with the question showing, the card gets smaller so everything fits */
-  .fm-f3:has(.fm-ask) { padding-top: 62px; gap: 6px; }
-  .fm-f3:has(.fm-ask) .fm-card { zoom: .66; }
-  .fm-f3:has(.fm-ask) .h { font-size: 30px; }
-  .fm-f3 .fm-ask p { margin-bottom: 4px; }
-  .fm-f3 .fm-rate { flex-wrap: nowrap; gap: 6px; }
-  .fm-f3 .fm-rate button { padding-left: 12px; padding-right: 12px; white-space: nowrap; }
   /* story, the steps frame */
   .fm-srs { margin-top: 14px; gap: 12px; }
 }
@@ -396,10 +379,6 @@
   .fm-voice .fm-chips { grid-column: 3; grid-row: 5; padding: 24px 0 12px; min-height: 0; }
   .fm-chips.sb { flex-wrap: nowrap; }
   .fm-chips.sb .fm-chip.pri { width: auto; }
-  .fm-chat .fm-ask { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
-  .fm-chat .fm-ask p { margin: 0; }
-  .fm-chat .fm-rate { flex-wrap: nowrap; }
-  .fm-chat .fm-rate button { padding: 8px 10px; font-size: 14px; white-space: nowrap; }
   .fm-voice.fm-talk .fm-bigav { animation: fm-breathe 1.3s ease-in-out infinite; }
   /* story: the scene fills the window; words and buttons keep a readable width */
   .fm-ph.fm-story { max-width: none; }

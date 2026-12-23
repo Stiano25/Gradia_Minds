@@ -304,7 +304,7 @@ function RoundState({ width }: { width?: number }) {
   )
 }
 
-function SummaryState({ ask, width }: { ask: boolean; width?: number }) {
+function SummaryState({ width }: { width?: number }) {
   return (
     <Frame at={12} width={width}>
       {() => (
@@ -315,8 +315,6 @@ function SummaryState({ ask, width }: { ask: boolean; width?: number }) {
           steps={STEPS}
           missCounts={{ b: 1 }}
           failedSteps={['b']}
-          askCheckin={ask}
-          onRate={noop}
           onAnother={noop}
         />
       )}
@@ -571,9 +569,7 @@ export function PlayerPreview() {
     case 'round':
       return <RoundState width={width} />
     case 'summary':
-      return <SummaryState ask={false} width={width} />
-    case 'summary-ask':
-      return <SummaryState ask width={width} />
+      return <SummaryState width={width} />
     case 'notes':
       return <NotesStage width={width} />
     case 'show':

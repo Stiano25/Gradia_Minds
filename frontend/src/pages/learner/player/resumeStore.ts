@@ -26,6 +26,7 @@ export function clearResume(nodeId: string) {
 /** Which of the three steps the learner was in: 1 Show me, 2 Try it, 3 On my own. */
 const STEP_OF_PHASE: Record<string, 1 | 2 | 3> = {
   iDo: 1,
+  // Saved by an older version of the player; it now reopens on the check.
   hardestLine: 1,
   youDo: 2,
   confirm: 2,

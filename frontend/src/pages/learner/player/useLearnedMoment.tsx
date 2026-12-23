@@ -139,5 +139,7 @@ export function useLearnedMoment(opts: { nodeId: string; title: string; steps: s
       />
     )
   }
-  return { gate, stage: node, card }
+  /** The card moment comes next: the round just done made this lesson Learned or Mastered. */
+  const pending = !!after && !!me && !shown.current
+  return { gate, stage: node, card, pending }
 }

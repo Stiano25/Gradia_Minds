@@ -365,3 +365,10 @@ These are already in the project instructions as rules 38 to 51:
 - Branch feat/shorter-parent-onboarding. Details: handoff-shorter-onboarding-2026-12-22.md.
 - Lesson try is a few screens per grade (squares, sharing KSh 500, cubes). Gradia ID is made automatically and can be changed on the hand-over screen.
 - Checked at 360, 390, 768, 1280 with a mocked server. Not yet run against the real backend. Waiting for Stiano's review.
+
+## End of a round: "Show me" first (Dec 23)
+
+- Stiano: "Show me" is the main, biggest button; it is not offered again once the correction has been seen; "How was this round?" and "Tap the step that was hardest to follow" are removed.
+- Card rule kept as it was: after the correction, a lesson that has just become Learned goes to the card (the last button reads "See your card"); otherwise the next round.
+- Database, routes and saved answers are unchanged. `tapped_line` is now always sent empty. Ratings already waiting in a browser are still sent.
+- A place saved on the removed step question reopens on the check.
