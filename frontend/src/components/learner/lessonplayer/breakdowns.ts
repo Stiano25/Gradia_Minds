@@ -16,8 +16,8 @@ export type Mine = Record<string, string>
 
 export type Screen =
   | { t: 'tap'; k: string; ins: string; after: string; dim?: 1 }
-  | { t: 'check'; ins: string; o: string[]; r: number; ok: string; no: string; step?: number; draw?: Draw; only?: 1; is?: string; mine?: Mine; full?: 1 }
-  | { t: 'work'; step?: number; ins: string; draw: Draw; after: string; ans?: string; mine?: Mine; only?: 1 }
+  | { t: 'check'; ins: string; o: string[]; r: number; ok: string; no: string; step?: number; draw?: Draw; only?: 1; is?: string; mine?: Mine; full?: 1; nonum?: 1 }
+  | { t: 'work'; step?: number; ins: string; draw: Draw; after: string; ans?: string; mine?: Mine; only?: 1; nonum?: 1; rule?: string }
 
 export interface Breakdown { text: Seg[]; short?: Seg[]; s: Screen[]; done: { draw: Draw; sub: string }; ans: string }
 

@@ -19,7 +19,7 @@ const AREA = ['What is the area', 'Area is length times width.'];
 const ASKED = {
   't-easy-mixed-times-whole': ['Work out', 'You want the two numbers multiplied.'],
   't-easy-one-and-a-half': ['Multiply', 'You want the two numbers multiplied.'],
-  't-easy-mixed-times-unit': ['Find the product', 'Product means the answer to a times sum.'],
+  't-easy-mixed-times-unit': ['Find the product', 'Product means multiply.'],
   't-easy-jug-word': ['How many litres', 'You want the litres altogether.', (a) => `That is ${a} litres of milk.`],
   't-std-plain': ['Work out', 'You want the two numbers multiplied.'],
   't-std-area-word': [...AREA, (a) => `The area is ${a} square metres.`],

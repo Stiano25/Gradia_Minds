@@ -14,7 +14,7 @@ const ASKED = {
   't-easy-half-of-unit': ['Work out', 'You want the result of the times.'],
   't-easy-unit-times': ['Multiply', 'You want the two fractions multiplied.'],
   't-easy-of-simple': ['Find', 'You want a part of a part.'],
-  't-std-part-of-part': ['What is', 'You want a part of part of the field.', (a) => `That is ${a} of the field.`],
+  't-std-part-of-part': ['What is', 'You want a part of a part of the field.', (a) => `That is ${a} of the field.`],
   't-std-plain': ['Multiply', 'You want the two fractions multiplied.'],
   't-std-cancel-first': ['Cancel a common factor first', 'Make the numbers smaller before you multiply.'],
   't-easy-class-word': ['What fraction of the whole class', 'You want a fraction of everyone.', (a) => `${a} of the class are girls who walk.`],

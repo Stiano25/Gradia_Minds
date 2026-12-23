@@ -161,6 +161,55 @@ function endingErrors(bd, question, answer) {
   return out;
 }
 
+// ---------- teaching order, repeats, instruction phrases, step numbers ----------
+const OPERAND = String.raw`(?:\d+ \d+\/\d+|\d+\/\d+|\d+)`;
+const SUMS = new RegExp(`${OPERAND}(?: [+−×÷] ${OPERAND})+`, 'g');
+// The fraction method a sum uses, or null for one in whole numbers.
+function methodOfSum(expr) {
+  const m = new RegExp(`^(${OPERAND}) ([+−×÷]) (${OPERAND})(?: [+−×÷] ${OPERAND})*$`).exec(expr);
+  if (!m || !expr.match(/\d\/\d/)) return null;
+  const [, a, op, b] = m;
+  if (op === '+' || op === '−') return 'addsub';
+  if (op !== '×') return null;
+  if (a.includes('/') && b.includes('/')) return 'multiply';
+  return a === '1' || b === '1' ? null : 'whole';
+}
+const ASKED_BY_NAME = [
+  [/^Flip |flipped\?$|reciprocal of /, 'flip'], [/with bottom \d+\?$/, 'rewrite'], [/in simplest form\?$/, 'simplest'],
+  [/as a mixed number\?$/, 'mixed'], [/as an improper fraction\?$/, 'improper'],
+];
+const methodOfCheck = (sc) => ASKED_BY_NAME.find(([re]) => re.test(sc.ins))?.[1]
+  ?? (/fit in 1 whole\?$/.test(sc.ins) && !/^1 ÷ 1\//.test(sc.is ?? '') ? 'flip' : sc.is === undefined ? null : methodOfSum(sc.is));
+
+function shapeErrors(bd) {
+  const out = [];
+  const taught = (e, method) => e.t === 'work' && (e.rule ? e.rule === method
+    : (e.draw?.lines ?? []).some((l) => /=[^=+−×÷]*$/.test(l) && methodOfSum(l.split('=')[0].replace(/[*[\]]/g, '').trim()) === method));
+  bd.s.forEach((sc, i) => {
+    const method = sc.t === 'check' ? methodOfCheck(sc) : null;
+    // The earlier screen must be one that every learner who sees this check also sees.
+    if (method && !bd.s.slice(0, i).some((e) => (!e.only || (sc.only && e.step === sc.step)) && taught(e, method))) out.push(`check "${sc.ins}" asks before the method is taught`);
+    if (sc.draw) {
+      const question = flat(segText(sc.full || sc.ins === 'Write it as one sum.' ? bd.text : bd.short ?? bd.text));
+      const drawn = [...(sc.draw.lines ?? []), sc.draw.cap ?? ''].map(flat);
+      for (const [sum] of flat(sc.ins).matchAll(SUMS)) if (question.includes(sum) && drawn.some((d) => d.includes(sum))) out.push(`"${sum}" is on one card three times`);
+    }
+    if (sc.t === 'tap' && /what the question asks/.test(sc.ins)) {
+      const phrase = bd.text.find((x) => x.k === sc.k)?.t ?? '';
+      if (/^(cancel|quick method|giving)\b|before you|^(in )?(its )?(simplest form|lowest terms)|^as an? (mixed number|improper fraction|decimal|percentage)/i.test(phrase)) out.push(`"${phrase}" is an instruction, not what is asked`);
+    }
+  });
+  // Walking backwards: a step number is out of order when a lower one is still to come.
+  let lowest = Infinity;
+  for (let i = bd.s.length - 1; i >= 0; i--) {
+    const sc = bd.s[i];
+    const early = sc.step !== undefined && sc.step > lowest;
+    if (sc.step !== undefined) lowest = Math.min(lowest, sc.step);
+    if (Boolean(sc.nonum) !== early) out.push(`screen ${i + 1} ${early ? 'shows a number out of order' : 'hides a number that is in order'}`);
+  }
+  return out;
+}
+
 // ---------- the checks ----------
 export function checkBreakdown(bd, { text, answer, earlier, distractors, steps } = {}) {
   const errors = [];
@@ -405,6 +454,8 @@ export function checkBreakdown(bd, { text, answer, earlier, distractors, steps }
       }
     }
   }
+
+  errors.push(...shapeErrors(bd));
 
   // Wording limits.
   if (bd.s.some((sc) => sc.t === 'tap' && sc.after.includes('That is what you must find'))) bad('a tap line says nothing about this question');

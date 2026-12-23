@@ -63,7 +63,7 @@ export function product(x, y, kind, part, { cancel, area, why } = {}) {
   const answer = mixedTxt(res);
   if (answer !== final) throw new Error(`worked out ${answer}, the answer is ${final}`);
   s.push(check('Which sum finds it?', [`${x.t} × ${y.t}`, `${x.t} + ${y.t}`], `${x.t} × ${y.t}`,
-    why ? `${x.t} × ${y.t}. ${why}` : area ? `${x.t} × ${y.t}. Length times width.` : `${x.t} × ${y.t}. Of and lots of mean times.`, area ? 'Area is length times width, not add.' : 'Lots of an amount, or part of it, means times.', { ...(kind === 'whole' && { step: 0 }) }));
+    why ? `${x.t} × ${y.t}. ${why}` : area ? `${x.t} × ${y.t}. Length times width.` : `${x.t} × ${y.t}. Part of an amount means multiply.`, area ? 'Area is length times width, not add.' : 'Part of an amount, or lots of it, means multiply.', { ...(kind === 'whole' && { step: 0 }) }));
 
   // Will it grow or shrink? Judged by the second number against 1.
   const other = y.n !== y.d ? [x, y] : [y, x];
@@ -89,7 +89,7 @@ export function product(x, y, kind, part, { cancel, area, why } = {}) {
     // Slips: top and bottom both multiplied; only the bottom; added instead of multiplied.
     const slips = flat ? [`${k.n + f.n}`, `${res.n + 1}`, `${res.n - 1}`] : [`${res.n}/${k.n * f.d}`, `${f.n}/${k.n * f.d}`, `${k.n + f.n}/${f.d}`, `${res.n + 1}/${f.d}`];
     s.push(check(`What is ${sum}?`, [...new Set([right, ...slips])].slice(0, 3), right,
-      flat ? `${right}. ${k.n} lots of ${f.n}.` : `${right}. ${k.n} lots of ${f.n}, bottom stays ${f.d}.`, flat ? `Lots of means times: ${k.n} lots of ${f.n}.` : `Multiply only the top. The pieces stay ${f.d} to a whole.`,
+      flat ? `${right}. ${k.n} lots of ${f.n}.` : `${right}. ${k.n} lots of ${f.n}, bottom stays ${f.d}.`, flat ? `${k.n} lots of ${f.n} means ${k.n} × ${f.n}.` : `Multiply only the top. The pieces stay ${f.d} to a whole.`,
       { step: 1, only: 1, is: sum, draw: { lines: [`${sum} = ?`] } }));
     if (k.n <= 5) {
       s.push(work(`${k.n} lots means add it ${k.n} times.`, { lines: [`${Array(k.n).fill(flat ? `${f.n}` : `${f.n}/${f.d}`).join(' + ')} = ${right}`] },
@@ -100,7 +100,7 @@ export function product(x, y, kind, part, { cancel, area, why } = {}) {
       { step: 1, ...(right === final && { ans: final }), ...mineFor(part, {
         1: 'Multiply only the top. The bottom says the piece size.',
         2: 'Multiply the top by the whole number, not the bottom.',
-        3: 'Lots of means copies of it, not one plus the other.',
+        3: 'Lots of it means copies. Multiply, do not add.',
         4: 'That puts them side by side. Multiply the top instead.',
       }) }));
     s.push(...tidy(res, final, gcd(res.n, res.d) > 1 && res.d > 1 ? 2 : 3));
@@ -230,7 +230,7 @@ function moreUniforms(extra, f, part, text) {
     ...(a.d === L && y.d === L ? [] : [work('Give both amounts the same bottom.', { lines: [[`${a.n}/${a.d}`, `${first}/${L}`], [moreT, `${added}/${L}`]].filter(([p, q]) => p !== q).map((p) => p.join(' = ')) }, 'Now the pieces are the same size.')]),
     check(`What is ${sum}?`, [...new Set([raw, `${total.n}/${2 * L}`, `${total.n + 1}/${L}`])], raw,
       `${raw}. Add the tops, keep the bottom.`, `Keep the bottom, ${L}. Add the tops.`, { is: sum, draw: { lines: [`${sum} = ?`] } }),
-    work('Add the two amounts of cloth.', { lines: [`${sum} = ${raw}`] }, 'First order plus the extra cloth.', { ...mineFor(part, { 3: 'Lots of means copies of it, not one plus the other.' }) }),
+    work('Add the two amounts of cloth.', { lines: [`${sum} = ${raw}`] }, 'First order plus the extra cloth.', { ...mineFor(part, { 3: 'Lots of it means copies. Multiply, do not add.' }) }),
     ...tidy(total, part.answer, 3),
   ];
   return { text: tapped.seg, ...shorten(tapped.seg, [key('z', a.t, 'y'), ' + ', key('x', `${extra}`, 'g'), ' × ', key('y', y.t, 'y'), ' = ?']), s: [...tapped.taps, ...s], done: { draw: { lines: [`${sum} = ${raw}`, `= [${part.answer}]`] }, sub: `The whole order needs ${part.answer} metres of cloth.` }, ans: part.answer };
@@ -249,7 +249,7 @@ function recipe({ template, params, part, index, text }) {
     const x = whole(k);
     const tapped = tapping(text, [
       { k: 'x', t: y.t, at: spot(text, y.t), ins: 'Tap the part you want.', say: means(y.o) },
-      { k: 'y', t: `of ${k}`, at: text.indexOf(`of ${k}`), ins: 'Tap the amount it is part of.', say: `Of means times: ${y.t} of ${k}.` },
+      { k: 'y', t: `of ${k}`, at: text.indexOf(`of ${k}`), ins: 'Tap the amount it is part of.', say: `"Of" means multiply: ${y.t} of ${k}.` },
     ], ['Find', 'You want that part of the amount.']);
     return assemble(tapped, y, x, product(y, x, 'whole', part), `${y.t} of ${k} is ${part.answer}.`, part);
   }

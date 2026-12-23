@@ -112,7 +112,7 @@ function share(x, k, part, tapped, { sub, quick } = {}) {
   const xt = frac(x);
   const s = [
     check(`What does ÷ ${k} mean here?`, [`Share into ${k} equal parts`, `Make ${k} lots of it`], `Share into ${k} equal parts`,
-      `Yes. Cut ${x.t} into ${k} equal shares and take one.`, 'Lots of it would be times, not divide.', { draw: { lines: [`${x.t} ÷ ${k}`] } }),
+      `Yes. Cut ${x.t} into ${k} equal shares and take one.`, 'Making lots of it is multiplying. Here you divide.', { draw: { lines: [`${x.t} ÷ ${k}`] } }),
     check('Will one share be more or less?', [`Less than ${x.t}`, `More than ${x.t}`], `Less than ${x.t}`,
       `Less. One share is only a part of ${x.t}.`, 'You are sharing it out, so each gets less.', { draw: { lines: [`${x.t} ÷ ${k}`] } }),
     ...convert([x]),

@@ -63,7 +63,7 @@ function restFraction({ text, g, w, taken, other, whole, asked, served }) {
   const raw = `${rest}/${w}`;
   const seg = segment(text, [{ k: 'frac', t: `${g}/${w}`, m: 'y' }, { k: 'asked', t: asked, m: 'u', last: true }]);
   const s = [
-    tap('frac', 'Tap the fraction.', `The ${whole} is ${w} parts, and ${g} are ${taken}.`),
+    tap('frac', 'Tap the fraction.', `The ${whole} is ${w} parts, and ${g} ${g === 1 ? 'is' : 'are'} ${taken}.`),
     tap('asked', 'Tap what the question asks for.', `The ${other} share of the ${whole}.`, { dim: 1 }),
     check('What is the whole, counted in parts?', [String(g), String(w), String(w + g)], String(w),
       `${w} parts make the whole ${whole}.`, 'The bottom of a fraction counts the whole.', { step: 0, is: String(w) }),
@@ -97,6 +97,10 @@ function toRatio({ text, g, w, taken, other, whole, unit, rev, served }) {
   const names = rev ? [other, taken] : [taken, other];
   const ns = rev ? [rest, g] : [g, rest];
   const d = gcd(g, rest);
+  // Glasses are worn: "1 of every 6 learners wears glasses", "5 learners have no glasses".
+  const worn = unit === 'learners';
+  const many = (n) => (n === 1 ? unit.replace(/s$/, '') : unit);
+  const who = (n, what) => (worn ? `${what.startsWith('no ') ? (n === 1 ? 'has' : 'have') : n === 1 ? 'wears' : 'wear'} ${what}` : `${n === 1 ? 'is' : 'are'} ${what}`);
   const out = ns.map((n) => n / d);
   const asked = names.join(' : ');
   const colon = ns.join(' : ');
@@ -104,17 +108,17 @@ function toRatio({ text, g, w, taken, other, whole, unit, rev, served }) {
   const s = [
     tap('frac', 'Tap the fraction.', `It tells you how much of the ${whole} is ${taken}.`),
     tap('asked', 'Tap what the question asks for.', `A ratio with ${names[0]} first, then ${names[1]}.`, { dim: 1 }),
-    check(`What does ${g}/${w} mean here?`, [`${g} of every ${w} ${unit} are ${taken}`, `${g} ${unit} of ${taken} for ${w} of ${other}`],
-      `${g} of every ${w} ${unit} are ${taken}`, `Yes. ${w} counts the whole ${whole}.`, 'The bottom of a fraction counts everything, not the other group.'),
+    check(`What does ${g}/${w} mean here?`, [`${g} of every ${w} ${unit} ${who(g, taken)}`, `${g} ${many(g)} of ${taken} for ${w} of ${other}`],
+      `${g} of every ${w} ${unit} ${who(g, taken)}`, `Yes. ${w} counts the whole ${whole}.`, 'The bottom of a fraction counts everything, not the other group.'),
     work('Read the fraction as parts.', { lines: [`whole ${whole}: *${w}* ${unit}`, `${taken}: *${g}* ${unit}`] }, 'A ratio compares part with part, so find the other part.',
       { step: 1, ...mineFor(served, {
         1: `${w} is the whole ${whole}. Compare with the rest only.`,
         2: `Keep the order asked: ${names[0]} first.`,
         4: `The whole ${w} does not belong in this ratio.`,
       }) }),
-    check(`How many ${unit} are ${other}?`, [...new Set([String(rest), String(g), String(w)])], String(rest),
+    check(worn ? `How many ${unit} ${who(2, other)}?` : `How many ${unit} are ${other}?`, [...new Set([String(rest), String(g), String(w)])], String(rest),
       `${w} take away ${g} leaves ${rest}.`, `Take the ${taken} ${unit} away from the whole.`, { step: 2, only: 1, is: `${w} − ${g}` }),
-    work('Subtract to find the rest.', { lines: [`${w} − ${g} = *${rest}*`] }, `The rest is ${rest} ${unit}, and they are ${other}.`, { step: 2 }),
+    work('Subtract to find the rest.', { lines: [`${w} − ${g} = *${rest}*`] }, worn ? `The rest, ${rest} ${many(rest)}, ${who(rest, other)}.` : `The rest is ${rest} ${many(rest)}, and ${rest === 1 ? 'it is' : 'they are'} ${other}.`, { step: 2 }),
   ];
   if (d > 1) {
     const p = prime(d);

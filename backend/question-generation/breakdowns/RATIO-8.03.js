@@ -118,7 +118,7 @@ function make(id, p, served, index, text) {
   const oneList = (asked, desc) => order({
     text, rs, shown: id === 't-exam-paint' ? paint : rs.length === 3 ? [list.join(', ')] : list, ...mixes, asked, desc, served,
     say: desc ? 'All of them, biggest first.' : 'All of them, smallest first.',
-    ratioSays: rs.length === 3 ? () => `${COUNT[3]} ratios, each with a first and second number.` : parts,
+    ratioSays: rs.length === 3 ? () => `${COUNT[3][0].toUpperCase()}${COUNT[3].slice(1)} ratios, each with a first and second number.` : parts,
   });
   switch (id) {
     case 't-easy-pair': return two({ asked: 'Which ratio is bigger', say: 'You need the bigger one of the two.' });
@@ -129,7 +129,7 @@ function make(id, p, served, index, text) {
     case 't-std-strong': return two({ asked: 'more squash for its water', say: 'You need the drink with the bigger ratio.', ratioSays: named('drink'), whose: who1('drink', 'more squash for its water') });
     case 't-easy-wins': return two({
       shown: rs.map(([a, b]) => `${a} of every ${b}`), asked: 'wins more often', say: 'You need the team with the bigger share of wins.',
-      ratioSays: (i) => `${who[i]}'s team: ${rs[i][0]} wins in ${rs[i][1]} matches.`,
+      ratioSays: (i) => `${who[i]}'s team: ${rs[i][0]} ${rs[i][0] === 1 ? 'win' : 'wins'} in ${rs[i][1]} matches.`,
       whose: (i, ratio) => `${who[i]}'s team wins more often: ${ratio}.`,
     });
     case 't-std-order': return oneList('smallest first', false);

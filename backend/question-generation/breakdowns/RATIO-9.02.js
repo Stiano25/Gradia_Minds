@@ -30,13 +30,14 @@ function oneDay({ team, n1, j1, d1, things, served, notes = {} }) {
   return [
     check(`What does one ${k.one} do in one ${k.day}?`, [num(per), num(j1 / n1), num(all)], num(per), `${num(per)} ${things}.`,
       `Share the job over the ${k.days}, then over the ${k.who}.`, { step: 0, only: 1, is: `${j1} ÷ (${n1} × ${d1})` }),
-    work(`Find one ${k.day} of work first.`, { lines: [`${num(j1)} ÷ ${num(d1)} = ${num(all)}`] }, `All ${num(n1)} ${k.who} together do ${num(all)} a ${k.day}.`, { step: 0 }),
-    work(`Now find it for one ${k.one}.`, { lines: [`${num(all)} ÷ ${num(n1)} = *${num(per)}*`] }, `One ${k.one} does ${num(per)} ${things} a ${k.day}.`,
+    work(`Find one ${k.day} of work first.`, { lines: [`${num(j1)} ÷ ${num(d1)} = ${num(all)}`] }, `All ${num(n1)} ${k.who} together do ${num(all)} ${per1(k.day)}.`, { step: 0 }),
+    work(`Now find it for one ${k.one}.`, { lines: [`${num(all)} ÷ ${num(n1)} = *${num(per)}*`] }, `One ${k.one} does ${num(per)} ${things} ${per1(k.day)}.`,
       { step: 0, ...mineFor(served, notes) }),
   ];
 }
 
-const IDEA = () => check('What helps to find first?', ['What one does in one day', 'How long one takes to finish'], 'What one does in one day',
+const per1 = (day) => `${day === 'hour' ? 'an' : 'a'} ${day}`;
+const IDEA = () => check('What should you find first?', ['What one does in one day', 'How long one takes to finish'], 'What one does in one day',
   'Yes. From one, you can build any group.', 'Find the work of one, for one day or hour.');
 
 /* rate: days for n2 to do j2.  output: what n2 do in d2 days. */
@@ -49,9 +50,9 @@ function group({ text, team, n1, j1, d1, n2, j2, d2, marks, things, served }) {
   const rate = d2 === undefined;
   s.push(IDEA());
   s.push(...oneDay({ team, n1, j1, d1, things, served, notes: { 2: `Divide by the ${k.days} too, not only the ${k.who}.` } }));
-  s.push(check(`What is ${num(n2)} × ${num(per)}?`, [num(gang), num(n2 + per), num(gang * 10)], num(gang), `${num(n2)} ${k.who} do ${num(gang)} a ${k.day}.`,
+  s.push(check(`What is ${num(n2)} × ${num(per)}?`, [num(gang), num(n2 + per), num(gang * 10)], num(gang), `${num(n2)} ${k.who} do ${num(gang)} ${per1(k.day)}.`,
     `Every one of the ${num(n2)} does ${num(per)}.`, { step: 1, only: 1, is: `${n2} × ${per}` }));
-  s.push(work('Find one day for the new group.', { lines: [`${num(n2)} × ${num(per)} = *${num(gang)}*`] }, `The new group does ${num(gang)} ${things} a ${k.day}.`,
+  s.push(work('Find one day for the new group.', { lines: [`${num(n2)} × ${num(per)} = *${num(gang)}*`] }, `The new group does ${num(gang)} ${things} ${per1(k.day)}.`,
     { step: 1, ...mineFor(served, {
       1: `Use all ${num(n2)} of them, not just one ${k.one}.`,
       6: `The group changed too. Start from one ${k.one}'s ${k.day}.`,

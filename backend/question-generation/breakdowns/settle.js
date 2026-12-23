@@ -79,10 +79,91 @@ function wording(bd) {
   }
 }
 
+// Teach before asking. A check that needs a fraction method gets that method first, without numbers,
+// unless an earlier screen the same learner sees has already shown or done it.
+const METHODS = {
+  multiply: ['How to multiply fractions.', ['Top × top', 'Bottom × bottom'], 'Multiply the tops together, then the bottoms.'],
+  whole: ['How to multiply by a whole number.', ['Whole number × top', 'The bottom stays'], 'Only the top is multiplied.'],
+  addsub: ['How to add or take away fractions.', ['Same bottoms first', 'Then work with the tops'], 'The bottom stays as it is.'],
+  rewrite: ['How to change the bottom.', ['Bottom × a number', 'Top × the same number'], 'The fraction stays the same size.'],
+  simplest: ['How to find the simplest form.', ['Divide top and bottom', 'by the same number'], 'Stop when no number divides both.'],
+  mixed: ['How to write a mixed number.', ['Top ÷ bottom gives the wholes', 'What is left stays on top'], 'The bottom stays the same.'],
+  improper: ['How to write an improper fraction.', ['Whole × bottom, then add the top', 'The bottom stays'], 'Count all the pieces in one fraction.'],
+  flip: ['How to flip a fraction.', ['Top and bottom swap places'], 'The flipped fraction is called the reciprocal.'],
+};
+const ONE = String.raw`(?:\d+ \d+\/\d+|\d+\/\d+|\d+)`;
+function sumMethod(expr) {
+  const parts = expr.split(/ ([+−×÷]) /);
+  if (parts.length < 3 || !parts.filter((_, i) => i % 2 === 0).every((x) => new RegExp(`^${ONE}$`).test(x))) return null;
+  const [a, op, b] = parts;
+  const parted = (x) => x.includes('/');
+  if (!parts.some(parted)) return null;
+  if (op === '+' || op === '−') return 'addsub';
+  if (op === '×') return parted(a) && parted(b) ? 'multiply' : a === '1' || b === '1' ? null : 'whole';
+  return null;
+}
+function checkMethod(sc) {
+  if (sc.ins.startsWith('Flip ') || /flipped\?$|reciprocal of /.test(sc.ins)) return 'flip';
+  if (/with bottom \d+\?$/.test(sc.ins)) return 'rewrite';
+  if (sc.ins.endsWith('in simplest form?')) return 'simplest';
+  if (sc.ins.endsWith('as a mixed number?')) return 'mixed';
+  if (sc.ins.endsWith('as an improper fraction?')) return 'improper';
+  // "How many 4/9 fit in 1 whole?" is a flip. With 1 on top it can be counted in the head.
+  if (/fit in 1 whole\?$/.test(sc.ins) && !/^1 ÷ 1\//.test(sc.is ?? '')) return 'flip';
+  return sc.is === undefined ? null : sumMethod(sc.is);
+}
+const workedMethods = (sc) => (sc.rule ? [sc.rule] : (sc.draw?.lines ?? []).filter((l) => /=[^=+−×÷]*$/.test(l))
+  .map((l) => sumMethod(l.split('=')[0].replace(/[*[\]]/g, '').trim())));
+function teach(bd) {
+  const seenBy = (early, later) => !early.only || (later.only && early.step === later.step);
+  for (let i = 0; i < bd.s.length; i++) {
+    const sc = bd.s[i];
+    const method = sc.t === 'check' ? checkMethod(sc) : null;
+    if (!method || bd.s.slice(0, i).some((e) => e.t === 'work' && seenBy(e, sc) && workedMethods(e).includes(method))) continue;
+    const [ins, lines, after] = METHODS[method];
+    bd.s.splice(i, 0, { t: 'work', ...(sc.step !== undefined && { step: sc.step }), ...(sc.only && { only: 1 }), rule: method, ins, draw: { lines }, after });
+    i++;
+  }
+}
+
+// The same sum three times on one card (heading, question line, big line): the heading drops it.
+const flatSum = (t) => String(t).replace(/[*[\]()]/g, '').replace(/-/g, '−');
+function unrepeat(bd) {
+  const said = (segs) => segs.map((x) => x.t ?? x).join('');
+  for (const sc of bd.s) {
+    if (!sc.draw) continue;
+    const question = flatSum(said(sc.full || sc.ins === 'Write it as one sum.' ? bd.text : bd.short ?? bd.text));
+    const drawn = [...(sc.draw.lines ?? []), sc.draw.cap ?? ''].map(flatSum);
+    for (const [sum] of flatSum(sc.ins).matchAll(new RegExp(`${ONE}(?: [+−×÷] ${ONE})+`, 'g'))) {
+      if (!question.includes(sum) || !drawn.some((d) => d.includes(sum))) continue;
+      sc.ins = /^What is /.test(sc.ins) ? 'What does this sum make?' : /^What does .+ ask\?$/.test(sc.ins) ? 'What does this sum ask?' : sc.ins.replace(sum, 'this sum');
+    }
+  }
+}
+
+// A phrase that says how to work, or how to write the answer, is not what the question asks.
+function howTaps(bd) {
+  for (const sc of bd.s) {
+    if (sc.t !== 'tap' || !/what the question asks/.test(sc.ins)) continue;
+    const phrase = bd.text.find((x) => x.k === sc.k)?.t ?? '';
+    if (/^(cancel|quick method)|before you/i.test(phrase)) sc.ins = 'Tap how it wants you to work.';
+    else if (/^(giving|(in )?(its )?(simplest form|lowest terms)|as an? (mixed number|improper fraction|decimal|percentage))/i.test(phrase)) sc.ins = 'Tap how to write the answer.';
+  }
+}
+
+// A step shown early (a lower-numbered one still to come) is named without its number.
+function unnumber(bd) {
+  bd.s.forEach((sc, i) => { if (bd.s.slice(i + 1).some((later) => later.step < sc.step)) sc.nonum = 1; });
+}
+
 export function settle(bd, served, steps) {
   wording(bd);
   unask(bd, steps);
   placeNotes(bd, served);
+  teach(bd);
+  unrepeat(bd);
+  howTaps(bd);
+  unnumber(bd);
   for (const sc of bd.s) if (sc.t === 'work' && sc.ans !== undefined) once(sc);
   return bd;
 }

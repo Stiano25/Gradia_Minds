@@ -17,7 +17,7 @@ function walk({ text, p, q, qT, qLead, pLead, asked, brief, askSay, rest, things
     { k: 'asked', t: asked, m: 'u', last: true },
   ]);
   const taps = {
-    q: tap('q', 'Tap the whole amount.', `${qT}: this is the whole, the full 100%.`),
+    q: tap('q', 'Tap the whole amount.', `${qT[0].toUpperCase()}${qT.slice(1)}: this is the whole, the full 100%.`),
     pct: tap('pct', 'Tap the percentage.', `${p}% means ${p} out of every 100.`),
     asked: tap('asked', 'Tap what the question asks for.', askSay, { dim: 1 }),
   };

@@ -151,7 +151,7 @@ export function samePieces(fracs, named) {
   const [lo, hi] = [Math.min(...fracs.map((f) => f.d)), Math.max(...fracs.map((f) => f.d))];
   const s = [];
   s.push(check(named, ['Yes', 'No'], lo === hi ? 'Yes' : 'No',
-    lo === hi ? `Yes. All are cut into ${lo} equal pieces.` : `No. Cut into ${lo} or ${hi}, pieces differ in size.`,
+    lo === hi ? `Yes. All are cut into ${lo} equal pieces.` : `No. Cutting into ${lo} and into ${hi} gives different sizes.`,
     lo === hi ? 'Look at the bottom numbers. They match.' : `Cutting into ${lo} gives bigger pieces than cutting into ${hi}.`,
     { step: 0, draw: { lines: [fracs.map(fracTxt).join(' and ')] } }));
   if (lo !== hi) s.push(work('Find a bottom they can share.', { lines: c.lines }, c.after, { step: 0 }));

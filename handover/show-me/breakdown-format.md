@@ -18,8 +18,8 @@ type Draw =
 
 type Screen =
   | { t: 'tap'; k: string; ins: string; after: string; dim?: 1 }
-  | { t: 'check'; ins: string; o: string[]; r: number; ok: string; no: string; step?: number; draw?: Draw; only?: 1; is?: string; mine?: Mine; full?: 1 }
-  | { t: 'work'; step?: number; ins: string; draw: Draw; after: string; ans?: string; mine?: Mine };
+  | { t: 'check'; ins: string; o: string[]; r: number; ok: string; no: string; step?: number; draw?: Draw; only?: 1; is?: string; mine?: Mine; full?: 1; nonum?: 1 }
+  | { t: 'work'; step?: number; ins: string; draw: Draw; after: string; ans?: string; mine?: Mine; only?: 1; nonum?: 1; rule?: string };
 type Mine = Record<string, string>;   // learner's own wrong answer -> line said (yellow) in place of `after` / `no`
 
 type Breakdown = { text: Seg[]; short?: Seg[]; s: Screen[]; done: { draw: Draw; sub: string }; ans: string };
@@ -34,7 +34,11 @@ type File = { node: string; steps: string[]; example: Breakdown; q: Record<strin
 - `is`: a sum (`5`, `780 ÷ 6`) that must equal option `r`, so the checker can prove it. Leave out for word options.
 - `full: 1` (check screens): show the whole question, because `short` writes what the check asks for.
 - A part (b) question may have the stored part (a) question, word for word, in front of its own words.
-- `breakdowns/settle.js` runs on every built breakdown: sets `full`, drops a check the question itself answers, shows the answer once (green in the drawing, no second `ans`), and moves each `mine` line to the step that slipped.
+- `breakdowns/settle.js` runs on every built breakdown: sets `full`, drops a check the question itself answers, shows the answer once (green in the drawing, no second `ans`), and moves each `mine` line to the step that slipped. It then applies the four rules below.
+- `rule` (work screens): a method with no numbers, added before the first check that needs it (multiply, whole, addsub, rewrite, simplest, mixed, improper, flip), unless an earlier screen the same learner sees already worked it to a result.
+- `nonum: 1`: this step is shown early (a lower-numbered step is still to come), so the player shows its name without "Step N".
+- A sum in `ins` that is also in the question line and the drawing is taken out of `ins` ("What does this sum make?").
+- A tapped phrase that says how to work or how to write the answer says so in `ins`, not "what the question asks for".
 - The player adds the opening "read it" screen and the closing result screen itself. They are not in `s`.
 - Question ids repeat across bands, so `q` keys carry the band. Served questions are `bands` plus `partners`.
 - `ans` is the stored `answer` string of the served question, character for character. The player checks it.
@@ -56,6 +60,10 @@ A breakdown is left out of the file if any of these fail:
 9. The done screen's `sub` says the answer, names the person picked in a "Who" question, and names the rover in a "Which rover" question.
 10. A `mine` line sits only on a screen of the step that wrong answer fails at (`failingStep`).
 11. The answer is not written twice on a screen (drawing and `ans`). Number line labels are not counted.
+12. A check that needs a fraction method comes after a screen that teaches or works it.
+13. No sum is in `ins`, the question line and the drawing of one screen.
+14. A phrase about how to work or write the answer is not tapped as what the question asks.
+15. `nonum` is set exactly on the screens of a step shown early.
 
 ## Whole-number answers ("how many full plots")
 The division is one screen, then a last screen counts only the full ones. Bars: whole blocks labelled 1, then one `part` block with the piece left over.

@@ -82,7 +82,7 @@ function screens({ v, text, part, spec, note }) {
   const s = [...tapped.taps];
   if (!spec.given) {
     s.push(check('Which sum finds the jump?', [`${hiT} − ${loT}`, `${t1} + ${t2}`], `${hiT} − ${loT}`,
-      down ? 'Yes. Bigger take away smaller gives the jump.' : 'Yes. Later term take away the earlier one.',
+      down ? 'Yes. Bigger take away smaller gives the jump.' : 'Yes. Take the earlier term from the later one.',
       'The jump is the gap between two terms next door.', { step: 0 }));
   }
   if (rewritten.length) s.push(work('Give the terms the same bottom.', { lines: rewritten }, 'Now the tops can be compared.', { step: 0 }));

@@ -77,13 +77,13 @@ function screens(text, a, phrase, part, { product } = {}) {
   };
 }
 
-const RECIP = ['reciprocal', 'Reciprocal means the number that makes 1 with it.'];
+const RECIP = ['reciprocal', 'Reciprocal means the number you multiply by to get 1.'];
 const PRODUCT = ['Type the product', 'Product means the answer when you multiply.'];
 
 function recipe({ template, params, part, index, text }) {
   const id = template.id.split('/')[1];
   const a = given(params.a);
-  if (id === 't-easy-jug-word') return screens(text, a, ['how many jugs fill 1 litre', 'Jugfuls in 1 litre: the number that makes 1.'], part);
+  if (id === 't-easy-jug-word') return screens(text, a, ['how many jugs fill 1 litre', 'You want how many jugfuls make 1 litre.'], part);
   if (id === 't-std-missing-factor') return screens(text, a, ['to get exactly 1', 'You want the partner that makes 1.'], part);
   if (id === 't-std-reverse') return screens(text, a, ['What is that fraction', 'Flip 4 back: reciprocals work both ways.'.replace('4', a.t)], part);
   if (id === 't-exam-jug-word') {

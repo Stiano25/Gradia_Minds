@@ -8,6 +8,7 @@ import { checkBreakdown, checkFile, factsFor, servedQuestions, shownText, PLAYER
 import fractions from '../question-generation/templates/FRAC-8.03.js';
 import fractionsRecipe from '../question-generation/breakdowns/FRAC-8.03.js';
 import { stripTypingInstructions } from '../question-generation/export-player.js';
+import { settle } from '../question-generation/breakdowns/settle.js';
 
 const read = (dir, node) => JSON.parse(fs.readFileSync(path.join(dir, `${node}.json`), 'utf8'));
 
@@ -69,7 +70,8 @@ test('a part plot is left out of the full plots, and wrong copies are rejected',
   const params = { total: { w: 9, n: 1, d: 2 }, u1: { w: 3, n: 3, d: 4 }, u2: { w: 1, n: 3, d: 4 }, plot: { w: 1, n: 1, d: 4 } };
   const { stem, parts } = template.build(params);
   const text = shownText(`${stem} (b) ${parts[1].prompt.replace(/^\(b\) /, '')}`);
-  const build = () => fractionsRecipe.build({ template, params, part: { answer: '3', distractors: [] }, index: 1, text });
+  const part = { answer: '3', distractors: [] };
+  const build = () => settle(fractionsRecipe.build({ template, params, part, index: 1, text }), part, fractionsRecipe.steps);
   const facts = { text, answer: '3' };
   assert.deepEqual(checkBreakdown(build(), facts), []);
   const wrong = [
@@ -114,6 +116,16 @@ const FAULTS = [
     (bd) => { const s = works(bd).find((x) => x.after.includes('+ and −')); s.after = `${s.after} 1 - 1 = 0`; }, /hyphen/],
   ['FRAC-7.08', 'a proper fraction of "litres"', (bd) => / of a litre/.test(bd.done.sub),
     (bd) => { bd.done.sub = bd.done.sub.replace(' of a litre', ' litres'); }, /should say "of a/],
+  ['FRAC-7.05', 'a sum asked before its method is taught', (bd) => bd.s.some((s) => s.rule),
+    (bd) => { bd.s = bd.s.filter((s) => !s.rule); }, /before the method is taught/],
+  ['FRAC-7.05', 'the same sum three times on one card', (bd) => bd.s.some((s) => s.ins === 'What does this sum make?'),
+    (bd) => { const c = bd.s.find((s) => s.ins === 'What does this sum make?'); c.ins = `What is ${c.draw.lines[0].split(' =')[0]}?`; }, /three times/],
+  ['FRAC-7.10', 'an instruction tapped as what is asked', (bd) => bd.s.some((s) => s.ins === 'Tap how it wants you to work.'),
+    (bd) => { bd.s.find((s) => s.ins === 'Tap how it wants you to work.').ins = 'Tap what the question asks for.'; }, /is an instruction/],
+  ['FRAC-7.10', 'a number on a step shown out of order', (bd) => bd.s.some((s) => s.nonum),
+    (bd) => { delete bd.s.find((s) => s.nonum).nonum; }, /number out of order/],
+  ['FRAC-7.05', 'a number hidden on a step that is in order', (bd) => bd.s.some((s) => s.step !== undefined && !s.nonum),
+    (bd) => { bd.s.find((s) => s.step !== undefined && !s.nonum).nonum = 1; }, /hides a number/],
 ];
 for (const [node, name, has, corrupt, says] of FAULTS) {
   test(`${node}: the checker rejects ${name}`, () => {

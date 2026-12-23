@@ -111,11 +111,11 @@ const ADD = [
   ['Work out', 'The + sign says put them together.'],
 ];
 const SUB = [
-  ['How much cloth is left', 'Left means take the used part away.'],
-  ['How much fuel is left', 'Left means take the used part away.'],
-  ['How much of the battery is left', 'Left means take the used part away.'],
-  ['How much is left now', 'Left means take the used part away.'],
-  ['less than', 'Less than means start with the other one.'],
+  ['How much cloth is left', '"Left" means take away the used part.'],
+  ['How much fuel is left', '"Left" means take away the used part.'],
+  ['How much of the battery is left', '"Left" means take away the used part.'],
+  ['How much is left now', '"Left" means take away the used part.'],
+  ['less than', '"Less than" means start with the other one.'],
   ['Subtract', 'Subtract means take one amount away.'],
   ['Take away', 'Take away means remove that amount.'],
   ['take away', 'Take away means remove the second amount.'],

@@ -87,8 +87,7 @@ function walk({ text, times, goal, unit, units, job, asked, brief, askSay, extra
     lines = [...chain, `1 ÷ ${rTxt} = [${num(T)}]`];
     if (half) {
       const h = T / 2;
-      s.push(check('How many halves make a whole?', ['1', '2', '4'], '2', 'Two halves make one whole.', 'Cut one thing into halves and count them.', { step: 2, is: '1 + 1' }));
-      s.push(work(`Half the ${job} takes half the time.`, { lines: [`${num(T)} ÷ 2 = [${num(h)}]`] }, `So half the ${job} needs ${num(h)} ${h === 1 ? unit : units}.`, { step: 2, ans }));
+      s.push(work(`Half the ${job} takes half the time.`, { lines: ['1 = 1/2 + 1/2', `${num(T)} ÷ 2 = [${num(h)}]`] }, `So half the ${job} needs ${num(h)} ${h === 1 ? unit : units}.`, { step: 2, ans }));
       s.push(work('Check it makes sense.', { lines: [`half: ${num(h)}, whole: ${num(T)}`] }, 'A smaller wall takes less time.', { step: 3 }));
       lines = [`1 ÷ ${rTxt} = ${num(T)}`, `${num(T)} ÷ 2 = [${num(h)}]`];
       sub = `Half the ${job} takes ${num(h)} ${h === 1 ? unit : units}.`;

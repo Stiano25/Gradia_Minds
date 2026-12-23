@@ -36,7 +36,7 @@ function walk({ text, amounts, order, asked, small, served, brief }) {
     s.push(tap('q0', 'Tap the ratio.', `It compares ${andList(ns.map(num))}, in that order.`));
     s.push(tap('asked', 'Tap what the question asks for.', 'Smaller numbers that still compare the same way.', { dim: 1 }));
   }
-  s.push(check('What does the simplest form keep?', ['The same comparison, with smaller numbers', 'The same numbers, in a new order', 'The same gap between the numbers'],
+  s.push(check('What stays the same in simplest form?', ['The same comparison, with smaller numbers', 'The same numbers, in a new order', 'The same gap between the numbers'],
     'The same comparison, with smaller numbers', 'Yes. Every part shrinks by the same number of times.', 'The numbers shrink, but they must still compare the same way.'));
 
   // Step 1: one unit for everything.
@@ -153,7 +153,7 @@ const example = arrange(make('t-easy-grams', { g: 800, kg: 3 }, { answer: '4 : 1
 
 export default {
   nodeId: 'RATIO-8.01',
-  steps: ['Write both amounts in the same unit', 'Find the GCD', 'Divide each number by the GCD', 'Check nothing else divides them'],
+  steps: ['Write the amounts in the same unit', 'Find the GCD', 'Divide each number by the GCD', 'Check nothing else divides them'],
   example,
   build,
 };

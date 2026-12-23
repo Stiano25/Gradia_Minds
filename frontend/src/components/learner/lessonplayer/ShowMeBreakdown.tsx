@@ -311,7 +311,7 @@ export function ShowMeBreakdown({ show, nextRound, dockEl, onStartNext, onSeen, 
               <>
                 {stepNo !== undefined ? (
                   <p className={`tl-bd-step${slip ? ' slip' : ''}`}>
-                    <span>Step {stepNo + 1} · <Rich text={(steps[stepNo] ?? '').replace(/[.\s]+$/, '')} /></span>
+                    <span>{'nonum' in page && page.nonum ? null : <>Step {stepNo + 1} · </>}<Rich text={(steps[stepNo] ?? '').replace(/[.\s]+$/, '')} /></span>
                     {slip && <em>{mode === 'question' ? 'the step that slipped' : 'the step to practise'}</em>}
                   </p>
                 ) : (

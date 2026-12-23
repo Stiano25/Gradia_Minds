@@ -94,7 +94,7 @@ function divide(a, x, part, tapped, { story, sub }) {
       ? check('Which sum finds it?', [sum, `${a.t} × ${x.t}`], sum, `${sum}. How many lots of ${x.t} are in ${a.t}.`,
         `Ask how many lots of ${x.t} fit in ${a.t}.`, { step: 3 })
       : check(`What does ${sum} ask?`, [`How many ${x.t} fit in ${a.t}`, `How much is ${x.t} of ${a.t}`], `How many ${x.t} fit in ${a.t}`,
-        `Yes. How many lots of ${x.t} fit in ${a.t}.`, '"Of" would be times. Divide asks how many fit.', { step: 3, draw: { lines: [sum] } }),
+        `Yes. How many lots of ${x.t} fit in ${a.t}.`, '"Of" means multiply. Divide asks how many fit.', { step: 3, draw: { lines: [sum] } }),
     ...oneFraction(x),
     ...(a.whole ? oneFraction(a) : []),
     check(`What is the reciprocal of ${xf}?`, options(tf, [xf, `${turned.n + 1}/${turned.d}`, `1/${x.n}`]), tf,
@@ -107,7 +107,7 @@ function divide(a, x, part, tapped, { story, sub }) {
   return whole1(tapped, divShort(a, x), s, closing(`${af} × ${tf} = ${frac(product.raw)}`, part.answer, sub), part.answer);
 }
 
-const RECIP = ['reciprocal', 'Reciprocal means the number that makes 1 with it.'];
+const RECIP = ['reciprocal', 'Reciprocal means the number you multiply by to get 1.'];
 // id -> words asked for, what they mean, and the kind of reciprocal question
 const ASKED = {
   't-easy-mixed-form': ['as a mixed number', 'Write the answer as whole ones and a fraction.'],

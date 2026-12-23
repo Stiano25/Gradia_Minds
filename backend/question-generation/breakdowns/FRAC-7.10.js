@@ -21,7 +21,7 @@ function fit(a, b, part, tapped, { sub, cancel = true }) {
   const why = size > 1 ? `${at} is bigger than ${bt}, so more than one fits.` : size < 1 ? `${at} is smaller than ${bt}, so not even one fits.` : 'The two are the same size, so exactly one fits.';
   const s = [
     check(`What does ${at} ÷ ${bt} ask?`, [`How many ${bt} fit in ${at}`, `How much is ${bt} of ${at}`], `How many ${bt} fit in ${at}`,
-      `Yes. How many lots of ${bt} fit in ${at}.`, '"Of" would be times. Divide asks how many fit.', { draw: { lines: [`${at} ÷ ${bt}`] } }),
+      `Yes. How many lots of ${bt} fit in ${at}.`, '"Of" means multiply. Divide asks how many fit.', { draw: { lines: [`${at} ÷ ${bt}`] } }),
     check('How does the answer compare with 1?', ['More than 1', 'Less than 1', 'Exactly 1'], more, why, `Compare the sizes of ${at} and ${bt}.`, { draw: { lines: [`${at} ÷ ${bt} = ?`] } }),
     check(`How many ${bt} fit in 1 whole?`, [...new Set([frac(turned), bt, `${turned.n + 1}/${turned.d}`])], frac(turned),
       `${frac(turned)}. It is ${bt} turned upside down.`, `1 ÷ ${bt}: turn ${bt} upside down.`, { step: 1, only: 1, is: `1 ÷ ${bt}`, draw: { lines: [`1 ÷ ${bt} = ?`] } }),

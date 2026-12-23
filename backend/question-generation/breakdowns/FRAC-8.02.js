@@ -131,7 +131,7 @@ function divide(a, b, part, tapped, { story, sub }) {
       ? check('Which sum finds it?', [sum, `${a.t} × ${b.t}`], sum, `${sum}. How many lots of ${b.t} are in ${a.t}.`,
         `Ask how many lots of ${b.t} fit in ${a.t}.`, { step: 0 })
       : check(`What does ${sum} ask?`, [`How many ${b.t} fit in ${a.t}`, `How much is ${b.t} of ${a.t}`], `How many ${b.t} fit in ${a.t}`,
-        `Yes. How many lots of ${b.t} fit in ${a.t}.`, '"Of" would be times. Divide asks how many fit.', { draw: { lines: [sum] } }),
+        `Yes. How many lots of ${b.t} fit in ${a.t}.`, '"Of" means multiply. Divide asks how many fit.', { draw: { lines: [sum] } }),
   ];
   const inner = strong(a, '÷', b);
   s.push(...inner.s);

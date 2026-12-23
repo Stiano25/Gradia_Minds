@@ -21,7 +21,7 @@ function fit(W, b, part, tapped, { sub, named = true }) {
   const flipped = `${d}/${n}`;
   const s = [
     check(`What does ${W} ÷ ${bt} ask?`, [`How many ${bt} pieces fit in ${W}`, `How much is ${bt} of ${W}`], `How many ${bt} pieces fit in ${W}`,
-      `Yes. How many pieces of size ${bt} fit in ${W}.`, '"Of" would be times. Divide asks how many fit.', { step: 0, draw: { lines: [`${W} ÷ ${bt}`] } }),
+      `Yes. How many pieces of size ${bt} fit in ${W}.`, '"Of" means multiply. Divide asks how many fit.', { step: 0, draw: { lines: [`${W} ÷ ${bt}`] } }),
     check(`More or fewer than ${W} pieces?`, [`More than ${W}`, `Fewer than ${W}`], `More than ${W}`,
       `More than ${W}. Each piece is smaller than a whole.`, 'Each piece is smaller than a whole, so more fit.', { step: 0, draw: { lines: [`${W} ÷ ${bt} = ?`] } }),
     // When the question never writes 1/d, show where it comes from before counting it.
