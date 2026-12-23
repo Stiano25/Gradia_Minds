@@ -263,7 +263,12 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
           return n
         })
         addNote({ text: r.text, targets: r.targets, side: r.side ?? 'above', tone: r.tone, tilt: r.tilt ?? -3, dist: 32 })
-        await wait(k === recap.length - 1 ? 900 : 1700)
+        // A tall recap runs under the sheet: bring the newest note into view by itself.
+        await wait(400)
+        if (!live) return
+        const written = stageRef.current?.querySelectorAll<HTMLElement>('[data-note]')
+        written?.[written.length - 1]?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' })
+        await wait(k === recap.length - 1 ? 500 : 1300)
       }
       if (live) setStageDone(true)
     })()
@@ -304,8 +309,12 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
   }, [showCheckNow])
   const lastRevealRef = lastRef
   useEffect(() => {
-    if (revealed > 0) lastRevealRef.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' })
-  }, [revealed, lastRevealRef])
+    if (revealed <= 0) return
+    // After the last press the rule, when there is one, is the last thing on the card: bring that above the sheet.
+    const done = revealed >= (screen.reveal?.length ?? 0)
+    const el = (done && stageRef.current?.querySelector<HTMLElement>(':scope > .tl-rule')) || lastRevealRef.current
+    el?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' })
+  }, [revealed, lastRevealRef, screen.reveal])
 
   const onTapPart = (pid: string) => {
     if (tapped.includes(pid)) return

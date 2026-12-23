@@ -705,6 +705,7 @@ button.tl-seg::before { content: ""; position: absolute; inset: -16px -1.5px; }
 .tl-root.tl-dark .tl-stage .tl-recap .tl-eq .tl-idx { margin-left: 9px; }
 .tl-root.tl-dark .tl-stage .tl-eq.tl-eqwrap.tl-eqwrap { display: flex; flex-wrap: wrap; white-space: normal; row-gap: .3em; }
 .tl-root.tl-dark .tl-stage .tl-eq.tl-eqwrap.tl-eqwrap .tl-txt { white-space: pre-wrap; display: inline; text-wrap: balance; }
+.tl-root.tl-dark .tl-stage > .tl-rule, .tl-root.tl-dark .tl-stage > .tl-anno { scroll-margin-bottom: calc(var(--dock-h, 0px) + 12px); }
 .tl-root.tl-dark .tl-sheet5 .tl-sheet-lines p { margin: 0; text-align: center; text-wrap: balance; font: 500 20px/1.4 var(--hand); color: #cfcdd9; }
 
 /* Try again carries the arrow chip like Next */
