@@ -61,7 +61,7 @@ function area(n, p, part, text, thing, short = null) {
     marks: [used('n', side, `Tap the side of the ${thing}.`, `Each side is ${x} metres.`), asks(phrase, 'The space inside the square.')],
     short: short ?? ['Side ', key('n', side, 'y'), '. Find ', ...(phrase === 'its area' ? [] : ['the ']), key('asked', phrase, 'u'), '.'],
     s: [
-      work('Area of a square: side × side.', drawSquare(x, '?'), 'So the side is used twice.', { step: 0 }),
+      work('Area of a square: side × side.', drawSquare(`${x} m`, '?'), 'So the side is used twice.', { step: 0 }),
       which('Which sum gives the area?', x, 'Yes. Side × side.'),
       ...square(n, p, part, slips(x, n, p)),
     ],

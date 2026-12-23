@@ -555,6 +555,9 @@ function shapeDrawingErrors(bd, question) {
     if (d.grid && !(Number.isInteger(d.grid.side) && d.grid.side >= 2 && d.grid.side <= 12 && times(d.grid.side, 2))) bad('grid');
     if (d.cube && !(Number.isInteger(d.cube.side) && d.cube.side >= 2 && d.cube.side <= 5 && times(d.cube.side, 3))) bad('cube');
     if (d.square && !(known(d.square.side) && known(d.square.inside))) bad('square');
+    // Every length, area and volume in a drawing carries its unit. (A grid without one counts tiles.)
+    for (const label of [d.square?.side, d.square?.inside, d.box?.side, d.box?.inside]) if (/^[\d,./ ]+$/.test(label ?? '')) out.push(`"${label}" in a drawing has no unit`);
+    if (d.cube && !d.cube.unit) out.push('a cube drawing has no unit');
     if (d.box && !(known(d.box.side) && known(d.box.inside))) bad('plain cube');
     if (d.ladder && !(asked.has(d.ladder.long) && known(String(d.ladder.out)) && d.ladder.out < d.ladder.long && d.ladder.up === '?')) bad('ladder');
     if (d.tri && !(asked.has(d.tri.a) && asked.has(d.tri.b))) bad('triangle');

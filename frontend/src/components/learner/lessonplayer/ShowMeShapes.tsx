@@ -68,8 +68,8 @@ export function BlockCube({ draw }: { draw: Extract<Draw, { cube: unknown }> }) 
   const [lx, ly] = p(0, side, 0), [mx, my] = p(side, side, 0), [rx, ry] = p(side, 0, 0)
   const label = `${side}${unit ? ` ${unit}` : ''}`
   return (
-    <svg className="tl-bd-shape cube" viewBox={`0 0 320 ${bottom + 50}`} role="img" aria-label={`A cube made of ${side} layers. Each layer is ${side} rows of ${side} blocks.`}>
-      <ellipse className="floor" cx={cx} cy={bottom - h * 0.6} rx={side * w * 1.08} ry={side * h * 0.55} />
+    <svg className="tl-bd-shape cube" viewBox={`-12 0 344 ${bottom + 50}`} role="img" aria-label={`A cube made of ${side} layers. Each layer is ${side} rows of ${side} blocks.`}>
+      <ellipse className="floor" cx={cx} cy={bottom} rx={side * w * 0.5} ry="9" />
       {Array.from({ length: side - 1 }, (_, k) => <g key={k} className="layer" style={at(k)}>{layer(k, false)}</g>)}
       {/* what the lifted layer uncovers */}
       <polygon points={pts([p(0, 0, side - 1), p(side, 0, side - 1), p(side, side, side - 1), p(0, side, side - 1)])} fill="#5FD892" stroke="#fff" />
@@ -80,8 +80,8 @@ export function BlockCube({ draw }: { draw: Extract<Draw, { cube: unknown }> }) 
         </g>
       ))}
       <g className="lid">{layer(side - 1, true)}</g>
-      <text x={(lx + mx) / 2 - 30} y={(ly + my) / 2 + 36}>{label}</text>
-      <text x={(mx + rx) / 2 + 30} y={(my + ry) / 2 + 36}>{label}</text>
+      <text x={(lx + mx) / 2 - 36} y={(ly + my) / 2 + 36}>{label}</text>
+      <text x={(mx + rx) / 2 + 36} y={(my + ry) / 2 + 36}>{label}</text>
       {/* the height covers every layer, the lifted one too */}
       <path className="rule" d={`M${rx + 7} ${ry}h6V${ry - side * d - lift}h-6`} />
       <text x={rx + 34} y={ry - (side * d + lift) / 2}>{label}</text>
@@ -179,8 +179,8 @@ export function PlainCube({ draw }: { draw: Extract<Draw, { box: unknown }> }) {
   const down = ([x, y]: number[]) => [x, y + d]
   const q = side === '?' ? 'end' : undefined
   return (
-    <svg className="tl-bd-shape box" viewBox="0 0 320 290" role="img" aria-label={`A cube. Each edge is ${sideText(side)}.${inside ? ` Inside: ${inside}.` : ''}`}>
-      <ellipse className="floor" cx={cx} cy={top + 2 * h + d - 6} rx={w * 0.95} ry="16" />
+    <svg className="tl-bd-shape box" viewBox="-12 0 344 290" role="img" aria-label={`A cube. Each edge is ${sideText(side)}.${inside ? ` Inside: ${inside}.` : ''}`}>
+      <ellipse className="floor" cx={cx} cy={top + 2 * h + d} rx={w * 0.48} ry="9" />
       <g className="lid-in">
         <polygon points={pts([t, r, m, l])} fill="#A9F4C8" />
         <polygon points={pts([l, m, down(m), down(l)])} fill="#17BC5B" />
@@ -189,8 +189,8 @@ export function PlainCube({ draw }: { draw: Extract<Draw, { box: unknown }> }) {
         <polyline className="seam" points={pts([m, down(m)])} />
       </g>
       {inside && <text className="in" x={cx} y={top + h}>{inside}</text>}
-      <text className={q} x={cx - w / 2 - 22} y={top + h * 1.5 + d + 30}>{side}</text>
-      <text className={q} x={cx + w / 2 + 22} y={top + h * 1.5 + d + 30}>{side}</text>
+      <text className={q} x={cx - w / 2 - 34} y={top + h * 1.5 + d + 32}>{side}</text>
+      <text className={q} x={cx + w / 2 + 34} y={top + h * 1.5 + d + 32}>{side}</text>
       <path className="rule" d={`M${cx + w + 7} ${top + h}h6v${d}h-6`} />
       <text className={q} x={cx + w + 36} y={top + h + d / 2}>{side}</text>
     </svg>

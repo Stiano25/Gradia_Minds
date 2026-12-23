@@ -22,8 +22,11 @@ export const named = (recipe, parts) => (args) => {
 export const drawSquare = (side = '?', inside, cap) => ({ square: { side: String(side), ...(inside === undefined ? {} : { inside }) }, ...(cap ? { cap } : {}) });
 export const squareUnit = (text, n) => { const u = /(c?m)\^2/.exec(text); return u ? `${n} ${u[1]}²` : String(n); };
 export const drawBox = (side = '?', inside, cap) => ({ box: { side: String(side), ...(inside === undefined ? {} : { inside }) }, ...(cap ? { cap } : {}) });
-export const tileGrid = (side, fallback, cap) => (Number.isInteger(side) && side >= 2 && side <= 12 ? { grid: { side }, ...(cap ? { cap } : {}) } : fallback);
-export const blocks = (side, fallback) => (Number.isInteger(side) && side >= 2 && side <= 5 ? { cube: { side } } : fallback);
+// A unit is passed where the sides are lengths; a grid that only counts tiles has none.
+export const tileGrid = (side, fallback, cap, unit) => (Number.isInteger(side) && side >= 2 && side <= 12 ? { grid: { side, ...(unit ? { unit } : {}) }, ...(cap ? { cap } : {}) } : fallback);
+export const blocks = (side, fallback, unit) => (Number.isInteger(side) && side >= 2 && side <= 5 ? { cube: { side, ...(unit ? { unit } : {}) } } : fallback);
+// The unit of length the question is written in: "6 cm" -> "cm".
+export const lengthUnit = (text) => /\d ?(km|cm|mm|m)(?![\w^²³])/.exec(text)?.[1] ?? /\b(km|cm|mm|m)\^[23]/.exec(text)?.[1];
 export const tid = (template) => template.id.split('/t-')[1].split('#')[0];
 // A phrase of the question that is boxed green (a given), yellow (a number used) or a name.
 export const given = (k, t, ins, say, extra = {}) => mark(k, t, 'g', ins, say, extra);

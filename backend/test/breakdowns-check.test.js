@@ -313,6 +313,19 @@ test('a drawing whose numbers are not the question\'s is rejected', () => {
   }
 });
 
+test('a length, area or volume drawn without its unit is rejected', () => {
+  for (const [node, kind, strip] of [
+    ['POW-7.03', 'square', (d) => { d.square.side = '1.3'; }],
+    ['POW-9.02', 'box', (d) => { d.box.inside = '1,000'; }],
+    ['POW-9.01', 'cube', (d) => { delete d.cube.unit; }],
+  ]) {
+    const { bd, facts } = sample(node, (x) => x.s.some((s) => s.draw?.[kind]));
+    const broken = structuredClone(bd);
+    strip(broken.s.find((s) => s.draw?.[kind]).draw);
+    assert.ok(checkBreakdown(broken, facts).some((e) => e.includes('has no unit')), `${node} ${kind}`);
+  }
+});
+
 test('a check whose chart names the place it asks for is rejected', () => {
   const asks = (s) => s.t === 'check' && s.ins.startsWith('Which place ') && s.draw?.chart;
   const { bd, facts } = sample('DEC-7.01', (x) => x.s.some(asks));

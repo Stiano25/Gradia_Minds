@@ -51,7 +51,8 @@ export function unquote(s) {
 export function stripTypingInstructions(s) {
   return s
     .replace(/,\s*then type the answer/gi, '')
-    .replace(/\s*\(?\b(?:Leave out|Type)\b(?:[^.]|\.(?![\s)]|$))*\.\)?/g, '')
+    // A bracket opened before the instruction ("(Area = length × width. Leave out ....)") keeps its closing half.
+    .replace(/\s*\(?\b(?:Leave out|Type)\b(?:[^.]|\.(?![\s)]|$))*\.\)?/g, (cut) => (cut.endsWith(')') && !cut.includes('(') ? ')' : ''))
     .trim();
 }
 

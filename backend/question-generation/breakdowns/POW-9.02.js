@@ -17,7 +17,7 @@ const MEANING = (under) => [
     'Yes. It goes backwards from a cube.', 'The small 3 on the sign means cube.', { step: 0 }),
 ];
 const EDGE = (n, what) => [
-  work('How a cube is filled.', drawBox('?', num(n)), `Go backwards to find one ${what}.`, { step: 0 }),
+  work('How a cube is filled.', drawBox('?', `${num(n)} m³`), `Go backwards to find one ${what}.`, { step: 0 }),
   check(`Which one finds the ${what} from the volume?`, [`∛${n}`, `${n} ÷ 3`, `√${n}`], `∛${n}`, 'Yes. A cube root undoes cubing.', 'Which undoes three equal edges?', { step: 0 }),
 ];
 
