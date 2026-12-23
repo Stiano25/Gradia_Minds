@@ -1,11 +1,12 @@
 import { Fragment, useCallback, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, ChevronRight, Flag } from 'lucide-react'
+import { ChevronRight, Flag } from 'lucide-react'
 import { Avatar } from '@/components/avatars'
 import { SubscriptionBanner } from '@/components/parent/SubscriptionBanner'
 import '@/styles/parent-home.css'
 import { mathPieces } from './mathRuns'
 import { isSampleMode, loadChildHome, loadFamily, pipsOf, roundsByToday, subjectLine, type ChildHome, type Pace, type SubjectSummary } from './parentHomeData'
+import { BackButton, MainButton } from '@/components/ui/MainButton'
 
 const WIDE_QUERY = '(min-width: 768px)'
 const watchWide = (onChange: () => void) => {
@@ -124,21 +125,21 @@ export const Dock = ({
   /** One short line over the button. */
   above?: ReactNode
 }) => {
-  const inner = (
-    <>
-      <span className="ph-main-text"><span className="ph-main-label">{label}</span>{sub && <small className="ph-main-sub">{sub}</small>}</span>
-      {arrow && !disabled && <span className="ph-chip" aria-hidden="true"><ArrowRight size={18} strokeWidth={2.5} /></span>}
-    </>
-  )
   return (
     <div className="ph-dock">
       <div className="ph-dock-in">
         {above}
-        {to ? (
-          <Link to={to} className="ph-main">{inner}</Link>
-        ) : (
-          <button type={submit ? 'submit' : 'button'} className={tone ? 'ph-main is-yellow' : 'ph-main'} onClick={onClick} disabled={disabled}>{inner}</button>
-        )}
+        <MainButton
+          to={to}
+          type={submit ? 'submit' : 'button'}
+          className="ph-main"
+          tone={tone}
+          arrow={arrow}
+          onClick={onClick}
+          disabled={disabled}
+        >
+          <span className="ph-main-text"><span className="ph-main-label">{label}</span>{sub && <small className="ph-main-sub">{sub}</small>}</span>
+        </MainButton>
         {ghost}
       </div>
     </div>
@@ -146,7 +147,7 @@ export const Dock = ({
 }
 
 export const BackLink = ({ to, label }: { to: string; label: string }) => (
-  <Link to={to} className="ph-back" aria-label={label}><ArrowLeft size={24} aria-hidden="true" /></Link>
+  <BackButton to={to} label={label} className="ph-back" />
 )
 
 export const Skeleton = () => (
