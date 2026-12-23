@@ -4,9 +4,11 @@ import { prettyPowers } from '@/pages/learner/player/prettyPowers'
 import { Dock } from './Dock'
 import { Fx } from './mathFraction'
 import type { Draw, Screen, Seg, ShowMe } from './breakdowns'
+import { shownSharePhrase, shownWrote } from '@/pages/learner/player/answerBoxes'
+import { oneLine } from '@/pages/learner/player/oneLine'
 import { MainButton } from '@/components/ui/MainButton'
 
-const glue = (t: string) => prettyPowers(t).replace(/KSh /g, 'KSh\u00a0').replace(/(\d) : (\d)/g, '$1\u00a0:\u00a0$2').replace(/(\d) (m²?|kg|°C)(?![a-z])/g, '$1\u00a0$2')
+const glue = (t: string) => oneLine(prettyPowers(t)).replace(/(\d) : (\d)/g, '$1\u00a0:\u00a0$2')
 
 /** `*bold*` and `[green answer]`, with fractions stacked. */
 function rich(text: string): ReactNode {
@@ -26,6 +28,7 @@ const punct = (t: string) => /^[.,?!;:)]+/.exec(t)?.[0] ?? ''
 function Question({ text, marks, want, dim, big, onTap }: { text: Seg[]; marks: Set<string>; want: string | null; dim: boolean; big: boolean; onTap: (k: string) => void }) {
   // A long question is set smaller, so it fits a small phone.
   const length = text.reduce((t, s) => t + (typeof s === 'string' ? s : s.t).length, 0)
+  const whole = text.map((s) => (typeof s === 'string' ? s : s.t)).join('')
   const size = length > 200 ? ' len-2' : length > 110 ? ' len-1' : ''
   return (
     <div className={`tl-bd-q${big ? ' big tl-prompt' : ''}${size}${dim ? ' dim' : ''}`}>
@@ -43,7 +46,7 @@ function Question({ text, marks, want, dim, big, onTap }: { text: Seg[]; marks: 
         const tap = want === s.k && !marked
         // A short phrase stays on one line. A long one has to be able to wrap.
         const cls = `tl-bd-k${s.m === 'n' ? ' name' : ''}${marked ? ` mk mk-${s.m}` : ''}${tap ? ' tapme' : ''}${s.t.length > 20 ? ' wraps' : ''}`
-        if (!tap) return hold(<span className={cls}><Rich text={s.t} /></span>)
+        if (!tap) return hold(<span className={cls}><Rich text={shownSharePhrase(s.t, whole)} /></span>)
         const key = (e: KeyboardEvent) => {
           if (e.key !== 'Enter' && e.key !== ' ') return
           e.preventDefault()
@@ -51,7 +54,7 @@ function Question({ text, marks, want, dim, big, onTap }: { text: Seg[]; marks: 
         }
         return hold(
           <span className={cls} role="button" tabIndex={0} onClick={() => onTap(s.k)} onKeyDown={key}>
-            <Rich text={s.t} />
+            <Rich text={shownSharePhrase(s.t, whole)} />
           </span>
         )
       })}
@@ -194,17 +197,26 @@ interface Props {
   nextRound: number
   dockEl: HTMLElement | null
   onStartNext: () => void
+  /** The last screen, the finished correction, has been reached. */
+  onSeen?: () => void
+  /** The finished lesson's card is next, not another round. */
+  cardNext?: boolean
 }
 
 /** "Show me": a question broken down, one idea per screen. Nothing in it is recorded or counts as an answer. */
-export function ShowMeBreakdown({ show, nextRound, dockEl, onStartNext }: Props) {
-  const { bd, mode, step, steps, n, wrote } = show
+export function ShowMeBreakdown({ show, nextRound, dockEl, onStartNext, onSeen, cardNext }: Props) {
+  const { bd, mode, step, steps, n, wrote, prompt, answer } = show
   const pages: Page[] = [{ t: 'read' }, ...bd.s.filter((s) => s.t === 'tap' || !s.only || mode === 'again' || s.step === step), { t: 'done' }]
   const [at, setAt] = useState(0)
   const [marks, setMarks] = useState<Set<string>>(new Set())
   const [picked, setPicked] = useState<number | null>(null)
   const [tries, setTries] = useState(0)
   const page = pages[Math.min(at, pages.length - 1)]
+  const atEnd = page.t === 'done'
+  useEffect(() => {
+    if (atEnd) onSeen?.()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [atEnd])
   const cardRef = useRef<HTMLElement>(null)
   const goRef = useRef<HTMLButtonElement>(null)
   const byKeys = useRef(false)
@@ -247,7 +259,7 @@ export function ShowMeBreakdown({ show, nextRound, dockEl, onStartNext }: Props)
     if (mode !== 'question') say = "Let's slow it down."
     else {
       tone = 'y'
-      say = wrote ? <>You wrote <b className="ytx"><Rich text={wrote.trim().replace(/\.+$/, '').replace(/-(?=\d)/g, '−')} /></b> last time. Let's find where it went.</> : "Let's find where it went."
+      say = wrote ? <>You wrote <b className="ytx"><Rich text={shownWrote(wrote.trim().replace(/\.+$/, ''), prompt, answer).replace(/-(?=\d)/g, '−')} /></b> last time. Let's find where it went.</> : "Let's find where it went."
     }
   } else if (page.t === 'tap') {
     say = tapped ? <Rich text={page.after} /> : 'Tap it on the card.'
@@ -339,7 +351,7 @@ export function ShowMeBreakdown({ show, nextRound, dockEl, onStartNext }: Props)
           {say && <p key={`${at}-${tries}-${tapped}-${picked}`} className={tone}>{say}</p>}
         </div>
         <MainButton ref={goRef} className={`tl-next show tl-bd-go${goOn ? '' : ' wait'}`} onClick={go}>
-          {page.t === 'done' ? `Start round ${nextRound}` : again ? 'Try again' : 'Next'}
+          {page.t === 'done' ? (cardNext ? 'See your card' : `Start round ${nextRound}`) : again ? 'Try again' : 'Next'}
         </MainButton>
       </Dock>
     </>

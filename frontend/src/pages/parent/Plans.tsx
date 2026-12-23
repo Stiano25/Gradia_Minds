@@ -1,9 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
+import { useSearchParams } from 'react-router-dom'
 import { BadgeCheck, Clock3, LoaderCircle, Minus, Plus } from 'lucide-react'
 import { api, type FamilyAccessSummary, type PaymentPlan, type SubscriptionStatus } from '@/lib/api'
 import { useAuthStore } from '@/store/useAuthStore'
 import { BackLink, Dock, Stage } from './home/parentParts'
+import { useHandPhone } from './home/useHandPhone'
+import { Avatar } from '@/components/avatars'
+import type { FamilyProfile } from '@/types'
 import '@/styles/parent-settings.css'
 import { GhostButton } from '@/components/ui/MainButton'
 import { MainButton } from '@/components/ui/MainButton'
@@ -30,7 +34,12 @@ export const Plans = () => {
   const [paymentState, setPaymentState] = useState<PaymentState>('selecting')
   const [subscription, setSubscription] = useState<SubscriptionStatus | null>(null)
   const [access, setAccess] = useState<FamilyAccessSummary | null>(null)
-  const [childrenCount, setChildrenCount] = useState(0)
+  const [children, setChildren] = useState<FamilyProfile[]>([])
+  const childrenCount = children.length
+  const handPhone = useHandPhone()
+  // ?paid=1 is only a reminder to show the confirmation again after a refresh. The server decides.
+  const [searchParams, setSearchParams] = useSearchParams()
+  const paidBefore = useRef(searchParams.get('paid') === '1')
   const [slotCount, setSlotCount] = useState(1)
   const [loadingPlans, setLoadingPlans] = useState(true)
   const [startingPayment, setStartingPayment] = useState(false)
@@ -52,7 +61,10 @@ export const Plans = () => {
         setPlans(availablePlans)
         setSubscription(current.subscription)
         setAccess(current.access ?? null)
-        setChildrenCount(family.children.length)
+        setChildren(family.children)
+        if (paidBefore.current && current.access?.allowed && !current.access.inGracePeriod && current.subscription?.status === 'active') {
+          setPaymentState('success')
+        }
         setSlotCount(Math.max(1, family.children.length))
       } catch (loadError) {
         if (active) {
@@ -110,6 +122,10 @@ export const Plans = () => {
       window.clearInterval(timer)
     }
   }, [paymentId, paymentState])
+
+  useEffect(() => {
+    if (paymentState === 'success') setSearchParams({ paid: '1' }, { replace: true })
+  }, [paymentState, setSearchParams])
 
   const monthlySavings = useMemo(() => {
     const savings = new Map<string, number>()
@@ -223,7 +239,14 @@ export const Plans = () => {
     )
   }
 
+  // A reload after paying: wait for the server instead of flashing the plan list.
+  if (paidBefore.current && loadingPlans) {
+    return <Stage><div className="ph-center pl-state" aria-busy="true"><div className="ph-skel pl-skel" style={{ width: '70%' }} /></div></Stage>
+  }
+
   if (paymentState === 'success') {
+    const only = childrenCount === 1 ? children[0] : null
+    const stay = <GhostButton to="/parent" className="ph-ghost">Stay in parent area</GhostButton>
     return (
       <Stage>
         <div className="ph-center pl-state" role="status">
@@ -247,8 +270,27 @@ export const Plans = () => {
             {subscription?.plan?.name || selectedPlan?.name || 'Your plan'} is ready.
           </p>
           {subscription && <p className="pl-strong">Access until {formatDate(subscription.ends_at)}</p>}
+          {childrenCount > 1 && (
+            <div className="pl-who">
+              <h2 id="pl-who-title">Who gets the phone?</h2>
+              <div className="pl-who-row" role="group" aria-labelledby="pl-who-title">
+                {children.map((child) => (
+                  <button key={child.id} type="button" className="pl-kid" onClick={() => handPhone(child.id)}>
+                    <Avatar id={child.avatar} name={child.name} size={72} />
+                    <span>{child.name.trim().split(/\s+/)[0]}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
-        <Dock label="Back to family settings" to="/parent/settings" arrow={false} />
+        {only ? (
+          <Dock label={`Hand the phone to ${only.name.trim().split(/\s+/)[0]}`} onClick={() => handPhone(only.id)} ghost={stay} />
+        ) : childrenCount === 0 ? (
+          <Dock label="Add your child" to="/profiles" ghost={stay} />
+        ) : (
+          <div className="ph-dock"><div className="ph-dock-in">{stay}</div></div>
+        )}
       </Stage>
     )
   }

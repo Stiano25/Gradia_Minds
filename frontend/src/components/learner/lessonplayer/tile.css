@@ -275,4 +275,4 @@
 .tl-root.tl-dark .tl-stage .tl-eq .tl-base:has(> .tl-fr) { display: inline-flex; align-items: center; }
 
 /* A power after a bracketed fraction sits at the top of the bracket, so it does not read as "times 2". */
-.tl-root .tl-paren + .tl-idx { align-self: flex-start; margin-top: -.15em; }
+.tl-root .tl-paren + .tl-idx, .tl-root .tl-idx.tl-idx-up { align-self: flex-start; margin-top: -.15em; }

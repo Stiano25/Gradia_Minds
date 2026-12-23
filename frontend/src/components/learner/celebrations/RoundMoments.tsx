@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom'
 import { Avatar } from '@/components/avatars'
 import { didPhraseForCheck as didPhrase } from '@/pages/learner/player/firstMissLead'
 import { useAuthStore } from '@/store/useAuthStore'
+import { GhostButton, MainButton } from '@/components/ui/MainButton'
 import { LessonCard } from './CardMoments'
 import { useMomentKeys } from './useMomentKeys'
 import './celebrations.css'
@@ -80,8 +81,6 @@ export interface StepBackInfo {
 
 export interface RoundMomentProps {
   data: RoundMomentData
-  askCheckin: boolean
-  onRate: (rating: 'too_easy' | 'just_right' | 'too_hard') => void
   /** "Start round N": the next round's first question. */
   onStartNext: () => void
   /** "Show me ...": opens the breakdown. */
@@ -252,21 +251,6 @@ function MarkBeads({ marks }: { marks: Mark[] }) {
   )
 }
 
-function RateRow({ onRate }: { onRate: RoundMomentProps['onRate'] }) {
-  return (
-    <div className="fm-ask">
-      <p>How was this round?</p>
-      <div className="fm-rate">
-        {(['too_easy', 'just_right', 'too_hard'] as const).map((r) => (
-          <button key={r} type="button" onClick={() => onRate(r)}>
-            {r === 'too_easy' ? 'Too easy' : r === 'just_right' ? 'Just right' : 'Too hard'}
-          </button>
-        ))}
-      </div>
-    </div>
-  )
-}
-
 function useMe() {
   const user = useAuthStore((s) => s.user)
   return { id: user?.avatar, name: user?.name, label: (user?.name ?? '').trim().split(/\s+/)[0] || 'You' }
@@ -282,18 +266,18 @@ function useActions(p: RoundMomentProps, c: ReturnType<typeof roundLines>) {
   const act = (ch: (typeof c.chips)[number]) => (ch.kind === 'next' ? p.onStartNext : ch.kind === 'show' ? p.onShowMe : p.onBack)
   const usual = c.chips.map((ch) => ({ label: ch.label, run: act(ch), kind: ch.kind }))
   if (!sb) return usual
-  // The step named in the chat is the last miss's: a button that names a step must name that one, or not be offered.
-  const at = usual.findIndex((a) => a.kind === 'show')
-  if (at >= 0 && sb.stepNo && p.data.showMe?.stepNo && p.data.showMe.stepNo !== sb.stepNo) usual.splice(at, 1)
   // The same rule as without a step-back: "Back to lessons" only when there is no "Show me".
   const back = usual.findIndex((x) => x.kind === 'back')
   if (usual.some((x) => x.kind === 'show')) {
     if (back >= 0) usual.splice(back, 1)
   } else if (back < 0) usual.push({ label: 'Back to lessons', run: p.onBack, kind: 'back' })
-  // The step-back is one extra choice, and the lead one: open the earlier lesson when it exists, else keep practising here.
-  // "Keep practising here" is the next round, so it takes that chip's place.
-  if (sb.onOpenEarlier) return [{ label: 'Open that lesson', run: sb.onOpenEarlier, kind: 'open' as const }, ...usual]
-  return [{ label: 'Keep practising here', run: sb.onKeep, kind: 'open' as const }, ...usual.filter((a) => a.kind !== 'next')]
+  // The step-back is one extra choice: open the earlier lesson when it exists, else keep practising here.
+  // "Keep practising here" is the next round, so it takes that chip's place. It leads unless there is a "Show me".
+  const step = sb.onOpenEarlier
+    ? { label: 'Open that lesson', run: sb.onOpenEarlier, kind: 'open' as const }
+    : { label: 'Keep practising here', run: sb.onKeep, kind: 'open' as const }
+  const rest = sb.onOpenEarlier ? usual : usual.filter((a) => a.kind !== 'next')
+  return rest[0]?.kind === 'show' ? [rest[0], step, ...rest.slice(1)] : [step, ...rest]
 }
 
 const reduced = () => !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
@@ -421,7 +405,6 @@ function Thread(p: RoundMomentProps) {
             )}
           </div>
         )}
-        {ready && p.askCheckin && <RateRow onRate={p.onRate} />}
       </div>
       <div className={`fm-chips${sb ? ' sb' : ''}`} role="group" aria-label="What next">
         {ready &&
@@ -448,7 +431,6 @@ function Voice(p: RoundMomentProps) {
   const [done, setDone] = useState(false)
   // Once the choices are up they stay up: "Play again" only replays the note.
   const [ready, setReady] = useState(false)
-  const [asked] = useState(p.askCheckin)
   const [tip, setTip] = useState<number | null>(null)
   const raf = useRef(0)
   const root = useRef<HTMLDivElement>(null)
@@ -488,9 +470,14 @@ function Voice(p: RoundMomentProps) {
     return undefined
   }, [])
   const sb = p.stepBack
+  // "Show me", when offered, is the one big button and the others stay quiet.
+  const showFirst = acts[0]?.kind === 'show'
   // A step-back takes the third line: one short sentence on what to do next. "Show me" has the missed step.
-  const third = sb ? (sb.earlierTitle ? `Take a quick look at ${sb.earlierTitle} first.` : "Let's keep practising this one.") : c.v3
-  const lines = [c.head, c.v2, third].map((l) => l.split(' '))
+  const earlier = sb?.earlierTitle && (showFirst ? `It also helps to look at ${sb.earlierTitle}.` : `Take a quick look at ${sb.earlierTitle} first.`)
+  const third = sb ? earlier || "Let's keep practising this one." : c.v3
+  // A short question name ("180 kg in 2 : 1") counts as one word, so it never breaks over two lines.
+  const v2 = items.reduce((t, it) => (it.name && it.name.length <= 24 ? t.replace(it.name, it.name.replace(/ /g, '\u00a0')) : t), c.v2)
+  const lines = [c.head, v2, third].map((l) => l.split(' '))
   const totalWords = lines.reduce((n, l) => n + l.length, 0)
   const lit = Math.floor(prog * totalWords * 1.08)
   // One cluster per question: bigger for a harder one, split for a part of a multi-part question.
@@ -558,15 +545,17 @@ function Voice(p: RoundMomentProps) {
             </span>
           )
         })}
-        {/* Its space is held before it shows and after a rating, so nothing on the screen moves. */}
-        {asked && <div className={`fm-vask${ready && p.askCheckin ? '' : ' fm-wait'}`}><RateRow onRate={p.onRate} /></div>}
       </div>
-      <div className={`fm-chips st${sb ? ' sb' : ''}${ready ? '' : ' fm-wait'}`} role="group" aria-label="What next">
-        {acts.map((a, i) => (
-          <button key={a.label} type="button" className={`fm-chip${i === 0 ? ' pri' : ''}`} style={{ animationDelay: `${i * 0.09}s` }} onClick={run(a)}>
-            {a.label}
-          </button>
-        ))}
+      <div className={`fm-chips st${sb ? ' sb' : ''}${showFirst ? ' sm' : ''}${ready ? '' : ' fm-wait'}`} role="group" aria-label="What next">
+        {acts.map((a, i) => {
+          // The lead is the shared button. Under "Show me" the others are its words-only choice.
+          if (i > 0 && showFirst) return <GhostButton key={a.label} onClick={run(a)}>{a.label}</GhostButton>
+          return (
+            <MainButton key={a.label} tone={i ? 'outline' : undefined} arrow={i === 0 && a.kind !== 'back'} onClick={run(a)}>
+              {a.label}
+            </MainButton>
+          )
+        })}
       </div>
       <Side me={me} />
     </div>
@@ -695,7 +684,6 @@ function Story(p: RoundMomentProps) {
             ))}
             {!rest.some((a) => a.kind === 'back') && <button type="button" className="fm-link" onClick={p.onBack}>Back to lessons</button>}
           </div>
-          {p.askCheckin && <RateRow onRate={p.onRate} />}
         </div>
       )}
       <button type="button" className="fm-tapL" aria-label="Previous" onClick={() => go(f - 1)} />

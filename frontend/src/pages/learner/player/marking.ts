@@ -176,6 +176,33 @@ function sameValueOtherShape(input: string, answer: string): boolean {
   return typed.every(([base]) => isPrime(base) || want.some(([b]) => b === base))
 }
 
+/** Everything a learner may put between the numbers of a list or ratio: "and", a comma, ":", "to", or a space. */
+const SEPARATORS = /\s*(?:,|:|;|&|\band\b|\bto\b)\s*|\s+/i
+
+/** The values of a list answer in the order given, so "2:1", "2 to 1" and "2 and 1" are the same answer. */
+function listItems(raw: string, form?: string): string[] {
+  let s = normalise(raw, form, true)
+  // "1,200 and 800": once something else separates the values, this comma is a thousands comma.
+  if (/:|\band\b|\bto\b/i.test(s)) s = s.replace(/(?<=\d),(?=\d{3}(?!\d))/g, '')
+  return s.split(SEPARATORS).filter(Boolean).map((v) => (/^[+-]?\d+(\.\d+)?$/.test(v) ? String(Number(v)) : v))
+}
+
+/** Some but not all of a list's values, all of them right: say what is missing instead of "wrong". */
+function partOfList(input: string, target: MarkTarget): string | null {
+  const want = listItems(target.answer, target.form)
+  const typed = listItems(input, target.form)
+  if (!typed.length || typed.length >= want.length) return null
+  const left = [...want]
+  for (const v of typed) {
+    const at = left.indexOf(v)
+    if (at < 0) return null
+    left.splice(at, 1)
+  }
+  return typed.length === 1
+    ? `That is one of the numbers. This answer needs ${want.length}, so type all of them.`
+    : `You have ${typed.length} of the ${want.length} numbers. Type all of them.`
+}
+
 export function markAnswer(
   input: string,
   target: MarkTarget,
@@ -185,7 +212,8 @@ export function markAnswer(
   const list = isList(target.answer)
   const k = key(input, target.form, list)
   const accepted = [target.answer, ...(target.accepted ?? [])].map((a) => key(a, target.form, list))
-  if (accepted.includes(k) || (!list && reordered(input, target))) {
+  const sameList = list && !/\d \d+\//.test(target.answer) && listItems(input, target.form).join() === listItems(target.answer, target.form).join()
+  if (accepted.includes(k) || sameList || (!list && reordered(input, target))) {
     const places = target.round?.places
     const plain = /^-?\d*\.?\d+$/.exec(input.trim().replace(/,/g, ''))
     if (typeof places === 'number' && places >= 0 && plain) {
@@ -219,6 +247,8 @@ export function markAnswer(
     return { status: 'nudge', text: 'That is the right value. Write it in the form the question asks for.' }
   }
   if (LISTED_MISTAKE_NEVER_CLOSE && isListed(input, target)) return { status: 'wrong' }
+  const missing = list ? partOfList(input, target) : null
+  if (missing) return { status: 'nudge', text: missing }
   if (oneOf(input, target.partials, target)) return { status: 'wrong', part: true }
   const close = closeSlip(input, target) ?? nearSlip(input, target)
   return close ? { status: 'wrong', close } : { status: 'wrong' }
@@ -332,10 +362,7 @@ export function closeSlip(input: string, target: MarkTarget): CloseSlip | null {
 /** Compare a typed value against a distractor value. */
 export function sameValue(a: string, b: string, form?: string): boolean {
   // A list written "3 and 1" is the same as one typed "3,1".
-  if (isList(a) || isList(b)) {
-    const items = (s: string) => normalise(s, form, true).replace(/\s*(?:,|\band\b)\s*|\s+/g, ',')
-    return items(a) === items(b)
-  }
+  if (isList(a) || isList(b)) return listItems(a, form).join() === listItems(b, form).join()
   const ka = key(a, form)
   const kb = key(b, form)
   if (ka === kb) return true

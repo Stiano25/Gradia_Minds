@@ -1,3 +1,4 @@
+import { Fragment, useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { CornerDownLeft } from 'lucide-react'
 import { StatusIcon } from './FeedbackSheet'
@@ -9,6 +10,7 @@ import { isMoneyForm } from '@/pages/learner/player/marking'
 import { prettyOps } from '@/pages/learner/player/prettyOps'
 import { powerParts } from '@/pages/learner/player/mathRuns'
 import { hasFraction } from '@/pages/learner/player/mathFraction'
+import { answerBoxes, joinValue, splitValue } from '@/pages/learner/player/answerBoxes'
 import { fractionNodes } from './mathFraction'
 import { SavingMark } from '@/components/learner/states/States'
 import './player.css'
@@ -99,11 +101,105 @@ export function AnswerInput({ value, onChange, onSubmit, keys, form, disabled, s
   const pretty = status !== 'close' && shownDiffers(value)
   const kept = !value && (status === 'wrong' || status === 'close') ? wrote ?? '' : ''
   const hideKeysNow = collapse || status === 'close'
+
+  // One box per number, where the question allows it. `value` stays the one answer string.
+  const boxes = answerBoxes(prompt, needs?.[0])
+  const parts = boxes ? splitValue(value, boxes) : []
+  const keptParts = boxes && kept ? splitValue(kept, boxes) : []
+  const [active, setActive] = useState(0)
+  const boxRefs = useRef<(HTMLInputElement | null)[]>([])
+  // Back to the first box on a new question, or when the player empties the answer (try again).
+  const sent = useRef(value)
+  useEffect(() => setActive(0), [prompt])
+  useEffect(() => {
+    if (value === sent.current) return
+    sent.current = value
+    if (!value) setActive(0)
+  }, [value])
+  const setPart = (i: number, text: string) => {
+    if (!boxes) return
+    const next = [...parts]
+    next[i] = text
+    sent.current = joinValue(next, boxes)
+    onChange(sent.current)
+  }
+  const goTo = (i: number) => {
+    setActive(i)
+    boxRefs.current[i]?.focus()
+  }
+  // While another box is empty the main button moves there instead of checking.
+  const emptyAfter = parts.findIndex((v, i) => i > active && !v)
+  const nextBox = emptyAfter >= 0 ? emptyAfter : parts.findIndex((v, i) => i !== active && !v)
+  const hasText = boxes ? !!parts[active]?.trim() : !!value.trim()
+  const advance = () => {
+    if (!boxes) return onSubmit()
+    if (!hasText) return
+    if (nextBox >= 0) goTo(nextBox)
+    else onSubmit()
+  }
   return (
     <div>
       <Dock el={dockEl}>
       <div className="tl-ansrow flex items-center gap-3">
         {money && <span className="tl-ksh">KSh</span>}
+        {boxes ? (
+          <div className={`tl-ansbox tl-boxes n${boxes.count}${saving && !status ? ' st-saving' : ''}`}>
+            {Array.from({ length: boxes.count / boxes.group }, (_, g) => (
+              <div key={g} className="tl-boxgroup">
+                {Array.from({ length: boxes.group }, (_, k) => {
+                  const i = g * boxes.group + k
+                  const label = boxes.labels[i]
+                  const on = !disabled && i === active
+                  return (
+                    <Fragment key={i}>
+                      {k > 0 && boxes.mark && <span className="tl-boxmark" aria-hidden="true">{boxes.mark}</span>}
+                      <div className="tl-boxcell">
+                        {label && <span className={`tl-boxlabel${on && !status ? ' on' : ''}`} aria-hidden="true">{label}</span>}
+                        <div className={`tl-ansbox ${status ? `sc sc-${status}` : ''}`}>
+                          <input
+                            ref={(el) => {
+                              boxRefs.current[i] = el
+                            }}
+                            type="text"
+                            inputMode="none"
+                            autoComplete="off"
+                            autoCorrect="off"
+                            autoCapitalize="off"
+                            spellCheck={false}
+                            aria-label={label ?? `Number ${i + 1} of ${boxes.count}`}
+                            disabled={disabled}
+                            value={parts[i]}
+                            onFocus={() => setActive(i)}
+                            onClick={() => setActive(i)}
+                            onChange={(e) => setPart(i, e.target.value.replace(/[^0-9./−-]/g, ''))}
+                            onKeyDown={(e) => {
+                              // "2:1", "2,1" or "2 1" typed on a laptop moves on to the next box.
+                              if ([':', ',', ';', ' '].includes(e.key)) {
+                                e.preventDefault()
+                                if (parts[i] && i + 1 < boxes.count) goTo(i + 1)
+                              } else if (e.key === 'Enter') {
+                                e.preventDefault()
+                                advance()
+                              }
+                            }}
+                            className={`tl-answer${on ? ' on' : ''}`}
+                          />
+                          {keptParts[i] && (
+                            <span className="tl-slipv kept" aria-hidden="true">
+                              <Shown text={keptParts[i]} />
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </Fragment>
+                  )
+                })}
+              </div>
+            ))}
+            {status && <span className="sr-only">{LABEL[status]}</span>}
+            {saving && !status && <SavingMark />}
+          </div>
+        ) : (
         <div className={`tl-ansbox ${status ? `sc sc-${status}` : ''}${saving && !status ? ' st-saving' : ''}`}>
           <input
             type="text"
@@ -146,6 +242,7 @@ export function AnswerInput({ value, onChange, onSubmit, keys, form, disabled, s
           )}
           {saving && !status && <SavingMark />}
         </div>
+        )}
       </div>
       {unit && unit.choices.length >= 2 && (
         <div className="tl-units" role="group" aria-label="Choose the unit">
@@ -172,10 +269,16 @@ export function AnswerInput({ value, onChange, onSubmit, keys, form, disabled, s
         )}
         {!hideKeys && (
           <div className={hideKeysNow ? 'hidden' : ''}>
-            <Keypad keys={keys} value={value} onChange={onChange} disabled={disabled} prompt={prompt} needs={needs} />
-            <MainButton arrow={false} disabled={disabled || !value.trim()} onClick={onSubmit} className="tl-enter">
-              {submitLabel}
-              <CornerDownLeft size={20} strokeWidth={2.5} aria-hidden="true" />
+            <Keypad keys={keys} value={boxes ? parts[active] ?? '' : value} onChange={boxes ? (v) => setPart(active, v) : onChange} disabled={disabled} prompt={prompt} needs={needs} noList={!!boxes} />
+            <MainButton arrow={!!boxes && nextBox >= 0} disabled={disabled || !hasText} onClick={advance} className="tl-enter">
+              {boxes && nextBox >= 0 ? (
+                'Next'
+              ) : (
+                <>
+                  {submitLabel}
+                  <CornerDownLeft size={20} strokeWidth={2.5} aria-hidden="true" />
+                </>
+              )}
             </MainButton>
           </div>
         )}

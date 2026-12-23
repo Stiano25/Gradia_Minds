@@ -63,6 +63,8 @@ export interface ShowMeWanted {
   answer?: string
   /** question: what the learner answered. */
   wrote?: string
+  /** question: its prompt, to read a boxed ratio answer back. */
+  prompt?: string
   /** 0-based step that slipped (question) or to practise (step). */
   step: number | null
 }
@@ -88,7 +90,7 @@ export function wantedShowMe(round: RoundFacts, nodeId: string, stepIds: string[
     const i = round.marks.findIndex((m) => m !== 'right')
     const e = round.log?.length === round.marks.length ? round.log[i] : undefined
     if (!e?.qid || !e.nodeId) return null
-    return { mode: 'question', nodeId: e.nodeId, qid: e.qid, answer: e.answer, n: i + 1, wrote: e.wrong ?? undefined, step: e.stepIdx ?? null, label: `Show me question ${i + 1}` }
+    return { mode: 'question', nodeId: e.nodeId, qid: e.qid, answer: e.answer, n: i + 1, wrote: e.wrong ?? undefined, prompt: e.prompt, step: e.stepIdx ?? null, label: `Show me question ${i + 1}` }
   }
   if (round.score <= 1) return { mode: 'again', nodeId, step: null, label: 'Show me again' }
   if (misses > 3) return null

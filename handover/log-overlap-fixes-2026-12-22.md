@@ -48,3 +48,5 @@ In the project files, `handover/buttons-overlaps-renders/overlaps/`: `sheet-reca
 - Walker counts over all 84 recap screens, four widths, before and after: text on text unchanged (FRAC-8.03 s13 at 360, under the sheet); long-arrow warnings 35 to 31.
 - Tall recaps: measured only, see `buttons-overlaps-renders/overlaps/tall-recaps.md` and `sheet-tall-recaps.png` in the project files.
 - Sheets: `sheet-end-states-*`, `sheet-recap-pow801-*`, `sheet-recap-raised-numbers-*`.
+
+- A power after a closing bracket is raised, and the bracket has room after a raised number (POW-9.06).
