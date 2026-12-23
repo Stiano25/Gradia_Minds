@@ -93,6 +93,17 @@ const BigName = ({ name, className }: { name: string; className: string }) => {
   return <span ref={ref} className={className}>{name}</span>
 }
 
+/** Leftmost painted point on screen. A bounding box leaves out strokes, and the star's points are a thick stroke. */
+const paintedLeft = (art: SVGGElement) => {
+  const scale = art.ownerSVGElement?.getScreenCTM()?.a ?? 1
+  let left = art.getBoundingClientRect().left
+  art.querySelectorAll<SVGElement>('[stroke-width]').forEach((shape) => {
+    if (!shape.getAttribute('stroke')) return
+    left = Math.min(left, shape.getBoundingClientRect().left - (Number(shape.getAttribute('stroke-width')) / 2) * scale)
+  })
+  return left
+}
+
 /**
  * A band's name stops short of the picture: it is measured against the leftmost thing actually drawn
  * (mane, star point, hat brim), and shrinks, or breaks at a hyphen, to leave a clear gap.
@@ -110,7 +121,7 @@ const BandName = ({ name, className }: { name: string; className: string }) => {
       // Four or more children: the name is on its own strip under the picture, nothing to avoid.
       const art = band.querySelector('.plc-art')
       if (!art || band.closest('.is-k4')) return
-      const room = art.getBoundingClientRect().left - el.getBoundingClientRect().left - 16
+      const room = paintedLeft(art as SVGGElement) - el.getBoundingClientRect().left - 16
       el.style.maxWidth = 'none'
       el.style.overflow = 'visible'
       const max = parseFloat(getComputedStyle(el).fontSize)
