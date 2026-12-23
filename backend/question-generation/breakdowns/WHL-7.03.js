@@ -3,7 +3,7 @@ import { num, mark, asks, key, check, work, notes, digits, digitLine, yn, build 
 
 const H = 100000, M = 1000000;
 const NAME = { [H]: 'hundred thousand', [M]: 'million' };
-const NAMES = { [H]: ['ones, tens, hundreds', 'thousands, ten thousands, hundred thousands'], [M]: ['ones, tens, hundreds', 'thousands, ten thousands, hundred thousands', 'millions'] };
+const NAMES = { [H]: ['ones, tens, hundreds', 'then the same in thousands'], [M]: ['ones, tens, hundreds', 'then the same in thousands', 'then the millions'] };
 const roundTo = (n, u) => Math.round(n / u) * u;
 const digitAt = (n, u) => Math.floor(n / u) % 10;
 const up = (n, u) => digitAt(n, u / 10) >= 5;

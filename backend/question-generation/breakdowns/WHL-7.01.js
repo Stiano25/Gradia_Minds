@@ -2,7 +2,7 @@
 import { num, mark, asks, key, check, work, notes, digitLine, build } from './whl-lib.js';
 
 const PLACES = ['ones', 'tens', 'hundreds', 'thousands', 'ten thousands', 'hundred thousands', 'millions', 'ten millions'];
-const NAMES = ['ones, tens, hundreds', 'thousands, ten thousands, hundred thousands', 'millions, ten millions'];
+const NAMES = ['ones, tens, hundreds', 'then the same in thousands', 'then the same in millions'];
 const ONE_OF = ['one', 'ten', 'one hundred', 'one thousand', 'ten thousand', 'one hundred thousand', 'one million', 'ten million'];
 const GROUPS = ['ones', 'thousands', 'millions'];
 const digitAt = (n, p) => Math.floor(n / 10 ** p) % 10;
