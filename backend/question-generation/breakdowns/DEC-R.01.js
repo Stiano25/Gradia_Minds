@@ -41,10 +41,10 @@ function solve(start, by, times, served, { why } = {}) {
       work('Know which way to move.', { lines: ['Times: the point moves right', 'Divide: the point moves left'] }, 'Times makes it bigger. Divide makes it smaller.', { step }),
       check('Which way does the point move here?', ['Right', 'Left'], way, `${way}. This sum ${times ? 'multiplies' : 'divides'}.`, 'Look for times or divide.', { step, only: 1, draw: { lines: [`${start} ${times ? '×' : '÷'} ${by}`] } }),
       // The point stays where it is on the chart, so it is the digits that are seen to move.
-      work(`Point moves ${places(zeros)} ${way.toLowerCase()}: watch the digits.`,
-        { chart: chart([start, end], { tags: ['start', `${times ? '×' : '÷'} ${by}`] }), cap: `${start} ${times ? '×' : '÷'} ${by} = [${end}]` },
-        `Digits move ${places(zeros)} ${times ? 'left' : 'right'}. ${filled ? 'A zero fills each empty place.' : `So the point looks moved ${way.toLowerCase()}.`}`, { step, ...mine }),
-      work('Check the size.', { lines: [`[${end}] is ${times ? 'bigger' : 'smaller'} than ${start}`] }, `${times ? 'Times made it bigger' : 'Dividing made it smaller'}, so it makes sense.`, { step: 3 }),
+      work(`Each digit moves ${places(zeros)} ${times ? 'left' : 'right'}.`,
+        { chart: chart([start, end], { tags: ['start', `${times ? '×' : '÷'} ${by}`], places: 1 }), cap: `${start} ${times ? '×' : '÷'} ${by} = [${end}]` },
+        `So the point ends up ${places(zeros)} further ${way.toLowerCase()}.`, { step, ...mine }),
+      work('Check the size.', { lines: [`[${end}] is ${times ? 'bigger' : 'smaller'} than ${start}`] }, `${filled ? 'A zero fills each empty place. ' : ''}${times ? 'Times made it bigger' : 'Dividing made it smaller'}, so it makes sense.`, { step: 3 }),
     ],
   };
 }

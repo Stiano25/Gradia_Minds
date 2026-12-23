@@ -179,28 +179,33 @@ function NumberLine({ draw }: { draw: Extract<Draw, { line: unknown }> }) {
 }
 
 const PLACE_NAMES: Record<number, string> = {
-  [-5]: 'hundred thousands', [-4]: 'ten thousands', [-3]: 'thousands', [-2]: 'hundreds', [-1]: 'tens', 0: 'ones',
+  [-8]: 'hundred millions', [-7]: 'ten millions', [-6]: 'millions', [-5]: 'hundred thousands', [-4]: 'ten thousands', [-3]: 'thousands', [-2]: 'hundreds', [-1]: 'tens', 0: 'ones',
   1: 'tenths', 2: 'hundredths', 3: 'thousandths', 4: 'ten-thousandths', 5: 'hundred-thousandths', 6: 'millionths',
 }
 
 /** The point stays put between ones and tenths; with two rows the digits slide from their old columns to the new. */
-function Chart({ draw }: { draw: Extract<Draw, { chart: unknown }> }) {
+function Chart({ draw, answered }: { draw: Extract<Draw, { chart: unknown }>; answered?: boolean }) {
   const { cols, rows, lit = [], hide } = draw.chart
   const first = (d: string[]) => d.findIndex((x) => x !== '' && x !== '0')
   // Places each digit moves: left is positive (times), right is negative (divide).
   const move = rows.length === 2 ? first(rows[0].d) - first(rows[1].d) : 0
   const last = rows[0].d.reduce((at, x, i) => (x ? i : at), 0)
+  // With places after the point only those names are asked for; a whole number hides them all.
+  const hidden = (k: number) => hide === 'names' && (k > 0 || !cols.some((c) => c > 0))
   const said = rows
-    .map((r) => cols.map((k, i) => (r.d[i] && hide !== 'digits' ? `${r.d[i]} ${hide === 'names' && k > 0 ? 'in a place to name' : PLACE_NAMES[k]}` : '')).filter(Boolean).join(', '))
+    .map((r) => cols.map((k, i) => (r.d[i] && hide !== 'digits' ? `${r.d[i]} ${hidden(k) ? 'in a place to name' : PLACE_NAMES[k]}` : '')).filter(Boolean).join(', '))
     .join('. Then ')
+  // The lit place, written across: sideways names are hard to read. Not while it is still the question.
+  const named = lit.length === 1 && hide !== 'digits' && (hide !== 'names' || answered) ? PLACE_NAMES[lit[0]] : null
+  const point = rows.length === 2 || cols.some((k) => k > 0)
   const style = { gridTemplateColumns: `repeat(${cols.length}, minmax(0, 1fr))` }
   return (
     <>
       <div className={`tl-bd-chart s${Math.min(3, Math.abs(move))}`} role="img" aria-label={`Place value chart. ${hide === 'digits' ? cols.map((k) => PLACE_NAMES[k]).join(', ') : said}.`}>
         <div className="tl-bd-ch-row head" style={style}>
           {cols.map((k) => (
-            <span key={k} className={`${k > 0 ? 'small' : 'whole'}${lit.includes(k) && hide !== 'names' ? ' lit' : ''}`}>
-              {hide === 'names' && k > 0 ? <b>?</b> : <em>{PLACE_NAMES[k]}</em>}
+            <span key={k} className={`${k > 0 ? 'small' : 'whole'}${lit.includes(k) && !hidden(k) ? ' lit' : ''}`}>
+              {hidden(k) ? <b>?</b> : <em>{PLACE_NAMES[k]}</em>}
             </span>
           ))}
         </div>
@@ -223,7 +228,7 @@ function Chart({ draw }: { draw: Extract<Draw, { chart: unknown }> }) {
                         <i className={`${tone}${digit === '?' ? ' q' : ''}`}>{digit}</i>
                       </span>
                     )}
-                    {k === 0 && <span className="tl-bd-ch-pt" />}
+                    {k === 0 && point && <span className="tl-bd-ch-pt" />}
                   </span>
                 )
               })}
@@ -231,13 +236,14 @@ function Chart({ draw }: { draw: Extract<Draw, { chart: unknown }> }) {
           </Fragment>
         ))}
       </div>
+      {named && <p className="tl-bd-ch-named">{named}</p>}
       {draw.cap && <p className={`tl-bd-cap${move ? ` after-move s${Math.min(3, Math.abs(move))}` : ''}`}><Rich text={draw.cap} /></p>}
     </>
   )
 }
 
-function Drawing({ draw }: { draw: Draw }) {
-  if ('chart' in draw) return <Chart draw={draw} />
+function Drawing({ draw, answered }: { draw: Draw; answered?: boolean }) {
+  if ('chart' in draw) return <Chart draw={draw} answered={answered} />
   if ('bars' in draw) return <Bars draw={draw} />
   if ('line' in draw) return <NumberLine draw={draw} />
   return (
@@ -380,7 +386,7 @@ export function ShowMeBreakdown({ show, nextRound, dockEl, onStartNext, onSeen, 
                 )}
                 <h2 className="tl-bd-ins"><Rich text={ins} /></h2>
                 <Question text={short ?? bd.text} marks={marks} want={page.t === 'tap' ? page.k : null} dim={dim} big={!draw} onTap={tap} />
-                {draw && <div className="tl-bd-work"><Drawing draw={draw} /></div>}
+                {draw && <div className="tl-bd-work"><Drawing draw={draw} answered={page.t === 'check' && picked === page.r} /></div>}
                 {page.t === 'work' && page.ans && <p className="tl-bd-ans"><Rich text={page.ans} /></p>}
               </>
             )}

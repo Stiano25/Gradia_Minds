@@ -1,8 +1,8 @@
 // "Show me" for WHL-7.01: place value and total value. Groups of three, the digit's place, digit × place.
-import { num, mark, asks, key, check, work, notes, digitLine, build } from './whl-lib.js';
+import { num, mark, asks, key, check, work, notes, build } from './whl-lib.js';
+import { chart } from './lib.js';
 
 const PLACES = ['ones', 'tens', 'hundreds', 'thousands', 'ten thousands', 'hundred thousands', 'millions', 'ten millions'];
-const NAMES = ['ones, tens, hundreds', 'then the same in thousands', 'then the same in millions'];
 const ONE_OF = ['one', 'ten', 'one hundred', 'one thousand', 'ten thousand', 'one hundred thousand', 'one million', 'ten million'];
 const GROUPS = ['ones', 'thousands', 'millions'];
 const digitAt = (n, p) => Math.floor(n / 10 ** p) % 10;
@@ -24,8 +24,8 @@ function findPlace(n, p, served) {
     work('Split into groups of three from the right.', { lines: [`${num(n)} = ${groups(n).map(num).join(' + ')}`] },
       n >= 1e6 ? 'The groups are millions, thousands and ones.' : 'The groups are thousands and ones.', { step: 0 }),
     check(`Which group is the ${d} in?`, GROUPS.slice(0, n >= 1e6 ? 3 : 2), GROUPS[g], `Yes, the ${GROUPS[g]} group.`, 'Look at the commas. Each one starts a group.', { step: 0, draw: { lines: [num(n)] } }),
-    work('Count places from the right.', { lines: [digitLine(n), ...NAMES.slice(0, g + 1)] }, 'Start at the last digit: ones, then tens.', { step: 1 }),
-    check(`Which place is the ${d} in?`, near.map((x) => PLACES[x]), PLACES[p], `Yes, the ${PLACES[p]} place.`, 'Count again from the last digit.', { step: 1, draw: { lines: [num(n)] }, ...notes(served, PLACE_NOTES) }),
+    work('Count places from the right.', { chart: chart([num(n)], { hide: 'digits' }) }, 'Start at the last digit: ones, then tens.', { step: 1 }),
+    check(`Which place is the ${d} in?`, near.map((x) => PLACES[x]), PLACES[p], `Yes, the ${PLACES[p]} place.`, 'Count again from the last digit.', { step: 1, draw: { chart: chart([num(n)], { lit: [-p], hide: 'names' }) }, ...notes(served, PLACE_NOTES) }),
   ];
 }
 
@@ -45,7 +45,7 @@ function total(n, p, served, { step = 2 } = {}) {
   const opts = [v, d, p > 1 ? d * 10 ** (p - 1) : d * 10 ** (p + 1)].map(num);
   return [
     ...findPlace(n, p, served),
-    check(`What is the ${d} worth here?`, [...new Set(opts)], num(v), `${num(v)}. The digit tells how many.`, `The ${d} is in the ${PLACES[p]} place.`, { step, is: `${d} × ${10 ** p}`, ...notes(served, VALUE_NOTES) }),
+    check(`What is the ${d} worth here?`, [...new Set(opts)], num(v), `${num(v)}. The digit tells how many.`, `The ${d} is in the ${PLACES[p]} place.`, { step, is: `${d} × ${10 ** p}`, draw: { chart: chart([num(n)], { lit: [-p] }) }, ...notes(served, VALUE_NOTES) }),
     work('Total value is digit times place value.', { lines: [spread(n, p), timesLine(n, p)] }, 'Write the digit, then the zeros of its place.', { step, ans: String(v), ...notes(served, VALUE_NOTES) }),
   ];
 }

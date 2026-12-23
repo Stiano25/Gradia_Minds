@@ -1,9 +1,9 @@
 // "Show me" for WHL-7.03: rounding to a place. Find the place, look right, round up or stay, zeros after.
-import { num, mark, asks, key, check, work, notes, digits, digitLine, yn, build } from './whl-lib.js';
+import { num, mark, asks, key, check, work, notes, digits, yn, build } from './whl-lib.js';
+import { chart } from './lib.js';
 
 const H = 100000, M = 1000000;
 const NAME = { [H]: 'hundred thousand', [M]: 'million' };
-const NAMES = { [H]: ['ones, tens, hundreds', 'then the same in thousands'], [M]: ['ones, tens, hundreds', 'then the same in thousands', 'then the millions'] };
 const roundTo = (n, u) => Math.round(n / u) * u;
 const digitAt = (n, u) => Math.floor(n / u) % 10;
 const up = (n, u) => digitAt(n, u / 10) >= 5;
@@ -17,7 +17,7 @@ function rounding(n, u, served, { last = true, find = true } = {}) {
   const near = (x, others) => [...new Set([x, ...others])].slice(0, 3).map(String);
   const all = digits(n), i = all.length - 1 - Math.log10(u);
   const s = [
-    ...(find ? [work(`Find the ${NAME[u]}s place.`, { lines: [digitLine(n), ...NAMES[u]] }, 'Count from the last digit: ones first.', { step: 0, ...notes(served, NOTES) }),
+    ...(find ? [work(`Find the ${NAME[u]}s place.`, { chart: chart([num(n)], { hide: 'digits' }) }, 'Count from the last digit: ones first.', { step: 0, ...notes(served, NOTES) }),
       check(`Which digit is in the ${NAME[u]}s place?`, near(d, [r, all[i - 1] ?? (d + 1) % 10, (d + 2) % 10]), String(d), `${d}. Keep your eye on it.`, 'Count the places from the right.', { step: 0, is: String(d), draw: { lines: [num(n)] }, ...notes(served, NOTES) })] : []),
     check('Which digit is just to its right?', near(r, [d, all[i + 2] ?? (r + 1) % 10, (r + 3) % 10]), String(r), `${r}. This digit decides.`, 'Go one place to the right.', { step: 1, is: String(r), draw: { lines: [num(n)] }, ...notes(served, NOTES) }),
     yn('Is that digit five or more?', up(n, u), up(n, u) ? `Yes. ${r} is five or more.` : `No. ${r} is four or less.`, 'Five, six, seven, eight and nine are five or more.', { step: 2, draw: { lines: [String(r)] } }),

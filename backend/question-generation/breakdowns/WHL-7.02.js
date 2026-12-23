@@ -1,5 +1,6 @@
 // "Show me" for WHL-7.02: numbers in words and in figures, through the millions, thousands and ones groups.
 import { num, mark, asks, key, check, work, notes, build } from './whl-lib.js';
+import { chart } from './lib.js';
 
 const ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
 const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
@@ -30,7 +31,7 @@ function toFigures(g, served, { last = true } = {}) {
   }
   s.push(
     work('Write each group as figures.', { lines: named(g) }, 'After the first group, always write three digits.', { step: 1, ...notes(served, WORD_NOTES) }),
-    work('Join the groups from left to right.', { lines: [`[${num(N)}]`] }, 'Millions first, then thousands, then ones.', { step: 2, ...(last ? { ans: String(N) } : {}), ...notes(served, WORD_NOTES) }),
+    work('Join the groups from left to right.', { chart: chart([num(N)]), cap: `[${num(N)}]` }, 'Millions first, then thousands, then ones.', { step: 2, ...(last ? { ans: String(N) } : {}), ...notes(served, WORD_NOTES) }),
   );
   return s;
 }
@@ -62,7 +63,7 @@ function group(g, which, part, text, before) {
       'The word "thousand" follows the middle group.', { step: 3 })] : []),
     check(`Which number is in the ${name} group?`, [...new Set(g.map(String))], String(n), `Yes. That is the ${name} group.`, 'Count the groups from the right: ones, thousands, millions.',
       { step: 3, is: String(n), draw: { lines: [groupLine(N)] }, ...notes(part, GROUP_NOTES) }),
-    work('Name the groups from the right.', { lines: named(g) }, n < 100 && which ? `${three(n)} is just ${n}. The zeros are not said.` : 'Last is ones, then thousands, then millions.',
+    work('Name the groups from the right.', { chart: chart([num(N)], { lit: [0, -1, -2].map((k) => k - 3 * (2 - which)).filter((k) => -k < String(N).length) }), cap: `${name}: ${which ? three(n) : n}` }, n < 100 && which ? `${three(n)} is just ${n}. The zeros are not said.` : 'Last is ones, then thousands, then millions.',
       { step: 3, ans: String(n), ...notes(part, GROUP_NOTES) }),
   ];
   return build({
@@ -85,7 +86,7 @@ function addScreens(g, add, served) {
     work('Split the number into its groups.', { lines: [`${num(N)} = ${parts.map(num).join(' + ')}`] }, 'Millions, thousands and ones.', { step: 0 }),
     check(`Which group does adding ${num(add)} change?`, ['millions', 'thousands', 'ones'], GROUP[at], `Yes. ${num(add)} belongs to the ${GROUP[at]} group.`, 'Say the number you add. Which group name do you hear?', { step: 0, ...notes(served, PLUS_NOTES) }),
     work(`Add in the ${GROUP[at]} group.`, { lines: [`${num(parts[at])} + ${num(add)} = ${num(sum)}`] }, 'The other two groups stay the same.', { step: 1, ...notes(served, PLUS_NOTES) }),
-    work('Join the groups again.', { lines: [line] }, 'Keep three digits in each group.', { step: 2, ans: String(ans), ...notes(served, PLUS_NOTES) }),
+    work('Join the groups again.', { chart: chart([num(ans)], { lit: [-(String(add).length - 1)] }), cap: line }, 'Keep three digits in each group.', { step: 2, ans: String(ans), ...notes(served, PLUS_NOTES) }),
   ];
 }
 

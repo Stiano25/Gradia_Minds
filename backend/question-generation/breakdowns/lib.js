@@ -211,6 +211,7 @@ export function signScreens(x, y, step, served, lines = {}) {
 }
 
 // ---------- the place value chart ----------
+export const PLACE_NAME = (k) => ({ '-8': 'hundred millions', '-7': 'ten millions', '-6': 'millions', '-5': 'hundred thousands', '-4': 'ten thousands', '-3': 'thousands', '-2': 'hundreds', '-1': 'tens', 0: 'ones', 1: 'tenths', 2: 'hundredths', 3: 'thousandths', 4: 'ten-thousandths', 5: 'hundred-thousandths', 6: 'millionths' })[k];
 // cols are places after the point: 0 ones, 1 tenths, -1 tens. Each row is a number with a digit (or none) per column.
 export function chart(numbers, { lit, hide, tags, places: atLeast = 0 } = {}) {
   const split = numbers.map((n) => String(n).replace(/,/g, '').split('.'));

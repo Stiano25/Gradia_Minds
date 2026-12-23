@@ -1,6 +1,6 @@
 // "Show me" for DEC-8.04: rounding to decimal places. Keep, look at the next digit, add one or keep.
 // Also the shared rounding screens used by DEC-8.05.
-import { dec, trim, read, mark, asks, key, check, work, mineFor, finish } from './lib.js';
+import { dec, trim, read, mark, asks, key, check, work, mineFor, finish, chart, PLACE_NAME } from './lib.js';
 
 const pow = (p) => 10 ** p;
 // A place value as text: place 2 is 0.01, place -3 is 1000.
@@ -40,6 +40,7 @@ export function roundScreens({ n, p }, k, served, { shown, notes = {}, drop = []
   const worth = tens >= 1 && decider ? [`${decider} × ${pow(tens)} = ${tail[0].text}`] : [];
   const s = [
     ...lead,
+    work('See the last place we keep.', { chart: chart([N], { lit: [k] }) }, `We keep up to the ${PLACE_NAME(k)} place.`, { step: on.keep }),
     work('Split after the last digit we keep.', { lines: [split, ...worth] }, `We keep ${cut}. The rest is cut off.`, { step: on.keep, ...mineFor(served, notes.keep ?? {}) }),
     check('Which digit decides what happens?', [...new Set([decider, others[0], others[1]])].map(String), String(decider),
       `${decider}. It is just after the kept part.`, 'Look at the first digit of the part cut off.', { step: on.look, is: String(decider), draw: { lines: [split] } }),
