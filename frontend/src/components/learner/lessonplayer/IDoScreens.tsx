@@ -312,10 +312,13 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
     const next = [...tapped, pid]
     setTapped(next)
     const k = next.length
-    const text = screen.tap?.notes?.[k - 1]
+    // "inside" and "outside" name one particular part each, whatever order they are tapped in.
+    const placed = !!screen.tap?.notes?.every((t) => /^(inside|outside)$/i.test(t))
+    const nth = placed ? rows.flatMap((r, ri) => r.map((p, i) => ({ p, id: pidOf(ri, i, p) })).filter((x) => x.p.role === tapRole)).findIndex((x) => x.id === pid) : k - 1
+    const text = screen.tap?.notes?.[nth]
     // A note on fraction bottoms goes underneath, or it would land on the tops.
     const low = next.every((id) => stageRef.current?.querySelector(`[data-pid="${id}"].tl-fr-d`))
-    if (text) addNote({ text, targets: next, side: low ? 'below' : 'above', dist: k === 1 ? 44 : 50, tilt: k === 1 ? -6 : -3 }, 'tap')
+    if (text) addNote({ text, targets: placed ? [pid] : next, side: low ? 'below' : 'above', dist: k === 1 ? 44 : 50, tilt: k === 1 ? -6 : -3 }, placed ? `tap-${pid}` : 'tap')
     if (k >= tapTotal && screen.tap?.say) {
       window.setTimeout(() => setSay(screen.tap!.say!), 500)
     }
