@@ -251,7 +251,8 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
     if (!els.length) return
     const low = els.reduce((a, b) => (b.getBoundingClientRect().bottom > a.getBoundingClientRect().bottom ? b : a))
     // Only a sheet under the card covers it; on a wide screen the buttons sit beside the card.
-    const d = dockEl?.getBoundingClientRect()
+    // Looked up here: the recap starts before the sheet's element has been handed down.
+    const d = stage.closest('.tl-col')?.querySelector('.tl-dockbar')?.getBoundingClientRect()
     const c = stage.getBoundingClientRect()
     low.style.scrollMarginBottom = `${d && d.left < c.right - 40 && d.right > c.left + 40 ? d.height + 12 : 12}px`
     low.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' })
