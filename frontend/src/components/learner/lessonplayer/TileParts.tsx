@@ -205,8 +205,10 @@ export function Eq({ rows, rowOffset = 0, size, values, hl, rings, tapRole, onTa
               </span>
             )
           } else if (isIndex(part)) {
+            // A power of a whole bracket, as in (p^2)^5: raised, so it does not read as "times 5".
+            const afterBracket = !!row[i - 1]?.t.trimEnd().endsWith(')')
             nodes.push(
-              <span key={i} {...props('tl-idx')}>
+              <span key={i} {...props(afterBracket ? 'tl-idx tl-idx-up' : 'tl-idx')}>
                 <Roll value={values?.[pid] ?? indexText(part)} />
                 {ring}
               </span>
@@ -277,7 +279,7 @@ export function Eq({ rows, rowOffset = 0, size, values, hl, rings, tapRole, onTa
               if (plainPart) nodes.push(<span key={i} data-pid={pid} className={`tl-txt ${tone} ${hlc}`.trim()}><Fx text={pp(plainPart)} /></span>)
               nodes.push(<span key={`o${i}`} className="tl-paren">(</span>)
             } else if (plainPart) nodes.push(
-              <span key={i} data-pid={pid} className={`tl-txt ${tone} ${hlc} ${/^[,.;:)!?]/.test(part.t) ? 'glue' : ''}`.replace(/\s+/g, ' ').trim()}>
+              <span key={i} data-pid={pid} className={`tl-txt ${tone} ${hlc} ${/^[,.;:)!?]/.test(part.t) ? 'glue' : ''} ${part.t.startsWith(')') && row[i - 1] && isIndex(row[i - 1]) ? 'tl-br-after' : ''}`.replace(/\s+/g, ' ').trim()}>
                 <Fx text={pp(plainPart)} />
               </span>
             )

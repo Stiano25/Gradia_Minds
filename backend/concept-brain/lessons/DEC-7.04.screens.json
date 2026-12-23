@@ -113,7 +113,7 @@
       "instruction": "Stage done. Here is what you found.",
       "big": [
         [{"t":"8.4 ÷ 3 = 2.8","id":"res"}],
-        [{"t":"7.56 ÷ 4 = 1.89","id":"res2"}]
+        [{"t":"9.3 ÷ 6 = 1.55","id":"res2"}]
       ],
       "recap": [
         {"text":"point straight above the point","targets":["res"],"side":"above","tilt":-3},

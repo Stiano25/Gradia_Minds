@@ -705,6 +705,8 @@ button.tl-seg::before { content: ""; position: absolute; inset: -16px -1.5px; }
 .tl-root.tl-dark .tl-stage .tl-recap .tl-eq .tl-base { display: inline-block; }
 /* In a recap a raised number stands clear of its base, so an arrow can reach it without crossing the base. */
 .tl-root.tl-dark .tl-stage .tl-recap .tl-eq .tl-idx { margin-left: 9px; }
+/* When the base and its raised number are both highlighted, the two yellow boxes stay apart and an arrow from below has a way up. */
+.tl-root.tl-dark .tl-stage .tl-recap .tl-eq .tl-base:is(.tl-hl, .tl-hlr) + .tl-idx:is(.tl-hl, .tl-hlr) { margin-left: 20px; }
 .tl-root.tl-dark .tl-stage .tl-eq.tl-eqwrap.tl-eqwrap { display: flex; flex-wrap: wrap; white-space: normal; row-gap: .3em; }
 .tl-root.tl-dark .tl-stage .tl-eq.tl-eqwrap.tl-eqwrap .tl-txt { white-space: pre-wrap; display: inline; text-wrap: balance; }
 @media (max-width: 1023px) { .tl-root.tl-dark .tl-stage > .tl-rule { scroll-margin-bottom: calc(var(--dock-h, 0px) + 12px); } }
@@ -824,7 +826,7 @@ button.tl-seg::before { content: ""; position: absolute; inset: -16px -1.5px; }
 /* Long lesson titles take a third line on a phone instead of being cut. */
 @media (max-width: 767px) { .tl-root.tl-dark .tl-hdr-title { -webkit-line-clamp: unset; } }
 /* Short phones: the recap rows sit closer, so the three notes fit inside the card. */
-@media (max-width: 767px) and (max-height: 720px) { .tl-root.tl-dark .tl-stage .tl-recap { margin-top: 76px; gap: 80px; } .tl-root.tl-dark .tl-stage:has(.tl-recap) .tl-anno { font-size: 1.15rem; } }
+@media (max-width: 767px) and (max-height: 740px) { .tl-root.tl-dark .tl-stage .tl-recap { margin-top: 76px; gap: 80px; } .tl-root.tl-dark .tl-stage:has(.tl-recap) .tl-anno { font-size: 1.15rem; } }
 /* Nothing under 14px on a phone, also after the auto-fit has zoomed the screen down (--fit is that zoom). */
 @media (max-width: 767px) {
   .tl-root.tl-dark .tl-col :is(.tl-meta, .tl-tag-text, .tl-stage-tag, .tl-stepswrap p, .tl-back, .tl-label, .tl-schip, .tl-step-pill, .tl-prog-lbls span, .tl-units-label, .tl-sheet-lines p.text-sm),
@@ -1124,6 +1126,14 @@ button.tl-seg::before { content: ""; position: absolute; inset: -16px -1.5px; }
   .tl-root.tl-dark .tl-bd-card, .tl-root.tl-dark .tl-bd *, .tl-root.tl-dark .tl-bd-say p, .tl-root.tl-dark .tl-play:has(.tl-bd) > .tl-sheet5 { animation: none !important; transition: none !important; }
 }
 
+/* A recap too tall to fit above the sheet says so, on the top edge of the sheet so it covers as little as it can. */
+.tl-root.tl-dark .tl-more { position: absolute; left: 50%; bottom: calc(100% - 15px); transform: translateX(-50%); z-index: 8; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px 0 14px; border: 0; border-radius: 15px; background: #24212F; color: #fff; font: 500 14px/1 var(--body); white-space: nowrap; box-shadow: 0 6px 16px -6px rgba(8, 7, 14, .6); cursor: pointer; }
+.tl-root.tl-dark .tl-more.right { left: auto; right: 16px; transform: none; }
+.tl-root.tl-dark .tl-more.left { left: 16px; transform: none; }
+.tl-root.tl-dark .tl-more::before { content: ''; position: absolute; inset: -7px -6px; }
+.tl-root.tl-dark .tl-more:focus-visible { outline: 3px solid #05BE55; outline-offset: 2px; }
+@media (max-width: 767px) { .tl-root.tl-dark .tl-more { font-size: calc(14px / var(--fit, 1)); } }
+
 /* ---------- One answer box per number (ratios and shares) ---------- */
 .tl-root .tl-ansbox.tl-boxes { display: flex; align-items: flex-end; justify-content: center; gap: 10px; }
 .tl-root .tl-ansbox.tl-boxes.n4 { gap: 22px; }
@@ -1149,3 +1159,6 @@ button.tl-seg::before { content: ""; position: absolute; inset: -16px -1.5px; }
 /* No circle on a single number here: a close answer keeps its own text. */
 .tl-root.tl-dark .tl-boxes .tl-ansbox.sc-close .tl-answer:not(:focus) { color: #14111F; -webkit-text-fill-color: #14111F; }
 @media (max-width: 767px) and (max-height: 720px) { .tl-root .tl-boxmark { height: 50px; } }
+
+/* Keep a closing bracket clear of the raised number just inside it, and of the arrow to that number. */
+.tl-root.tl-dark .tl-stage .tl-eq .tl-txt.tl-br-after { margin-left: .2em; }

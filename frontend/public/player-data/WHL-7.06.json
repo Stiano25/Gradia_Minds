@@ -412,12 +412,12 @@
         {
           "text": "even + odd = odd",
           "targets": [
-            "r1",
             "r2"
           ],
           "tone": "green",
           "side": "below",
-          "tilt": 2
+          "tilt": 2,
+          "show": 1
         },
         {
           "text": "from an odd number, add 1 for the next even",
@@ -426,8 +426,7 @@
           ],
           "tone": "green",
           "side": "below",
-          "tilt": -2,
-          "show": 1
+          "tilt": -2
         }
       ]
     }

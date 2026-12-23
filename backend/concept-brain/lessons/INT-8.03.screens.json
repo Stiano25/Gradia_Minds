@@ -382,7 +382,7 @@
    }
   }
 ,
-  {"instruction":"Stage done. Here is what you found.","big":[[{"t":"2 + (−5)"},{"t":" = −3","id":"r1"}],[{"t":"(−5) + 3"},{"t":" = −2","id":"r2"}]],"recap":[{"text":"start on the first number","targets":["r1"],"side":"above","tilt":-3},{"text":"add a negative: move left","targets":["r1","r2"],"tone":"green","side":"below","tilt":2},{"text":"read where you land","targets":["r2"],"tone":"green","side":"below","tilt":-2,"show":1}]}
+  {"instruction":"Stage done. Here is what you found.","big":[[{"t":"2 + (−5)"},{"t":" = −3","id":"r1"}],[{"t":"(−5) + 3"},{"t":" = −2","id":"r2"}]],"recap":[{"text":"start on the first number","targets":["r1"],"side":"above","tilt":-3},{"text":"add a negative: move left","targets":["r1"],"tone":"green","side":"below","tilt":2},{"text":"read where you land","targets":["r2"],"tone":"green","side":"below","tilt":-2,"show":1}]}
  ],
  "youDoInstruction": "Work out the sum. Type your answer with its sign.",
  "weDoInstructions": [

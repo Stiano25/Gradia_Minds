@@ -397,7 +397,7 @@
         ],
         [
           {
-            "t": "3/8 × 8/3 = 1",
+            "t": "4/1 × 1/4 = 1",
             "id": "res2"
           }
         ]
@@ -414,12 +414,12 @@
         {
           "text": "whole numbers: write over 1, then swap",
           "targets": [
-            "res",
             "res2"
           ],
           "tone": "green",
           "side": "below",
-          "tilt": 2
+          "tilt": 2,
+          "show": 1
         },
         {
           "text": "check: the product is exactly 1",
@@ -428,8 +428,7 @@
           ],
           "tone": "green",
           "side": "below",
-          "tilt": -2,
-          "show": 1
+          "tilt": -2
         }
       ]
     }

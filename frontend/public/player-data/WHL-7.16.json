@@ -423,7 +423,7 @@
       "big": [
         [
           {
-            "t": "Equal groups: use the GCD. 72, 108: 36",
+            "t": "Equal groups: use the GCD. 72, 108: 36 bracelets",
             "id": "res"
           }
         ],
@@ -446,12 +446,12 @@
         {
           "text": "together again, next time: LCM",
           "targets": [
-            "res",
             "res2"
           ],
           "tone": "green",
           "side": "below",
-          "tilt": 2
+          "tilt": 2,
+          "show": 1
         },
         {
           "text": "answer in words with the unit",
@@ -460,8 +460,7 @@
           ],
           "tone": "green",
           "side": "below",
-          "tilt": -2,
-          "show": 1
+          "tilt": -2
         }
       ]
     }
