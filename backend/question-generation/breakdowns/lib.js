@@ -209,3 +209,21 @@ export function signScreens(x, y, step, served, lines = {}) {
       `The signs are ${same ? 'the same' : 'different'}. Which rule is that?`, { step, draw: pair, ...mineFor(served, lines) }),
   ];
 }
+
+// ---------- decimal lessons ----------
+// A decimal is kept as a whole number and its places: (5, 3) -> "0.005". Exact: no floating point.
+export const dec = (n, p) => {
+  const s = String(Math.abs(n)).padStart(p + 1, '0');
+  return `${n < 0 ? '−' : ''}${p ? `${s.slice(0, -p)}.${s.slice(-p)}` : s}`;
+};
+export const trim = (s) => (s.includes('.') ? s.replace(/0+$/, '').replace(/\.$/, '') : s);
+export const read = (s) => { const [w, d = ''] = String(s).replace(/,/g, '').split('.'); return { n: Number(w + d), p: d.length }; };
+export const places = (k) => `${k} ${k === 1 ? 'place' : 'places'}`;
+// A tap mark: the phrase, what to tap, and the line said after.
+export const mark = (k, t, m, ins, say, extra = {}) => ({ k, t, m, ins, say, ...extra });
+export const asks = (t, say, extra = {}) => mark('asked', t, 'u', 'Tap what the question asks for.', say, extra);
+// The whole breakdown from the question, its tap marks and the working screens.
+export function finish({ part, shown, marks, short, s, lines, sub }) {
+  const { seg, taps } = phrases(shown, marks);
+  return arrange({ text: seg, ...(short ? shorten(seg, short) : {}), s: [...taps, ...s], done: { draw: { lines }, sub }, ans: part.answer }, part.id ?? 'example');
+}
