@@ -135,3 +135,54 @@ export function rewrite(c, step) {
       'Same amount, smaller pieces. Multiply top and bottom alike.', { step }),
   ];
 }
+
+// Tap screens in the order the phrases are read. marks also carry `ins` and `say`; 'asked' dims the names.
+export function phrases(text, marks) {
+  const seg = segment(text, marks);
+  const at = seg.filter((x) => typeof x !== 'string').map((x) => x.k);
+  return { seg, taps: at.map((k) => { const m = marks.find((x) => x.k === k); return tap(k, m.ins, m.say, k === 'asked' ? { dim: 1 } : {}); }) };
+}
+
+// "Are the pieces the same size?", then, if not, one shared bottom and the rewrites.
+export function samePieces(fracs, named) {
+  const c = commonBottom(fracs);
+  const [lo, hi] = [Math.min(...fracs.map((f) => f.d)), Math.max(...fracs.map((f) => f.d))];
+  const s = [];
+  s.push(check(named, ['Yes', 'No'], lo === hi ? 'Yes' : 'No',
+    lo === hi ? `Yes. All are cut into ${lo} equal pieces.` : `No. Cut into ${lo} or ${hi}, pieces differ in size.`,
+    lo === hi ? 'Look at the bottom numbers. They match.' : `Cutting into ${lo} gives bigger pieces than cutting into ${hi}.`,
+    { step: 0, draw: { lines: [fracs.map(fracTxt).join(' and ')] } }));
+  if (lo !== hi) s.push(work('Find a bottom they can share.', { lines: c.lines }, c.after, { step: 0 }));
+  return { ...c, s: [...s, ...rewrite(c, 1)] };
+}
+
+// The last step: from the raw result (n over d) to the answer asked for. Returns [] when nothing changes.
+export function tidy(res, final, step) {
+  const raw = fracTxt(res);
+  if (raw === final) return [];
+  const low = reduce(res);
+  const chain = [...new Set([raw, fracTxt(low), final])];
+  chain[chain.length - 1] = `[${final}]`;
+  const smaller = low.n !== res.n;
+  const isMixed = final !== fracTxt(low);
+  let ins = 'Write it as a mixed number.';
+  if (smaller && isMixed) ins = 'Simplify and write a mixed number.';
+  else if (smaller) ins = 'Simplify.';
+  else if (low.d === 1) ins = 'Write it as a whole number.';
+  const w = Math.floor(low.n / low.d), r = low.n - w * low.d, g = res.n / low.n;
+  let slips;
+  if (low.d === 1) slips = [`${res.n - res.d}`, `${res.d}`, `${w + 1}`];
+  else if (!isMixed) slips = [`${low.n}/${res.d}`, `${res.n}/${low.d}`, ...(res.d > g ? [`${res.n - g}/${res.d - g}`] : [])];
+  // Old bottom kept; whole and top swapped; whole not taken off the top; one whole too many.
+  else slips = [...(smaller ? [`${w} ${r}/${res.d}`] : []), ...(w < low.d ? [`${r} ${w}/${low.d}`] : []), `${w} ${low.n}/${low.d}`, `${w + 1} ${r}/${low.d}`];
+  const value = (t) => { const [a, b] = t.includes(' ') ? t.split(' ') : ['0', t]; const [n, d = 1] = b.split('/').map(Number); return Number(a) + n / Number(d); };
+  const seen = [value(final)];
+  const options = [final, ...slips.filter((o) => { const v = value(o); if (!Number.isFinite(v) || seen.some((x) => Math.abs(x - v) < 1e-9)) return false; seen.push(v); return true; }).slice(0, 2)];
+  let no = 'Count the whole ones. What is left stays on top.';
+  if (smaller) no = isMixed ? 'Make top and bottom smaller, then take out the whole ones.' : 'Divide top and bottom by the same number.';
+  return [
+    check(smaller ? `What is ${raw} in simplest form?` : `What is ${raw} as a mixed number?`, options, final,
+      `${final}. It has the same value as ${raw}.`, no, { step, only: 1, is: raw, draw: { lines: [`${raw} = ?`] } }),
+    work(ins, { lines: [chain.join(' = ')] }, smaller ? 'Same amount, written as simply as possible.' : `${low.d} of those pieces make 1 whole one.`, { step, ans: final }),
+  ];
+}

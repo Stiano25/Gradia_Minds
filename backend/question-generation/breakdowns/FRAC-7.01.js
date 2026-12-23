@@ -1,34 +1,15 @@
 // "Show me" for FRAC-7.01: make the pieces the same size, compare the tops, answer with the question's own fraction.
-import { segment, tap, check, work, mineFor, arrange, key, shorten, mix, means, commonBottom, rewrite, reduce, fracTxt, mixedTxt } from './lib.js';
+import { segment, tap, check, work, mineFor, arrange, key, shorten, mix, means, phrases, samePieces, reduce, fracTxt, mixedTxt } from './lib.js';
 
 const top = (o) => (o.w || 0) * o.d + o.n;
 const value = (o) => top(o) / o.d;
 const list = (a) => (a.length > 2 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a.join(' and '));
-
-// Tap screens in the order the phrases are read.
-function phrases(text, marks) {
-  const seg = segment(text, marks);
-  const at = seg.filter((x) => typeof x !== 'string').map((x) => x.k);
-  return { seg, taps: at.map((k) => { const m = marks.find((x) => x.k === k); return tap(k, m.ins, m.say, k === 'asked' ? { dim: 1 } : {}); }) };
-}
 
 // The stretch of the list of words that starts first, so a repeated fraction is found in order.
 const inOrder = (text, items) => {
   let from = 0;
   return items.map((t) => { const i = text.indexOf(t, from); from = i + t.length; return { t, at: i }; });
 };
-
-function findCommon(fracs, named) {
-  const c = commonBottom(fracs);
-  const [lo, hi] = [Math.min(...fracs.map((f) => f.d)), Math.max(...fracs.map((f) => f.d))];
-  const s = [];
-  s.push(check(named, ['Yes', 'No'], lo === hi ? 'Yes' : 'No',
-    lo === hi ? `Yes. All are cut into ${lo} equal pieces.` : `No. Cut into ${lo} or ${hi}, pieces differ in size.`,
-    lo === hi ? 'Look at the bottom numbers. They match.' : `Cutting into ${lo} gives bigger pieces than cutting into ${hi}.`,
-    { step: 0, draw: { lines: [fracs.map(fracTxt).join(' and ')] } }));
-  if (lo !== hi) s.push(work('Find a bottom they can share.', { lines: c.lines }, c.after, { step: 0 }));
-  return { ...c, s: [...s, ...rewrite(c, 1)] };
-}
 
 function compare({ x, y, pick, asked, part, text }) {
   const [first, second] = inOrder(text, [mix(x), mix(y)].sort((a, b) => text.indexOf(a) - text.indexOf(b)));
@@ -66,7 +47,7 @@ function compare({ x, y, pick, asked, part, text }) {
       'The whole ones match. So compare the fraction parts.'));
   }
   const fa = { n: a.n, d: a.d }, fb = { n: b.n, d: b.d };
-  const c = findCommon([fa, fb], 'Are the pieces the same size?');
+  const c = samePieces([fa, fb], 'Are the pieces the same size?');
   s.push(...c.s);
   const rawA = `${c.raw[0]}/${c.L}`, rawB = `${c.raw[1]}/${c.L}`;
   const winRaw = win === a ? c.raw[0] : c.raw[1];
@@ -103,7 +84,7 @@ function order({ items, dir, part, text }) {
     { k: 'list', t: listT, m: 'g', ins: 'Tap the fractions to put in order.', say: 'Three fractions. Each bottom says how many pieces.' },
     { k: 'asked', t: asked, m: 'u', ins: 'Tap which one comes first.', say: `The ${first} fraction goes first.` },
   ]);
-  const c = findCommon(items, 'Are all the pieces the same size?');
+  const c = samePieces(items, 'Are all the pieces the same size?');
   const rawOf = (o) => `${c.raw[items.indexOf(o)]}/${c.L}`;
   const raws = items.map(rawOf);
   const firstRaw = rawOf(sorted[0]);
@@ -146,7 +127,7 @@ function gap({ x, y, part, text }) {
       'Whole number times the bottom, then add the top.'));
   }
   const fb = { n: top(big), d: big.d }, fs = { n: top(small), d: small.d };
-  const c = findCommon([fb, fs], 'Are the pieces the same size?');
+  const c = samePieces([fb, fs], 'Are the pieces the same size?');
   s.push(...c.s);
   const [nb, ns] = c.raw;
   const sum = `${nb}/${c.L} − ${ns}/${c.L}`;
