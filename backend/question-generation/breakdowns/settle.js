@@ -1,6 +1,6 @@
 // Run on every built breakdown, before the checker: rules that hold for every lesson family.
 // The checker (../breakdowns-check.js) proves them again from the written file with its own code.
-import { givesAway, foundElsewhere } from '../breakdowns-check.js';
+import { givesAway, foundElsewhere, askedMethod } from '../breakdowns-check.js';
 
 // A check must not be answered by its own screen. The short question often writes the sum being asked for:
 // show the full question there. Where the question itself says the answer, there is nothing to ask.
@@ -93,6 +93,29 @@ function oneFind(bd) {
   }
 }
 
+// A method is asked once per question. The next time, the screen that works it is enough; where no screen
+// does, the check becomes that screen.
+function askOnce(bd) {
+  const asked = new Set();
+  const flat = (t) => String(t).replace(/[*[\]]/g, '').replace(/-/g, '−');
+  for (const sc of bd.s.filter((x) => x.t === 'check')) {
+    const method = askedMethod(sc);
+    if (!asked.has(method)) { asked.add(method); continue; }
+    const at = bd.s.indexOf(sc);
+    const right = flat(sc.o[sc.r]);
+    // A sum is worked where a later line ends on it; a choice in words, on the next worked screen of its step.
+    const home = bd.s.slice(at + 1).find((w) => w.t === 'work' && (!w.only || (sc.only && w.step === sc.step)) && (sc.is === undefined ? w.step === sc.step
+      : (w.draw.lines ?? []).concat(w.draw.cap ?? []).some((l) => flat(l).split('=').slice(1).some((side) => side.trim() === right))));
+    if (home) {
+      if (sc.mine) home.mine = { ...sc.mine, ...home.mine };
+      bd.s.splice(at, 1);
+    } else if (/\d\/\d+ [+−] /.test(sc.is ?? '')) {
+      bd.s[at] = { t: 'work', ...(sc.step !== undefined && { step: sc.step }), ...(sc.only && { only: 1 }), ...(sc.mine && { mine: sc.mine }),
+        ins: sc.is?.includes(' + ') ? 'Add the tops the same way.' : 'Take the tops away the same way.', draw: { lines: [`${sc.is} = ${sc.o[sc.r]}`] }, after: sc.ok };
+    }
+  }
+}
+
 // A sum already worked is not written out again: the later screen keeps only the number it now states.
 function restate(bd) {
   const seen = new Set();
@@ -177,21 +200,26 @@ function howTaps(bd) {
   }
 }
 
-// A step shown early (a lower-numbered one still to come) is named without its number.
-function unnumber(bd) {
-  bd.s.forEach((sc, i) => { if (bd.s.slice(i + 1).some((later) => later.step < sc.step)) sc.nonum = 1; });
+// Numbers only where every learner goes through every lesson step in order; otherwise the step names alone.
+function unnumber(bd, steps) {
+  const stepped = bd.s.filter((sc) => sc.step !== undefined);
+  const order = stepped.map((sc) => sc.step).filter((s, i, all) => s !== all[i - 1]);
+  const forAll = new Set(stepped.filter((sc) => !sc.only).map((sc) => sc.step));
+  if (order.length === steps.length && order.every((s, i) => s === i) && forAll.size === steps.length) return;
+  for (const sc of stepped) sc.nonum = 1;
 }
 
 export function settle(bd, served, steps) {
   wording(bd);
   unask(bd, steps);
+  askOnce(bd);
   placeNotes(bd, served);
   oneFind(bd);
   restate(bd);
   teach(bd);
   unrepeat(bd);
   howTaps(bd);
-  unnumber(bd);
+  unnumber(bd, steps);
   for (const sc of bd.s) if (sc.t === 'work' && sc.ans !== undefined) once(sc);
   return bd;
 }

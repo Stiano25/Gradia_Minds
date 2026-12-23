@@ -78,12 +78,30 @@ function join(r, d, served, final, first) {
   return s;
 }
 
+// A second join in the same question: the method was asked for the first, so show it on one screen.
+function joinAgain(r, d, served, final) {
+  const ans = r + d;
+  const [a, b] = [size(r), size(d)];
+  const [big, small] = a > b ? [a, b] : [b, a];
+  const same = (r < 0) === (d < 0);
+  const line = `${cleared(r, [d])} = [${num(ans)}]`;
+  let lines = [`${a} + ${b} = ${a + b}`, line];
+  let after = `Same signs: add the sizes. Both are ${SIGN_WORD(r)}.`;
+  if (!same) {
+    lines = ans === 0 ? [line] : [`${big} − ${small} = ${big - small}`, line];
+    after = ans === 0 ? 'Equal sizes cancel each other.' : `Different signs. The bigger size is ${big}, so it is ${SIGN_WORD(ans)}.`;
+  }
+  const notes = same ? { 2: 'Check the signs before you add.', 3: 'These two pull the same way. Add their sizes.' }
+    : { 2: 'These two pull opposite ways. Do not add them.', 3: 'Look again at the sign of the bigger size.', 4: 'Look again at the sign of the bigger size.' };
+  return work('Join the next number the same way.', { lines }, after, { step: same ? 1 : 2, ...(final ? { ans: num(ans) } : {}), ...mineFor(served, notes) });
+}
+
 function solve(n0, ops, served) {
   let r = n0;
   const s = clear(n0, ops, served);
   ops.forEach((op, i) => {
-    if (i === 1) s.push(work('Now join the next number.', { lines: [cleared(r, [gainOf(op)])] }, 'Work from left to right.'));
-    s.push(...join(r, gainOf(op), served, i === ops.length - 1, i === 0));
+    const final = i === ops.length - 1;
+    s.push(...(i === 0 ? join(r, gainOf(op), served, final, true) : [joinAgain(r, gainOf(op), served, final)]));
     r += gainOf(op);
   });
   return { s, ans: r, last: `${cleared(r - gainOf(ops.at(-1)), [gainOf(ops.at(-1))])} = [${num(r)}]` };

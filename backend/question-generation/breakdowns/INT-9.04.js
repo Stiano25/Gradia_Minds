@@ -44,16 +44,16 @@ function lastSum(x, op, y, served, extra = {}) {
     s.push(work(op === '−' ? 'Minus a minus becomes plus.' : 'Plus a minus becomes minus.', { lines: [`${sum} = ${one}`] },
       op === '−' ? 'Taking away a minus makes it go up.' : 'Adding a minus makes it go down.', { step: 3 }));
   }
-  const how = ans === 0 ? 'One goes up as far as the other goes down.'
-    : same ? `Both are ${x < 0 ? 'minus' : 'plus'}: add the sizes, keep that sign.`
-      : 'One plus, one minus: take the smaller size from the bigger.';
-  s.push(work('Now the add or take away.', { lines: [one] }, how, { step: 3 }));
   const options = [...new Set([ans, -ans, same ? x - d : size(x) + size(d), ans + 1].map((v) => num(v)))].slice(0, 3);
   s.push(check('What does the sum come to?', options, num(ans), `${num(ans)}.`,
     same ? 'Both pull the same way.' : `The bigger size is ${Math.max(a, b)}. Which sign has it?`,
     { step: 3, only: 1, is: one, draw: { lines: [`${one} = ?`] } }));
   const wrongSign = ans < 0 ? 'This one ends below zero.' : 'This one does not end below zero.';
-  s.push(work('Write the answer.', { lines: [`${one} = [${num(ans)}]`] }, ans < 0 ? 'The minus goes in front.' : 'This answer is not below zero.',
+  const down = ans < 0;
+  let how = down ? 'More goes down than up, so it ends below zero.' : 'More goes up than down, so no minus sign.';
+  if (ans === 0) how = 'Up and down are equal, so nothing is left.';
+  else if (same) how = x < 0 ? 'Both go down, so add them. Keep the minus.' : 'Both go up, so add them.';
+  s.push(work('Write the answer.', { lines: [`${one} = [${num(ans)}]`] }, how,
     { step: 3, ...extra, ...mineFor(served, { 3: wrongSign, 4: 'Do not just add the sizes. Check both signs.' }) }));
   return { s, ans, one };
 }
@@ -66,6 +66,14 @@ function solve(expr, served) {
     const job = nextJob(e);
     const [a, op, b] = job.parts;
     const v = value(a, op, b);
+    const next = [...e.slice(0, job.at), v, ...e.slice(job.at + job.len)];
+    // A second part in the same question: the method was asked for the first, so show this one on one screen.
+    if (e !== expr) {
+      const how = op === '×' || op === '÷' ? `${signRule(a, b)}.` : 'Work it out, then put it back.';
+      s.push(work('Work the next part the same way.', { lines: [`${show(job.parts)} = ${br(v)}`, `${show(e)} = ${show(next)}`] }, how, { step: 2 }));
+      e = next;
+      continue;
+    }
     s.push(
       check('Which part do you work out first?', [job.label, other(e, job)], job.label, `${job.label}. ${job.bracket ? 'Brackets come first.' : op === '×' || op === '÷' ? '× and ÷ come before + and −.' : 'Work from the left.'}`,
         'Look for brackets, then × and ÷.', { step: 0, only: 1, draw: { lines: [show(e)] }, full: 1 }),
@@ -85,7 +93,6 @@ function solve(expr, served) {
       work('Work out that part.', { lines: [`${show(job.parts)} = ${br(v)}`] }, 'That part is done.',
         { step: 1, ...mineFor(served, { 2: 'Check the sign of this part.' }) }),
     );
-    const next = [...e.slice(0, job.at), v, ...e.slice(job.at + job.len)];
     s.push(work('Write the sum again.', { lines: [`${show(e)} = ${show(next)}`] }, 'Put the answer back, sign and all.', { step: 2 }));
     e = next;
   }
@@ -109,16 +116,17 @@ function solve(expr, served) {
 const T = (k, t, say, ins, m = 'y') => ({ k, t, m, say, ins });
 const Q = (t, say) => ({ k: 'asked', t, m: 'u', say, ins: 'Tap what the question asks for.' });
 const PART = 'Tap the part that goes first.';
+const W = (n, op) => ({ ...T('x', `${n}`, `${n} waits for now.`, 'Tap the number that waits.', 'g'), next: ` ${op}` });
 // A bare sum is tapped as its pieces: the part that goes first, then the rest.
 const bare = (expr, marks) => ({ expr, marks });
 const PLANS = {
-  't-easy-plus-times': ({ a, b, c }) => bare([a, '+', b, '×', -c], [T('x', `${a} +`, `${a} waits for now.`, 'Tap the start.', 'g'), T('y', `${b} × (−${c})`, 'This is a multiply.', 'Tap the multiply part.')]),
-  't-easy-minus-divide': ({ e, q, k }) => bare([e * k, '−', e * q, '÷', -e], [T('x', `${e * k} −`, `${e * k} waits for now.`, 'Tap the start.', 'g'), T('y', `${e * q} ÷ (−${e})`, 'This is a divide.', 'Tap the divide part.')]),
-  't-easy-minus-times': ({ a, b, c }) => bare([a, '−', b, '×', -c], [T('x', `${a} −`, `${a} waits for now.`, 'Tap the start.', 'g'), T('y', `${b} × (−${c})`, 'This is a multiply.', 'Tap the multiply part.')]),
+  't-easy-plus-times': ({ a, b, c }) => bare([a, '+', b, '×', -c], [W(a, '+'), T('y', `${b} × (−${c})`, 'This is a multiply.', 'Tap the multiply part.')]),
+  't-easy-minus-divide': ({ e, q, k }) => bare([e * k, '−', e * q, '÷', -e], [W(e * k, '−'), T('y', `${e * q} ÷ (−${e})`, 'This is a divide.', 'Tap the divide part.')]),
+  't-easy-minus-times': ({ a, b, c }) => bare([a, '−', b, '×', -c], [W(a, '−'), T('y', `${b} × (−${c})`, 'This is a multiply.', 'Tap the multiply part.')]),
   't-easy-bracket': ({ a, b, c }) => bare([{ in: [a, '−', b] }, '×', c], [T('x', `(${a} − ${b})`, 'These are brackets.', 'Tap the brackets.', 'g'), T('y', `× ${c}`, `Then multiply by ${c}.`, 'Tap what comes after.')]),
   't-std-bracket-negative': ({ a, b, c }) => bare([{ in: [a, '−', b] }, '×', -c], [T('x', `(${a} − ${b})`, 'These are brackets.', 'Tap the brackets.', 'g'), T('y', `× (−${c})`, `Then multiply by −${c}.`, 'Tap what comes after.')]),
   't-std-divide-then-times': ({ b, q, c, d }) => bare([-b * q, '÷', b, '+', c, '×', d], [T('x', `(−${b * q}) ÷ ${b}`, 'This is a divide.', 'Tap the divide part.', 'g'), T('y', `${c} × ${d}`, 'This is a multiply.', 'Tap the multiply part.')]),
-  't-std-bracket-first': ({ k, a, b, c }) => bare([k, '+', { in: [a, '−', b] }, '×', c], [T('x', `${k} +`, `${k} waits for now.`, 'Tap the start.', 'g'), T('y', `(${a} − ${b})`, 'These are brackets.', 'Tap the brackets.'), T('z', `× ${c}`, `Then multiply by ${c}.`, 'Tap what comes after.')]),
+  't-std-bracket-first': ({ k, a, b, c }) => bare([k, '+', { in: [a, '−', b] }, '×', c], [W(k, '+'), T('y', `(${a} − ${b})`, 'These are brackets.', 'Tap the brackets.'), T('z', `× ${c}`, `Then multiply by ${c}.`, 'Tap what comes after.')]),
   't-std-quiz-points': ({ name, c, pts, w, pen }) => ({
     expr: [c, '×', pts, '+', w, '×', -pen],
     marks: [T('x', `${pts} points`, `Each right answer adds ${pts}.`, 'Tap the points for right.', 'g'), T('n', `takes away ${pen} points`, `Each wrong answer is −${pen}.`, 'Tap the points for wrong.'),
@@ -143,7 +151,7 @@ const PLANS = {
     : { last: [B, '+', -n * p - C / e], earlier: 'y', marks: [T('a', `KSh ${B}`, `The account holds ${B}.`, 'Tap what she started with.', 'g'), Q('her balance after these payments', 'What is left in the account.')], say: (v) => `${name}'s balance is KSh ${num(v)}.` }),
   't-exam-chain': ({ a, b, c, k }, i) => (i === 0
     ? bare([{ in: [a, '−', b] }, '×', -c], [T('x', `(${a} − ${b})`, 'These are brackets.', 'Tap the brackets.', 'g'), T('y', `× (−${c})`, `Then multiply by −${c}.`, 'Tap what comes after.')])
-    : { last: [k, '−', (a - b) * -c], earlier: 'y', marks: [T('a', `${k} −`, `Start at ${k} and take away.`, 'Tap the start.', 'g')] }),
+    : { last: [k, '−', (a - b) * -c], earlier: 'y', marks: [{ ...T('a', `${k}`, `Start at ${k} and take away.`, 'Tap the number you start from.', 'g'), next: ' −' }] }),
   't-exam-diver': ({ name, s, r, t, v }, i) => (i === 0
     ? { expr: [-s, '+', t, '×', r], marks: [T('s', `−${s} m`, `He starts at −${s}.`, 'Tap where he starts.', 'g'), T('r', `up ${r} m`, `Going up is plus ${r}.`, 'Tap the move each minute.'), T('t', `${t} minutes`, `It happens ${t} times.`, 'Tap how many minutes.'), Q('his depth now', 'Where he is after swimming up.')], why: 'Where he starts, plus the climb each minute.', say: (w) => `His depth is ${num(w)} m.` }
     : { last: [-s + t * r, '−', v], earlier: 'x', marks: [T('v', `dives ${v} m`, `Diving ${v} is − ${v}.`, 'Tap the new move.'), Q('his depth', 'Where he is after diving.')], say: (w) => `${name}'s depth is ${num(w)} m.` }),
@@ -210,7 +218,7 @@ function build({ template, params, part, index, text }) {
 // Example A of the lesson: 5 + 3 × (−2) = −1.
 const ex = solve([5, '+', 3, '×', -2], { distractors: [] });
 for (const sc of ex.s) if (sc.t === 'check') Object.assign(sc, { only: 1 });
-const opening = phrases('Work out 5 + 3 × (−2).', [T('x', '5 +', '5 waits for now.', 'Tap the start.', 'g'), T('y', '3 × (−2)', 'This is a multiply.', 'Tap the multiply part.')]);
+const opening = phrases('Work out 5 + 3 × (−2).', [W(5, '+'), T('y', '3 × (−2)', 'This is a multiply.', 'Tap the multiply part.')]);
 const example = arrange({
   text: opening.seg,
   s: [...opening.taps, ...ex.s],

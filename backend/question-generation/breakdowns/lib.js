@@ -19,15 +19,16 @@ export const mixedTxt = (v) => {
 
 // The question as the learner sees it, cut into plain words and tap phrases.
 // marks: [{ k, t, m, after?, last? }]; `after` is words (or a list of them, in order) the phrase must come after, `last` takes its last use.
+// `next` is what follows the phrase in the text: it picks the right use and is not marked.
 export function segment(text, marks) {
-  const found = marks.map(({ k, t, m, after, last }) => {
+  const found = marks.map(({ k, t, m, after, last, next = '' }) => {
     let from = 0;
     for (const before of [after ?? []].flat()) {
       const i = text.indexOf(before, from);
       if (i < 0) throw new Error(`"${before}" is not in: ${text}`);
       from = i + before.length;
     }
-    const at = last ? text.lastIndexOf(t) : text.indexOf(t, from);
+    const at = last ? text.lastIndexOf(t + next) : text.indexOf(t + next, from);
     if (at < 0) throw new Error(`"${t}" is not in: ${text}`);
     return { k, t, m, at };
   }).sort((a, b) => a.at - b.at);

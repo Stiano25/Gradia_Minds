@@ -9,12 +9,12 @@ const SLIPS = {
 const SIGN = { 1: 'Same signs give plus, even when both are minus.' };
 
 // One × of two numbers: sizes first, then the sign. Ends on the line with the answer.
-function product(x, y, served = {}, final = true, again = false) {
+function product(x, y, served = {}, final = true) {
   const [a, b] = [size(x), size(y)];
   const p = a * b;
   const ans = x * y;
   const options = [...new Set([a + b, p, a * (b + 1), a * (b - 1)])].slice(0, 3);
-  const sizes = !again && (x < 0 || y < 0)
+  const sizes = x < 0 || y < 0
     ? [work('The size is the number without its sign.', { lines: [...new Set([x, y])].filter((v) => v < 0).map((v) => `The size of ${num(v)} is ${size(v)}`) }, 'Work with the sizes first. The sign comes later.', { step: 0 })]
     : [];
   const sum = `${br(x)} × ${br(y)}`;
@@ -23,16 +23,24 @@ function product(x, y, served = {}, final = true, again = false) {
     check('What do the two sizes multiply to?', options.map(String), String(p), `${a} × ${b} = ${p}.`,
       a <= 12 ? `Count ${a} groups of ${b}.` : `Split ${a} into tens and ones.`, { step: 0, only: 1, is: `${a} × ${b}`, draw: { lines: [`${a} × ${b} = ?`] } }),
     work('Multiply the sizes.', { lines: [`${a} × ${b} = ${p}`] }, a <= 12 ? `That is ${a} groups of ${b}.` : 'Sizes have no sign yet.', { step: 0, ...mineFor(served, SLIPS) }),
-    ...signScreens(x, y, 1, served, SIGN).slice(again ? 1 : 0),
+    ...signScreens(x, y, 1, served, SIGN),
     work(final ? 'Put the sign on the number.' : 'Write this first answer with its sign.', { lines: [`${sum} = [${num(ans)}]`] },
       ans < 0 ? 'The minus goes in front.' : 'A plus answer is written with no sign.', { step: 2, ...(final ? { ans: num(ans) } : {}) }),
   ];
 }
 
+// The second multiplication in the same question: one worked screen.
+function productAgain(x, y, served) {
+  const [a, b] = [size(x), size(y)];
+  const ans = x * y;
+  return work('Multiply the next one the same way.', { lines: [`${a} × ${b} = ${a * b}`, `${br(x)} × ${br(y)} = [${num(ans)}]`] },
+    (x < 0) === (y < 0) ? 'Same signs give plus.' : 'Different signs give minus.', { step: 2, ans: num(ans), ...mineFor(served, SLIPS) });
+}
+
 const example3 = (x, y, z, served) => [
   work('Multiply two numbers at a time.', { lines: [`${br(x)} × ${br(y)} first`, `then × ${br(z)}`] }, 'Start on the left.'),
-  ...product(x, y, undefined, false),
-  ...product(x * y, z, served, true, true),
+  ...product(x, y, served, false),
+  productAgain(x * y, z, served),
 ];
 
 // Per template: the factors, the phrases that say them, and (word questions) what is asked.

@@ -223,8 +223,32 @@ const ASKED_BY_NAME = [
 const methodOfCheck = (sc) => ASKED_BY_NAME.find(([re]) => re.test(sc.ins))?.[1]
   ?? (/fit in 1 whole\?$/.test(sc.ins) && !/^1 ÷ 1\//.test(sc.is ?? '') ? 'flip' : sc.is === undefined ? null : methodOfSum(sc.is));
 
-function shapeErrors(bd) {
+// The method a check asks for: the fraction method it needs, else its wording with the numbers taken out.
+export function askedMethod(sc) {
+  const named = methodOfCheck(sc);
+  if (named) return named;
+  const words = sc.ins.replace(/\(?−?\d+(?: \d+\/\d+|\/\d+|,\d{3})*%?\)?/g, 'N').replace(/^(Which factor goes with the) .+\?$/, '$1 ...?').replace(/^.+: what about (the )?[\p{L} ]+\?$/u, 'Which way does it move?');
+  const signs = (sc.is?.match(/ [+−×÷] /g) ?? []).join('').replace(/[ ]/g, '').replace(/[+−]/g, '±');
+  return `${words} ${signs}`;
+}
+
+// Is every lesson step there, in order, for every learner? Only then do the screens show step numbers.
+function wholeLesson(bd, steps) {
+  const stepped = bd.s.filter((s) => s.step !== undefined);
+  const order = stepped.map((s) => s.step).filter((s, i, all) => s !== all[i - 1]);
+  const count = steps?.length ?? Math.max(-1, ...order) + 1;
+  const forAll = new Set(stepped.filter((s) => !s.only).map((s) => s.step));
+  return order.length === count && order.every((s, i) => s === i) && forAll.size === count;
+}
+
+function shapeErrors(bd, steps) {
   const out = [];
+  const asked = new Set();
+  for (const sc of bd.s.filter((x) => x.t === 'check')) {
+    const method = askedMethod(sc);
+    if (asked.has(method)) out.push(`check "${sc.ins}" asks a method a second time`);
+    asked.add(method);
+  }
   const taught = (e, method) => e.t === 'work' && (e.rule ? e.rule === method
     : (e.draw?.lines ?? []).some((l) => /=[^=+−×÷]*$/.test(l) && methodOfSum(l.split('=')[0].replace(/[*[\]]/g, '').trim()) === method));
   bd.s.forEach((sc, i) => {
@@ -236,19 +260,18 @@ function shapeErrors(bd) {
       const drawn = [...(sc.draw.lines ?? []), sc.draw.cap ?? ''].map(flat);
       for (const [sum] of flat(sc.ins).matchAll(SUMS)) if (question.includes(sum) && drawn.some((d) => d.includes(sum))) out.push(`"${sum}" is on one card three times`);
     }
+    if (sc.t === 'tap' && /counts (up|down)wards|^Tap the start\.$/.test(sc.ins)) out.push(`"${sc.ins}" does not say what to tap`);
+    if (sc.t === 'tap' && sc.ins === 'Tap the number that waits.' && !/^\d+$/.test(bd.text.find((x) => x.k === sc.k)?.t ?? '')) out.push(`"${sc.ins}" marks more than the number`);
     if (sc.t === 'tap' && /what the question asks/.test(sc.ins)) {
       const phrase = bd.text.find((x) => x.k === sc.k)?.t ?? '';
       if (/^(cancel|quick method|giving)\b|before you|^(in )?(its )?(simplest form|lowest terms)|^as an? (mixed number|improper fraction|decimal|percentage)/i.test(phrase)) out.push(`"${phrase}" is an instruction, not what is asked`);
     }
   });
-  // Walking backwards: a step number is out of order when a lower one is still to come.
-  let lowest = Infinity;
-  for (let i = bd.s.length - 1; i >= 0; i--) {
-    const sc = bd.s[i];
-    const early = sc.step !== undefined && sc.step > lowest;
-    if (sc.step !== undefined) lowest = Math.min(lowest, sc.step);
-    if (Boolean(sc.nonum) !== early) out.push(`screen ${i + 1} ${early ? 'shows a number out of order' : 'hides a number that is in order'}`);
-  }
+  // Step numbers only where the question goes through every step in order; otherwise names alone.
+  const whole = wholeLesson(bd, steps);
+  bd.s.forEach((sc, i) => {
+    if (Boolean(sc.nonum) !== (sc.step !== undefined && !whole)) out.push(`screen ${i + 1} ${whole ? 'hides a number that is in order' : 'shows a number out of order'}`);
+  });
   return out;
 }
 
@@ -497,7 +520,7 @@ export function checkBreakdown(bd, { text, answer, earlier, distractors, steps }
     }
   }
 
-  errors.push(...shapeErrors(bd));
+  errors.push(...shapeErrors(bd, steps));
 
   // 11. Each result is found once. Only the learner whose step slipped also gets the check about it.
   for (const sc of bd.s.filter((x) => x.t === 'check' && !x.only)) {

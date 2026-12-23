@@ -67,8 +67,15 @@ function position({ U, D, kind, vertical, from, say }, served) {
   return { s, done: { draw: final, sub: said }, ans: served.answer };
 }
 
-const U = (t, say, extra = {}) => ({ k: 'start', t, m: 'g', ins: 'Tap what counts upwards.', say, ...extra });
-const D = (t, say, extra = {}) => ({ k: 'down', t, m: 'y', ins: 'Tap what counts downwards.', say, ...extra });
+const U = (ins, t, say, extra = {}) => ({ k: 'start', t, m: 'g', ins, say, ...extra });
+const D = (ins, t, say, extra = {}) => ({ k: 'down', t, m: 'y', ins, say, ...extra });
+// The tap lines say what the thing is in this kind of story.
+const AT_START = 'Tap the temperature at the start.';
+const CHANGE = 'Tap how it changes.';
+const FLOOR = 'Tap the floor it starts on.';
+const MOVE = 'Tap how it moves.';
+const HELD = 'Tap the money there is.';
+const DEBT = 'Tap the debt.';
 const Q = (t, say, extra = {}) => ({ k: 'asked', t, m: 'u', ins: 'Tap what the question asks for.', say, ...extra });
 
 const moneySay = (name) => (v) => `${name}'s money position is ${num(v)}.`;
@@ -77,29 +84,29 @@ const tempSay = (when) => (v) => `The ${when} temperature is ${num(v)} °C.`;
 const cash = (up, down, extra) => ({ U: up, D: down, kind: 'money', ...extra });
 
 const PLANS = {
-  't-easy-money': ({ name, other, has, owes }) => cash(has, owes, { say: moneySay(name), marks: [U(`has KSh ${has}`, 'Money she has counts up.'), D(`owes ${other} KSh ${owes}`, 'Money she owes counts down.'), Q('Her money position', 'Where her money stands.')] }),
-  't-easy-purse': ({ name, other, has, owes }) => cash(has, owes, { say: moneySay(name), marks: [U(`has KSh ${has}`, 'Money she has counts up.'), D(`owes ${other} KSh ${owes}`, 'Money she owes counts down.'), Q('What number shows her money position', 'Where her money stands.')] }),
-  't-easy-lift': ({ s, d }) => ({ U: s, D: d, from: s, vertical: true, kind: 'floor', say: floorSay, marks: [U(`floor ${s}`, `The lift starts ${s} above the ground.`, { after: 'starts on' }), D(`down ${d} floors`, `It goes ${d} floors down.`), Q('Which floor does it stop at', 'The floor at the end.')] }),
-  't-std-lift-tall': ({ s, d }) => ({ U: s, D: d, from: s, vertical: true, kind: 'floor', say: floorSay, marks: [U(`floor ${s}`, `The lift starts ${s} above the ground.`, { after: 'starts on' }), D(`down ${d} floors`, `It goes ${d} floors down.`), Q('the floor where it stops', 'The floor at the end.')] }),
-  't-easy-temperature': ({ s, d }) => ({ U: s, D: d, from: s, vertical: true, kind: 'temp', say: tempSay('new'), marks: [U(`${s} °C`, `It starts ${s} above zero.`), D(`falls by ${d} degrees`, `It drops ${d}.`), Q('the new temperature', 'The temperature after the fall.')] }),
-  't-std-mountain': ({ s, d }) => ({ U: s, D: d, from: s, vertical: true, kind: 'temp', say: tempSay('morning'), marks: [U(`${s} °C`, `It starts ${s} above zero.`), D(`fallen by ${d} degrees`, `It drops ${d}.`), Q('the morning temperature', 'The temperature in the morning.')] }),
-  't-std-diver': ({ name, s, d }) => ({ U: s, D: d, from: s, vertical: true, kind: 'sea', say: (v) => `${name}'s position is ${num(v)} m.`, marks: [U(`${s} m above sea level`, `She starts ${s} above the water.`), D(`dives down ${d} m`, `She goes ${d} down.`), Q('her new position', 'Where she ends up.')] }),
-  't-std-hawker': ({ name, t, o }) => cash(t, o, { say: (v) => `${name}'s position is ${num(v)}.`, marks: [U(`worth KSh ${t}`, 'Money from sales counts up.'), D(`owes her supplier KSh ${o}`, 'Money she owes counts down.'), Q('Write her position', 'Where her money stands.')] }),
-  't-std-overdrawn': ({ name, bal, send }) => cash(bal, send, { say: (v) => `${name}'s balance is ${num(v)}.`, marks: [U(`shows KSh ${bal}`, 'Money in the account counts up.'), D(`sends KSh ${send}`, 'Money sent out counts down.'), Q('Write the balance', 'What the account now shows.')] }),
+  't-easy-money': ({ name, other, has, owes }) => cash(has, owes, { say: moneySay(name), marks: [U(HELD, `has KSh ${has}`, 'Money she has counts up.'), D(DEBT, `owes ${other} KSh ${owes}`, 'Money she owes counts down.'), Q('Her money position', 'Where her money stands.')] }),
+  't-easy-purse': ({ name, other, has, owes }) => cash(has, owes, { say: moneySay(name), marks: [U(HELD, `has KSh ${has}`, 'Money she has counts up.'), D(DEBT, `owes ${other} KSh ${owes}`, 'Money she owes counts down.'), Q('What number shows her money position', 'Where her money stands.')] }),
+  't-easy-lift': ({ s, d }) => ({ U: s, D: d, from: s, vertical: true, kind: 'floor', say: floorSay, marks: [U(FLOOR, `floor ${s}`, `The lift starts ${s} above the ground.`, { after: 'starts on' }), D(MOVE, `down ${d} floors`, `It goes ${d} floors down.`), Q('Which floor does it stop at', 'The floor at the end.')] }),
+  't-std-lift-tall': ({ s, d }) => ({ U: s, D: d, from: s, vertical: true, kind: 'floor', say: floorSay, marks: [U(FLOOR, `floor ${s}`, `The lift starts ${s} above the ground.`, { after: 'starts on' }), D(MOVE, `down ${d} floors`, `It goes ${d} floors down.`), Q('the floor where it stops', 'The floor at the end.')] }),
+  't-easy-temperature': ({ s, d }) => ({ U: s, D: d, from: s, vertical: true, kind: 'temp', say: tempSay('new'), marks: [U(AT_START, `${s} °C`, `It starts ${s} above zero.`), D(CHANGE, `falls by ${d} degrees`, `It drops ${d}.`), Q('the new temperature', 'The temperature after the fall.')] }),
+  't-std-mountain': ({ s, d }) => ({ U: s, D: d, from: s, vertical: true, kind: 'temp', say: tempSay('morning'), marks: [U(AT_START, `${s} °C`, `It starts ${s} above zero.`), D(CHANGE, `fallen by ${d} degrees`, `It drops ${d}.`), Q('the morning temperature', 'The temperature in the morning.')] }),
+  't-std-diver': ({ name, s, d }) => ({ U: s, D: d, from: s, vertical: true, kind: 'sea', say: (v) => `${name}'s position is ${num(v)} m.`, marks: [U('Tap where she is at the start.', `${s} m above sea level`, `She starts ${s} above the water.`), D('Tap how she moves.', `dives down ${d} m`, `She goes ${d} down.`), Q('her new position', 'Where she ends up.')] }),
+  't-std-hawker': ({ name, t, o }) => cash(t, o, { say: (v) => `${name}'s position is ${num(v)}.`, marks: [U('Tap what the sales are worth.', `worth KSh ${t}`, 'Money from sales counts up.'), D(DEBT, `owes her supplier KSh ${o}`, 'Money she owes counts down.'), Q('Write her position', 'Where her money stands.')] }),
+  't-std-overdrawn': ({ name, bal, send }) => cash(bal, send, { say: (v) => `${name}'s balance is ${num(v)}.`, marks: [U('Tap the money in the account.', `shows KSh ${bal}`, 'Money in the account counts up.'), D('Tap the money sent out.', `sends KSh ${send}`, 'Money sent out counts down.'), Q('Write the balance', 'What the account now shows.')] }),
   't-exam-debts': ({ a, b, has, owes, P }, i) => [
-    cash(has, owes, { say: moneySay(a), marks: [U(`has KSh ${has}`, 'Money held counts up.'), D(`owes KSh ${owes}`, 'Money owed counts down.'), Q(`Write ${a}'s money position`, 'Where the money stands.')] }),
-    cash(0, P, { say: moneySay(b), marks: [U('has no money', 'So nothing counts up.', { k: 'up' }), D(`owes KSh ${P}`, 'Money owed counts down.', { after: '(b)' }), Q('his money position', 'Where his money stands.', { after: '(b)' })] }),
+    cash(has, owes, { say: moneySay(a), marks: [U(HELD, `has KSh ${has}`, 'Money held counts up.'), D(DEBT, `owes KSh ${owes}`, 'Money owed counts down.'), Q(`Write ${a}'s money position`, 'Where the money stands.')] }),
+    cash(0, P, { say: moneySay(b), marks: [U(HELD, 'has no money', 'So nothing counts up.', { k: 'up' }), D(DEBT, `owes KSh ${P}`, 'Money owed counts down.', { after: '(b)' }), Q('his money position', 'Where his money stands.', { after: '(b)' })] }),
     { gap: [a, b, owes - has, P] },
   ][i],
   't-exam-kiosk': ({ name, has, owes, G }, i) => (i === 0
-    ? cash(has, owes, { say: moneySay(name), marks: [U(`has KSh ${has}`, 'Money in the till counts up.'), D(`owes her supplier KSh ${owes}`, 'Money she owes counts down.'), Q('Write her money position', 'Where her money stands.')] })
-    : cash(G, owes - has, { say: moneySay(name), from: -(owes - has), prev: true, marks: [U(`pay her KSh ${G}`, 'Money paid to her counts up.'), Q('her money position now', 'Where her money stands now.')] })),
+    ? cash(has, owes, { say: moneySay(name), marks: [U('Tap the money in the till.', `has KSh ${has}`, 'Money in the till counts up.'), D(DEBT, `owes her supplier KSh ${owes}`, 'Money she owes counts down.'), Q('Write her money position', 'Where her money stands.')] })
+    : cash(G, owes - has, { say: moneySay(name), from: -(owes - has), prev: true, marks: [U('Tap the money paid to her.', `pay her KSh ${G}`, 'Money paid to her counts up.'), Q('her money position now', 'Where her money stands now.')] })),
   't-exam-night': ({ s, d, G }, i) => (i === 0
-    ? { U: s, D: d, from: s, vertical: true, kind: 'temp', say: tempSay('midnight'), marks: [U(`${s} °C`, `It starts ${s} above zero.`), D(`fallen by ${d} degrees`, `It drops ${d}.`), Q('the midnight temperature', 'The temperature at midnight.')] }
-    : { U: G, D: d - s, from: s - d, vertical: true, prev: true, kind: 'temp', say: tempSay('noon'), marks: [U(`warmed up by ${G} degrees`, `It climbs ${G}.`, { after: '(b)' }), Q('the noon temperature', 'The temperature at noon.')] }),
+    ? { U: s, D: d, from: s, vertical: true, kind: 'temp', say: tempSay('midnight'), marks: [U(AT_START, `${s} °C`, `It starts ${s} above zero.`), D(CHANGE, `fallen by ${d} degrees`, `It drops ${d}.`), Q('the midnight temperature', 'The temperature at midnight.')] }
+    : { U: G, D: d - s, from: s - d, vertical: true, prev: true, kind: 'temp', say: tempSay('noon'), marks: [U(CHANGE, `warmed up by ${G} degrees`, `It climbs ${G}.`, { after: '(b)' }), Q('the noon temperature', 'The temperature at noon.')] }),
   't-exam-basement': ({ name, s, d, G }, i) => (i === 0
-    ? { U: s, D: d, from: s, vertical: true, kind: 'floor', say: floorSay, marks: [U(`floor ${s}`, `The lift starts ${s} above the ground.`, { after: 'starts on' }), D(`down ${d} floors`, `It goes ${d} floors down.`), Q('the floor where the lift stops', 'The floor at the end.')] }
-    : { U: G, D: d - s, from: s - d, vertical: true, prev: true, kind: 'floor', say: (v) => `${name} reaches floor ${num(v)}.`, marks: [U(`up ${G} floors`, `He climbs ${G} floors.`), Q('the floor he reaches', 'The floor at the end.')] }),
+    ? { U: s, D: d, from: s, vertical: true, kind: 'floor', say: floorSay, marks: [U(FLOOR, `floor ${s}`, `The lift starts ${s} above the ground.`, { after: 'starts on' }), D(MOVE, `down ${d} floors`, `It goes ${d} floors down.`), Q('the floor where the lift stops', 'The floor at the end.')] }
+    : { U: G, D: d - s, from: s - d, vertical: true, prev: true, kind: 'floor', say: (v) => `${name} reaches floor ${num(v)}.`, marks: [U(MOVE, `up ${G} floors`, `He climbs ${G} floors.`), Q('the floor he reaches', 'The floor at the end.')] }),
 };
 
 // Debts (c): how far one position is below the other.
@@ -152,7 +159,7 @@ function build({ template, params, part, index, text }) {
     shown = `${text} The answer to (a) is ${value}.`;
     marks = [...marks, { k: plan.vertical ? 'start' : 'down', t: value, m: 'y', after: 'The answer to (a) is ', ins: 'Tap the answer to (a).', say: `You begin ${plan.D} below zero.` }];
     // Here the climb is the change; the number line starts at the answer to (a).
-    if (plan.vertical) marks = marks.map((m) => (m.ins === 'Tap what counts upwards.' ? { ...m, k: 'up' } : m));
+    if (plan.vertical) marks = marks.map((m) => (m.k === 'start' && m.ins !== 'Tap the answer to (a).' ? { ...m, k: 'up' } : m));
   }
   const { seg, taps } = phrases(shown, marks);
   const body = position(plan, part);
@@ -168,7 +175,7 @@ function build({ template, params, part, index, text }) {
 // Example A of the lesson: 4 degrees below zero is −4. Here worked as 2 up and 6 down.
 const ex = position({ U: 2, D: 6, from: 2, vertical: true, kind: 'temp', say: tempSay('new') }, { answer: '-4', distractors: [] });
 for (const sc of ex.s) if (sc.t === 'check') Object.assign(sc, { only: 1 });
-const opening = phrases('It is 2 °C and it falls by 6 degrees.', [U('2 °C', 'It starts 2 above zero.'), D('falls by 6 degrees', 'It drops 6.')]);
+const opening = phrases('It is 2 °C and it falls by 6 degrees.', [U(AT_START, '2 °C', 'It starts 2 above zero.'), D(CHANGE, 'falls by 6 degrees', 'It drops 6.')]);
 const example = arrange({ text: opening.seg, s: [...opening.taps, ...ex.s], done: ex.done, ans: '-4' }, 'INT-8.01 example');
 
 export default {

@@ -9,26 +9,34 @@ const SLIPS = {
 const SIGN = { 1: 'Same signs give plus, even when both are minus.' };
 
 // One x ÷ y: sizes, sign, multiply back. `final` puts the answer on the last screen.
-function divide(x, y, served = {}, final = true, again = false) {
+function divide(x, y, served = {}, final = true) {
   const [a, b] = [size(x), size(y)];
   const q = a / b;
   const ans = x / y;
   const options = [...new Set([q, a - b, q + 1, q - 1].filter((v) => v > 0))].slice(0, 3);
-  const minus = again ? [] : [...new Set([x, y])].filter((v) => v < 0);
+  const minus = [...new Set([x, y])].filter((v) => v < 0);
   const sum = `${br(x)} ÷ ${br(y)}`;
   const last = `${sum} = [${num(ans)}]`;
   return [
     ...(minus.length ? [work('The size is the number without its sign.', { lines: minus.map((v) => `The size of ${num(v)} is ${size(v)}`) },
       'Work with the sizes first. The sign comes later.', { step: 0 })] : []),
-    ...(again ? [] : [work('Divide asks how many fit in.', { lines: [`How many ${b}s make ${a}?`] }, 'Count in equal jumps until you get there.', { step: 0 })]),
+    work('Divide asks how many fit in.', { lines: [`How many ${b}s make ${a}?`] }, 'Count in equal jumps until you get there.', { step: 0 }),
     check(`How many times does ${b} go into ${a}?`, options.map(String), String(q), `${q} times, because ${q} × ${b} = ${a}.`,
       `Count in ${b}s until you reach ${a}.`, { step: 0, only: 1, is: `${a} ÷ ${b}` }),
     work('Divide the sizes.', { lines: [`${a} ÷ ${b} = ${q}`] }, 'No sign yet. That comes next.', { step: 0, ...mineFor(served, SLIPS) }),
-    ...signScreens(x, y, 1, served, SIGN).slice(again ? 1 : 0),
+    ...signScreens(x, y, 1, served, SIGN),
     work('Multiply back to test it.', { lines: [`${br(ans)} × ${br(y)} = ${br(x)}`] }, 'You get the first number again, so it is right.', { step: 2 }),
     work(final ? 'Write the answer with its sign.' : 'Keep this first answer.', { lines: [last] },
       ans < 0 ? 'The minus goes in front.' : 'A plus answer is written with no sign.', { step: 2, ...(final ? { ans: num(ans) } : {}) }),
   ];
+}
+
+// The second division in the same question: one worked screen.
+function divideAgain(x, y, served) {
+  const [a, b] = [size(x), size(y)];
+  const ans = x / y;
+  return work('Divide again the same way.', { lines: [`${a} ÷ ${b} = ${a / b}`, `${br(x)} ÷ ${br(y)} = [${num(ans)}]`] },
+    (x < 0) === (y < 0) ? 'Same signs give plus.' : 'Different signs give minus.', { ans: num(ans), ...mineFor(served, SLIPS) });
 }
 
 const P = (p) => p;
@@ -117,8 +125,8 @@ function three({ params, part, text }) {
     s: [
       ...taps,
       work('Divide two numbers at a time.', { lines: [`${br(x)} ÷ ${br(y)} first`, `then ÷ ${br(z)}`] }, 'Work from left to right.'),
-      ...divide(x, y, {}, false),
-      ...divide(x / y, z, part, true, true),
+      ...divide(x, y, part, false),
+      divideAgain(x / y, z, part),
     ],
     done: { draw: { lines: [`${br(x / y)} ÷ ${br(z)} = [${num(ans)}]`] }, sub: `The answer is ${num(ans)}.` },
     ans: part.answer,

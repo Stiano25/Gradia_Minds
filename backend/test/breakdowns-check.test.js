@@ -124,8 +124,16 @@ const FAULTS = [
     (bd) => { bd.s.find((s) => s.ins === 'Tap how it wants you to work.').ins = 'Tap what the question asks for.'; }, /is an instruction/],
   ['FRAC-7.10', 'a number on a step shown out of order', (bd) => bd.s.some((s) => s.nonum),
     (bd) => { delete bd.s.find((s) => s.nonum).nonum; }, /number out of order/],
-  ['FRAC-7.05', 'a number hidden on a step that is in order', (bd) => bd.s.some((s) => s.step !== undefined && !s.nonum),
+  ['INT-8.01', 'a number hidden on a step that is in order', (bd) => bd.s.some((s) => s.step !== undefined && !s.nonum),
     (bd) => { bd.s.find((s) => s.step !== undefined && !s.nonum).nonum = 1; }, /hides a number/],
+  ['INT-9.01', 'a method asked a second time', (bd) => checks(bd).length > 0,
+    (bd) => { const c = checks(bd).find((x) => !x.only) ?? checks(bd)[0]; bd.s.splice(bd.s.indexOf(c) + 1, 0, structuredClone(c)); }, /a second time/],
+  ['INT-9.01', 'numbers shown where a step is skipped', (bd) => bd.s.some((s) => s.nonum),
+    (bd) => { for (const s of bd.s) delete s.nonum; }, /number out of order/],
+  ['INT-9.04', 'more than the number marked as the one that waits', (bd) => bd.s.some((s) => s.ins === 'Tap the number that waits.'),
+    (bd) => { const k = bd.s.find((s) => s.ins === 'Tap the number that waits.').k; const x = bd.text.find((y) => y.k === k); x.t = `${x.t} +`; }, /more than the number/],
+  ['INT-8.01', 'a tap line that does not say what to tap', () => true,
+    (bd) => { bd.s.find((s) => s.t === 'tap').ins = 'Tap what counts upwards.'; }, /does not say what to tap/],
 ];
 for (const [node, name, has, corrupt, says] of FAULTS) {
   test(`${node}: the checker rejects ${name}`, () => {
