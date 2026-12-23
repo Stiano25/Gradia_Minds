@@ -4,7 +4,7 @@ import { num, size, tap, check, work, mineFor, arrange, key, shorten, phrases } 
 import { jumpsFor } from './INT-8.03.js';
 
 const list = (xs) => xs.map(num).join(', ');
-const row = (xs) => xs.map(num).join('   ');
+const row = (xs) => xs.map(num).join(', ');
 const asc = (xs) => [...xs].sort((a, b) => a - b);
 const side = (v) => (v < 0 ? 'Left' : 'Right');
 const LINE = { lines: ['Left of 0: minus numbers', 'Right of 0: plus numbers'] };
@@ -30,7 +30,7 @@ function place(xs, served) {
     s.push(
       check('Which of these is further from 0?', [far, near].map(num), num(far), `${num(far)}. It is ${size(far)} steps from 0.`,
         'Count the steps back to 0 for each.', { step: 1, only: 1, is: num(far), draw: { lines: [`${num(far)} and ${num(near)}`] } }),
-      work('Further from 0 on the left means further left.', { lines: [`${row([far, near])}   0`] }, `So ${num(far)} is smaller than ${num(near)}.`, { step: 1 }),
+      work('Further from 0 on the left means further left.', { lines: [row([far, near, 0])] }, `So ${num(far)} is smaller than ${num(near)}.`, { step: 1 }),
     );
   }
   s.push(work('Now all of them, in line order.', { lines: [row(asc(xs))] }, 'Left end is smallest. Right end is biggest.', { step: 1 }));
