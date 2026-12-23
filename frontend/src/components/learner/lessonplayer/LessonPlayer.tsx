@@ -31,7 +31,8 @@ import { prettyPowers as pp } from '@/pages/learner/player/prettyPowers'
 import { useLessonPlayer } from '@/pages/learner/player/useLessonPlayer'
 import { powerParts } from '@/pages/learner/player/mathRuns'
 import { composePrompt } from '@/pages/learner/player/parts'
-import { shownPrompt, shownWrote } from '@/pages/learner/player/answerBoxes'
+import { oneLine } from '@/pages/learner/player/oneLine'
+import { shownEarlier, shownPrompt, shownWrote } from '@/pages/learner/player/answerBoxes'
 import type { Feedback, Fix } from '@/pages/learner/player/useLessonPlayer'
 import { isHelping, setHelping, startSession } from '@/pages/learner/player/readLog'
 import type { PlayerIndexEntry, PlayerNode, PlayerStep } from '@/pages/learner/player/types'
@@ -396,7 +397,7 @@ export function roundMomentData({
   const items: RoundItem[] = logged.map((e, i) => {
     const stepNo = steps.findIndex((x) => x.id === e.stepId) + 1
     const name = names[i]
-    return { name: name ? pp(name) : null, answer: pp(e.answer), wrong: e.wrong ? pp(e.wrong) : null, did: e.did, stepNo: stepNo || null, band: e.band, part: e.part ? 'abcde'[e.part - 1] : null }
+    return { name: name ? pp(name) : null, answer: pp(shownWrote(e.answer, e.prompt, e.answer)), wrong: e.wrong ? oneLine(pp(shownWrote(e.wrong, e.prompt, e.answer))) : null, did: e.did, stepNo: stepNo || null, band: e.band, part: e.part ? 'abcde'[e.part - 1] : null }
   })
   return { lessonTitle, round, visitRound, score, total, marks: m, questions, items, card, steps: rows, stepCounts, focusStepNo: focus >= 0 ? focus + 1 : null, showMe }
 }
@@ -793,7 +794,7 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
 
       {p.phase === 'round' && p.round && curQ && qNode && (
         <section>
-          <QuestionPaper icon={CircleHelp} tagText={`Question ${p.round.idx + 1} of ${p.roundSize}`} {...paperText({ prompt: composePrompt(curQ, p.round.given), answer: curQ.answer, unit: curQ.unit })} />
+          <QuestionPaper icon={CircleHelp} tagText={`Question ${p.round.idx + 1} of ${p.roundSize}`} {...paperText({ prompt: composePrompt(curQ, p.round.given, (v, e) => shownEarlier(v, e, curQ.stem)), answer: curQ.answer, unit: curQ.unit })} />
           {fixing ? (
             <FixWalk fix={p.fix as Fix} lessonSteps={node.steps} />
           ) : (

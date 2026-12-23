@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { ArrowRight, CornerDownLeft } from 'lucide-react'
+import { CornerDownLeft } from 'lucide-react'
 import { StatusIcon } from './FeedbackSheet'
 import type { AnswerStatus } from './FeedbackSheet'
 import { Keypad } from './Keypad'
@@ -270,12 +270,9 @@ export function AnswerInput({ value, onChange, onSubmit, keys, form, disabled, s
         {!hideKeys && (
           <div className={hideKeysNow ? 'hidden' : ''}>
             <Keypad keys={keys} value={boxes ? parts[active] ?? '' : value} onChange={boxes ? (v) => setPart(active, v) : onChange} disabled={disabled} prompt={prompt} needs={needs} noList={!!boxes} />
-            <MainButton arrow={false} disabled={disabled || !hasText} onClick={advance} className="tl-enter">
+            <MainButton arrow={!!boxes && nextBox >= 0} disabled={disabled || !hasText} onClick={advance} className="tl-enter">
               {boxes && nextBox >= 0 ? (
-                <>
-                  Next
-                  <ArrowRight size={20} strokeWidth={2.5} aria-hidden="true" />
-                </>
+                'Next'
               ) : (
                 <>
                   {submitLabel}

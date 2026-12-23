@@ -4,10 +4,11 @@ import { prettyPowers } from '@/pages/learner/player/prettyPowers'
 import { Dock } from './Dock'
 import { Fx } from './mathFraction'
 import type { Draw, Screen, Seg, ShowMe } from './breakdowns'
-import { shownWrote } from '@/pages/learner/player/answerBoxes'
+import { shownSharePhrase, shownWrote } from '@/pages/learner/player/answerBoxes'
+import { oneLine } from '@/pages/learner/player/oneLine'
 import { MainButton } from '@/components/ui/MainButton'
 
-const glue = (t: string) => prettyPowers(t).replace(/KSh /g, 'KSh\u00a0').replace(/(\d) : (\d)/g, '$1\u00a0:\u00a0$2').replace(/(\d) (m²?|kg|°C)(?![a-z])/g, '$1\u00a0$2')
+const glue = (t: string) => oneLine(prettyPowers(t)).replace(/(\d) : (\d)/g, '$1\u00a0:\u00a0$2')
 
 /** `*bold*` and `[green answer]`, with fractions stacked. */
 function rich(text: string): ReactNode {
@@ -27,6 +28,7 @@ const punct = (t: string) => /^[.,?!;:)]+/.exec(t)?.[0] ?? ''
 function Question({ text, marks, want, dim, big, onTap }: { text: Seg[]; marks: Set<string>; want: string | null; dim: boolean; big: boolean; onTap: (k: string) => void }) {
   // A long question is set smaller, so it fits a small phone.
   const length = text.reduce((t, s) => t + (typeof s === 'string' ? s : s.t).length, 0)
+  const whole = text.map((s) => (typeof s === 'string' ? s : s.t)).join('')
   const size = length > 200 ? ' len-2' : length > 110 ? ' len-1' : ''
   return (
     <div className={`tl-bd-q${big ? ' big tl-prompt' : ''}${size}${dim ? ' dim' : ''}`}>
@@ -44,7 +46,7 @@ function Question({ text, marks, want, dim, big, onTap }: { text: Seg[]; marks: 
         const tap = want === s.k && !marked
         // A short phrase stays on one line. A long one has to be able to wrap.
         const cls = `tl-bd-k${s.m === 'n' ? ' name' : ''}${marked ? ` mk mk-${s.m}` : ''}${tap ? ' tapme' : ''}${s.t.length > 20 ? ' wraps' : ''}`
-        if (!tap) return hold(<span className={cls}><Rich text={s.t} /></span>)
+        if (!tap) return hold(<span className={cls}><Rich text={shownSharePhrase(s.t, whole)} /></span>)
         const key = (e: KeyboardEvent) => {
           if (e.key !== 'Enter' && e.key !== ' ') return
           e.preventDefault()
@@ -52,7 +54,7 @@ function Question({ text, marks, want, dim, big, onTap }: { text: Seg[]; marks: 
         }
         return hold(
           <span className={cls} role="button" tabIndex={0} onClick={() => onTap(s.k)} onKeyDown={key}>
-            <Rich text={s.t} />
+            <Rich text={shownSharePhrase(s.t, whole)} />
           </span>
         )
       })}

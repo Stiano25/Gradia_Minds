@@ -17,17 +17,18 @@ export type ExtraPicks = Record<number, { nodeId: string; qId: string; band: Ban
  * Without `given` it is the text with every earlier correct answer, used by hints,
  * walkthroughs and answer records; only show or use it for a part that is being asked,
  * so every earlier part is already settled.
+ * `show` rewords an earlier answer for the screen only; leave it out for marking, hints and records.
  */
-export function composePrompt(q: PQ, given?: Given): string {
+export function composePrompt(q: PQ, given?: Given, show: (value: string, earlier: { prompt: string; answer: string }) => string = (v) => v): string {
   if (!q.earlier?.length) return q.prompt
   const stem = q.stem ?? ''
   const own = stem ? q.prompt.slice(stem.length + 1) : q.prompt
   const earlier = q.earlier.flatMap((e, i) => {
     const typed = given?.[i]
-    if (typed) return [e.prompt, `Your answer: ${typed}`]
+    if (typed) return [e.prompt, `Your answer: ${show(typed, e)}`]
     // The photo walkthrough (workedSteps.ts) reads "(a) Answer: 2^6", so a power keeps its label there.
     const label = !given && /^\d+\^\d+$/.test(e.answer) ? (/^\([a-h]\) /.exec(e.prompt)?.[0] ?? '') : ''
-    return [e.prompt, `${label}Answer: ${e.answer}`]
+    return [e.prompt, `${label}Answer: ${show(e.answer, e)}`]
   })
   return [...(stem ? [stem] : []), ...earlier, own].join('\n')
 }
