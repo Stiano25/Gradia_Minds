@@ -218,14 +218,61 @@ function unnumber(bd, steps) {
   for (const sc of stepped) sc.nonum = 1;
 }
 
-// A later part that leans on an earlier one shows what that part asked, in the question itself.
+// A later part that leans on an earlier one shows it in this order: the story, the earlier parts word for
+// word, each with its answer, then the question.
+const flatText = (segs) => segs.map((x) => x.t ?? x).join('');
+// The segments between two places in the joined text. A tap phrase is never cut.
+function between(segs, from, to) {
+  const out = [];
+  let at = 0;
+  for (const x of segs) {
+    const t = x.t ?? x;
+    const [lo, hi] = [Math.max(from - at, 0), Math.min(to - at, t.length)];
+    if (lo < hi) {
+      if (typeof x !== 'string' && (lo > 0 || hi < t.length)) throw new Error(`"${x.t}" is cut in two`);
+      out.push(typeof x === 'string' ? x.slice(lo, hi) : x);
+    }
+    at += t.length;
+  }
+  return out;
+}
+const merged = (segs) => segs.reduce((out, x) => {
+  if (typeof x === 'string' && typeof out.at(-1) === 'string') out[out.length - 1] += x;
+  else out.push(x);
+  return out;
+}, []);
+// A stored answer as the card writes it: thousands commas and a real times sign.
+// A list is written with commas.
+const said = (a) => String(a).replace(/(\d) and (?=\d)/g, '$1, ').replace(/(?<![\d.,])\d{4,}/g, (n) => Number(n).toLocaleString('en-US')).replace(/ x 10/g, ' × 10');
 function showParts(bd, served, steps) {
   const spare = bd.spare;
   delete bd.spare;
-  if (!served?.earlier?.length || !checkBreakdown(bd, factsFor(served, steps)).some((e) => e.endsWith('which is not shown'))) return;
+  if (!served?.earlier?.length) return;
+  const joined = flatText(bd.text);
+  const prompts = served.earlier.map((e) => shownText(e.prompt));
+  // What the recipe already put in: earlier parts in front, or the answer to (a) behind.
+  let lead = 0;
+  for (let i = prompts.length; i && !lead; i--) if (joined.startsWith(`${prompts.slice(0, i).join(' ')} `)) lead = prompts.slice(0, i).join(' ').length + 1;
+  const tail = / The answer to \(a\) is .+\.$/.exec(joined);
+  if (!lead && !tail && !checkBreakdown(bd, factsFor(served, steps)).some((e) => e.endsWith('which is not shown'))) return;
+  const end = tail ? tail.index : joined.length;
+  const label = joined.slice(0, end).lastIndexOf(`(${'abcde'[prompts.length]}) `);
+  const cut = Math.max(label, lead);
   // The working screens keep to the part being asked.
-  bd.short ??= spare ?? bd.text;
-  bd.text = [`${served.earlier.map((e) => shownText(e.prompt)).join(' ')} `, ...bd.text];
+  const whole = between(bd.text, lead, joined.length);
+  bd.short ??= spare ?? (flatText(whole).length > 90 ? between(bd.text, lead, end) : whole);
+  const block = [];
+  let at = 0;
+  prompts.forEach((prompt, i) => {
+    block.push(...(at < lead ? between(bd.text, at, at + prompt.length) : [prompt]), ' ');
+    at += prompt.length + 1;
+    block.push(...(!i && tail ? between(bd.text, end + 1, joined.length) : [`The answer to (${'abcde'[i]}) is ${said(served.earlier[i].answer)}.`]), ' ');
+  });
+  bd.text = merged([...between(bd.text, lead, cut), ...block, ...between(bd.text, cut, end)]);
+  // Taps go in the order the card now reads.
+  const where = (sc) => { const i = bd.text.findIndex((x) => x.k === sc.k); return flatText(bd.text.slice(0, i)).length; };
+  const taps = bd.s.filter((sc) => sc.t === 'tap').sort((a, b) => where(a) - where(b));
+  bd.s = bd.s.map((sc) => (sc.t === 'tap' ? taps.shift() : sc));
 }
 
 // Two screens in a row never say the same line.
@@ -249,7 +296,7 @@ export function settle(bd, served, steps) {
   howTaps(bd);
   unnumber(bd, steps);
   for (const sc of bd.s) if (sc.t === 'work' && sc.ans !== undefined) once(sc);
-  unsay(bd);
   showParts(bd, served, steps);
+  unsay(bd);
   return bd;
 }
