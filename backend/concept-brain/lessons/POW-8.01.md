@@ -47,9 +47,9 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 ## Mistake map
 | ID | Wrong answer (for 43.7²) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| POW-8.01/m1 | 191 | squared 4.37 but multiplied by 10 only | s3 | DEC-R.01 | "43.7² is about 40 × 40 = 1600. Squaring a number also squares its 10. How many times 10 is that?" |
+| POW-8.01/m1 | 191 | squared the table number but multiplied by ten only | s3 | DEC-R.01 | "43.7² is about 40 × 40 = 1600. Squaring a number also squares its 10. How many times 10 is that?" |
 | POW-8.01/m2 | 19.1 | gave the table value and forgot to scale back | s3 | DEC-8.06 | "19.1 is the square of 4.37. 43.7 is ten times bigger, so the answer is much bigger than 19.1." |
-| POW-8.01/m3 | 2237 | read row 4.7 and column 3 instead of row 4.3 and column 7 | s2 | POW-8.01 | "43.7 starts with 4.3. The first two digits give the row, the third digit gives the column." |
+| POW-8.01/m3 | 2237 | read the wrong row and column, with two digits swapped | s2 | POW-8.01 | "43.7 starts with 4.3. The first two digits give the row, the third digit gives the column." |
 | POW-8.01/m4 | 87.4 | doubled the number instead of squaring it | s2 | POW-7.01 | "43.7² means 43.7 times itself, not 43.7 times 2. Estimate: 40 × 40." |
 | POW-8.01/m5 | 0.191 | moved the decimal point the wrong way when scaling back | s3 | DEC-R.01 | "Squaring 43.7 makes a number much bigger than 43.7. Does 0.191 look bigger?" |
 

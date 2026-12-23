@@ -406,10 +406,7 @@
       "mistake": {
         "wrong": "−8 is greater than −2",
         "note": "8 is bigger than 2. But −8 is further left on the line, so it is smaller."
-      },
-      "lines": [
-        "For negatives, the bigger digit is the smaller number."
-      ]
+      }
     },
     {
       "instruction": "Try one.",

@@ -589,9 +589,7 @@
     "prompt": "The ratio of boys to girls in a class is 3 : 5. What fraction of the class are girls?",
     "answer": "5/8",
     "accepted": [
-      "5/8",
-      "0.625",
-      "0.6250"
+      "5/8"
     ],
     "form": null,
     "distractors": [
@@ -689,9 +687,7 @@
       "stepId": "RATIO-8.02/s1",
       "answer": "1/2",
       "accepted": [
-        "1/2",
-        "0.5",
-        "0.50"
+        "1/2"
       ],
       "instruction": "Type the green fraction for 1 : 2 : 3."
     }
@@ -783,9 +779,7 @@
         "context": "cats-and-dogs",
         "answer": "1/5",
         "accepted": [
-          "1/5",
-          "0.2",
-          "0.20"
+          "1/5"
         ],
         "form": null,
         "whys": {
@@ -1069,9 +1063,7 @@
         "context": "class-of-learners",
         "answer": "1/8",
         "accepted": [
-          "1/8",
-          "0.125",
-          "0.1250"
+          "1/8"
         ],
         "form": null,
         "whys": {
@@ -1591,9 +1583,7 @@
         "context": "flowers-in-a-vase",
         "answer": "5/8",
         "accepted": [
-          "5/8",
-          "0.625",
-          "0.6250"
+          "5/8"
         ],
         "form": null,
         "whys": {
@@ -1973,9 +1963,7 @@
         "context": "cats-and-dogs",
         "answer": "3/4",
         "accepted": [
-          "3/4",
-          "0.75",
-          "0.750"
+          "3/4"
         ],
         "form": null,
         "whys": {
@@ -2215,9 +2203,7 @@
         "context": "class-of-learners",
         "answer": "7/10",
         "accepted": [
-          "7/10",
-          "0.7",
-          "0.70"
+          "7/10"
         ],
         "form": null,
         "whys": {
@@ -2501,9 +2487,7 @@
         "context": "flowers-in-a-vase",
         "answer": "4/5",
         "accepted": [
-          "4/5",
-          "0.8",
-          "0.80"
+          "4/5"
         ],
         "form": null,
         "whys": {
@@ -3383,9 +3367,7 @@
         "context": "flowers-in-a-vase",
         "answer": "7/10",
         "accepted": [
-          "7/10",
-          "0.7",
-          "0.70"
+          "7/10"
         ],
         "form": null,
         "whys": {
@@ -3433,9 +3415,7 @@
         "context": "cats-and-dogs",
         "answer": "7/16",
         "accepted": [
-          "7/16",
-          "0.4375",
-          "0.43750"
+          "7/16"
         ],
         "form": null,
         "whys": {
@@ -3759,9 +3739,7 @@
         "context": "flowers-in-a-vase",
         "answer": "1/4",
         "accepted": [
-          "1/4",
-          "0.25",
-          "0.250"
+          "1/4"
         ],
         "form": null,
         "whys": {
@@ -3857,9 +3835,7 @@
         "context": "class-of-learners",
         "answer": "3/5",
         "accepted": [
-          "3/5",
-          "0.6",
-          "0.60"
+          "3/5"
         ],
         "form": null,
         "whys": {
@@ -4003,9 +3979,7 @@
         "context": "class-of-learners",
         "answer": "3/4",
         "accepted": [
-          "3/4",
-          "0.75",
-          "0.750"
+          "3/4"
         ],
         "form": null,
         "whys": {
@@ -4053,9 +4027,7 @@
         "context": "class-of-learners",
         "answer": "3/8",
         "accepted": [
-          "3/8",
-          "0.375",
-          "0.3750"
+          "3/8"
         ],
         "form": null,
         "whys": {
@@ -4383,9 +4355,7 @@
         "context": "class-of-learners",
         "answer": "1/5",
         "accepted": [
-          "1/5",
-          "0.2",
-          "0.20"
+          "1/5"
         ],
         "form": null,
         "whys": {
@@ -6058,9 +6028,7 @@
         "context": "ribbon-in-three-colours",
         "answer": "5/8",
         "accepted": [
-          "5/8",
-          "0.625",
-          "0.6250"
+          "5/8"
         ],
         "form": null,
         "whys": {
@@ -6482,9 +6450,7 @@
         "context": "ribbon-in-three-colours",
         "answer": "1/2",
         "accepted": [
-          "1/2",
-          "0.5",
-          "0.50"
+          "1/2"
         ],
         "form": null,
         "whys": {
@@ -7554,9 +7520,7 @@
         "context": "club-members",
         "answer": "11/20",
         "accepted": [
-          "11/20",
-          "0.55",
-          "0.550"
+          "11/20"
         ],
         "form": null,
         "whys": {
@@ -7604,9 +7568,7 @@
         "context": "ribbon-in-three-colours",
         "answer": "1/2",
         "accepted": [
-          "1/2",
-          "0.5",
-          "0.50"
+          "1/2"
         ],
         "form": null,
         "whys": {
@@ -7747,9 +7709,7 @@
         "context": "club-members",
         "answer": "4/5",
         "accepted": [
-          "4/5",
-          "0.8",
-          "0.80"
+          "4/5"
         ],
         "form": null,
         "whys": {
@@ -8029,9 +7989,7 @@
         "context": "ribbon-in-three-colours",
         "answer": "1/2",
         "accepted": [
-          "1/2",
-          "0.5",
-          "0.50"
+          "1/2"
         ],
         "form": null,
         "whys": {
@@ -9998,9 +9956,7 @@
         "context": "paint-in-a-tin",
         "answer": "4/5",
         "accepted": [
-          "4/5",
-          "0.8",
-          "0.80"
+          "4/5"
         ],
         "form": null,
         "whys": {
@@ -10470,9 +10426,7 @@
         "context": "bag-of-marbles",
         "answer": "1/4",
         "accepted": [
-          "1/4",
-          "0.25",
-          "0.250"
+          "1/4"
         ],
         "form": null,
         "whys": {
@@ -10531,9 +10485,7 @@
         "context": "bag-of-marbles",
         "answer": "3/4",
         "accepted": [
-          "3/4",
-          "0.75",
-          "0.750"
+          "3/4"
         ],
         "form": null,
         "whys": {
@@ -10816,9 +10768,7 @@
         "context": "bag-of-marbles",
         "answer": "1/10",
         "accepted": [
-          "1/10",
-          "0.1",
-          "0.10"
+          "1/10"
         ],
         "form": null,
         "whys": {
@@ -10877,9 +10827,7 @@
         "context": "bag-of-marbles",
         "answer": "9/10",
         "accepted": [
-          "9/10",
-          "0.9",
-          "0.90"
+          "9/10"
         ],
         "form": null,
         "whys": {
@@ -11046,9 +10994,7 @@
         "context": "paint-in-a-tin",
         "answer": "1/4",
         "accepted": [
-          "1/4",
-          "0.25",
-          "0.250"
+          "1/4"
         ],
         "form": null,
         "whys": {
@@ -11204,9 +11150,7 @@
         "context": "boys-and-girls-in-a-class",
         "answer": "1/8",
         "accepted": [
-          "1/8",
-          "0.125",
-          "0.1250"
+          "1/8"
         ],
         "form": null,
         "whys": {
@@ -11264,9 +11208,7 @@
         "context": "boys-and-girls-in-a-class",
         "answer": "7/8",
         "accepted": [
-          "7/8",
-          "0.875",
-          "0.8750"
+          "7/8"
         ],
         "form": null,
         "whys": {
@@ -11432,9 +11374,7 @@
         "context": "paint-in-a-tin",
         "answer": "3/8",
         "accepted": [
-          "3/8",
-          "0.375",
-          "0.3750"
+          "3/8"
         ],
         "form": null,
         "whys": {
@@ -12418,9 +12358,7 @@
         "context": "paint-in-a-tin",
         "answer": "7/8",
         "accepted": [
-          "7/8",
-          "0.875",
-          "0.8750"
+          "7/8"
         ],
         "form": null,
         "whys": {
@@ -12890,9 +12828,7 @@
         "context": "paint-in-a-tin",
         "answer": "3/5",
         "accepted": [
-          "3/5",
-          "0.6",
-          "0.60"
+          "3/5"
         ],
         "form": null,
         "whys": {
@@ -13360,9 +13296,7 @@
         "context": "paint-in-a-tin",
         "answer": "13/16",
         "accepted": [
-          "13/16",
-          "0.8125",
-          "0.81250"
+          "13/16"
         ],
         "form": null,
         "whys": {

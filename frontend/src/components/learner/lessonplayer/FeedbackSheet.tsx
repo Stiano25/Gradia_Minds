@@ -6,6 +6,7 @@ import type { SlipLine } from '@/pages/learner/player/marking'
 import type { Feedback } from '@/pages/learner/player/useLessonPlayer'
 import { Hand } from './handwritten'
 import { MathText } from './MathText'
+import { Fx } from './mathFraction'
 import './player.css'
 
 /** A short rotating set. Picked once per sheet, so back-to-back right answers rarely repeat. */
@@ -77,7 +78,7 @@ export function CorrectSheet({ answer, why, flag, children }: CorrectSheetProps)
           <span className="tl-sheet-grain" />
         </div>
         <div className="tl-sheet-in">
-          <h2 className={`tl-yes-head ${title.length > 16 ? 'sm' : ''}`}>{title}</h2>
+          <h2 className={`tl-yes-head ${title.length > 16 ? 'sm' : ''}`}><Fx text={title} /></h2>
           <svg className="tl-uline" viewBox="0 0 170 16" aria-hidden="true">
             <path d="M6 10 C50 4 110 4 164 9" />
           </svg>

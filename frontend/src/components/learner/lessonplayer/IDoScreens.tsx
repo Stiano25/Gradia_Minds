@@ -304,7 +304,9 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
     setTapped(next)
     const k = next.length
     const text = screen.tap?.notes?.[k - 1]
-    if (text) addNote({ text, targets: next, side: 'above', dist: k === 1 ? 44 : 50, tilt: k === 1 ? -6 : -3 }, 'tap')
+    // A note on fraction bottoms goes underneath, or it would land on the tops.
+    const low = next.every((id) => stageRef.current?.querySelector(`[data-pid="${id}"].tl-fr-d`))
+    if (text) addNote({ text, targets: next, side: low ? 'below' : 'above', dist: k === 1 ? 44 : 50, tilt: k === 1 ? -6 : -3 }, 'tap')
     if (k >= tapTotal && screen.tap?.say) {
       window.setTimeout(() => setSay(screen.tap!.say!), 500)
     }
@@ -394,7 +396,7 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
         {showCheck && screen.check?.question && (
           <div ref={checkRef} style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
             <div className="tl-qrow">
-              <p className="tl-eq xs tl-qbig" style={{ textAlign: 'center', whiteSpace: 'normal', flexWrap: 'wrap' }}><Fx text={keepSums(pp(screen.check.question))} /></p>
+              <p className="tl-eq xs tl-qbig" style={{ textAlign: 'center', whiteSpace: 'normal', flexWrap: 'wrap' }}><span><Fx text={keepSums(pp(screen.check.question))} /></span></p>
               <HearButton text={screen.check.question} onUse={() => log({ hear: (rec.current?.row.hear ?? 0) + 1 })} label="Hear the question" />
             </div>
           </div>

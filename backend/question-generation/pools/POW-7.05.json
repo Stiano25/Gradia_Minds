@@ -156,6 +156,15 @@
         "POW-7.05"
       ],
       "feedback": "A square of tiles has as many rows as tiles in one row, so multiply. Do not add."
+    },
+    {
+      "id": "POW-7.05/m17",
+      "did": "gave one side instead of the distance round",
+      "step": "POW-7.05/s1",
+      "reveals": [
+        "POW-7.05"
+      ],
+      "feedback": "That is one side. The distance round is all four sides."
     }
   ],
   "questions": [
@@ -950,7 +959,7 @@
                 "d": 10
               },
               "display": "0.3",
-              "mistakeId": "POW-7.05/m9",
+              "mistakeId": "POW-7.05/m17",
               "reveals": [
                 "POW-7.05"
               ],
@@ -1105,7 +1114,7 @@
                 "d": 10
               },
               "display": "1.7",
-              "mistakeId": "POW-7.05/m9",
+              "mistakeId": "POW-7.05/m17",
               "reveals": [
                 "POW-7.05"
               ],

@@ -742,6 +742,13 @@
       "stepId": "POW-7.05/s4",
       "prereqNodeId": null,
       "feedback": "A square of tiles has as many rows as tiles in one row, so multiply. Do not add."
+    },
+    {
+      "id": "POW-7.05/m17",
+      "did": "gave one side instead of the distance round",
+      "stepId": "POW-7.05/s1",
+      "prereqNodeId": null,
+      "feedback": "That is one side. The distance round is all four sides."
     }
   ],
   "nudges": [],
@@ -3122,7 +3129,7 @@
         "distractors": [
           {
             "value": "0.3",
-            "mistakeId": "POW-7.05/m9",
+            "mistakeId": "POW-7.05/m17",
             "failingStep": "POW-7.05/s1",
             "reveals": [
               "POW-7.05"
@@ -3341,7 +3348,7 @@
         "distractors": [
           {
             "value": "0.4",
-            "mistakeId": "POW-7.05/m9",
+            "mistakeId": "POW-7.05/m17",
             "failingStep": "POW-7.05/s1",
             "reveals": [
               "POW-7.05"
@@ -3513,7 +3520,7 @@
         "distractors": [
           {
             "value": "0.8",
-            "mistakeId": "POW-7.05/m9",
+            "mistakeId": "POW-7.05/m17",
             "failingStep": "POW-7.05/s1",
             "reveals": [
               "POW-7.05"
@@ -3958,7 +3965,7 @@
         "distractors": [
           {
             "value": "1.2",
-            "mistakeId": "POW-7.05/m9",
+            "mistakeId": "POW-7.05/m17",
             "failingStep": "POW-7.05/s1",
             "reveals": [
               "POW-7.05"
@@ -4182,7 +4189,7 @@
         "distractors": [
           {
             "value": "0.6",
-            "mistakeId": "POW-7.05/m9",
+            "mistakeId": "POW-7.05/m17",
             "failingStep": "POW-7.05/s1",
             "reveals": [
               "POW-7.05"
@@ -4407,7 +4414,7 @@
         "distractors": [
           {
             "value": "1.1",
-            "mistakeId": "POW-7.05/m9",
+            "mistakeId": "POW-7.05/m17",
             "failingStep": "POW-7.05/s1",
             "reveals": [
               "POW-7.05"
@@ -4535,7 +4542,7 @@
         "distractors": [
           {
             "value": "0.9",
-            "mistakeId": "POW-7.05/m9",
+            "mistakeId": "POW-7.05/m17",
             "failingStep": "POW-7.05/s1",
             "reveals": [
               "POW-7.05"
@@ -5067,7 +5074,7 @@
         "distractors": [
           {
             "value": "0.7",
-            "mistakeId": "POW-7.05/m9",
+            "mistakeId": "POW-7.05/m17",
             "failingStep": "POW-7.05/s1",
             "reveals": [
               "POW-7.05"
@@ -5724,7 +5731,7 @@
         "distractors": [
           {
             "value": "1.6",
-            "mistakeId": "POW-7.05/m9",
+            "mistakeId": "POW-7.05/m17",
             "failingStep": "POW-7.05/s1",
             "reveals": [
               "POW-7.05"
@@ -6130,7 +6137,7 @@
         "distractors": [
           {
             "value": "1.6",
-            "mistakeId": "POW-7.05/m9",
+            "mistakeId": "POW-7.05/m17",
             "failingStep": "POW-7.05/s1",
             "reveals": [
               "POW-7.05"
@@ -7941,7 +7948,7 @@
         "distractors": [
           {
             "value": "1.5",
-            "mistakeId": "POW-7.05/m9",
+            "mistakeId": "POW-7.05/m17",
             "failingStep": "POW-7.05/s1",
             "reveals": [
               "POW-7.05"
@@ -8435,7 +8442,7 @@
         "distractors": [
           {
             "value": "1.7",
-            "mistakeId": "POW-7.05/m9",
+            "mistakeId": "POW-7.05/m17",
             "failingStep": "POW-7.05/s1",
             "reveals": [
               "POW-7.05"
@@ -8938,7 +8945,7 @@
         "distractors": [
           {
             "value": "1.3",
-            "mistakeId": "POW-7.05/m9",
+            "mistakeId": "POW-7.05/m17",
             "failingStep": "POW-7.05/s1",
             "reveals": [
               "POW-7.05"

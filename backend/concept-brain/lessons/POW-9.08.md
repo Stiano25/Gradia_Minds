@@ -46,10 +46,10 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 ## Mistake map
 | ID | Wrong answer (for 2⁻⁴) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| POW-9.08/m1 | 16 | worked out 2⁴ and ignored the minus (no flip) | s2 | FRAC-8.01 | "Multiply your answer by 2⁴. Do you get 1? A negative index means flip." |
+| POW-9.08/m1 | 16 | ignored the minus in the index and did not flip | s2 | FRAC-8.01 | "Multiply your answer by 2⁴. Do you get 1? A negative index means flip." |
 | POW-9.08/m2 | -16 | put the minus on the answer | s2 | POW-9.08 | "The minus belongs to the index, and it says flip. Is 2⁻⁴ below zero, or a small share of 1?" |
-| POW-9.08/m3 | 1/8 | worked out 2 × 4 = 8 for the bottom instead of 2⁴ | s3 | POW-9.03 | "2⁴ means four 2s multiplied: 2 × 2 × 2 × 2." |
-| POW-9.08/m4 | -8 | multiplied the base by the negative index (2 × −4) | s3 | POW-9.03 | "The index counts copies of 2. It is not a number to multiply by." |
+| POW-9.08/m3 | 1/8 | multiplied the base by the index instead of using copies | s3 | POW-9.03 | "2⁴ means four 2s multiplied: 2 × 2 × 2 × 2." |
+| POW-9.08/m4 | -8 | multiplied by the negative index | s3 | POW-9.03 | "The index counts copies of 2. It is not a number to multiply by." |
 | POW-9.08/m5 | -1/16 | flipped, but kept the minus on the fraction | s2 | POW-9.08 | "After the flip, the index is positive and so is the fraction. 1/16 is above 0." |
 
 ## Wording variations

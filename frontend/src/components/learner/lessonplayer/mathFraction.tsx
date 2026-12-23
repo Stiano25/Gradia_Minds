@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { splitFractions } from '@/pages/learner/player/mathFraction'
+import { splitFractions, splitRaised } from '@/pages/learner/player/mathFraction'
 
 /** A fraction stacked like a school book: numerator, bar, denominator. A whole number before it stays a separate whole. */
 export function Frac({ raw, whole, n, d }: { raw: string; whole: string; n: string; d: string }) {
@@ -29,19 +29,23 @@ export function Rec({ raw, head, rep }: { raw: string; head: string; rep: string
   )
 }
 
-/** Text as nodes with fractions and recurring decimals drawn properly. `plain` sets the words between them (default: as they are). */
+/** Text as nodes with fractions, recurring decimals and powers drawn properly. `plain` sets the words between them (default: as they are). */
 export function fractionNodes(text: string, plain: (s: string) => ReactNode = (s) => s): ReactNode[] {
-  return splitFractions(text).map((s, i) =>
-    s.kind === 'frac' ? <Frac key={i} raw={s.raw} whole={s.whole} n={s.n} d={s.d} /> :
-    s.kind === 'rec' ? <Rec key={i} raw={s.raw} head={s.head} rep={s.rep} /> :
-    <span key={i} className="tl-fr-t">{plain(s.text)}</span>
+  return splitRaised(text).flatMap((p, j) =>
+    p.sup ? [<sup key={`s${j}`} className="tl-sup">{p.text}</sup>] : splitFractions(p.text).map((s, i) =>
+      s.kind === 'frac' ? <Frac key={`${j}.${i}`} raw={s.raw} whole={s.whole} n={s.n} d={s.d} /> :
+      s.kind === 'rec' ? <Rec key={`${j}.${i}`} raw={s.raw} head={s.head} rep={s.rep} /> :
+      <span key={`${j}.${i}`} className="tl-fr-t">{plain(s.text)}</span>
+    )
   )
 }
 
-/** For `{pp(text)}` spots: the same text, drawn with stacked fractions and dotted recurring decimals. */
+/** For `{pp(text)}` spots: the same text, drawn with stacked fractions, dotted recurring decimals and raised powers. */
 export function Fx({ text }: { text: string }) {
-  return <>{splitFractions(text).map((s, i) =>
-    s.kind === 'frac' ? <Frac key={i} raw={s.raw} whole={s.whole} n={s.n} d={s.d} /> :
-    s.kind === 'rec' ? <Rec key={i} raw={s.raw} head={s.head} rep={s.rep} /> : s.text
+  return <>{splitRaised(text).flatMap((p, j) =>
+    p.sup ? [<sup key={`s${j}`} className="tl-sup">{p.text}</sup>] : splitFractions(p.text).map((s, i) =>
+      s.kind === 'frac' ? <Frac key={`${j}.${i}`} raw={s.raw} whole={s.whole} n={s.n} d={s.d} /> :
+      s.kind === 'rec' ? <Rec key={`${j}.${i}`} raw={s.raw} head={s.head} rep={s.rep} /> : s.text
+    )
   )}</>
 }

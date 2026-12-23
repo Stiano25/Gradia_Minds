@@ -50,7 +50,7 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 |---|---|---|---|---|---|
 | RATIO-9.03/m1 | 25 | added the times, 10 + 15 | s1 | RATIO-9.03 | "Pipe A alone takes 10 hours. Can two pipes together take 25?" |
 | RATIO-9.03/m2 | 12.5 | added the fractions as 1/10 + 1/15 = 2/25 (tops added, bottoms added) then flipped | s2 | FRAC-7.02 | "You need the same denominator first. What is the smallest number both 10 and 15 go into?" |
-| RATIO-9.03/m3 | 1/6 | stopped at the combined rate and did not flip | s3 | RATIO-9.03 | "1/6 is the fraction filled in ONE hour. How many hours to fill the whole tank?" |
+| RATIO-9.03/m3 | 1/6 | stopped at the share of the job and did not turn it into what was asked | s3 | RATIO-9.03 | "1/6 is the fraction filled in ONE hour. How many hours to fill the whole tank?" |
 | RATIO-9.03/m4 | 30 | stopped at the common denominator | s2 | FRAC-7.02 | "30 is the denominator, not the time. Add 3/30 and 2/30 first." |
 | RATIO-9.03/m5 | 5 | read 5/30 and took the top number as the answer | s3 | RATIO-9.03 | "5/30 of the tank in one hour is slow. Is the tank full in 5 hours?" |
 

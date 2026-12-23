@@ -402,7 +402,6 @@
   },
   {
    "instruction": "@point Times now. [[Pick]] the answer.",
-   "lines": ["In times, two minus signs give plus."],
    "big": [
     [
      {
@@ -425,7 +424,7 @@
      {
       "t": "12",
       "ok": true,
-      "why": "Yes. Times has its own sign rule."
+      "why": "Yes. In times, two minus signs give plus."
      },
      {
       "t": "−7",

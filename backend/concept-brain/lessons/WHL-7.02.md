@@ -48,10 +48,10 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 ## Mistake map
 | ID | Wrong answer (for four million, twenty-six thousand and eight) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| WHL-7.02/m1 | 426008 | left out the zero that holds the hundred thousands place | s2 | WHL-7.01 | "Count the digits. A number with millions has seven digits. Is there a hundreds-of-thousands digit?" |
-| WHL-7.02/m2 | 4260008 | wrote 26 thousand as 260 thousand | s2 | WHL-7.01 | "Twenty-six thousand is 26 in the thousands group, which is 026. Not 260." |
-| WHL-7.02/m3 | 4000034 | added 26 and 8 as plain numbers, ignoring thousand | s1 | WHL-7.02 | "Thousand means times 1,000. Is 26 as big as twenty-six thousand?" |
-| WHL-7.02/m4 | 4026080 | put the 8 in the tens place instead of the ones | s3 | WHL-7.02 | "The last group is 008 (eight ones), not 080. Read your number back." |
+| WHL-7.02/m1 | 426008 | missed a zero or a part of the number | s2 | WHL-7.01 | "Count the digits. A number with millions has seven digits. Is there a hundreds-of-thousands digit?" |
+| WHL-7.02/m2 | 4260008 | put an extra zero in the number | s2 | WHL-7.01 | "Twenty-six thousand is 26 in the thousands group, which is 026. Not 260." |
+| WHL-7.02/m3 | 4000034 | lost the value of a group, or used the wrong group | s1 | WHL-7.02 | "Thousand means times 1,000. Is 26 as big as twenty-six thousand?" |
+| WHL-7.02/m4 | 4026080 | put digits in the wrong places in the last group | s3 | WHL-7.02 | "The last group is 008 (eight ones), not 080. Read your number back." |
 
 ## Wording variations
 "Write in figures", "Write in numerals", "Express in words", "Write the number in words", "Write the number that is read as ...", "Write down the number that is 20,000 more than ...".

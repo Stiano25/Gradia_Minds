@@ -252,6 +252,15 @@
 /* Stacked fractions and recurring decimals (display only, see mathFraction). Same size as the words round them. */
 .tl-fr { display: inline; white-space: nowrap; margin: 0 .08em; }
 .tl-fr-w { margin-right: .18em; }
+.tl-eqfr { display: inline-flex; flex-direction: column; align-items: stretch; text-align: center; line-height: 1.05; align-self: center; vertical-align: middle; }
+.tl-eqfr > .tl-fr-n { padding: 0 .14em .04em; border-bottom: .07em solid currentColor; border-radius: 0; }
+/* A fraction as the raised number: let both halves show. */
+.tl-idx:has(.tl-fr-s) { height: auto; overflow: visible; }
+.tl-idx .tl-fr-s { font-size: .85em; }
+/* Room under a stacked fraction for the handwritten note that points at its bottom number. */
+.tl-stage:has(.tl-eqfr) > .tl-note { margin-top: 80px; }
+.tl-eqfr > .tl-fr-d { padding: .06em .14em 0; }
+.tl-root sup.tl-sup, .tl-root.tl-dark .tl-prompt sup.tl-sup { font-size: .65em; line-height: 0; vertical-align: .46em; }
 .tl-fr-s { display: inline-flex; flex-direction: column; align-items: stretch; text-align: center; vertical-align: middle; line-height: 1; margin: .08em 0; }
 .tl-fr-n { display: block; padding: 0 .14em .02em; border-bottom: .08em solid currentColor; line-height: .92; }
 .tl-fr-d { display: block; padding: .04em .14em 0; line-height: .92; }

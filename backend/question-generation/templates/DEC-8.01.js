@@ -142,7 +142,7 @@ export default {
     [M(2)]: { id: M(2), did: 'divided the bottom by the top', step: S(1), reveals: [N], feedback: 'Divide the top by the bottom, not the bottom by the top.' },
     [M(3)]: { id: M(3), did: 'worked out 1 divided by the bottom and forgot to multiply by the top', step: S(2), reveals: [N], feedback: 'One over the bottom is only one of the pieces. Multiply by the top number.' },
     [M(4)]: { id: M(4), did: 'put the point one place too far right', step: S(2), reveals: ['DEC-7.04'], feedback: 'Check where the point goes. It sits straight above the point in the number you are dividing.' },
-    [M(5)]: { id: M(5), did: 'put the point one place too far left', step: S(2), reveals: ['DEC-7.04'], feedback: 'Compare with a half. If your answer is far too small, the point has moved one place too far.' },
+    [M(5)]: { id: M(5), did: 'put the point one place too far left', step: S(2), reveals: ['DEC-7.04'], feedback: 'Your point is one place too far left, so the answer is ten times too small. Check which place each digit is in.' },
     [M(6)]: { id: M(6), did: 'stopped dividing while a remainder was left', step: S(3), reveals: ['DEC-7.04'], feedback: 'A remainder was left over. Add another zero and divide again.' },
   },
   templates: [

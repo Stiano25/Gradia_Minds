@@ -170,7 +170,7 @@
         ]
       },
       "rule": {
-        "text": "Ask: how many pieces fit?\nFlip the fraction. Change ÷ to ×.\nThe answer gets bigger.",
+        "text": "Ask: how many pieces fit?\nFlip the fraction. Change ÷ to ×.\nDivide by less than 1: the answer gets bigger.",
         "say": "Flip the fraction, then multiply. Many small pieces fit."
       }
     },

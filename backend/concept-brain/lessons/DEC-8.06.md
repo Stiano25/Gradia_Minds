@@ -55,8 +55,8 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 | DEC-8.06/m1 | 5.2 x 10^4 | right first number, wrong sign on the power | s3 | DEC-8.06 | "5.2 x 10^4 is 52000. Is 0.00052 that big? A small number needs a negative power." |
 | DEC-8.06/m2 | 5.2 x 10^-3 | counted the zeros after the point (3) | s2 | DEC-R.01 | "Count how many places the point moves to get to 5.2, not just the zeros." |
 | DEC-8.06/m3 | 5.2 x 10^-5 | counted all the digits after the point (5) | s2 | DEC-R.01 | "Count the places from the point to just after the 5. Digits after the 5 do not count." |
-| DEC-8.06/m4 | 52 x 10^-4 | stopped the point after the 2 digits, so the first number is not between 1 and 10 | s1 | DEC-8.06 | "The first number must be from 1 up to 10. 52 is too big. Move the point once more." |
-| DEC-8.06/m5 | 0.52 x 10^-3 | stopped the point before the first digit that is not zero | s1 | DEC-8.05 | "0.52 is below 1. The point goes right after the 5." |
+| DEC-8.06/m4 | 52 x 10^-4 | put the point too far to the right | s1 | DEC-8.06 | "The first number must be from 1 up to 10. 52 is too big. Move the point once more." |
+| DEC-8.06/m5 | 0.52 x 10^-3 | put the point too far to the left | s1 | DEC-8.05 | "0.52 is below 1. The point goes right after the 5." |
 
 ## Wording variations
 "Write in standard form", "Express as a number in standard form", "Give your answer in the form a x 10^n", "Write as an ordinary number" (the reverse), "Write 6 x 10^3 in full". Wanted and unwanted pair: "ordinary number" (unwanted form is the power) and "standard form" (wanted form has a power).

@@ -402,7 +402,7 @@
             "why": "Sharing by 4 gives less than 5/6."
           }
         ],
-        "say": "Dividing by a whole number makes it smaller."
+        "say": "Dividing by a whole number above 1 makes it smaller."
       }
     },
     {
@@ -490,9 +490,7 @@
       "stepId": "FRAC-7.08/s2",
       "answer": "7/16",
       "accepted": [
-        "7/16",
-        "0.4375",
-        "0.43750"
+        "7/16"
       ],
       "instruction": "Work out 7/8 ÷ 2. Type the simplest fraction."
     },
