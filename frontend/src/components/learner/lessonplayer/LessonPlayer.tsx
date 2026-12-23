@@ -413,7 +413,7 @@ export function roundMomentData({
   const items: RoundItem[] = logged.map((e, i) => {
     const stepNo = steps.findIndex((x) => x.id === e.stepId) + 1
     const name = names[i]
-    return { name: name ? pp(name) : null, answer: pp(e.answer), wrong: e.wrong ? oneLine(pp(shownWrote(e.wrong, e.prompt, e.answer))) : null, did: e.did, stepNo: stepNo || null, band: e.band, part: e.part ? 'abcde'[e.part - 1] : null }
+    return { name: name ? pp(name) : null, answer: pp(shownWrote(e.answer, e.prompt, e.answer)), wrong: e.wrong ? oneLine(pp(shownWrote(e.wrong, e.prompt, e.answer))) : null, did: e.did, stepNo: stepNo || null, band: e.band, part: e.part ? 'abcde'[e.part - 1] : null }
   })
   return { lessonTitle, round, visitRound, score, total, marks: m, questions, items, card, steps: rows, stepCounts, focusStepNo: focus >= 0 ? focus + 1 : null, showMe }
 }

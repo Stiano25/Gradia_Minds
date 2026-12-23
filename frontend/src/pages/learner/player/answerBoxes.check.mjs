@@ -80,7 +80,11 @@ for (const file of files) {
 
     const labels = boxes.labels.slice(0, boxes.group)
     if (labels[0] === null) unlabelled.add(where)
-    else {
+    else if (/^\d+ parts?$/.test(labels[0])) {
+      // Each box is its part of the ratio: the shares must be in exactly those proportions.
+      const each = numbers.map((n, i) => Number(n.replace(/,/g, '')) / Number(labels[i].split(' ')[0]))
+      assert.ok(each.every((v) => Math.abs(v - each[0]) < 1e-6), `parts ${labels} in ${where}`)
+    } else {
       // Order: the names appear in this order where the question names them.
       const last = asked.split(/\n(?=\([a-h]\) )/).at(-1).split(/answer:.*\n/i).at(-1)
       const low = (s) => s.toLowerCase().replace(/\bbeans?\b/g, 'bean')
@@ -146,3 +150,12 @@ console.log(`boxed with no labels (${unlabelled.size}):`)
 for (const s of [...new Set([...unlabelled].map((u) => shape(u.replace(/^.*?: /, ''))))].sort()) console.log('  ', s)
 if (process.argv.includes('--shapes')) for (const [k, n] of [...shapes].sort()) console.log(n, k)
 console.log('answerBoxes checks passed')
+
+{
+  const { answerBoxes, shownWrote } = await import('./answerBoxes.ts')
+  const assert = (await import('node:assert/strict')).default
+  assert.deepEqual(answerBoxes('Share KES 1,200 in the ratio 1 : 2 : 5', '150 and 300 and 750').labels, ['1 part', '2 parts', '5 parts'])
+  assert.deepEqual(answerBoxes('Faith mixes 1 litre of paint with 10 litres of thinner. Mary mixes 7 litres of paint with 9 litres of thinner.\n(b) Write the two ratios in order, smallest first.', '1 and 10 and 7 and 9').labels, ['Paint', 'Thinner', 'Paint', 'Thinner'])
+  assert.equal(shownWrote('8 and 13', 'Simplify the ratio 160 : 260.', '8 and 13'), '8 : 13')
+  console.log('part and mix labels OK')
+}

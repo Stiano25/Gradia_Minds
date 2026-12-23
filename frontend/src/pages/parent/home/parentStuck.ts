@@ -5,7 +5,7 @@
 import type { ParentStuckLesson } from '@/lib/api'
 import { composePrompt } from '@/pages/learner/player/parts'
 import { oneLine } from '@/pages/learner/player/oneLine'
-import { shownEarlier } from '@/pages/learner/player/answerBoxes'
+import { shownEarlier, shownWrote } from '@/pages/learner/player/answerBoxes'
 import { prettyPowers } from '@/pages/learner/player/prettyPowers'
 import type { PlayerNode, PQ } from '@/pages/learner/player/types'
 import type { WalkthroughData } from './parentSample'
@@ -104,11 +104,11 @@ export const buildWalkthrough = async (childName: string, lesson: ParentStuckLes
       listenFor: entry.listen,
       askLine: 'Show me how you work this one out.',
       real: {
-        typedAnswer: prettyPowers(hit.example.typedAnswer),
+        typedAnswer: prettyPowers(shownWrote(hit.example.typedAnswer, hit.example.prompt, hit.question.answer)),
         did: capital(entry.did),
         reason: entry.why,
         why: [...new Set(whys.length ? whys : node.steps.map((item) => item.label))].map(prettyPowers),
-        answer: prettyPowers(hit.question.answer),
+        answer: prettyPowers(shownWrote(hit.question.answer, hit.example.prompt, hit.question.answer)),
         gapTitle: node.title === lesson.title ? null : lesson.title,
       },
     }

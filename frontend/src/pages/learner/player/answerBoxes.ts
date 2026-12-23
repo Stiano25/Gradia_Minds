@@ -85,6 +85,18 @@ function shareNames(prompt: string): string[] | null {
   return crops ? [crops[1], crops[2], crops[3]] : null
 }
 
+/** "Faith mixes 1 litre of paint with 10 litres of thinner": paint, thinner. */
+function mixNames(text: string): string[] | null {
+  const m = /\blitres? of ([a-z]+) with [\d,.]+ litres? of ([a-z]+)/i.exec(text)
+  return m ? [m[1], m[2]] : null
+}
+
+/** Shares with nobody named are called by their part of the ratio, in its order: "1 part", "2 parts", "5 parts". */
+function partNames(prompt: string): string[] | null {
+  const ratio = /\bratio (\d+(?: : \d+)+)/.exec(prompt)?.[1]
+  return ratio ? ratio.split(' : ').map((n) => `${n} ${n === '1' ? 'part' : 'parts'}`) : null
+}
+
 /** Null: keep the single box (lists, primes, anything where the number of boxes would give something away). */
 export function answerBoxes(prompt?: string, answer?: string | null): AnswerBoxes | null {
   if (!prompt || !answer) return null
@@ -96,8 +108,8 @@ export function answerBoxes(prompt?: string, answer?: string | null): AnswerBoxe
   const group = count > 3 ? 2 : count
   const { own, stem } = sections(prompt)
   const names = shares
-    ? shareNames(prompt)
-    : colonNames(own, group) ?? (group === 2 ? toNames(own) : null) ?? colonNames(stem, group) ?? (group === 2 ? toNames(stem) : null) ?? (count > 3 ? colonNames(prompt, group) : null)
+    ? shareNames(prompt) ?? partNames(prompt)
+    : colonNames(own, group) ?? (group === 2 ? toNames(own) : null) ?? colonNames(stem, group) ?? (group === 2 ? toNames(stem) : null) ?? (count > 3 ? colonNames(prompt, group) : null) ?? (group === 2 ? mixNames(prompt) : null)
   const labels = Array.from({ length: count }, (_, i) => (names && names.length === group ? capital(names[i % group]) : null))
   return { count, labels, mark: shares ? '' : ':', group, joiner: /\sand\s/.test(answer) ? ' and ' : ', ' }
 }
@@ -132,7 +144,7 @@ export function shownEarlier(value: string, earlier: { prompt: string; answer: s
   const boxes = answerBoxes(context, answer)
   if (boxes?.mark === ':') return shownWrote(parts.join(boxes.joiner), context, answer)
   if (boxes) {
-    const names = boxes.labels.every(Boolean) ? boxes.labels : sharePair(context)
+    const names = boxes.labels.every((l) => l && !/\d parts?$/.test(l)) ? boxes.labels : sharePair(context)
     return names?.length === parts.length ? parts.map((p, i) => `${names[i]} ${p}`).join(', ') : value
   }
   // "Which class has more boys for its girls?", "Whose mix ...": the two numbers are that ratio.
