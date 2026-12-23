@@ -214,4 +214,6 @@ test('numbers in words are read, and a false digit or times-table fact is reject
   assert.equal(fact('Even ends: 0, 2, 5').ok, false);
   assert.equal(fact('Last two digits of 4,659: 59').ok, true);
   assert.equal(fact('Last two digits of 4,659: 65').ok, false);
+  assert.equal(fact('Groups of 4,066,017: 4, 066, 017').ok, true);
+  assert.equal(fact('Groups of 4,066,017: 40, 66, 017').ok, false);
 });

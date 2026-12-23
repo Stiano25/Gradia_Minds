@@ -114,11 +114,11 @@ export function wordNumbers(text) {
 
 // A line that states a list or an end of a number: "Digits of 4,395: 4, 3, 9, 5". Each kind is proved.
 const isPrimeNumber = (n) => n > 1 && Array.from({ length: Math.floor(Math.sqrt(n)) - 1 }, (_, i) => i + 2).every((d) => n % d);
-const FACT = /^(Even ends|Odd ends|Primes|(\d+) times table|Digits of ([\d,]+)|Last (digit|two digits|three digits) of ([\d,]+)): (\d[\d,]*(?:, \d[\d,]*)*)$/;
+const FACT = /^(Even ends|Odd ends|Primes|(\d+) times table|Digits of ([\d,]+)|Groups of ([\d,]+)|Last (digit|two digits|three digits) of ([\d,]+)): (\d[\d,]*(?:, \d[\d,]*)*)$/;
 export function fact(line) {
   const m = FACT.exec(line.replace(/[*[\]]/g, ''));
   if (!m) return null;
-  const [, kind, k, whole, end, of, listed] = m;
+  const [, kind, k, whole, grouped, end, of, listed] = m;
   const list = listed.split(', ');
   const ns = list.map((x) => Number(x.replace(/,/g, '')));
   const plain = (x) => x.replace(/,/g, '');
@@ -128,8 +128,10 @@ export function fact(line) {
   else if (kind === 'Primes') ok = ns.every(isPrimeNumber);
   else if (k) ok = ns.length > 2 && ns.every((n) => n % Number(k) === 0);
   else if (whole) ok = list.join('') === plain(whole);
+  // "Groups of 4,066,017: 4, 066, 017": the groups of three, cut from the right.
+  else if (grouped) ok = list.join(',') === Number(plain(grouped)).toLocaleString('en-US');
   else ok = list.length === 1 && plain(of).endsWith(list[0]) && list[0].length === { digit: 1, 'two digits': 2, 'three digits': 3 }[end];
-  return { ok, needs: k ?? whole ?? of, gives: list };
+  return { ok, needs: k ?? whole ?? grouped ?? of, gives: list };
 }
 
 // ---------- what a screen shows ----------
