@@ -127,7 +127,10 @@ function obstacles(stage: HTMLElement, sr: DOMRect, z: number, self: HTMLElement
     const b = { l: (r.left - sr.left) / z, t: (r.top - sr.top) / z, r: (r.right - sr.left) / z, b: (r.bottom - sr.top) / z }
     // Ignore anything wholly outside the stage (page-level inputs scrolled far away).
     if (b.r < -40 || b.l > sr.width / z + 40 || b.b < -80 || b.t > sr.height / z + 80) return
-    out.push(b)
+    // A highlighted base with a highlighted raised number: the yellow box reaches past the base (and arrows may graze
+    // 3px), so keep well clear of it, or the arrow to the raised number runs along its underside.
+    if (e.matches('.tl-recap .tl-base:is(.tl-hl, .tl-hlr)') && e.nextElementSibling?.matches('.tl-idx:is(.tl-hl, .tl-hlr)')) out.push({ l: b.l - 9, t: b.t, r: b.r + 9, b: b.b + 14 })
+    else out.push(b)
   }
   stage.querySelectorAll(sel).forEach(add)
   stage.ownerDocument.querySelectorAll('input, textarea, [data-avoid]').forEach(add)

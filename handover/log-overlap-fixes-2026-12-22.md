@@ -40,3 +40,11 @@ The hits left at 360 and 768 are words or arrows that are scrolled under the bot
 In the project files, `handover/buttons-overlaps-renders/overlaps/`: `sheet-recap-arrows-*`, `sheet-sheet-last-line-*`, `sheet-notes-and-labels-*` for 360, 390, 768 and 1280.
 
 - tile.css: a power after a bracketed fraction now sits at the top of the bracket (POW-7.02 s15 read as "times 2").
+
+## Follow-up, 23 December
+
+- The walker now finishes every screen it could not drive before: 4 quick checks, 7 counter screens, 2 builds, and 7 "tap the small number" screens. It was a fault in the walker, not in the lessons. All 20 were looked at at 360, 390, 768 and 1280; no overlap, crossing or hidden text, so no layout change. One tight spot: on INT-9.02 s8 and INT-9.03 s6 at 390, before the flip, the "of −3" / "of −2" note sits against the right edge of the card.
+- POW-8.01 s17 recap: the two yellow boxes on 43.7 and its small 2 now stand apart, and the arrow goes up to the 2 without running under 43.7. Changes: `player.css` (space between the boxes) and `Notes.tsx` (arrows keep clear of that box). Both only apply where a recap highlights a base and its raised number (7 screens, all looked at).
+- Walker counts over all 84 recap screens, four widths, before and after: text on text unchanged (FRAC-8.03 s13 at 360, under the sheet); long-arrow warnings 35 to 31.
+- Tall recaps: measured only, see `buttons-overlaps-renders/overlaps/tall-recaps.md` and `sheet-tall-recaps.png` in the project files.
+- Sheets: `sheet-end-states-*`, `sheet-recap-pow801-*`, `sheet-recap-raised-numbers-*`.

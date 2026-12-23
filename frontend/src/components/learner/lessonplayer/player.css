@@ -705,6 +705,8 @@ button.tl-seg::before { content: ""; position: absolute; inset: -16px -1.5px; }
 .tl-root.tl-dark .tl-stage .tl-recap .tl-eq .tl-base { display: inline-block; }
 /* In a recap a raised number stands clear of its base, so an arrow can reach it without crossing the base. */
 .tl-root.tl-dark .tl-stage .tl-recap .tl-eq .tl-idx { margin-left: 9px; }
+/* When the base and its raised number are both highlighted, the two yellow boxes stay apart and an arrow from below has a way up. */
+.tl-root.tl-dark .tl-stage .tl-recap .tl-eq .tl-base:is(.tl-hl, .tl-hlr) + .tl-idx:is(.tl-hl, .tl-hlr) { margin-left: 20px; }
 .tl-root.tl-dark .tl-stage .tl-eq.tl-eqwrap.tl-eqwrap { display: flex; flex-wrap: wrap; white-space: normal; row-gap: .3em; }
 .tl-root.tl-dark .tl-stage .tl-eq.tl-eqwrap.tl-eqwrap .tl-txt { white-space: pre-wrap; display: inline; text-wrap: balance; }
 @media (max-width: 1023px) { .tl-root.tl-dark .tl-stage > .tl-rule { scroll-margin-bottom: calc(var(--dock-h, 0px) + 12px); } }
