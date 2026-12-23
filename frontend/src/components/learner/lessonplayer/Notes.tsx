@@ -49,6 +49,7 @@ const lineHitsBox = (pts: Pt[], o: Box) => pts.some((p, i) => i > 0 && segHitsBo
 
 /** Do two polylines cross, or run closer than `gap` px? */
 function linesMeet(a: Pt[], b: Pt[], gap: number): boolean {
+  if (apart(a, b, gap)) return false
   for (let i = 1; i < a.length; i++) {
     for (let j = 1; j < b.length; j++) {
       if (segCross(a[i - 1], a[i], b[j - 1], b[j])) return true
@@ -57,6 +58,20 @@ function linesMeet(a: Pt[], b: Pt[], gap: number): boolean {
   for (const p of a) for (const q of b) if (Math.hypot(p[0] - q[0], p[1] - q[1]) < gap) return true
   return false
 }
+
+/** Are two polylines too far apart to meet at all? */
+function apart(a: Pt[], b: Pt[], gap: number): boolean {
+  for (const i of [0, 1]) {
+    let a0 = Infinity, a1 = -Infinity, b0 = Infinity, b1 = -Infinity
+    for (const p of a) { if (p[i] < a0) a0 = p[i]; if (p[i] > a1) a1 = p[i] }
+    for (const p of b) { if (p[i] < b0) b0 = p[i]; if (p[i] > b1) b1 = p[i] }
+    if (a0 - gap > b1 || b0 - gap > a1) return true
+  }
+  return false
+}
+
+/** How long one note may spend looking for a clear spot, so a crowded card never freezes a slow phone. */
+const SEARCH_MS = 30
 
 /** Approximate length of a quadratic curve (for the self-drawing stroke). */
 function qLen(sx: number, sy: number, cx: number, cy: number, ex: number, ey: number) {
@@ -127,7 +142,8 @@ function obstacles(stage: HTMLElement, sr: DOMRect, z: number, self: HTMLElement
       if (r.width < 2 || r.height < 2) continue
       // The line box is taller than the letters.
       const cut = r.height * 0.15
-      out.push({ l: (r.left - sr.left) / z, t: (r.top + cut - sr.top) / z, r: (r.right - sr.left) / z, b: (r.bottom - cut - sr.top) / z })
+      // Arrows are allowed to graze a box by 3px, which is fine for a tile but not for a letter: so words are widened by that.
+      out.push({ l: (r.left - sr.left) / z - 3, t: (r.top + cut - sr.top) / z, r: (r.right - sr.left) / z + 3, b: (r.bottom - cut - sr.top) / z })
     }
   }
   return out
@@ -184,11 +200,11 @@ function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec): Placed 
    * The arrows for a note placed at (px,py). Each leaves from the side of the note that faces its own target, so a note
    * between two rows points up to one and down to the other. A few curves are tried until one runs over nothing.
    */
-  const build = (px: number, py: number) => {
+  const build = (px: number, py: number, limit = Infinity) => {
     const own: Box = { l: px, t: py, r: px + w, b: py + h }
     let bad = 0
     const arrows: Arrow[] = []
-    rs.forEach((r, k) => {
+    rs.every((r, k) => {
       const side = py + h <= r.t + 2 ? 'above' : py >= r.b - 2 ? 'below' : px >= r.r - 2 ? 'right' : px + w <= r.l + 2 ? 'left' : want
       const vertical = side === 'above' || side === 'below'
       const inNote = (v: number) => Math.max(px + 12, Math.min(px + w - 12, v))
@@ -220,6 +236,7 @@ function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec): Placed 
           for (const o of blockers[k]) if (hits(box, o, 0) && lineHitsBox(pts, o)) n++
           // Nor may it sweep through the words of what it points at, on the way to the tip.
           for (const t of rs) if (lineHitsBox(pts, t)) n++
+          if (n >= bestBad) continue
           for (const l of others) if (linesMeet(pts, l, 6)) n++
           for (const a of arrows) if (linesMeet(pts.slice(0, -3), a.pts.slice(0, -3), 4)) n++
           if (pts.some(([qx]) => qx < 2 || qx > SW - 2)) n++
@@ -243,6 +260,7 @@ function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec): Placed 
       }
       bad += bestBad
       arrows.push(best!)
+      return bad < limit
     })
     return { arrows, bad }
   }
@@ -260,7 +278,7 @@ function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec): Placed 
   const search = () => {
     const spots: { x: number; y: number; c: number }[] = [{ x, y, c: -1 }]
     const top = Math.max(0, SH - h - 2)
-    for (let cy = 0; cy <= top; cy += 7) for (let cx = minX; cx <= maxX; cx += 7) spots.push({ x: cx, y: cy, c: cost(cx, cy) })
+    for (let cy = 0; cy <= top; cy += 10) for (let cx = minX; cx <= maxX; cx += 10) spots.push({ x: cx, y: cy, c: cost(cx, cy) })
     spots.sort((a, b) => a.c - b.c)
     let least: { x: number; y: number } | null = null, leastBad = Infinity
     // A note already placed stays beside its target as long as that spot is still clear, so notes do not jump about.
@@ -269,13 +287,13 @@ function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec): Placed 
       if (boxFree(px, py, 4) && !build(px, py).bad) return { x: px, y: py }
     }
     for (const clr of [CLEAR, 4]) {
-      let tried = 0
+      const until = performance.now() + SEARCH_MS
       for (const p of spots) {
         if (!boxFree(p.x, p.y, clr)) continue
-        const { bad } = build(p.x, p.y)
+        const { bad } = build(p.x, p.y, leastBad)
         if (!bad) return p
         if (bad < leastBad) { least = p; leastBad = bad }
-        if (++tried > 2500) break
+        if (performance.now() > until) break
       }
     }
     return least
@@ -304,8 +322,10 @@ function growRoom(stage: HTMLElement, below: boolean): boolean {
   if (extra >= ROOM_MAX) return false
   // Room above the maths goes under the "I do" label, not over it, so a note never has to point across the label.
   const tag = below ? null : stage.querySelector<HTMLElement>(':scope > .tl-stage-tag')
-  const el = tag && getComputedStyle(tag).position === 'static' ? tag : stage
-  const prop = el === tag ? 'marginBottom' : below ? 'paddingBottom' : 'paddingTop'
+  // Likewise a note under the maths goes between it and the sentence that says what was found.
+  const said = below ? stage.querySelector<HTMLElement>(':scope > p.tl-note') : null
+  const el = said ?? (tag && getComputedStyle(tag).position === 'static' ? tag : stage)
+  const prop = el === said ? 'marginTop' : el === tag ? 'marginBottom' : below ? 'paddingBottom' : 'paddingTop'
   const baseKey = below ? 'noteBaseB' : 'noteBaseT'
   if (!stage.dataset[baseKey]) stage.dataset[baseKey] = String(parseFloat(getComputedStyle(el)[prop]) || 0)
   const next = extra + 30
@@ -334,6 +354,8 @@ function resetRoom(stage: HTMLElement | null) {
   stage.style.paddingBottom = ''
   const tag = stage.querySelector<HTMLElement>(':scope > .tl-stage-tag')
   if (tag) tag.style.marginBottom = ''
+  const said = stage.querySelector<HTMLElement>(':scope > p.tl-note')
+  if (said) said.style.marginTop = ''
   const recap = stage.querySelector<HTMLElement>('.tl-recap')
   if (recap) recap.style.rowGap = ''
   for (const k of ['noteBaseT', 'noteBaseB', 'noteExtraT', 'noteExtraB', 'noteGap']) delete stage.dataset[k]
