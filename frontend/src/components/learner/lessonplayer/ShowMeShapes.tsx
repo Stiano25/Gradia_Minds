@@ -132,6 +132,38 @@ export function Ladder({ draw }: { draw: Extract<Draw, { ladder: unknown }> }) {
   )
 }
 
+/** A power written out: one tile for each copy of the base, a colour for each power. In a division the
+ * bottom copies sit under a bar and `cut` of them, with as many on top, are struck off in pairs. */
+export function CopyTiles({ draw }: { draw: Extract<Draw, { copies: unknown }> }) {
+  const { top, bottom, cut = 0 } = draw.copies
+  const said = (groups: typeof top) => groups.map((g) => `${g.n} copies of ${g.t}`).join(' and ')
+  // Tiles shrink as they grow in number, so a long row still fits a small phone in two lines.
+  const most = Math.max(...[top, bottom ?? []].map((gs) => gs.reduce((s, g) => s + g.n, 0)))
+  const row = (groups: typeof top, under: boolean) => {
+    let i = 0
+    return (
+      <div className="tl-bd-row">
+        {groups.map((g, k) => (
+          <span key={k} className="tl-bd-group">
+            {Array.from({ length: g.n }, () => {
+              const at_ = i++
+              return <b key={at_} className={`${g.c}${at_ < cut ? ' cut' : ''}`} style={at(under ? at_ + 2 : at_)}>{g.t}</b>
+            })}
+          </span>
+        ))}
+      </div>
+    )
+  }
+  return (
+    <div className={`tl-bd-copies${most > 10 ? ' many' : ''}`} role="img"
+      aria-label={bottom ? `${said(top)}, divided by ${said(bottom)}.${cut ? ` ${cut} pairs cancel.` : ''}` : `${said(top)}, multiplied.`}>
+      {row(top, false)}
+      {bottom && <i className="tl-bd-over" />}
+      {bottom && row(bottom, true)}
+    </div>
+  )
+}
+
 const sideText = (side: string) => (side === '?' ? 'an unknown length' : side)
 
 // A label inside a shape, with a fraction stacked as the rest of the player shows it.

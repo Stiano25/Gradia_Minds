@@ -2,7 +2,7 @@ import { Fragment, useEffect, useId, useRef, useState } from 'react'
 import type { CSSProperties, KeyboardEvent, ReactNode } from 'react'
 import { prettyPowers } from '@/pages/learner/player/prettyPowers'
 import { Dock } from './Dock'
-import { BlockCube, Ladder, PlainCube, PlainSquare, SquareGrid, Triangle } from './ShowMeShapes'
+import { BlockCube, CopyTiles, Ladder, PlainCube, PlainSquare, SquareGrid, Triangle } from './ShowMeShapes'
 import { Fx } from './mathFraction'
 import type { Draw, Screen, Seg, ShowMe } from './breakdowns'
 import { shownSharePhrase, shownWrote } from '@/pages/learner/player/answerBoxes'
@@ -245,10 +245,10 @@ function Chart({ draw, answered }: { draw: Extract<Draw, { chart: unknown }>; an
 
 function Drawing({ draw, answered }: { draw: Draw; answered?: boolean }) {
   if ('chart' in draw) return <Chart draw={draw} answered={answered} />
-  if ('grid' in draw || 'cube' in draw || 'ladder' in draw || 'square' in draw || 'box' in draw || 'tri' in draw) {
+  if ('copies' in draw || 'grid' in draw || 'cube' in draw || 'ladder' in draw || 'square' in draw || 'box' in draw || 'tri' in draw) {
     return (
       <>
-        {'grid' in draw ? <SquareGrid draw={draw} /> : 'cube' in draw ? <BlockCube draw={draw} /> : 'ladder' in draw ? <Ladder draw={draw} /> : 'square' in draw ? <PlainSquare draw={draw} /> : 'box' in draw ? <PlainCube draw={draw} /> : <Triangle draw={draw} />}
+        {'copies' in draw ? <CopyTiles draw={draw} /> : 'grid' in draw ? <SquareGrid draw={draw} /> : 'cube' in draw ? <BlockCube draw={draw} /> : 'ladder' in draw ? <Ladder draw={draw} /> : 'square' in draw ? <PlainSquare draw={draw} /> : 'box' in draw ? <PlainCube draw={draw} /> : <Triangle draw={draw} />}
         {draw.cap && <p className="tl-bd-cap"><Rich text={draw.cap} /></p>}
       </>
     )

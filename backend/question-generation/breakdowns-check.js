@@ -538,6 +538,9 @@ function noteErrors(bd) {
   return out;
 }
 
+// How long each written-out product of one token is: "2 × 2 × 2 × 5 × 5" has a run of 3 twos.
+const runsOf = (s, e) => [...String(s).matchAll(new RegExp(`(?<![\\w^.])(?<!${e} × )${e}(?: × ${e})*(?![\\w^]|\\.\\d)`, 'g'))].map((m) => m[0].split(' × ').length);
+
 // A drawing must be the numbers of this question: never a grid or cube with the wrong count, never a label from elsewhere.
 function shapeDrawingErrors(bd, question) {
   const out = [];
@@ -554,6 +557,23 @@ function shapeDrawingErrors(bd, question) {
     const times = (n, k) => new RegExp(`(?<![\\d.])${Array(k).fill(n).join(' × ')}(?![\\d.])`).test(sums);
     if (d.grid && !(Number.isInteger(d.grid.side) && d.grid.side >= 2 && d.grid.side <= 12 && times(d.grid.side, 2))) bad('grid');
     if (d.cube && !(Number.isInteger(d.cube.side) && d.cube.side >= 2 && d.cube.side <= 5 && times(d.cube.side, 3))) bad('cube');
+    if (d.copies) {
+      // Each group of tiles is a power the question (or a sum on the way) really has: same base, same count.
+      const { top, bottom = [], cut = 0 } = d.copies;
+      const said = question.replace(/,/g, '');
+      const escape = (x) => String(x).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const real = ({ t, n }) => {
+        // A number may stand for a letter: "when p = 2" lets p's own powers be drawn with 2s.
+        const names = [String(t), ...[...said.matchAll(/\b([a-z]) = (\d+)\b/g)].filter((m) => m[2] === String(t)).map((m) => m[1])];
+        // A letter may sit straight after its front number: "5x^6". A number may not.
+        return names.map(escape).some((e) => new RegExp(`${/^\d/.test(e) ? '(?<![\\d.])' : '(?<![a-z^])'}${e}\\^[-−]?${n}(?!\\d)`).test(said)
+          || runsOf(said, e).includes(n) || runsOf(sums, e).includes(n)
+          || (n === 1 && new RegExp(`${/^\d/.test(e) ? '(?<![\\w^.])' : '(?<![a-z^])'}${e}(?![a-z0-9^])`).test(said)));
+      };
+      const total = (gs) => gs.reduce((s, g) => s + g.n, 0);
+      if (![...top, ...bottom].every((g) => Number.isInteger(g.n) && g.n >= 1 && real(g))) bad('tile');
+      else if (cut && !(bottom.length && cut === Math.min(total(top), total(bottom)) && top[0].t === bottom[0].t)) bad('tile');
+    }
     if (d.square && !(known(d.square.side) && known(d.square.inside))) bad('square');
     // Every length, area and volume in a drawing carries its unit. (A grid without one counts tiles.)
     for (const label of [d.square?.side, d.square?.inside, d.box?.side, d.box?.inside]) if (/^[\d,./ ]+$/.test(label ?? '')) out.push(`"${label}" in a drawing has no unit`);
@@ -673,6 +693,8 @@ export function checkBreakdown(bd, { text, answer, earlier, stem, distractors, s
   tokensOf(joined).filter(allowed).forEach(allow);
   if (joined.includes('%')) allow('10');
   wordNumbers(joined).forEach((n) => allow(String(n)));
+  // Counting the copies in a written-out product is a fact of the question: "7 × 7 × 7" holds three 7s.
+  for (const m of `${lead}${text ?? joined}`.matchAll(/(?<![\w^.])(\d+|[a-z])(?: × \1(?![\w^]|\.\d))+/g)) allow(String(m[0].split(' × ').length));
   const facts = [];
   for (const line of strings) {
     const f = fact(line);
@@ -832,7 +854,7 @@ export function checkBreakdown(bd, { text, answer, earlier, stem, distractors, s
 
   errors.push(...shapeErrors(bd, steps));
   errors.push(...noteErrors(bd));
-  for (const e of shapeDrawingErrors(bd, [text, ...[earlier ?? []].flat().map((x) => x?.prompt ?? x?.text ?? '')].join(' '))) bad(e);
+  for (const e of shapeDrawingErrors(bd, [text ?? joined, ...[earlier ?? []].flat().map((x) => x?.prompt ?? x?.text ?? '')].join(' '))) bad(e);
 
   // 11. Each result is found once. Only the learner whose step slipped also gets the check about it.
   for (const sc of bd.s.filter((x) => x.t === 'check' && !x.only)) {

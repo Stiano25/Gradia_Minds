@@ -300,6 +300,8 @@ test('a drawing whose numbers are not the question\'s is rejected', () => {
     ['POW-7.04', 'grid', (d) => { d.grid.side += 1; d.cap = 'Count them.'; }],
     ['POW-7.03', 'square', (d) => { d.square.side = '7.77'; }],
     ['POW-9.01', 'cube', (d) => { d.cube.side += 1; }],
+    ['POW-9.03', 'copies', (d) => { d.copies.top[0].n += 7; }],
+    ['POW-9.04', 'copies', (d) => { d.copies.top[0].t = '7'; }],
     ['POW-9.02', 'box', (d) => { d.box.inside = '999,999'; }],
     ['POW-8.02', 'ladder', (d) => { d.ladder.long += 1; }],
     ['POW-8.02', 'tri', (d) => { d.tri.a += 1; }],

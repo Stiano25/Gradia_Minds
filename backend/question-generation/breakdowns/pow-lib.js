@@ -8,6 +8,7 @@ const NAMED = {
   tiles: 'Find how many tiles', fit: 'Find how many fit', more: 'Find how many more', diff: 'Find the difference',
   total: 'Find the total area', add: 'Add the two areas', volume: 'Find the total volume', times: 'Compare the two areas',
   front: 'Multiply by the front number', root: 'Find the new cube root', edge: 'Find the edge in cm', bigger: 'Find the new volume',
+  value: 'Work out the value', next: 'Multiply once more', missing: 'Find the missing index', zero: 'Use the zero index', flip: 'Turn it into a fraction',
 };
 /** `parts`: { 'exam-compare.2': 'more' }, keyed by template and 0-based part. */
 export const named = (recipe, parts) => (args) => {
@@ -58,4 +59,28 @@ export function times(a, b, end = false) {
   }
   if (!ones) return [`${num(big)} × ${small / 10} = ${num(big * small / 10)}`, `${num(big * small / 10)} × 10 = ${g(p)}`];
   return [`${small} = ${tens} + ${ones}`, `${num(big)} × ${tens} = ${num(big * tens)}`, `${num(big)} × ${ones} = ${num(big * ones)}`, `${num(big * tens)} + ${num(big * ones)} = ${g(p)}`];
+}
+
+// ---------- powers as tiles (POW-9.03 to 9.09) ----------
+export const chain = (t, n) => Array(n).fill(t).join(' × ');
+export const pow = (t, e) => (e === 1 ? `${t}` : `${t}^${e}`);
+export const group = (t, n, c = 'g') => ({ t: String(t), n, c });
+// One tile for each copy. More than 16 in a row cannot be read on a small phone, so lines are used.
+export function copies(top, { bottom, cut, cap } = {}) {
+  const total = (gs) => gs.reduce((s, g) => s + g.n, 0);
+  const more = cap ? { cap } : {};
+  if (total(top) > 16 || (bottom && total(bottom) > 16)) {
+    const said = (gs) => gs.map((g) => chain(g.t, g.n)).join(' × ');
+    return { lines: [said(top), ...(bottom ? [`÷ ${said(bottom)}`] : []), ...(cap ? [cap] : [])] };
+  }
+  return { copies: { top, ...(bottom ? { bottom } : {}), ...(cut ? { cut } : {}) }, ...more };
+}
+// The value of b^e, one multiplication at a time. `end` puts the green box on the value.
+export function grow(b, e, end = false) {
+  const g = (v) => (end ? `[${num(v)}]` : num(v));
+  if (e === 0) return [`${b}^0 = ${g(1)}`];
+  if (e === 1) return [`${b}^1 = ${g(b)}`];
+  const out = [];
+  for (let i = 2, v = b; i <= e; i++, v *= b) out.push(`${num(v)} × ${b} = ${i === e ? g(v * b) : num(v * b)}`);
+  return out;
 }
