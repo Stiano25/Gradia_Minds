@@ -1,5 +1,5 @@
 // "Show me" for WHL-7.16: stories. Decide between the highest common factor and the lowest common multiple, then use primes.
-import { num, mark, asks, key, check, work, notes, build, long, groupsOf, powers, solve } from './whl-lib.js';
+import { num, mark, asks, key, check, work, notes, build, long, groupsOf, powers, solve, abbreviate } from './whl-lib.js';
 
 const NOTES = { 1: 'Equal cutting and meeting again need different tools.', 2: 'Do not just multiply the two numbers.', 3: 'Keep every prime you need, with its copies.', 4: 'Check what the story asks for.', 5: 'Adding the numbers does not answer this.' };
 const TOOL = { hcf: 'Highest common factor', lcm: 'Lowest common multiple' };
@@ -18,7 +18,7 @@ const tool = (kind, xs, served, ask, last = true) => {
 };
 
 // Both numbers with what they count: "96 bananas and 120 oranges", not "96 bananas and 120".
-const THINGS = 'oranges|bananas|girls|boys|blue beads|red beads|seconds|minutes|metres|m\\b';
+const THINGS = 'oranges|bananas|girls|boys|blue beads|red beads|seconds|minutes|metres|m ribbon|m\\b';
 const between = (xs, text) => new RegExp(`${num(xs[0])}[^.?]*?${num(xs[1])}(?: (?:${THINGS}))?`).exec(text)[0];
 function frame(part, shown, nums, phrase, say, s, line, sub, extra = [], brief, xs) {
   return build({
@@ -133,6 +133,6 @@ function recipe({ template, params, part, index: i, text }) {
 export default {
   nodeId: 'WHL-7.16',
   steps: ['Find what is asked', 'Choose the tool', 'Work it out', 'Answer the story'],
-  example: direct('lcm', [4, 6], { answer: '12', distractors: [] }, 'Write the LCM of 4 and 6, for two bells that next happen together.', 'next happen together', (v) => `They next happen together at ${v}.`),
-  build: recipe,
+  example: abbreviate(direct('lcm', [4, 6], { answer: '12', distractors: [] }, 'Write the LCM of 4 and 6, for two bells that next happen together.', 'next happen together', (v) => `They next happen together at ${v}.`)),
+  build: (args) => abbreviate((recipe)(args)),
 };

@@ -1,5 +1,5 @@
 // "Show me" for WHL-7.14: highest common factor. Break into primes, keep the shared ones, lowest count.
-import { num, mark, asks, key, check, work, notes, list, yn, build, primeRows } from './whl-lib.js';
+import { num, mark, asks, key, check, work, notes, list, yn, build, primeRows, abbreviate } from './whl-lib.js';
 
 const NOTES = { 1: 'For the highest common factor, take the fewer copies.', 2: 'Do not multiply the numbers themselves.', 3: 'Use the fewer copies of each shared prime.', 4: 'Look for every prime that both have.', 5: 'Do not stop at one shared prime.' };
 
@@ -120,6 +120,6 @@ function recipe({ template, params, part, index: i, text }) {
 export default {
   nodeId: 'WHL-7.14',
   steps: ['Break into primes', 'Find shared primes', 'Choose the copies', 'Multiply them'],
-  example: whole([12, 18], { answer: '6', distractors: [] }, 'Write the highest common factor of 12 and 18.', 'highest common factor'),
-  build: recipe,
+  example: abbreviate(whole([12, 18], { answer: '6', distractors: [] }, 'Write the highest common factor of 12 and 18.', 'highest common factor')),
+  build: (args) => abbreviate((recipe)(args)),
 };

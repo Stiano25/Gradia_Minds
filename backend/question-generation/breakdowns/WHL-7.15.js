@@ -1,5 +1,5 @@
 // "Show me" for WHL-7.15: lowest common multiple. Break into primes, take every prime with its most copies.
-import { num, mark, asks, key, check, work, notes, list, build, long, copies, groupsOf, powers, chosen, valueOf, solve } from './whl-lib.js';
+import { num, mark, asks, key, check, work, notes, list, build, long, copies, groupsOf, powers, chosen, valueOf, solve, abbreviate } from './whl-lib.js';
 
 const NOTES = { 1: 'Multiplying the numbers can count shared primes twice.', 2: 'The lowest common multiple needs every prime.', 3: 'Keep every prime from both numbers.', 4: 'Keep dividing until every factor is prime.', 5: 'Check the last multiplication again.' };
 
@@ -84,6 +84,6 @@ function recipe({ template, params, part, index: i, text }) {
 export default {
   nodeId: 'WHL-7.15',
   steps: ['Break into primes', 'List all primes', 'Choose the copies', 'Multiply them'],
-  example: lcmQ([4, 6], { answer: '12', distractors: [] }, 'Find the LCM of 4 and 6.'),
-  build: recipe,
+  example: abbreviate(lcmQ([4, 6], { answer: '12', distractors: [] }, 'Find the LCM of 4 and 6.')),
+  build: (args) => abbreviate((recipe)(args)),
 };

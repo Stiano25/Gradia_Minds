@@ -51,3 +51,22 @@ export function solve(kind, xs, served, mistakes, { at = [0, 1, 2, 3], last = tr
   ];
   return { s, value };
 }
+
+// Screens say GCD and LCM, as the lesson does. The full name is given once, the first time, unless the
+// question itself already gave it. The question's own words are never touched.
+const SHORT_NAMES = [['highest common factor', 'GCD'], ['lowest common multiple', 'LCM']];
+export function abbreviate(bd) {
+  if (!bd) return bd;
+  const asked = JSON.stringify(bd.text).toLowerCase();
+  const said = new Set(SHORT_NAMES.filter(([full]) => asked.includes(full)).map(([full]) => full));
+  const say = (str) => SHORT_NAMES.reduce((out, [full, tag]) => out.replace(new RegExp(`${full}( \\(${tag}\\))?`, 'gi'), (hit, tagged) => {
+    if (said.has(full)) return tag;
+    said.add(full);
+    return `${tagged ? hit.slice(0, -tagged.length) : hit} (${tag})`;
+  }), str);
+  const walk = (x) => (typeof x === 'string' ? say(x) : Array.isArray(x) ? x.map(walk)
+    : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([key, y]) => [key, key === 'k' || key === 't' ? y : walk(y)])) : x);
+  bd.s = walk(bd.s);
+  bd.done = walk(bd.done);
+  return bd;
+}
