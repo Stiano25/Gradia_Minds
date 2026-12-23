@@ -41,7 +41,7 @@ export function solve(kind, xs, served, mistakes, { at = [0, 1, 2, 3], last = tr
     check('Which primes do you take?', ['Every prime in any number', 'Only primes that all numbers have'], which,
       lcm ? 'Yes. Each number must fit inside it.' : 'Yes. It must divide every number.',
       lcm ? 'Each number must go into the answer.' : 'The answer must divide every number.', { step: at[1], ...notes(served, mistakes) }),
-    ...(differ ? [check('The counts differ. Which do you keep?', ['The fewest copies', 'The most copies', 'All copies added'], count, 'Yes. That fits every number.',
+    ...(differ ? [check('The counts differ. Which do you keep?', ['The fewest copies', 'The most copies', 'All copies added'], count, lcm ? 'Yes. That fits every number.' : 'Yes. Every number can give them.',
       lcm ? 'The answer must hold each number.' : 'Every number must be able to give them.', { step: at[2], ...notes(served, mistakes) })] : []),
     work(`Keep ${lcm ? 'each prime, most copies' : 'the shared primes, fewest copies'}.`,
       { lines: gs.map(({ p, k }) => copies(p, k).join(' × ')) }, 'One line for each prime.', { step: at[2], ...notes(served, mistakes) }),
