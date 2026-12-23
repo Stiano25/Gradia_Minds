@@ -22,11 +22,15 @@ export function times(a, b, end = false) {
   if (a === b && a % 10 === 0 && a < 100) return [`${a / 10} × ${a / 10} = ${(a / 10) ** 2}`, `${(a / 10) ** 2} × 100 = ${g(p)}`];
   const [big, small] = a >= b ? [a, b] : [b, a];
   const ones = small % 10;
+  if (small > 100) {
+    const bits = [small - (small % 100), (small % 100) - ones, ones].filter(Boolean);
+    return [`${small} = ${bits.join(' + ')}`, ...bits.map((v) => `${num(big)} × ${v} = ${num(big * v)}`), `${bits.map((v) => num(big * v)).join(' + ')} = ${g(p)}`];
+  }
   const tens = small - ones;
   if (!tens) {
     const o = big % 10;
     return o ? [`${num(big - o)} × ${small} = ${num((big - o) * small)}`, `${o} × ${small} = ${o * small}`, `${num((big - o) * small)} + ${o * small} = ${g(p)}`] : [`${num(big)} × ${small} = ${g(p)}`];
   }
   if (!ones) return [`${num(big)} × ${small / 10} = ${num(big * small / 10)}`, `${num(big * small / 10)} × 10 = ${g(p)}`];
-  return [`${num(big)} × ${tens} = ${num(big * tens)}`, `${num(big)} × ${ones} = ${num(big * ones)}`, `${num(big * tens)} + ${num(big * ones)} = ${g(p)}`];
+  return [`${small} = ${tens} + ${ones}`, `${num(big)} × ${tens} = ${num(big * tens)}`, `${num(big)} × ${ones} = ${num(big * ones)}`, `${num(big * tens)} + ${num(big * ones)} = ${g(p)}`];
 }
