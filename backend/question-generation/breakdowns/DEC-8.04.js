@@ -16,7 +16,7 @@ function unitLines(k) {
  * Round n / 10^p at place k (k places after the point; negative for tens, hundreds...).
  * `shown` is the answer as the question wants it written.
  */
-export function roundScreens({ n, p }, k, served, { shown, notes = {}, drop = [], lead = [] }) {
+export function roundScreens({ n, p }, k, served, { shown, notes = {}, drop = [], lead = [], on = { keep: 0, look: 1, up: 2, write: 3 } }) {
   const N = dec(n, p);
   const step = pow(p - k);
   const kept = Math.floor(n / step);
@@ -32,31 +32,31 @@ export function roundScreens({ n, p }, k, served, { shown, notes = {}, drop = []
   const tail = [];
   for (let j = at; j < digits.length; j++) {
     const d = Number(digits[j]);
-    const place = p - (digits.length - 1 - j) - (0);
     const q = digits.length - 1 - j; // places from the right end of n
-    if (d) tail.push({ d, text: trim(dec(d * pow(q), p)), place });
+    if (d) tail.push({ text: trim(dec(d * pow(q), p)) });
   }
   const split = `${N} = ${[cut, ...tail.map((t) => t.text)].join(' + ')}`;
   // In a whole number, say what the deciding value is made of.
-  const worth = p === 0 && decider ? [`${tail[0].text} = ${decider} × ${pow(digits.length - 1 - at)}`] : [];
+  const tens = digits.length - 1 - at - p;
+  const worth = tens >= 1 && decider ? [`${tail[0].text} = ${decider} × ${pow(tens)}`] : [];
   const s = [
     ...lead,
-    work('Split after the last digit we keep.', { lines: [split, ...worth] }, `We keep ${trim(cut)}. The rest is cut off.`, { step: 0, ...mineFor(served, notes.keep ?? {}) }),
+    work('Split after the last digit we keep.', { lines: [split, ...worth] }, `We keep ${cut}. The rest is cut off.`, { step: on.keep, ...mineFor(served, notes.keep ?? {}) }),
     check('Which digit decides what happens?', [...new Set([decider, others[0], others[1]])].map(String), String(decider),
-      `${decider}. It is just after the kept part.`, 'Look at the first digit of the part cut off.', { step: 1, is: String(decider), draw: { lines: [split] } }),
-    work('The rule for that digit.', { lines: ['five or more: add one', 'four or less: keep it'] }, 'Only the next digit decides. Ignore the others.', { step: 1, ...mineFor(served, notes.look ?? {}) }),
+      `${decider}. It is just after the kept part.`, 'Look at the first digit of the part cut off.', { step: on.look, is: String(decider), draw: { lines: [split] } }),
+    work('The rule for that digit.', { lines: ['five or more: add one', 'four or less: keep it'] }, 'Only the next digit decides. Ignore the others.', { step: on.look, ...mineFor(served, notes.look ?? {}) }),
     check('So what happens to the kept part?', ['Add one', 'Leave it'], up ? 'Add one' : 'Leave it',
-      `${up ? 'Add one' : 'Leave it'}. ${decider} is ${up ? 'five or more' : 'four or less'}.`, `Is ${decider} five or more?`, { step: 2 }),
+      `${up ? 'Add one' : 'Leave it'}. ${decider} is ${up ? 'five or more' : 'four or less'}.`, `Is ${decider} five or more?`, { step: on.up }),
   ];
   if (up) {
     const bumped = k >= 0 ? dec(kept + 1, k) : String((kept + 1) * pow(-k));
-    if (k !== 0) s.push(work('One step at the last kept place.', { lines: unitLines(k) }, `That step is ${unitText(k)}.`, { step: 2 }));
+    if (k !== 0) s.push(work('One step at the last kept place.', { lines: unitLines(k) }, `That step is ${unitText(k)}.`, { step: on.up }));
     s.push(work('Add one to the last kept digit.', { lines: [`${cut} + ${unitText(k)} = ${bumped}`] },
-      /9$/.test(String(kept)) ? 'A nine becomes ten, so carry one to the left.' : 'Only the last kept digit goes up.', { step: 2, ...mineFor(served, notes.carry ?? {}) }));
+      /9$/.test(String(kept)) ? 'A nine becomes ten, so carry one to the left.' : 'Only the last kept digit goes up.', { step: on.up, ...mineFor(served, notes.carry ?? {}) }));
   }
   const zero = /\.\d*0$/.test(ans);
   s.push(work('Write the answer.', { lines: [`[${ans}]`] }, k < 0 ? 'Zeros fill the empty places, so the size stays.' : zero ? 'The zero at the end stays. It shows the places.' : drop[0] ?? 'Nothing is written after the last kept place.',
-    { step: 3, ...mineFor(served, notes.write ?? {}) }));
+    { step: on.write, ...mineFor(served, notes.write ?? {}) }));
   return { s, ans, line: `${N} → [${ans}]` };
 }
 
