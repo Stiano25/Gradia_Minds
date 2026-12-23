@@ -26,7 +26,7 @@ const f1 = (n: number) => n.toFixed(1)
 /** The arrows each note on a stage has drawn (as polylines in stage coordinates), so later notes keep their text and arrows off them. */
 const arrowReg = new WeakMap<Element, Map<Element, Pt[][]>>()
 /** Each note's last placement, with a summary of everything it was placed against. */
-const lastPlaced = new WeakMap<Element, { sig: string; placed: Placed; dx: number; dy: number }>()
+const lastPlaced = new WeakMap<Element, { sig: string; placed: Placed; dx: number; dy: number; pinned?: boolean }>()
 
 /** Points along a quadratic curve. */
 function qPts(sx: number, sy: number, cx: number, cy: number, ex: number, ey: number, n = 14): Pt[] {
@@ -205,6 +205,8 @@ function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec, searchMs
   const sig = JSON.stringify([w, h, SW, SH, rs, obs, others], (_, v) => (typeof v === 'number' ? Math.round(v) : v))
   const last = lastPlaced.get(noteEl)
   if (last && last.sig === sig) return last.placed
+  // A note of a fitted recap stays exactly where the fit put it, for as long as the fit holds.
+  if (last?.pinned && stage.dataset.tight) return last.placed
   // What each arrow must not run over: everything except the box that holds its own target.
   const blockers = rs.map((r) => obs.filter((o) => !(o.l <= r.l + 1 && o.t <= r.t + 1 && o.r >= r.r - 1 && o.b >= r.b - 1)))
   // The other rows of maths on the card. A note about two rows that cannot sit between them would send one arrow past a
@@ -517,6 +519,7 @@ function fitRecap(stage: HTMLElement): () => void {
     })
     const sameOrder = order.every((i, k) => !k || middle(notes[order[k - 1]]) <= middle(notes[i]))
     if (!clear || !sameOrder || lowestOnCard(stage) > sheet.top - 4) { undo(); return false }
+    notes.forEach((n) => { const fitted = lastPlaced.get(n); if (fitted) fitted.pinned = true })
     // Kept: the notes on screen are told to look again, and find the spots just chosen.
     notes.forEach((n, i) => { n.style.cssText = was[i].css })
     stage.dispatchEvent(new Event('tl-room'))
