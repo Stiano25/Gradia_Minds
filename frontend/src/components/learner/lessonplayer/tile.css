@@ -292,3 +292,7 @@
 .tl-root .tl-eqfr:has(> .tl-fr-n.tl-hlr):has(> .tl-fr-d.tl-hlr)::before { background: #F6B3BA; }
 .tl-root .tl-eqfr:has(> .tl-fr-n:is(.tl-hl, .tl-hlr)):has(> .tl-fr-d:is(.tl-hl, .tl-hlr)) > :is(.tl-fr-n, .tl-fr-d) { isolation: auto; }
 .tl-root .tl-eqfr:has(> .tl-fr-n.tl-hl):has(> .tl-fr-d.tl-hl) > :is(.tl-fr-n, .tl-fr-d)::before, .tl-root .tl-eqfr:has(> .tl-fr-n.tl-hlr):has(> .tl-fr-d.tl-hlr) > :is(.tl-fr-n, .tl-fr-d)::before { display: none; }
+
+/* A tapped top or bottom number keeps rounded outer corners. */
+.tl-root.tl-dark .tl-stage .tl-eq .tl-eqfr > .tl-fr-n.tl-base { border-radius: 10px 10px 2px 2px; }
+.tl-root.tl-dark .tl-stage .tl-eq .tl-eqfr > .tl-fr-d.tl-base { border-radius: 2px 2px 10px 10px; }

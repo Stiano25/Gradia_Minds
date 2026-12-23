@@ -50,3 +50,5 @@ In the project files, `handover/buttons-overlaps-renders/overlaps/`: `sheet-reca
 - Sheets: `sheet-end-states-*`, `sheet-recap-pow801-*`, `sheet-recap-raised-numbers-*`.
 
 - A power after a closing bracket is raised, and the bracket has room after a raised number (POW-9.06).
+
+- Recap follow-up: stacked fractions sit inside their highlight and line up with the signs; the tight short-screen spacing now starts at 740px high; a finished recap rests at the top so the title is not cut off; a tapped top number keeps rounded corners. Checked on all recap screens at 360x640, 360x740, 390x844 and 768x1024: nothing hidden, no title cut off, no highlight a fraction sticks out of.
