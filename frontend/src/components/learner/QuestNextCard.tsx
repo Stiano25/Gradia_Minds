@@ -1,11 +1,12 @@
 import { Fragment, useEffect, type CSSProperties } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { LearnerCard } from '@/components/learner/cards/LearnerCard'
 import type { CardInfo } from '@/components/learner/cards/cardData'
 import type { HomeLesson, HomeView, RouteStop } from '@/components/learner/home/homeData'
 import { useAuthStore } from '@/store/useAuthStore'
 import { isGrade7to9 } from '@/lib/complexityBands'
 import { clearResume } from '@/pages/learner/player/resumeStore'
+import { GhostButton, MainButton } from '@/components/ui/MainButton'
 
 export type { NextTaskPayload, NextTaskResponse, NextNodeTask } from '@/components/learner/home/homeData'
 
@@ -21,14 +22,6 @@ const Curl = () => (
     <path d="M20 27C9 26 5 18 7 4" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
     <path d="M2.5 9L7 3l4.5 6" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
-)
-
-const ArrowChip = () => (
-  <span className="lh-chip" aria-hidden>
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-      <path d="M4 10h11M10.5 5l5 5-5 5" stroke="#05BE55" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  </span>
 )
 
 const Note = ({ tone, children }: { tone: 'yellow' | 'green'; children: string }) => (
@@ -97,14 +90,13 @@ const LessonBody = ({ lesson }: { lesson: HomeLesson }) => {
         </div>
         <div className="lh-side">
           <div className="lh-act">
-            <Link to={lesson.href} className="lh-go lh-go-fw" data-main>
-              <span>{lesson.button}</span>
-              <ArrowChip />
-            </Link>
+            <MainButton to={lesson.href} className="lh-go" data-main>
+              {lesson.button}
+            </MainButton>
             {lesson.restartId ? (
-              <button type="button" className="lh-ghostbtn" onClick={startAgain}>
+              <GhostButton className="lh-ghostbtn" onClick={startAgain}>
                 Start again
-              </button>
+              </GhostButton>
             ) : null}
           </div>
           {lesson.route.length > 1 ? <RouteStrip lesson={lesson} /> : null}
@@ -143,10 +135,9 @@ const NoneBody = ({ cards, count }: { cards: CardInfo[]; count: number | null })
         </div>
         <div className="lh-side">
           <div className="lh-act">
-            <Link to={isGrade7to9(grade) ? '/learner/lessons' : '/learner/learn'} className="lh-go lh-go-fw" data-main>
-              <span>See your lessons</span>
-              <ArrowChip />
-            </Link>
+            <MainButton to={isGrade7to9(grade) ? '/learner/lessons' : '/learner/learn'} className="lh-go" data-main>
+              See your lessons
+            </MainButton>
           </div>
         </div>
       </div>
@@ -165,12 +156,9 @@ const LoadingBody = () => (
       </div>
     </div>
     <div className="lh-act lh-act-low">
-      <button type="button" className="lh-go lh-go-off" disabled>
+      <MainButton className="lh-go" disabled>
         Start lesson
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>
-          <path d="M4 10h11M10.5 5l5 5-5 5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </button>
+      </MainButton>
     </div>
   </>
 )
@@ -187,9 +175,9 @@ const ErrorBody = ({ onRetry }: { onRetry: () => void }) => (
       </div>
     </div>
     <div className="lh-act lh-act-low">
-      <button type="button" className="lh-go" onClick={onRetry} data-main>
+      <MainButton className="lh-go" arrow={false} onClick={onRetry} data-main>
         Try again
-      </button>
+      </MainButton>
     </div>
   </>
 )

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { Logo } from '@/components/brand/Logo'
 import { useAuthStore } from '@/store/useAuthStore'
 import '@/styles/login-flow.css'
+import { BackButton } from '@/components/ui/MainButton'
 
 /** Phone-width column used by every login screen (centred on wide screens). */
 export const LgPhone = ({ children }: { children: ReactNode }) => (
@@ -18,9 +19,7 @@ export const LgBrand = () => (
 )
 
 export const LgBack = ({ label = 'Back', onClick }: { label?: string; onClick: () => void }) => (
-  <button type="button" className="lg-back" onClick={onClick}>
-    &lsaquo; {label}
-  </button>
+  <BackButton className="lg-back" onClick={onClick} text={label === 'Back' ? undefined : label} />
 )
 
 /**

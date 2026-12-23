@@ -4,7 +4,7 @@ import { useAutoFit } from './useAutoFit'
 import { useKeyboard } from './useKeyboard'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { createPortal } from 'react-dom'
-import { CircleAlert, CircleHelp, ListOrdered, Pencil, PenLine, Play, X } from 'lucide-react'
+import { CircleAlert, CircleHelp, ListOrdered, Pencil, PenLine, X } from 'lucide-react'
 import { RoundMomentStage } from '@/components/learner/celebrations/RoundMoments'
 import type { RoundCardMeta, RoundItem, RoundMomentData, StepBackInfo } from '@/components/learner/celebrations/RoundMoments'
 import { distinctNames } from '@/components/learner/celebrations/questionName'
@@ -41,6 +41,7 @@ import { startCheckinQueue } from '@/pages/learner/player/checkinQueue'
 import { LeaveSheet, PlayerStrip, useAnswerSaving, usePlayerStrip } from '@/components/learner/states/States'
 import { useAuthStore } from '@/store/useAuthStore'
 import { isGrade7to9 } from '@/lib/complexityBands'
+import { GhostButton, MainButton } from '@/components/ui/MainButton'
 
 interface Props {
   node: PlayerNode
@@ -54,8 +55,6 @@ interface Props {
 // Same place as the Learn tab in the learner bar.
 const learnTabPath = () => (isGrade7to9(useAuthStore.getState().user?.grade) ? '/learner/lessons' : '/learner/learn')
 
-const primary = 'tl-btn'
-const secondary = 'tl-btn alt'
 
 const BAND_LABEL = { easy: 'Easy', standard: 'Standard', exam: 'Exam-style' } as const
 
@@ -101,9 +100,9 @@ export function FeedbackBox({ f, cta, answer, onRetry }: { f: Feedback | null; c
         <CorrectSheet answer={f.answer ?? answer} why={f.why} flag={f.unitNote}>
           {cta && <SheetNext label={cta.label} onClick={cta.onClick} />}
           {cta?.extra && (
-            <button type="button" className="tl-yes-ghost" onClick={cta.extra.onClick}>
+            <GhostButton className="tl-yes-ghost" onClick={cta.extra.onClick}>
               {cta.extra.label}
-            </button>
+            </GhostButton>
           )}
         </CorrectSheet>
       </div>
@@ -152,8 +151,8 @@ export function FeedbackBox({ f, cta, answer, onRetry }: { f: Feedback | null; c
           </div>
         )}
         <p className="tl-w-line"><MathText text={L.nudge} /></p>
-        <button
-          type="button"
+        <MainButton arrow={false}
+         
           className="tl-btn tl-another"
           onClick={() => {
             onRetry?.()
@@ -162,7 +161,7 @@ export function FeedbackBox({ f, cta, answer, onRetry }: { f: Feedback | null; c
         >
           <Pencil size={22} strokeWidth={2.6} aria-hidden />
           Try again
-        </button>
+        </MainButton>
       </div>
     )
   }
@@ -652,14 +651,13 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
             )}
           </div>
           <Dock el={dockEl}>
-            <button type="button" className="tl-start" onClick={p.begin}>
-              <Play size={22} strokeWidth={2.6} fill="currentColor" aria-hidden="true" />
+            <MainButton className="tl-start" icon="play" onClick={p.begin}>
               Start
-            </button>
+            </MainButton>
             {p.checked && (
-              <button type="button" className={secondary} onClick={p.skipToRounds}>
+              <GhostButton className="tl-btn alt" onClick={p.skipToRounds}>
                 Skip to practice
-              </button>
+              </GhostButton>
             )}
           </Dock>
         </section>
@@ -746,9 +744,9 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
           />
           {p.locked && (
             <Dock el={dockEl}>
-              <button type="button" className={primary} onClick={p.next}>
+              <MainButton className="tl-btn" onClick={p.next}>
                 Work through it together
-              </button>
+              </MainButton>
             </Dock>
           )}
         </section>
@@ -756,14 +754,14 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
 
       {p.phase === 'confirm' && (
         <section className="tl-sec-plain">
-          <h2 className="font-heading text-2xl font-bold leading-snug">
+          <h2 className="text-center font-heading text-2xl font-bold leading-snug">
             {p.confirmVia === 'weDo' ? 'Good work. Now try some on your own.' : 'Correct. Straight to the rounds.'}
           </h2>
           {p.confirmVia === 'weDo' ? (
             <Dock el={dockEl}>
-              <button type="button" className={primary} onClick={p.continueFromConfirm}>
+              <MainButton className="tl-btn" onClick={p.continueFromConfirm}>
                 Continue
-              </button>
+              </MainButton>
             </Dock>
           ) : (
             <Dock el={dockEl}>
@@ -785,9 +783,9 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
           />
           {weItem.answer === null ? (
             <Dock el={dockEl}>
-              <button type="button" className={primary} onClick={p.next}>
+              <MainButton className="tl-btn" onClick={p.next}>
                 Next
-              </button>
+              </MainButton>
             </Dock>
           ) : (
             <>
@@ -818,16 +816,16 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
               )}
               {p.locked && p.weFix && p.weFix.idx <= p.weFix.steps.length && (
                 <Dock el={dockEl}>
-                  <button type="button" className={primary} onClick={p.fixNext}>
+                  <MainButton className="tl-btn" onClick={p.fixNext}>
                     Next
-                  </button>
+                  </MainButton>
                 </Dock>
               )}
               {p.locked && !sheetUp && !(p.weFix && p.weFix.idx <= p.weFix.steps.length) && (
                 <Dock el={dockEl}>
-                  <button type="button" className={primary} onClick={p.next}>
+                  <MainButton className="tl-btn" onClick={p.next}>
                     {weNextLabel}
-                  </button>
+                  </MainButton>
                 </Dock>
               )}
             </>
@@ -867,20 +865,20 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
           )}
           {p.locked && fixing && !fixDone && (
             <Dock el={dockEl}>
-              <button type="button" className={primary} onClick={p.fixNext}>
+              <MainButton className="tl-btn" onClick={p.fixNext}>
                 Next
-              </button>
+              </MainButton>
             </Dock>
           )}
           {p.locked && !sheetUp && !(fixing && !fixDone) && (
             <Dock el={dockEl}>
-              <button type="button" className={primary} onClick={p.next}>
+              <MainButton className="tl-btn" onClick={p.next}>
                 {roundNextLabel}
-              </button>
+              </MainButton>
               {p.practiceAvailable && (
-                <button type="button" className={secondary} onClick={p.startPractice}>
+                <GhostButton className="tl-btn alt" onClick={p.startPractice}>
                   Practise this step
-                </button>
+                </GhostButton>
               )}
             </Dock>
           )}
@@ -903,17 +901,17 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
           <Dock el={dockEl}>
             {earlierOpen ? (
               <>
-                <Link to={`/learner/player/${p.prereqId}`} className={primary + ' flex items-center justify-center'}>
+                <MainButton to={`/learner/player/${p.prereqId}`} className="tl-btn">
                   Open that lesson
-                </Link>
-                <button type="button" className={secondary} onClick={p.continueAfterStepDown}>
+                </MainButton>
+                <GhostButton className="tl-btn alt" onClick={p.continueAfterStepDown}>
                   Keep practising here
-                </button>
+                </GhostButton>
               </>
             ) : (
-              <button type="button" className={primary} onClick={p.continueAfterStepDown}>
+              <MainButton className="tl-btn" onClick={p.continueAfterStepDown}>
                 Keep practising here
-              </button>
+              </MainButton>
             )}
           </Dock>
         </section>

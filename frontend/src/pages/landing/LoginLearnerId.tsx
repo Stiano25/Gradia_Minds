@@ -4,6 +4,7 @@ import { api } from '@/lib/api'
 import { useAuthStore } from '@/store/useAuthStore'
 import { useSignedInRedirect } from './LoginParts'
 import { AuthFrame, AxError, AxField } from '../auth-ui/AuthFrame'
+import { MainButton } from '@/components/ui/MainButton'
 
 /** Screen 2: the child types their Gradia ID; we look it up and go to the PIN. */
 export const LoginLearnerId = () => {
@@ -80,9 +81,9 @@ export const LoginLearnerId = () => {
         />
         {error ? <AxError message={error} /> : <p className="ax-note">like amani7, no spaces</p>}
         <div className="ax-btns">
-          <button type="submit" className="ax-btn" disabled={loading || !gradiaId.trim()}>
+          <MainButton className="ax-btn" type="submit" disabled={loading || !gradiaId.trim()}>
             {loading ? 'Looking...' : 'Next'}
-          </button>
+          </MainButton>
         </div>
         <div className="ax-links">
           <button type="button" className="ax-link" onClick={() => setGhost(true)}>

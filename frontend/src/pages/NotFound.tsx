@@ -1,7 +1,7 @@
-import { Link, useNavigate } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
 import { useAuthStore } from '@/store/useAuthStore'
 import { DarkStage } from '@/components/stage/DarkStage'
+import { GhostButton, MainButton } from '@/components/ui/MainButton'
 
 export const NotFound = () => {
   const navigate = useNavigate()
@@ -17,15 +17,12 @@ export const NotFound = () => {
     <DarkStage
       footer={
         <>
-          <Link to={dashboardPath} className="gs-btn">
+          <MainButton className="gs-btn" to={dashboardPath}>
             {isAuthenticated ? 'Go to dashboard' : 'Go home'}
-            <span className="gs-chip">
-              <ArrowRight strokeWidth={2.5} aria-hidden />
-            </span>
-          </Link>
-          <button type="button" onClick={() => navigate(-1)} className="gs-ghost">
+          </MainButton>
+          <GhostButton onClick={() => navigate(-1)} className="gs-ghost">
             Back
-          </button>
+          </GhostButton>
         </>
       }
     >

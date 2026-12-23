@@ -83,15 +83,30 @@ function EqRow({ className, children }: { className: string; children: ReactNode
     const fit = () => {
       // Reduced motion gives everything a near-zero transition, which would leave the widths one step stale here.
       el.style.transition = 'none'
+      // Drawn rings reach past their number; they must not count as width, or the whole sum shrinks to a speck.
+      el.classList.add('tl-fitting')
+      el.classList.remove('tl-eqwrap')
       el.style.fontSize = ''
       el.style.justifyContent = 'flex-start'
       const full = parseFloat(getComputedStyle(el).fontSize)
       let size = full
-      while (el.scrollWidth > el.clientWidth + 1 && size > full * 0.3) {
-        size = Math.max(full * 0.3, size * 0.94)
-        el.style.fontSize = `${size}px`
+      const shrink = (floor: number) => {
+        while (el.scrollWidth > el.clientWidth + 1 && size > floor) {
+          size = Math.max(floor, size * 0.94)
+          el.style.fontSize = `${size}px`
+        }
+      }
+      // A row written in words wraps rather than shrink past a readable size; a sum stays on one line.
+      const words = (el.textContent?.match(/[A-Za-z]{2,}/g)?.length ?? 0) >= 4
+      shrink(words ? Math.min(full, 18) : full * 0.3)
+      if (words && el.scrollWidth > el.clientWidth + 1) {
+        el.classList.add('tl-eqwrap')
+        el.style.fontSize = ''
+        size = full
+        shrink(Math.min(full, 18))
       }
       el.style.justifyContent = ''
+      el.classList.remove('tl-fitting')
     }
     fit()
     window.addEventListener('resize', fit)
