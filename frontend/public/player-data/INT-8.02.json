@@ -1066,8 +1066,9 @@
         "id": "INT-8.02/f7-01",
         "prompt": "Write −2, 6, −1 in order of size, smallest first. Type the numbers with commas between them.",
         "context": null,
-        "answer": "-2 and -1 and 6",
+        "answer": "-2, -1, 6",
         "accepted": [
+          "-2, -1, 6",
           "-2 and -1 and 6",
           "−2 and −1 and 6",
           "-2 and -1 and 6.0",
@@ -1140,7 +1141,6 @@
           "−2.00 and −1.00 and +6",
           "-2.00 and -1.00 and 6.00",
           "−2.00 and −1.00 and 6.00",
-          "-2, -1, 6",
           "−2, −1, 6",
           "-2, -1, 6.0",
           "−2, −1, 6.0",
@@ -1300,7 +1300,7 @@
         ],
         "distractors": [
           {
-            "value": "6 and -1 and -2",
+            "value": "6, -1, -2",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -1308,7 +1308,7 @@
             ]
           },
           {
-            "value": "-1 and -2 and 6",
+            "value": "-1, -2, 6",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -1419,8 +1419,9 @@
         "id": "INT-8.02/f11-01",
         "prompt": "Write 5, −1, −6 in order of size, smallest first. Type the numbers with commas between them.",
         "context": null,
-        "answer": "-6 and -1 and 5",
+        "answer": "-6, -1, 5",
         "accepted": [
+          "-6, -1, 5",
           "-6 and -1 and 5",
           "−6 and −1 and 5",
           "-6 and -1 and 5.0",
@@ -1493,7 +1494,6 @@
           "−6.00 and −1.00 and +5",
           "-6.00 and -1.00 and 5.00",
           "−6.00 and −1.00 and 5.00",
-          "-6, -1, 5",
           "−6, −1, 5",
           "-6, -1, 5.0",
           "−6, −1, 5.0",
@@ -1653,7 +1653,7 @@
         ],
         "distractors": [
           {
-            "value": "5 and -1 and -6",
+            "value": "5, -1, -6",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -1661,7 +1661,7 @@
             ]
           },
           {
-            "value": "-1 and -6 and 5",
+            "value": "-1, -6, 5",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -1669,7 +1669,7 @@
             ]
           },
           {
-            "value": "-1 and 5 and -6",
+            "value": "-1, 5, -6",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -1780,8 +1780,9 @@
         "id": "INT-8.02/f14-01",
         "prompt": "Write 2, −5, −2 in order of size, smallest first. Type the numbers with commas between them.",
         "context": null,
-        "answer": "-5 and -2 and 2",
+        "answer": "-5, -2, 2",
         "accepted": [
+          "-5, -2, 2",
           "-5 and -2 and 2",
           "−5 and −2 and 2",
           "-5 and -2 and 2.0",
@@ -1854,7 +1855,6 @@
           "−5.00 and −2.00 and +2",
           "-5.00 and -2.00 and 2.00",
           "−5.00 and −2.00 and 2.00",
-          "-5, -2, 2",
           "−5, −2, 2",
           "-5, -2, 2.0",
           "−5, −2, 2.0",
@@ -2014,7 +2014,7 @@
         ],
         "distractors": [
           {
-            "value": "2 and -2 and -5",
+            "value": "2, -2, -5",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -2022,7 +2022,7 @@
             ]
           },
           {
-            "value": "-2 and -5 and 2",
+            "value": "-2, -5, 2",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -2030,7 +2030,7 @@
             ]
           },
           {
-            "value": "-2 and 2 and -5",
+            "value": "-2, 2, -5",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -2469,8 +2469,9 @@
         "id": "INT-8.02/f24-01",
         "prompt": "Write −6, 3, −5 in order of size, smallest first. Type the numbers with commas between them.",
         "context": null,
-        "answer": "-6 and -5 and 3",
+        "answer": "-6, -5, 3",
         "accepted": [
+          "-6, -5, 3",
           "-6 and -5 and 3",
           "−6 and −5 and 3",
           "-6 and -5 and 3.0",
@@ -2543,7 +2544,6 @@
           "−6.00 and −5.00 and +3",
           "-6.00 and -5.00 and 3.00",
           "−6.00 and −5.00 and 3.00",
-          "-6, -5, 3",
           "−6, −5, 3",
           "-6, -5, 3.0",
           "−6, −5, 3.0",
@@ -2703,7 +2703,7 @@
         ],
         "distractors": [
           {
-            "value": "3 and -5 and -6",
+            "value": "3, -5, -6",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -2711,7 +2711,7 @@
             ]
           },
           {
-            "value": "-5 and -6 and 3",
+            "value": "-5, -6, 3",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -2866,8 +2866,9 @@
         "id": "INT-8.02/f29-01",
         "prompt": "Write 1, −1, −6 in order of size, smallest first. Type the numbers with commas between them.",
         "context": null,
-        "answer": "-6 and -1 and 1",
+        "answer": "-6, -1, 1",
         "accepted": [
+          "-6, -1, 1",
           "-6 and -1 and 1",
           "−6 and −1 and 1",
           "-6 and -1 and 1.0",
@@ -2940,7 +2941,6 @@
           "−6.00 and −1.00 and +1",
           "-6.00 and -1.00 and 1.00",
           "−6.00 and −1.00 and 1.00",
-          "-6, -1, 1",
           "−6, −1, 1",
           "-6, -1, 1.0",
           "−6, −1, 1.0",
@@ -3100,7 +3100,7 @@
         ],
         "distractors": [
           {
-            "value": "1 and -1 and -6",
+            "value": "1, -1, -6",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -3108,7 +3108,7 @@
             ]
           },
           {
-            "value": "-1 and -6 and 1",
+            "value": "-1, -6, 1",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -3116,7 +3116,7 @@
             ]
           },
           {
-            "value": "-1 and 1 and -6",
+            "value": "-1, 1, -6",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -3173,8 +3173,9 @@
         "id": "INT-8.02/f31-01",
         "prompt": "Write −6, 2, −4 in order of size, smallest first. Type the numbers with commas between them.",
         "context": null,
-        "answer": "-6 and -4 and 2",
+        "answer": "-6, -4, 2",
         "accepted": [
+          "-6, -4, 2",
           "-6 and -4 and 2",
           "−6 and −4 and 2",
           "-6 and -4 and 2.0",
@@ -3247,7 +3248,6 @@
           "−6.00 and −4.00 and +2",
           "-6.00 and -4.00 and 2.00",
           "−6.00 and −4.00 and 2.00",
-          "-6, -4, 2",
           "−6, −4, 2",
           "-6, -4, 2.0",
           "−6, −4, 2.0",
@@ -3407,7 +3407,7 @@
         ],
         "distractors": [
           {
-            "value": "2 and -4 and -6",
+            "value": "2, -4, -6",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -3415,7 +3415,7 @@
             ]
           },
           {
-            "value": "-4 and -6 and 2",
+            "value": "-4, -6, 2",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -3516,8 +3516,9 @@
         "id": "INT-8.02/f36-01",
         "prompt": "Write −3, −4, 5 in order of size, smallest first. Type the numbers with commas between them.",
         "context": null,
-        "answer": "-4 and -3 and 5",
+        "answer": "-4, -3, 5",
         "accepted": [
+          "-4, -3, 5",
           "-4 and -3 and 5",
           "−4 and −3 and 5",
           "-4 and -3 and 5.0",
@@ -3590,7 +3591,6 @@
           "−4.00 and −3.00 and +5",
           "-4.00 and -3.00 and 5.00",
           "−4.00 and −3.00 and 5.00",
-          "-4, -3, 5",
           "−4, −3, 5",
           "-4, -3, 5.0",
           "−4, −3, 5.0",
@@ -3750,7 +3750,7 @@
         ],
         "distractors": [
           {
-            "value": "5 and -3 and -4",
+            "value": "5, -3, -4",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -3758,7 +3758,7 @@
             ]
           },
           {
-            "value": "-3 and -4 and 5",
+            "value": "-3, -4, 5",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -3771,8 +3771,9 @@
         "id": "INT-8.02/f37-01",
         "prompt": "Write −4, 5, −6 in order of size, smallest first. Type the numbers with commas between them.",
         "context": null,
-        "answer": "-6 and -4 and 5",
+        "answer": "-6, -4, 5",
         "accepted": [
+          "-6, -4, 5",
           "-6 and -4 and 5",
           "−6 and −4 and 5",
           "-6 and -4 and 5.0",
@@ -3845,7 +3846,6 @@
           "−6.00 and −4.00 and +5",
           "-6.00 and -4.00 and 5.00",
           "−6.00 and −4.00 and 5.00",
-          "-6, -4, 5",
           "−6, −4, 5",
           "-6, -4, 5.0",
           "−6, −4, 5.0",
@@ -4005,7 +4005,7 @@
         ],
         "distractors": [
           {
-            "value": "5 and -4 and -6",
+            "value": "5, -4, -6",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -4013,7 +4013,7 @@
             ]
           },
           {
-            "value": "-4 and -6 and 5",
+            "value": "-4, -6, 5",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -4021,7 +4021,7 @@
             ]
           },
           {
-            "value": "-4 and 5 and -6",
+            "value": "-4, 5, -6",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -4308,8 +4308,9 @@
         "id": "INT-8.02/f47-01",
         "prompt": "Write 1, −6, −3 in order of size, smallest first. Type the numbers with commas between them.",
         "context": null,
-        "answer": "-6 and -3 and 1",
+        "answer": "-6, -3, 1",
         "accepted": [
+          "-6, -3, 1",
           "-6 and -3 and 1",
           "−6 and −3 and 1",
           "-6 and -3 and 1.0",
@@ -4382,7 +4383,6 @@
           "−6.00 and −3.00 and +1",
           "-6.00 and -3.00 and 1.00",
           "−6.00 and −3.00 and 1.00",
-          "-6, -3, 1",
           "−6, −3, 1",
           "-6, -3, 1.0",
           "−6, −3, 1.0",
@@ -4542,7 +4542,7 @@
         ],
         "distractors": [
           {
-            "value": "1 and -3 and -6",
+            "value": "1, -3, -6",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -4550,7 +4550,7 @@
             ]
           },
           {
-            "value": "-3 and -6 and 1",
+            "value": "-3, -6, 1",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -4607,8 +4607,9 @@
         "id": "INT-8.02/f49-01",
         "prompt": "Write −6, 6, −5 in order of size, smallest first. Type the numbers with commas between them.",
         "context": null,
-        "answer": "-6 and -5 and 6",
+        "answer": "-6, -5, 6",
         "accepted": [
+          "-6, -5, 6",
           "-6 and -5 and 6",
           "−6 and −5 and 6",
           "-6 and -5 and 6.0",
@@ -4681,7 +4682,6 @@
           "−6.00 and −5.00 and +6",
           "-6.00 and -5.00 and 6.00",
           "−6.00 and −5.00 and 6.00",
-          "-6, -5, 6",
           "−6, −5, 6",
           "-6, -5, 6.0",
           "−6, −5, 6.0",
@@ -4841,7 +4841,7 @@
         ],
         "distractors": [
           {
-            "value": "6 and -5 and -6",
+            "value": "6, -5, -6",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -4849,7 +4849,7 @@
             ]
           },
           {
-            "value": "-5 and -6 and 6",
+            "value": "-5, -6, 6",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -4862,8 +4862,9 @@
         "id": "INT-8.02/f50-01",
         "prompt": "Write −5, −3, 5 in order of size, smallest first. Type the numbers with commas between them.",
         "context": null,
-        "answer": "-5 and -3 and 5",
+        "answer": "-5, -3, 5",
         "accepted": [
+          "-5, -3, 5",
           "-5 and -3 and 5",
           "−5 and −3 and 5",
           "-5 and -3 and 5.0",
@@ -4936,7 +4937,6 @@
           "−5.00 and −3.00 and +5",
           "-5.00 and -3.00 and 5.00",
           "−5.00 and −3.00 and 5.00",
-          "-5, -3, 5",
           "−5, −3, 5",
           "-5, -3, 5.0",
           "−5, −3, 5.0",
@@ -5096,7 +5096,7 @@
         ],
         "distractors": [
           {
-            "value": "5 and -3 and -5",
+            "value": "5, -3, -5",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -5104,7 +5104,7 @@
             ]
           },
           {
-            "value": "-3 and -5 and 5",
+            "value": "-3, -5, 5",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -5117,8 +5117,9 @@
         "id": "INT-8.02/f52-01",
         "prompt": "Write −3, 3, −4 in order of size, smallest first. Type the numbers with commas between them.",
         "context": null,
-        "answer": "-4 and -3 and 3",
+        "answer": "-4, -3, 3",
         "accepted": [
+          "-4, -3, 3",
           "-4 and -3 and 3",
           "−4 and −3 and 3",
           "-4 and -3 and 3.0",
@@ -5191,7 +5192,6 @@
           "−4.00 and −3.00 and +3",
           "-4.00 and -3.00 and 3.00",
           "−4.00 and −3.00 and 3.00",
-          "-4, -3, 3",
           "−4, −3, 3",
           "-4, -3, 3.0",
           "−4, −3, 3.0",
@@ -5351,7 +5351,7 @@
         ],
         "distractors": [
           {
-            "value": "3 and -3 and -4",
+            "value": "3, -3, -4",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -5359,7 +5359,7 @@
             ]
           },
           {
-            "value": "-3 and -4 and 3",
+            "value": "-3, -4, 3",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -5367,7 +5367,7 @@
             ]
           },
           {
-            "value": "-3 and 3 and -4",
+            "value": "-3, 3, -4",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -5380,8 +5380,9 @@
         "id": "INT-8.02/f53-01",
         "prompt": "Write 2, −4, −2 in order of size, smallest first. Type the numbers with commas between them.",
         "context": null,
-        "answer": "-4 and -2 and 2",
+        "answer": "-4, -2, 2",
         "accepted": [
+          "-4, -2, 2",
           "-4 and -2 and 2",
           "−4 and −2 and 2",
           "-4 and -2 and 2.0",
@@ -5454,7 +5455,6 @@
           "−4.00 and −2.00 and +2",
           "-4.00 and -2.00 and 2.00",
           "−4.00 and −2.00 and 2.00",
-          "-4, -2, 2",
           "−4, −2, 2",
           "-4, -2, 2.0",
           "−4, −2, 2.0",
@@ -5614,7 +5614,7 @@
         ],
         "distractors": [
           {
-            "value": "2 and -2 and -4",
+            "value": "2, -2, -4",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -5622,7 +5622,7 @@
             ]
           },
           {
-            "value": "-2 and -4 and 2",
+            "value": "-2, -4, 2",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -5630,7 +5630,7 @@
             ]
           },
           {
-            "value": "-2 and 2 and -4",
+            "value": "-2, 2, -4",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -6081,8 +6081,9 @@
         "id": "INT-8.02/f68-01",
         "prompt": "Write −1, −4, 2 in order of size, smallest first. Type the numbers with commas between them.",
         "context": null,
-        "answer": "-4 and -1 and 2",
+        "answer": "-4, -1, 2",
         "accepted": [
+          "-4, -1, 2",
           "-4 and -1 and 2",
           "−4 and −1 and 2",
           "-4 and -1 and 2.0",
@@ -6155,7 +6156,6 @@
           "−4.00 and −1.00 and +2",
           "-4.00 and -1.00 and 2.00",
           "−4.00 and −1.00 and 2.00",
-          "-4, -1, 2",
           "−4, −1, 2",
           "-4, -1, 2.0",
           "−4, −1, 2.0",
@@ -6315,7 +6315,7 @@
         ],
         "distractors": [
           {
-            "value": "2 and -1 and -4",
+            "value": "2, -1, -4",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -6323,7 +6323,7 @@
             ]
           },
           {
-            "value": "-1 and -4 and 2",
+            "value": "-1, -4, 2",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -6331,7 +6331,7 @@
             ]
           },
           {
-            "value": "-1 and 2 and -4",
+            "value": "-1, 2, -4",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -6344,8 +6344,9 @@
         "id": "INT-8.02/f69-01",
         "prompt": "Write −4, −1, 4 in order of size, smallest first. Type the numbers with commas between them.",
         "context": null,
-        "answer": "-4 and -1 and 4",
+        "answer": "-4, -1, 4",
         "accepted": [
+          "-4, -1, 4",
           "-4 and -1 and 4",
           "−4 and −1 and 4",
           "-4 and -1 and 4.0",
@@ -6418,7 +6419,6 @@
           "−4.00 and −1.00 and +4",
           "-4.00 and -1.00 and 4.00",
           "−4.00 and −1.00 and 4.00",
-          "-4, -1, 4",
           "−4, −1, 4",
           "-4, -1, 4.0",
           "−4, −1, 4.0",
@@ -6578,7 +6578,7 @@
         ],
         "distractors": [
           {
-            "value": "4 and -1 and -4",
+            "value": "4, -1, -4",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -6586,7 +6586,7 @@
             ]
           },
           {
-            "value": "-1 and -4 and 4",
+            "value": "-1, -4, 4",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -6653,8 +6653,9 @@
         "id": "INT-8.02/f71-01",
         "prompt": "Write 2, −3, −4 in order of size, smallest first. Type the numbers with commas between them.",
         "context": null,
-        "answer": "-4 and -3 and 2",
+        "answer": "-4, -3, 2",
         "accepted": [
+          "-4, -3, 2",
           "-4 and -3 and 2",
           "−4 and −3 and 2",
           "-4 and -3 and 2.0",
@@ -6727,7 +6728,6 @@
           "−4.00 and −3.00 and +2",
           "-4.00 and -3.00 and 2.00",
           "−4.00 and −3.00 and 2.00",
-          "-4, -3, 2",
           "−4, −3, 2",
           "-4, -3, 2.0",
           "−4, −3, 2.0",
@@ -6887,7 +6887,7 @@
         ],
         "distractors": [
           {
-            "value": "2 and -3 and -4",
+            "value": "2, -3, -4",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -6895,7 +6895,7 @@
             ]
           },
           {
-            "value": "-3 and -4 and 2",
+            "value": "-3, -4, 2",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -7064,8 +7064,9 @@
         "id": "INT-8.02/f2-01",
         "prompt": "Arrange −3, −8, 0, 5 in descending order, largest first. Type the numbers with commas between them.",
         "context": null,
-        "answer": "5 and 0 and -3 and -8",
+        "answer": "5, 0, -3, -8",
         "accepted": [
+          "5, 0, -3, -8",
           "5 and 0 and -3 and -8",
           "5 and 0 and −3 and −8",
           "5 and 0 and -3 and -8.0",
@@ -7098,7 +7099,6 @@
           "5.0 and 0.0 and −3.0 and −8",
           "5.0 and 0.0 and -3.0 and -8.0",
           "5.0 and 0.0 and −3.0 and −8.0",
-          "5, 0, -3, -8",
           "5, 0, −3, −8",
           "5, 0, -3, -8.0",
           "5, 0, −3, −8.0",
@@ -7179,7 +7179,7 @@
         ],
         "distractors": [
           {
-            "value": "-8 and -3 and 0 and 5",
+            "value": "-8, -3, 0, 5",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -7187,7 +7187,7 @@
             ]
           },
           {
-            "value": "5 and 0 and -8 and -3",
+            "value": "5, 0, -8, -3",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -7195,7 +7195,7 @@
             ]
           },
           {
-            "value": "-8 and 5 and -3 and 0",
+            "value": "-8, 5, -3, 0",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -7612,8 +7612,9 @@
         "id": "INT-8.02/f11-01",
         "prompt": "Arrange 3, −9, −4, −2, −5 in ascending order. Type the numbers with commas between them.",
         "context": null,
-        "answer": "-9 and -5 and -4 and -2 and 3",
+        "answer": "-9, -5, -4, -2, 3",
         "accepted": [
+          "-9, -5, -4, -2, 3",
           "-9 and -5 and -4 and -2 and 3",
           "−9 and −5 and −4 and −2 and 3",
           "-9 and -5 and -4 and -2 and 3.0",
@@ -7678,7 +7679,6 @@
           "−9.0 and −5.0 and −4.0 and −2.0 and 3",
           "-9.0 and -5.0 and -4.0 and -2.0 and 3.0",
           "−9.0 and −5.0 and −4.0 and −2.0 and 3.0",
-          "-9, -5, -4, -2, 3",
           "−9, −5, −4, −2, 3",
           "-9, -5, -4, -2, 3.0",
           "−9, −5, −4, −2, 3.0",
@@ -7824,7 +7824,7 @@
         ],
         "distractors": [
           {
-            "value": "-2 and -4 and -5 and -9 and 3",
+            "value": "-2, -4, -5, -9, 3",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -7832,7 +7832,7 @@
             ]
           },
           {
-            "value": "-2 and 3 and -4 and -5 and -9",
+            "value": "-2, 3, -4, -5, -9",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -7840,7 +7840,7 @@
             ]
           },
           {
-            "value": "3 and -2 and -4 and -5 and -9",
+            "value": "3, -2, -4, -5, -9",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -7939,8 +7939,9 @@
         "id": "INT-8.02/f14-01",
         "prompt": "Arrange 5, −2, −10, 9 in descending order, largest first. Type the numbers with commas between them.",
         "context": null,
-        "answer": "9 and 5 and -2 and -10",
+        "answer": "9, 5, -2, -10",
         "accepted": [
+          "9, 5, -2, -10",
           "9 and 5 and -2 and -10",
           "9 and 5 and −2 and −10",
           "9 and 5 and -2 and -10.0",
@@ -7973,7 +7974,6 @@
           "9.0 and 5.0 and −2.0 and −10",
           "9.0 and 5.0 and -2.0 and -10.0",
           "9.0 and 5.0 and −2.0 and −10.0",
-          "9, 5, -2, -10",
           "9, 5, −2, −10",
           "9, 5, -2, -10.0",
           "9, 5, −2, −10.0",
@@ -8054,7 +8054,7 @@
         ],
         "distractors": [
           {
-            "value": "-10 and -2 and 5 and 9",
+            "value": "-10, -2, 5, 9",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -8062,7 +8062,7 @@
             ]
           },
           {
-            "value": "9 and 5 and -10 and -2",
+            "value": "9, 5, -10, -2",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -8070,7 +8070,7 @@
             ]
           },
           {
-            "value": "-10 and 9 and 5 and -2",
+            "value": "-10, 9, 5, -2",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -8139,8 +8139,9 @@
         "id": "INT-8.02/f16-01",
         "prompt": "Arrange −6, 5, −7, 9, 3 in ascending order. Type the numbers with commas between them.",
         "context": null,
-        "answer": "-7 and -6 and 3 and 5 and 9",
+        "answer": "-7, -6, 3, 5, 9",
         "accepted": [
+          "-7, -6, 3, 5, 9",
           "-7 and -6 and 3 and 5 and 9",
           "−7 and −6 and 3 and 5 and 9",
           "-7 and -6 and 3 and 5 and 9.0",
@@ -8205,7 +8206,6 @@
           "−7.0 and −6.0 and 3.0 and 5.0 and 9",
           "-7.0 and -6.0 and 3.0 and 5.0 and 9.0",
           "−7.0 and −6.0 and 3.0 and 5.0 and 9.0",
-          "-7, -6, 3, 5, 9",
           "−7, −6, 3, 5, 9",
           "-7, -6, 3, 5, 9.0",
           "−7, −6, 3, 5, 9.0",
@@ -8351,7 +8351,7 @@
         ],
         "distractors": [
           {
-            "value": "-6 and -7 and 3 and 5 and 9",
+            "value": "-6, -7, 3, 5, 9",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -8359,7 +8359,7 @@
             ]
           },
           {
-            "value": "3 and 5 and -6 and -7 and 9",
+            "value": "3, 5, -6, -7, 9",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -8367,7 +8367,7 @@
             ]
           },
           {
-            "value": "9 and 5 and 3 and -6 and -7",
+            "value": "9, 5, 3, -6, -7",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -8380,8 +8380,9 @@
         "id": "INT-8.02/f17-01",
         "prompt": "Arrange −6, 2, 9, 3, −7 in ascending order. Type the numbers with commas between them.",
         "context": null,
-        "answer": "-7 and -6 and 2 and 3 and 9",
+        "answer": "-7, -6, 2, 3, 9",
         "accepted": [
+          "-7, -6, 2, 3, 9",
           "-7 and -6 and 2 and 3 and 9",
           "−7 and −6 and 2 and 3 and 9",
           "-7 and -6 and 2 and 3 and 9.0",
@@ -8446,7 +8447,6 @@
           "−7.0 and −6.0 and 2.0 and 3.0 and 9",
           "-7.0 and -6.0 and 2.0 and 3.0 and 9.0",
           "−7.0 and −6.0 and 2.0 and 3.0 and 9.0",
-          "-7, -6, 2, 3, 9",
           "−7, −6, 2, 3, 9",
           "-7, -6, 2, 3, 9.0",
           "−7, −6, 2, 3, 9.0",
@@ -8592,7 +8592,7 @@
         ],
         "distractors": [
           {
-            "value": "-6 and -7 and 2 and 3 and 9",
+            "value": "-6, -7, 2, 3, 9",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -8600,7 +8600,7 @@
             ]
           },
           {
-            "value": "2 and 3 and -6 and -7 and 9",
+            "value": "2, 3, -6, -7, 9",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -8608,7 +8608,7 @@
             ]
           },
           {
-            "value": "9 and 3 and 2 and -6 and -7",
+            "value": "9, 3, 2, -6, -7",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -8621,8 +8621,9 @@
         "id": "INT-8.02/f18-01",
         "prompt": "Arrange −6, −1, 3, 4 in descending order, largest first. Type the numbers with commas between them.",
         "context": null,
-        "answer": "4 and 3 and -1 and -6",
+        "answer": "4, 3, -1, -6",
         "accepted": [
+          "4, 3, -1, -6",
           "4 and 3 and -1 and -6",
           "4 and 3 and −1 and −6",
           "4 and 3 and -1 and -6.0",
@@ -8655,7 +8656,6 @@
           "4.0 and 3.0 and −1.0 and −6",
           "4.0 and 3.0 and -1.0 and -6.0",
           "4.0 and 3.0 and −1.0 and −6.0",
-          "4, 3, -1, -6",
           "4, 3, −1, −6",
           "4, 3, -1, -6.0",
           "4, 3, −1, −6.0",
@@ -8736,7 +8736,7 @@
         ],
         "distractors": [
           {
-            "value": "-6 and -1 and 3 and 4",
+            "value": "-6, -1, 3, 4",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -8744,7 +8744,7 @@
             ]
           },
           {
-            "value": "4 and 3 and -6 and -1",
+            "value": "4, 3, -6, -1",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -8752,7 +8752,7 @@
             ]
           },
           {
-            "value": "-6 and 4 and 3 and -1",
+            "value": "-6, 4, 3, -1",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -8765,8 +8765,9 @@
         "id": "INT-8.02/f19-01",
         "prompt": "Arrange 3, −6, −5, −1 in descending order, largest first. Type the numbers with commas between them.",
         "context": null,
-        "answer": "3 and -1 and -5 and -6",
+        "answer": "3, -1, -5, -6",
         "accepted": [
+          "3, -1, -5, -6",
           "3 and -1 and -5 and -6",
           "3 and −1 and −5 and −6",
           "3 and -1 and -5 and -6.0",
@@ -8799,7 +8800,6 @@
           "3.0 and −1.0 and −5.0 and −6",
           "3.0 and -1.0 and -5.0 and -6.0",
           "3.0 and −1.0 and −5.0 and −6.0",
-          "3, -1, -5, -6",
           "3, −1, −5, −6",
           "3, -1, -5, -6.0",
           "3, −1, −5, −6.0",
@@ -8880,7 +8880,7 @@
         ],
         "distractors": [
           {
-            "value": "-6 and -5 and -1 and 3",
+            "value": "-6, -5, -1, 3",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -8888,7 +8888,7 @@
             ]
           },
           {
-            "value": "3 and -6 and -5 and -1",
+            "value": "3, -6, -5, -1",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -8896,7 +8896,7 @@
             ]
           },
           {
-            "value": "-6 and -5 and 3 and -1",
+            "value": "-6, -5, 3, -1",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -8959,8 +8959,9 @@
         "id": "INT-8.02/f21-01",
         "prompt": "Arrange 9, −9, −7, −2, −1 in ascending order. Type the numbers with commas between them.",
         "context": null,
-        "answer": "-9 and -7 and -2 and -1 and 9",
+        "answer": "-9, -7, -2, -1, 9",
         "accepted": [
+          "-9, -7, -2, -1, 9",
           "-9 and -7 and -2 and -1 and 9",
           "−9 and −7 and −2 and −1 and 9",
           "-9 and -7 and -2 and -1 and 9.0",
@@ -9025,7 +9026,6 @@
           "−9.0 and −7.0 and −2.0 and −1.0 and 9",
           "-9.0 and -7.0 and -2.0 and -1.0 and 9.0",
           "−9.0 and −7.0 and −2.0 and −1.0 and 9.0",
-          "-9, -7, -2, -1, 9",
           "−9, −7, −2, −1, 9",
           "-9, -7, -2, -1, 9.0",
           "−9, −7, −2, −1, 9.0",
@@ -9171,7 +9171,7 @@
         ],
         "distractors": [
           {
-            "value": "-1 and -2 and -7 and -9 and 9",
+            "value": "-1, -2, -7, -9, 9",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -9179,7 +9179,7 @@
             ]
           },
           {
-            "value": "9 and -1 and -2 and -7 and -9",
+            "value": "9, -1, -2, -7, -9",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -9320,8 +9320,9 @@
         "id": "INT-8.02/f25-01",
         "prompt": "Arrange −3, 9, −2, 0 in descending order, largest first. Type the numbers with commas between them.",
         "context": null,
-        "answer": "9 and 0 and -2 and -3",
+        "answer": "9, 0, -2, -3",
         "accepted": [
+          "9, 0, -2, -3",
           "9 and 0 and -2 and -3",
           "9 and 0 and −2 and −3",
           "9 and 0 and -2 and -3.0",
@@ -9354,7 +9355,6 @@
           "9.0 and 0.0 and −2.0 and −3",
           "9.0 and 0.0 and -2.0 and -3.0",
           "9.0 and 0.0 and −2.0 and −3.0",
-          "9, 0, -2, -3",
           "9, 0, −2, −3",
           "9, 0, -2, -3.0",
           "9, 0, −2, −3.0",
@@ -9435,7 +9435,7 @@
         ],
         "distractors": [
           {
-            "value": "-3 and -2 and 0 and 9",
+            "value": "-3, -2, 0, 9",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -9443,7 +9443,7 @@
             ]
           },
           {
-            "value": "9 and 0 and -3 and -2",
+            "value": "9, 0, -3, -2",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -9451,7 +9451,7 @@
             ]
           },
           {
-            "value": "9 and -3 and -2 and 0",
+            "value": "9, -3, -2, 0",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -9464,8 +9464,9 @@
         "id": "INT-8.02/f26-01",
         "prompt": "Arrange 0, −9, 6, 8, −8 in ascending order. Type the numbers with commas between them.",
         "context": null,
-        "answer": "-9 and -8 and 0 and 6 and 8",
+        "answer": "-9, -8, 0, 6, 8",
         "accepted": [
+          "-9, -8, 0, 6, 8",
           "-9 and -8 and 0 and 6 and 8",
           "−9 and −8 and 0 and 6 and 8",
           "-9 and -8 and 0 and 6 and 8.0",
@@ -9530,7 +9531,6 @@
           "−9.0 and −8.0 and 0.0 and 6.0 and 8",
           "-9.0 and -8.0 and 0.0 and 6.0 and 8.0",
           "−9.0 and −8.0 and 0.0 and 6.0 and 8.0",
-          "-9, -8, 0, 6, 8",
           "−9, −8, 0, 6, 8",
           "-9, -8, 0, 6, 8.0",
           "−9, −8, 0, 6, 8.0",
@@ -9676,7 +9676,7 @@
         ],
         "distractors": [
           {
-            "value": "-8 and -9 and 0 and 6 and 8",
+            "value": "-8, -9, 0, 6, 8",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -9684,7 +9684,7 @@
             ]
           },
           {
-            "value": "0 and 6 and -8 and 8 and -9",
+            "value": "0, 6, -8, 8, -9",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -9692,7 +9692,7 @@
             ]
           },
           {
-            "value": "8 and 6 and 0 and -8 and -9",
+            "value": "8, 6, 0, -8, -9",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -9705,8 +9705,9 @@
         "id": "INT-8.02/f28-01",
         "prompt": "Arrange −5, −3, −2, 6 in descending order, largest first. Type the numbers with commas between them.",
         "context": null,
-        "answer": "6 and -2 and -3 and -5",
+        "answer": "6, -2, -3, -5",
         "accepted": [
+          "6, -2, -3, -5",
           "6 and -2 and -3 and -5",
           "6 and −2 and −3 and −5",
           "6 and -2 and -3 and -5.0",
@@ -9739,7 +9740,6 @@
           "6.0 and −2.0 and −3.0 and −5",
           "6.0 and -2.0 and -3.0 and -5.0",
           "6.0 and −2.0 and −3.0 and −5.0",
-          "6, -2, -3, -5",
           "6, −2, −3, −5",
           "6, -2, -3, -5.0",
           "6, −2, −3, −5.0",
@@ -9820,7 +9820,7 @@
         ],
         "distractors": [
           {
-            "value": "-5 and -3 and -2 and 6",
+            "value": "-5, -3, -2, 6",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -9828,7 +9828,7 @@
             ]
           },
           {
-            "value": "6 and -5 and -3 and -2",
+            "value": "6, -5, -3, -2",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -10145,8 +10145,9 @@
         "id": "INT-8.02/f35-01",
         "prompt": "Arrange −7, 2, −3, 9, 3 in ascending order. Type the numbers with commas between them.",
         "context": null,
-        "answer": "-7 and -3 and 2 and 3 and 9",
+        "answer": "-7, -3, 2, 3, 9",
         "accepted": [
+          "-7, -3, 2, 3, 9",
           "-7 and -3 and 2 and 3 and 9",
           "−7 and −3 and 2 and 3 and 9",
           "-7 and -3 and 2 and 3 and 9.0",
@@ -10211,7 +10212,6 @@
           "−7.0 and −3.0 and 2.0 and 3.0 and 9",
           "-7.0 and -3.0 and 2.0 and 3.0 and 9.0",
           "−7.0 and −3.0 and 2.0 and 3.0 and 9.0",
-          "-7, -3, 2, 3, 9",
           "−7, −3, 2, 3, 9",
           "-7, -3, 2, 3, 9.0",
           "−7, −3, 2, 3, 9.0",
@@ -10357,7 +10357,7 @@
         ],
         "distractors": [
           {
-            "value": "-3 and -7 and 2 and 3 and 9",
+            "value": "-3, -7, 2, 3, 9",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -10365,7 +10365,7 @@
             ]
           },
           {
-            "value": "2 and -3 and 3 and -7 and 9",
+            "value": "2, -3, 3, -7, 9",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -10373,7 +10373,7 @@
             ]
           },
           {
-            "value": "9 and 3 and 2 and -3 and -7",
+            "value": "9, 3, 2, -3, -7",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -10430,8 +10430,9 @@
         "id": "INT-8.02/f37-01",
         "prompt": "Arrange 2, −1, 8, −8 in descending order, largest first. Type the numbers with commas between them.",
         "context": null,
-        "answer": "8 and 2 and -1 and -8",
+        "answer": "8, 2, -1, -8",
         "accepted": [
+          "8, 2, -1, -8",
           "8 and 2 and -1 and -8",
           "8 and 2 and −1 and −8",
           "8 and 2 and -1 and -8.0",
@@ -10464,7 +10465,6 @@
           "8.0 and 2.0 and −1.0 and −8",
           "8.0 and 2.0 and -1.0 and -8.0",
           "8.0 and 2.0 and −1.0 and −8.0",
-          "8, 2, -1, -8",
           "8, 2, −1, −8",
           "8, 2, -1, -8.0",
           "8, 2, −1, −8.0",
@@ -10545,7 +10545,7 @@
         ],
         "distractors": [
           {
-            "value": "-8 and -1 and 2 and 8",
+            "value": "-8, -1, 2, 8",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -10553,7 +10553,7 @@
             ]
           },
           {
-            "value": "8 and 2 and -8 and -1",
+            "value": "8, 2, -8, -1",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -10561,7 +10561,7 @@
             ]
           },
           {
-            "value": "-8 and 8 and 2 and -1",
+            "value": "-8, 8, 2, -1",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -10616,8 +10616,9 @@
         "id": "INT-8.02/f39-01",
         "prompt": "Arrange −3, 0, 6, −8 in descending order, largest first. Type the numbers with commas between them.",
         "context": null,
-        "answer": "6 and 0 and -3 and -8",
+        "answer": "6, 0, -3, -8",
         "accepted": [
+          "6, 0, -3, -8",
           "6 and 0 and -3 and -8",
           "6 and 0 and −3 and −8",
           "6 and 0 and -3 and -8.0",
@@ -10650,7 +10651,6 @@
           "6.0 and 0.0 and −3.0 and −8",
           "6.0 and 0.0 and -3.0 and -8.0",
           "6.0 and 0.0 and −3.0 and −8.0",
-          "6, 0, -3, -8",
           "6, 0, −3, −8",
           "6, 0, -3, -8.0",
           "6, 0, −3, −8.0",
@@ -10731,7 +10731,7 @@
         ],
         "distractors": [
           {
-            "value": "-8 and -3 and 0 and 6",
+            "value": "-8, -3, 0, 6",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -10739,7 +10739,7 @@
             ]
           },
           {
-            "value": "6 and 0 and -8 and -3",
+            "value": "6, 0, -8, -3",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -10747,7 +10747,7 @@
             ]
           },
           {
-            "value": "-8 and 6 and -3 and 0",
+            "value": "-8, 6, -3, 0",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -10760,8 +10760,9 @@
         "id": "INT-8.02/f40-01",
         "prompt": "Arrange 6, 7, −7, 9, −1 in ascending order. Type the numbers with commas between them.",
         "context": null,
-        "answer": "-7 and -1 and 6 and 7 and 9",
+        "answer": "-7, -1, 6, 7, 9",
         "accepted": [
+          "-7, -1, 6, 7, 9",
           "-7 and -1 and 6 and 7 and 9",
           "−7 and −1 and 6 and 7 and 9",
           "-7 and -1 and 6 and 7 and 9.0",
@@ -10826,7 +10827,6 @@
           "−7.0 and −1.0 and 6.0 and 7.0 and 9",
           "-7.0 and -1.0 and 6.0 and 7.0 and 9.0",
           "−7.0 and −1.0 and 6.0 and 7.0 and 9.0",
-          "-7, -1, 6, 7, 9",
           "−7, −1, 6, 7, 9",
           "-7, -1, 6, 7, 9.0",
           "−7, −1, 6, 7, 9.0",
@@ -10972,7 +10972,7 @@
         ],
         "distractors": [
           {
-            "value": "-1 and -7 and 6 and 7 and 9",
+            "value": "-1, -7, 6, 7, 9",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -10980,7 +10980,7 @@
             ]
           },
           {
-            "value": "-1 and 6 and -7 and 7 and 9",
+            "value": "-1, 6, -7, 7, 9",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -10988,7 +10988,7 @@
             ]
           },
           {
-            "value": "9 and 7 and 6 and -1 and -7",
+            "value": "9, 7, 6, -1, -7",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -11051,8 +11051,9 @@
         "id": "INT-8.02/f42-01",
         "prompt": "Arrange 7, 5, −10, −8 in descending order, largest first. Type the numbers with commas between them.",
         "context": null,
-        "answer": "7 and 5 and -8 and -10",
+        "answer": "7, 5, -8, -10",
         "accepted": [
+          "7, 5, -8, -10",
           "7 and 5 and -8 and -10",
           "7 and 5 and −8 and −10",
           "7 and 5 and -8 and -10.0",
@@ -11085,7 +11086,6 @@
           "7.0 and 5.0 and −8.0 and −10",
           "7.0 and 5.0 and -8.0 and -10.0",
           "7.0 and 5.0 and −8.0 and −10.0",
-          "7, 5, -8, -10",
           "7, 5, −8, −10",
           "7, 5, -8, -10.0",
           "7, 5, −8, −10.0",
@@ -11166,7 +11166,7 @@
         ],
         "distractors": [
           {
-            "value": "-10 and -8 and 5 and 7",
+            "value": "-10, -8, 5, 7",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -11174,7 +11174,7 @@
             ]
           },
           {
-            "value": "7 and 5 and -10 and -8",
+            "value": "7, 5, -10, -8",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -11182,7 +11182,7 @@
             ]
           },
           {
-            "value": "-10 and -8 and 7 and 5",
+            "value": "-10, -8, 7, 5",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -11239,8 +11239,9 @@
         "id": "INT-8.02/f45-01",
         "prompt": "Arrange 3, −5, 5, 7, −6 in ascending order. Type the numbers with commas between them.",
         "context": null,
-        "answer": "-6 and -5 and 3 and 5 and 7",
+        "answer": "-6, -5, 3, 5, 7",
         "accepted": [
+          "-6, -5, 3, 5, 7",
           "-6 and -5 and 3 and 5 and 7",
           "−6 and −5 and 3 and 5 and 7",
           "-6 and -5 and 3 and 5 and 7.0",
@@ -11305,7 +11306,6 @@
           "−6.0 and −5.0 and 3.0 and 5.0 and 7",
           "-6.0 and -5.0 and 3.0 and 5.0 and 7.0",
           "−6.0 and −5.0 and 3.0 and 5.0 and 7.0",
-          "-6, -5, 3, 5, 7",
           "−6, −5, 3, 5, 7",
           "-6, -5, 3, 5, 7.0",
           "−6, −5, 3, 5, 7.0",
@@ -11451,7 +11451,7 @@
         ],
         "distractors": [
           {
-            "value": "-5 and -6 and 3 and 5 and 7",
+            "value": "-5, -6, 3, 5, 7",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -11459,7 +11459,7 @@
             ]
           },
           {
-            "value": "3 and -5 and 5 and -6 and 7",
+            "value": "3, -5, 5, -6, 7",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -11467,7 +11467,7 @@
             ]
           },
           {
-            "value": "7 and 5 and 3 and -5 and -6",
+            "value": "7, 5, 3, -5, -6",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -11586,8 +11586,9 @@
         "id": "INT-8.02/f49-01",
         "prompt": "Arrange −7, −3, 1, −10, −2 in ascending order. Type the numbers with commas between them.",
         "context": null,
-        "answer": "-10 and -7 and -3 and -2 and 1",
+        "answer": "-10, -7, -3, -2, 1",
         "accepted": [
+          "-10, -7, -3, -2, 1",
           "-10 and -7 and -3 and -2 and 1",
           "−10 and −7 and −3 and −2 and 1",
           "-10 and -7 and -3 and -2 and 1.0",
@@ -11652,7 +11653,6 @@
           "−10.0 and −7.0 and −3.0 and −2.0 and 1",
           "-10.0 and -7.0 and -3.0 and -2.0 and 1.0",
           "−10.0 and −7.0 and −3.0 and −2.0 and 1.0",
-          "-10, -7, -3, -2, 1",
           "−10, −7, −3, −2, 1",
           "-10, -7, -3, -2, 1.0",
           "−10, −7, −3, −2, 1.0",
@@ -11798,7 +11798,7 @@
         ],
         "distractors": [
           {
-            "value": "-2 and -3 and -7 and -10 and 1",
+            "value": "-2, -3, -7, -10, 1",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -11806,7 +11806,7 @@
             ]
           },
           {
-            "value": "1 and -2 and -3 and -7 and -10",
+            "value": "1, -2, -3, -7, -10",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -11931,8 +11931,9 @@
         "id": "INT-8.02/f53-01",
         "prompt": "Arrange 7, −9, −4, 4 in descending order, largest first. Type the numbers with commas between them.",
         "context": null,
-        "answer": "7 and 4 and -4 and -9",
+        "answer": "7, 4, -4, -9",
         "accepted": [
+          "7, 4, -4, -9",
           "7 and 4 and -4 and -9",
           "7 and 4 and −4 and −9",
           "7 and 4 and -4 and -9.0",
@@ -11965,7 +11966,6 @@
           "7.0 and 4.0 and −4.0 and −9",
           "7.0 and 4.0 and -4.0 and -9.0",
           "7.0 and 4.0 and −4.0 and −9.0",
-          "7, 4, -4, -9",
           "7, 4, −4, −9",
           "7, 4, -4, -9.0",
           "7, 4, −4, −9.0",
@@ -12046,7 +12046,7 @@
         ],
         "distractors": [
           {
-            "value": "-9 and -4 and 4 and 7",
+            "value": "-9, -4, 4, 7",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -12054,7 +12054,7 @@
             ]
           },
           {
-            "value": "7 and 4 and -9 and -4",
+            "value": "7, 4, -9, -4",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -12062,7 +12062,7 @@
             ]
           },
           {
-            "value": "-9 and 7 and -4 and 4",
+            "value": "-9, 7, -4, 4",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -12075,8 +12075,9 @@
         "id": "INT-8.02/f54-01",
         "prompt": "Arrange −8, −4, −6, 4 in descending order, largest first. Type the numbers with commas between them.",
         "context": null,
-        "answer": "4 and -4 and -6 and -8",
+        "answer": "4, -4, -6, -8",
         "accepted": [
+          "4, -4, -6, -8",
           "4 and -4 and -6 and -8",
           "4 and −4 and −6 and −8",
           "4 and -4 and -6 and -8.0",
@@ -12109,7 +12110,6 @@
           "4.0 and −4.0 and −6.0 and −8",
           "4.0 and -4.0 and -6.0 and -8.0",
           "4.0 and −4.0 and −6.0 and −8.0",
-          "4, -4, -6, -8",
           "4, −4, −6, −8",
           "4, -4, -6, -8.0",
           "4, −4, −6, −8.0",
@@ -12190,7 +12190,7 @@
         ],
         "distractors": [
           {
-            "value": "-8 and -6 and -4 and 4",
+            "value": "-8, -6, -4, 4",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -12198,7 +12198,7 @@
             ]
           },
           {
-            "value": "4 and -8 and -6 and -4",
+            "value": "4, -8, -6, -4",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -12211,8 +12211,9 @@
         "id": "INT-8.02/f55-01",
         "prompt": "Arrange 2, −3, −9, 3 in descending order, largest first. Type the numbers with commas between them.",
         "context": null,
-        "answer": "3 and 2 and -3 and -9",
+        "answer": "3, 2, -3, -9",
         "accepted": [
+          "3, 2, -3, -9",
           "3 and 2 and -3 and -9",
           "3 and 2 and −3 and −9",
           "3 and 2 and -3 and -9.0",
@@ -12245,7 +12246,6 @@
           "3.0 and 2.0 and −3.0 and −9",
           "3.0 and 2.0 and -3.0 and -9.0",
           "3.0 and 2.0 and −3.0 and −9.0",
-          "3, 2, -3, -9",
           "3, 2, −3, −9",
           "3, 2, -3, -9.0",
           "3, 2, −3, −9.0",
@@ -12326,7 +12326,7 @@
         ],
         "distractors": [
           {
-            "value": "-9 and -3 and 2 and 3",
+            "value": "-9, -3, 2, 3",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -12334,7 +12334,7 @@
             ]
           },
           {
-            "value": "3 and 2 and -9 and -3",
+            "value": "3, 2, -9, -3",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -12342,7 +12342,7 @@
             ]
           },
           {
-            "value": "-9 and -3 and 3 and 2",
+            "value": "-9, -3, 3, 2",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -12525,8 +12525,9 @@
         "id": "INT-8.02/f61-01",
         "prompt": "Arrange 9, 5, −6, −1 in descending order, largest first. Type the numbers with commas between them.",
         "context": null,
-        "answer": "9 and 5 and -1 and -6",
+        "answer": "9, 5, -1, -6",
         "accepted": [
+          "9, 5, -1, -6",
           "9 and 5 and -1 and -6",
           "9 and 5 and −1 and −6",
           "9 and 5 and -1 and -6.0",
@@ -12559,7 +12560,6 @@
           "9.0 and 5.0 and −1.0 and −6",
           "9.0 and 5.0 and -1.0 and -6.0",
           "9.0 and 5.0 and −1.0 and −6.0",
-          "9, 5, -1, -6",
           "9, 5, −1, −6",
           "9, 5, -1, -6.0",
           "9, 5, −1, −6.0",
@@ -12640,7 +12640,7 @@
         ],
         "distractors": [
           {
-            "value": "-6 and -1 and 5 and 9",
+            "value": "-6, -1, 5, 9",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -12648,7 +12648,7 @@
             ]
           },
           {
-            "value": "9 and 5 and -6 and -1",
+            "value": "9, 5, -6, -1",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -12656,7 +12656,7 @@
             ]
           },
           {
-            "value": "9 and -6 and 5 and -1",
+            "value": "9, -6, 5, -1",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -12669,8 +12669,9 @@
         "id": "INT-8.02/f62-01",
         "prompt": "Arrange −8, −4, 9, −7, 7 in ascending order. Type the numbers with commas between them.",
         "context": null,
-        "answer": "-8 and -7 and -4 and 7 and 9",
+        "answer": "-8, -7, -4, 7, 9",
         "accepted": [
+          "-8, -7, -4, 7, 9",
           "-8 and -7 and -4 and 7 and 9",
           "−8 and −7 and −4 and 7 and 9",
           "-8 and -7 and -4 and 7 and 9.0",
@@ -12735,7 +12736,6 @@
           "−8.0 and −7.0 and −4.0 and 7.0 and 9",
           "-8.0 and -7.0 and -4.0 and 7.0 and 9.0",
           "−8.0 and −7.0 and −4.0 and 7.0 and 9.0",
-          "-8, -7, -4, 7, 9",
           "−8, −7, −4, 7, 9",
           "-8, -7, -4, 7, 9.0",
           "−8, −7, −4, 7, 9.0",
@@ -12881,7 +12881,7 @@
         ],
         "distractors": [
           {
-            "value": "-4 and -7 and -8 and 7 and 9",
+            "value": "-4, -7, -8, 7, 9",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -12889,7 +12889,7 @@
             ]
           },
           {
-            "value": "-4 and -7 and 7 and -8 and 9",
+            "value": "-4, -7, 7, -8, 9",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -12897,7 +12897,7 @@
             ]
           },
           {
-            "value": "9 and 7 and -4 and -7 and -8",
+            "value": "9, 7, -4, -7, -8",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -12994,8 +12994,9 @@
         "id": "INT-8.02/f65-01",
         "prompt": "Arrange −2, 5, −1, 0, 7 in ascending order. Type the numbers with commas between them.",
         "context": null,
-        "answer": "-2 and -1 and 0 and 5 and 7",
+        "answer": "-2, -1, 0, 5, 7",
         "accepted": [
+          "-2, -1, 0, 5, 7",
           "-2 and -1 and 0 and 5 and 7",
           "−2 and −1 and 0 and 5 and 7",
           "-2 and -1 and 0 and 5 and 7.0",
@@ -13060,7 +13061,6 @@
           "−2.0 and −1.0 and 0.0 and 5.0 and 7",
           "-2.0 and -1.0 and 0.0 and 5.0 and 7.0",
           "−2.0 and −1.0 and 0.0 and 5.0 and 7.0",
-          "-2, -1, 0, 5, 7",
           "−2, −1, 0, 5, 7",
           "-2, -1, 0, 5, 7.0",
           "−2, −1, 0, 5, 7.0",
@@ -13206,7 +13206,7 @@
         ],
         "distractors": [
           {
-            "value": "-1 and -2 and 0 and 5 and 7",
+            "value": "-1, -2, 0, 5, 7",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -13214,7 +13214,7 @@
             ]
           },
           {
-            "value": "0 and -1 and -2 and 5 and 7",
+            "value": "0, -1, -2, 5, 7",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -13222,7 +13222,7 @@
             ]
           },
           {
-            "value": "7 and 5 and 0 and -1 and -2",
+            "value": "7, 5, 0, -1, -2",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -13241,8 +13241,9 @@
         "parts": 2,
         "stem": "Sea level is 0 m. A diver is at −11 m, a bird is at 12 m, a fish is at −2 m and a boat is at 0 m.",
         "context": "sea",
-        "answer": "12 and 0 and -2 and -11",
+        "answer": "12, 0, -2, -11",
         "accepted": [
+          "12, 0, -2, -11",
           "12 and 0 and -2 and -11",
           "12 and 0 and −2 and −11",
           "12 and 0 and -2 and -11.0",
@@ -13275,7 +13276,6 @@
           "12.0 and 0.0 and −2.0 and −11",
           "12.0 and 0.0 and -2.0 and -11.0",
           "12.0 and 0.0 and −2.0 and −11.0",
-          "12, 0, -2, -11",
           "12, 0, −2, −11",
           "12, 0, -2, -11.0",
           "12, 0, −2, −11.0",
@@ -13357,7 +13357,7 @@
         ],
         "distractors": [
           {
-            "value": "-11 and -2 and 0 and 12",
+            "value": "-11, -2, 0, 12",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -13365,7 +13365,7 @@
             ]
           },
           {
-            "value": "12 and 0 and -11 and -2",
+            "value": "12, 0, -11, -2",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -13373,7 +13373,7 @@
             ]
           },
           {
-            "value": "12 and -11 and -2 and 0",
+            "value": "12, -11, -2, 0",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -13392,7 +13392,7 @@
         "earlier": [
           {
             "prompt": "(a) Write the heights in order, highest first.",
-            "answer": "12 and 0 and -2 and -11"
+            "answer": "12, 0, -2, -11"
           }
         ],
         "context": "sea",
@@ -13469,8 +13469,9 @@
         "parts": 2,
         "stem": "Sea level is 0 m. A diver is at −9 m, a bird is at 6 m, a fish is at −4 m and a boat is at 0 m.",
         "context": "sea",
-        "answer": "6 and 0 and -4 and -9",
+        "answer": "6, 0, -4, -9",
         "accepted": [
+          "6, 0, -4, -9",
           "6 and 0 and -4 and -9",
           "6 and 0 and −4 and −9",
           "6 and 0 and -4 and -9.0",
@@ -13503,7 +13504,6 @@
           "6.0 and 0.0 and −4.0 and −9",
           "6.0 and 0.0 and -4.0 and -9.0",
           "6.0 and 0.0 and −4.0 and −9.0",
-          "6, 0, -4, -9",
           "6, 0, −4, −9",
           "6, 0, -4, -9.0",
           "6, 0, −4, −9.0",
@@ -13585,7 +13585,7 @@
         ],
         "distractors": [
           {
-            "value": "-9 and -4 and 0 and 6",
+            "value": "-9, -4, 0, 6",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -13593,7 +13593,7 @@
             ]
           },
           {
-            "value": "6 and 0 and -9 and -4",
+            "value": "6, 0, -9, -4",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -13601,7 +13601,7 @@
             ]
           },
           {
-            "value": "-9 and 6 and -4 and 0",
+            "value": "-9, 6, -4, 0",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -13620,7 +13620,7 @@
         "earlier": [
           {
             "prompt": "(a) Write the heights in order, highest first.",
-            "answer": "6 and 0 and -4 and -9"
+            "answer": "6, 0, -4, -9"
           }
         ],
         "context": "sea",
@@ -13694,8 +13694,9 @@
         "parts": 3,
         "stem": "Imagine at 5 a.m. the temperatures were: Nyahururu −5 °C, Kericho 2 °C, Mt Kenya −11 °C, Mombasa 25 °C.",
         "context": "temperatures",
-        "answer": "-11 and -5 and 2 and 25",
+        "answer": "-11, -5, 2, 25",
         "accepted": [
+          "-11, -5, 2, 25",
           "-11 and -5 and 2 and 25",
           "−11 and −5 and 2 and 25",
           "-11 and -5 and 2 and 25.0",
@@ -13728,7 +13729,6 @@
           "−11.0 and −5.0 and 2.0 and 25",
           "-11.0 and -5.0 and 2.0 and 25.0",
           "−11.0 and −5.0 and 2.0 and 25.0",
-          "-11, -5, 2, 25",
           "−11, −5, 2, 25",
           "-11, -5, 2, 25.0",
           "−11, −5, 2, 25.0",
@@ -13810,7 +13810,7 @@
         ],
         "distractors": [
           {
-            "value": "25 and 2 and -5 and -11",
+            "value": "25, 2, -5, -11",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -13818,7 +13818,7 @@
             ]
           },
           {
-            "value": "-5 and -11 and 2 and 25",
+            "value": "-5, -11, 2, 25",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -13826,7 +13826,7 @@
             ]
           },
           {
-            "value": "2 and -5 and -11 and 25",
+            "value": "2, -5, -11, 25",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -13845,7 +13845,7 @@
         "earlier": [
           {
             "prompt": "(a) Write the temperatures in order, coldest first.",
-            "answer": "-11 and -5 and 2 and 25"
+            "answer": "-11, -5, 2, 25"
           }
         ],
         "context": "temperatures",
@@ -13912,7 +13912,7 @@
         "earlier": [
           {
             "prompt": "(a) Write the temperatures in order, coldest first.",
-            "answer": "-11 and -5 and 2 and 25"
+            "answer": "-11, -5, 2, 25"
           },
           {
             "prompt": "(b) How many steps on the number line are there from the coldest temperature to the next one on your list?",
@@ -13985,8 +13985,9 @@
         "parts": 2,
         "stem": "Sea level is 0 m. A diver is at −12 m, a bird is at 12 m, a fish is at −3 m and a boat is at 0 m.",
         "context": "sea",
-        "answer": "12 and 0 and -3 and -12",
+        "answer": "12, 0, -3, -12",
         "accepted": [
+          "12, 0, -3, -12",
           "12 and 0 and -3 and -12",
           "12 and 0 and −3 and −12",
           "12 and 0 and -3 and -12.0",
@@ -14019,7 +14020,6 @@
           "12.0 and 0.0 and −3.0 and −12",
           "12.0 and 0.0 and -3.0 and -12.0",
           "12.0 and 0.0 and −3.0 and −12.0",
-          "12, 0, -3, -12",
           "12, 0, −3, −12",
           "12, 0, -3, -12.0",
           "12, 0, −3, −12.0",
@@ -14101,7 +14101,7 @@
         ],
         "distractors": [
           {
-            "value": "-12 and -3 and 0 and 12",
+            "value": "-12, -3, 0, 12",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -14109,7 +14109,7 @@
             ]
           },
           {
-            "value": "12 and 0 and -12 and -3",
+            "value": "12, 0, -12, -3",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -14117,7 +14117,7 @@
             ]
           },
           {
-            "value": "-12 and 12 and -3 and 0",
+            "value": "-12, 12, -3, 0",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -14136,7 +14136,7 @@
         "earlier": [
           {
             "prompt": "(a) Write the heights in order, highest first.",
-            "answer": "12 and 0 and -3 and -12"
+            "answer": "12, 0, -3, -12"
           }
         ],
         "context": "sea",
@@ -14207,8 +14207,9 @@
         "parts": 3,
         "stem": "Imagine at 5 a.m. the temperatures were: Nyahururu −3 °C, Kericho 3 °C, Mt Kenya −10 °C, Mombasa 23 °C.",
         "context": "temperatures",
-        "answer": "-10 and -3 and 3 and 23",
+        "answer": "-10, -3, 3, 23",
         "accepted": [
+          "-10, -3, 3, 23",
           "-10 and -3 and 3 and 23",
           "−10 and −3 and 3 and 23",
           "-10 and -3 and 3 and 23.0",
@@ -14241,7 +14242,6 @@
           "−10.0 and −3.0 and 3.0 and 23",
           "-10.0 and -3.0 and 3.0 and 23.0",
           "−10.0 and −3.0 and 3.0 and 23.0",
-          "-10, -3, 3, 23",
           "−10, −3, 3, 23",
           "-10, -3, 3, 23.0",
           "−10, −3, 3, 23.0",
@@ -14323,7 +14323,7 @@
         ],
         "distractors": [
           {
-            "value": "23 and 3 and -3 and -10",
+            "value": "23, 3, -3, -10",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -14331,7 +14331,7 @@
             ]
           },
           {
-            "value": "-3 and -10 and 3 and 23",
+            "value": "-3, -10, 3, 23",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -14339,7 +14339,7 @@
             ]
           },
           {
-            "value": "-3 and 3 and -10 and 23",
+            "value": "-3, 3, -10, 23",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -14358,7 +14358,7 @@
         "earlier": [
           {
             "prompt": "(a) Write the temperatures in order, coldest first.",
-            "answer": "-10 and -3 and 3 and 23"
+            "answer": "-10, -3, 3, 23"
           }
         ],
         "context": "temperatures",
@@ -14425,7 +14425,7 @@
         "earlier": [
           {
             "prompt": "(a) Write the temperatures in order, coldest first.",
-            "answer": "-10 and -3 and 3 and 23"
+            "answer": "-10, -3, 3, 23"
           },
           {
             "prompt": "(b) How many steps on the number line are there from the coldest temperature to the next one on your list?",
@@ -14498,8 +14498,9 @@
         "parts": 3,
         "stem": "Imagine at 5 a.m. the temperatures were: Nyahururu −4 °C, Kericho 8 °C, Mt Kenya −9 °C, Mombasa 20 °C.",
         "context": "temperatures",
-        "answer": "-9 and -4 and 8 and 20",
+        "answer": "-9, -4, 8, 20",
         "accepted": [
+          "-9, -4, 8, 20",
           "-9 and -4 and 8 and 20",
           "−9 and −4 and 8 and 20",
           "-9 and -4 and 8 and 20.0",
@@ -14532,7 +14533,6 @@
           "−9.0 and −4.0 and 8.0 and 20",
           "-9.0 and -4.0 and 8.0 and 20.0",
           "−9.0 and −4.0 and 8.0 and 20.0",
-          "-9, -4, 8, 20",
           "−9, −4, 8, 20",
           "-9, -4, 8, 20.0",
           "−9, −4, 8, 20.0",
@@ -14614,7 +14614,7 @@
         ],
         "distractors": [
           {
-            "value": "20 and 8 and -4 and -9",
+            "value": "20, 8, -4, -9",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -14622,7 +14622,7 @@
             ]
           },
           {
-            "value": "-4 and -9 and 8 and 20",
+            "value": "-4, -9, 8, 20",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -14630,7 +14630,7 @@
             ]
           },
           {
-            "value": "-4 and 8 and -9 and 20",
+            "value": "-4, 8, -9, 20",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -14649,7 +14649,7 @@
         "earlier": [
           {
             "prompt": "(a) Write the temperatures in order, coldest first.",
-            "answer": "-9 and -4 and 8 and 20"
+            "answer": "-9, -4, 8, 20"
           }
         ],
         "context": "temperatures",
@@ -14716,7 +14716,7 @@
         "earlier": [
           {
             "prompt": "(a) Write the temperatures in order, coldest first.",
-            "answer": "-9 and -4 and 8 and 20"
+            "answer": "-9, -4, 8, 20"
           },
           {
             "prompt": "(b) How many steps on the number line are there from the coldest temperature to the next one on your list?",
@@ -14789,8 +14789,9 @@
         "parts": 2,
         "stem": "The money positions of three shopkeepers, in KSh, are: Mary −50, David 50, Grace −10. A minus sign means the shopkeeper owes money.",
         "context": "shopkeepers",
-        "answer": "-50 and -10 and 50",
+        "answer": "-50, -10, 50",
         "accepted": [
+          "-50, -10, 50",
           "-50 and -10 and 50",
           "−50 and −10 and 50",
           "-50 and -10 and 50.0",
@@ -14863,7 +14864,6 @@
           "−50.00 and −10.00 and +50",
           "-50.00 and -10.00 and 50.00",
           "−50.00 and −10.00 and 50.00",
-          "-50, -10, 50",
           "−50, −10, 50",
           "-50, -10, 50.0",
           "−50, −10, 50.0",
@@ -15023,7 +15023,7 @@
         ],
         "distractors": [
           {
-            "value": "50 and -10 and -50",
+            "value": "50, -10, -50",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -15031,7 +15031,7 @@
             ]
           },
           {
-            "value": "-10 and -50 and 50",
+            "value": "-10, -50, 50",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -15050,7 +15050,7 @@
         "earlier": [
           {
             "prompt": "(a) Write the money positions in order, lowest first.",
-            "answer": "-50 and -10 and 50"
+            "answer": "-50, -10, 50"
           }
         ],
         "context": "shopkeepers",
@@ -15117,8 +15117,9 @@
         "parts": 3,
         "stem": "Imagine at 5 a.m. the temperatures were: Nyahururu −1 °C, Kericho 6 °C, Mt Kenya −10 °C, Mombasa 19 °C.",
         "context": "temperatures",
-        "answer": "-10 and -1 and 6 and 19",
+        "answer": "-10, -1, 6, 19",
         "accepted": [
+          "-10, -1, 6, 19",
           "-10 and -1 and 6 and 19",
           "−10 and −1 and 6 and 19",
           "-10 and -1 and 6 and 19.0",
@@ -15151,7 +15152,6 @@
           "−10.0 and −1.0 and 6.0 and 19",
           "-10.0 and -1.0 and 6.0 and 19.0",
           "−10.0 and −1.0 and 6.0 and 19.0",
-          "-10, -1, 6, 19",
           "−10, −1, 6, 19",
           "-10, -1, 6, 19.0",
           "−10, −1, 6, 19.0",
@@ -15233,7 +15233,7 @@
         ],
         "distractors": [
           {
-            "value": "19 and 6 and -1 and -10",
+            "value": "19, 6, -1, -10",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -15241,7 +15241,7 @@
             ]
           },
           {
-            "value": "-1 and -10 and 6 and 19",
+            "value": "-1, -10, 6, 19",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -15249,7 +15249,7 @@
             ]
           },
           {
-            "value": "-1 and 6 and -10 and 19",
+            "value": "-1, 6, -10, 19",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -15268,7 +15268,7 @@
         "earlier": [
           {
             "prompt": "(a) Write the temperatures in order, coldest first.",
-            "answer": "-10 and -1 and 6 and 19"
+            "answer": "-10, -1, 6, 19"
           }
         ],
         "context": "temperatures",
@@ -15335,7 +15335,7 @@
         "earlier": [
           {
             "prompt": "(a) Write the temperatures in order, coldest first.",
-            "answer": "-10 and -1 and 6 and 19"
+            "answer": "-10, -1, 6, 19"
           },
           {
             "prompt": "(b) How many steps on the number line are there from the coldest temperature to the next one on your list?",
@@ -15408,8 +15408,9 @@
         "parts": 2,
         "stem": "Sea level is 0 m. A diver is at −15 m, a bird is at 11 m, a fish is at −2 m and a boat is at 0 m.",
         "context": "sea",
-        "answer": "11 and 0 and -2 and -15",
+        "answer": "11, 0, -2, -15",
         "accepted": [
+          "11, 0, -2, -15",
           "11 and 0 and -2 and -15",
           "11 and 0 and −2 and −15",
           "11 and 0 and -2 and -15.0",
@@ -15442,7 +15443,6 @@
           "11.0 and 0.0 and −2.0 and −15",
           "11.0 and 0.0 and -2.0 and -15.0",
           "11.0 and 0.0 and −2.0 and −15.0",
-          "11, 0, -2, -15",
           "11, 0, −2, −15",
           "11, 0, -2, -15.0",
           "11, 0, −2, −15.0",
@@ -15524,7 +15524,7 @@
         ],
         "distractors": [
           {
-            "value": "-15 and -2 and 0 and 11",
+            "value": "-15, -2, 0, 11",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -15532,7 +15532,7 @@
             ]
           },
           {
-            "value": "11 and 0 and -15 and -2",
+            "value": "11, 0, -15, -2",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -15540,7 +15540,7 @@
             ]
           },
           {
-            "value": "-15 and 11 and -2 and 0",
+            "value": "-15, 11, -2, 0",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -15559,7 +15559,7 @@
         "earlier": [
           {
             "prompt": "(a) Write the heights in order, highest first.",
-            "answer": "11 and 0 and -2 and -15"
+            "answer": "11, 0, -2, -15"
           }
         ],
         "context": "sea",
@@ -15638,8 +15638,9 @@
         "parts": 3,
         "stem": "Imagine at 5 a.m. the temperatures were: Nyahururu −3 °C, Kericho 2 °C, Mt Kenya −8 °C, Mombasa 18 °C.",
         "context": "temperatures",
-        "answer": "-8 and -3 and 2 and 18",
+        "answer": "-8, -3, 2, 18",
         "accepted": [
+          "-8, -3, 2, 18",
           "-8 and -3 and 2 and 18",
           "−8 and −3 and 2 and 18",
           "-8 and -3 and 2 and 18.0",
@@ -15672,7 +15673,6 @@
           "−8.0 and −3.0 and 2.0 and 18",
           "-8.0 and -3.0 and 2.0 and 18.0",
           "−8.0 and −3.0 and 2.0 and 18.0",
-          "-8, -3, 2, 18",
           "−8, −3, 2, 18",
           "-8, -3, 2, 18.0",
           "−8, −3, 2, 18.0",
@@ -15754,7 +15754,7 @@
         ],
         "distractors": [
           {
-            "value": "18 and 2 and -3 and -8",
+            "value": "18, 2, -3, -8",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -15762,7 +15762,7 @@
             ]
           },
           {
-            "value": "-3 and -8 and 2 and 18",
+            "value": "-3, -8, 2, 18",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -15770,7 +15770,7 @@
             ]
           },
           {
-            "value": "2 and -3 and -8 and 18",
+            "value": "2, -3, -8, 18",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -15789,7 +15789,7 @@
         "earlier": [
           {
             "prompt": "(a) Write the temperatures in order, coldest first.",
-            "answer": "-8 and -3 and 2 and 18"
+            "answer": "-8, -3, 2, 18"
           }
         ],
         "context": "temperatures",
@@ -15856,7 +15856,7 @@
         "earlier": [
           {
             "prompt": "(a) Write the temperatures in order, coldest first.",
-            "answer": "-8 and -3 and 2 and 18"
+            "answer": "-8, -3, 2, 18"
           },
           {
             "prompt": "(b) How many steps on the number line are there from the coldest temperature to the next one on your list?",
@@ -15926,8 +15926,9 @@
         "parts": 2,
         "stem": "The money positions of three shopkeepers, in KSh, are: Mary −70, David 20, Grace −10. A minus sign means the shopkeeper owes money.",
         "context": "shopkeepers",
-        "answer": "-70 and -10 and 20",
+        "answer": "-70, -10, 20",
         "accepted": [
+          "-70, -10, 20",
           "-70 and -10 and 20",
           "−70 and −10 and 20",
           "-70 and -10 and 20.0",
@@ -16000,7 +16001,6 @@
           "−70.00 and −10.00 and +20",
           "-70.00 and -10.00 and 20.00",
           "−70.00 and −10.00 and 20.00",
-          "-70, -10, 20",
           "−70, −10, 20",
           "-70, -10, 20.0",
           "−70, −10, 20.0",
@@ -16160,7 +16160,7 @@
         ],
         "distractors": [
           {
-            "value": "20 and -10 and -70",
+            "value": "20, -10, -70",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -16168,7 +16168,7 @@
             ]
           },
           {
-            "value": "-10 and -70 and 20",
+            "value": "-10, -70, 20",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -16176,7 +16176,7 @@
             ]
           },
           {
-            "value": "-10 and 20 and -70",
+            "value": "-10, 20, -70",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -16195,7 +16195,7 @@
         "earlier": [
           {
             "prompt": "(a) Write the money positions in order, lowest first.",
-            "answer": "-70 and -10 and 20"
+            "answer": "-70, -10, 20"
           }
         ],
         "context": "shopkeepers",
@@ -16270,8 +16270,9 @@
         "parts": 3,
         "stem": "Imagine at 5 a.m. the temperatures were: Nyahururu −3 °C, Kericho 4 °C, Mt Kenya −12 °C, Mombasa 23 °C.",
         "context": "temperatures",
-        "answer": "-12 and -3 and 4 and 23",
+        "answer": "-12, -3, 4, 23",
         "accepted": [
+          "-12, -3, 4, 23",
           "-12 and -3 and 4 and 23",
           "−12 and −3 and 4 and 23",
           "-12 and -3 and 4 and 23.0",
@@ -16304,7 +16305,6 @@
           "−12.0 and −3.0 and 4.0 and 23",
           "-12.0 and -3.0 and 4.0 and 23.0",
           "−12.0 and −3.0 and 4.0 and 23.0",
-          "-12, -3, 4, 23",
           "−12, −3, 4, 23",
           "-12, -3, 4, 23.0",
           "−12, −3, 4, 23.0",
@@ -16386,7 +16386,7 @@
         ],
         "distractors": [
           {
-            "value": "23 and 4 and -3 and -12",
+            "value": "23, 4, -3, -12",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -16394,7 +16394,7 @@
             ]
           },
           {
-            "value": "-3 and -12 and 4 and 23",
+            "value": "-3, -12, 4, 23",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -16402,7 +16402,7 @@
             ]
           },
           {
-            "value": "-3 and 4 and -12 and 23",
+            "value": "-3, 4, -12, 23",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -16421,7 +16421,7 @@
         "earlier": [
           {
             "prompt": "(a) Write the temperatures in order, coldest first.",
-            "answer": "-12 and -3 and 4 and 23"
+            "answer": "-12, -3, 4, 23"
           }
         ],
         "context": "temperatures",
@@ -16488,7 +16488,7 @@
         "earlier": [
           {
             "prompt": "(a) Write the temperatures in order, coldest first.",
-            "answer": "-12 and -3 and 4 and 23"
+            "answer": "-12, -3, 4, 23"
           },
           {
             "prompt": "(b) How many steps on the number line are there from the coldest temperature to the next one on your list?",
@@ -16561,8 +16561,9 @@
         "parts": 3,
         "stem": "Imagine at 5 a.m. the temperatures were: Nyahururu −3 °C, Kericho 1 °C, Mt Kenya −6 °C, Mombasa 24 °C.",
         "context": "temperatures",
-        "answer": "-6 and -3 and 1 and 24",
+        "answer": "-6, -3, 1, 24",
         "accepted": [
+          "-6, -3, 1, 24",
           "-6 and -3 and 1 and 24",
           "−6 and −3 and 1 and 24",
           "-6 and -3 and 1 and 24.0",
@@ -16595,7 +16596,6 @@
           "−6.0 and −3.0 and 1.0 and 24",
           "-6.0 and -3.0 and 1.0 and 24.0",
           "−6.0 and −3.0 and 1.0 and 24.0",
-          "-6, -3, 1, 24",
           "−6, −3, 1, 24",
           "-6, -3, 1, 24.0",
           "−6, −3, 1, 24.0",
@@ -16677,7 +16677,7 @@
         ],
         "distractors": [
           {
-            "value": "24 and 1 and -3 and -6",
+            "value": "24, 1, -3, -6",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -16685,7 +16685,7 @@
             ]
           },
           {
-            "value": "-3 and -6 and 1 and 24",
+            "value": "-3, -6, 1, 24",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -16693,7 +16693,7 @@
             ]
           },
           {
-            "value": "1 and -3 and -6 and 24",
+            "value": "1, -3, -6, 24",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -16712,7 +16712,7 @@
         "earlier": [
           {
             "prompt": "(a) Write the temperatures in order, coldest first.",
-            "answer": "-6 and -3 and 1 and 24"
+            "answer": "-6, -3, 1, 24"
           }
         ],
         "context": "temperatures",
@@ -16771,7 +16771,7 @@
         "earlier": [
           {
             "prompt": "(a) Write the temperatures in order, coldest first.",
-            "answer": "-6 and -3 and 1 and 24"
+            "answer": "-6, -3, 1, 24"
           },
           {
             "prompt": "(b) How many steps on the number line are there from the coldest temperature to the next one on your list?",
@@ -16841,8 +16841,9 @@
         "parts": 2,
         "stem": "The money positions of three shopkeepers, in KSh, are: Mary −60, David 20, Grace −80. A minus sign means the shopkeeper owes money.",
         "context": "shopkeepers",
-        "answer": "-80 and -60 and 20",
+        "answer": "-80, -60, 20",
         "accepted": [
+          "-80, -60, 20",
           "-80 and -60 and 20",
           "−80 and −60 and 20",
           "-80 and -60 and 20.0",
@@ -16915,7 +16916,6 @@
           "−80.00 and −60.00 and +20",
           "-80.00 and -60.00 and 20.00",
           "−80.00 and −60.00 and 20.00",
-          "-80, -60, 20",
           "−80, −60, 20",
           "-80, -60, 20.0",
           "−80, −60, 20.0",
@@ -17075,7 +17075,7 @@
         ],
         "distractors": [
           {
-            "value": "20 and -60 and -80",
+            "value": "20, -60, -80",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -17083,7 +17083,7 @@
             ]
           },
           {
-            "value": "-60 and -80 and 20",
+            "value": "-60, -80, 20",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -17102,7 +17102,7 @@
         "earlier": [
           {
             "prompt": "(a) Write the money positions in order, lowest first.",
-            "answer": "-80 and -60 and 20"
+            "answer": "-80, -60, 20"
           }
         ],
         "context": "shopkeepers",
@@ -17177,8 +17177,9 @@
         "parts": 3,
         "stem": "Imagine at 5 a.m. the temperatures were: Nyahururu −3 °C, Kericho 4 °C, Mt Kenya −6 °C, Mombasa 23 °C.",
         "context": "temperatures",
-        "answer": "-6 and -3 and 4 and 23",
+        "answer": "-6, -3, 4, 23",
         "accepted": [
+          "-6, -3, 4, 23",
           "-6 and -3 and 4 and 23",
           "−6 and −3 and 4 and 23",
           "-6 and -3 and 4 and 23.0",
@@ -17211,7 +17212,6 @@
           "−6.0 and −3.0 and 4.0 and 23",
           "-6.0 and -3.0 and 4.0 and 23.0",
           "−6.0 and −3.0 and 4.0 and 23.0",
-          "-6, -3, 4, 23",
           "−6, −3, 4, 23",
           "-6, -3, 4, 23.0",
           "−6, −3, 4, 23.0",
@@ -17293,7 +17293,7 @@
         ],
         "distractors": [
           {
-            "value": "23 and 4 and -3 and -6",
+            "value": "23, 4, -3, -6",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -17301,7 +17301,7 @@
             ]
           },
           {
-            "value": "-3 and -6 and 4 and 23",
+            "value": "-3, -6, 4, 23",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -17309,7 +17309,7 @@
             ]
           },
           {
-            "value": "-3 and 4 and -6 and 23",
+            "value": "-3, 4, -6, 23",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -17328,7 +17328,7 @@
         "earlier": [
           {
             "prompt": "(a) Write the temperatures in order, coldest first.",
-            "answer": "-6 and -3 and 4 and 23"
+            "answer": "-6, -3, 4, 23"
           }
         ],
         "context": "temperatures",
@@ -17387,7 +17387,7 @@
         "earlier": [
           {
             "prompt": "(a) Write the temperatures in order, coldest first.",
-            "answer": "-6 and -3 and 4 and 23"
+            "answer": "-6, -3, 4, 23"
           },
           {
             "prompt": "(b) How many steps on the number line are there from the coldest temperature to the next one on your list?",
@@ -17457,8 +17457,9 @@
         "parts": 3,
         "stem": "Imagine at 5 a.m. the temperatures were: Nyahururu −2 °C, Kericho 1 °C, Mt Kenya −9 °C, Mombasa 22 °C.",
         "context": "temperatures",
-        "answer": "-9 and -2 and 1 and 22",
+        "answer": "-9, -2, 1, 22",
         "accepted": [
+          "-9, -2, 1, 22",
           "-9 and -2 and 1 and 22",
           "−9 and −2 and 1 and 22",
           "-9 and -2 and 1 and 22.0",
@@ -17491,7 +17492,6 @@
           "−9.0 and −2.0 and 1.0 and 22",
           "-9.0 and -2.0 and 1.0 and 22.0",
           "−9.0 and −2.0 and 1.0 and 22.0",
-          "-9, -2, 1, 22",
           "−9, −2, 1, 22",
           "-9, -2, 1, 22.0",
           "−9, −2, 1, 22.0",
@@ -17573,7 +17573,7 @@
         ],
         "distractors": [
           {
-            "value": "22 and 1 and -2 and -9",
+            "value": "22, 1, -2, -9",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -17581,7 +17581,7 @@
             ]
           },
           {
-            "value": "-2 and -9 and 1 and 22",
+            "value": "-2, -9, 1, 22",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -17589,7 +17589,7 @@
             ]
           },
           {
-            "value": "1 and -2 and -9 and 22",
+            "value": "1, -2, -9, 22",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -17608,7 +17608,7 @@
         "earlier": [
           {
             "prompt": "(a) Write the temperatures in order, coldest first.",
-            "answer": "-9 and -2 and 1 and 22"
+            "answer": "-9, -2, 1, 22"
           }
         ],
         "context": "temperatures",
@@ -17675,7 +17675,7 @@
         "earlier": [
           {
             "prompt": "(a) Write the temperatures in order, coldest first.",
-            "answer": "-9 and -2 and 1 and 22"
+            "answer": "-9, -2, 1, 22"
           },
           {
             "prompt": "(b) How many steps on the number line are there from the coldest temperature to the next one on your list?",
@@ -17745,8 +17745,9 @@
         "parts": 2,
         "stem": "Sea level is 0 m. A diver is at −10 m, a bird is at 11 m, a fish is at −2 m and a boat is at 0 m.",
         "context": "sea",
-        "answer": "11 and 0 and -2 and -10",
+        "answer": "11, 0, -2, -10",
         "accepted": [
+          "11, 0, -2, -10",
           "11 and 0 and -2 and -10",
           "11 and 0 and −2 and −10",
           "11 and 0 and -2 and -10.0",
@@ -17779,7 +17780,6 @@
           "11.0 and 0.0 and −2.0 and −10",
           "11.0 and 0.0 and -2.0 and -10.0",
           "11.0 and 0.0 and −2.0 and −10.0",
-          "11, 0, -2, -10",
           "11, 0, −2, −10",
           "11, 0, -2, -10.0",
           "11, 0, −2, −10.0",
@@ -17861,7 +17861,7 @@
         ],
         "distractors": [
           {
-            "value": "-10 and -2 and 0 and 11",
+            "value": "-10, -2, 0, 11",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -17869,7 +17869,7 @@
             ]
           },
           {
-            "value": "11 and 0 and -10 and -2",
+            "value": "11, 0, -10, -2",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -17877,7 +17877,7 @@
             ]
           },
           {
-            "value": "11 and -10 and -2 and 0",
+            "value": "11, -10, -2, 0",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -17896,7 +17896,7 @@
         "earlier": [
           {
             "prompt": "(a) Write the heights in order, highest first.",
-            "answer": "11 and 0 and -2 and -10"
+            "answer": "11, 0, -2, -10"
           }
         ],
         "context": "sea",
@@ -17969,8 +17969,9 @@
         "part": 1,
         "parts": 2,
         "context": null,
-        "answer": "-9 and -6 and -3 and 0 and 3 and 4",
+        "answer": "-9, -6, -3, 0, 3, 4",
         "accepted": [
+          "-9, -6, -3, 0, 3, 4",
           "-9 and -6 and -3 and 0 and 3 and 4",
           "−9 and −6 and −3 and 0 and 3 and 4",
           "-9 and -6 and -3 and 0 and 3 and 4.0",
@@ -18099,7 +18100,6 @@
           "−9.0 and −6.0 and −3.0 and 0.0 and 3.0 and 4",
           "-9.0 and -6.0 and -3.0 and 0.0 and 3.0 and 4.0",
           "−9.0 and −6.0 and −3.0 and 0.0 and 3.0 and 4.0",
-          "-9, -6, -3, 0, 3, 4",
           "−9, −6, −3, 0, 3, 4",
           "-9, -6, -3, 0, 3, 4.0",
           "−9, −6, −3, 0, 3, 4.0",
@@ -18374,7 +18374,7 @@
         ],
         "distractors": [
           {
-            "value": "-3 and -6 and -9 and 0 and 3 and 4",
+            "value": "-3, -6, -9, 0, 3, 4",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -18382,7 +18382,7 @@
             ]
           },
           {
-            "value": "0 and -3 and 3 and 4 and -6 and -9",
+            "value": "0, -3, 3, 4, -6, -9",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -18390,7 +18390,7 @@
             ]
           },
           {
-            "value": "4 and 3 and 0 and -3 and -6 and -9",
+            "value": "4, 3, 0, -3, -6, -9",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -18408,7 +18408,7 @@
         "earlier": [
           {
             "prompt": "(a) Write 4, 3, 0, −6, −9, −3 in order of size, smallest first.",
-            "answer": "-9 and -6 and -3 and 0 and 3 and 4"
+            "answer": "-9, -6, -3, 0, 3, 4"
           }
         ],
         "context": null,
@@ -18465,8 +18465,9 @@
         "parts": 2,
         "stem": "Sea level is 0 m. A diver is at −11 m, a bird is at 7 m, a fish is at −6 m and a boat is at 0 m.",
         "context": "sea",
-        "answer": "7 and 0 and -6 and -11",
+        "answer": "7, 0, -6, -11",
         "accepted": [
+          "7, 0, -6, -11",
           "7 and 0 and -6 and -11",
           "7 and 0 and −6 and −11",
           "7 and 0 and -6 and -11.0",
@@ -18499,7 +18500,6 @@
           "7.0 and 0.0 and −6.0 and −11",
           "7.0 and 0.0 and -6.0 and -11.0",
           "7.0 and 0.0 and −6.0 and −11.0",
-          "7, 0, -6, -11",
           "7, 0, −6, −11",
           "7, 0, -6, -11.0",
           "7, 0, −6, −11.0",
@@ -18581,7 +18581,7 @@
         ],
         "distractors": [
           {
-            "value": "-11 and -6 and 0 and 7",
+            "value": "-11, -6, 0, 7",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -18589,7 +18589,7 @@
             ]
           },
           {
-            "value": "7 and 0 and -11 and -6",
+            "value": "7, 0, -11, -6",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -18597,7 +18597,7 @@
             ]
           },
           {
-            "value": "-11 and 7 and -6 and 0",
+            "value": "-11, 7, -6, 0",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -18616,7 +18616,7 @@
         "earlier": [
           {
             "prompt": "(a) Write the heights in order, highest first.",
-            "answer": "7 and 0 and -6 and -11"
+            "answer": "7, 0, -6, -11"
           }
         ],
         "context": "sea",
@@ -18689,8 +18689,9 @@
         "part": 1,
         "parts": 2,
         "context": null,
-        "answer": "-8 and -4 and -3 and 0 and 2 and 3",
+        "answer": "-8, -4, -3, 0, 2, 3",
         "accepted": [
+          "-8, -4, -3, 0, 2, 3",
           "-8 and -4 and -3 and 0 and 2 and 3",
           "−8 and −4 and −3 and 0 and 2 and 3",
           "-8 and -4 and -3 and 0 and 2 and 3.0",
@@ -18819,7 +18820,6 @@
           "−8.0 and −4.0 and −3.0 and 0.0 and 2.0 and 3",
           "-8.0 and -4.0 and -3.0 and 0.0 and 2.0 and 3.0",
           "−8.0 and −4.0 and −3.0 and 0.0 and 2.0 and 3.0",
-          "-8, -4, -3, 0, 2, 3",
           "−8, −4, −3, 0, 2, 3",
           "-8, -4, -3, 0, 2, 3.0",
           "−8, −4, −3, 0, 2, 3.0",
@@ -19094,7 +19094,7 @@
         ],
         "distractors": [
           {
-            "value": "-3 and -4 and -8 and 0 and 2 and 3",
+            "value": "-3, -4, -8, 0, 2, 3",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -19102,7 +19102,7 @@
             ]
           },
           {
-            "value": "0 and 2 and -3 and 3 and -4 and -8",
+            "value": "0, 2, -3, 3, -4, -8",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -19110,7 +19110,7 @@
             ]
           },
           {
-            "value": "3 and 2 and 0 and -3 and -4 and -8",
+            "value": "3, 2, 0, -3, -4, -8",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -19128,7 +19128,7 @@
         "earlier": [
           {
             "prompt": "(a) Write −8, 0, −4, 2, −3, 3 in order of size, smallest first.",
-            "answer": "-8 and -4 and -3 and 0 and 2 and 3"
+            "answer": "-8, -4, -3, 0, 2, 3"
           }
         ],
         "context": null,
@@ -19185,8 +19185,9 @@
         "parts": 3,
         "stem": "Imagine at 5 a.m. the temperatures were: Nyahururu −1 °C, Kericho 7 °C, Mt Kenya −12 °C, Mombasa 18 °C.",
         "context": "temperatures",
-        "answer": "-12 and -1 and 7 and 18",
+        "answer": "-12, -1, 7, 18",
         "accepted": [
+          "-12, -1, 7, 18",
           "-12 and -1 and 7 and 18",
           "−12 and −1 and 7 and 18",
           "-12 and -1 and 7 and 18.0",
@@ -19219,7 +19220,6 @@
           "−12.0 and −1.0 and 7.0 and 18",
           "-12.0 and -1.0 and 7.0 and 18.0",
           "−12.0 and −1.0 and 7.0 and 18.0",
-          "-12, -1, 7, 18",
           "−12, −1, 7, 18",
           "-12, -1, 7, 18.0",
           "−12, −1, 7, 18.0",
@@ -19301,7 +19301,7 @@
         ],
         "distractors": [
           {
-            "value": "18 and 7 and -1 and -12",
+            "value": "18, 7, -1, -12",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -19309,7 +19309,7 @@
             ]
           },
           {
-            "value": "-1 and -12 and 7 and 18",
+            "value": "-1, -12, 7, 18",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -19317,7 +19317,7 @@
             ]
           },
           {
-            "value": "-1 and 7 and -12 and 18",
+            "value": "-1, 7, -12, 18",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -19336,7 +19336,7 @@
         "earlier": [
           {
             "prompt": "(a) Write the temperatures in order, coldest first.",
-            "answer": "-12 and -1 and 7 and 18"
+            "answer": "-12, -1, 7, 18"
           }
         ],
         "context": "temperatures",
@@ -19403,7 +19403,7 @@
         "earlier": [
           {
             "prompt": "(a) Write the temperatures in order, coldest first.",
-            "answer": "-12 and -1 and 7 and 18"
+            "answer": "-12, -1, 7, 18"
           },
           {
             "prompt": "(b) How many steps on the number line are there from the coldest temperature to the next one on your list?",
@@ -19473,8 +19473,9 @@
         "parts": 3,
         "stem": "Imagine at 5 a.m. the temperatures were: Nyahururu −2 °C, Kericho 4 °C, Mt Kenya −8 °C, Mombasa 18 °C.",
         "context": "temperatures",
-        "answer": "-8 and -2 and 4 and 18",
+        "answer": "-8, -2, 4, 18",
         "accepted": [
+          "-8, -2, 4, 18",
           "-8 and -2 and 4 and 18",
           "−8 and −2 and 4 and 18",
           "-8 and -2 and 4 and 18.0",
@@ -19507,7 +19508,6 @@
           "−8.0 and −2.0 and 4.0 and 18",
           "-8.0 and -2.0 and 4.0 and 18.0",
           "−8.0 and −2.0 and 4.0 and 18.0",
-          "-8, -2, 4, 18",
           "−8, −2, 4, 18",
           "-8, -2, 4, 18.0",
           "−8, −2, 4, 18.0",
@@ -19589,7 +19589,7 @@
         ],
         "distractors": [
           {
-            "value": "18 and 4 and -2 and -8",
+            "value": "18, 4, -2, -8",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -19597,7 +19597,7 @@
             ]
           },
           {
-            "value": "-2 and -8 and 4 and 18",
+            "value": "-2, -8, 4, 18",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -19605,7 +19605,7 @@
             ]
           },
           {
-            "value": "-2 and 4 and -8 and 18",
+            "value": "-2, 4, -8, 18",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -19624,7 +19624,7 @@
         "earlier": [
           {
             "prompt": "(a) Write the temperatures in order, coldest first.",
-            "answer": "-8 and -2 and 4 and 18"
+            "answer": "-8, -2, 4, 18"
           }
         ],
         "context": "temperatures",
@@ -19691,7 +19691,7 @@
         "earlier": [
           {
             "prompt": "(a) Write the temperatures in order, coldest first.",
-            "answer": "-8 and -2 and 4 and 18"
+            "answer": "-8, -2, 4, 18"
           },
           {
             "prompt": "(b) How many steps on the number line are there from the coldest temperature to the next one on your list?",
@@ -19764,8 +19764,9 @@
         "parts": 3,
         "stem": "Imagine at 5 a.m. the temperatures were: Nyahururu −1 °C, Kericho 2 °C, Mt Kenya −7 °C, Mombasa 21 °C.",
         "context": "temperatures",
-        "answer": "-7 and -1 and 2 and 21",
+        "answer": "-7, -1, 2, 21",
         "accepted": [
+          "-7, -1, 2, 21",
           "-7 and -1 and 2 and 21",
           "−7 and −1 and 2 and 21",
           "-7 and -1 and 2 and 21.0",
@@ -19798,7 +19799,6 @@
           "−7.0 and −1.0 and 2.0 and 21",
           "-7.0 and -1.0 and 2.0 and 21.0",
           "−7.0 and −1.0 and 2.0 and 21.0",
-          "-7, -1, 2, 21",
           "−7, −1, 2, 21",
           "-7, -1, 2, 21.0",
           "−7, −1, 2, 21.0",
@@ -19880,7 +19880,7 @@
         ],
         "distractors": [
           {
-            "value": "21 and 2 and -1 and -7",
+            "value": "21, 2, -1, -7",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -19888,7 +19888,7 @@
             ]
           },
           {
-            "value": "-1 and -7 and 2 and 21",
+            "value": "-1, -7, 2, 21",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -19896,7 +19896,7 @@
             ]
           },
           {
-            "value": "-1 and 2 and -7 and 21",
+            "value": "-1, 2, -7, 21",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -19915,7 +19915,7 @@
         "earlier": [
           {
             "prompt": "(a) Write the temperatures in order, coldest first.",
-            "answer": "-7 and -1 and 2 and 21"
+            "answer": "-7, -1, 2, 21"
           }
         ],
         "context": "temperatures",
@@ -19982,7 +19982,7 @@
         "earlier": [
           {
             "prompt": "(a) Write the temperatures in order, coldest first.",
-            "answer": "-7 and -1 and 2 and 21"
+            "answer": "-7, -1, 2, 21"
           },
           {
             "prompt": "(b) How many steps on the number line are there from the coldest temperature to the next one on your list?",
@@ -20055,8 +20055,9 @@
         "parts": 2,
         "stem": "Sea level is 0 m. A diver is at −9 m, a bird is at 5 m, a fish is at −6 m and a boat is at 0 m.",
         "context": "sea",
-        "answer": "5 and 0 and -6 and -9",
+        "answer": "5, 0, -6, -9",
         "accepted": [
+          "5, 0, -6, -9",
           "5 and 0 and -6 and -9",
           "5 and 0 and −6 and −9",
           "5 and 0 and -6 and -9.0",
@@ -20089,7 +20090,6 @@
           "5.0 and 0.0 and −6.0 and −9",
           "5.0 and 0.0 and -6.0 and -9.0",
           "5.0 and 0.0 and −6.0 and −9.0",
-          "5, 0, -6, -9",
           "5, 0, −6, −9",
           "5, 0, -6, -9.0",
           "5, 0, −6, −9.0",
@@ -20171,7 +20171,7 @@
         ],
         "distractors": [
           {
-            "value": "-9 and -6 and 0 and 5",
+            "value": "-9, -6, 0, 5",
             "mistakeId": "INT-8.02/m3",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -20179,7 +20179,7 @@
             ]
           },
           {
-            "value": "5 and 0 and -9 and -6",
+            "value": "5, 0, -9, -6",
             "mistakeId": "INT-8.02/m1",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -20187,7 +20187,7 @@
             ]
           },
           {
-            "value": "-9 and -6 and 5 and 0",
+            "value": "-9, -6, 5, 0",
             "mistakeId": "INT-8.02/m2",
             "failingStep": "INT-8.02/s3",
             "reveals": [
@@ -20206,7 +20206,7 @@
         "earlier": [
           {
             "prompt": "(a) Write the heights in order, highest first.",
-            "answer": "5 and 0 and -6 and -9"
+            "answer": "5, 0, -6, -9"
           }
         ],
         "context": "sea",

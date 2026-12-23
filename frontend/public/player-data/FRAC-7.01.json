@@ -3463,12 +3463,12 @@
         "id": "FRAC-7.01/f1-01",
         "prompt": "Put these fractions in order, largest first: 7/9, 1/4, 2/3. Type them with a comma between each.",
         "context": null,
-        "answer": "7/9 and 2/3 and 1/4",
+        "answer": "7/9, 2/3, 1/4",
         "accepted": [
+          "7/9, 2/3, 1/4",
           "7/9 and 2/3 and 1/4",
           "7/9 and 2/3 and 0.25",
           "7/9 and 2/3 and 0.250",
-          "7/9, 2/3, 1/4",
           "7/9, 2/3, 0.25",
           "7/9, 2/3, 0.250",
           "7/9 2/3 1/4",
@@ -3492,7 +3492,7 @@
         ],
         "distractors": [
           {
-            "value": "1/4 and 2/3 and 7/9",
+            "value": "1/4, 2/3, 7/9",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -3500,7 +3500,7 @@
             ]
           },
           {
-            "value": "2/3 and 7/9 and 1/4",
+            "value": "2/3, 7/9, 1/4",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -3561,8 +3561,9 @@
         "id": "FRAC-7.01/f3-01",
         "prompt": "Arrange these fractions in ascending order, smallest first: 3/4, 1/2, 2/5. Type them with a comma between each.",
         "context": null,
-        "answer": "2/5 and 1/2 and 3/4",
+        "answer": "2/5, 1/2, 3/4",
         "accepted": [
+          "2/5, 1/2, 3/4",
           "2/5 and 1/2 and 3/4",
           "2/5 and 1/2 and 0.75",
           "2/5 and 1/2 and 0.750",
@@ -3590,7 +3591,6 @@
           "0.40 and 0.50 and 3/4",
           "0.40 and 0.50 and 0.75",
           "0.40 and 0.50 and 0.750",
-          "2/5, 1/2, 3/4",
           "2/5, 1/2, 0.75",
           "2/5, 1/2, 0.750",
           "2/5, 0.5, 3/4",
@@ -3662,7 +3662,7 @@
         ],
         "distractors": [
           {
-            "value": "3/4 and 1/2 and 2/5",
+            "value": "3/4, 1/2, 2/5",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -3670,7 +3670,7 @@
             ]
           },
           {
-            "value": "1/2 and 2/5 and 3/4",
+            "value": "1/2, 2/5, 3/4",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -3881,8 +3881,9 @@
         "id": "FRAC-7.01/f8-01",
         "prompt": "Arrange these fractions in ascending order, smallest first: 7/10, 1/8, 1/10. Type them with a comma between each.",
         "context": null,
-        "answer": "1/10 and 1/8 and 7/10",
+        "answer": "1/10, 1/8, 7/10",
         "accepted": [
+          "1/10, 1/8, 7/10",
           "1/10 and 1/8 and 7/10",
           "1/10 and 1/8 and 0.7",
           "1/10 and 1/8 and 0.70",
@@ -3910,7 +3911,6 @@
           "0.10 and 0.1250 and 7/10",
           "0.10 and 0.1250 and 0.7",
           "0.10 and 0.1250 and 0.70",
-          "1/10, 1/8, 7/10",
           "1/10, 1/8, 0.7",
           "1/10, 1/8, 0.70",
           "1/10, 0.125, 7/10",
@@ -3982,7 +3982,7 @@
         ],
         "distractors": [
           {
-            "value": "7/10 and 1/8 and 1/10",
+            "value": "7/10, 1/8, 1/10",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -3990,7 +3990,7 @@
             ]
           },
           {
-            "value": "1/8 and 1/10 and 7/10",
+            "value": "1/8, 1/10, 7/10",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -4104,12 +4104,12 @@
         "id": "FRAC-7.01/f11-01",
         "prompt": "Put these fractions in order, largest first: 5/6, 1/6, 1/8. Type them with a comma between each.",
         "context": null,
-        "answer": "5/6 and 1/6 and 1/8",
+        "answer": "5/6, 1/6, 1/8",
         "accepted": [
+          "5/6, 1/6, 1/8",
           "5/6 and 1/6 and 1/8",
           "5/6 and 1/6 and 0.125",
           "5/6 and 1/6 and 0.1250",
-          "5/6, 1/6, 1/8",
           "5/6, 1/6, 0.125",
           "5/6, 1/6, 0.1250",
           "5/6 1/6 1/8",
@@ -4133,7 +4133,7 @@
         ],
         "distractors": [
           {
-            "value": "1/8 and 1/6 and 5/6",
+            "value": "1/8, 1/6, 5/6",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -4141,7 +4141,7 @@
             ]
           },
           {
-            "value": "1/6 and 5/6 and 1/8",
+            "value": "1/6, 5/6, 1/8",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -4202,10 +4202,10 @@
         "id": "FRAC-7.01/f13-01",
         "prompt": "Put these fractions in order, largest first: 1/3, 11/12, 5/6. Type them with a comma between each.",
         "context": null,
-        "answer": "11/12 and 5/6 and 1/3",
+        "answer": "11/12, 5/6, 1/3",
         "accepted": [
-          "11/12 and 5/6 and 1/3",
           "11/12, 5/6, 1/3",
+          "11/12 and 5/6 and 1/3",
           "11/12 5/6 1/3"
         ],
         "form": null,
@@ -4225,7 +4225,7 @@
         ],
         "distractors": [
           {
-            "value": "1/3 and 5/6 and 11/12",
+            "value": "1/3, 5/6, 11/12",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -4233,7 +4233,7 @@
             ]
           },
           {
-            "value": "5/6 and 11/12 and 1/3",
+            "value": "5/6, 11/12, 1/3",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -4342,8 +4342,9 @@
         "id": "FRAC-7.01/f16-01",
         "prompt": "Arrange these fractions in ascending order, smallest first: 5/8, 1/2, 2/5. Type them with a comma between each.",
         "context": null,
-        "answer": "2/5 and 1/2 and 5/8",
+        "answer": "2/5, 1/2, 5/8",
         "accepted": [
+          "2/5, 1/2, 5/8",
           "2/5 and 1/2 and 5/8",
           "2/5 and 1/2 and 0.625",
           "2/5 and 1/2 and 0.6250",
@@ -4371,7 +4372,6 @@
           "0.40 and 0.50 and 5/8",
           "0.40 and 0.50 and 0.625",
           "0.40 and 0.50 and 0.6250",
-          "2/5, 1/2, 5/8",
           "2/5, 1/2, 0.625",
           "2/5, 1/2, 0.6250",
           "2/5, 0.5, 5/8",
@@ -4443,7 +4443,7 @@
         ],
         "distractors": [
           {
-            "value": "5/8 and 1/2 and 2/5",
+            "value": "5/8, 1/2, 2/5",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -4451,7 +4451,7 @@
             ]
           },
           {
-            "value": "1/2 and 2/5 and 5/8",
+            "value": "1/2, 2/5, 5/8",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -4514,12 +4514,12 @@
         "id": "FRAC-7.01/f18-01",
         "prompt": "Put these fractions in order, largest first: 1/9, 5/12, 1/2. Type them with a comma between each.",
         "context": null,
-        "answer": "1/2 and 5/12 and 1/9",
+        "answer": "1/2, 5/12, 1/9",
         "accepted": [
+          "1/2, 5/12, 1/9",
           "1/2 and 5/12 and 1/9",
           "0.5 and 5/12 and 1/9",
           "0.50 and 5/12 and 1/9",
-          "1/2, 5/12, 1/9",
           "0.5, 5/12, 1/9",
           "0.50, 5/12, 1/9",
           "1/2 5/12 1/9",
@@ -4543,7 +4543,7 @@
         ],
         "distractors": [
           {
-            "value": "1/9 and 5/12 and 1/2",
+            "value": "1/9, 5/12, 1/2",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -4551,7 +4551,7 @@
             ]
           },
           {
-            "value": "5/12 and 1/2 and 1/9",
+            "value": "5/12, 1/2, 1/9",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -4564,8 +4564,9 @@
         "id": "FRAC-7.01/f19-01",
         "prompt": "Put these fractions in order, largest first: 5/8, 7/8, 2/3. Type them with a comma between each.",
         "context": null,
-        "answer": "7/8 and 2/3 and 5/8",
+        "answer": "7/8, 2/3, 5/8",
         "accepted": [
+          "7/8, 2/3, 5/8",
           "7/8 and 2/3 and 5/8",
           "7/8 and 2/3 and 0.625",
           "7/8 and 2/3 and 0.6250",
@@ -4575,7 +4576,6 @@
           "0.8750 and 2/3 and 5/8",
           "0.8750 and 2/3 and 0.625",
           "0.8750 and 2/3 and 0.6250",
-          "7/8, 2/3, 5/8",
           "7/8, 2/3, 0.625",
           "7/8, 2/3, 0.6250",
           "0.875, 2/3, 5/8",
@@ -4611,7 +4611,7 @@
         ],
         "distractors": [
           {
-            "value": "5/8 and 2/3 and 7/8",
+            "value": "5/8, 2/3, 7/8",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -4619,7 +4619,7 @@
             ]
           },
           {
-            "value": "2/3 and 7/8 and 5/8",
+            "value": "2/3, 7/8, 5/8",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -4632,8 +4632,9 @@
         "id": "FRAC-7.01/f20-01",
         "prompt": "Arrange these fractions in ascending order, smallest first: 7/8, 3/4, 1/2. Type them with a comma between each.",
         "context": null,
-        "answer": "1/2 and 3/4 and 7/8",
+        "answer": "1/2, 3/4, 7/8",
         "accepted": [
+          "1/2, 3/4, 7/8",
           "1/2 and 3/4 and 7/8",
           "1/2 and 3/4 and 0.875",
           "1/2 and 3/4 and 0.8750",
@@ -4661,7 +4662,6 @@
           "0.50 and 0.750 and 7/8",
           "0.50 and 0.750 and 0.875",
           "0.50 and 0.750 and 0.8750",
-          "1/2, 3/4, 7/8",
           "1/2, 3/4, 0.875",
           "1/2, 3/4, 0.8750",
           "1/2, 0.75, 7/8",
@@ -4733,7 +4733,7 @@
         ],
         "distractors": [
           {
-            "value": "7/8 and 3/4 and 1/2",
+            "value": "7/8, 3/4, 1/2",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -4741,7 +4741,7 @@
             ]
           },
           {
-            "value": "3/4 and 1/2 and 7/8",
+            "value": "3/4, 1/2, 7/8",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -4754,12 +4754,12 @@
         "id": "FRAC-7.01/f22-01",
         "prompt": "Put these fractions in order, largest first: 2/3, 1/3, 5/8. Type them with a comma between each.",
         "context": null,
-        "answer": "2/3 and 5/8 and 1/3",
+        "answer": "2/3, 5/8, 1/3",
         "accepted": [
+          "2/3, 5/8, 1/3",
           "2/3 and 5/8 and 1/3",
           "2/3 and 0.625 and 1/3",
           "2/3 and 0.6250 and 1/3",
-          "2/3, 5/8, 1/3",
           "2/3, 0.625, 1/3",
           "2/3, 0.6250, 1/3",
           "2/3 5/8 1/3",
@@ -4783,7 +4783,7 @@
         ],
         "distractors": [
           {
-            "value": "1/3 and 5/8 and 2/3",
+            "value": "1/3, 5/8, 2/3",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -4791,7 +4791,7 @@
             ]
           },
           {
-            "value": "5/8 and 2/3 and 1/3",
+            "value": "5/8, 2/3, 1/3",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -4804,12 +4804,12 @@
         "id": "FRAC-7.01/f23-01",
         "prompt": "Put these fractions in order, largest first: 5/6, 1/2, 11/12. Type them with a comma between each.",
         "context": null,
-        "answer": "11/12 and 5/6 and 1/2",
+        "answer": "11/12, 5/6, 1/2",
         "accepted": [
+          "11/12, 5/6, 1/2",
           "11/12 and 5/6 and 1/2",
           "11/12 and 5/6 and 0.5",
           "11/12 and 5/6 and 0.50",
-          "11/12, 5/6, 1/2",
           "11/12, 5/6, 0.5",
           "11/12, 5/6, 0.50",
           "11/12 5/6 1/2",
@@ -4833,7 +4833,7 @@
         ],
         "distractors": [
           {
-            "value": "1/2 and 5/6 and 11/12",
+            "value": "1/2, 5/6, 11/12",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -4841,7 +4841,7 @@
             ]
           },
           {
-            "value": "5/6 and 11/12 and 1/2",
+            "value": "5/6, 11/12, 1/2",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -5102,8 +5102,9 @@
         "id": "FRAC-7.01/f31-01",
         "prompt": "Arrange these fractions in ascending order, smallest first: 5/8, 4/5, 7/8. Type them with a comma between each.",
         "context": null,
-        "answer": "5/8 and 4/5 and 7/8",
+        "answer": "5/8, 4/5, 7/8",
         "accepted": [
+          "5/8, 4/5, 7/8",
           "5/8 and 4/5 and 7/8",
           "5/8 and 4/5 and 0.875",
           "5/8 and 4/5 and 0.8750",
@@ -5131,7 +5132,6 @@
           "0.6250 and 0.80 and 7/8",
           "0.6250 and 0.80 and 0.875",
           "0.6250 and 0.80 and 0.8750",
-          "5/8, 4/5, 7/8",
           "5/8, 4/5, 0.875",
           "5/8, 4/5, 0.8750",
           "5/8, 0.8, 7/8",
@@ -5203,7 +5203,7 @@
         ],
         "distractors": [
           {
-            "value": "7/8 and 4/5 and 5/8",
+            "value": "7/8, 4/5, 5/8",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -5211,7 +5211,7 @@
             ]
           },
           {
-            "value": "4/5 and 5/8 and 7/8",
+            "value": "4/5, 5/8, 7/8",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -5373,8 +5373,9 @@
         "id": "FRAC-7.01/f36-01",
         "prompt": "Arrange these fractions in ascending order, smallest first: 4/5, 3/8, 1/10. Type them with a comma between each.",
         "context": null,
-        "answer": "1/10 and 3/8 and 4/5",
+        "answer": "1/10, 3/8, 4/5",
         "accepted": [
+          "1/10, 3/8, 4/5",
           "1/10 and 3/8 and 4/5",
           "1/10 and 3/8 and 0.8",
           "1/10 and 3/8 and 0.80",
@@ -5402,7 +5403,6 @@
           "0.10 and 0.3750 and 4/5",
           "0.10 and 0.3750 and 0.8",
           "0.10 and 0.3750 and 0.80",
-          "1/10, 3/8, 4/5",
           "1/10, 3/8, 0.8",
           "1/10, 3/8, 0.80",
           "1/10, 0.375, 4/5",
@@ -5474,7 +5474,7 @@
         ],
         "distractors": [
           {
-            "value": "4/5 and 3/8 and 1/10",
+            "value": "4/5, 3/8, 1/10",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -5482,7 +5482,7 @@
             ]
           },
           {
-            "value": "3/8 and 1/10 and 4/5",
+            "value": "3/8, 1/10, 4/5",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -5495,8 +5495,9 @@
         "id": "FRAC-7.01/f37-01",
         "prompt": "Arrange these fractions in ascending order, smallest first: 1/4, 1/3, 1/5. Type them with a comma between each.",
         "context": null,
-        "answer": "1/5 and 1/4 and 1/3",
+        "answer": "1/5, 1/4, 1/3",
         "accepted": [
+          "1/5, 1/4, 1/3",
           "1/5 and 1/4 and 1/3",
           "1/5 and 0.25 and 1/3",
           "1/5 and 0.250 and 1/3",
@@ -5506,7 +5507,6 @@
           "0.20 and 1/4 and 1/3",
           "0.20 and 0.25 and 1/3",
           "0.20 and 0.250 and 1/3",
-          "1/5, 1/4, 1/3",
           "1/5, 0.25, 1/3",
           "1/5, 0.250, 1/3",
           "0.2, 1/4, 1/3",
@@ -5542,7 +5542,7 @@
         ],
         "distractors": [
           {
-            "value": "1/3 and 1/4 and 1/5",
+            "value": "1/3, 1/4, 1/5",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -5550,7 +5550,7 @@
             ]
           },
           {
-            "value": "1/4 and 1/5 and 1/3",
+            "value": "1/4, 1/5, 1/3",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -5563,12 +5563,12 @@
         "id": "FRAC-7.01/f38-01",
         "prompt": "Put these fractions in order, largest first: 5/8, 1/12, 1/6. Type them with a comma between each.",
         "context": null,
-        "answer": "5/8 and 1/6 and 1/12",
+        "answer": "5/8, 1/6, 1/12",
         "accepted": [
+          "5/8, 1/6, 1/12",
           "5/8 and 1/6 and 1/12",
           "0.625 and 1/6 and 1/12",
           "0.6250 and 1/6 and 1/12",
-          "5/8, 1/6, 1/12",
           "0.625, 1/6, 1/12",
           "0.6250, 1/6, 1/12",
           "5/8 1/6 1/12",
@@ -5592,7 +5592,7 @@
         ],
         "distractors": [
           {
-            "value": "1/12 and 1/6 and 5/8",
+            "value": "1/12, 1/6, 5/8",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -5600,7 +5600,7 @@
             ]
           },
           {
-            "value": "1/6 and 5/8 and 1/12",
+            "value": "1/6, 5/8, 1/12",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -5661,8 +5661,9 @@
         "id": "FRAC-7.01/f40-01",
         "prompt": "Put these fractions in order, largest first: 3/4, 7/8, 1/3. Type them with a comma between each.",
         "context": null,
-        "answer": "7/8 and 3/4 and 1/3",
+        "answer": "7/8, 3/4, 1/3",
         "accepted": [
+          "7/8, 3/4, 1/3",
           "7/8 and 3/4 and 1/3",
           "7/8 and 0.75 and 1/3",
           "7/8 and 0.750 and 1/3",
@@ -5672,7 +5673,6 @@
           "0.8750 and 3/4 and 1/3",
           "0.8750 and 0.75 and 1/3",
           "0.8750 and 0.750 and 1/3",
-          "7/8, 3/4, 1/3",
           "7/8, 0.75, 1/3",
           "7/8, 0.750, 1/3",
           "0.875, 3/4, 1/3",
@@ -5708,7 +5708,7 @@
         ],
         "distractors": [
           {
-            "value": "1/3 and 3/4 and 7/8",
+            "value": "1/3, 3/4, 7/8",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -5716,7 +5716,7 @@
             ]
           },
           {
-            "value": "3/4 and 7/8 and 1/3",
+            "value": "3/4, 7/8, 1/3",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -5729,8 +5729,9 @@
         "id": "FRAC-7.01/f41-01",
         "prompt": "Put these fractions in order, largest first: 1/2, 7/8, 5/8. Type them with a comma between each.",
         "context": null,
-        "answer": "7/8 and 5/8 and 1/2",
+        "answer": "7/8, 5/8, 1/2",
         "accepted": [
+          "7/8, 5/8, 1/2",
           "7/8 and 5/8 and 1/2",
           "7/8 and 5/8 and 0.5",
           "7/8 and 5/8 and 0.50",
@@ -5758,7 +5759,6 @@
           "0.8750 and 0.6250 and 1/2",
           "0.8750 and 0.6250 and 0.5",
           "0.8750 and 0.6250 and 0.50",
-          "7/8, 5/8, 1/2",
           "7/8, 5/8, 0.5",
           "7/8, 5/8, 0.50",
           "7/8, 0.625, 1/2",
@@ -5830,7 +5830,7 @@
         ],
         "distractors": [
           {
-            "value": "1/2 and 5/8 and 7/8",
+            "value": "1/2, 5/8, 7/8",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -5838,7 +5838,7 @@
             ]
           },
           {
-            "value": "5/8 and 7/8 and 1/2",
+            "value": "5/8, 7/8, 1/2",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -5953,8 +5953,9 @@
         "id": "FRAC-7.01/f44-01",
         "prompt": "Arrange these fractions in ascending order, smallest first: 1/10, 1/2, 3/10. Type them with a comma between each.",
         "context": null,
-        "answer": "1/10 and 3/10 and 1/2",
+        "answer": "1/10, 3/10, 1/2",
         "accepted": [
+          "1/10, 3/10, 1/2",
           "1/10 and 3/10 and 1/2",
           "1/10 and 3/10 and 0.5",
           "1/10 and 3/10 and 0.50",
@@ -5982,7 +5983,6 @@
           "0.10 and 0.30 and 1/2",
           "0.10 and 0.30 and 0.5",
           "0.10 and 0.30 and 0.50",
-          "1/10, 3/10, 1/2",
           "1/10, 3/10, 0.5",
           "1/10, 3/10, 0.50",
           "1/10, 0.3, 1/2",
@@ -6054,7 +6054,7 @@
         ],
         "distractors": [
           {
-            "value": "1/2 and 3/10 and 1/10",
+            "value": "1/2, 3/10, 1/10",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -6062,7 +6062,7 @@
             ]
           },
           {
-            "value": "3/10 and 1/10 and 1/2",
+            "value": "3/10, 1/10, 1/2",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -6075,8 +6075,9 @@
         "id": "FRAC-7.01/f45-01",
         "prompt": "Put these fractions in order, largest first: 1/12, 1/4, 1/8. Type them with a comma between each.",
         "context": null,
-        "answer": "1/4 and 1/8 and 1/12",
+        "answer": "1/4, 1/8, 1/12",
         "accepted": [
+          "1/4, 1/8, 1/12",
           "1/4 and 1/8 and 1/12",
           "1/4 and 0.125 and 1/12",
           "1/4 and 0.1250 and 1/12",
@@ -6086,7 +6087,6 @@
           "0.250 and 1/8 and 1/12",
           "0.250 and 0.125 and 1/12",
           "0.250 and 0.1250 and 1/12",
-          "1/4, 1/8, 1/12",
           "1/4, 0.125, 1/12",
           "1/4, 0.1250, 1/12",
           "0.25, 1/8, 1/12",
@@ -6122,7 +6122,7 @@
         ],
         "distractors": [
           {
-            "value": "1/12 and 1/8 and 1/4",
+            "value": "1/12, 1/8, 1/4",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -6130,7 +6130,7 @@
             ]
           },
           {
-            "value": "1/8 and 1/4 and 1/12",
+            "value": "1/8, 1/4, 1/12",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -6143,8 +6143,9 @@
         "id": "FRAC-7.01/f47-01",
         "prompt": "Arrange these fractions in ascending order, smallest first: 1/4, 7/10, 5/6. Type them with a comma between each.",
         "context": null,
-        "answer": "1/4 and 7/10 and 5/6",
+        "answer": "1/4, 7/10, 5/6",
         "accepted": [
+          "1/4, 7/10, 5/6",
           "1/4 and 7/10 and 5/6",
           "1/4 and 0.7 and 5/6",
           "1/4 and 0.70 and 5/6",
@@ -6154,7 +6155,6 @@
           "0.250 and 7/10 and 5/6",
           "0.250 and 0.7 and 5/6",
           "0.250 and 0.70 and 5/6",
-          "1/4, 7/10, 5/6",
           "1/4, 0.7, 5/6",
           "1/4, 0.70, 5/6",
           "0.25, 7/10, 5/6",
@@ -6190,7 +6190,7 @@
         ],
         "distractors": [
           {
-            "value": "5/6 and 7/10 and 1/4",
+            "value": "5/6, 7/10, 1/4",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -6198,7 +6198,7 @@
             ]
           },
           {
-            "value": "7/10 and 1/4 and 5/6",
+            "value": "7/10, 1/4, 5/6",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -6261,12 +6261,12 @@
         "id": "FRAC-7.01/f49-01",
         "prompt": "Arrange these fractions in ascending order, smallest first: 1/4, 5/6, 2/3. Type them with a comma between each.",
         "context": null,
-        "answer": "1/4 and 2/3 and 5/6",
+        "answer": "1/4, 2/3, 5/6",
         "accepted": [
+          "1/4, 2/3, 5/6",
           "1/4 and 2/3 and 5/6",
           "0.25 and 2/3 and 5/6",
           "0.250 and 2/3 and 5/6",
-          "1/4, 2/3, 5/6",
           "0.25, 2/3, 5/6",
           "0.250, 2/3, 5/6",
           "1/4 2/3 5/6",
@@ -6290,7 +6290,7 @@
         ],
         "distractors": [
           {
-            "value": "5/6 and 2/3 and 1/4",
+            "value": "5/6, 2/3, 1/4",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -6298,7 +6298,7 @@
             ]
           },
           {
-            "value": "2/3 and 1/4 and 5/6",
+            "value": "2/3, 1/4, 5/6",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -6410,10 +6410,10 @@
         "id": "FRAC-7.01/f52-01",
         "prompt": "Put these fractions in order, largest first: 7/12, 7/9, 2/3. Type them with a comma between each.",
         "context": null,
-        "answer": "7/9 and 2/3 and 7/12",
+        "answer": "7/9, 2/3, 7/12",
         "accepted": [
-          "7/9 and 2/3 and 7/12",
           "7/9, 2/3, 7/12",
+          "7/9 and 2/3 and 7/12",
           "7/9 2/3 7/12"
         ],
         "form": null,
@@ -6433,7 +6433,7 @@
         ],
         "distractors": [
           {
-            "value": "7/12 and 2/3 and 7/9",
+            "value": "7/12, 2/3, 7/9",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -6441,7 +6441,7 @@
             ]
           },
           {
-            "value": "2/3 and 7/9 and 7/12",
+            "value": "2/3, 7/9, 7/12",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -6454,8 +6454,9 @@
         "id": "FRAC-7.01/f53-01",
         "prompt": "Arrange these fractions in ascending order, smallest first: 5/6, 3/4, 7/10. Type them with a comma between each.",
         "context": null,
-        "answer": "7/10 and 3/4 and 5/6",
+        "answer": "7/10, 3/4, 5/6",
         "accepted": [
+          "7/10, 3/4, 5/6",
           "7/10 and 3/4 and 5/6",
           "7/10 and 0.75 and 5/6",
           "7/10 and 0.750 and 5/6",
@@ -6465,7 +6466,6 @@
           "0.70 and 3/4 and 5/6",
           "0.70 and 0.75 and 5/6",
           "0.70 and 0.750 and 5/6",
-          "7/10, 3/4, 5/6",
           "7/10, 0.75, 5/6",
           "7/10, 0.750, 5/6",
           "0.7, 3/4, 5/6",
@@ -6501,7 +6501,7 @@
         ],
         "distractors": [
           {
-            "value": "5/6 and 3/4 and 7/10",
+            "value": "5/6, 3/4, 7/10",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -6509,7 +6509,7 @@
             ]
           },
           {
-            "value": "3/4 and 7/10 and 5/6",
+            "value": "3/4, 7/10, 5/6",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -6572,8 +6572,9 @@
         "id": "FRAC-7.01/f55-01",
         "prompt": "Arrange these fractions in ascending order, smallest first: 7/10, 1/2, 3/8. Type them with a comma between each.",
         "context": null,
-        "answer": "3/8 and 1/2 and 7/10",
+        "answer": "3/8, 1/2, 7/10",
         "accepted": [
+          "3/8, 1/2, 7/10",
           "3/8 and 1/2 and 7/10",
           "3/8 and 1/2 and 0.7",
           "3/8 and 1/2 and 0.70",
@@ -6601,7 +6602,6 @@
           "0.3750 and 0.50 and 7/10",
           "0.3750 and 0.50 and 0.7",
           "0.3750 and 0.50 and 0.70",
-          "3/8, 1/2, 7/10",
           "3/8, 1/2, 0.7",
           "3/8, 1/2, 0.70",
           "3/8, 0.5, 7/10",
@@ -6673,7 +6673,7 @@
         ],
         "distractors": [
           {
-            "value": "7/10 and 1/2 and 3/8",
+            "value": "7/10, 1/2, 3/8",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -6681,7 +6681,7 @@
             ]
           },
           {
-            "value": "1/2 and 3/8 and 7/10",
+            "value": "1/2, 3/8, 7/10",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -6744,12 +6744,12 @@
         "id": "FRAC-7.01/f57-01",
         "prompt": "Arrange these fractions in ascending order, smallest first: 1/4, 1/6, 1/3. Type them with a comma between each.",
         "context": null,
-        "answer": "1/6 and 1/4 and 1/3",
+        "answer": "1/6, 1/4, 1/3",
         "accepted": [
+          "1/6, 1/4, 1/3",
           "1/6 and 1/4 and 1/3",
           "1/6 and 0.25 and 1/3",
           "1/6 and 0.250 and 1/3",
-          "1/6, 1/4, 1/3",
           "1/6, 0.25, 1/3",
           "1/6, 0.250, 1/3",
           "1/6 1/4 1/3",
@@ -6773,7 +6773,7 @@
         ],
         "distractors": [
           {
-            "value": "1/3 and 1/4 and 1/6",
+            "value": "1/3, 1/4, 1/6",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -6781,7 +6781,7 @@
             ]
           },
           {
-            "value": "1/4 and 1/6 and 1/3",
+            "value": "1/4, 1/6, 1/3",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -6794,8 +6794,9 @@
         "id": "FRAC-7.01/f58-01",
         "prompt": "Put these fractions in order, largest first: 7/12, 7/8, 1/4. Type them with a comma between each.",
         "context": null,
-        "answer": "7/8 and 7/12 and 1/4",
+        "answer": "7/8, 7/12, 1/4",
         "accepted": [
+          "7/8, 7/12, 1/4",
           "7/8 and 7/12 and 1/4",
           "7/8 and 7/12 and 0.25",
           "7/8 and 7/12 and 0.250",
@@ -6805,7 +6806,6 @@
           "0.8750 and 7/12 and 1/4",
           "0.8750 and 7/12 and 0.25",
           "0.8750 and 7/12 and 0.250",
-          "7/8, 7/12, 1/4",
           "7/8, 7/12, 0.25",
           "7/8, 7/12, 0.250",
           "0.875, 7/12, 1/4",
@@ -6841,7 +6841,7 @@
         ],
         "distractors": [
           {
-            "value": "1/4 and 7/12 and 7/8",
+            "value": "1/4, 7/12, 7/8",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -6849,7 +6849,7 @@
             ]
           },
           {
-            "value": "7/12 and 7/8 and 1/4",
+            "value": "7/12, 7/8, 1/4",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -6862,8 +6862,9 @@
         "id": "FRAC-7.01/f59-01",
         "prompt": "Arrange these fractions in ascending order, smallest first: 3/5, 1/2, 1/4. Type them with a comma between each.",
         "context": null,
-        "answer": "1/4 and 1/2 and 3/5",
+        "answer": "1/4, 1/2, 3/5",
         "accepted": [
+          "1/4, 1/2, 3/5",
           "1/4 and 1/2 and 3/5",
           "1/4 and 1/2 and 0.6",
           "1/4 and 1/2 and 0.60",
@@ -6891,7 +6892,6 @@
           "0.250 and 0.50 and 3/5",
           "0.250 and 0.50 and 0.6",
           "0.250 and 0.50 and 0.60",
-          "1/4, 1/2, 3/5",
           "1/4, 1/2, 0.6",
           "1/4, 1/2, 0.60",
           "1/4, 0.5, 3/5",
@@ -6963,7 +6963,7 @@
         ],
         "distractors": [
           {
-            "value": "3/5 and 1/2 and 1/4",
+            "value": "3/5, 1/2, 1/4",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -6971,7 +6971,7 @@
             ]
           },
           {
-            "value": "1/2 and 1/4 and 3/5",
+            "value": "1/2, 1/4, 3/5",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -6984,8 +6984,9 @@
         "id": "FRAC-7.01/f60-01",
         "prompt": "Arrange these fractions in ascending order, smallest first: 1/4, 4/5, 1/3. Type them with a comma between each.",
         "context": null,
-        "answer": "1/4 and 1/3 and 4/5",
+        "answer": "1/4, 1/3, 4/5",
         "accepted": [
+          "1/4, 1/3, 4/5",
           "1/4 and 1/3 and 4/5",
           "1/4 and 1/3 and 0.8",
           "1/4 and 1/3 and 0.80",
@@ -6995,7 +6996,6 @@
           "0.250 and 1/3 and 4/5",
           "0.250 and 1/3 and 0.8",
           "0.250 and 1/3 and 0.80",
-          "1/4, 1/3, 4/5",
           "1/4, 1/3, 0.8",
           "1/4, 1/3, 0.80",
           "0.25, 1/3, 4/5",
@@ -7031,7 +7031,7 @@
         ],
         "distractors": [
           {
-            "value": "4/5 and 1/3 and 1/4",
+            "value": "4/5, 1/3, 1/4",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -7039,7 +7039,7 @@
             ]
           },
           {
-            "value": "1/3 and 1/4 and 4/5",
+            "value": "1/3, 1/4, 4/5",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -7250,8 +7250,9 @@
         "id": "FRAC-7.01/f65-01",
         "prompt": "Arrange these fractions in ascending order, smallest first: 2/5, 3/4, 1/3. Type them with a comma between each.",
         "context": null,
-        "answer": "1/3 and 2/5 and 3/4",
+        "answer": "1/3, 2/5, 3/4",
         "accepted": [
+          "1/3, 2/5, 3/4",
           "1/3 and 2/5 and 3/4",
           "1/3 and 2/5 and 0.75",
           "1/3 and 2/5 and 0.750",
@@ -7261,7 +7262,6 @@
           "1/3 and 0.40 and 3/4",
           "1/3 and 0.40 and 0.75",
           "1/3 and 0.40 and 0.750",
-          "1/3, 2/5, 3/4",
           "1/3, 2/5, 0.75",
           "1/3, 2/5, 0.750",
           "1/3, 0.4, 3/4",
@@ -7297,7 +7297,7 @@
         ],
         "distractors": [
           {
-            "value": "3/4 and 2/5 and 1/3",
+            "value": "3/4, 2/5, 1/3",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -7305,7 +7305,7 @@
             ]
           },
           {
-            "value": "2/5 and 1/3 and 3/4",
+            "value": "2/5, 1/3, 3/4",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -7320,8 +7320,9 @@
         "id": "FRAC-7.01/f1-01",
         "prompt": "Arrange these fractions in descending order, largest first: 3/4, 1/2, 1/4. Type them with a comma between each.",
         "context": null,
-        "answer": "3/4 and 1/2 and 1/4",
+        "answer": "3/4, 1/2, 1/4",
         "accepted": [
+          "3/4, 1/2, 1/4",
           "3/4 and 1/2 and 1/4",
           "3/4 and 1/2 and 0.25",
           "3/4 and 1/2 and 0.250",
@@ -7349,7 +7350,6 @@
           "0.750 and 0.50 and 1/4",
           "0.750 and 0.50 and 0.25",
           "0.750 and 0.50 and 0.250",
-          "3/4, 1/2, 1/4",
           "3/4, 1/2, 0.25",
           "3/4, 1/2, 0.250",
           "3/4, 0.5, 1/4",
@@ -7421,7 +7421,7 @@
         ],
         "distractors": [
           {
-            "value": "1/4 and 1/2 and 3/4",
+            "value": "1/4, 1/2, 3/4",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -7429,7 +7429,7 @@
             ]
           },
           {
-            "value": "1/2 and 3/4 and 1/4",
+            "value": "1/2, 3/4, 1/4",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -7708,10 +7708,10 @@
         "id": "FRAC-7.01/f5-01",
         "prompt": "Arrange these fractions in descending order, largest first: 8/9, 5/6, 7/9. Type them with a comma between each.",
         "context": null,
-        "answer": "8/9 and 5/6 and 7/9",
+        "answer": "8/9, 5/6, 7/9",
         "accepted": [
-          "8/9 and 5/6 and 7/9",
           "8/9, 5/6, 7/9",
+          "8/9 and 5/6 and 7/9",
           "8/9 5/6 7/9"
         ],
         "form": null,
@@ -7731,7 +7731,7 @@
         ],
         "distractors": [
           {
-            "value": "7/9 and 5/6 and 8/9",
+            "value": "7/9, 5/6, 8/9",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -7739,7 +7739,7 @@
             ]
           },
           {
-            "value": "5/6 and 8/9 and 7/9",
+            "value": "5/6, 8/9, 7/9",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -8024,8 +8024,9 @@
         "id": "FRAC-7.01/f10-01",
         "prompt": "Arrange these fractions in descending order, largest first: 2/3, 3/10, 1/2. Type them with a comma between each.",
         "context": null,
-        "answer": "2/3 and 1/2 and 3/10",
+        "answer": "2/3, 1/2, 3/10",
         "accepted": [
+          "2/3, 1/2, 3/10",
           "2/3 and 1/2 and 3/10",
           "2/3 and 1/2 and 0.3",
           "2/3 and 1/2 and 0.30",
@@ -8035,7 +8036,6 @@
           "2/3 and 0.50 and 3/10",
           "2/3 and 0.50 and 0.3",
           "2/3 and 0.50 and 0.30",
-          "2/3, 1/2, 3/10",
           "2/3, 1/2, 0.3",
           "2/3, 1/2, 0.30",
           "2/3, 0.5, 3/10",
@@ -8071,7 +8071,7 @@
         ],
         "distractors": [
           {
-            "value": "3/10 and 1/2 and 2/3",
+            "value": "3/10, 1/2, 2/3",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -8079,7 +8079,7 @@
             ]
           },
           {
-            "value": "1/2 and 2/3 and 3/10",
+            "value": "1/2, 2/3, 3/10",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -8092,8 +8092,9 @@
         "id": "FRAC-7.01/f11-01",
         "prompt": "Arrange these fractions in descending order, largest first: 3/4, 4/5, 1/2. Type them with a comma between each.",
         "context": null,
-        "answer": "4/5 and 3/4 and 1/2",
+        "answer": "4/5, 3/4, 1/2",
         "accepted": [
+          "4/5, 3/4, 1/2",
           "4/5 and 3/4 and 1/2",
           "4/5 and 3/4 and 0.5",
           "4/5 and 3/4 and 0.50",
@@ -8121,7 +8122,6 @@
           "0.80 and 0.750 and 1/2",
           "0.80 and 0.750 and 0.5",
           "0.80 and 0.750 and 0.50",
-          "4/5, 3/4, 1/2",
           "4/5, 3/4, 0.5",
           "4/5, 3/4, 0.50",
           "4/5, 0.75, 1/2",
@@ -8193,7 +8193,7 @@
         ],
         "distractors": [
           {
-            "value": "1/2 and 3/4 and 4/5",
+            "value": "1/2, 3/4, 4/5",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -8201,7 +8201,7 @@
             ]
           },
           {
-            "value": "3/4 and 4/5 and 1/2",
+            "value": "3/4, 4/5, 1/2",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -8214,8 +8214,9 @@
         "id": "FRAC-7.01/f12-01",
         "prompt": "Arrange these fractions in descending order, largest first: 3/4, 1/6, 9/10. Type them with a comma between each.",
         "context": null,
-        "answer": "9/10 and 3/4 and 1/6",
+        "answer": "9/10, 3/4, 1/6",
         "accepted": [
+          "9/10, 3/4, 1/6",
           "9/10 and 3/4 and 1/6",
           "9/10 and 0.75 and 1/6",
           "9/10 and 0.750 and 1/6",
@@ -8225,7 +8226,6 @@
           "0.90 and 3/4 and 1/6",
           "0.90 and 0.75 and 1/6",
           "0.90 and 0.750 and 1/6",
-          "9/10, 3/4, 1/6",
           "9/10, 0.75, 1/6",
           "9/10, 0.750, 1/6",
           "0.9, 3/4, 1/6",
@@ -8261,7 +8261,7 @@
         ],
         "distractors": [
           {
-            "value": "1/6 and 3/4 and 9/10",
+            "value": "1/6, 3/4, 9/10",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -8269,7 +8269,7 @@
             ]
           },
           {
-            "value": "3/4 and 9/10 and 1/6",
+            "value": "3/4, 9/10, 1/6",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -8548,12 +8548,12 @@
         "id": "FRAC-7.01/f16-01",
         "prompt": "Arrange these fractions in descending order, largest first: 2/3, 1/3, 3/4. Type them with a comma between each.",
         "context": null,
-        "answer": "3/4 and 2/3 and 1/3",
+        "answer": "3/4, 2/3, 1/3",
         "accepted": [
+          "3/4, 2/3, 1/3",
           "3/4 and 2/3 and 1/3",
           "0.75 and 2/3 and 1/3",
           "0.750 and 2/3 and 1/3",
-          "3/4, 2/3, 1/3",
           "0.75, 2/3, 1/3",
           "0.750, 2/3, 1/3",
           "3/4 2/3 1/3",
@@ -8577,7 +8577,7 @@
         ],
         "distractors": [
           {
-            "value": "1/3 and 2/3 and 3/4",
+            "value": "1/3, 2/3, 3/4",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -8585,7 +8585,7 @@
             ]
           },
           {
-            "value": "2/3 and 3/4 and 1/3",
+            "value": "2/3, 3/4, 1/3",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -8808,8 +8808,9 @@
         "id": "FRAC-7.01/f19-01",
         "prompt": "Arrange these fractions in descending order, largest first: 4/5, 1/5, 5/6. Type them with a comma between each.",
         "context": null,
-        "answer": "5/6 and 4/5 and 1/5",
+        "answer": "5/6, 4/5, 1/5",
         "accepted": [
+          "5/6, 4/5, 1/5",
           "5/6 and 4/5 and 1/5",
           "5/6 and 4/5 and 0.2",
           "5/6 and 4/5 and 0.20",
@@ -8819,7 +8820,6 @@
           "5/6 and 0.80 and 1/5",
           "5/6 and 0.80 and 0.2",
           "5/6 and 0.80 and 0.20",
-          "5/6, 4/5, 1/5",
           "5/6, 4/5, 0.2",
           "5/6, 4/5, 0.20",
           "5/6, 0.8, 1/5",
@@ -8855,7 +8855,7 @@
         ],
         "distractors": [
           {
-            "value": "1/5 and 4/5 and 5/6",
+            "value": "1/5, 4/5, 5/6",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -8863,7 +8863,7 @@
             ]
           },
           {
-            "value": "4/5 and 5/6 and 1/5",
+            "value": "4/5, 5/6, 1/5",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -8876,8 +8876,9 @@
         "id": "FRAC-7.01/f20-01",
         "prompt": "Arrange these fractions in descending order, largest first: 1/2, 1/6, 3/4. Type them with a comma between each.",
         "context": null,
-        "answer": "3/4 and 1/2 and 1/6",
+        "answer": "3/4, 1/2, 1/6",
         "accepted": [
+          "3/4, 1/2, 1/6",
           "3/4 and 1/2 and 1/6",
           "3/4 and 0.5 and 1/6",
           "3/4 and 0.50 and 1/6",
@@ -8887,7 +8888,6 @@
           "0.750 and 1/2 and 1/6",
           "0.750 and 0.5 and 1/6",
           "0.750 and 0.50 and 1/6",
-          "3/4, 1/2, 1/6",
           "3/4, 0.5, 1/6",
           "3/4, 0.50, 1/6",
           "0.75, 1/2, 1/6",
@@ -8923,7 +8923,7 @@
         ],
         "distractors": [
           {
-            "value": "1/6 and 1/2 and 3/4",
+            "value": "1/6, 1/2, 3/4",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -8931,7 +8931,7 @@
             ]
           },
           {
-            "value": "1/2 and 3/4 and 1/6",
+            "value": "1/2, 3/4, 1/6",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -8944,12 +8944,12 @@
         "id": "FRAC-7.01/f21-01",
         "prompt": "Arrange these fractions in descending order, largest first: 4/9, 1/4, 5/6. Type them with a comma between each.",
         "context": null,
-        "answer": "5/6 and 4/9 and 1/4",
+        "answer": "5/6, 4/9, 1/4",
         "accepted": [
+          "5/6, 4/9, 1/4",
           "5/6 and 4/9 and 1/4",
           "5/6 and 4/9 and 0.25",
           "5/6 and 4/9 and 0.250",
-          "5/6, 4/9, 1/4",
           "5/6, 4/9, 0.25",
           "5/6, 4/9, 0.250",
           "5/6 4/9 1/4",
@@ -8973,7 +8973,7 @@
         ],
         "distractors": [
           {
-            "value": "1/4 and 4/9 and 5/6",
+            "value": "1/4, 4/9, 5/6",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -8981,7 +8981,7 @@
             ]
           },
           {
-            "value": "4/9 and 5/6 and 1/4",
+            "value": "4/9, 5/6, 1/4",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -9098,12 +9098,12 @@
         "id": "FRAC-7.01/f23-01",
         "prompt": "Arrange these fractions in descending order, largest first: 5/6, 1/3, 7/10. Type them with a comma between each.",
         "context": null,
-        "answer": "5/6 and 7/10 and 1/3",
+        "answer": "5/6, 7/10, 1/3",
         "accepted": [
+          "5/6, 7/10, 1/3",
           "5/6 and 7/10 and 1/3",
           "5/6 and 0.7 and 1/3",
           "5/6 and 0.70 and 1/3",
-          "5/6, 7/10, 1/3",
           "5/6, 0.7, 1/3",
           "5/6, 0.70, 1/3",
           "5/6 7/10 1/3",
@@ -9127,7 +9127,7 @@
         ],
         "distractors": [
           {
-            "value": "1/3 and 7/10 and 5/6",
+            "value": "1/3, 7/10, 5/6",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -9135,7 +9135,7 @@
             ]
           },
           {
-            "value": "7/10 and 5/6 and 1/3",
+            "value": "7/10, 5/6, 1/3",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -9148,12 +9148,12 @@
         "id": "FRAC-7.01/f24-01",
         "prompt": "Arrange these fractions in descending order, largest first: 5/6, 1/4, 1/6. Type them with a comma between each.",
         "context": null,
-        "answer": "5/6 and 1/4 and 1/6",
+        "answer": "5/6, 1/4, 1/6",
         "accepted": [
+          "5/6, 1/4, 1/6",
           "5/6 and 1/4 and 1/6",
           "5/6 and 0.25 and 1/6",
           "5/6 and 0.250 and 1/6",
-          "5/6, 1/4, 1/6",
           "5/6, 0.25, 1/6",
           "5/6, 0.250, 1/6",
           "5/6 1/4 1/6",
@@ -9177,7 +9177,7 @@
         ],
         "distractors": [
           {
-            "value": "1/6 and 1/4 and 5/6",
+            "value": "1/6, 1/4, 5/6",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -9185,7 +9185,7 @@
             ]
           },
           {
-            "value": "1/4 and 5/6 and 1/6",
+            "value": "1/4, 5/6, 1/6",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -9730,8 +9730,9 @@
         "id": "FRAC-7.01/f32-01",
         "prompt": "Arrange these fractions in descending order, largest first: 1/2, 4/5, 1/3. Type them with a comma between each.",
         "context": null,
-        "answer": "4/5 and 1/2 and 1/3",
+        "answer": "4/5, 1/2, 1/3",
         "accepted": [
+          "4/5, 1/2, 1/3",
           "4/5 and 1/2 and 1/3",
           "4/5 and 0.5 and 1/3",
           "4/5 and 0.50 and 1/3",
@@ -9741,7 +9742,6 @@
           "0.80 and 1/2 and 1/3",
           "0.80 and 0.5 and 1/3",
           "0.80 and 0.50 and 1/3",
-          "4/5, 1/2, 1/3",
           "4/5, 0.5, 1/3",
           "4/5, 0.50, 1/3",
           "0.8, 1/2, 1/3",
@@ -9777,7 +9777,7 @@
         ],
         "distractors": [
           {
-            "value": "1/3 and 1/2 and 4/5",
+            "value": "1/3, 1/2, 4/5",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -9785,7 +9785,7 @@
             ]
           },
           {
-            "value": "1/2 and 4/5 and 1/3",
+            "value": "1/2, 4/5, 1/3",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -9904,8 +9904,9 @@
         "id": "FRAC-7.01/f34-01",
         "prompt": "Arrange these fractions in descending order, largest first: 5/6, 3/10, 1/4. Type them with a comma between each.",
         "context": null,
-        "answer": "5/6 and 3/10 and 1/4",
+        "answer": "5/6, 3/10, 1/4",
         "accepted": [
+          "5/6, 3/10, 1/4",
           "5/6 and 3/10 and 1/4",
           "5/6 and 3/10 and 0.25",
           "5/6 and 3/10 and 0.250",
@@ -9915,7 +9916,6 @@
           "5/6 and 0.30 and 1/4",
           "5/6 and 0.30 and 0.25",
           "5/6 and 0.30 and 0.250",
-          "5/6, 3/10, 1/4",
           "5/6, 3/10, 0.25",
           "5/6, 3/10, 0.250",
           "5/6, 0.3, 1/4",
@@ -9951,7 +9951,7 @@
         ],
         "distractors": [
           {
-            "value": "1/4 and 3/10 and 5/6",
+            "value": "1/4, 3/10, 5/6",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -9959,7 +9959,7 @@
             ]
           },
           {
-            "value": "3/10 and 5/6 and 1/4",
+            "value": "3/10, 5/6, 1/4",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -10128,12 +10128,12 @@
         "id": "FRAC-7.01/f39-01",
         "prompt": "Arrange these fractions in descending order, largest first: 3/4, 1/6, 2/9. Type them with a comma between each.",
         "context": null,
-        "answer": "3/4 and 2/9 and 1/6",
+        "answer": "3/4, 2/9, 1/6",
         "accepted": [
+          "3/4, 2/9, 1/6",
           "3/4 and 2/9 and 1/6",
           "0.75 and 2/9 and 1/6",
           "0.750 and 2/9 and 1/6",
-          "3/4, 2/9, 1/6",
           "0.75, 2/9, 1/6",
           "0.750, 2/9, 1/6",
           "3/4 2/9 1/6",
@@ -10157,7 +10157,7 @@
         ],
         "distractors": [
           {
-            "value": "1/6 and 2/9 and 3/4",
+            "value": "1/6, 2/9, 3/4",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -10165,7 +10165,7 @@
             ]
           },
           {
-            "value": "2/9 and 3/4 and 1/6",
+            "value": "2/9, 3/4, 1/6",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -10452,12 +10452,12 @@
         "id": "FRAC-7.01/f46-01",
         "prompt": "Arrange these fractions in descending order, largest first: 2/3, 7/10, 1/6. Type them with a comma between each.",
         "context": null,
-        "answer": "7/10 and 2/3 and 1/6",
+        "answer": "7/10, 2/3, 1/6",
         "accepted": [
+          "7/10, 2/3, 1/6",
           "7/10 and 2/3 and 1/6",
           "0.7 and 2/3 and 1/6",
           "0.70 and 2/3 and 1/6",
-          "7/10, 2/3, 1/6",
           "0.7, 2/3, 1/6",
           "0.70, 2/3, 1/6",
           "7/10 2/3 1/6",
@@ -10481,7 +10481,7 @@
         ],
         "distractors": [
           {
-            "value": "1/6 and 2/3 and 7/10",
+            "value": "1/6, 2/3, 7/10",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -10489,7 +10489,7 @@
             ]
           },
           {
-            "value": "2/3 and 7/10 and 1/6",
+            "value": "2/3, 7/10, 1/6",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -10502,12 +10502,12 @@
         "id": "FRAC-7.01/f47-01",
         "prompt": "Arrange these fractions in descending order, largest first: 3/4, 2/3, 1/6. Type them with a comma between each.",
         "context": null,
-        "answer": "3/4 and 2/3 and 1/6",
+        "answer": "3/4, 2/3, 1/6",
         "accepted": [
+          "3/4, 2/3, 1/6",
           "3/4 and 2/3 and 1/6",
           "0.75 and 2/3 and 1/6",
           "0.750 and 2/3 and 1/6",
-          "3/4, 2/3, 1/6",
           "0.75, 2/3, 1/6",
           "0.750, 2/3, 1/6",
           "3/4 2/3 1/6",
@@ -10531,7 +10531,7 @@
         ],
         "distractors": [
           {
-            "value": "1/6 and 2/3 and 3/4",
+            "value": "1/6, 2/3, 3/4",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -10539,7 +10539,7 @@
             ]
           },
           {
-            "value": "2/3 and 3/4 and 1/6",
+            "value": "2/3, 3/4, 1/6",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -10552,8 +10552,9 @@
         "id": "FRAC-7.01/f49-01",
         "prompt": "Arrange these fractions in descending order, largest first: 1/2, 9/10, 1/6. Type them with a comma between each.",
         "context": null,
-        "answer": "9/10 and 1/2 and 1/6",
+        "answer": "9/10, 1/2, 1/6",
         "accepted": [
+          "9/10, 1/2, 1/6",
           "9/10 and 1/2 and 1/6",
           "9/10 and 0.5 and 1/6",
           "9/10 and 0.50 and 1/6",
@@ -10563,7 +10564,6 @@
           "0.90 and 1/2 and 1/6",
           "0.90 and 0.5 and 1/6",
           "0.90 and 0.50 and 1/6",
-          "9/10, 1/2, 1/6",
           "9/10, 0.5, 1/6",
           "9/10, 0.50, 1/6",
           "0.9, 1/2, 1/6",
@@ -10599,7 +10599,7 @@
         ],
         "distractors": [
           {
-            "value": "1/6 and 1/2 and 9/10",
+            "value": "1/6, 1/2, 9/10",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [
@@ -10607,7 +10607,7 @@
             ]
           },
           {
-            "value": "1/2 and 9/10 and 1/6",
+            "value": "1/2, 9/10, 1/6",
             "mistakeId": "FRAC-7.01/m2",
             "failingStep": "FRAC-7.01/s3",
             "reveals": [

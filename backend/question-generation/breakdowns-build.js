@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { loadModules } from './build.js';
 import { freshQuestions } from './lib/engine.js';
-import { stripTypingInstructions } from './export-player.js';
+import { stripTypingInstructions, shownAnswer } from './export-player.js';
 import { checkBreakdown, servedQuestions, shownText, factsFor, PLAYER, OUT } from './breakdowns-check.js';
 import { settle } from './breakdowns/settle.js';
 
@@ -25,7 +25,7 @@ function recover(mod, band, q) {
   if (!part) return { why: 'no such part' };
   const own = onceLabelled(`${part.label ? part.label + ' ' : ''}${part.prompt}`);
   const prompt = [...(built.stem ? [onceLabelled(built.stem)] : []), own].join('\n');
-  if (prompt !== q.prompt || part.answer.display !== q.answer) return { why: 'the rebuilt question differs from the served one' };
+  if (prompt !== q.prompt || shownAnswer(part.prompt, part.answer.display) !== q.answer) return { why: 'the rebuilt question differs from the served one' };
   return { built, index, template: mod.templates.find((t) => t.id === built.templateId) };
 }
 

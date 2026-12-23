@@ -148,7 +148,7 @@ function build({ template, params, part, index, text }) {
   return arrange(make(template.id.split('/')[1], params, part, index, text), part.id);
 }
 
-const example = arrange(make('t-easy-grams', { g: 800, kg: 3 }, { answer: '4 and 15', distractors: [] }, 0,
+const example = arrange(make('t-easy-grams', { g: 800, kg: 3 }, { answer: '4 : 15', distractors: [] }, 0,
   'Imagine Mary buys 800 g of rice and 3 kg of beans. Write the mass of rice to the mass of beans as a ratio in its simplest form.'), 'RATIO-8.01 example');
 
 export default {

@@ -46,13 +46,13 @@ for (const file of files) {
     }
 
     if (!boxes) {
-      if (node.startsWith('RATIO') && answer && /\d( and |, )\d/.test(answer)) unboxedRatio.add(where)
+      if (node.startsWith('RATIO') && answer && /\d( and |, | : )\d/.test(answer)) unboxedRatio.add(where)
       continue
     }
-    const numbers = answer.split(/\s+and\s+|,\s+/)
+    const numbers = answer.split(/\s+and\s+|,\s+|\s+:\s+/)
     assert.equal(boxes.count, numbers.length, where)
     assert.equal(boxes.labels.length, numbers.length, where)
-    assert.equal(boxes.joiner, answer.includes(' and ') ? ' and ' : ', ', where)
+    assert.equal(boxes.joiner, answer.includes(' and ') ? ' and ' : answer.includes(', ') ? ', ' : ' : ', where)
     // The boxes hand back a string marked the same as the stored answer.
     const value = joinValue(numbers, boxes)
     assert.deepEqual(splitValue(value, boxes), numbers, where)
@@ -95,7 +95,7 @@ assert.equal(answerBoxes('Write the next two terms of 4, 11, 18, 25, ...', '32, 
 assert.equal(answerBoxes('Put these fractions in order, largest first: 7/9, 1/4, 2/3.', '7/9 and 2/3 and 1/4'), null)
 // Feedback reads a boxed ratio back with colons; shares stay as typed.
 assert.equal(shownWrote('9 and 9', 'Write 600 g : 2 kg as a ratio in simplest form.', '3 and 10'), '9 : 9')
-assert.equal(shownWrote('9 and 9 and 9 and 9', 'Write 3 : 4 and 5 : 6 in order, smallest first.', '3 and 4 and 5 and 6'), '9 : 9 and 9 : 9')
+assert.equal(shownWrote('9 and 9 and 9 and 9', 'Write 3 : 4 and 5 : 6 in order, smallest first.', '3 and 4 and 5 and 6'), '9 : 9, 9 : 9')
 assert.equal(shownWrote('9 and 9', 'Divide 84 in the ratio 3 : 4.', '36 and 48'), '9 and 9')
 assert.ok(Object.keys(perNode).every((n) => n.startsWith('RATIO')), Object.keys(perNode).join())
 

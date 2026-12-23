@@ -79,8 +79,8 @@ export function isMoneyForm(form?: string): boolean {
   return !!form && /money|ksh|cash|shilling/i.test(form)
 }
 
-/** A list answer ("3 and 10", "32, 39"). "5,000,000" is one number: no space after its commas. */
-const isList = (answer: string): boolean => /\sand\s|,\s/.test(answer ?? '')
+/** A list answer ("3 and 10", "32, 39", "3 : 10"). "5,000,000" is one number: no space after its commas. */
+const isList = (answer: string): boolean => /\sand\s|,\s|\s:\s/.test(answer ?? '')
 
 /** Normalise typed text so equivalent spellings compare equal. In a list, commas separate items, never thousands. */
 export function normalise(raw: string, form?: string, list = false): string {

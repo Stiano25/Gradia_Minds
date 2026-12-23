@@ -160,7 +160,7 @@ function build({ template, params, part, index, text }) {
   return arrange(make(template.id.split('/')[1], params, part, index, text), part.id);
 }
 
-const example = arrange(make('t-easy-pair', { rs: [[3, 4], [2, 3]] }, { answer: '3 and 4', distractors: [] }, 0,
+const example = arrange(make('t-easy-pair', { rs: [[3, 4], [2, 3]] }, { answer: '3 : 4', distractors: [] }, 0,
   'Which ratio is bigger, 3 : 4 or 2 : 3?'), 'RATIO-8.03 example');
 
 export default {
