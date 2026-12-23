@@ -14,6 +14,7 @@ import { recordRoundCheckin } from './checkinQueue'
 import { planRound, recordPractised, scoreRoundAnswer } from './roundPlan'
 import type { ReviewPick } from './roundPlan'
 import { placeUnmatched } from './placeMistake'
+import { NO_COMMON_SLIP } from './noCommonSlip'
 import { composePrompt, findQ, nextPart, pickQuestion, qKey, serveNodeSlot } from './parts'
 import type { Cursors, Given } from './parts'
 import type { RoundSlot, SlotKind, PractisedLesson } from './roundPlan'
@@ -721,7 +722,6 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       typed,
       nodeId: n.nodeId,
       worked: verifiedWorkedSteps({ prompt: q.prompt, answer: q.answer, accepted: q.accepted }),
-      mistakes: n.mistakes,
       same: (a, b) => sameValue(a, b, q.form),
     })
 
@@ -931,7 +931,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     commonStepId?: string | null
   ): Feedback {
     const did = softenNote(miss?.did, q.prompt, input)
-    const slipM = !miss && commonStepId ? n.mistakes.find((x) => x.stepId === commonStepId) : undefined
+    const slipM = !miss && commonStepId && !NO_COMMON_SLIP.has(`${n.nodeId}|${q.prompt}`) ? n.mistakes.find((x) => x.stepId === commonStepId) : undefined
     const commonSlip = softenNote(slipM?.did, q.prompt, input)
     const lead = firstMissLead({
       prompt: q.prompt,
@@ -1217,13 +1217,9 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
         return set({ feedback: { kind: 'nudge', text: res.text ?? '' } })
       }
       const first = node.mistakes[0]
-      const allDistractors = BANDS.flatMap((b) => node.bands[b] ?? []).flatMap((q) => q.distractors)
-      const miss =
-        findMiss(s.input, { distractors: c.distractors ?? [], form: c.form }) ??
-        findMiss(s.input, { distractors: allDistractors, form: c.form })
-      const d =
-        distractorFor(s.input, { distractors: c.distractors ?? [], form: c.form }) ??
-        distractorFor(s.input, { distractors: allDistractors, form: c.form })
+      // Only this question's own listed answers can name a mistake, never another question's.
+      const miss = findMiss(s.input, { distractors: c.distractors ?? [], form: c.form })
+      const d = distractorFor(s.input, { distractors: c.distractors ?? [], form: c.form })
       const stepId = miss?.stepId ?? first?.stepId ?? null
       const fb = res.close ? closeFeedback(res.close, s.input) : missFeedback(c, s.input, miss, stepId)
       // Right value, wrong form: a format nudge, not a mark — behaves as today, no check-in.
@@ -1279,11 +1275,9 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       }
       const misses = s.weMisses + 1
       const stepMisses = counts ? bumpStep(item.stepId, s.stepMisses) : s.stepMisses
-      // Try-it questions have no distractors of their own: reuse the lesson's listed mistakes for the same step.
+      // Try-it questions have no listed wrong answers, so no mistake is named: only the step to check.
       const wePlaced0 = res.close ? null : placeWrong(s.input, { prompt: item.prompt, answer: item.answer, accepted: item.accepted, form: node.youDoCheck.form }, node)
-      const weM = wePlaced0 ? node.mistakes.find((x) => x.id === wePlaced0.mistakeId) : undefined
-      const weMiss = weM ? { text: weM.feedback, did: weM.did, stepId: weM.stepId, prereq: weM.prereqNodeId } : null
-      const fb = res.close ? closeFeedback(res.close, s.input) : missFeedback(item, s.input, weMiss, weM?.stepId ?? item.stepId, node, item.stepId)
+      const fb = res.close ? closeFeedback(res.close, s.input) : missFeedback(item, s.input, null, item.stepId, node, item.stepId)
       const wePlaced = res.close || fb.lead?.kind === 'sameValue' ? null : wePlaced0
       recordTyped({ questionId: qid, prompt: item.prompt, phase, slot: 'node', nodeId: node.nodeId, band: null, typedAnswer: s.input, result: res.close ? 'close' : fb.lead?.kind === 'sameValue' ? 'wrong_form' : 'wrong', slip: res.close?.slip ?? null, unitPick: s.unitPick, mistakeId: wePlaced?.mistakeId ?? null, failingStepId: wePlaced?.failingStepId ?? item.stepId, roundNumber: null, positionInRound: null })
       const weGentle = misses >= 2 ? pointRetry(res.close, qid, item.answer, s.input) : null
