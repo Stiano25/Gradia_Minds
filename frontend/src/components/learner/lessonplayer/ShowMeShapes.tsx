@@ -155,7 +155,7 @@ export function CopyTiles({ draw }: { draw: Extract<Draw, { copies: unknown }> }
     )
   }
   return (
-    <div className={`tl-bd-copies${most > 10 ? ' many' : ''}`} role="img"
+    <div className={`tl-bd-copies${most > 10 || [...top, ...(bottom ?? [])].some((g) => g.n > 5) ? ' many' : ''}`} role="img"
       aria-label={bottom ? `${said(top)}, divided by ${said(bottom)}.${cut ? ` ${cut} pairs cancel.` : ''}` : `${said(top)}, multiplied.`}>
       {row(top, false)}
       {bottom && <i className="tl-bd-over" />}
