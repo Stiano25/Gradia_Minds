@@ -1,0 +1,32 @@
+// Small helpers shared by the powers-and-roots "Show me" recipes. The checker must not import this.
+import { mark, asks, key, check, work, finish, num, mineFor } from './lib.js';
+
+export { mark, asks, key, check, work, num, mineFor };
+export const tid = (template) => template.id.split('/t-')[1].split('#')[0];
+// A phrase of the question that is boxed green (a given), yellow (a number used) or a name.
+export const given = (k, t, ins, say, extra = {}) => mark(k, t, 'g', ins, say, extra);
+export const used = (k, t, ins, say, extra = {}) => mark(k, t, 'y', ins, say, extra);
+export const build = ({ part, shown, marks, short, s, lines, sub }) => finish({ part, shown, marks, short, s, lines, sub });
+// The phrase of the question matching a pattern, so no number is typed in.
+export const find = (text, re) => {
+  const m = re.exec(text);
+  if (!m) throw new Error(`${re} is not in: ${text}`);
+  return m[0];
+};
+
+// a × b written as true sums a child can follow. `end` puts the green box on the product.
+export function times(a, b, end = false) {
+  const g = (v) => (end ? `[${num(v)}]` : num(v));
+  const p = a * b;
+  if (a <= 12 && b <= 12) return [`${a} × ${b} = ${g(p)}`];
+  if (a === b && a % 10 === 0 && a < 100) return [`${a / 10} × ${a / 10} = ${(a / 10) ** 2}`, `${(a / 10) ** 2} × 100 = ${g(p)}`];
+  const [big, small] = a >= b ? [a, b] : [b, a];
+  const ones = small % 10;
+  const tens = small - ones;
+  if (!tens) {
+    const o = big % 10;
+    return o ? [`${num(big - o)} × ${small} = ${num((big - o) * small)}`, `${o} × ${small} = ${o * small}`, `${num((big - o) * small)} + ${o * small} = ${g(p)}`] : [`${num(big)} × ${small} = ${g(p)}`];
+  }
+  if (!ones) return [`${num(big)} × ${small / 10} = ${num(big * small / 10)}`, `${num(big * small / 10)} × 10 = ${g(p)}`];
+  return [`${num(big)} × ${tens} = ${num(big * tens)}`, `${num(big)} × ${ones} = ${num(big * ones)}`, `${num(big * tens)} + ${num(big * ones)} = ${g(p)}`];
+}
