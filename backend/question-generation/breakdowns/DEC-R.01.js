@@ -1,5 +1,5 @@
 // "Show me" for DEC-R.01: × or ÷ by 10, 100, 1000. One move of the point for each zero.
-import { dec, trim, read, places, mark, asks, key, check, work, mineFor, finish } from './lib.js';
+import { dec, trim, read, places, mark, asks, key, check, work, mineFor, finish, chart } from './lib.js';
 
 const U = 6; // the template keeps every number in millionths
 const show = (v) => trim(dec(v, U));
@@ -40,7 +40,10 @@ function solve(start, by, times, served, { why } = {}) {
         zeros === 1 ? 'The point moves one place for each zero.' : 'Each ten moves the point one place.', { step: 0 }),
       work('Know which way to move.', { lines: ['Times: the point moves right', 'Divide: the point moves left'] }, 'Times makes it bigger. Divide makes it smaller.', { step }),
       check('Which way does the point move here?', ['Right', 'Left'], way, `${way}. This sum ${times ? 'multiplies' : 'divides'}.`, 'Look for times or divide.', { step, only: 1, draw: { lines: [`${start} ${times ? '×' : '÷'} ${by}`] } }),
-      work(`Move the point ${places(zeros)} ${way.toLowerCase()}.`, { lines }, filled ? 'An empty place is filled with a zero.' : 'The digits stay in order. Only the point moves.', { step, ...mine }),
+      // The point stays where it is on the chart, so it is the digits that are seen to move.
+      work(`Point moves ${places(zeros)} ${way.toLowerCase()}: watch the digits.`,
+        { chart: chart([start, end], { tags: ['start', `${times ? '×' : '÷'} ${by}`] }), cap: `${start} ${times ? '×' : '÷'} ${by} = [${end}]` },
+        `Digits move ${places(zeros)} ${times ? 'left' : 'right'}. ${filled ? 'A zero fills each empty place.' : `So the point looks moved ${way.toLowerCase()}.`}`, { step, ...mine }),
       work('Check the size.', { lines: [`[${end}] is ${times ? 'bigger' : 'smaller'} than ${start}`] }, `${times ? 'Times made it bigger' : 'Dividing made it smaller'}, so it makes sense.`, { step: 3 }),
     ],
   };

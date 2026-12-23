@@ -210,6 +210,17 @@ export function signScreens(x, y, step, served, lines = {}) {
   ];
 }
 
+// ---------- the place value chart ----------
+// cols are places after the point: 0 ones, 1 tenths, -1 tens. Each row is a number with a digit (or none) per column.
+export function chart(numbers, { lit, hide, tags, places: atLeast = 0 } = {}) {
+  const split = numbers.map((n) => String(n).replace(/,/g, '').split('.'));
+  const top = Math.max(...split.map(([w]) => w.length)) - 1;
+  const low = Math.max(atLeast, ...split.map(([, d = '']) => d.length), ...(lit ?? []));
+  const cols = Array.from({ length: top + low + 1 }, (_, i) => i - top);
+  const rows = split.map(([w, d = ''], i) => ({ n: String(numbers[i]), ...(tags && { tag: tags[i] }), d: cols.map((k) => (k <= 0 ? w[w.length - 1 + k] : d[k - 1]) ?? '') }));
+  return { cols, rows, ...(lit && { lit }), ...(hide && { hide }) };
+}
+
 // ---------- decimal lessons ----------
 // A decimal is kept as a whole number and its places: (5, 3) -> "0.005". Exact: no floating point.
 export const dec = (n, p) => {

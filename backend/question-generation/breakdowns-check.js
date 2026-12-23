@@ -393,6 +393,32 @@ export function spokenTwice(bd) {
   return found;
 }
 
+// ---------- a place value chart shows the number it says ----------
+export function chartErrors({ chart, cap }) {
+  const { cols, rows, lit = [] } = chart;
+  const out = [];
+  if (!cols.includes(0) || cols.some((k, i) => k !== cols[0] + i)) out.push('chart columns skip a place');
+  if (lit.some((k) => !cols.includes(k))) out.push('chart lights a column it does not have');
+  for (const r of rows) {
+    const at = `chart row "${r.n}"`;
+    if (r.d.length !== cols.length || r.d.some((x) => !/^\d?$/.test(x))) { out.push(`${at}: not one digit for each column`); continue; }
+    const whole = r.d.filter((_, i) => cols[i] <= 0);
+    const after = r.d.filter((_, i) => cols[i] > 0);
+    const gap = whole.some((x, i) => !x && whole.slice(0, i).some(Boolean)) || after.some((x, i) => x && after.slice(0, i).includes(''));
+    const built = `${whole.join('')}${after.join('') ? `.${after.join('')}` : ''}`;
+    if (gap || !r.d[cols.indexOf(0)] || built !== r.n.replace(/,/g, '')) out.push(`${at}: the digits read ${built}`);
+  }
+  // Two rows are a move: one number is 10, 100 or 1,000 times the other, and the caption says which.
+  if (rows.length === 2 && !out.length) {
+    const [a, b] = rows.map((r) => valueOf(r.n));
+    const times = frac(b.n * a.d, b.d * a.n);
+    if (![10, 100, 1000].includes(times.d === 1 ? times.n : times.n === 1 ? times.d : 0)) out.push('chart rows are not a move by 10, 100 or 1,000');
+    if (!rows.every((r) => tokensOf(cap ?? '').includes(r.n))) out.push('chart caption does not say the two numbers');
+  }
+  if (rows.length < 1 || rows.length > 2) out.push('chart needs one or two rows');
+  return out;
+}
+
 // ---------- the checks ----------
 export function checkBreakdown(bd, { text, answer, earlier, distractors, steps } = {}) {
   const errors = [];
@@ -426,6 +452,7 @@ export function checkBreakdown(bd, { text, answer, earlier, distractors, steps }
     if (d.lines) groups.push(d.lines);
     if (d.cap) groups.push([d.cap]);
     for (const b of d.bars || []) { if (b.l !== undefined) groups.push([b.l]); if (b.who) groups.push([b.who]); }
+    for (const r of d.chart?.rows || []) { groups.push([r.n]); if (r.tag) groups.push([r.tag]); }
   };
   for (const sc of bd.s) {
     for (const f of ['ins', 'after', 'ok', 'no', 'ans']) if (sc[f] !== undefined) groups.push([sc[f]]);
@@ -589,6 +616,13 @@ export function checkBreakdown(bd, { text, answer, earlier, distractors, steps }
     if (!start || !same(frac(line.from), start)) bad(`number line starts at ${line.from}, not the start number`);
     if (line.dir !== 0 && goal && line.dir !== Math.sign(goal.n * (start?.d ?? 1) - (start?.n ?? 0) * goal.d)) bad('number line points the wrong way');
     if ((line.jumps > 0 || line.land) && !(goal && same(frac(line.from + line.dir * line.jumps * line.unit), goal))) bad('number line does not land on the answer');
+  }
+
+  // 5b. Place value charts.
+  for (const d of draws.filter((x) => x.chart)) for (const e of chartErrors(d)) bad(e);
+  for (const sc of bd.s.filter((x) => x.t === 'check' && x.draw?.chart)) {
+    if (/^Which place /.test(sc.ins) && sc.draw.chart.hide !== 'names') bad(`check "${sc.ins}": the chart names the places`);
+    if (sc.draw.chart.rows.length > 1) bad(`check "${sc.ins}": the chart shows the move before it is asked`);
   }
 
   // 6. Checks.

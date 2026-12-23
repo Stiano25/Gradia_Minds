@@ -66,8 +66,8 @@ export interface RoundMomentData {
   focusStepNo: number | null
   /** The "Show me" button, only when its breakdown exists. stepNo is set when the button names a step. */
   showMe?: { label: string; stepNo?: number }
-  /** The missed question's breakdown names its steps without numbers, so its line does too. */
-  namesOnly?: boolean
+  /** Set when the missed question's breakdown shows step names without numbers: that step's name there. */
+  slipName?: string
 }
 
 /** The step-back, folded in as one extra choice. */
@@ -213,13 +213,13 @@ export function roundLines(d: RoundMomentData) {
     b3 = one ? <>Question {wrongIdx[0] + 1} was not yet.{why} Ready for round {next}?</> : right <= 1 ? `Ready for round ${next}?` : `Ready for round ${next}?`
     v3 = right <= 1 ? `Ready for round ${next}?` : `Ready for round ${next}?`
   } else if (one) {
-    const where = d.namesOnly ? `the step “${upperFirst(shortStep(stepName!))}”` : at
+    const where = d.slipName ? `the step “${plain(d.slipName)}”` : at
     b3 = (
       <>
         Question {wrongIdx[0] + 1} slipped at {where}.{why} Next round practises it.
       </>
     )
-    v3 = `Question ${wrongIdx[0] + 1} slipped at ${d.namesOnly ? where : `step ${step}`}.`
+    v3 = `Question ${wrongIdx[0] + 1} slipped at ${d.slipName ? where : `step ${step}`}.`
   } else if (right >= 3) {
     b3 = `${slipped.length > 1 ? `Questions ${slipped.map((i) => i + 1).join(' and ')} slipped. ` : ''}Next round practises ${at}.`
     v3 = `Next round practises step ${step}.`

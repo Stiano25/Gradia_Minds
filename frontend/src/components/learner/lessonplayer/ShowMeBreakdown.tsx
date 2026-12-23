@@ -178,7 +178,66 @@ function NumberLine({ draw }: { draw: Extract<Draw, { line: unknown }> }) {
   )
 }
 
+const PLACE_NAMES: Record<number, string> = {
+  [-5]: 'hundred thousands', [-4]: 'ten thousands', [-3]: 'thousands', [-2]: 'hundreds', [-1]: 'tens', 0: 'ones',
+  1: 'tenths', 2: 'hundredths', 3: 'thousandths', 4: 'ten-thousandths', 5: 'hundred-thousandths', 6: 'millionths',
+}
+
+/** The point stays put between ones and tenths; with two rows the digits slide from their old columns to the new. */
+function Chart({ draw }: { draw: Extract<Draw, { chart: unknown }> }) {
+  const { cols, rows, lit = [], hide } = draw.chart
+  const first = (d: string[]) => d.findIndex((x) => x !== '' && x !== '0')
+  // Places each digit moves: left is positive (times), right is negative (divide).
+  const move = rows.length === 2 ? first(rows[0].d) - first(rows[1].d) : 0
+  const last = rows[0].d.reduce((at, x, i) => (x ? i : at), 0)
+  const said = rows
+    .map((r) => cols.map((k, i) => (r.d[i] && hide !== 'digits' ? `${r.d[i]} ${hide === 'names' && k > 0 ? 'in a place to name' : PLACE_NAMES[k]}` : '')).filter(Boolean).join(', '))
+    .join('. Then ')
+  const style = { gridTemplateColumns: `repeat(${cols.length}, minmax(0, 1fr))` }
+  return (
+    <>
+      <div className={`tl-bd-chart s${Math.min(3, Math.abs(move))}`} role="img" aria-label={`Place value chart. ${hide === 'digits' ? cols.map((k) => PLACE_NAMES[k]).join(', ') : said}.`}>
+        <div className="tl-bd-ch-row head" style={style}>
+          {cols.map((k) => (
+            <span key={k} className={`${k > 0 ? 'small' : 'whole'}${lit.includes(k) && hide !== 'names' ? ' lit' : ''}`}>
+              {hide === 'names' && k > 0 ? <b>?</b> : <em>{PLACE_NAMES[k]}</em>}
+            </span>
+          ))}
+        </div>
+        {rows.map((r, row) => (
+          <Fragment key={row}>
+            {r.tag && <p className="tl-bd-ch-tag"><Rich text={r.tag} /></p>}
+            <div className="tl-bd-ch-row" style={style}>
+              {cols.map((k, i) => {
+                const digit = hide === 'digits' ? '?' : r.d[i]
+                const moved = row === 1 && !!digit && i + move >= first(rows[0].d) && i + move <= last
+                const filled = row === 1 && !!digit && !moved
+                const tone = lit.includes(k) ? ' y' : row === 1 ? (filled ? ' fill' : ' g') : ''
+                return (
+                  <span key={k} className="tl-bd-ch-cell">
+                    {digit && (
+                      <span
+                        className={`tl-bd-ch-dig${moved ? ` move m${Math.min(3, Math.abs(move))}` : ''}${filled ? ' late' : ''}`}
+                        style={moved ? ({ '--s': move } as CSSProperties) : undefined}
+                      >
+                        <i className={`${tone}${digit === '?' ? ' q' : ''}`}>{digit}</i>
+                      </span>
+                    )}
+                    {k === 0 && <span className="tl-bd-ch-pt" />}
+                  </span>
+                )
+              })}
+            </div>
+          </Fragment>
+        ))}
+      </div>
+      {draw.cap && <p className={`tl-bd-cap${move ? ` after-move s${Math.min(3, Math.abs(move))}` : ''}`}><Rich text={draw.cap} /></p>}
+    </>
+  )
+}
+
 function Drawing({ draw }: { draw: Draw }) {
+  if ('chart' in draw) return <Chart draw={draw} />
   if ('bars' in draw) return <Bars draw={draw} />
   if ('line' in draw) return <NumberLine draw={draw} />
   return (

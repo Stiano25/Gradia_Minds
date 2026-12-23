@@ -244,3 +244,26 @@ test('two screens in a row that say the same line are rejected', () => {
   broken.s[i].after = broken.s[i - 1].after;
   assert.ok(checkBreakdown(broken, facts).some((e) => e.startsWith('two screens in a row')));
 });
+
+test('a place value chart whose digits are not the number is rejected', () => {
+  const { bd, facts } = sample('DEC-R.01', (x) => x.s.some((s) => s.draw?.chart));
+  assert.deepEqual(checkBreakdown(bd, facts), []);
+  const corrupt = (change) => {
+    const broken = structuredClone(bd);
+    change(broken.s.find((s) => s.draw?.chart).draw.chart);
+    return checkBreakdown(broken, facts);
+  };
+  const bumped = (row) => (c) => { const i = c.rows[row].d.findIndex((x) => x && x !== '0'); c.rows[row].d[i] = String((Number(c.rows[row].d[i]) % 9) + 1); };
+  assert.ok(corrupt(bumped(0)).some((e) => e.includes('the digits read')));
+  assert.ok(corrupt(bumped(1)).some((e) => e.includes('the digits read')));
+  assert.ok(corrupt((c) => { c.cols[0] -= 1; }).some((e) => e.includes('skip a place')));
+});
+
+test('a check whose chart names the place it asks for is rejected', () => {
+  const asks = (s) => s.t === 'check' && s.ins.startsWith('Which place ') && s.draw?.chart;
+  const { bd, facts } = sample('DEC-7.01', (x) => x.s.some(asks));
+  assert.deepEqual(checkBreakdown(bd, facts), []);
+  const broken = structuredClone(bd);
+  delete broken.s.find(asks).draw.chart.hide;
+  assert.ok(checkBreakdown(broken, facts).some((e) => e.includes('names the places')));
+});

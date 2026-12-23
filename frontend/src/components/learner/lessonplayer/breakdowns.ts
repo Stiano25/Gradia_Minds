@@ -7,7 +7,11 @@ export type Seg = string | { k: string; t: string; m: 'g' | 'y' | 'u' | 'n' }
 
 export interface Bar { n: number; c: 'g' | 'y' | 'w'; l?: string; lit?: 1; who?: string; solid?: 1; part?: number }
 
+/** A place value chart. cols are places after the point: 0 ones, 1 tenths, -1 tens. Two rows: before and after a move. */
+export interface PlaceChart { cols: number[]; rows: { n: string; d: string[]; tag?: string }[]; lit?: number[]; hide?: 'names' | 'digits' }
+
 export type Draw =
+  | { chart: PlaceChart; cap?: string }
   | { bars: Bar[]; cap?: string }
   | { lines: string[]; dim?: 1 }
   | { line: { from: number; jumps: number; dir: 1 | -1 | 0; unit: number; land?: 1; arrow?: 1 }; cap?: string }

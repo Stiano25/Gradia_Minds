@@ -13,8 +13,12 @@ type Draw =
      // n equal blocks, each showing l. c: 1st share g, 2nd y, 3rd w. solid: one block n units wide (done screen).
      // part: 0 to 1, a block only partly filled (the piece left over in a "how many full ..." question).
   | { lines: string[]; dim?: 1 }                       // worked lines
-  | { line: { from: number; jumps: number; dir: 1 | -1 | 0; unit: number; land?: 1; arrow?: 1 }; cap?: string };
+  | { line: { from: number; jumps: number; dir: 1 | -1 | 0; unit: number; land?: 1; arrow?: 1 }; cap?: string }
      // number line. dot at from; `arrow` shows only the direction; `jumps` arcs of size unit; land labels the last dot
+  | { chart: { cols: number[]; rows: { n: string; d: string[]; tag?: string }[]; lit?: number[]; hide?: 'names' | 'digits' }; cap?: string };
+     // place value chart (DEC-7.01 and DEC-R.01 only). cols: places after the point (0 ones, 1 tenths, -1 tens).
+     // One digit or '' per column. Two rows: before and after × or ÷ by 10, 100, 1,000; the digits slide across.
+     // hide 'names': places after the point show "?". hide 'digits': every digit shows "?".
 
 type Screen =
   | { t: 'tap'; k: string; ins: string; after: string; dim?: 1 }
@@ -55,9 +59,12 @@ A breakdown is left out of the file if any of these fail:
 4. Every other number is in the question, comes out of a true sum in the breakdown, or is a wrong option in a check.
 5. Bars hold the right number of blocks, and block values add up to the total; number lines land where the sum says.
 6. Checks have one right option, no repeats, and `is` equals it.
-7. A long question has a `short` of at most 90 characters, with no unknown keys and no number out of nowhere.
-8. No check screen shows its own answer: not in the question shown, the drawing, `ins`, the step name or a boxed phrase. (A "Check ..." screen may keep a number from the question boxed.)
-9. The done screen's `sub` says the answer, names the person picked in a "Who" question, and names the rover in a "Which rover" question.
+7. A chart's digits read as its row's number, the columns skip no place, two rows are a move by 10, 100 or 1,000
+   that the caption states, and a check never shows the place it asks or the move to come.
+8. A later part shows what the earlier parts it uses asked. Two screens in a row never say the same line.
+9. A long question has a `short` of at most 90 characters, with no unknown keys and no number out of nowhere.
+10. No check screen shows its own answer: not in the question shown, the drawing, `ins`, the step name or a boxed phrase. (A "Check ..." screen may keep a number from the question boxed.)
+11. The done screen's `sub` says the answer, names the person picked in a "Who" question, and names the rover in a "Which rover" question.
 10. A `mine` line sits only on a screen of the step that wrong answer fails at (`failingStep`).
 11. The answer is not written twice on a screen (drawing and `ans`). Number line labels are not counted.
 12. A check that needs a fraction method comes after a screen that teaches or works it.

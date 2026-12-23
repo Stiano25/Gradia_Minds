@@ -1,5 +1,5 @@
 // "Show me" for DEC-7.01: what a digit after the point is worth. Name the place, then digit × place.
-import { dec, trim, mark, asks, key, check, work, mineFor, finish } from './lib.js';
+import { dec, trim, mark, asks, key, check, work, mineFor, finish, chart } from './lib.js';
 import { scaleScreens } from './DEC-7.02.js';
 
 const PLACES = ['tenths', 'hundredths', 'thousandths', 'ten-thousandths'];
@@ -23,14 +23,15 @@ function solve(n, p, k, served) {
   const opts = [...near].sort().map((x) => PLACES[x - 1]);
   const last = Math.max(p, k);
   const s = [
-    work('Each place after the point has a name.', { lines: PLACES.slice(0, last).map((name, i) => `${ORD[i]} place: ${name}`) },
+    // The names with no digits, then the digits with no names: neither screen answers the check after it.
+    work('Each place after the point has a name.', { chart: chart([N], { places: last, hide: 'digits' }) },
       'Count the places from the point, going right.', { step: 0, ...mineFor(served, NOTES.parts) }),
     check(`Which place is the ${d} in?`, opts, place, `Yes. It is the ${ORD[k - 1]} place after the point.`, 'Count from the point. Include any zeros.',
-      { step: 1, draw: { lines: [N] }, ...mineFor(served, NOTES.column) }),
+      { step: 1, draw: { chart: chart([N], { lit: [k], hide: 'names' }) }, ...mineFor(served, NOTES.column) }),
     work('Each place is a smaller part of one.', { lines: PARTS.slice(0, k) }, 'A digit counts how many of those parts you have.', { step: 2 }),
     check(`What is the ${d} worth here?`, [...new Set([v, k > 1 ? dec(d, k - 1) : dec(d, k + 1), String(d)])], v, `${v}. It is ${d} ${place}.`, `The ${d} is in the ${place} place.`,
-      { step: 2, is: `${d} × ${dec(1, k)}`, ...mineFor(served, NOTES.value) }),
-    work('Multiply the digit by its place.', { lines: [`${d} × ${dec(1, k)} = [${v}]`] }, `${d} ${d === 1 ? 'lot' : 'lots'} of one ${place.replace(/s$/, '')}.`, { step: 2 }),
+      { step: 2, is: `${d} × ${dec(1, k)}`, draw: { chart: chart([N], { lit: [k] }) }, ...mineFor(served, NOTES.value) }),
+    work('Multiply the digit by its place.', { chart: chart([N], { lit: [k] }), cap: `${d} × ${dec(1, k)} = [${v}]` }, `${d} ${d === 1 ? 'lot' : 'lots'} of one ${place.replace(/s$/, '')}.`, { step: 2 }),
     work('Check: split the whole number.', { lines: [`${N} = ${spread(n, p)}`] }, `${v} is the part that comes from the ${d}.`, { step: 3 }),
   ];
   return { s, v, line: `${d} × ${dec(1, k)} = [${v}]` };
@@ -57,9 +58,9 @@ function make(id, q, part, index, text) {
     const [big, small] = ta > tb ? [a, b] : [b, a];
     const ans = trim(dec(Math.abs(ta - tb), K));
     const s = [
-      work('Look at the number in its places.', { lines: [`${N} = ${spread(n, p)}`] }, 'Each part belongs to one digit.', { step: 1 }),
-      work('Value from part (a).', { lines: [`${digit(n, p, k)} × ${dec(1, k)} = ${a}`] }, `The ${digit(n, p, k)} is in the ${PLACES[k - 1]} place.`, { step: 2 }),
-      work('Value from part (b).', { lines: [`${digit(n, p, q.q)} × ${dec(1, q.q)} = ${b}`] }, `The ${digit(n, p, q.q)} is in the ${PLACES[q.q - 1]} place.`, { step: 2 }),
+      work('Look at the number in its places.', { chart: chart([N], { lit: [k, q.q] }), cap: `${N} = ${spread(n, p)}` }, 'Each part belongs to one digit.', { step: 1 }),
+      work('Value from part (a).', { chart: chart([N], { lit: [k] }), cap: `${digit(n, p, k)} × ${dec(1, k)} = ${a}` }, `The ${digit(n, p, k)} is in the ${PLACES[k - 1]} place.`, { step: 2 }),
+      work('Value from part (b).', { chart: chart([N], { lit: [q.q] }), cap: `${digit(n, p, q.q)} × ${dec(1, q.q)} = ${b}` }, `The ${digit(n, p, q.q)} is in the ${PLACES[q.q - 1]} place.`, { step: 2 }),
       check('Difference means which sum?', ['Bigger take away smaller', 'Add the two values'], 'Bigger take away smaller', 'Yes. It is the gap between them.', 'A difference is how far apart two numbers are.', {}),
       check('Which value is bigger?', [a, b], big, `${big} is bigger. It is nearer the point.`, 'The earlier place after the point is bigger.', { is: big, draw: { lines: [`${a} and ${b}`] } }),
       work('Take the smaller from the bigger.', { lines: [`${big} − ${small} = [${ans}]`] }, 'Line up the points. Empty places are zeros.'),
