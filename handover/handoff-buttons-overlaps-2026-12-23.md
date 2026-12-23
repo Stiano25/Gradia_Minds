@@ -13,9 +13,14 @@ One approved button everywhere, and no overlapping text or crossing arrows in th
 - Layout code only; lesson wording and data were left alone, except one arrow target in POW-7.02.
 
 ## Open
-- Notes whose lesson targets name a line the words do not seem to fit (content question, not changed): INT-8.01 s19 "size = the gap between the numbers"; INT-8.03 s17 "add a negative: move left"; INT-8.02 s16 "compare −8 and −2"; FRAC-8.01 s14 "whole numbers go over 1 first"; FRAC-7.07 s13 "whole numbers: write over 1, then swap".
+- Doubtful recap notes, content only, not changed: listed in project files `handover/show-me/content-errors.md` ("Doubtful recap notes").
 - Not tried on a real phone or a live backend. The card shifts once as a tall recap is fitted.
 - Add-learner wizard outside sign-up was not rendered.
+
+## Later the same day (c6c71aa0, being merged into the review branch)
+- Recap notes named by the coordinator now point at one line, and three lessons got new wording or examples (INT-8.02, FRAC-7.07, FRAC-8.01). DEC-7.04, DEC-8.07, RATIO-8.03 and WHL-7.16 were also corrected.
+- Lesson data lives in two copies: `frontend/public/player-data/` and `backend/concept-brain/lessons/`. Change both.
+- Wrapped and fraction highlights are fixed in `tile.css`.
 
 ## Files to read
 `handover/log-buttons-unification-2026-12-22.md`, `handover/log-overlap-fixes-2026-12-22.md`; project files `handover/buttons-overlaps-renders/`.
