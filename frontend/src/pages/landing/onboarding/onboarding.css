@@ -28,6 +28,7 @@
 .ob-field>span{color:var(--soft);font-size:14px}
 .ob-in{width:100%;height:56px;flex:none;padding:0 18px;border:1.5px solid #4a4659;border-radius:16px;background:#221F2C;color:var(--txt);font:500 18px Lexend,sans-serif;outline:none;caret-color:var(--green)}
 .ob-in:focus{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+.ob-in[aria-invalid="true"]{border-color:var(--red);box-shadow:0 0 0 1px var(--red);background:#2b1f2a}
 .ob-idbox{position:relative}
 .ob-in.id{font:600 24px 'Encode Sans',Lexend,sans-serif;padding-right:92px}
 .ob-idbox>span{position:absolute;right:16px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:4px;font:600 14px Lexend,sans-serif}
@@ -35,11 +36,10 @@
 .ob-err{color:var(--red);font-size:14px;font-weight:500;line-height:1.4}
 .ob-show{align-self:center;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;border:0;border-radius:12px;background:none;color:var(--soft);font:400 14px Lexend,sans-serif;cursor:pointer}
 
-/* child steps: the name card, the birthday and the grades */
+/* child steps: the name card and the grades */
 .ob-namecard{width:170px;height:226px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px;border:1px dashed #6a667c;border-radius:20px;text-align:center}
 .ob-namecard b{max-width:100%;overflow-wrap:anywhere;font:700 30px/1.15 'Shantell Sans',Caveat,cursive}
 .ob-namecard span{color:var(--yellow);font-size:14px}
-.ob-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ob-grades{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .ob-grades label{position:relative;cursor:pointer}
 .ob-grades input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}

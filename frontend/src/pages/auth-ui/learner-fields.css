@@ -1,0 +1,2 @@
+/* The field being put right in the add-learner wizard. */
+.gm-auth.ax-wiz .ax-f input.ax-in[aria-invalid="true"],.gm-auth.ax-wiz .ax-f input.ax-in[aria-invalid="true"]:focus{border-color:#FF6B73;box-shadow:0 0 0 1px #FF6B73;outline-color:#FF6B73}

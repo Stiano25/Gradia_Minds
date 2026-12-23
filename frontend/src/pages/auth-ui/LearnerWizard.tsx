@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Handover } from '../landing/onboarding/Handover'
+import { BirthdayWheels } from '../landing/onboarding/BirthdayWheels'
+import { birthdayProblem } from '../landing/onboarding/checks'
 import { clearChildPrefill, hasConsented, markConsented, readChildPrefill } from '../landing/onboarding/prefill'
 import { PinKeypad } from '../../components/auth/PinKeypad'
 import { Link } from 'react-router-dom'
@@ -7,6 +9,7 @@ import { api } from '@/lib/api'
 import { NOTICE_VERSION } from '@/lib/noticeVersion'
 import { useAuthStore } from '@/store/useAuthStore'
 import { AuthFrame, AxError, AxField, AxTick, type SideStep } from './AuthFrame'
+import './learner-fields.css'
 
 /** 'auto': straight after sign-up, the child is made from what was already given. */
 type Step = 'pin' | 'name' | 'gid' | 'grade' | 'confirm' | 'auto' | 'done'
@@ -42,8 +45,6 @@ interface Props {
   backLabel: string
 }
 
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-const YEARS = [2010, 2011, 2012, 2013, 2014, 2015]
 
 export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, onCreate, onRename, onFinish, onBack, backLabel }: Props) {
   const [step, setStep] = useState<Step>(unlocked ? 'name' : 'pin')
@@ -69,6 +70,8 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
   const [needConsent, setNeedConsent] = useState(() => Boolean(prefill) && !hasConsented(parentId))
   const [queued, setQueued] = useState(false)
   const creating = useRef(false)
+  /** A detail is being put right after the last step: its button adds the learner. */
+  const [fixing, setFixing] = useState(false)
 
   const first = (prefill?.name ?? name).trim()
   const go = (s: Step) => {
@@ -103,7 +106,7 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
           note: 'takes about a minute',
         }
 
-  const prev: Partial<Record<Step, Step>> = { gid: 'name', grade: 'gid', confirm: 'grade' }
+  const prev: Partial<Record<Step, Step>> = fixing ? { name: 'confirm', gid: 'confirm', grade: 'confirm' } : { gid: 'name', grade: 'gid', confirm: 'grade' }
   const back =
     step === 'done'
       ? undefined
@@ -158,13 +161,15 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
   const submitName = (e: React.FormEvent) => {
     e.preventDefault()
     if (first.length < 2) return setError('Please enter at least 2 letters.')
+    if (fixing) return void addLearner()
     go('gid')
   }
 
   const submitGid = async (e: React.FormEvent) => {
     e.preventDefault()
     const id = gid.trim().toLowerCase()
-    if (!id) return go('grade')
+    const next = () => (fixing ? void addLearner() : go('grade'))
+    if (!id) return next()
     if (!GID_VALID.test(id)) {
       return setError('Gradia ID must be 3 to 20 characters. Start with a letter, then use only letters or numbers (no dots or spaces).')
     }
@@ -175,18 +180,26 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
       setError('That Gradia ID is already taken. Please choose another.')
     } catch {
       // 404 means the ID is free. Any other failure: carry on; the final step still checks.
-      go('grade')
+      next()
     } finally {
       setBusy(false)
     }
   }
 
-  const submitCreate = async (e: React.FormEvent) => {
-    e.preventDefault()
+  /** Back to the one detail that is wrong, with everything else kept. */
+  const fix = (s: Step, problem: string) => {
+    setFixing(true)
+    setStep(s)
+    setError(problem)
+  }
+
+  const addLearner = async () => {
     setError('')
     if (!first) return setError('Child name is required')
     if (!consent) return setError('Parental consent is required to create a profile')
     if (grade === null) return go('grade')
+    const birthday = birthdayProblem(month, year)
+    if (birthday) return fix('grade', birthday)
     setBusy(true)
     try {
       const created = await onCreate({
@@ -202,15 +215,30 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
       clearChildPrefill()
       go('done')
     } catch (err: any) {
+      const message: string = err?.message || ''
       if (err?.status === 401 || err?.status === 403) {
         askPinAgain()
+      } else if (err?.status === 409 && /Gradia ID/i.test(message)) {
+        fix('gid', message)
+      } else if (err?.status === 400 && /display name/i.test(message)) {
+        fix('name', 'Please enter at least 2 letters.')
+      } else if (err?.status === 400 && /birth/i.test(message)) {
+        fix('grade', message)
       } else {
+        // A further failure is shown on the last screen, where the button tries again.
+        setFixing(false)
+        setStep('confirm')
         // A short server explanation (taken ID, plan limit) is shown; a server or network failure gets plain words.
         setError(err?.status && err.status < 500 && err.message ? err.message : `We couldn’t add ${first} just now. What you entered is still here, so tap the button to try again.`)
       }
     } finally {
       setBusy(false)
     }
+  }
+
+  const submitCreate = (e: React.FormEvent) => {
+    e.preventDefault()
+    void addLearner()
   }
 
   // After sign-up: add the child once. Looks first, so a retry never makes a second child.
@@ -350,11 +378,12 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
             placeholder="e.g. Brian, Faith, Leo"
             autoComplete="off"
             autoFocus
+            aria-invalid={Boolean(error)}
           />
           <AxError message={error} />
           <div className="ax-btns">
-            <button type="submit" className="ax-btn">
-              Next {chip}
+            <button type="submit" className="ax-btn" disabled={busy}>
+              {fixing ? `Add ${first || 'learner'}` : <>Next {chip}</>}
             </button>
           </div>
         </form>
@@ -382,11 +411,12 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
             autoCorrect="off"
             spellCheck={false}
             autoFocus
+            aria-invalid={Boolean(error)}
           />
           {error ? <AxError message={error} /> : <p className="ax-hint">3 to 20 characters. Start with a letter, then only letters or numbers. Lowercase, no spaces.</p>}
           <div className="ax-btns">
             <button type="submit" className="ax-btn" disabled={busy}>
-              {busy ? 'Checking...' : gid.trim() ? <>Next {chip}</> : 'Skip for now'}
+              {busy ? 'Checking...' : fixing ? `Add ${first || 'learner'}` : gid.trim() ? <>Next {chip}</> : 'Skip for now'}
             </button>
           </div>
         </form>
@@ -403,6 +433,9 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
           onSubmit={(e) => {
             e.preventDefault()
             if (grade === null) return setError('Choose a grade')
+            const birthday = birthdayProblem(month, year)
+            if (birthday) return setError(birthday)
+            if (fixing) return void addLearner()
             go('confirm')
           }}
           className="ax-form"
@@ -415,35 +448,12 @@ export function LearnerWizard({ mode, needsPin, unlocked, onSetPin, onUnlock, on
               </button>
             ))}
           </div>
-          <div className="ax-two">
-            <div className="ax-f">
-              <label htmlFor="cl-month">Birth month</label>
-              <select id="cl-month" className="ax-in" value={month} onChange={(e) => setMonth(e.target.value ? Number(e.target.value) : '')}>
-                <option value="">Month</option>
-                {MONTHS.map((m, i) => (
-                  <option key={m} value={i + 1}>
-                    {m}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="ax-f">
-              <label htmlFor="cl-year">Birth year</label>
-              <select id="cl-year" className="ax-in" value={year} onChange={(e) => setYear(e.target.value ? Number(e.target.value) : '')}>
-                <option value="">Year</option>
-                {YEARS.map((y) => (
-                  <option key={y} value={y}>
-                    {y}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-          <p className="ax-hint">Birth month and year are optional.</p>
-          <AxError message={error} />
+          <p className="ax-hint">Birth month and year (optional)</p>
+          <BirthdayWheels name={first || 'your learner'} month={month} year={year} onMonth={(v) => { setMonth(v); setError('') }} onYear={(v) => { setYear(v); setError('') }} />
+<AxError message={error} />
           <div className="ax-btns">
-            <button type="submit" className="ax-btn">
-              Next {chip}
+            <button type="submit" className="ax-btn" disabled={busy}>
+              {fixing ? `Add ${first || 'learner'}` : <>Next {chip}</>}
             </button>
           </div>
         </form>
