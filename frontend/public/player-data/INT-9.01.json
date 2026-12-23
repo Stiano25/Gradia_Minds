@@ -482,15 +482,15 @@
           {
             "t": "12",
             "ok": true,
-            "why": "Yes. In times, two minus signs give plus."
+            "why": "Yes. Multiplying two negatives gives a positive answer."
           },
           {
             "t": "−7",
-            "why": "That is adding. This one is times."
+            "why": "That is adding. This one is multiplying."
           },
           {
             "t": "−12",
-            "why": "Two minus signs in a times give plus."
+            "why": "Multiplying two negatives gives a positive answer."
           }
         ]
       },

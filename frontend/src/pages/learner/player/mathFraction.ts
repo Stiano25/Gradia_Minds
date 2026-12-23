@@ -10,7 +10,7 @@ export type FracSeg =
 const NOT_AFTER = '(?<![\\w/.,])'
 // 100 000 and 1,000 are one number: a fraction never stops at the space or comma inside it.
 const GROUPED = `\\d{1,3}(?:[ ,\\u00a0]\\d{3})+`
-const FRACTION = `(?:(?<whole>\\d{1,3}) )?(?<n>\\d{1,4})\\/(?<d>(?:${GROUPED}|\\d{1,9})[⁰¹²³⁴⁵⁶⁷⁸⁹]*)(?![\\w/]|[.,]\\d)`
+const FRACTION = `(?:(?<whole>\\d{1,3}) )?(?<n>\\d{1,4}[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ]*)\\/(?<d>(?:(?:${GROUPED}|\\d{1,9})[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ]*|[a-z][⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ]+))(?![\\w/]|[.,]\\d)`
 const RECURRING = `(?<head>\\d+\\.\\d*)\\((?<rep>\\d+)\\)(?![\\w(])`
 const FIND = new RegExp(`${NOT_AFTER}(?:${RECURRING}|${FRACTION})`, 'g')
 
@@ -62,6 +62,8 @@ const RAISED = /(?<=[A-Za-z0-9)\]⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ])\^(?:\(((?:[^()
 
 /** Splits text into level parts and raised parts (the ^ and any outer brackets dropped, a hyphen shown as minus). */
 export function splitRaised(text: string): { text: string; sup: boolean }[] {
+  // A power under a fraction bar (1/a^n) stays with the bottom, so the fraction is drawn whole.
+  text = text?.replace(/(\d\/(?:\d+|[a-z]))\^(n|\d+)(?![A-Za-z0-9])/g, (_, f: string, p: string) => f + [...p].map((c) => (c === 'n' ? 'ⁿ' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(c)])).join(''))
   if (!text || !text.includes('^')) return [{ text, sup: false }]
   const out: { text: string; sup: boolean }[] = []
   let at = 0
