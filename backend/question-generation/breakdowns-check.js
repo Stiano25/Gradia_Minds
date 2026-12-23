@@ -41,6 +41,15 @@ const valueOf = (t) => {
 };
 const tokensOf = (s) => s.match(NUMBER) || [];
 
+function root(v, k) {
+  const of = (x) => {
+    const r = Math.round(Math.abs(x) ** (1 / k));
+    if (r ** k !== Math.abs(x) || (x < 0 && k === 2)) throw new Error(`${x} has no exact root`);
+    return Math.sign(x) * r;
+  };
+  return frac(of(v.n), of(v.d));
+}
+
 export function evaluate(expr) {
   const tokens = expr.match(new RegExp(`${NUMBER.source}|[()+−×÷^-]|\\S`, 'g')) || [];
   let i = 0;
@@ -48,6 +57,8 @@ export function evaluate(expr) {
     const t = tokens[i++];
     if (t === '−' || t === '-') { const v = atom(); return frac(-v.n, v.d); }
     if (t === '+') return atom();
+    // A square or cube root. Only an exact one is a value here; a rounded root is written with ≈.
+    if (t === '√' || t === '∛') return root(atom(), t === '√' ? 2 : 3);
     if (t === '(') { const v = sum(); if (tokens[i++] !== ')') throw new Error('bracket not closed'); return v; }
     if (!t || !/^\d/.test(t)) throw new Error(`cannot read "${expr}"`);
     return valueOf(t);
@@ -86,7 +97,7 @@ export function evaluate(expr) {
 // The sums written inside a string: runs of numbers and signs that hold an "=".
 function sumsIn(s) {
   const clean = s.replace(/[*[\]]/g, '');
-  const runs = clean.split(/[^\d\s()+−×÷=/,.?^-]+|[,.](?=\s|$)|\?(?=\s+[A-Za-z])/);
+  const runs = clean.split(/[^\d\s()+−×÷=/,.?^√∛-]+|[,.](?=\s|$)|\?(?=\s+[A-Za-z])/);
   return runs.map((r) => r.trim()).filter((r) => r.includes('='));
 }
 
