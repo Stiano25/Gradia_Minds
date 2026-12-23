@@ -30,10 +30,7 @@
 /* ---------- shared text and buttons ---------- */
 .st-root { font-family: Lexend, system-ui, sans-serif; color: #14111F; line-height: 1.55; font-size: 17px; }
 .st-root *, .st-root *::before, .st-root *::after { box-sizing: border-box; }
-.st-gb { display: flex; justify-content: center; align-items: center; gap: 10px; width: 100%; max-width: 440px; min-height: 58px; margin: 16px auto 0; padding: 0 22px; border: 0; border-radius: 999px; background: linear-gradient(to bottom, #14D466, #04AE4D); color: #14111F; font: 600 18px 'Encode Sans', Lexend, system-ui, sans-serif; text-decoration: none; cursor: pointer; }
-.st-gb.ink { background: linear-gradient(to bottom, #14D466, #04AE4D); }
-.st-gb:focus-visible, .st-tb:focus-visible { outline: 3px solid #FFC81E; outline-offset: 3px; }
-.st-tb { display: flex; justify-content: center; align-items: center; width: 100%; max-width: 440px; min-height: 48px; margin: 4px auto 0; padding: 0; border: 0; background: none; font: 400 16px Lexend, system-ui, sans-serif; color: #B9B6C6; cursor: pointer; }
+.st-gb.st-gb { margin-top: 16px; }
 
 /* ---------- 9 problems: a centred line and one main button, on the dark stage (errors are red) ---------- */
 .st-pr { text-align: center; min-height: 70vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px 20px calc(28px + env(safe-area-inset-bottom)); background: radial-gradient(120% 70% at 20% 0%, #2A2540 0%, #18151F 55%, #100E16 100%); color: #F3F2F7; border-radius: 20px; }
@@ -42,7 +39,7 @@
 .st-pr p { margin: 8px auto 0; max-width: 32ch; font-size: 16px; color: #B9B6C6; }
 .st-pr .st-retry { margin-top: 8px; font: 400 15px Lexend, system-ui, sans-serif; color: #B9B6C6; }
 .st-pr .st-retry b { font-weight: 600; color: #F3F2F7; display: inline-block; min-width: .62em; text-align: left; }
-.st-pr .st-gb { margin-top: 22px; }
+.st-pr .st-gb.st-gb { margin-top: 22px; }
 
 /* a thin yellow strip at the top of the player (green for "Back online") */
 .st-strip { position: relative; z-index: 4; display: flex; align-items: center; justify-content: center; width: 100vw; margin: 0 calc(50% - 50vw) 12px; padding: 8px 16px; background: #FFC81E; color: #14111F; animation: st-dropin .45s cubic-bezier(.2, 1.1, .4, 1) .2s both; }
@@ -62,7 +59,7 @@
 .st-pgr .pb i { display: block; height: 100%; background: #14D466; transform-origin: 0 50%; transform: scaleX(0); animation: st-swipe 1s .6s both; }
 .st-pgr p { margin: 8px 0 0; font: 400 15px Lexend, system-ui, sans-serif; color: #B9B6C6; }
 .st-pgr p b { font-weight: 600; color: #F3F2F7; }
-.st-em .st-gb { margin-top: 22px; }
+.st-em .st-gb.st-gb { margin-top: 22px; }
 
 /* ---------- 8 loading C: pieces arrive ---------- */
 .st-arr > * { --d: .3s; animation: st-pcd .7s var(--d) both; }
@@ -86,12 +83,11 @@
 .st-dim { position: fixed; inset: 0; z-index: 140; background: rgba(20, 17, 31, .55); animation: st-fadeo .4s both; }
 .st-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 141; margin: 0 auto; max-width: 576px; background: #fff; text-align: center; border-radius: 28px 28px 0 0; padding: 62px 22px 22px; animation: st-upm .6s cubic-bezier(.2, 1.1, .4, 1) .2s both; box-shadow: 0 -14px 34px rgba(20, 17, 31, .22); }
 .st-sheet .st-av { position: absolute; left: 50%; top: -48px; margin-left: -48px; width: 96px; height: 96px; border-radius: 26px; background: #fff; box-shadow: 0 0 0 4px #fff, 0 8px 20px rgba(20, 17, 31, .2); overflow: hidden; line-height: 0; }
-.st-sheet .st-tb { color: #14111F; text-decoration: underline; text-underline-offset: 4px; font-weight: 600; }
 .st-sheet h2 { margin: 0; font: 800 26px/1.15 'Baloo 2', system-ui, sans-serif; }
 .st-sheet p { margin: 4px 0 0; }
 .st-sheet .st-sgt { margin: 6px 0 14px; font: 500 14px Lexend, system-ui, sans-serif; color: #6E6A82; }
 .st-sheet .st-sgt b { font-weight: 600; color: #14111F; }
-.st-sheet .st-gb { margin-top: 0; max-width: none; }
+.st-sheet .st-gb.st-gb { margin-top: 0; }
 .st-sg5 { display: flex; gap: 6px; justify-content: center; margin-top: 14px; }
 .st-sg5 i { width: 36px; height: 8px; border-radius: 4px; background: #DEDCE8; }
 .st-sg5 i.on { background: #05BE55; animation: st-fill2 .3s both; }
@@ -107,8 +103,7 @@
 .st-resume .st-sg5 i { flex: 1; width: auto; }
 .st-resume .st-sgt { margin: 6px 0 0; font: 500 14px Lexend, system-ui, sans-serif; color: #6E6A82; }
 .st-resume .st-sgt b { display: inline; font: 600 1em Lexend, system-ui, sans-serif; color: #14111F; }
-.st-again { display: flex; justify-content: center; align-items: center; width: 100%; min-height: 48px; margin-top: 6px; padding: 0; border: 0; background: none; font: 600 17px Lexend, system-ui, sans-serif; color: #14111F; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
-.st-again:focus-visible { outline: 3px solid #14111F; outline-offset: 3px; }
+.st-again.st-again { margin-top: 6px; }
 
 /* ---------- 13 icons C: a tile only means a status ---------- */
 .st-tile { display: inline-grid; place-items: center; width: var(--s, 34px); height: var(--s, 34px); border-radius: calc(var(--s, 34px) * .3); flex: none; background: var(--bg); color: var(--fg); box-shadow: 0 3px 0 var(--edge); }

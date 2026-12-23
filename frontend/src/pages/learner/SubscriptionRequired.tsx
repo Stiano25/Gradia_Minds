@@ -4,6 +4,7 @@ import { api, type SubscriptionStatus } from '@/lib/api'
 import { useAuthStore } from '@/store/useAuthStore'
 import { Avatar } from '@/components/avatars'
 import { DarkStage } from '@/components/stage/DarkStage'
+import { GhostButton } from '@/components/ui/MainButton'
 
 export const SubscriptionRequired = () => {
   const navigate = useNavigate()
@@ -37,13 +38,13 @@ export const SubscriptionRequired = () => {
     <DarkStage
       footer={
         <>
-          <button type="button" onClick={switchToParent} className="gs-ghost">
+          <GhostButton onClick={switchToParent} className="gs-ghost">
             {hasAccountSession ? 'Back to profiles' : 'Switch to parent'}
-          </button>
+          </GhostButton>
           {!hasAccountSession && (
-            <button type="button" onClick={() => navigate('/login', { replace: true })} className="gs-ghost">
+            <GhostButton onClick={() => navigate('/login', { replace: true })} className="gs-ghost">
               Back to login
-            </button>
+            </GhostButton>
           )}
         </>
       }

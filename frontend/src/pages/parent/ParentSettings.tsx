@@ -6,7 +6,6 @@ import {
   CircleAlert,
   CircleCheck,
   TriangleAlert,
-  ArrowLeft,
   ChevronRight,
   Copy,
   Check,
@@ -21,6 +20,7 @@ import { Avatar } from '@/components/avatars'
 import { useReportLanguage, type ReportLanguage } from '@/components/parent/useReportLanguage'
 import { BackLink, Dock, Split, Stage, useWide } from './home/parentParts'
 import '@/styles/parent-settings.css'
+import { BackButton, GhostButton } from '@/components/ui/MainButton'
 
 // WhatsApp is parked (2026-12-20). The code stays; flip this to show the section again.
 const SHOW_WHATSAPP = false
@@ -33,9 +33,7 @@ const COPY: Record<ReportLanguage, { settings: string; logout: string; logoutTit
 // On wide screens the settings list stays beside the open screen, so "Back to Settings" is not needed there.
 const Back = ({ onClick, label, listShown }: { onClick: () => void; label: string; listShown: boolean }) => (
   listShown && label === 'Settings' ? null : <div className="ph-top">
-    <button type="button" className="ph-back" onClick={onClick} aria-label={`Back to ${label}`}>
-      <ArrowLeft size={24} aria-hidden="true" />
-    </button>
+    <BackButton className="ph-back" onClick={onClick} label={`Back to ${label}`} />
   </div>
 )
 
@@ -503,7 +501,7 @@ export const ParentSettings = () => {
             tone="yellow"
             label={deletingAccountLoading ? 'Deleting account...' : 'Delete account'}
             disabled={deletingAccountLoading || !deleteAccountPassword}
-            ghost={<button type="button" onClick={closeDeleteAccount} className="ph-ghost" data-esc>{copy.cancel}</button>}
+            ghost={<GhostButton onClick={closeDeleteAccount} className="ph-ghost" data-esc>{copy.cancel}</GhostButton>}
           />
         </form>
       </>
@@ -531,7 +529,7 @@ export const ParentSettings = () => {
             tone="yellow"
             label={deletingChildLoading ? 'Removing...' : 'Remove forever'}
             disabled={deletingChildLoading || parentPinForDelete.length !== 4}
-            ghost={<button type="button" onClick={closeDeleteChild} className="ph-ghost" data-esc>{copy.cancel}</button>}
+            ghost={<GhostButton onClick={closeDeleteChild} className="ph-ghost" data-esc>{copy.cancel}</GhostButton>}
           />
         </form>
       </>
@@ -575,7 +573,7 @@ export const ParentSettings = () => {
             arrow={false}
             label={savingPin ? 'Resetting...' : isParentPin ? 'Save new PIN' : 'Reset PIN'}
             disabled={savingPin || newPin.length !== 4 || newPin !== confirmNewPin || !accountPassword}
-            ghost={<button type="button" onClick={closeReset} className="ph-ghost" data-esc>{copy.cancel}</button>}
+            ghost={<GhostButton onClick={closeReset} className="ph-ghost" data-esc>{copy.cancel}</GhostButton>}
           />
         </form>
       </>
@@ -636,7 +634,7 @@ export const ParentSettings = () => {
             arrow={false}
             label={savingEdit ? 'Saving...' : 'Save changes'}
             disabled={savingEdit || editGrade === null}
-            ghost={<button type="button" onClick={() => setEditingChild(null)} className="ph-ghost" data-esc>{copy.cancel}</button>}
+            ghost={<GhostButton onClick={() => setEditingChild(null)} className="ph-ghost" data-esc>{copy.cancel}</GhostButton>}
           />
         </form>
       </>
@@ -697,7 +695,7 @@ export const ParentSettings = () => {
           arrow={false}
           label={copy.logout}
           onClick={handleLogout}
-          ghost={<button type="button" onClick={() => go('list')} className="ph-ghost" data-esc>{copy.cancel}</button>}
+          ghost={<GhostButton onClick={() => go('list')} className="ph-ghost" data-esc>{copy.cancel}</GhostButton>}
         />
       </>
     )

@@ -3,13 +3,14 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { api, type FamilyCertificate, type LearnerLessonCatalog, type LearnerLessonChoice, type LearnerNodeCatalog, type LearnerNodeChoice } from '@/lib/api'
 import { useAuthStore } from '@/store/useAuthStore'
 import { parseGradeNumber } from '@/lib/complexityBands'
-import { ArrowRight, CircleAlert, Download } from 'lucide-react'
+import { CircleAlert, Download } from 'lucide-react'
 import { Pulse, SlowNote, StateEmpty, StateError } from '@/components/learner/catalog/PageStates'
 import { Sheet } from '@/components/learner/catalog/Sheet'
 import { FamilyArt, tintFor, type CardState } from '@/components/learner/cards/FamilyArt'
 import { CardLanding } from '@/components/learner/celebrations/CardLanding'
 import '@/styles/learner-pages.css'
 import '@/styles/lesson-decks.css'
+import { GhostButton, MainButton as SharedButton } from '@/components/ui/MainButton'
 
 const escapeXml = (value: string) =>
   value.replace(/[&<>"']/g, (character) => ({
@@ -118,10 +119,9 @@ const Thumb = ({ familyId, state }: { familyId: string; state: CardState }) => (
 )
 
 const MainButton = ({ children, onClick, disabled }: { children: string; onClick: () => void; disabled?: boolean }) => (
-  <button type="button" className="ld-main" onClick={onClick} disabled={disabled}>
-    <span>{children}</span>
-    <span className="ar"><ArrowRight strokeWidth={2.6} aria-hidden /></span>
-  </button>
+  <SharedButton className="ld-main" onClick={onClick} disabled={disabled}>
+    {children}
+  </SharedButton>
 )
 
 /** Wide landscape screens: decks on the left, the chosen deck open on the right. Same query in lesson-decks.css and the frame. */
@@ -514,9 +514,9 @@ export const LessonCatalog = () => {
             >
               Do that first
             </MainButton>
-            <button type="button" className="ld-any" disabled={busy} onClick={() => void openLesson(pendingLesson, 'start_anyway')}>
+            <GhostButton className="ld-any" disabled={busy} onClick={() => void openLesson(pendingLesson, 'start_anyway')}>
               Start anyway
-            </button>
+            </GhostButton>
           </Sheet>
         )
       })()}
