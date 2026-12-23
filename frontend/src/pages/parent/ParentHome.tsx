@@ -119,7 +119,7 @@ export const ParentHome = () => {
   const links = child ? (
     <div className="ph-links">
       {setLink}
-      <button type="button" className="ph-tg-set ph-hand" onClick={() => handPhone(child.id)}>{name.trim().split(/\s+/)[0]}’s lessons</button>
+      <button type="button" className="ph-tg-set ph-hand" onClick={() => handPhone(child.id)}>{name.trim().split(/\s+/)[0]}’s turn</button>
     </div>
   ) : setLink
   let dock = null

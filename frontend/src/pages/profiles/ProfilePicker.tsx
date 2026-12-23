@@ -101,7 +101,7 @@ export const ProfilePicker = () => {
     }
   }
 
-  // "Hand the phone to ..." in the parent area: end the parent's turn before the child gets the phone.
+  // The phone is changing hands (from the parent area, or a brother or sister in "Not me"): end that turn.
   useEffect(() => {
     if ((location.state as { handPhone?: boolean } | null)?.handPhone) notMe()
   }, [location.state, notMe])
