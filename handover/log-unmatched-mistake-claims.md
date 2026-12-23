@@ -6,4 +6,4 @@
 | useLessonPlayer.ts (We do, practise), placeMistake.ts | A value matching a worked line places the step but names no mistake, on screen or in the saved record (`mistake_id` 'unlisted') | These questions have no listed wrong answers |
 | noCommonSlip.ts (new), useLessonPlayer.ts | 21 We do questions no longer say "A common slip here" | The step's listed slip cannot happen in that question |
 
-Left as is: on You do, "Try again" and "Fix it" do not reopen the locked answer.
+Left as is, a known fault: on You do, "Fix it" after So close removes the message but the answer stays locked.
