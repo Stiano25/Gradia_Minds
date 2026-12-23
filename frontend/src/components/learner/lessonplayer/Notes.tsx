@@ -268,8 +268,7 @@ function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec, searchMs
   if (last?.pinned && stage.dataset.tight) return last.placed
   // What each arrow must not run over: everything except the box that holds its own target.
   const blockers = rs.map((r) => obs.filter((o) => !(o.l <= r.l + 1 && o.t <= r.t + 1 && o.r >= r.r - 1 && o.b >= r.b - 1)))
-  // The other rows of maths on the card. A spot that would send an arrow past a whole row, over its words or numbers,
-  // counts against itself.
+  // The other rows of maths on the card, to tell when an arrow would pass a whole row, over its words or numbers.
   const parts = [...stage.querySelectorAll<HTMLElement>('[data-pid]')].map((e) => {
     const r = e.getBoundingClientRect()
     return { t: (r.top - sr.top) / z, b: (r.bottom - sr.top) / z, w: r.width }
@@ -284,8 +283,16 @@ function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec, searchMs
     const own: Box = { l: px, t: py, r: px + w, b: py + h }
     let bad = 0
     const arrows: Arrow[] = []
-    // Every target gets its arrow, whatever the spot: a poor spot is scored, never answered by leaving an arrow out.
-    rs.forEach((r, k) => {
+    // On a recap every target gets its arrow, whatever the spot: a poor spot is scored, never answered by leaving an
+    // arrow out. Elsewhere an arrow that would pass a whole row is left out, and its target keeps its highlight.
+    const skip = rs.map((r) => !recapRows.length && passed(r, py))
+    // At least one arrow is always drawn: the one to the nearest target. Such a spot counts against itself.
+    if (skip.every(Boolean)) {
+      skip[rs.reduce((m, r, i) => (Math.abs(r.t - py) < Math.abs(rs[m].t - py) ? i : m), 0)] = false
+      bad++
+    }
+    rs.every((r, k) => {
+      if (skip[k]) return true
       const side = py + h <= r.t + 2 ? 'above' : py >= r.b - 2 ? 'below' : px >= r.r - 2 ? 'right' : px + w <= r.l + 2 ? 'left' : want
       const vertical = side === 'above' || side === 'below'
       const inNote = (v: number) => Math.max(px + 12, Math.min(px + w - 12, v))
@@ -322,7 +329,7 @@ function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec, searchMs
           for (const o of blockers[k]) if (hits(box, o, 0) && lineHitsBox(pts, o)) n++
           // Nor may it sweep through the words of what it points at, on the way to the tip.
           for (const t of rs) if (lineHitsBox(pts, t)) n++
-          if (passed(r, py)) n++
+          if (recapRows.length && passed(r, py)) n++
           if (n >= bestBad) continue
           for (const l of others) if (linesMeet(pts, l, 6)) n++
           for (const a of arrows) if (linesMeet(pts.slice(0, -3), a.pts.slice(0, -3), 4)) n++
@@ -349,8 +356,9 @@ function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec, searchMs
       }
       bad += bestBad
       arrows.push(best!)
+      return bad < limit
     })
-    return { arrows, bad: Math.min(bad, limit) }
+    return { arrows, bad }
   }
   const boxFree = (cx: number, cy: number, clr: number) => {
     const b = { l: cx, t: cy, r: cx + w, b: cy + h }
