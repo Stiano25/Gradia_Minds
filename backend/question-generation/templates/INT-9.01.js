@@ -166,7 +166,7 @@ export default realMinus({
         return {
           wording: 'Find the floor',
           context: 'lift',
-          stem: `A lift is on floor ${f} of a building with basement floors below the ground. It goes down ${down} floors, then up ${up} floors.`,
+          stem: `A lift is on floor ${f} of a building with basement floors below the ground. It goes down ${down} floors, then up ${up} ${up === 1 ? 'floor' : 'floors'}.`,
           parts: [{
             prompt: 'Find the floor it ends on. Use a negative number for a basement floor. Leave out the units when you type.',
             answer: rat(p.ans), check: rat(p.check), distractors: p.distractors, why: p.why,

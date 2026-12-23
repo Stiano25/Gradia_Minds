@@ -3806,7 +3806,7 @@
       },
       {
         "id": "INT-9.01/f7-01",
-        "prompt": "A lift is on floor 4 of a building with basement floors below the ground. It goes down 6 floors, then up 1 floors.\nFind the floor it ends on. Use a negative number for a basement floor. Leave out the units when you type.",
+        "prompt": "A lift is on floor 4 of a building with basement floors below the ground. It goes down 6 floors, then up 1 floor.\nFind the floor it ends on. Use a negative number for a basement floor. Leave out the units when you type.",
         "context": "lift",
         "answer": "-1",
         "accepted": [
@@ -4180,7 +4180,7 @@
       },
       {
         "id": "INT-9.01/f14-01",
-        "prompt": "A lift is on floor 5 of a building with basement floors below the ground. It goes down 7 floors, then up 1 floors.\nFind the floor it ends on. Use a negative number for a basement floor. Leave out the units when you type.",
+        "prompt": "A lift is on floor 5 of a building with basement floors below the ground. It goes down 7 floors, then up 1 floor.\nFind the floor it ends on. Use a negative number for a basement floor. Leave out the units when you type.",
         "context": "lift",
         "answer": "-1",
         "accepted": [
@@ -4279,7 +4279,7 @@
       },
       {
         "id": "INT-9.01/f16-01",
-        "prompt": "A lift is on floor 4 of a building with basement floors below the ground. It goes down 7 floors, then up 1 floors.\nFind the floor it ends on. Use a negative number for a basement floor. Leave out the units when you type.",
+        "prompt": "A lift is on floor 4 of a building with basement floors below the ground. It goes down 7 floors, then up 1 floor.\nFind the floor it ends on. Use a negative number for a basement floor. Leave out the units when you type.",
         "context": "lift",
         "answer": "-2",
         "accepted": [
@@ -4326,7 +4326,7 @@
       },
       {
         "id": "INT-9.01/f17-01",
-        "prompt": "A lift is on floor 3 of a building with basement floors below the ground. It goes down 8 floors, then up 1 floors.\nFind the floor it ends on. Use a negative number for a basement floor. Leave out the units when you type.",
+        "prompt": "A lift is on floor 3 of a building with basement floors below the ground. It goes down 8 floors, then up 1 floor.\nFind the floor it ends on. Use a negative number for a basement floor. Leave out the units when you type.",
         "context": "lift",
         "answer": "-4",
         "accepted": [
@@ -4564,7 +4564,7 @@
       },
       {
         "id": "INT-9.01/f21-01",
-        "prompt": "A lift is on floor 2 of a building with basement floors below the ground. It goes down 4 floors, then up 1 floors.\nFind the floor it ends on. Use a negative number for a basement floor. Leave out the units when you type.",
+        "prompt": "A lift is on floor 2 of a building with basement floors below the ground. It goes down 4 floors, then up 1 floor.\nFind the floor it ends on. Use a negative number for a basement floor. Leave out the units when you type.",
         "context": "lift",
         "answer": "-1",
         "accepted": [
@@ -5466,7 +5466,7 @@
       },
       {
         "id": "INT-9.01/f36-01",
-        "prompt": "A lift is on floor 3 of a building with basement floors below the ground. It goes down 5 floors, then up 1 floors.\nFind the floor it ends on. Use a negative number for a basement floor. Leave out the units when you type.",
+        "prompt": "A lift is on floor 3 of a building with basement floors below the ground. It goes down 5 floors, then up 1 floor.\nFind the floor it ends on. Use a negative number for a basement floor. Leave out the units when you type.",
         "context": "lift",
         "answer": "-1",
         "accepted": [
