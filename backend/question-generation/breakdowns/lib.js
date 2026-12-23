@@ -227,3 +227,25 @@ export function finish({ part, shown, marks, short, s, lines, sub }) {
   const { seg, taps } = phrases(shown, marks);
   return arrange({ text: seg, ...(short ? shorten(seg, short) : {}), s: [...taps, ...s], done: { draw: { lines }, sub }, ans: part.answer }, part.id ?? 'example');
 }
+
+// Long division of a by b, written as true sums. Each decimal digit: what is left becomes tenths of the next place.
+export function longDivide(a, b, max = 8) {
+  const q0 = Math.floor(a / b);
+  let r = a - q0 * b;
+  const whole = { value: a, q: q0, r, line: `${a} = ${q0} × ${b} + ${r}` };
+  const digits = [];
+  const seen = [r];
+  let repeatAt = null;
+  while (r && digits.length < max) {
+    const t = r * 10;
+    const q = Math.floor(t / b);
+    const rest = t - q * b;
+    digits.push({ r, t, q, rest, lines: [`${r} × 10 = ${t}`, `${t} = ${q} × ${b} + ${rest}`] });
+    r = rest;
+    const at = seen.indexOf(r);
+    if (r && at >= 0) { repeatAt = at; break; }
+    seen.push(r);
+  }
+  return { q0, whole, digits, repeatAt };
+}
+export const PLACE = ['ones', 'tenths', 'hundredths', 'thousandths', 'ten-thousandths', 'hundred-thousandths', 'millionths'];
