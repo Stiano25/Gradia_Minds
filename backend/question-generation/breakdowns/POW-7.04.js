@@ -9,7 +9,7 @@ function plain(r, part, text, id) {
   const n = r * r;
   const marks = id === 'what'
     ? [used('t', 'multiplied by itself', 'Tap how the number is used.', 'The same number goes in twice.'), given('n', String(n), 'Tap the number it must make.', `The product has to be ${n}.`, { after: 'gives' }), asks('What number', 'One number, used twice.')]
-    : [given('n', `√${n}`, 'Tap the root you must find.', `The √ sign sits over ${n}.`), asks(find(text, /Find|Evaluate/), 'Work out which number it is.')];
+    : [given('n', `√${n}`, 'Tap the root you must find.', `The √ sign sits over ${n}.`)];
   const meaning = id === 'what'
     ? [work('A number times itself is squared.', { lines: [`You are told the answer: ${num(n)}`, 'You want the number that was used'] }, 'This going backwards is a square root.', { step: 0 })]
     : MEANING(n);

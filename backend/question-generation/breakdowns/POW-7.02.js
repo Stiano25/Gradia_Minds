@@ -49,7 +49,6 @@ function plain(o, part, text, id) {
   else {
     marks.push(given('n', br(o), 'Tap the number with a small 2.', `This is ${mix(o)} squared.`));
     if (id === 'simplify') marks.push(mark('h', 'simplest form', 'u', 'Tap how to write the answer.', 'Top and bottom as small as they go.'));
-    else marks.push(asks('Work out', 'Find the number it stands for.'));
   }
   const open = id === 'repeat'
     ? [MEANING(), check('How is this written as a square?', [br(o), `${mix(o)} × 2`, `${mix(o)} + 2`], br(o), 'Yes. The small 2 counts the copies.', 'A square is two copies multiplied.', { step: 0 })]

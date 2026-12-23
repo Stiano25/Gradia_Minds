@@ -27,7 +27,6 @@ function plain(n, part, text, id) {
   } else {
     marks.push(given('n', sq(n), 'Tap the number with a small 2.', `This is ${n} squared.`));
     if (id === 'std-power-form' || id === 'power-form') marks.push(asks('repeated multiplication', `That means ${n} written out with × signs.`));
-    else marks.push(asks('Work out', 'Find the number it stands for.'));
   }
   return build({
     part, shown: text, marks,
@@ -207,7 +206,7 @@ function recipe({ template, params, part, index, text }) {
     return area(n, part, text, 'square metres', { subject: 'of the plot', marks: [
       given('q', 'square plot', 'Tap the shape of the plot.', 'A square has four equal sides.'),
       used('n', `${n} m`, 'Tap the length of a side.', `Each side is ${n} metres.`),
-      asks('Find its area', 'The space inside the square.'),
+      asks('its area', 'The space inside the square.'),
     ] });
   }
   if (id === 'std-sum-of-squares') return sumOfSquares(a, b, part, text);

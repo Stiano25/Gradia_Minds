@@ -4,7 +4,7 @@ import { indexForm } from './pow-root.js';
 
 const mul = (a, b, end = false) => (a === 10 || b === 10 ? [`${num(a)} × ${num(b)} = ${end ? `[${num(a * b)}]` : num(a * b)}`] : times(a, b, end));
 const slips = {
-  1: 'Dividing by three is not a cube root.', 2: 'Use the small numbers. Share each into three.', 3: 'Share into three equal parts, not halves.',
+  1: 'Do not just divide the big number by three.', 2: 'Use the small numbers. Share each into three.', 3: 'Share into three equal parts, not halves.',
   4: 'Multiply every prime that is left.', 5: 'Count each prime again. Then share.',
 };
 const show = (p, k) => (k === 1 ? `${p}` : `${p}^${k}`);
@@ -17,7 +17,7 @@ const MEANING = (under) => [
     'Yes. It goes backwards from a cube.', 'The small 3 on the sign means cube.', { step: 0 }),
 ];
 const EDGE = (n, what) => [
-  work('How a cube is filled.', { lines: ['Edge × edge × edge'] }, `So one ${what} undoes that.`, { step: 0 }),
+  work('How a cube is filled.', { lines: ['Edge × edge × edge'] }, `Go backwards to find one ${what}.`, { step: 0 }),
   check(`Which one finds the ${what} from the volume?`, [`∛${n}`, `${n} ÷ 3`, `√${n}`], `∛${n}`, 'Yes. A cube root undoes cubing.', 'Which undoes three equal edges?', { step: 0 }),
 ];
 

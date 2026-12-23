@@ -41,7 +41,7 @@ function plain(n, p, part, text, id) {
   const marks = [];
   if (id === 'find-square') marks.push(mark('h', 'square', 'u', 'Tap the word that says what to do.', `To square is to multiply ${x} by itself.`), given('n', x, 'Tap the decimal to square.', `${x} is the number we use.`));
   else if (id === 'repeat') marks.push(given('n', `${x} × ${x}`, 'Tap the two copies.', `${x} is written twice.`), asks('as a square', 'Use a small 2 for the two copies.'));
-  else marks.push(given('n', br(x), 'Tap the number with a small 2.', `This is ${x} squared.`), asks(find(text, /Work out|Evaluate/), 'Find the number it stands for.'));
+  else marks.push(given('n', br(x), 'Tap the number with a small 2.', `This is ${x} squared.`));
   return build({
     part, shown: text, marks,
     s: [MEANING(), id === 'repeat'

@@ -39,7 +39,7 @@ function decRoot(d, k, part, notes, { final = part.answer } = {}) {
     work('Set the point aside first.', { lines: [`${x} = ${N}/${100 ** k}`] }, `Now the digits are just ${N}.`, { step: 1 }),
     rootCheck(num(N), d, part, notes),
     work('Count the places under the root.', { lines: [`${x} has ${places(2 * k)}`] }, 'The root has half as many.', { step: 2, ...mineFor(part, notes) }),
-    check('How many decimal places will the root have?', [WORDS[k], WORDS[2 * k], WORDS[2 * k + 1] ?? WORDS[0]], WORDS[k], `${WORDS[k][0].toUpperCase()}${WORDS[k].slice(1)}. Half of ${WORDS[2 * k]}.`,
+    check('How many decimal places will the root have?', [...new Set([WORDS[k], WORDS[2 * k], WORDS[3]])], WORDS[k], `${WORDS[k][0].toUpperCase()}${WORDS[k].slice(1)}. Half of ${WORDS[2 * k]}.`,
       `Two copies of the root share ${WORDS[2 * k]}.`, { step: 2, ...mineFor(part, notes) }),
     work(`Give ${d} that many places.`, { lines: [`√${x} = [${r}]`] }, 'Add a zero in front if you need one.', { step: 2, ...(final ? { ans: final } : {}), ...mineFor(part, notes) }),
     work('Check: square your answer.', { lines: [`${r} × ${r} = ${trim(x)}`] }, 'It gives the number back.', { step: 3, ...mineFor(part, notes) }),
@@ -50,7 +50,7 @@ const decSlips = (d, k) => { const x = dec(d * d, 2 * k); return { 5: `The root 
 
 function fracPlain(a, b, part, text, id) {
   const under = `${a * a}/${b * b}`;
-  const marks = [given('n', `√(${under})`, 'Tap the root you must find.', `The √ sign covers ${under}.`), asks(find(text, /Find|Write/), 'Work out which number it is.')];
+  const marks = [given('n', `√(${under})`, 'Tap the root you must find.', `The √ sign covers ${under}.`)];
   if (id === 'to-dec') marks.push(mark('f', 'as a decimal', 'u', 'Tap how to write the answer.', 'With a point, not as a fraction.'));
   const dp = id === 'to-dec';
   const s = [...MEANING(`(${under})`), ...fracRoot(a, b, part, fracSlips(a, b), { final: dp ? null : part.answer })];
@@ -60,7 +60,7 @@ function fracPlain(a, b, part, text, id) {
 
 function decPlain(d, k, part, text, id) {
   const x = dec(d * d, 2 * k);
-  const marks = [given('n', `√${x}`, 'Tap the root you must find.', `The √ sign sits over ${x}.`), asks(find(text, /Evaluate|Write|find/), 'Work out which number it is.')];
+  const marks = [given('n', `√${x}`, 'Tap the root you must find.', `The √ sign sits over ${x}.`)];
   if (id === 'write') marks.push(mark('f', 'as a decimal', 'u', 'Tap how to write the answer.', 'With a point, not as a fraction.'));
   if (id === 'no-calc') marks.push(mark('f', 'Without a calculator', 'u', 'Tap how you must work.', 'Use what you know about squares.'));
   return build({ part, shown: text, marks, short: [key('n', `√${x}`, 'g'), ': find it.'], s: [...MEANING(x), ...decRoot(d, k, part, decSlips(d, k))], lines: [`√${x} = [${part.answer}]`], sub: `√${x} is ${part.answer}.` });
