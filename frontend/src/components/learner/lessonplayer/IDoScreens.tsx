@@ -448,15 +448,16 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
         )}
 
         <NoteLayer stageRef={stageRef} notes={notes} />
-        {toast && (
-          <div key={toast.id} className="tl-toast" role="status">
-            {toast.text}
-          </div>
-        )}
       </div>
 
       <Dock el={dockEl}>
-      <div ref={instrRef} className="tl-instrrow tl-hd" onClick={() => reread && endReread()}>
+      <div ref={instrRef} className={`tl-instrrow tl-hd ${toast ? 'toasting' : ''}`} onClick={() => reread && endReread()}>
+          {/* The short "not that one" message takes the top line's place, so it never covers words on the card. */}
+          {toast && (
+            <div key={toast.id} className="tl-toast" role="status">
+              {toast.text}
+            </div>
+          )}
           <span className={`tl-hd-ico ${sayVerb ? 'act' : 'look'}`} aria-hidden="true">
             {sayVerb ? <VerbIcon key={sayVerb} verb={sayVerb} /> : screen.check ? <CircleHelp size={22} strokeWidth={2.4} /> : <Eye size={22} strokeWidth={2.4} />}
           </span>
