@@ -4,7 +4,7 @@ import { num, br, segment, tap, check, work, mineFor, arrange, key, shorten } fr
 const stored = (n) => String(n); // the served answers use a plain hyphen
 
 // Jumps of 1, or of a round step when there would be more than 12 of them.
-function jumpsFor(size) {
+export function jumpsFor(size) {
   if (size <= 12) return { jumps: size, unit: 1 };
   const unit = [100, 50, 10, 5].find((u) => size % u === 0 && size / u >= 2);
   if (unit) return { jumps: size / unit, unit };
