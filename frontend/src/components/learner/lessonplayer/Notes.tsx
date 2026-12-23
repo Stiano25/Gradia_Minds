@@ -15,6 +15,8 @@ export interface NoteSpec {
   tone?: NoteTone
   tilt?: number
   dist?: number
+  /** On a recap: every note that will be written on the card, so room is planned before they appear. */
+  all?: { targets: string[]; side?: NoteSpec['side'] }[]
 }
 
 interface Arrow { d: string; head: string; len: number; pts: Pt[] }
@@ -27,6 +29,43 @@ const f1 = (n: number) => n.toFixed(1)
 const arrowReg = new WeakMap<Element, Map<Element, Pt[][]>>()
 /** Each note's last placement, with a summary of everything it was placed against. */
 const lastPlaced = new WeakMap<Element, { sig: string; placed: Placed; dx: number; dy: number; pinned?: boolean }>()
+
+/** The rows of a recap that some target ids sit on, top first. */
+function rowsOf(stage: HTMLElement, ids: string[]): number[] {
+  const rows = [...stage.querySelectorAll('.tl-recap > .tl-eq')]
+  const on = ids.flatMap((id) => [...stage.querySelectorAll(`[data-pid="${id}"]`)].map((e) => rows.indexOf(e.closest('.tl-recap > .tl-eq')!)))
+  return [...new Set(on.filter((i) => i >= 0))].sort((a, b) => a - b)
+}
+
+/**
+ * Which notes of a recap stand in the gap between its rows. A note about both rows always does. A note about one row
+ * belongs outside the pair, unless it cannot go there: its target is on a lower line of a wrapped row, or it asks for
+ * the gap and another note already has the outer side. Only a card with a note about two rows is planned this way.
+ */
+function sharing(stage: HTMLElement, spec: NoteSpec) {
+  const rows = [...stage.querySelectorAll('.tl-recap > .tl-eq')]
+  const all = spec.all ?? []
+  const on = all.map((o) => rowsOf(stage, o.targets))
+  const mine = rowsOf(stage, spec.targets)
+  const split = on.some((r) => r.length > 1) && mine.length > 0
+  const inward = (i: number) => (on[i][0] === 0 ? all[i].side === 'below' : all[i].side !== 'below')
+  const buried = (i: number) => {
+    const row = rows[on[i][0]].getBoundingClientRect()
+    const parts = all[i].targets.flatMap((id) => [...stage.querySelectorAll(`[data-pid="${id}"]`)]).map((e) => e.getBoundingClientRect())
+    return parts.every((p) => (on[i][0] === 0 ? p.top - row.top : row.bottom - p.bottom) > p.height * 0.7)
+  }
+  const gapped = all.flatMap((_, i) => {
+    if (!split || !on[i].length) return []
+    const taken = () => on.some((r, j) => j !== i && r.length === 1 && r[0] === on[i][0] && !inward(j))
+    return on[i].length > 1 || buried(i) || (inward(i) && taken()) ? [i] : []
+  })
+  // The targets are the same arrays the recap was given, so they tell the notes apart.
+  const me = all.findIndex((o) => o.targets === spec.targets)
+  return { split, mine, shared: gapped, between: gapped.includes(me), lane: gapped.indexOf(me) }
+}
+
+/** Height a gap between two rows needs on top of the note in it, for an arrow up and an arrow down. */
+const ARROW_ROOM = 80
 
 /** Points along a quadratic curve. */
 function qPts(sx: number, sy: number, cx: number, cy: number, ex: number, ey: number, n = 14): Pt[] {
@@ -177,8 +216,16 @@ function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec, searchMs
   })
   const U = { l: Math.min(...each.map((r) => r.l)), t: Math.min(...each.map((r) => r.t)), r: Math.max(...each.map((r) => r.r)), b: Math.max(...each.map((r) => r.b)), cx: 0 }
   U.cx = (U.l + U.r) / 2
+  // On a card with a note about two rows, that note goes between them and, where they can, the others stay outside.
+  const { split, shared, mine, between, lane } = sharing(stage, spec)
+  const recapRows = [...stage.querySelectorAll<HTMLElement>('.tl-recap > .tl-eq')]
   // A whole group of tiles takes one arrow to the group: one each would run across the tiles in front.
-  const rs = each.length > 3 ? [U] : each
+  // A group spread over two rows takes one arrow to each row.
+  const rs = each.length <= 3 ? each : mine.length < 2 ? [U] : mine.map((row) => {
+    const on = each.filter((_, i) => els[i].closest('.tl-recap > .tl-eq') === recapRows[row])
+    const l = Math.min(...on.map((r) => r.l)), r = Math.max(...on.map((o) => o.r))
+    return { l, r, t: Math.min(...on.map((o) => o.t)), b: Math.max(...on.map((o) => o.b)), cx: (l + r) / 2 }
+  })
   const dist = spec.dist ?? 44
   const gap = TIP_GAP
   // A tilted note reaches above and below its own box, so it is placed as the taller box that holds it.
@@ -188,14 +235,26 @@ function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec, searchMs
   const minX = stage.querySelector('.tl-recap') ? 12 : 2
   const maxX = Math.max(minX, SW - w - minX)
   let x: number, y: number
-  const want = spec.side ?? 'above'
+  const want = !split || mine.length > 1 ? spec.side ?? 'above' : (mine[0] === 0) !== between ? 'above' : 'below'
   if (want === 'above') { x = U.cx - w / 2; y = U.t - dist - h }
   else if (want === 'below') { x = U.cx - w / 2; y = U.b + dist }
   else if (want === 'right') { x = U.r + dist; y = U.t - h * 0.6 }
   else { x = U.l - dist - w; y = U.t - h * 0.6 }
+  // Several notes about two rows stand side by side between them, in the order they are written.
+  if (between && shared.length > 1) x = minX + (lane * (maxX - minX)) / (shared.length - 1)
   // Keep the whole note inside the stage so nothing is cropped.
   x = Math.max(minX, Math.min(maxX, x))
   y = Math.max(0, y)
+  // Where on the card this note belongs: between the rows it is about, or outside the pair.
+  const rowRects = recapRows.map((e) => {
+    const r = e.getBoundingClientRect()
+    return { t: (r.top - sr.top) / z, b: (r.bottom - sr.top) / z }
+  })
+  const band = !split ? null
+    : between ? { lo: rowRects[Math.max(0, mine[mine.length - 1] - 1)].b, hi: rowRects[Math.max(1, mine[mine.length - 1])].t }
+    : mine[0] === 0 ? { lo: -Infinity, hi: rowRects[0].b }
+    : { lo: rowRects[mine[0]].t, hi: Infinity }
+  const inBand = (py: number) => !band || (py >= band.lo - 1 && py + h <= band.hi + 1)
   const obs = obstacles(stage, sr, z, noteEl)
   // Arrows other notes have already drawn: this note and its arrows keep clear of them.
   const others: Pt[][] = []
@@ -209,8 +268,8 @@ function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec, searchMs
   if (last?.pinned && stage.dataset.tight) return last.placed
   // What each arrow must not run over: everything except the box that holds its own target.
   const blockers = rs.map((r) => obs.filter((o) => !(o.l <= r.l + 1 && o.t <= r.t + 1 && o.r >= r.r - 1 && o.b >= r.b - 1)))
-  // The other rows of maths on the card. A note about two rows that cannot sit between them would send one arrow past a
-  // whole row, over its words or numbers: that arrow is left out, and its target keeps its highlight.
+  // The other rows of maths on the card. A spot that would send an arrow past a whole row, over its words or numbers,
+  // counts against itself.
   const parts = [...stage.querySelectorAll<HTMLElement>('[data-pid]')].map((e) => {
     const r = e.getBoundingClientRect()
     return { t: (r.top - sr.top) / z, b: (r.bottom - sr.top) / z, w: r.width }
@@ -225,14 +284,8 @@ function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec, searchMs
     const own: Box = { l: px, t: py, r: px + w, b: py + h }
     let bad = 0
     const arrows: Arrow[] = []
-    const skip = rs.map((r) => passed(r, py))
-    // At least one arrow is always drawn: the one to the nearest target. Such a spot counts against itself.
-    if (skip.every(Boolean)) {
-      skip[rs.reduce((m, r, i) => (Math.abs(r.t - py) < Math.abs(rs[m].t - py) ? i : m), 0)] = false
-      bad++
-    }
-    rs.every((r, k) => {
-      if (skip[k]) return true
+    // Every target gets its arrow, whatever the spot: a poor spot is scored, never answered by leaving an arrow out.
+    rs.forEach((r, k) => {
       const side = py + h <= r.t + 2 ? 'above' : py >= r.b - 2 ? 'below' : px >= r.r - 2 ? 'right' : px + w <= r.l + 2 ? 'left' : want
       const vertical = side === 'above' || side === 'below'
       const inNote = (v: number) => Math.max(px + 12, Math.min(px + w - 12, v))
@@ -241,13 +294,18 @@ function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec, searchMs
       const starts = vertical
         ? [rs.length > 1 ? px + w / 2 + spread : inNote(r.cx + (px + w / 2 > r.cx ? 16 : -16)), inNote(r.cx), px + w / 2, px + 12, px + w - 12]
         : [py + h * 0.65, py + h * 0.3, py + h * 0.9]
+      // Where along the target the tip may land. Notes that share a target each take their own part of it.
+      const along = (v: number) => Math.max(r.l + 4, Math.min(r.r - 4, v))
+      const tips = vertical && between && shared.length > 1
+        ? [along(r.l + ((lane + 0.5) / shared.length) * (r.r - r.l)), r.cx, along(px + w / 2), r.l + 4, r.r - 4]
+        : [r.cx]
       let best: Arrow | null = null, bestBad = Infinity
       // Wider bends last: a long arrow may have to swing round something in its way.
       for (const bend of Math.abs(py - r.t) > 90 ? [1, -1, 0.35, -0.35, 2.2, -2.2] : [1, -1, 0.35, -0.35]) {
-        for (const at of starts) {
+        for (const [at, tip] of tips.flatMap((tx) => starts.map((a) => [a, tx] as const))) {
           let sx: number, sy: number, ex: number, ey: number
-          if (side === 'above') { sx = at; sy = py + h + 1; ex = r.cx; ey = r.t - gap }
-          else if (side === 'below') { sx = at; sy = py - 1; ex = r.cx; ey = r.b + gap }
+          if (side === 'above') { sx = at; sy = py + h + 1; ex = tip; ey = r.t - gap }
+          else if (side === 'below') { sx = at; sy = py - 1; ex = tip; ey = r.b + gap }
           else if (side === 'right') { sx = px - 2; sy = at; ex = r.r + gap; ey = r.t + (r.b - r.t) * 0.3 }
           else { sx = px + w + 2; sy = at; ex = r.l - gap; ey = r.t + (r.b - r.t) * 0.3 }
           const dx = ex - sx, dy = ey - sy, len = Math.hypot(dx, dy) || 1
@@ -264,6 +322,7 @@ function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec, searchMs
           for (const o of blockers[k]) if (hits(box, o, 0) && lineHitsBox(pts, o)) n++
           // Nor may it sweep through the words of what it points at, on the way to the tip.
           for (const t of rs) if (lineHitsBox(pts, t)) n++
+          if (passed(r, py)) n++
           if (n >= bestBad) continue
           for (const l of others) if (linesMeet(pts, l, 6)) n++
           for (const a of arrows) if (linesMeet(pts.slice(0, -3), a.pts.slice(0, -3), 4)) n++
@@ -290,9 +349,8 @@ function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec, searchMs
       }
       bad += bestBad
       arrows.push(best!)
-      return bad < limit
     })
-    return { arrows, bad }
+    return { arrows, bad: Math.min(bad, limit) }
   }
   const boxFree = (cx: number, cy: number, clr: number) => {
     const b = { l: cx, t: cy, r: cx + w, b: cy + h }
@@ -309,33 +367,44 @@ function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec, searchMs
     const spots: { x: number; y: number; c: number }[] = [{ x, y, c: -1 }]
     const top = Math.max(0, SH - h - 2)
     for (let cy = 0; cy <= top; cy += 10) for (let cx = minX; cx <= maxX; cx += 10) spots.push({ x: cx, y: cy, c: cost(cx, cy) })
+    // Between two rows the free height is often only a few px, so the middle of it is tried too.
+    if (between && band) for (let cx = minX; cx <= maxX; cx += 5) {
+      const cy = (band.lo + band.hi - h) / 2
+      spots.push({ x: cx, y: cy, c: cost(cx, cy) })
+    }
     spots.sort((a, b) => a.c - b.c)
     // A recap being fitted keeps each note in the gap between rows where it was.
-    const tried = within ? spots.filter((p) => p.y >= within.lo && p.y + h <= within.hi) : spots
+    const fitting = within ? spots.filter((p) => p.y >= within.lo && p.y + h <= within.hi) : spots
+    const banded = fitting.filter((p) => inBand(p.y))
+    // A note about two rows never leaves the gap. Another may, if there is nowhere else for it.
+    const passes = between || !split ? [banded] : [banded, fitting]
     let least: { x: number; y: number } | null = null, leastBad = Infinity
     // A note already placed stays beside its target as long as that spot is still clear, so notes do not jump about.
     if (last?.placed.ok) {
       const px = Math.max(minX, Math.min(maxX, rs[0].l + last.dx)), py = Math.max(0, Math.min(top, rs[0].t + last.dy))
-      if (boxFree(px, py, 4) && !build(px, py).bad) return { x: px, y: py }
+      if (inBand(py) && boxFree(px, py, 4) && !build(px, py).bad) return { x: px, y: py }
     }
-    for (const clr of [CLEAR, 4]) {
-      const until = performance.now() + searchMs
-      for (const p of tried) {
-        if (!boxFree(p.x, p.y, clr)) continue
-        const { bad } = build(p.x, p.y, leastBad)
-        if (!bad) return p
-        if (bad < leastBad) { least = p; leastBad = bad }
-        if (performance.now() > until) break
+    for (const tried of passes) {
+      for (const clr of [CLEAR, 4]) {
+        const until = performance.now() + searchMs
+        for (const p of tried) {
+          if (!boxFree(p.x, p.y, clr)) continue
+          const { bad } = build(p.x, p.y, leastBad)
+          if (!bad) return p
+          if (bad < leastBad) { least = p; leastBad = bad }
+          if (performance.now() > until) break
+        }
       }
     }
     return least
   }
   const best = search()
   if (best) { x = best.x; y = best.y }
+  else if (between && band) y = (band.lo + band.hi - h) / 2
   // Never let a nudge push the note out of the bottom of the stage.
   y = Math.max(0, Math.min(y, SH - h - 2))
   const { arrows, bad } = build(x, y)
-  const ok = !bad && boxFree(x, y, 4)
+  const ok = !bad && boxFree(x, y, 4) && inBand(y)
   let reg = arrowReg.get(stage)
   if (!reg) arrowReg.set(stage, (reg = new Map()))
   reg.set(noteEl, arrows.map((a) => a.pts))
@@ -368,9 +437,23 @@ function growRoom(stage: HTMLElement, below: boolean): boolean {
   if (recap) {
     if (!stage.dataset.noteGap) stage.dataset.noteGap = String(parseFloat(getComputedStyle(recap).rowGap) || 0)
     const grown = Number(stage.dataset.noteExtraT || 0) + Number(stage.dataset.noteExtraB || 0)
-    recap.style.rowGap = `${Number(stage.dataset.noteGap) + Math.min(ROOM_MAX, grown * 0.7)}px`
+    recap.style.rowGap = `${Math.max(Number(stage.dataset.sharedGap || 0), Number(stage.dataset.noteGap) + Math.min(ROOM_MAX, grown * 0.7))}px`
   }
   return true
+}
+
+/** Before a note about two rows is placed, the rows move far enough apart to hold it and an arrow to each. */
+function openGap(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec) {
+  const recap = stage.querySelector<HTMLElement>('.tl-recap')
+  if (!recap || stage.dataset.tight || !sharing(stage, spec).between) return
+  const need = noteEl.offsetHeight + ARROW_ROOM
+  if (need <= Number(stage.dataset.sharedGap || 0)) return
+  if (!stage.dataset.noteGap) stage.dataset.noteGap = String(parseFloat(getComputedStyle(recap).rowGap) || 0)
+  stage.dataset.sharedGap = String(need)
+  if (need <= (parseFloat(getComputedStyle(recap).rowGap) || 0)) return
+  recap.style.rowGap = `${need}px`
+  // The rows have moved: every note looks again.
+  stage.dispatchEvent(new Event('tl-room'))
 }
 
 /** Room on the side the note wants first, then on the other. */
@@ -383,7 +466,7 @@ function makeRoom(stage: HTMLElement, spec: NoteSpec) {
 }
 
 function resetRoom(stage: HTMLElement | null) {
-  if (!stage || !(stage.dataset.noteBaseT || stage.dataset.noteBaseB || stage.dataset.tight)) return
+  if (!stage || !(stage.dataset.noteBaseT || stage.dataset.noteBaseB || stage.dataset.noteGap || stage.dataset.tight)) return
   if (stage.dataset.tight) {
     delete stage.dataset.tight
     stage.querySelectorAll<HTMLElement>('.tl-recap > .tl-eq').forEach((r) => { r.style.zoom = ''; r.style.marginTop = '' })
@@ -398,7 +481,7 @@ function resetRoom(stage: HTMLElement | null) {
   if (said) said.style.marginTop = ''
   const recap = stage.querySelector<HTMLElement>('.tl-recap')
   if (recap) recap.style.rowGap = ''
-  for (const k of ['noteBaseT', 'noteBaseB', 'noteExtraT', 'noteExtraB', 'noteGap']) delete stage.dataset[k]
+  for (const k of ['noteBaseT', 'noteBaseB', 'noteExtraT', 'noteExtraB', 'noteGap', 'sharedGap']) delete stage.dataset[k]
 }
 
 /** Each note on a stage, so a finished recap can be laid out again as a whole. */
@@ -462,7 +545,10 @@ function fitRecap(stage: HTMLElement): () => void {
   // How many notes sit above the first row, between each pair, and under the last: each gap gets room to match.
   const wanted = Array<number>(rows.length + 1).fill(0)
   bands.forEach((band) => { wanted[band]++ })
-  const demand = wanted.map((k, i) => (i === 0 ? 46 : 14) + k * 76)
+  // A gap with a note about two rows in it must be tall enough for the note and both its arrows. Such notes stand side
+  // by side, so they need the height of the tallest, not of all of them.
+  const across = wanted.map((_, i) => Math.max(0, ...notes.map((n, j) => (bands[j] === i && sharing(stage, specOf.get(n)!).between ? n.offsetHeight + ARROW_ROOM - 8 : 0))))
+  const demand = wanted.map((k, i) => (across[i] ? Math.max(across[i], 14 + 76) : (i === 0 ? 46 : 14) + k * 76))
   const ends = (i: number) => i === 0 || i === rows.length
   const shares = [
     demand,
@@ -503,7 +589,14 @@ function fitRecap(stage: HTMLElement): () => void {
     // Never more than a comfortable amount: spare height stays spare.
     const used = Math.min(free, demand.reduce((a, b) => a + b, 0) * 1.25)
     const slot = share.map((v) => Math.floor((used * v) / total))
-    if (free < 0 || slot[0] < 40) { undo(); return false }
+    // The gaps that hold a note about two rows take their height first.
+    slot.forEach((v, i) => {
+      for (let j = 0; v < across[i] && j < slot.length; j++) {
+        const spare = j === i || across[j] ? 0 : Math.min(across[i] - slot[i], slot[j] - (j ? 0 : 40))
+        if (spare > 0) { slot[j] -= spare; slot[i] += spare }
+      }
+    })
+    if (free < 0 || slot[0] < 40 || slot.some((v, i) => v < across[i])) { undo(); return false }
     stage.style.paddingTop = `${slot[0]}px`
     stage.style.paddingBottom = `${slot[rows.length]}px`
     rows.forEach((r, i) => { if (i) r.style.marginTop = `${slot[i] / scale[i]}px` })
@@ -543,9 +636,14 @@ function fitRecap(stage: HTMLElement): () => void {
 }
 
 /** The widest a note may be on this card, so a long one wraps instead of running off it. */
-function widthFor(stage: HTMLElement) {
+function widthFor(stage: HTMLElement, spec: NoteSpec) {
   // Recap notes on a phone also wrap early, which leaves a way past them for the other notes' arrows.
-  if (stage.querySelector('.tl-recap')) return Math.min(stage.clientWidth - 28, stage.clientWidth < 440 ? 240 : 420)
+  if (stage.querySelector('.tl-recap')) {
+    const most = Math.min(stage.clientWidth - 28, stage.clientWidth < 440 ? 240 : 420)
+    // Several notes about two rows share the width of the card.
+    const { shared, between } = sharing(stage, spec)
+    return between && shared.length > 1 ? Math.min(most, Math.floor((stage.clientWidth - 24 - 8 * (shared.length - 1)) / shared.length)) : most
+  }
   return stage.clientWidth - 12
 }
 
@@ -571,7 +669,8 @@ function NoteView({ spec, stageRef, tick }: { spec: NoteSpec; stageRef: RefObjec
     const stage = stageRef.current, el = noteRef.current
     if (!stage || !el) return
     // Room for the margin kept at each side, so a long note wraps instead of running off the card.
-    setMaxW(widthFor(stage))
+    setMaxW(widthFor(stage, spec))
+    openGap(stage, el, spec)
     const p = place(stage, el, spec)
     if (p) {
       settle(p)
@@ -591,7 +690,8 @@ function NoteView({ spec, stageRef, tick }: { spec: NoteSpec; stageRef: RefObjec
         const el = noteRef.current
         if (!el) return
         // The card can get narrower after the note was written (the phone auto-fit).
-        setMaxW(widthFor(stage))
+        setMaxW(widthFor(stage, spec))
+        openGap(stage, el, spec)
         const p = place(stage, el, spec)
         if (p) {
           settle(p)
@@ -637,7 +737,15 @@ function NoteView({ spec, stageRef, tick }: { spec: NoteSpec; stageRef: RefObjec
   const arrowRefs = useRef<(SVGPathElement | null)[]>([])
   const headRefs = useRef<(SVGPathElement | null)[]>([])
   useEffect(() => {
-    if (!placed || drawn.current) return
+    if (!placed) return
+    if (drawn.current) {
+      // An arrow that was not there for the drawing-on is shown at once.
+      placed.arrows.forEach((_, k) => {
+        const path = arrowRefs.current[k], head = headRefs.current[k]
+        if (path && head && !path.getAnimations().length) { path.style.strokeDashoffset = '0'; head.style.opacity = '1' }
+      })
+      return
+    }
     drawn.current = true
     const rm = reducedMotion()
     placed.arrows.forEach((a, k) => {

@@ -284,7 +284,7 @@ export function IDoScreens({ screen, pos, total, lastLabel = 'Your turn', plain,
           ;(r.highlight ?? r.targets).forEach((t) => { n[t] = hlTone })
           return n
         })
-        addNote({ text: r.text, targets: r.targets, side: r.side ?? 'above', tone: r.tone, tilt: r.tilt ?? -3, dist: 32 })
+        addNote({ text: r.text, targets: r.targets, side: r.side ?? 'above', tone: r.tone, tilt: r.tilt ?? -3, dist: 32, all: recap.map((o) => ({ targets: o.targets, side: o.side })) })
         // A tall recap runs under the sheet: bring the newest note into view by itself.
         await wait(400)
         if (!live) return
