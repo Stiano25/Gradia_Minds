@@ -7,7 +7,7 @@ export const SLOTS = ['node', 'review', 'probe'];
 export const BANDS = ['easy', 'standard', 'exam'];
 export const RESULTS = ['correct', 'wrong', 'wrong_form', 'close'];
 // A 'close' answer is a wrong answer one small slip from right; slip says which kind.
-export const SLIPS = ['sign', 'rounding', 'places'];
+export const SLIPS = ['sign', 'rounding', 'places', 'point', 'sum', 'order'];
 
 const UUID_RE = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/;
 const ISO_DATETIME_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?(?:Z|[+-]\d{2}:\d{2})$/;

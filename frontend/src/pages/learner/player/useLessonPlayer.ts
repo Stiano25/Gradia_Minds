@@ -760,9 +760,6 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     const timeMs = capMs(performance.now() - qr.at)
     qr.attempt = attempt + 1
     qr.at = performance.now()
-    // The server only takes these slip names. Any other close answer is saved as plain wrong, so it is not thrown away.
-    const unsavedSlip = opts.result === 'close' && !['sign', 'rounding', 'places'].includes(opts.slip ?? '')
-    const result = unsavedSlip ? 'wrong' : opts.result
     void recordAnswer({
       session_id: sessionId,
       lesson_node_id: node.nodeId,
@@ -774,8 +771,8 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       band: opts.band,
       is_word_question: null,
       typed_answer: opts.typedAnswer,
-      result,
-      slip: result === 'close' ? opts.slip ?? null : null,
+      result: opts.result,
+      slip: opts.result === 'close' ? opts.slip ?? null : null,
       unit_pick: opts.unitPick ?? null,
       attempt_number: attempt,
       hint_used: attempt > 1,
