@@ -2,8 +2,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
-import { checkBreakdown, servedQuestions, shownText, PLAYER, OUT } from '../question-generation/breakdowns-check.js';
+import { checkBreakdown, checkFile, servedQuestions, shownText, PLAYER, OUT } from '../question-generation/breakdowns-check.js';
 import fractions from '../question-generation/templates/FRAC-8.03.js';
 import fractionsRecipe from '../question-generation/breakdowns/FRAC-8.03.js';
 import { stripTypingInstructions } from '../question-generation/export-player.js';
@@ -78,4 +79,15 @@ test('a part plot is left out of the full plots, and wrong copies are rejected',
     (bd) => { bd.ans = '4'; },
   ];
   for (const change of wrong) { const bd = build(); change(bd); assert.notDeepEqual(checkBreakdown(bd, facts), []); }
+});
+
+test('a file with fewer breakdowns than served questions fails', () => {
+  const data = read(OUT, 'FRAC-8.03');
+  assert.deepEqual(checkFile('FRAC-8.03.json').failures, []);
+  delete data.q[Object.keys(data.q)[0]];
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'breakdowns-'));
+  fs.writeFileSync(path.join(dir, 'FRAC-8.03.json'), JSON.stringify(data));
+  const { written, served, failures } = checkFile('FRAC-8.03.json', dir);
+  assert.equal(written, served - 1);
+  assert.equal(failures.length, 1);
 });

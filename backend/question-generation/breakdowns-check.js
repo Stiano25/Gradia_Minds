@@ -278,8 +278,8 @@ export function checkBreakdown(bd, { text, answer, earlier } = {}) {
 }
 
 // ---------- re-check the written files ----------
-export function checkFile(file) {
-  const data = JSON.parse(fs.readFileSync(path.join(OUT, file), 'utf8'));
+export function checkFile(file, dir = OUT) {
+  const data = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
   const bundle = JSON.parse(fs.readFileSync(path.join(PLAYER, file), 'utf8'));
   const served = new Map(servedQuestions(bundle).map(({ band, question }) => [`${band}|${question.id}`, question]));
   const failures = [];
@@ -293,7 +293,9 @@ export function checkFile(file) {
   if (example.length) failures.push(`example: ${example.join('; ')}`);
   const used = [data.example, ...Object.values(data.q)].flatMap((bd) => bd.s.map((s) => s.step)).filter((s) => s !== undefined);
   if (used.some((s) => !data.steps[s])) failures.push('a screen names a step that does not exist');
-  return { written: Object.keys(data.q).length, served: served.size, failures };
+  const written = Object.keys(data.q).length;
+  if (written < served.size) failures.push(`only ${written} of ${served.size} served questions have a breakdown`);
+  return { written, served: served.size, failures };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
