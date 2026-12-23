@@ -7,6 +7,7 @@ import { SampleLesson } from './onboarding/SampleLesson'
 import { PasswordStep, TextStep } from './onboarding/AccountSteps'
 import { ConsentStep } from './onboarding/ConsentStep'
 import { markConsented, writeChildPrefill } from './onboarding/prefill'
+import { birthdayProblem, phoneProblem, serverFieldProblem } from './onboarding/checks'
 
 const DRAFT_KEY = 'gradia-signup-draft'
 const STEPS = ['child', 'birthday', 'grade', 'sample', 'name', 'email', 'phone', 'password', 'consent'] as const
@@ -69,6 +70,8 @@ export const Signup = () => {
   const [whatsappOptIn, setWhatsappOptIn] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  /** A field is being put right after the last step: its button finishes the sign-up. */
+  const [fixing, setFixing] = useState(false)
 
   useEffect(() => {
     try {
@@ -88,11 +91,11 @@ export const Signup = () => {
   const check = (s: Step): string => {
     if (s === 'child' && !child) return "Please enter your child's first name."
     if (s === 'child' && child.length < 2) return 'Please enter at least 2 letters.'
-    if (s === 'birthday' && !birthMonth !== !birthYear) return 'Please choose both the month and the year, or skip.'
+    if (s === 'birthday') return birthdayProblem(birthMonth, birthYear)
     if (s === 'name' && !name.trim()) return 'Please enter your full name.'
     if (s === 'email' && !email.trim()) return 'Please enter your email address.'
     if (s === 'email' && !/^\S+@\S+\.\S+$/.test(email.trim())) return 'Please check your email address.'
-    if (s === 'phone' && !phone.trim()) return 'Please enter your M-Pesa phone number.'
+    if (s === 'phone') return phoneProblem(phone)
     if (s === 'password') {
       if (!password) return 'Please create a password.'
       if (password.length < 6) return 'Password should be at least 6 characters.'
@@ -103,17 +106,22 @@ export const Signup = () => {
   const advance = (to: Step) => () => {
     const problem = check(step)
     if (problem) return setError(problem)
+    if (fixing) return void createAccount()
     go(to)
+  }
+  /** Back to the one field that is wrong, with everything else kept. */
+  const fix = (s: Step, problem: string) => {
+    setFixing(true)
+    setStep(s)
+    setError(problem)
+    setLoading(false)
   }
 
   const createAccount = async () => {
     setError('')
     for (const s of ['child', 'birthday', 'name', 'email', 'phone', 'password'] as const) {
       const problem = check(s)
-      if (problem) {
-        setStep(s)
-        return setError(problem)
-      }
+      if (problem) return fix(s, problem)
     }
     if (!isAdult || !acceptedPrivacy || !grade) return
 
@@ -131,6 +139,8 @@ export const Signup = () => {
       })
 
       if (!result.success) {
+        setFixing(false)
+        setStep('consent')
         setError('Registration failed. Please try again.')
         setLoading(false)
         return
@@ -149,7 +159,12 @@ export const Signup = () => {
       navigate('/profiles', { replace: true })
     } catch (err: any) {
       console.error('Registration error:', err)
-      setError(err.message || 'Failed to create account. Please check your details.')
+      const problem = serverFieldProblem(err?.message || '')
+      if (problem) return fix(problem.field, problem.text)
+      // Nothing to correct in a field: show it where the account is created.
+      setFixing(false)
+      setStep('consent')
+      setError(err?.message || 'Failed to create account. Please check your details.')
       setLoading(false)
     }
   }
@@ -158,6 +173,9 @@ export const Signup = () => {
     set(v)
     setError('')
   }
+
+  const finish = loading ? 'Creating your account...' : 'Finish sign-up'
+  const back = (to: Step) => () => go(fixing ? 'consent' : to)
 
   switch (step) {
     case 'child':
@@ -235,11 +253,13 @@ export const Signup = () => {
         <TextStep
           key="email"
           progress={progress}
-          onBack={() => go('name')}
+          onBack={back('name')}
           onNext={advance('phone')}
           error={error}
           title="Your email?"
           lead="You will log in with it."
+          button={fixing ? finish : undefined}
+          ghost={fixing ? { label: 'Log in instead', onClick: () => navigate('/login') } : undefined}
           field={{ label: 'Email', type: 'email', value: email, onChange: (e) => edit(setEmail)(e.currentTarget.value), autoComplete: 'email' }}
         />
       )
@@ -248,12 +268,13 @@ export const Signup = () => {
         <TextStep
           key="phone"
           progress={progress}
-          onBack={() => go('email')}
+          onBack={back('email')}
           onNext={advance('password')}
           error={error}
           title="Your M-Pesa number?"
           lead="For M-Pesa payments."
-          field={{ label: 'M-Pesa phone number', type: 'tel', value: phone, onChange: (e) => edit(setPhone)(e.currentTarget.value), autoComplete: 'tel' }}
+          button={fixing ? finish : undefined}
+          field={{ label: 'M-Pesa phone number', inputMode: 'tel', type: 'tel', value: phone, onChange: (e) => edit(setPhone)(e.currentTarget.value), autoComplete: 'tel' }}
           whatsapp={{ checked: whatsappOptIn, onChange: setWhatsappOptIn }}
         />
       )
@@ -261,7 +282,8 @@ export const Signup = () => {
       return (
         <PasswordStep
           progress={progress}
-          onBack={() => go('phone')}
+          onBack={back('phone')}
+          button={fixing ? finish : undefined}
           onNext={advance('consent')}
           error={error}
           password={password}
@@ -274,7 +296,10 @@ export const Signup = () => {
       return (
         <ConsentStep
           progress={progress}
-          onBack={() => go('password')}
+          onBack={() => {
+            setFixing(false)
+            go('password')
+          }}
           onNext={() => void createAccount()}
           name={child}
           isAdult={isAdult}

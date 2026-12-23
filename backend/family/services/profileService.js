@@ -3,6 +3,7 @@ import { User } from '../../models/User.js';
 import { getDbClient } from '../../config/supabase.js';
 import { signProfileToken, signSetupToken } from '../../utils/jwt.js';
 import { recordConsent } from './consentService.js';
+import { assertBirthday } from './childAge.js';
 import {
   evaluateChildCreationAccess,
   getFamilyAccessSummary,
@@ -492,6 +493,8 @@ export const createChildProfile = async (
     error.status = 400;
     throw error;
   }
+
+  assertBirthday(birthMonth, birthYear);
 
   const currentCount = await User.countChildrenByParentId(parentId);
   if (currentCount >= MAX_CHILDREN_PER_FAMILY) {
