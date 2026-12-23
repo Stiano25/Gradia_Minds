@@ -430,6 +430,46 @@ export function chartErrors({ chart, cap }) {
   return out;
 }
 
+// ---------- rounding, proved with whole numbers only ----------
+/** Why `c` is not the rounding of `lhs`, or null. */
+function roundingError(lhs, c) {
+  const read = (t) => { const [w, d = ''] = t.replace(/,/g, '').split('.'); return { n: BigInt(w + d), p: d.length }; };
+  const ten = (k) => 10n ** BigInt(k);
+  const root = lhs.startsWith('√');
+  const square = lhs.endsWith('^2');
+  // The exact value as top / bottom. For a root this is what sits under the sign.
+  let top, bottom;
+  if (root || square) {
+    const v = read(lhs.replace('√', '').replace('^2', ''));
+    [top, bottom] = square ? [v.n * v.n, ten(2 * v.p)] : [v.n, ten(v.p)];
+  } else {
+    const [a, b] = lhs.split(' ÷ ').map(read);
+    if (!b.n) return 'division by zero in';
+    [top, bottom] = [a.n * ten(b.p), b.n * ten(a.p)];
+  }
+  const r = read(c);
+  // The place c is rounded at: its decimal places, or (squares and roots) its fourth figure.
+  const places = [r.p];
+  const figures = String(r.n).length;
+  if ((root || square) && r.n) places.push(r.p - figures + 4);
+  let exact = false;
+  for (const k of places) {
+    // c written in halves of the unit 10^-k: 2m, so the bounds are (2m - 1) and (2m + 1) over 2 × 10^k.
+    const shift = k - r.p;
+    if (shift < 0 && r.n % ten(-shift) !== 0n) continue;
+    const m = shift >= 0 ? r.n * ten(shift) : r.n / ten(-shift);
+    const [up, down] = k >= 0 ? [ten(k), 1n] : [1n, ten(-k)];
+    const [lo, hi] = [2n * m - 1n, 2n * m + 1n];
+    const [value, low, high, mid] = root
+      // lo ≤ √v × 2 × 10^k < hi, squared.
+      ? [4n * top * up * up, lo * lo * bottom * down * down, hi * hi * bottom * down * down, 4n * m * m * bottom * down * down]
+      : [2n * top * up, lo * bottom * down, hi * bottom * down, 2n * m * bottom * down];
+    if (value === mid) exact = true;
+    else if (value >= low && value < high) return null;
+  }
+  return exact ? 'is exact, so write =, in' : 'false rounding';
+}
+
 // ---------- the checks ----------
 export function checkBreakdown(bd, { text, answer, earlier, distractors, steps } = {}) {
   const errors = [];
@@ -508,17 +548,14 @@ export function checkBreakdown(bd, { text, answer, earlier, distractors, steps }
   }
 
   // 2b. Rounded values: a whole line "a ÷ b ≈ c", c being a ÷ b rounded half up to c's decimal places.
+  // Also "a^2 ≈ c" and "√a ≈ c", where c may instead be given to four figures, as a table gives it.
   const rounded = [];
   for (const line of strings.filter((x) => x.includes('≈') && /\d/.test(x))) {
     if (/≈ means/.test(line)) continue;
-    const m = /^([\d,.]+ ÷ [\d,.]+) ≈ (\d+\.(\d+))$/.exec(line.replace(/[*[\]]/g, ''));
+    const m = /^([\d,.]+ ÷ [\d,.]+|[\d,.]+\^2|√[\d,.]+) ≈ (\d[\d,]*(?:\.\d+)?)$/.exec(line.replace(/[*[\]]/g, ''));
     if (!m) { bad(`cannot read the rounding "${line}"`); continue; }
-    const v = readSide(m[1]);
-    if (!v) continue;
-    const scale = 10 ** m[3].length;
-    const half = Math.floor((v.n * scale * 2 + v.d) / (2 * v.d));
-    if (!same(valueOf(m[2]), frac(half, scale))) bad(`false rounding "${line}"`);
-    else if (same(valueOf(m[2]), v)) bad(`"${line}" is exact, so write =`);
+    const why = roundingError(m[1], m[2]);
+    if (why) bad(`${why} "${line}"`);
     else rounded.push([m[1], m[2]]);
   }
 

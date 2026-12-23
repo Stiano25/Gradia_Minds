@@ -168,6 +168,31 @@ test('RATIO-8.07: a rounded value must be the true rounding, and an exact one mu
   assert.match(checkBreakdown(exact, facts).join('; '), /is exact/);
 });
 
+test('square and cube roots are worked only when exact', () => {
+  assert.deepEqual(evaluate('√(4/9)'), evaluate('2/3'));
+  assert.deepEqual(evaluate('√0.04'), evaluate('0.2'));
+  assert.deepEqual(evaluate('∛(2^6 × 7^3)'), evaluate('28'));
+  assert.throws(() => evaluate('√5'), /no exact root/);
+  const rooted = (x) => works(x).some((s) => s.draw.lines?.some((l) => /^√.*=/.test(l)));
+  const { bd, facts } = sample('POW-7.05', rooted);
+  assert.deepEqual(checkBreakdown(bd, facts), []);
+  const s = works(bd).find((x) => x.draw.lines?.some((l) => /^√.*=/.test(l)));
+  s.draw.lines = s.draw.lines.map((l) => l.replace(/(\d)(\D*)$/, (_, d, rest) => `${(Number(d) + 1) % 10}${rest}`));
+  assert.ok(checkBreakdown(bd, facts).some((e) => e.startsWith('false sum')));
+});
+
+test('a rounded square or root must be the true rounding, to its places or to four figures', () => {
+  const on = (line) => checkBreakdown({ text: ['x'], s: [{ t: 'work', ins: 'Read it.', draw: { lines: [line] }, after: 'ok' }], done: { draw: { lines: [] }, sub: '' }, ans: '' }, { answer: '' })
+    .filter((e) => /rounding|exact/.test(e));
+  assert.deepEqual(on('√5.44 ≈ 2.332'), []);
+  assert.deepEqual(on('299^2 ≈ 89,400'), []);
+  assert.deepEqual(on('5.39^2 ≈ 29.05'), []);
+  assert.match(on('√5.44 ≈ 2.333')[0], /false rounding/);
+  assert.match(on('299^2 ≈ 89,500')[0], /false rounding/);
+  assert.match(on('1.5^2 ≈ 2.25')[0], /is exact/);
+  assert.match(on('√0.25 ≈ 0.5')[0], /is exact/);
+});
+
 test('the checker rejects a result found twice', () => {
   // A check that only the slipped learner gets, handed to everyone although a screen works out the same result.
   const { bd, facts } = sample('FRAC-8.02', (b) => b.s.some((s) => s.t === 'check' && s.only && s.ins.startsWith('What is') && b.s.some((w) => w.t === 'work' && !w.only && w.draw.lines?.some((l) => l.includes(`${s.is} =`)))));
