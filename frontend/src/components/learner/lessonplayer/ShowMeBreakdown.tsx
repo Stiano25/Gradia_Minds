@@ -5,6 +5,7 @@ import { prettyPowers } from '@/pages/learner/player/prettyPowers'
 import { Dock } from './Dock'
 import { Fx } from './mathFraction'
 import type { Draw, Screen, Seg, ShowMe } from './breakdowns'
+import { shownWrote } from '@/pages/learner/player/answerBoxes'
 
 const glue = (t: string) => prettyPowers(t).replace(/KSh /g, 'KSh\u00a0').replace(/(\d) : (\d)/g, '$1\u00a0:\u00a0$2').replace(/(\d) (m²?|kg|°C)(?![a-z])/g, '$1\u00a0$2')
 
@@ -198,7 +199,7 @@ interface Props {
 
 /** "Show me": a question broken down, one idea per screen. Nothing in it is recorded or counts as an answer. */
 export function ShowMeBreakdown({ show, nextRound, dockEl, onStartNext }: Props) {
-  const { bd, mode, step, steps, n, wrote } = show
+  const { bd, mode, step, steps, n, wrote, prompt, answer } = show
   const pages: Page[] = [{ t: 'read' }, ...bd.s.filter((s) => s.t === 'tap' || !s.only || mode === 'again' || s.step === step), { t: 'done' }]
   const [at, setAt] = useState(0)
   const [marks, setMarks] = useState<Set<string>>(new Set())
@@ -247,7 +248,7 @@ export function ShowMeBreakdown({ show, nextRound, dockEl, onStartNext }: Props)
     if (mode !== 'question') say = "Let's slow it down."
     else {
       tone = 'y'
-      say = wrote ? <>You wrote <b className="ytx"><Rich text={wrote.trim().replace(/\.+$/, '').replace(/-(?=\d)/g, '−')} /></b> last time. Let's find where it went.</> : "Let's find where it went."
+      say = wrote ? <>You wrote <b className="ytx"><Rich text={shownWrote(wrote.trim().replace(/\.+$/, ''), prompt, answer).replace(/-(?=\d)/g, '−')} /></b> last time. Let's find where it went.</> : "Let's find where it went."
     }
   } else if (page.t === 'tap') {
     say = tapped ? <Rich text={page.after} /> : 'Tap it on the card.'
