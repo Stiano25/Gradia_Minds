@@ -26,9 +26,12 @@ const frac = (n, d = 1) => {
 const key = (v) => `${Math.abs(v.n)}/${v.d}`;
 const same = (a, b) => a.n === b.n && a.d === b.d;
 
-const NUMBER = /\d+ \d+\/\d+|\d+\/\d+|\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?/g;
+const NUMBER = /\d+\.\d*\(\d+\)|\d+ \d+\/\d+|\d+\/\d+|\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?/g;
 const valueOf = (t) => {
   const s = t.replace(/,/g, '');
+  // A recurring decimal, "0.8(3)": the digits in the bracket go on for ever. Its exact value is a fraction.
+  const r = /^(\d+)\.(\d*)\((\d+)\)$/.exec(s);
+  if (r) return frac(Number(r[1] + r[2] + r[3]) - Number(r[1] + r[2]), 10 ** r[2].length * (10 ** r[3].length - 1));
   let m = /^(\d+) (\d+)\/(\d+)$/.exec(s);
   if (m) return frac(Number(m[1]) * Number(m[3]) + Number(m[2]), Number(m[3]));
   m = /^(\d+)\/(\d+)$/.exec(s);

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { checkBreakdown, checkFile, factsFor, servedQuestions, shownText, PLAYER, OUT } from '../question-generation/breakdowns-check.js';
+import { checkBreakdown, checkFile, evaluate, factsFor, servedQuestions, shownText, PLAYER, OUT } from '../question-generation/breakdowns-check.js';
 import fractions from '../question-generation/templates/FRAC-8.03.js';
 import fractionsRecipe from '../question-generation/breakdowns/FRAC-8.03.js';
 import { stripTypingInstructions } from '../question-generation/export-player.js';
@@ -179,4 +179,15 @@ test('the checker rejects a result found twice', () => {
   const at = again.s.findIndex((w) => w.t === 'work' && !w.only && w.draw.lines?.some((l) => /[+−×÷][^=]*=/.test(l)));
   again.s.splice(at + 1, 0, structuredClone(again.s[at]));
   assert.ok(checkBreakdown(again, facts).some((e) => e.includes('same sum again')));
+});
+
+test('recurring decimals in a sum are worked exactly', () => {
+  assert.deepEqual(evaluate('3 ÷ 11'), evaluate('0.(27)'));
+  assert.deepEqual(evaluate('5 ÷ 6'), evaluate('0.8(3)'));
+  const { bd, facts } = sample('DEC-8.02', (x) => works(x).some((s) => s.draw.lines?.some((l) => l.includes('÷') && l.includes('('))));
+  assert.deepEqual(checkBreakdown(bd, facts), []);
+  const s = works(bd).find((x) => x.draw.lines?.some((l) => l.includes('÷') && l.includes('(')));
+  const i = s.draw.lines.findIndex((l) => l.includes('÷') && l.includes('('));
+  s.draw.lines[i] = s.draw.lines[i].replace(/\((\d+)\)/, (_, d) => `(${d}1)`);
+  assert.ok(checkBreakdown(bd, facts).some((e) => e.startsWith('false sum')));
 });
