@@ -110,7 +110,7 @@ function addProdPart(a, s, b, c, prompt, order, extra = {}) {
   };
   const why = {
     [S(2)]: `You did the product first: ${show(b)} x ${show(c)} = ${show(prod)}.`,
-    [S(3)]: `${show(b)} x ${show(c)} = ${show(prod)}, then ${show(a)} ${s > 0 ? '+' : '-'} ${show(prod)} = ${show(ansK)}.`,
+    [S(3)]: `${show(b)} x ${show(c)} = ${show(prod)}, then ${show(a)} ${s > 0 ? '+' : '−'} ${show(prod)} = ${show(ansK)}.`,
     [S(4)]: `Check: the answer is ${s > 0 ? 'more' : 'less'} than ${show(a)}, as it should be.`,
   };
   return part(ansK, chk, wrong, prompt, order, why, extra);
@@ -128,9 +128,9 @@ function bracketPart(a, b, c, prompt, order, extra = {}) {
     5: { value: ratOf(mul(a, b + c)), mistake: M(5) },                          // added inside the bracket
   };
   const why = {
-    [S(1)]: `You did the bracket first: ${show(b)} - ${show(c)} = ${show(inner)}.`,
-    [S(2)]: `${show(b)} - ${show(c)} = ${show(inner)}, then ${show(a)} x ${show(inner)} = ${show(ansK)}.`,
-    [S(4)]: `Check: ${show(b)} - ${show(c)} = ${show(inner)}, and ${show(a)} lots of ${show(inner)} is ${show(ansK)}.`,
+    [S(1)]: `You did the bracket first: ${show(b)} − ${show(c)} = ${show(inner)}.`,
+    [S(2)]: `${show(b)} − ${show(c)} = ${show(inner)}, then ${show(a)} x ${show(inner)} = ${show(ansK)}.`,
+    [S(4)]: `Check: ${show(b)} − ${show(c)} = ${show(inner)}, and ${show(a)} lots of ${show(inner)} is ${show(ansK)}.`,
   };
   return part(ansK, chk, wrong, prompt, order, why, extra);
 }
@@ -188,7 +188,7 @@ function divPart(a, b, c, d, prompt, order, extra = {}) {
   };
   const why = {
     [S(2)]: `You divided: ${show(a)} ÷ ${show(b)} = ${show(q)}, and multiplied: ${show(c)} x ${show(d)} = ${show(prod)}.`,
-    [S(3)]: `${show(a)} ÷ ${show(b)} = ${show(q)} and ${show(c)} x ${show(d)} = ${show(prod)}. ${show(q)} - ${show(prod)} = ${show(ansK)}.`,
+    [S(3)]: `${show(a)} ÷ ${show(b)} = ${show(q)} and ${show(c)} x ${show(d)} = ${show(prod)}. ${show(q)} − ${show(prod)} = ${show(ansK)}.`,
     [S(4)]: `Check: ${show(ansK)} + ${show(c)} x ${show(d)} gives back ${show(a)} ÷ ${show(b)}.`,
   };
   return part(ansK, chk, wrong, prompt, order, why, extra);
@@ -234,8 +234,8 @@ function roundPart(a, b, c, sf, prompt, order, extra = {}) {
   };
   const why = {
     [S(2)]: `You multiplied first: ${show(a)} x ${show(b)} = ${show(prod)}.`,
-    [S(3)]: `${show(a)} x ${show(b)} = ${show(prod)}, then ${show(prod)} - ${show(c)} = ${show(exactK)}.`,
-    [S(4)]: `${show(a)} x ${show(b)} - ${show(c)} = ${show(exactK)}. Round only at the end: ${showDp(r, k)}.`,
+    [S(3)]: `${show(a)} x ${show(b)} = ${show(prod)}, then ${show(prod)} − ${show(c)} = ${show(exactK)}.`,
+    [S(4)]: `${show(a)} x ${show(b)} − ${show(c)} = ${show(exactK)}. Round only at the end: ${showDp(r, k)}.`,
   };
   return part(r, ratOf(r), wrong, prompt, order, why, {
     round: { nearest: step / K },
@@ -259,7 +259,7 @@ function prodSubPart(a, b, c, prompt, order, extra = {}) {
   };
   const why = {
     [S(2)]: `You multiplied first: ${show(a)} x ${show(b)} = ${show(prod)}.`,
-    [S(3)]: `${show(a)} x ${show(b)} = ${show(prod)}, then ${show(prod)} - ${show(c)} = ${show(ansK)}.`,
+    [S(3)]: `${show(a)} x ${show(b)} = ${show(prod)}, then ${show(prod)} − ${show(c)} = ${show(ansK)}.`,
     [S(4)]: `Check: ${show(ansK)} + ${show(c)} gives back ${show(a)} x ${show(b)}.`,
   };
   return part(ansK, chk, wrong, prompt, order, why, extra);
@@ -318,7 +318,7 @@ function subPart(x, y, prompt, order, extra = {}) {
     5: { value: ratOf(x + y), mistake: M(5) },                                    // added instead of subtracting
   };
   const why = {
-    [S(3)]: `You subtracted: ${show(x)} - ${show(y)} = ${show(ansK)}.`,
+    [S(3)]: `You subtracted: ${show(x)} − ${show(y)} = ${show(ansK)}.`,
     [S(4)]: `Check: ${show(ansK)} + ${show(y)} = ${show(x)}, so the subtraction is right.`,
   };
   return { ...part(ansK, chk, wrong, prompt, order, why, extra), answer: ratOf(ansK), check: chk };
@@ -370,7 +370,7 @@ export default {
       build({ a, b, c }) {
         return {
           wording: 'Subtract a product',
-          parts: [addProdPart(a, -1, b, c, `Work out ${show(a)} - ${show(b)} x ${show(c)}.`, [1, 5, 3, 2])],
+          parts: [addProdPart(a, -1, b, c, `Work out ${show(a)} − ${show(b)} x ${show(c)}.`, [1, 5, 3, 2])],
         };
       },
     },
@@ -383,7 +383,7 @@ export default {
       build({ a, b, c }) {
         return {
           wording: 'Brackets first',
-          parts: [bracketPart(a, b, c, `Work out ${show(a)} x (${show(b)} - ${show(c)}).`, [5, 3, 2, 4])],
+          parts: [bracketPart(a, b, c, `Work out ${show(a)} x (${show(b)} − ${show(c)}).`, [5, 3, 2, 4])],
         };
       },
     },
@@ -413,7 +413,7 @@ export default {
       build({ a, b, c, e }) {
         return {
           wording: 'Divide, then take a product away',
-          parts: [divPart(a, b, c, e, `Work out ${show(a)} ÷ ${show(b)} - ${show(c)} x ${show(e)}.`, [1, 5, 3, 2, 4])],
+          parts: [divPart(a, b, c, e, `Work out ${show(a)} ÷ ${show(b)} − ${show(c)} x ${show(e)}.`, [1, 5, 3, 2, 4])],
         };
       },
     },
@@ -468,7 +468,7 @@ export default {
       build({ a, b, c }) {
         return {
           wording: 'Round to 3 significant figures',
-          parts: [roundPart(a, b, c, 3, `Work out ${show(a)} x ${show(b)} - ${show(c)}. Give your answer correct to 3 significant figures.`, [1, 6, 4, 5, 2, 3])],
+          parts: [roundPart(a, b, c, 3, `Work out ${show(a)} x ${show(b)} − ${show(c)}. Give your answer correct to 3 significant figures.`, [1, 6, 4, 5, 2, 3])],
         };
       },
     },
@@ -536,7 +536,7 @@ export default {
         return {
           wording: 'Work out, then round',
           parts: [
-            prodSubPart(a, b, c, `(a) Work out ${show(a)} x ${show(b)} - ${show(c)}.`, [5, 3, 2, 1], { label: '(a)', marks: 2 }),
+            prodSubPart(a, b, c, `(a) Work out ${show(a)} x ${show(b)} − ${show(c)}.`, [5, 3, 2, 1], { label: '(a)', marks: 2 }),
             roundToPart(exactK, 3, '(b) Write your answer to part (a) correct to 3 significant figures.', [1, 2, 3, 4], { label: '(b)', marks: 1 }),
           ],
         };
