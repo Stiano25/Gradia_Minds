@@ -1,7 +1,9 @@
 // "Show me" for POW-9.04: same base, add the indices. Follows the understand-first storyboard: the big
 // numbers are the bases, the small raised numbers the indices, unfold, join the groups, then the rule.
-import { num, check, work, mineFor, tid, given, used, asks, key, build, find, named, pow, group, copies, grow } from './pow-lib.js';
+import { num, check, work, mineFor, tid, given, used, asks, key, build, find, named, pow, group, copies, colour, grow } from './pow-lib.js';
 
+// This part works from the answer to (a), so the card shows (a) and its answer.
+const leans = (bd) => Object.assign(bd, { leans: 1 });
 const sum = (xs) => xs.reduce((a, b) => a + b, 0);
 const plus = (xs) => xs.join(' + ');
 
@@ -20,13 +22,14 @@ const slips = (b, es) => ({
 // Bases, groups, count, rule. `final`: the power itself is the answer.
 function join(b, es, part, { final = true, sameCheck = true } = {}) {
   const n = sum(es);
-  const tiles = copies(es.map((e, k) => group(b, e, k % 2 ? 'y' : 'g')));
+  const groups = es.map((e, k) => group(b, e, colour(k)));
+  const tiles = copies(groups);
   const one = es.includes(1);
   return [
     work('The big ones are the bases.', { lines: [es.map((e) => pow(b, e)).join(' × ')] }, `The small raised numbers are the indices.${one ? ` A lone ${b} has index 1.` : ''}`, { step: 0 }),
     ...(sameCheck ? [check('Are the bases the same?', ['Yes', 'No'], 'Yes', `Yes. Every base is ${b}.`, 'Look at the big ones only.', { step: 0 })] : []),
     work('Unfold each power into its copies.', tiles, `${es.map((e) => `${e}`).join(' and ')}: one colour for each group.`, { step: 1 }),
-    check(`Join them. How many ${b} tiles now?`, [`${n}`, `${es.reduce((a, c) => a * c, 1) === n ? n + 2 : es.reduce((a, c) => a * c, 1)}`, `${Math.max(...es)}`], `${n}`, `Yes. ${plus(es)} = ${n}. We added.`, 'Count every tile, in every colour.', { step: 1, is: plus(es) }),
+    check(`How many ${b}s are there now?`, [`${n}`, `${es.reduce((a, c) => a * c, 1) === n ? n + 2 : es.reduce((a, c) => a * c, 1)}`, `${Math.max(...es)}`], `${n}`, `Yes. ${plus(es)} = ${n}. We added.`, 'Count every tile, in every colour.', { step: 1, is: plus(es), draw: copies(groups, { join: true }) }),
     work('Same base: keep it, add the indices.', { lines: [`${plus(es)} = ${n}`, final ? `[${pow(b, n)}]` : pow(b, n)] }, `The base stays ${b}.`, { step: 2, ...(final ? { ans: part.answer } : {}), ...mineFor(part, slips(b, es)) }),
   ];
 }
@@ -44,8 +47,8 @@ function front(v, terms, part, { final = true } = {}) {
     work('Sort the front numbers from the letters.', { lines: [`Front numbers: ${listed(real)}`, `Powers: ${listed(es.map((e) => pow(v, e)))}`] }, es.includes(1) ? `A lone ${v} has index 1.` : `The base is ${v} every time.`, { step: 0 }),
     check('What do you do with the front numbers?', ['Multiply them', 'Add them'], 'Multiply them', 'Yes. There is a times sign between them.', 'Look at the sign between the terms.', { step: 2 }),
     work('Multiply the front numbers.', { lines }, `${c} goes in front.`, { step: 2, ...mineFor(part, { 7: 'Multiply the front numbers. Do not add them.' }) }),
-    work(`Now join the ${v} tiles.`, copies(es.map((e, k) => group(v, e, k % 2 ? 'y' : 'g'))), 'Each tile is one copy.', { step: 1 }),
-    check(`How many ${v} tiles are there?`, [`${n}`, `${es.reduce((a, x) => a * x, 1) === n ? n + 2 : es.reduce((a, x) => a * x, 1)}`, `${Math.max(...es)}`], `${n}`, `Yes. ${plus(es)} = ${n}.`, 'Count every tile.', { step: 1, is: plus(es) }),
+    work(`Now join the ${v} tiles.`, copies(es.map((e, k) => group(v, e, colour(k)))), 'Each tile is one copy.', { step: 1 }),
+    check(`How many ${v}s are there now?`, [`${n}`, `${es.reduce((a, x) => a * x, 1) === n ? n + 2 : es.reduce((a, x) => a * x, 1)}`, `${Math.max(...es)}`], `${n}`, `Yes. ${plus(es)} = ${n}.`, 'Count every tile.', { step: 1, is: plus(es), draw: copies(es.map((e, k) => group(v, e, colour(k))), { join: true }) }),
     work('Write the front number, then the power.', { lines: [`${plus(es)} = ${n}`, `[${c}${pow(v, n)}]`] }, 'Add the indices. Keep the base.', { step: 2, ...(final ? { ans: part.answer } : {}), ...mineFor(part, {
       1: 'Do not times the indices. Add them.', 2: `Do not write the indices side by side. Add them.`, 7: `The front number is ${c}: multiply, do not add.`, 8: `On its own, ${v} counts once.`, 10: `Use every index: ${plus(es)}.`, 14: 'The index belongs to the letter only.',
     }) }),
@@ -56,14 +59,14 @@ const term = (c, v, e) => `${c === 1 ? '' : c}${pow(v, e)}`;
 function single(b, es, part, text, { phrase, say, short, marks, extra = [] }) {
   return build({
     part, shown: text, marks: marks ?? [given('n', phrase, TAP(), say), ...extra], short,
-    s: join(b, es, part), lines: [`${es.map((e) => pow(b, e)).join(' × ')} → [${pow(b, sum(es))}]`], sub: `The answer is ${part.answer}.`,
+    s: join(b, es, part), lines: [`${es.map((e) => pow(b, e)).join(' × ')} = [${pow(b, sum(es))}]`], sub: `The answer is ${part.answer}.`,
   });
 }
 function coefficients(v, terms, part, text, { marks, short }) {
   const c = terms.reduce((a, [x]) => a * x, 1), n = sum(terms.map(([, e]) => e));
   return build({
     part, shown: text, marks, short, s: front(v, terms, part),
-    lines: [`${terms.map(([x, e]) => term(x, v, e)).join(' × ')} → [${c}${pow(v, n)}]`], sub: `The answer is ${part.answer}.`,
+    lines: [`${terms.map(([x, e]) => term(x, v, e)).join(' × ')} = [${c}${pow(v, n)}]`], sub: `The answer is ${part.answer}.`,
   });
 }
 
@@ -108,8 +111,8 @@ function twoLetters(p, part, text) {
     s: [
       work('Multiply the front numbers first.', { lines: [`${c1} × ${c2} = ${k}`] }, `${k} goes in front.`, { step: 2, ...mineFor(part, { 7: 'Multiply the front numbers. Do not add them.' }) }),
       work(`Join the ${u} tiles.`, copies([group(u, a), group(u, c, 'y')]), `Only ${u} joins ${u}.`, { step: 1 }),
-      check(`How many ${u} tiles are there?`, [`${i}`, `${a * c === i ? i + 2 : a * c}`, `${Math.max(a, c)}`], `${i}`, `Yes. ${a} + ${c} = ${i}.`, `Count the ${u} tiles.`, { step: 1, is: `${a} + ${c}` }),
-      work(`Now join the ${w} tiles.`, copies([group(w, b), group(w, d, 'y')]), `${b} + ${d} = ${j} tiles of ${w}.`, { step: 1 }),
+      check(`How many ${u}s are there now?`, [`${i}`, `${a * c === i ? i + 2 : a * c}`, `${Math.max(a, c)}`], `${i}`, `Yes. ${a} + ${c} = ${i}.`, `Count the ${u} tiles.`, { step: 1, is: `${a} + ${c}`, draw: copies([group(u, a), group(u, c, 'y')], { join: true }) }),
+      work(`Now join the ${w} tiles.`, copies([group(w, b), group(w, d, 'y')]), `${b} + ${d} = ${j} of the ${w}s.`, { step: 1 }),
       check(`Can ${u} and ${w} join into one power?`, ['Yes', 'No'], 'No', 'No. They are different bases.', 'Only the same letter can join.', { step: 0 }),
       work('Put the three parts together.', { lines: [`[${k}${u}^${i}${w}^${j}]`] }, 'Number, then each letter with its index.', { step: 2, ans: part.answer, ...mineFor(part, {
         1: 'Do not times the indices. Add them.', 7: `The front number is ${k}.`, 15: `Add the ${w} indices too: ${b} + ${d}.`,
@@ -130,7 +133,7 @@ function area(v, c1, c2, m, n, part, text) {
       check('Which sum gives the area?', [`${c1}${v}^${m} × ${c2}${v}^${n}`, `${c1}${v}^${m} + ${c2}${v}^${n}`], `${c1}${v}^${m} × ${c2}${v}^${n}`, 'Yes. Length × width.', 'The area of a rectangle multiplies its sides.', { step: 2 }),
       ...front(v, [[c1, m], [c2, n]], part),
     ],
-    lines: [`${c1}${v}^${m} × ${c2}${v}^${n} → [${c}${v}^${m + n}]`], sub: `The area is ${part.answer}.`,
+    lines: [`${c1}${v}^${m} × ${c2}${v}^${n} = [${c}${v}^${m + n}]`], sub: `The area is ${part.answer}.`,
   });
 }
 
@@ -141,7 +144,7 @@ function valueAt(v, c1, c2, m, n, at, part, text) {
     marks: [used('v', `${v} = ${at}`, 'Tap what the letter stands for.', `Put ${at} where you see ${v}.`), given('h', 'your answer to (a)', 'Tap what you must use.', `It was ${k}${v}^${e}.`)],
     short: ['Use ', key('h', 'your answer to (a)', 'g'), ' when ', key('v', `${v} = ${at}`, 'y'), '.'],
     s: [
-      work('Unfold the power, with the number in.', copies([group(at, m), group(at, n, 'y'), group(at, 1)], { cap: `${m} + ${n} + 1 = ${e}` }), `Each ${v} is now ${at}.`, { step: 1 }),
+      work('Unfold the power, with the number in.', copies([group(at, m), group(at, n, 'y'), group(at, 1, 'b')], { cap: `${m} + ${n} + 1 = ${e}` }), `Each ${v} is now ${at}.`, { step: 1 }),
       check('What do you work out first?', [`${at}^${e}`, `${k} × ${at}`], `${at}^${e}`, `Yes. The index sits on ${v} only.`, `The small number belongs to ${v}, not to ${k}.`, { step: 2 }),
       work('Work out the power.', { lines: grow(at, e) }, `So ${v}^${e} is ${num(pv)}.`, { step: 2 }),
       work('Now multiply by the front number.', { lines: [`${k} × ${num(pv)} = [${num(total)}]`] }, 'That is the value.', { step: 2, ans: part.answer, ...mineFor(part, {
@@ -181,10 +184,10 @@ function photos(a, b, index, part, text) {
         check('Which sum gives the total memory?', [`2^${a} × 2^${b}`, `2^${a} + 2^${b}`], `2^${a} × 2^${b}`, 'Yes. Size, once for each photo.', 'Every photo takes the same memory.', { step: 2 }),
         ...join(2, [a, b], part),
       ],
-      lines: [`2^${a} × 2^${b} → [2^${n}]`], sub: `The folder uses ${part.answer} KB.`,
+      lines: [`2^${a} × 2^${b} = [2^${n}]`], sub: `The folder uses ${part.answer} KB.`,
     });
   }
-  return build({
+  return leans(build({
     part, shown: text,
     marks: [asks('total memory in KB', 'A plain number.', { after: '(b)' })],
     short: [`2^${n} KB. Find the `, key('asked', 'total memory in KB', 'u'), '.'],
@@ -193,7 +196,7 @@ function photos(a, b, index, part, text) {
       work('Multiply the copies.', { lines: grow(2, n, true) }, 'The answer is in KB.', { step: 2, ans: part.answer, ...mineFor(part, { 5: `2^${n} is not 2 × ${n}.` }) }),
     ],
     lines: grow(2, n, true).slice(-1), sub: `The total is ${num(2 ** n)} KB.`,
-  });
+  }));
 }
 
 function recipe({ template, params, part, index, text }) {

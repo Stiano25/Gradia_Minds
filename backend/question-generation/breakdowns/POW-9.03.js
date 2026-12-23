@@ -13,9 +13,9 @@ const slips = (b, k) => ({
 function short(b, k, part, { thing = 'number', final = true } = {}) {
   return [
     work(`Look for the ${thing} that repeats.`, copies([group(b, k)]), `Only ${b} is here. That is the base.`, { step: 0 }),
-    check(`How many times is ${b} written?`, [`${k}`, `${k - 1}`, `${k + 1}`], `${k}`, `Yes. That count is the index.`, `Count each ${b}, not the times signs.`, { step: 1, is: `${k}` }),
+    check(`How many ${b}s are there?`, [`${k}`, `${k - 1}`, `${k + 1}`], `${k}`, `Yes. That count is the index.`, `Count each ${b}, not the times signs.`, { step: 1, is: `${k}`, draw: copies([group(b, k)], { join: true }) }),
     check('Which one is the short way?', [`${b}^${k}`, `${k}^${b}`, `${b} × ${k}`], `${b}^${k}`, 'Yes. Base big, index small and raised.', `The base is ${b}. The count goes up high.`, { step: 2 }),
-    work('Write the base once, the index raised.', { lines: [chain(b, k), `[${b}^${k}]`] }, `It says: use ${k} of the ${b}s and multiply.`, { step: 2, ...(final ? { ans: part.answer } : {}), ...mineFor(part, slips(b, k)) }),
+    work('Write the base once, the index raised.', { lines: [`${chain(b, k)} = [${b}^${k}]`] }, `It says: use ${k} of the ${b}s and multiply.`, { step: 2, ...(final ? { ans: part.answer } : {}), ...mineFor(part, slips(b, k)) }),
   ];
 }
 // What a power asks for, then one multiplication at a time.
@@ -36,7 +36,7 @@ function pair(b1, i, b2, j, part, { thing = 'number', final = true } = {}) {
   return [
     work(`Each ${thing} that repeats is a base.`, tiles, `${b1} and ${b2} are different, so keep them apart.`, { step: 0 }),
     check(`Can ${b1} and ${b2} share one power?`, ['Yes', 'No'], 'No', `No. Each ${thing} gets its own power.`, 'One power needs one base that repeats.', { step: 0 }),
-    check(`How many times is ${b1} written?`, [`${i}`, `${i - 1}`, `${i + j}`], `${i}`, `Yes. So ${b1} has index ${i}.`, `Count only the ${b1} tiles.`, { step: 1, is: `${i}` }),
+    check(`How many ${b1}s are there?`, [`${i}`, `${i - 1}`, `${i + j}`], `${i}`, `Yes. So ${b1} has index ${i}.`, `Count only the ${b1} tiles.`, { step: 1, is: `${i}`, draw: tiles }),
     work(`Now count the ${b2} tiles.`, { lines: [`${b2} is written ${j} times`, `So ${b2}^${j}`] }, `The index of ${b2} is ${j}.`, { step: 1 }),
     work('Write the two powers side by side.', { lines: [`[${answer}]`] }, `${b1} is written ${i} times and ${b2} ${j} times.`, { step: 2, ...(final ? { ans: part.answer } : {}), ...mineFor(part, {
       1: `Do not times ${b1} by ${i}. The index counts copies.`, 2: `Check the counts: ${i} for ${b1}, ${j} for ${b2}.`, 5: `${b1} and ${b2} are different bases.`,
@@ -76,7 +76,7 @@ function asPower(b, k, part, text, { phrase, say, short: sh }) {
   return build({
     part, shown: text, short: sh,
     marks: [given('n', phrase, 'Tap the multiplication.', say)],
-    s: short(b, k, part), lines: [`${chain(b, k)} → [${b}^${k}]`], sub: `The answer is ${part.answer}.`,
+    s: short(b, k, part), lines: [`${chain(b, k)} = [${b}^${k}]`], sub: `The answer is ${part.answer}.`,
   });
 }
 function asValue(b, k, part, text, { marks, short: sh, meaning }) {
@@ -94,7 +94,7 @@ function recipe({ template, params, part, index, text }) {
       part, shown: text,
       marks: [given('n', chain(b, k), 'Tap the multiplication.', `The number ${b} repeats.`), asks('using indices', 'The short way, with a small raised number.')],
       short: [key('n', chain(b, k), 'g'), '. Write it ', key('asked', 'using indices', 'u'), '.'],
-      s: short(b, k, part), lines: [`${chain(b, k)} → [${b}^${k}]`], sub: `The answer is ${part.answer}.`,
+      s: short(b, k, part), lines: [`${chain(b, k)} = [${b}^${k}]`], sub: `The answer is ${part.answer}.`,
     });
   }
   if (id === 'std-robot-word') {

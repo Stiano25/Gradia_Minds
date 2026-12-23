@@ -328,6 +328,15 @@ test('a length, area or volume drawn without its unit is rejected', () => {
   }
 });
 
+test('an equality with letters is verified, and a wrong index is rejected', () => {
+  const has = (x) => (x.done.draw.lines ?? []).some((l) => /^a\^\d+ × a\^\d+ = \[a\^\d+\]$/.test(l));
+  const { bd, facts } = sample('POW-9.04', has);
+  assert.deepEqual(checkBreakdown(bd, facts), []);
+  const broken = structuredClone(bd);
+  broken.done.draw.lines = broken.done.draw.lines.map((l) => l.replace(/(\d+)\]$/, (_, n) => `${Number(n) + 1}]`));
+  assert.ok(checkBreakdown(broken, facts).some((e) => e.includes('false sum')));
+});
+
 test('a check whose chart names the place it asks for is rejected', () => {
   const asks = (s) => s.t === 'check' && s.ins.startsWith('Which place ') && s.draw?.chart;
   const { bd, facts } = sample('DEC-7.01', (x) => x.s.some(asks));

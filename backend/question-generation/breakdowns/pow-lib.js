@@ -66,14 +66,16 @@ export const chain = (t, n) => Array(n).fill(t).join(' × ');
 export const pow = (t, e) => (e === 1 ? `${t}` : `${t}^${e}`);
 export const group = (t, n, c = 'g') => ({ t: String(t), n, c });
 // One tile for each copy. More than 16 in a row cannot be read on a small phone, so lines are used.
-export function copies(top, { bottom, cut, cap } = {}) {
+// `join` runs the groups together for counting. Each power has its own colour.
+export const colour = (k) => ['g', 'y', 'b'][k % 3];
+export function copies(top, { bottom, cut, cap, join } = {}) {
   const total = (gs) => gs.reduce((s, g) => s + g.n, 0);
   const more = cap ? { cap } : {};
   if (total(top) > 16 || (bottom && total(bottom) > 16)) {
     const said = (gs) => gs.map((g) => chain(g.t, g.n)).join(' × ');
     return { lines: [said(top), ...(bottom ? [`÷ ${said(bottom)}`] : []), ...(cap ? [cap] : [])] };
   }
-  return { copies: { top, ...(bottom ? { bottom } : {}), ...(cut ? { cut } : {}) }, ...more };
+  return { copies: { top, ...(bottom ? { bottom } : {}), ...(cut ? { cut } : {}), ...(join ? { join: 1 } : {}) }, ...more };
 }
 // The value of b^e, one multiplication at a time. `end` puts the green box on the value.
 export function grow(b, e, end = false) {

@@ -254,7 +254,10 @@ function showParts(bd, served, steps) {
   let lead = 0;
   for (let i = prompts.length; i && !lead; i--) if (joined.startsWith(`${prompts.slice(0, i).join(' ')} `)) lead = prompts.slice(0, i).join(' ').length + 1;
   const tail = / The answer to \(a\) is .+\.$/.exec(joined);
-  if (!lead && !tail && !checkBreakdown(bd, factsFor(served, steps)).some((e) => e.endsWith('which is not shown'))) return;
+  // `leans`: the recipe works from an earlier answer the wording does not mention.
+  const leans = bd.leans;
+  delete bd.leans;
+  if (!leans && !lead && !tail && !checkBreakdown(bd, factsFor(served, steps)).some((e) => e.endsWith('which is not shown'))) return;
   const end = tail ? tail.index : joined.length;
   const label = joined.slice(0, end).lastIndexOf(`(${'abcde'[prompts.length]}) `);
   const story = served.stem ? shownText(served.stem) : '';

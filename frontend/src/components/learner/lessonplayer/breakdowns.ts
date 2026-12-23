@@ -11,10 +11,10 @@ export interface Bar { n: number; c: 'g' | 'y' | 'w'; l?: string; lit?: 1; who?:
 export interface PlaceChart { cols: number[]; rows: { n: string; d: string[]; tag?: string }[]; lit?: number[]; hide?: 'names' | 'digits' }
 
 /** `n` copies of the base `t`, one tile each, all in one colour. */
-export interface Copies { t: string; n: number; c: 'g' | 'y' }
+export interface Copies { t: string; n: number; c: 'g' | 'y' | 'b' }
 
 export type Draw =
-  | { copies: { top: Copies[]; bottom?: Copies[]; cut?: number }; cap?: string }
+  | { copies: { top: Copies[]; bottom?: Copies[]; cut?: number; join?: 1 }; cap?: string }
   | { grid: { side: number; unit?: string }; cap?: string }
   | { cube: { side: number; unit?: string }; cap?: string }
   | { ladder: { long: number; out: number; up: string; unit: string }; cap?: string }

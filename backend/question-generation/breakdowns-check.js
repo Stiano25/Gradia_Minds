@@ -94,6 +94,48 @@ export function evaluate(expr) {
   return out;
 }
 
+// ---------- equalities with letters ----------
+// "a^7 × a^2 = a^9": both sides are a number and each letter's count, so they can be compared exactly.
+// Read here: numbers, single letters with whole indices, ×, ÷ or /, and a bracket raised to an index.
+export function monomial(expr) {
+  const tokens = expr.match(/\d+|[a-z]|\^-?\d+|\^−\d+|[()×÷/]|\S/g) || [];
+  let i = 0;
+  const power = (v, e) => ({ n: e < 0 ? v.d ** -e : v.n ** e, d: e < 0 ? v.n ** -e : v.d ** e, of: Object.fromEntries(Object.entries(v.of).map(([k, c]) => [k, c * e])) });
+  const times = (a, b, sign = 1) => {
+    const of = { ...a.of };
+    for (const [k, c] of Object.entries(b.of)) of[k] = (of[k] ?? 0) + sign * c;
+    return { n: a.n * (sign > 0 ? b.n : b.d), d: a.d * (sign > 0 ? b.d : b.n), of };
+  };
+  const factor = () => {
+    const t = tokens[i++];
+    let v;
+    if (t === '(') { v = product(); if (tokens[i++] !== ')') throw new Error('bracket not closed'); }
+    else if (/^\d+$/.test(t ?? '')) v = { n: Number(t), d: 1, of: {} };
+    else if (/^[a-z]$/.test(t ?? '')) v = { n: 1, d: 1, of: { [t]: 1 } };
+    else throw new Error(`cannot read "${expr}"`);
+    while (tokens[i]?.startsWith('^')) v = power(v, Number(tokens[i++].slice(1).replace('−', '-')));
+    return v;
+  };
+  // Factors written side by side ("30x^9") belong together.
+  const term = () => { let v = factor(); while (/^(\d+|[a-z]|\()$/.test(tokens[i] ?? '')) v = times(v, factor()); return v; };
+  const product = () => {
+    let v = term();
+    while (['×', '÷', '/'].includes(tokens[i])) { const s = tokens[i++]; v = times(v, term(), s === '×' ? 1 : -1); }
+    return v;
+  };
+  const out = product();
+  if (i !== tokens.length) throw new Error(`cannot read "${expr}"`);
+  const g = gcd(out.n, out.d) || 1;
+  return `${out.n / g}/${out.d / g} ${Object.entries(out.of).filter(([, c]) => c).sort().map(([k, c]) => `${k}^${c}`).join(' ')}`;
+}
+// A line that is wholly an equality between terms with letters, or null.
+export function letterSides(line) {
+  const clean = line.replace(/[*[\]]/g, '').trim();
+  if (!/^[\da-z^()×÷/ −-]+(=[\da-z^()×÷/ −-]+)+$/.test(clean) || /[a-z]{3}|[a-z]{2} |\b[a-z] [a-z]\b/.test(clean)) return null;
+  if (!/[a-z]/.test(clean) || !/[\^×÷/]/.test(clean)) return null;
+  return clean.split('=').map((x) => x.trim());
+}
+
 // The sums written inside a string: runs of numbers and signs that hold an "=".
 function sumsIn(s) {
   const clean = s.replace(/[*[\]]/g, '');
@@ -640,6 +682,14 @@ export function checkBreakdown(bd, { text, answer, earlier, stem, distractors, s
   for (const g of groups) {
     let last = null;
     for (const line of g) {
+      const letters = letterSides(line);
+      if (letters) {
+        try {
+          if (new Set(letters.map(monomial)).size > 1) bad(`false sum "${line}"`);
+          else chains.push(letters);
+        } catch (e) { bad(`sum: ${e.message}`); }
+        continue;
+      }
       for (const run of sumsIn(line)) {
         const sides = run.split('=').map((x) => x.trim());
         if (sides[0] === '') {
@@ -854,7 +904,7 @@ export function checkBreakdown(bd, { text, answer, earlier, stem, distractors, s
 
   errors.push(...shapeErrors(bd, steps));
   errors.push(...noteErrors(bd));
-  for (const e of shapeDrawingErrors(bd, [text ?? joined, ...[earlier ?? []].flat().map((x) => x?.prompt ?? x?.text ?? '')].join(' '))) bad(e);
+  for (const e of shapeDrawingErrors(bd, [text ?? joined, joined, ...[earlier ?? []].flat().map((x) => x?.prompt ?? x?.text ?? '')].join(' '))) bad(e);
 
   // 11. Each result is found once. Only the learner whose step slipped also gets the check about it.
   for (const sc of bd.s.filter((x) => x.t === 'check' && !x.only)) {
