@@ -98,7 +98,7 @@ function EqRow({ className, children }: { className: string; children: ReactNode
       }
       // A row written in words wraps rather than shrink past a readable size; a sum stays on one line.
       const words = (el.textContent?.match(/[A-Za-z]{2,}/g)?.length ?? 0) >= 4
-      shrink(words ? Math.min(full, 22) : full * 0.3)
+      shrink(words ? Math.min(full, 18) : full * 0.3)
       if (words && el.scrollWidth > el.clientWidth + 1) {
         el.classList.add('tl-eqwrap')
         el.style.fontSize = ''

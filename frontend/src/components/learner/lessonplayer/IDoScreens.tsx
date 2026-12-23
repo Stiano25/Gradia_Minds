@@ -242,6 +242,21 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
+  /** Whichever is lower, the newest note or what it points at, is scrolled clear of the bottom sheet. */
+  const showNewest = (targets: string[]) => {
+    const stage = stageRef.current
+    if (!stage) return
+    const written = [...stage.querySelectorAll<HTMLElement>('[data-note]')].slice(-1)
+    const els = [...written, ...targets.flatMap((t) => [...stage.querySelectorAll<HTMLElement>(`[data-pid="${t}"]`)])]
+    if (!els.length) return
+    const low = els.reduce((a, b) => (b.getBoundingClientRect().bottom > a.getBoundingClientRect().bottom ? b : a))
+    // Only a sheet under the card covers it; on a wide screen the buttons sit beside the card.
+    const d = dockEl?.getBoundingClientRect()
+    const c = stage.getBoundingClientRect()
+    low.style.scrollMarginBottom = `${d && d.left < c.right - 40 && d.right > c.left + 40 ? d.height + 12 : 12}px`
+    low.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' })
+  }
+
   // Recap: write each checkpoint as a note on the maths, highlight its parts, one after another.
   useEffect(() => {
     const recap = screen.recap
@@ -267,8 +282,7 @@ export function IDoScreens({ screen, pos, total, dockEl, onNext, onBack, onAnswe
         // A tall recap runs under the sheet: bring the newest note into view by itself.
         await wait(400)
         if (!live) return
-        const written = stageRef.current?.querySelectorAll<HTMLElement>('[data-note]')
-        written?.[written.length - 1]?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' })
+        showNewest(r.targets)
         await wait(k === recap.length - 1 ? 500 : 1300)
       }
       if (live) setStageDone(true)
