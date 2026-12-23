@@ -221,3 +221,8 @@ After checking the changed screens in the player, `frontend/src/components/learn
 - `mathFraction.ts`, `mathFraction.tsx`, `handwritten.tsx`, `TileParts.tsx`, `tile.css`: brackets round one stacked fraction are as tall as the fraction.
 - `tile.css`: more room over a fraction index on practice questions, and handwritten notes now sit below a tappable stacked fraction.
 - `INT-9.01.screens.json` (re-exported): the rule on screen 12 is now "Adding two negatives: the answer stays negative. Multiplying two negatives: the answer is positive."
+
+## Two feedback lines
+
+- `INT-9.01.screens.json` (re-exported): screen 12 feedback now says "Multiplying two negatives gives a positive answer."
+- `mathFraction.ts`, `mathRuns.ts` (shared): a fraction with a power on the top or bottom (3²/5², 1/aⁿ, 1/2⁴) is drawn stacked and whole.
