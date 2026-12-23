@@ -1,0 +1,40 @@
+# Overlap fixes: crossing, overlapping and hidden text in lessons
+
+Branch: `fix/buttons-and-overlaps`. No lesson wording, buttons, feedback questions or round-done screens were changed.
+
+## Fixed
+
+| Fault | Fix |
+| --- | --- |
+| Recap arrows cross words and numbers | An arrow that would pass another row of maths is not drawn (the target stays highlighted). Arrows no longer arc into the highlight they point at. A group of more than three tiles takes one arrow. Raised numbers in recaps stand clear of their base. |
+| Tiny text (long number in words, sentence row, raised-number tap screens) | Drawn rings no longer count as width, so sums are not shrunk to a speck. Rows written in words wrap instead of going below 18px. A tapped raised number gets the yellow marker, not a circle. |
+| "inside" / "outside" notes (POW-9.06) | Each points at its own number, whatever the tap order. |
+| Last line or newest note under the bottom sheet | The rule is scrolled into view after the last button; each new recap note, and what it points at, is scrolled clear of the sheet. |
+| "Not that one" message covering words | It now takes the top line's place in the sheet. |
+| "square the bottom too" pointed at the small 2 (POW-7.02 s15) | Note target changed to the fraction (both copies of the lesson data). |
+| Result card heading left-aligned | Centred. |
+| Price or worded sum splitting across lines | "KSh 600" and "digit × place value" are kept together. |
+
+## Detector counts (geometry hits, all 82 lessons, 1,203 screens)
+
+Same walker on the code before this work and after. "Arrow long" is a length warning, not a crossing.
+
+| Width | Before, all | Before, without long-arrow warnings | After, all | After, without long-arrow warnings |
+| --- | --- | --- | --- | --- |
+| 360 | 81 | 62 | 7 | 7 |
+| 390 | 28 | 11 | 0 | 0 |
+| 768 | 51 | 18 | 13 | 3 |
+| 1280 | 39 | 7 | 23 | 0 |
+
+The hits left at 360 and 768 are words or arrows that are scrolled under the bottom sheet on a tall card, not crossings on the card.
+
+13 screens (quick checks and counter builds) are not finished by the walker at any width, so their end state was not measured.
+
+## Still open
+
+- Tall recaps (three notes on two rows, for example FRAC-8.03 s13) scroll on a phone or tablet.
+- `git merge-tree` with `origin/fix/remove-confidence-question` (27142aa) conflicts on one import line in `LessonPlayer.tsx`. It was there before the centring change. Resolution: the merged import keeps neither `Play` nor `Star`.
+
+## Sheets
+
+In the project files, `handover/buttons-overlaps-renders/overlaps/`: `sheet-recap-arrows-*`, `sheet-sheet-last-line-*`, `sheet-notes-and-labels-*` for 360, 390, 768 and 1280.
