@@ -114,7 +114,7 @@ export function wordNumbers(text) {
 
 // A line that states a list or an end of a number: "Digits of 4,395: 4, 3, 9, 5". Each kind is proved.
 const isPrimeNumber = (n) => n > 1 && Array.from({ length: Math.floor(Math.sqrt(n)) - 1 }, (_, i) => i + 2).every((d) => n % d);
-const FACT = /^(Even ends|Odd ends|Primes|(\d+) times table|Digits of ([\d,]+)|Groups of ([\d,]+)|Odd numbers between (\d+) and (\d+)|Filled (\d*■\d*)|Last (digit|two digits|three digits) of ([\d,]+)): (\d[\d,]*(?:, \d[\d,]*)*)$/;
+const FACT = /^(Even ends|Odd ends|Primes|(\d+) times table|Digits of ([\d,■]+)|Groups of ([\d,]+)|Odd numbers between (\d+) and (\d+)|Filled (\d*■\d*)|Last (digit|two digits|three digits) of ([\d,]+)): (\d[\d,]*(?:, \d[\d,]*)*)$/;
 export function fact(line) {
   const m = FACT.exec(line.replace(/[*[\]]/g, ''));
   if (!m) return null;
@@ -130,12 +130,13 @@ export function fact(line) {
   // "Filled 3■6: 306, 316": the box filled with a digit.
   else if (mask) ok = list.every((x) => new RegExp(`^${mask.replace('■', '\\d')}$`).test(x));
   else if (k) ok = ns.length > 2 && ns.every((n) => n % Number(k) === 0);
-  else if (whole) ok = list.join('') === plain(whole);
+  else if (whole) ok = list.join('') === plain(whole).replace('■', '');
   // "Groups of 4,066,017: 4, 066, 017": the groups of three, cut from the right.
   else if (grouped) ok = list.join(',') === Number(plain(grouped)).toLocaleString('en-US');
   else ok = list.length === 1 && plain(of).endsWith(list[0]) && list[0].length === { digit: 1, 'two digits': 2, 'three digits': 3 }[end];
   // The box pattern must be written in the question.
-  return { ok, needs: mask ? undefined : k ?? whole ?? grouped ?? lo ?? of, also: hi, mask, gives: list };
+  const boxed = mask ?? (whole?.includes('■') ? whole : undefined);
+  return { ok, needs: boxed ? undefined : k ?? whole ?? grouped ?? lo ?? of, also: hi, mask: boxed, gives: list };
 }
 
 // ---------- what a screen shows ----------

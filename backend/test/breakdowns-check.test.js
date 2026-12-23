@@ -220,4 +220,6 @@ test('numbers in words are read, and a false digit or times-table fact is reject
   assert.equal(fact('Odd numbers between 44 and 52: 45, 47, 51').ok, false);
   assert.equal(fact('Filled 3■6: 306, 316').ok, true);
   assert.equal(fact('Filled 3■6: 306, 317').ok, false);
+  assert.equal(fact('Digits of 1■48: 1, 4, 8').ok, true);
+  assert.equal(fact('Digits of 1■48: 1, 4, 9').ok, false);
 });
