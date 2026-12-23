@@ -141,7 +141,7 @@
       "recap": [
         {"text":"choose x² or √ to match the sign","targets":["q"],"side":"above","tilt":-3},
         {"text":"one bracket under the root","targets":["q","r"],"highlight":["q","r"],"tone":"green","side":"below","tilt":2},
-        {"text":"round only at the end","targets":["res","r2"],"tone":"green","side":"below","tilt":-2,"show":1}
+        {"text":"round only at the end","targets":["r2"],"tone":"green","side":"below","tilt":-2,"show":1}
       ]
     }
   ],

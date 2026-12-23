@@ -245,7 +245,7 @@
       "recap": [
         { "text": "start at the value you are given", "targets": ["s0", "s1"], "side": "above", "tilt": -3 },
         { "text": "indirect turns the days down: old ÷ new", "targets": ["f1", "f3"], "tone": "green", "side": "below", "tilt": 2 },
-        { "text": "direct turns them up: new ÷ old", "targets": ["f2", "f4"], "side": "above", "tilt": -2 }
+        { "text": "direct turns them up: new ÷ old", "targets": ["f2"], "side": "above", "tilt": -2 }
       ]
     }
   ],

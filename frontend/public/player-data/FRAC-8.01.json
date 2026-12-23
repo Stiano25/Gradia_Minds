@@ -467,14 +467,11 @@
       "big": [
         [
           {
-            "t": "3/4"
-          },
-          {
-            "t": " ↔ 4/3",
+            "t": "5 = 5/1",
             "id": "r1"
           },
           {
-            "t": " : product 1"
+            "t": " : reciprocal 1/5"
           }
         ],
         [
@@ -499,8 +496,7 @@
         {
           "text": "whole numbers go over 1 first",
           "targets": [
-            "r1",
-            "r2"
+            "r1"
           ],
           "tone": "green",
           "side": "below",

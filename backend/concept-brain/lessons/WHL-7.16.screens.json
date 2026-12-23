@@ -106,13 +106,13 @@
     {
       "instruction": "Stage done. Here is what you found.",
       "big": [
-        [{"t":"Equal groups: use the GCD. 72, 108: 36","id":"res"}],
+        [{"t":"Equal groups: use the GCD. 72, 108: 36 bracelets","id":"res"}],
         [{"t":"Next together: use the LCM","id":"res2"}]
       ],
       "recap": [
         {"text":"splitting into equal groups: GCD","targets":["res"],"side":"above","tilt":-3},
-        {"text":"together again, next time: LCM","targets":["res","res2"],"tone":"green","side":"below","tilt":2},
-        {"text":"answer in words with the unit","targets":["res"],"tone":"green","side":"below","tilt":-2,"show":1}
+        {"text":"together again, next time: LCM","targets":["res2"],"tone":"green","side":"below","tilt":2,"show":1},
+        {"text":"answer in words with the unit","targets":["res"],"tone":"green","side":"below","tilt":-2}
       ]
     }
   ],

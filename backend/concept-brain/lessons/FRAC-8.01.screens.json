@@ -395,7 +395,7 @@
    }
   }
 ,
-  {"instruction":"Stage done. Here is what you found.","big":[[{"t":"3/4"},{"t":" ↔ 4/3","id":"r1"},{"t":" : product 1"}],[{"t":"3 1/2 = 7/2","id":"r2"},{"t":" : reciprocal 2/7"}]],"recap":[{"text":"swap the top and the bottom","targets":["r1"],"side":"above","tilt":-3},{"text":"whole numbers go over 1 first","targets":["r1","r2"],"tone":"green","side":"below","tilt":2},{"text":"mixed numbers become improper before flipping","targets":["r2"],"tone":"green","side":"below","tilt":-2,"show":1}]}
+  {"instruction":"Stage done. Here is what you found.","big":[[{"t":"5 = 5/1","id":"r1"},{"t":" : reciprocal 1/5"}],[{"t":"3 1/2 = 7/2","id":"r2"},{"t":" : reciprocal 2/7"}]],"recap":[{"text":"swap the top and the bottom","targets":["r1"],"side":"above","tilt":-3},{"text":"whole numbers go over 1 first","targets":["r1"],"tone":"green","side":"below","tilt":2},{"text":"mixed numbers become improper before flipping","targets":["r2"],"tone":"green","side":"below","tilt":-2,"show":1}]}
  ],
  "youDoInstruction": "Find the reciprocal. Type one fraction.",
  "weDoInstructions": [

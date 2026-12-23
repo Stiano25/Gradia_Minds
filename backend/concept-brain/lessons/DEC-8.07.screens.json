@@ -110,7 +110,7 @@
     {
       "instruction": "Stage done. Here is what you found.",
       "big": [
-        [{"t":"3.6 + 2.4 ÷ 0.4 = 9.6","id":"res"}],
+        [{"t":"2.5 × (4.2 − 1.7) = 6.25","id":"res"}],
         [{"t":"8.4 − 0.6 × 2.5 = 6.9","id":"res2"}]
       ],
       "recap": [

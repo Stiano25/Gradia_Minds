@@ -108,6 +108,8 @@
 .tl-hl, .tl-hlr { position: relative; isolation: isolate; }
 .tl-hl::before, .tl-hlr::before { content: ''; position: absolute; z-index: -1; left: -8px; right: -8px; top: calc(27% - 8px); bottom: calc(12% - 8px); border-radius: 12px; background: var(--yellow); transform-origin: left center; animation: tl-hlin .55s ease-out both; pointer-events: none; }
 .tl-hlr::before { background: #F6B3BA; }
+/* Text in a flex row is a block: a percentage would grow with every wrapped line and leave the first one bare. Measure from one line. */
+.tl-root :is(.tl-recap, .tl-card, .tl-eqwrap) .tl-txt:is(.tl-hl, .tl-hlr)::before { top: calc(.27lh - 8px); bottom: calc(.12lh - 8px); }
 .tl-idx.tl-hl, .tl-idx.tl-hlr { overflow: visible; }
 .tl-idx.tl-hl::before, .tl-idx.tl-hlr::before { top: calc(12% - 8px); bottom: calc(14% - 8px); left: -6px; right: -6px; }
 @keyframes tl-hlin { from { transform: scaleX(0); } }
@@ -272,7 +274,27 @@
 /* A raised fraction index (64^(2/3)) on a practice question needs room under the line above it. */
 .tl-root.tl-dark .tl-prompt:has(sup.tl-sup) { line-height: 1.5; padding-top: .3em; }
 /* A tappable or highlighted stacked fraction is as tall as it looks, so its handwritten note sits below it. */
-.tl-root.tl-dark .tl-stage .tl-eq .tl-base:has(> .tl-fr) { display: inline-flex; align-items: center; }
+.tl-root.tl-dark .tl-stage .tl-eq .tl-base:has(> .tl-fr) { display: inline-block; }
 
 /* A power after a bracketed fraction sits at the top of the bracket, so it does not read as "times 2". */
-.tl-root .tl-paren + .tl-idx { align-self: flex-start; margin-top: -.15em; }
+.tl-root .tl-paren + .tl-idx, .tl-root .tl-idx.tl-idx-up { align-self: flex-start; margin-top: -.15em; }
+
+/* A stacked fraction in a sum: the bar sits on the line of "=" and the whole numbers, and a highlight covers all of it. */
+.tl-root .tl-eq .tl-fr-s { position: relative; top: -.1em; }
+/* A fraction built from pieces is its own box in the row: the signs and numbers beside it are centred on it. */
+.tl-root .tl-eq:has(> .tl-eqfr), .tl-root.tl-dark .tl-stage .tl-eq.tl-eq:has(> .tl-eqfr) { align-items: center; }
+.tl-root .tl-eq:not(.md):not(.xs) > .tl-eqfr { position: relative; top: .08em; }
+.tl-root .tl-eq:is(.md, .xs) > .tl-eqfr { position: relative; top: -.1em; }
+.tl-root.tl-dark .tl-stage .tl-eq .tl-eqfr > .tl-base { border-radius: 0; }
+.tl-root .tl-eq :is(.tl-txt, .tl-base):is(.tl-hl, .tl-hlr):has(.tl-fr-s) { display: inline-block; }
+.tl-root .tl-eq :is(.tl-txt, .tl-base):is(.tl-hl, .tl-hlr):has(.tl-fr-s)::before { top: calc(-.1em - 4px); bottom: 0; }
+/* Top and bottom both highlighted: one box round the whole fraction, bar and all. */
+.tl-root .tl-eqfr:has(> .tl-fr-n.tl-hl):has(> .tl-fr-d.tl-hl), .tl-root .tl-eqfr:has(> .tl-fr-n.tl-hlr):has(> .tl-fr-d.tl-hlr) { isolation: isolate; }
+.tl-root .tl-eqfr:has(> .tl-fr-n.tl-hl):has(> .tl-fr-d.tl-hl)::before, .tl-root .tl-eqfr:has(> .tl-fr-n.tl-hlr):has(> .tl-fr-d.tl-hlr)::before { content: ''; position: absolute; z-index: -1; inset: -4px -6px; border-radius: 12px; background: var(--yellow); animation: tl-hlin .55s ease-out both; transform-origin: left center; pointer-events: none; }
+.tl-root .tl-eqfr:has(> .tl-fr-n.tl-hlr):has(> .tl-fr-d.tl-hlr)::before { background: #F6B3BA; }
+.tl-root .tl-eqfr:has(> .tl-fr-n:is(.tl-hl, .tl-hlr)):has(> .tl-fr-d:is(.tl-hl, .tl-hlr)) > :is(.tl-fr-n, .tl-fr-d) { isolation: auto; }
+.tl-root .tl-eqfr:has(> .tl-fr-n.tl-hl):has(> .tl-fr-d.tl-hl) > :is(.tl-fr-n, .tl-fr-d)::before, .tl-root .tl-eqfr:has(> .tl-fr-n.tl-hlr):has(> .tl-fr-d.tl-hlr) > :is(.tl-fr-n, .tl-fr-d)::before { display: none; }
+
+/* A tapped top or bottom number keeps rounded outer corners. */
+.tl-root.tl-dark .tl-stage .tl-eq .tl-eqfr > .tl-fr-n.tl-base { border-radius: 10px 10px 2px 2px; }
+.tl-root.tl-dark .tl-stage .tl-eq .tl-eqfr > .tl-fr-d.tl-base { border-radius: 2px 2px 10px 10px; }

@@ -546,14 +546,14 @@
           "tilt": -3
         },
         {
-          "text": "compare −8 and −2: −2 is greater",
+          "text": "compare −3 and −1: −1 is greater",
           "targets": [
-            "r1",
             "r2"
           ],
           "tone": "green",
           "side": "below",
-          "tilt": 2
+          "tilt": 2,
+          "show": 1
         },
         {
           "text": "order them by position on the line",
@@ -562,8 +562,7 @@
           ],
           "tone": "green",
           "side": "below",
-          "tilt": -2,
-          "show": 1
+          "tilt": -2
         }
       ]
     }

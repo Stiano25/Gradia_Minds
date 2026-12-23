@@ -603,7 +603,8 @@
         {
           "text": "write the order asked for",
           "targets": [
-            "bottom"
+            "lt1",
+            "lt2"
           ],
           "side": "above",
           "tilt": -2
