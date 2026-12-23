@@ -482,7 +482,7 @@
    }
   }
 ,
-  {"instruction":"Stage done. Here is what you found.","big":[[{"t":"4 degrees below zero"},{"t":" = −4","id":"r1"}],[{"t":"2 − 5"},{"t":" = −3","id":"r2"}]],"recap":[{"text":"below zero, or owing more than you have: minus sign","targets":["r1"],"side":"above","tilt":-3},{"text":"size = the gap between the numbers","targets":["r1","r2"],"tone":"green","side":"below","tilt":2},{"text":"went past zero: the answer is negative","targets":["r2"],"tone":"green","side":"below","tilt":-2,"show":1}]}
+  {"instruction":"Stage done. Here is what you found.","big":[[{"t":"4 degrees below zero"},{"t":" = −4","id":"r1"}],[{"t":"2 − 5"},{"t":" = −3","id":"r2"}]],"recap":[{"text":"below zero, or owing more than you have: minus sign","targets":["r1"],"side":"above","tilt":-3},{"text":"size = the gap between the numbers","targets":["r2"],"tone":"green","side":"below","tilt":2,"show":1},{"text":"went past zero: the answer is negative","targets":["r2"],"tone":"green","side":"below","tilt":-2}]}
  ],
  "youDoInstruction": "Write it as an integer. Use a minus sign for below zero.",
  "weDoInstructions": [

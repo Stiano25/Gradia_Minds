@@ -108,6 +108,8 @@
 .tl-hl, .tl-hlr { position: relative; isolation: isolate; }
 .tl-hl::before, .tl-hlr::before { content: ''; position: absolute; z-index: -1; left: -8px; right: -8px; top: calc(27% - 8px); bottom: calc(12% - 8px); border-radius: 12px; background: var(--yellow); transform-origin: left center; animation: tl-hlin .55s ease-out both; pointer-events: none; }
 .tl-hlr::before { background: #F6B3BA; }
+/* Text in a flex row is a block: a percentage would grow with every wrapped line and leave the first one bare. Measure from one line. */
+.tl-root :is(.tl-recap, .tl-card, .tl-eqwrap) .tl-txt:is(.tl-hl, .tl-hlr)::before { top: calc(.27lh - 8px); bottom: calc(.12lh - 8px); }
 .tl-idx.tl-hl, .tl-idx.tl-hlr { overflow: visible; }
 .tl-idx.tl-hl::before, .tl-idx.tl-hlr::before { top: calc(12% - 8px); bottom: calc(14% - 8px); left: -6px; right: -6px; }
 @keyframes tl-hlin { from { transform: scaleX(0); } }

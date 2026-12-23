@@ -498,8 +498,7 @@
         {
           "text": "add a negative: move left",
           "targets": [
-            "r1",
-            "r2"
+            "r1"
           ],
           "tone": "green",
           "side": "below",

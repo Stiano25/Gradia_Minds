@@ -429,7 +429,7 @@
    }
   }
 ,
-  {"instruction":"Stage done. Here is what you found.","big":[[{"t":"−3, −2, −1, 0, 1, 2, 3"},{"t":" : left is smaller","id":"r1"}],[{"t":"−3, −1, 0, 2"},{"t":" in order","id":"r2"}]],"recap":[{"text":"further left is smaller","targets":["r1"],"side":"above","tilt":-3},{"text":"compare −8 and −2: −2 is greater","targets":["r1","r2"],"tone":"green","side":"below","tilt":2},{"text":"order them by position on the line","targets":["r2"],"tone":"green","side":"below","tilt":-2,"show":1}]}
+  {"instruction":"Stage done. Here is what you found.","big":[[{"t":"−3, −2, −1, 0, 1, 2, 3"},{"t":" : left is smaller","id":"r1"}],[{"t":"−3, −1, 0, 2"},{"t":" in order","id":"r2"}]],"recap":[{"text":"further left is smaller","targets":["r1"],"side":"above","tilt":-3},{"text":"compare −3 and −1: −1 is greater","targets":["r2"],"tone":"green","side":"below","tilt":2,"show":1},{"text":"order them by position on the line","targets":["r2"],"tone":"green","side":"below","tilt":-2}]}
  ],
  "youDoInstruction": "Pick out the smallest number. Type it with its sign.",
  "weDoInstructions": [

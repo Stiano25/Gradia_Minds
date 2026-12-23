@@ -65,3 +65,44 @@ In the project files, `handover/buttons-overlaps-renders/overlaps/`: `sheet-reca
 - Arrows over 190px at 768x1024: 9 before, 9 after.
 - Some cards are now taller, so the phone auto-fit shows them slightly smaller (seen on RATIO-9.01 and POW-9.08 at 360x740).
 - Details: `buttons-overlaps-renders/overlaps/note-targets.md` and `sheet-note-targets-{360x640,360x740,768x1024}.png`.
+
+## Recap note content, 23 December
+
+Every change is in both copies: `frontend/public/player-data/<lesson>.json` and `backend/concept-brain/lessons/<lesson>.screens.json`. All are on the lesson's last screen (the recap). "Line 2 now shown at this note" means `show: 1` moved from the third note to the second, so the note does not point at a line that has not appeared yet.
+
+| Lesson, screen | Before → after | Why |
+| --- | --- | --- |
+| INT-8.01 s19 | "size = the gap between the numbers": both lines → 2 − 5 = −3; line 2 now shown at this note | Not true of the temperature line |
+| INT-8.03 s17 | "add a negative: move left": both lines → 2 + (−5) = −3 | (−5) + 3 adds a positive |
+| INT-8.02 s16 | "compare −8 and −2: −2 is greater" on both lines → "compare −3 and −1: −1 is greater" on the "in order" line; line 2 now shown at this note | −8 and −2 are on neither line |
+| WHL-7.06 s13 | "even + odd = odd": both lines → 1,248 + 1,375; line 2 now shown at this note | 6,513 is not a sum |
+| WHL-7.16 s13 | "together again, next time: LCM": both lines → the LCM line; line 2 now shown at this note | The other line is GCD |
+| WHL-7.16 s13 | Line 1 "... 72, 108: 36" → "... 72, 108: 36 bracelets" | "answer in words with the unit" pointed at an answer with no unit; bracelets is the unit on s3 and s9 |
+| POW-8.02 s16 | "round only at the end": = 13 and √50 = 7.07 → √50 = 7.07 | 13 is not rounded |
+| RATIO-9.01 s17 | "direct turns them up: new ÷ old": × 3 and × 8/10 → × 3 | 8/10 is an indirect factor |
+| FRAC-7.07 s13 | Line 2 "3/8 × 8/3 = 1" → "4/1 × 1/4 = 1"; "whole numbers: write over 1, then swap": both lines → line 2; line 2 now shown at this note | Neither line had a whole number |
+| FRAC-8.01 s14 | Line 1 "3/4 ↔ 4/3 : product 1" → "5 = 5/1 : reciprocal 1/5"; "whole numbers go over 1 first": both lines → line 1 | Neither line had a whole number |
+| DEC-7.04 s13 | Line 2 "7.56 ÷ 4 = 1.89" → "9.3 ÷ 6 = 1.55" (s7) | "left over? add a zero and carry on": 7.56 ÷ 4 needs no zero |
+| DEC-8.07 s13 | Line 1 "3.6 + 2.4 ÷ 0.4 = 9.6" → "2.5 × (4.2 − 1.7) = 6.25" (s5) | "brackets first": neither line had brackets. This is also the first practice question |
+| RATIO-8.03 s16 | "write the order asked for": "→ /84" → the 48/84 < 63/84 < 70/84 line | "→ /84" is not an order |
+
+Drawing: a highlight on a line of words that wraps now covers the first line too (`tile.css`). One-line highlights are sized as before.
+
+### Doubtful, not changed
+
+| Lesson | Note | Doubt |
+| --- | --- | --- |
+| DEC-7.01 | "a later digit can be worth more" | In 4.0753 the 7 is worth more than the 0 only |
+| DEC-8.07 | "round only at the end" | Nothing on the line is rounded |
+| FRAC-7.01 | "rewrite both, then compare the tops" | Line 2 has three fractions, not two |
+| FRAC-7.10 | "cancel, multiply, then simplify" | Nothing cancels in 3/4 × 5/2 |
+| POW-7.01 | "not times 2, not add 2" | Points at "7 × 2 = 14", which is not marked as wrong |
+| POW-9.05 | "keep the base; divide the numbers in front" | p^7 ÷ p^3 has no numbers in front |
+| RATIO-R.01 | "per cent means out of 100" | Points at 10 (30/100 already simplified) |
+| WHL-7.02 | "join the groups with commas" | Line shows the groups split with bars |
+| WHL-7.07 | "rule out 2, then test 3, 5 and 7" | Points at 29, where testing stops before 7 |
+| WHL-7.08 | "move up or down to the first number that passes" | Line shows the result, no moving |
+| RATIO-9.01 | "indirect turns the days down" | True where it points, but 8/10 now has no note |
+
+Checked on all 84 recaps at 360x640, 360x740, 390x844 and 768x1024: each note's arrows land on its data lines, nothing hidden, no title cut off, no text on text, no crossings. Long-arrow warnings at 768: two new (FRAC-7.07, INT-8.01).
+Screens: `buttons-overlaps-renders/overlaps/sheet-note-content-{1,2,3,4}.png`.

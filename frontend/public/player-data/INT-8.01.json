@@ -595,12 +595,12 @@
         {
           "text": "size = the gap between the numbers",
           "targets": [
-            "r1",
             "r2"
           ],
           "tone": "green",
           "side": "below",
-          "tilt": 2
+          "tilt": 2,
+          "show": 1
         },
         {
           "text": "went past zero: the answer is negative",
@@ -609,8 +609,7 @@
           ],
           "tone": "green",
           "side": "below",
-          "tilt": -2,
-          "show": 1
+          "tilt": -2
         }
       ]
     }
