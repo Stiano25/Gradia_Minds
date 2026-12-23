@@ -9,6 +9,7 @@ const unitText = (k) => (k > 0 ? dec(1, k) : String(pow(-k)));
 function unitLines(k) {
   if (k === 0) return [];
   const tens = Array(Math.abs(k)).fill('10').join(' × ');
+  if (k === -1) return ['1 = 10 × 0.1'];
   return k > 0 ? [`1 = ${tens} × ${unitText(k)}`] : ['1 = 10 × 0.1', `${unitText(k)} = ${tens}`];
 }
 
