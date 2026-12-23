@@ -31,6 +31,7 @@ import { prettyPowers as pp } from '@/pages/learner/player/prettyPowers'
 import { useLessonPlayer } from '@/pages/learner/player/useLessonPlayer'
 import { powerParts } from '@/pages/learner/player/mathRuns'
 import { composePrompt } from '@/pages/learner/player/parts'
+import { shownPrompt, shownWrote } from '@/pages/learner/player/answerBoxes'
 import type { Feedback, Fix } from '@/pages/learner/player/useLessonPlayer'
 import { isHelping, setHelping, startSession } from '@/pages/learner/player/readLog'
 import type { PlayerIndexEntry, PlayerNode, PlayerStep } from '@/pages/learner/player/types'
@@ -87,7 +88,7 @@ function reopenAnswer() {
  * Right: the green bottom sheet (Teacher's mark) with the Next button inside it. Close: the yellow "So close!" sheet.
  * Wrong: the teacher's note, plain on the page with no sheet.
  */
-export function FeedbackBox({ f, cta, answer, onRetry }: { f: Feedback | null; cta: Cta | null; answer?: string; onRetry?: () => void }) {
+export function FeedbackBox({ f, cta, answer, onRetry, asked }: { f: Feedback | null; cta: Cta | null; answer?: string; onRetry?: () => void; asked?: { prompt: string; answer: string | null } }) {
   const ref = useRef<HTMLDivElement>(null)
   const [fixed, setFixed] = useState<Feedback | null>(null)
   useEffect(() => {
@@ -135,7 +136,7 @@ export function FeedbackBox({ f, cta, answer, onRetry }: { f: Feedback | null; c
           </g>
         </svg>
         {f.wrote?.trim() && !(L.saw ?? '').includes(f.wrote.trim()) && (
-          <p className="tl-note tl-w-lead">You wrote <MathText text={f.wrote.trim().replace(/\.+$/, '')} />.</p>
+          <p className="tl-note tl-w-lead">You wrote <MathText text={shownWrote(f.wrote.trim().replace(/\.+$/, ''), asked?.prompt, asked?.answer)} />.</p>
         )}
         {L.saw && (
           <p className="tl-note tl-w-lead">
@@ -169,7 +170,7 @@ export function FeedbackBox({ f, cta, answer, onRetry }: { f: Feedback | null; c
     <div ref={ref} role="status" style={{ scrollMarginBottom: 'calc(var(--dock-h, 0px) + 12px)' }}
       className="tl-wnote plain tl-bodytext">
       {f.wrote?.trim() && (
-        <p className="text-sm">You wrote <MathText text={f.wrote.trim().replace(/\.+$/, '')} />.</p>
+        <p className="text-sm">You wrote <MathText text={shownWrote(f.wrote.trim().replace(/\.+$/, ''), asked?.prompt, asked?.answer)} />.</p>
       )}
       {f.did && (
         <p className="text-sm font-semibold">
@@ -184,6 +185,14 @@ export function FeedbackBox({ f, cta, answer, onRetry }: { f: Feedback | null; c
 /** Everything a learner may need to type for a question, used to choose the letter keys. */
 const answerForms = (q: { answer: string | null; accepted?: string[]; distractors?: { value: string }[] }): string[] =>
   [q.answer ?? '', ...(q.accepted ?? []), ...(q.distractors ?? []).map((d) => d.value)]
+
+const WORK_IT_OUT = 'Work it out. Type your answer.'
+
+/** The question and instruction as shown: with answer boxes or unit buttons, some typing instructions are dropped. */
+const paperText = (q: { prompt: string; answer: string | null; unit?: { choices: string[] } | null }, instruction?: string) => {
+  const show = (t: string) => shownPrompt(t, q.answer, (q.unit?.choices.length ?? 0) >= 2, q.prompt)
+  return { prompt: show(q.prompt), ...(instruction !== undefined ? { instruction: show(instruction) || WORK_IT_OUT } : {}) }
+}
 
 /** "Let's fix it": the lesson steps one at a time in handwriting, the slipped step highlighted, the answer only on the last screen. */
 function FixWalk({ fix, lessonSteps }: { fix: Fix; lessonSteps: PlayerStep[] }) {
@@ -718,8 +727,7 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
           <QuestionPaper
             icon={PenLine}
             meta="You do"
-            instruction={node.youDoCheck.instruction ?? 'Work it out and type your answer.'}
-            prompt={node.youDoCheck.prompt}
+            {...paperText(node.youDoCheck, node.youDoCheck.instruction ?? 'Work it out and type your answer.')}
           />
           <AnswerInput
             saving={savingAnswer}
@@ -732,7 +740,7 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
             prompt={node.youDoCheck.prompt}
             needs={answerForms(node.youDoCheck)}
             wrote={p.feedback?.wrote}
-            feedback={<FeedbackBox f={p.feedback} cta={null} answer={p.input} onRetry={p.retry} />}
+            feedback={<FeedbackBox f={p.feedback} cta={null} asked={node.youDoCheck} answer={p.input} onRetry={p.retry} />}
             collapse={collapseKeys}
             onRetry={p.retry}
             dockEl={dockEl}
@@ -778,8 +786,7 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
           <QuestionPaper
             icon={PenLine}
             meta={`${p.phase === 'practice' ? 'Practise' : 'We do'} · ${(p.phase === 'practice' ? p.practiceIdx : p.weIdx) + 1} of ${weTotal}`}
-            instruction={('instruction' in weItem && weItem.instruction) || 'Work it out. Type your answer.'}
-            prompt={weItem.prompt}
+            {...paperText(weItem, ('instruction' in weItem && weItem.instruction) || WORK_IT_OUT)}
           />
           {weItem.answer === null ? (
             <Dock el={dockEl}>
@@ -802,7 +809,7 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
                 prompt={weItem.prompt}
                 needs={answerForms(weItem)}
                 wrote={p.feedback?.wrote}
-                feedback={<FeedbackBox f={p.feedback} answer={p.input} cta={{ label: weNextLabel, onClick: p.next }} onRetry={p.retry} />}
+                feedback={<FeedbackBox f={p.feedback} asked={weItem} answer={p.input} cta={{ label: weNextLabel, onClick: p.next }} onRetry={p.retry} />}
                 collapse={collapseKeys}
                 hideKeys={sheetUp}
                 onRetry={p.retry}
@@ -835,7 +842,7 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
 
       {p.phase === 'round' && p.round && curQ && qNode && (
         <section>
-          <QuestionPaper icon={CircleHelp} tagText={`Question ${p.round.idx + 1} of ${p.roundSize}`} prompt={composePrompt(curQ, p.round.given)} />
+          <QuestionPaper icon={CircleHelp} tagText={`Question ${p.round.idx + 1} of ${p.roundSize}`} {...paperText({ prompt: composePrompt(curQ, p.round.given), answer: curQ.answer, unit: curQ.unit })} />
           {fixing ? (
             <FixWalk fix={p.fix as Fix} lessonSteps={node.steps} />
           ) : (
@@ -851,7 +858,7 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
               prompt={composePrompt(curQ)}
               needs={answerForms(curQ)}
               wrote={p.feedback?.wrote}
-              feedback={<FeedbackBox f={p.feedback} answer={p.input} onRetry={p.retry} cta={{ label: roundNextLabel, onClick: p.next, extra: p.practiceAvailable ? { label: 'Practise this step', onClick: p.startPractice } : undefined }} />}
+              feedback={<FeedbackBox f={p.feedback} asked={{ prompt: composePrompt(curQ), answer: curQ.answer }} answer={p.input} onRetry={p.retry} cta={{ label: roundNextLabel, onClick: p.next, extra: p.practiceAvailable ? { label: 'Practise this step', onClick: p.startPractice } : undefined }} />}
               collapse={collapseKeys}
               hideKeys={sheetUp}
               onRetry={p.retry}

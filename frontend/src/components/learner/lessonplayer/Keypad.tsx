@@ -11,11 +11,13 @@ interface Props {
   prompt?: string
   /** The answer first, then accepted forms and listed wrong answers: only letters found in these get a key. */
   needs?: string[]
+  /** The list is typed in separate boxes: no comma, "and" or space key. */
+  noList?: boolean
 }
 
 const DIGITS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0']
 
-export function Keypad({ keys, value, onChange, disabled, prompt, needs }: Props) {
+export function Keypad({ keys, value, onChange, disabled, prompt, needs, noList }: Props) {
   const letters = keypadLetters(prompt, needs)
   const { words, comma, space, times } = answerKeys(needs, keys)
   const add = (t: string) => onChange(value + t)
@@ -75,12 +77,12 @@ export function Keypad({ keys, value, onChange, disabled, prompt, needs }: Props
           ×
         </button>
       )}
-      {comma && (
+      {comma && !noList && (
         <button type="button" disabled={disabled} aria-label={useAnd ? 'and' : 'comma'} className={`${btn} op`} onClick={() => add(useAnd ? ' and ' : ',')}>
           {useAnd ? 'and' : ','}
         </button>
       )}
-      {space && (
+      {space && !noList && (
         <button type="button" disabled={disabled} aria-label="space" className={`${btn} op`} onClick={() => add(' ')}>
           space
         </button>
