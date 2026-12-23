@@ -5,7 +5,7 @@
 import type { ParentStuckLesson } from '@/lib/api'
 import { composePrompt } from '@/pages/learner/player/parts'
 import { oneLine } from '@/pages/learner/player/oneLine'
-import { shownEarlier, shownWrote } from '@/pages/learner/player/answerBoxes'
+import { shownEarlier, shownPrompt, shownWrote } from '@/pages/learner/player/answerBoxes'
 import { prettyPowers } from '@/pages/learner/player/prettyPowers'
 import type { PlayerNode, PQ } from '@/pages/learner/player/types'
 import type { WalkthroughData } from './parentSample'
@@ -99,7 +99,8 @@ export const buildWalkthrough = async (childName: string, lesson: ParentStuckLes
     return {
       lessonTitle: node.title,
       needFor: next?.prereqNodeId === node.nodeId ? `${childName} needs this for the next lesson, ${next.title}.` : undefined,
-      question: oneLine(prettyPowers(hit.question.shown ?? hit.example.prompt)),
+      // A parent types nothing, so the typing instructions go too.
+      question: oneLine(prettyPowers(shownPrompt(hit.question.shown ?? hit.example.prompt, hit.question.answer, true, hit.example.prompt))),
       tries: { wrong: mistake.count, total: lesson.tries.total },
       listenFor: entry.listen,
       askLine: 'Show me how you work this one out.',
