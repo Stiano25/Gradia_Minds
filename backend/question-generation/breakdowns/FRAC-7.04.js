@@ -100,7 +100,7 @@ export function product(x, y, kind, part, { cancel, area, why } = {}) {
       { step: 1, ...(right === final && { ans: final }), ...mineFor(part, {
         1: 'Multiply only the top. The bottom says the piece size.',
         2: 'Multiply the top by the whole number, not the bottom.',
-        3: 'Lots of means times, not add.',
+        3: 'Lots of means copies of it, not one plus the other.',
         4: 'That puts them side by side. Multiply the top instead.',
       }) }));
     s.push(...tidy(res, final, gcd(res.n, res.d) > 1 && res.d > 1 ? 2 : 3));
@@ -137,7 +137,7 @@ export function product(x, y, kind, part, { cancel, area, why } = {}) {
   s.push(work('Multiply the bottoms.', { lines: [`${a.d} × ${b.d} = ${raw.d}`] }, 'Bottoms multiply too. Never add them.', { step: bottoms }));
   const mine = kind === 'mixed'
     ? { 1: 'Change to improper fractions first. Then multiply.', 2: 'Whole number times the bottom, then add the top.', 3: 'Keep the whole part of both numbers.', 4: 'Multiply the bottoms as well as the tops.' }
-    : { 1: 'This is times, not add. No common bottom needed.', 2: 'Multiply the bottoms as well as the tops.', 3: 'Multiply the bottoms. Do not add them.', 4: 'Do not flip. Flipping is for dividing.' };
+    : { 1: 'This is times, not add. Multiply the tops as they are.', 2: 'Multiply the bottoms as well as the tops.', 3: 'Multiply the bottoms. Do not add them.', 4: 'Do not flip. Flipping is for dividing.' };
   const low = mixedTxt(raw);
   s.push(work('Put the top over the bottom.', { lines: [`${sum} = ${right === final ? `[${right}]` : right}`] },
     low === right ? `The answer is ${final}.` : 'Now check if it can be written more simply.',
@@ -230,7 +230,7 @@ function moreUniforms(extra, f, part, text) {
     ...(a.d === L && y.d === L ? [] : [work('Give both amounts the same bottom.', { lines: [[`${a.n}/${a.d}`, `${first}/${L}`], [moreT, `${added}/${L}`]].filter(([p, q]) => p !== q).map((p) => p.join(' = ')) }, 'Now the pieces are the same size.')]),
     check(`What is ${sum}?`, [...new Set([raw, `${total.n}/${2 * L}`, `${total.n + 1}/${L}`])], raw,
       `${raw}. Add the tops, keep the bottom.`, `Keep the bottom, ${L}. Add the tops.`, { is: sum, draw: { lines: [`${sum} = ?`] } }),
-    work('Add the two amounts of cloth.', { lines: [`${sum} = ${raw}`] }, 'First order plus the extra cloth.', { ...mineFor(part, { 3: 'Lots of means times, not add.' }) }),
+    work('Add the two amounts of cloth.', { lines: [`${sum} = ${raw}`] }, 'First order plus the extra cloth.', { ...mineFor(part, { 3: 'Lots of means copies of it, not one plus the other.' }) }),
     ...tidy(total, part.answer, 3),
   ];
   return { text: tapped.seg, ...shorten(tapped.seg, [key('z', a.t, 'y'), ' + ', key('x', `${extra}`, 'g'), ' × ', key('y', y.t, 'y'), ' = ?']), s: [...tapped.taps, ...s], done: { draw: { lines: [`${sum} = ${raw}`, `= [${part.answer}]`] }, sub: `The whole order needs ${part.answer} metres of cloth.` }, ans: part.answer };

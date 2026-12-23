@@ -185,7 +185,7 @@ export default {
             divFW(
               a,
               k,
-              `Quick method: multiply the bottom of ${show(a)} by ${k}. Work out ${show(a)} ÷ ${k} that way and type the answer.`,
+              `Quick method: multiply the bottom of ${show(a)} by ${k}. Work out ${show(a)} ÷ ${k} that way. Type the answer.`,
             ),
           ],
         };

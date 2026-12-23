@@ -108,7 +108,7 @@ const example = arrange(screens('Find the reciprocal of 2/3.', given({ n: 2, d: 
 
 export default {
   nodeId: 'FRAC-7.07',
-  steps: ['Swap the top and the bottom', 'Write a whole number over 1', 'Check they multiply to 1', 'Write it simply'],
+  steps: ['Swap the top and the bottom', 'Write a whole number over 1', 'Check by multiplying them', 'Write it simply'],
   example,
   build,
 };

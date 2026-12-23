@@ -249,7 +249,9 @@ export function ShowMeBreakdown({ show, nextRound, dockEl, onStartNext, onSeen, 
   const ins = page.t === 'read' ? (mode === 'question' ? "Read it again. Don't work it out yet." : "Read it first. Don't work it out yet.") : page.t === 'done' ? '' : page.ins
   const draw = page.t === 'check' || page.t === 'work' ? page.draw : undefined
   // Working screens show the question in its essentials. The one that writes it as a sum keeps it whole.
-  const short = (page.t === 'check' || page.t === 'work') && page.ins !== 'Write it as one sum.' ? bd.short : undefined
+  // So does a check whose short question would show what it asks (`full`).
+  const whole = page.t === 'check' ? !!page.full : page.t === 'work' && page.ins === 'Write it as one sum.'
+  const short = (page.t === 'check' || page.t === 'work') && !whole ? bd.short : undefined
 
   let say: ReactNode = null
   let tone = ''

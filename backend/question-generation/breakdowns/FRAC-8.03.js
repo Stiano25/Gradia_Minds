@@ -238,7 +238,7 @@ const STORIES = {
   't-exam-farmer': (p) => ({ start: p, piece: p.plot, units: ['hectares', 'hectares'], by: `${leafTxt(p.plot)} hectares`, asked: ['the area of land left', 'how many full plots'], last: ['hectares', 'full plots'], full: true, says: ['What is left after both uses.', 'How many whole plots fit in the rest.'] }),
   't-exam-ribbon': (p) => ({ start: p, piece: p.piece, units: ['m', 'm'], by: `${leafTxt(p.piece)} m`, asked: ['ribbon is left', 'How many pieces'], last: ['m', 'pieces'], says: ['What is left after both uses.', 'How many pieces the rest makes.'] }),
   't-exam-buckets': (p) => ({ start: p, piece: p.k, units: ['litres', 'litres'], by: `${p.k.w} buckets`, asked: ['litres are left', 'each bucket'], last: ['litres', 'litres in each bucket'], says: ['What is left after both uses.', 'The litres in one bucket.'] }),
-  't-exam-rover': (p) => ({ start: p, piece: p.piece, units: ['hours', 'hours'], by: `${leafTxt(p.piece)} hours`, asked: ['hours of charge are left', 'How many tools'], last: ['hours', 'tools'], says: ['What is left after both uses.', 'How many tools can share the rest.'] }),
+  't-exam-rover': (p) => ({ start: p, piece: p.piece, units: ['hours', 'hours'], by: `${leafTxt(p.piece)}${p.piece.w ? ' hours' : ' of an hour'}`, asked: ['hours of charge are left', 'How many tools'], last: ['hours', 'tools'], says: ['What is left after both uses.', 'How many tools can share the rest.'] }),
 };
 
 function story(id, params, index, part, text) {
@@ -310,13 +310,21 @@ function recipe({ template, params, part, index, text }) {
   const bracketT = expr.slice(open, close + 1);
   const outT = (open > 0 ? expr.slice(0, open) : expr.slice(close + 1)).trim();
   const sym = SYM.find((x) => outT.includes(x));
-  const body = calc(root, part, { sub: `Bracket first, then ${Then[root.s]}.` });
+  const body = calc(root, part, {});
+  body.done.sub = `Bracket first, then ${Then[root.s]}. The answer is ${part.answer}.`;
+  // With one bracket, tapping it has already said what comes first: only the learner's own slip is kept.
+  const first = firstCheck(root, part);
+  const nested = /\([^()]*\(/.test(expr);
+  if (!nested && first.mine) {
+    const at = body.s.find((x) => x.t === 'work' && x.step === 1);
+    if (at) at.mine = { ...first.mine, ...at.mine };
+  }
   return {
     text: segment(text, [{ k: 'br', t: bracketT, m: 'g' }, { k: 'out', t: outT, m: 'y', ...(open > 0 ? {} : { after: bracketT }) }]),
     s: [
       tap('br', 'Tap the bracket.', 'The bracket is worked out first.'),
       tap('out', 'Tap what sits outside the bracket.', `The ${sym} waits until the bracket is done.`),
-      firstCheck(root, part),
+      ...(nested ? [first] : []),
       ...body.s,
     ],
     done: body.done,
@@ -339,7 +347,7 @@ const example = {
     work('Anything left to add or take away?', { lines: ['6/12'], dim: 1 }, 'No, so step 4 is already done.', { step: 3 }),
     work('Simplify.', L('6/12 = [1/2]'), '6/12 is the same as 1/2.', { step: 4, ans: '1/2' }),
   ],
-  done: { draw: L('2/3 × 3/4 = 6/12 = [1/2]'), sub: 'Bracket first, then multiply.' },
+  done: { draw: L('2/3 × 3/4 = 6/12 = [1/2]'), sub: 'Bracket first, then multiply. The answer is 1/2.' },
   ans: '1/2',
 };
 arrange(example, 'FRAC-8.03 example');

@@ -29,7 +29,7 @@ function divide(x, y, part, tapped, { sub, story }) {
     const more = size > 1 ? 'More than 1' : size < 1 ? 'Less than 1' : 'Exactly 1';
     s.push(check(`What does ${sum} ask?`, [`How many ${y.t} fit in ${x.t}`, `How much is ${y.t} of ${x.t}`], `How many ${y.t} fit in ${x.t}`,
       `Yes. How many lots of ${y.t} fit in ${x.t}.`, '"Of" would be times. Divide asks how many fit.', { draw: { lines: [sum] } }));
-    s.push(check('Will the answer be more or less than 1?', ['More than 1', 'Less than 1', 'Exactly 1'], more,
+    s.push(check('How does the answer compare with 1?', ['More than 1', 'Less than 1', 'Exactly 1'], more,
       size > 1 ? `${x.t} is bigger than ${y.t}, so more than one fits.` : size < 1 ? `${x.t} is smaller than ${y.t}, so not even one fits.` : 'Same size, so exactly one fits.',
       `Compare the sizes of ${x.t} and ${y.t}.`, { draw: { lines: [`${sum} = ?`] } }));
   }

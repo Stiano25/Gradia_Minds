@@ -11,6 +11,16 @@ const inOrder = (text, items) => {
   return items.map((t) => { const i = text.indexOf(t, from); from = i + t.length; return { t, at: i }; });
 };
 
+// Who the question asks about: the story gives x to the first name and y to the second.
+function ending(win, lose, x, word, text) {
+  const names = /Who [^?]*?, (\w+) or (\w+)\?/.exec(text);
+  const name = names?.[win === x ? 1 : 2];
+  if (/Who has more planted/.test(text)) return `${name} has more planted: ${mix(win)}.`;
+  if (/Who ate more/.test(text)) return `${name} ate more: ${mix(win)} of a loaf.`;
+  if (/Which rover/.test(text)) return `The rover that used ${mix(win)} used more.`;
+  return `${mix(win)} is ${word === 'more' ? 'bigger' : word} than ${mix(lose)}.`;
+}
+
 function compare({ x, y, pick, asked, part, text }) {
   const [first, second] = inOrder(text, [mix(x), mix(y)].sort((a, b) => text.indexOf(a) - text.indexOf(b)));
   const a = first.t === mix(x) ? x : y;
@@ -27,7 +37,7 @@ function compare({ x, y, pick, asked, part, text }) {
   const short = [`Which is ${comp}: `, key('a', mix(a), 'g'), ' or ', key('b', mix(b), 'y'), '?'];
   const ans = part.answer;
   const s = [...taps];
-  const done = (lines) => ({ draw: { lines }, sub: `${mix(win)} is ${word === 'more' ? 'bigger' : word} than ${mix(lose)}.` });
+  const done = (lines) => ({ draw: { lines }, sub: ending(win, lose, x, word, text) });
   const finish = (s2, lines) => ({ text: seg, ...shorten(seg, short), s: s2, done: done(lines), ans });
 
   const whole = (o) => o.w || 0;
@@ -99,7 +109,7 @@ function order({ items, dir, part, text }) {
     { step: 3, only: 1 }));
   const back = sorted.map((o) => (rawOf(o) === mix(o) ? `[${mix(o)}]` : `${rawOf(o)} = [${mix(o)}]`));
   s.push(work('Change each one back.', { lines: back }, 'Type them with a comma between each.', { step: 3, ans: part.answer }));
-  return { text: seg, s, done: { draw: { lines: [sorted.map((o) => `[${mix(o)}]`).join(', ')] }, sub: `${first[0].toUpperCase()}${first.slice(1)} first.` }, ans: part.answer };
+  return { text: seg, s, done: { draw: { lines: [sorted.map((o) => `[${mix(o)}]`).join(', ')] }, sub: `${first[0].toUpperCase()}${first.slice(1)} first: ${sorted.map(mix).join(', ')}.` }, ans: part.answer };
 }
 
 // How much more one is than the other.
@@ -137,7 +147,7 @@ function gap({ x, y, part, text }) {
   s.push(check(`What is ${sum}?`, [raw, `${nb + ns}/${c.L}`, `${nb - ns}/${2 * c.L}`], raw,
     `${raw}. Take the tops away, keep the bottom.`, `Keep the bottom, ${c.L}. Take ${ns} from ${nb}.`,
     { step: 2, only: 1, is: sum, draw: { lines: [`${sum} = ?`] } }));
-  const mine = mineFor(part, { 3: 'That is one of the fractions, not the gap between them.', 4: 'Keep the bottom number too. Then subtract the tops.' });
+  const mine = mineFor(part, { 3: 'That is one of the fractions. The answer is the gap.', 4: 'Check your answer: it keeps its bottom number too.' });
   s.push(work('Take away the tops.', { lines: [`${sum} = ${raw === final ? `[${raw}]` : raw}`] }, 'The bottom stays. Only the tops subtract.',
     { step: 2, ...mine, ...(raw === final && { ans: part.answer }) }));
   if (raw !== final) {
@@ -177,7 +187,7 @@ const example = arrange(compare({ x, y, pick: 'bigger', asked: 'Which is bigger'
 
 export default {
   nodeId: 'FRAC-7.01',
-  steps: ['Find a common bottom', 'Rewrite each fraction', 'Compare the tops', "Answer with the question's fraction"],
+  steps: ['Find a common bottom', 'Rewrite each fraction', 'Compare the tops', 'Give your answer'],
   example,
   build,
 };

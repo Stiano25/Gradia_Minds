@@ -22,7 +22,7 @@ function fit(a, b, part, tapped, { sub, cancel = true }) {
   const s = [
     check(`What does ${at} ÷ ${bt} ask?`, [`How many ${bt} fit in ${at}`, `How much is ${bt} of ${at}`], `How many ${bt} fit in ${at}`,
       `Yes. How many lots of ${bt} fit in ${at}.`, '"Of" would be times. Divide asks how many fit.', { draw: { lines: [`${at} ÷ ${bt}`] } }),
-    check(`Will the answer be more or less than 1?`, ['More than 1', 'Less than 1', 'Exactly 1'], more, why, `Compare the sizes of ${at} and ${bt}.`, { draw: { lines: [`${at} ÷ ${bt} = ?`] } }),
+    check('How does the answer compare with 1?', ['More than 1', 'Less than 1', 'Exactly 1'], more, why, `Compare the sizes of ${at} and ${bt}.`, { draw: { lines: [`${at} ÷ ${bt} = ?`] } }),
     check(`How many ${bt} fit in 1 whole?`, [...new Set([frac(turned), bt, `${turned.n + 1}/${turned.d}`])], frac(turned),
       `${frac(turned)}. It is ${bt} turned upside down.`, `1 ÷ ${bt}: turn ${bt} upside down.`, { step: 1, only: 1, is: `1 ÷ ${bt}`, draw: { lines: [`1 ÷ ${bt} = ?`] } }),
     work('In 1 whole, this many fit.', { lines: [`1 ÷ ${bt} = ${frac(turned)}`] }, 'That is why we flip the second fraction.', { step: 1 }),
@@ -85,7 +85,7 @@ const example = arrange(fit({ n: 3, d: 4 }, { n: 2, d: 5 }, { answer: '1 7/8', d
 
 export default {
   nodeId: 'FRAC-7.10',
-  steps: ['Keep the first fraction', 'Flip the second and change ÷ to ×', 'Multiply tops and bottoms', 'Simplify and write a mixed number'],
+  steps: ['Choose which fraction stays', 'Flip the second and change ÷ to ×', 'Multiply tops and bottoms', 'Simplify and write a mixed number'],
   example,
   build,
 };

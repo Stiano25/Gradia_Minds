@@ -174,7 +174,7 @@ const example = arrange(reciprocalOf('Find the reciprocal of 1 1/2.', operand({ 
 
 export default {
   nodeId: 'FRAC-8.01',
-  steps: ['Write it as one fraction', 'Flip it', 'Check they multiply to 1', 'To divide, multiply by the reciprocal'],
+  steps: ['Write it as one fraction', 'Flip it', 'Check by multiplying them', 'To divide, multiply by the reciprocal'],
   example,
   build,
 };

@@ -140,31 +140,17 @@ function divide(a, b, part, tapped, { story, sub }) {
   return { text: tapped.seg, ...shorten(tapped.seg, short), s: [...tapped.taps, ...screens], done: closing(line, part.answer, sub), ans: part.answer };
 }
 
-const FIRST = 'It is done first: × and ÷ go before + and −.';
-const WAITS = (sign) => `The ${sign} waits until that part is done.`;
-
-// A sum written in the question: tap the × or ÷ part, then what waits.
+// A sum written in the question: tap the whole sum, so the part to do first is still to be chosen.
 function written(terms, ops, part, text, asked) {
   const shown = minus(text);
-  const at = ops.findIndex(isStrong);
   let from = 0;
   const places = terms.map((t) => { const i = from + spot(shown.slice(from), t.t); from = i + t.t.length; return i; });
-  const cut = (i, j) => ({ at: places[i], t: text.slice(places[i], places[j] + terms[j].t.length) });
-  const items = [{ k: 'x', ...cut(at, at + 1), ins: 'Tap the part to do first.', say: FIRST }];
-  if (at > 0) {
-    items.push({ k: 'y', at: places[0], t: text.slice(places[0], places[at]).trim(), ins: 'Tap what comes before that part.', say: WAITS(ops[at - 1]) });
-  }
-  if (at + 1 < ops.length) {
-    const i = places[at + 1] + terms[at + 1].t.length + 1;
-    items.push({ k: 'z', at: i, t: text.slice(i, places.at(-1) + terms.at(-1).t.length), ins: 'Tap what comes after that part.', say: WAITS(ops[at + 1]) });
-  }
-  if (asked) items.push({ k: 'w', t: asked[0], at: text.indexOf(asked[0]), ins: 'Tap how to give the answer.', say: asked[1] });
-  const marks = items.sort((p, q) => p.at - q.at).map(({ k, t, at: i, ins, say }) => ({ k, t, m: k === 'x' ? 'g' : k === 'w' ? 'u' : 'y', after: text.slice(0, i), ins, say }));
+  const whole = text.slice(places[0], places.at(-1) + terms.at(-1).t.length);
+  const marks = [{ k: 'x', t: whole, m: 'g', after: text.slice(0, places[0]), ins: 'Tap the whole sum.', say: 'Look at every sign before you start.' }];
+  if (asked) marks.push({ k: 'w', t: asked[0], m: 'u', after: whole, ins: 'Tap how to give the answer.', say: asked[1] });
   const tapped = phrases(text, marks);
   const body = solve(terms, ops, part);
-  const short = [];
-  ['y', 'x', 'z'].forEach((k) => { const m = tapped.seg.find((x) => x.k === k); if (m) short.push(...(short.length ? [' '] : []), key(k, m.t, m.m)); });
-  return { text: tapped.seg, ...shorten(tapped.seg, short), s: [...tapped.taps, ...body.s], done: closing(body.line, part.answer, `× and ÷ first, then + and −. The answer is ${part.answer}.`), ans: part.answer };
+  return { text: tapped.seg, ...shorten(tapped.seg, [key('x', whole, 'g')]), s: [...tapped.taps, ...body.s], done: closing(body.line, part.answer, `× and ÷ first, then + and −. The answer is ${part.answer}.`), ans: part.answer };
 }
 
 // Part (b) of a story: an amount already needed, plus or minus so many lots of another.
@@ -258,7 +244,7 @@ const example = arrange(sumOnly('1/2 + 1/3 × 1/4', { answer: '7/12', distractor
 
 export default {
   nodeId: 'FRAC-8.02',
-  steps: ['× and ÷ first', 'Work the × or ÷ part', 'Add and take away, left to right', 'Simplify and write a mixed number'],
+  steps: ['Choose what to do first', 'Work the × or ÷ part', 'Add and take away, left to right', 'Simplify and write a mixed number'],
   example,
   build,
 };

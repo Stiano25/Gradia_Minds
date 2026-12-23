@@ -77,8 +77,92 @@ function sumsIn(s) {
   return runs.map((r) => r.trim()).filter((r) => r.includes('='));
 }
 
+// ---------- what a screen shows ----------
+const flat = (t) => String(t).replace(/[*[\]()]/g, '').replace(/-/g, '−').replace(/bigger than/gi, 'more than').replace(/\s+/g, ' ').trim().toLowerCase();
+const segText = (segs) => segs.map((x) => (typeof x === 'string' ? x : x.t)).join('');
+// `o` standing on its own in `s`: not inside a longer number, fraction or word.
+function stands(s, o) {
+  const esc = o.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&');
+  const before = /^\d/.test(o) ? '(?<![\\d/.,])(?<!\\d )' : /^\p{L}/u.test(o) ? '(?<!\\p{L})' : '';
+  const after = /\d$/.test(o) ? '(?![\\d/]|[.,]\\d| \\d+/)' : /\p{L}$/u.test(o) ? '(?!\\p{L})' : '';
+  return new RegExp(`${before}${esc}${after}`, 'u').test(s);
+}
+// A number standing as an answer: not one side of a sum, and not an amount such as "1 litre".
+const answers = (s, o) => {
+  if (!/^−?[\d /]+$/.test(o)) return stands(s, o);
+  const rest = s.replace(/[+−×÷] ?\d+( \d+\/\d+|\/\d+)?|\d+( \d+\/\d+|\/\d+)? ?(?=[+−×÷])|\d+( \d+\/\d+|\/\d+)? (?=\p{L}{3,})/gu, ' _ ');
+  return stands(rest, o);
+};
+const SUM = /^[\d /]+( [+−×÷] [\d /]+)+$/;
+const kind = (t) => (/^−?[\d /]+$/.test(t) ? 'number' : SUM.test(t) ? 'sum' : 'words');
+// The words, numbers and × ÷ signs of an option or a step name.
+const bitsOf = (t) => new Set(flat(t).match(/\d+(?:\/\d+)?|[×÷]|\p{L}{4,}/gu) || []);
+
+/** Why a check's own screen gives its answer away. Empty when it does not. */
+export function givesAway(bd, sc, { steps } = {}) {
+  const right = flat(sc.o?.[sc.r] ?? '');
+  if (!right) return [];
+  const wrong = sc.o.filter((_, i) => i !== sc.r).map(flat);
+  // The question as the player shows it on this screen.
+  const question = segText(sc.full || sc.ins === 'Write it as one sum.' ? bd.text : bd.short ?? bd.text);
+  const drawn = sc.draw ? [...(sc.draw.lines ?? []), sc.draw.cap ?? '', ...(sc.draw.bars ?? []).flatMap((b) => [b.l ?? '', b.who ?? ''])] : [];
+  const found = [];
+  const card = [sc.ins, question, ...drawn].map(flat);
+  if (card.some((c) => answers(c, right)) && !wrong.some((w) => card.some((c) => stands(c, w)))) found.push('the card');
+  // Phrases already tapped stay boxed on the card.
+  const at = bd.s.indexOf(sc);
+  const tapped = new Set(bd.s.slice(0, at).filter((x) => x.t === 'tap').map((x) => x.k));
+  const boxed = bd.text.filter((x) => typeof x !== 'string' && tapped.has(x.k) && x.m !== 'n').map((x) => flat(x.t));
+  // Only when it is the one boxed thing of its kind: two boxed fractions do not pick one.
+  // A "Check ..." screen compares working with a number the question states, so that number stays boxed.
+  if (!sc.ins.startsWith('Check ') && boxed.includes(right) && !wrong.some((w) => boxed.includes(w)) && boxed.filter((b) => kind(b) === kind(right)).length === 1) found.push('a boxed phrase');
+  const label = sc.step !== undefined && steps?.[sc.step];
+  if (label) {
+    const others = new Set(sc.o.filter((_, i) => i !== sc.r).flatMap((o) => [...bitsOf(o)]));
+    const own = bitsOf(label);
+    if ([...bitsOf(sc.o[sc.r])].some((b) => own.has(b) && !others.has(b))) found.push('the step name');
+  }
+  return found;
+}
+
+// Does a work screen's drawing already end on the answer?
+export function drawnAnswer(sc, answer) {
+  const last = sc.draw?.cap ?? sc.draw?.lines?.at(-1);
+  if (last === undefined) return false;
+  const plain = (x) => x.replace(/−/g, '-').replace(/,/g, '').trim();
+  const l = plain(last), a = plain(String(answer));
+  return l === `[${a}]` || l.endsWith(`= [${a}]`) || l.endsWith(`= ${a}`);
+}
+
+// The person a "Who ..., A or B?" question picks: the one whose number, read in the question, is the answer.
+function winnerOf(text, answer) {
+  const m = /\bWho\b[^?]*?, (\p{Lu}\p{L}+) or (\p{Lu}\p{L}+)\?/u.exec(text);
+  if (!m) return null;
+  return [m[1], m[2]].find((name) => {
+    const after = new RegExp(`${name}[^\\d?]*?(\\d+ \\d+/\\d+|\\d+/\\d+|\\d+)`, 'u').exec(text)?.[1];
+    return after === String(answer);
+  }) ?? null;
+}
+
+/** The done screen must finish with the thing the question asked for. */
+function endingErrors(bd, question, answer) {
+  const out = [];
+  const sub = bd.done.sub;
+  const plain = (x) => String(x).replace(/−/g, '-');
+  const shown = new Set(tokensOf(sub).map((t) => key(valueOf(t))));
+  for (const t of tokensOf(plain(answer))) if (!shown.has(key(valueOf(t)))) out.push(`the last line "${sub}" does not say ${t}`);
+  if (/\bWho\b/.test(question)) {
+    const name = winnerOf(question, answer);
+    if (name ? !sub.includes(name) : /\bWho\b[^?]* or /.test(question)) out.push(`the last line "${sub}" does not say who`);
+  }
+  const noun = /\bWhich (rover|person|child|one)\b/i.exec(question)?.[1];
+  if (noun && !sub.toLowerCase().includes(noun.toLowerCase())) out.push(`the last line "${sub}" does not say which ${noun}`);
+  if (/(?:^|[.?!] )(?:\([a-h]\) )?(?:Is|Are|Can|Does|Do|Will) [^?]*\?/.test(question) && !/^(Yes|No)\b/.test(sub)) out.push(`the last line "${sub}" does not say yes or no`);
+  return out;
+}
+
 // ---------- the checks ----------
-export function checkBreakdown(bd, { text, answer, earlier } = {}) {
+export function checkBreakdown(bd, { text, answer, earlier, distractors, steps } = {}) {
   const errors = [];
   const bad = (m) => errors.push(m);
   const segs = bd.text.filter((x) => typeof x !== 'string');
@@ -86,8 +170,12 @@ export function checkBreakdown(bd, { text, answer, earlier } = {}) {
 
   // 1. The question, and the tap keys.
   let appended = ''; // the earlier answer added to the question, once it is proved to be the stored one
-  if (text !== undefined && joined !== text) {
-    const extra = joined.startsWith(text) ? joined.slice(text.length) : null;
+  // A part (b) may carry the stored part (a) question in front of its own words, word for word.
+  const asked = earlier?.[0]?.prompt ? shownText(earlier[0].prompt) : null;
+  const lead = text !== undefined && asked && joined.startsWith(`${asked} ${text}`) ? `${asked} ` : '';
+  const body = joined.slice(lead.length);
+  if (text !== undefined && body !== text) {
+    const extra = body.startsWith(text) ? body.slice(text.length) : null;
     const m = extra === null ? null : /^ The answer to \(a\) is (.+)\.$/.exec(extra);
     const norm = (x) => (x.match(/[−-]?\d[\d,./]*/g) || []).map((n) => n.replace(/−/g, '-').replace(/,/g, '').replace(/\.$/, '')).join(' ');
     if (!m || !earlier?.length || norm(m[1]) !== norm(earlier[0].answer)) bad('text is not the question shown');
@@ -150,9 +238,11 @@ export function checkBreakdown(bd, { text, answer, earlier } = {}) {
   // 3. The final answer.
   if (bd.ans !== answer) bad(`ans "${bd.ans}" is not the stored answer "${answer}"`);
   const plain = (x) => x.replace(/−/g, '-').replace(/,/g, '');
-  const shownAns = bd.s.filter((sc) => sc.t === 'work' && sc.ans !== undefined);
-  if (!shownAns.length) bad('no screen shows the answer');
+  const works = bd.s.filter((sc) => sc.t === 'work');
+  const shownAns = works.filter((sc) => sc.ans !== undefined);
+  if (!shownAns.length && !works.some((sc) => drawnAnswer(sc, answer))) bad('no screen shows the answer');
   for (const sc of shownAns) if (plain(sc.ans) !== plain(answer)) bad(`screen answer "${sc.ans}" is not "${answer}"`);
+  for (const sc of shownAns) if (drawnAnswer(sc, sc.ans)) bad(`the answer is shown twice on "${sc.ins}"`);
 
   // 4. No number out of nowhere.
   const values = new Set(['0/1']);
@@ -167,7 +257,7 @@ export function checkBreakdown(bd, { text, answer, earlier } = {}) {
     for (const x of t.replace(/,/g, '').match(/\d+/g)) ints.add(Number(x));
   };
   const allowed = (t) => (!noValue(t) && values.has(key(valueOf(t)))) || (/^[\d,]+$/.test(t) && ints.has(Number(t.replace(/,/g, ''))));
-  tokensOf(`${text ?? joined} ${appended}`).forEach(allow);
+  tokensOf(`${lead}${text ?? joined} ${appended}`).forEach(allow);
   tokensOf(joined).filter(allowed).forEach(allow);
   if (joined.includes('%')) allow('10');
   for (const sc of bd.s) {
@@ -267,6 +357,39 @@ export function checkBreakdown(bd, { text, answer, earlier } = {}) {
     }
   }
 
+  // 12. Plain wording: a real minus sign, "3/4 of a metre", and no typing instruction left in the question.
+  const said = [joined, ...strings, ...bd.s.map((sc) => sc.ins)];
+  for (const s of said) {
+    if (/[\d)] - [\d(]/.test(s)) bad(`take away is written with a hyphen in "${s}"`);
+    for (const m of s.matchAll(/(?<![\d/])(?<!\d )(\d+)\/(\d+) (?:square )?(?:metres|litres|kilometres|kilograms|acres|hours|hectares)\b/g)) {
+      if (Number(m[1]) < Number(m[2])) bad(`"${m[0]}" should say "of a ..." in "${s}"`);
+    }
+  }
+  if (/and type the answer/i.test(joined)) bad('a typing instruction is left in the question');
+
+  // 8. No screen gives away what it asks.
+  for (const sc of bd.s.filter((x) => x.t === 'check')) {
+    const where = givesAway(bd, sc, { steps });
+    if (where.length) bad(`check "${sc.ins}": ${where.join(' and ')} shows the answer`);
+  }
+
+  // 9. The ending answers the question.
+  for (const e of endingErrors(bd, text ?? joined, answer)) bad(e);
+
+  // 10. A reminder of the learner's own mistake sits only on the step that slipped.
+  if (distractors) {
+    const same = (a, b) => a.replace(/−/g, '-') === b.replace(/−/g, '-');
+    const stepped = new Set(bd.s.map((sc) => sc.step).filter((s) => s !== undefined));
+    for (const sc of bd.s) {
+      for (const wrote of Object.keys(sc.mine || {})) {
+        const slips = distractors.filter((d) => same(d.value, wrote) && d.failingStep).map((d) => Number(/s(\d+)$/.exec(d.failingStep)?.[1]) - 1);
+        // A follow-on part with no steps at all has nowhere else to put it.
+        const fine = sc.step === undefined ? !slips.some((s) => stepped.has(s)) : slips.includes(sc.step);
+        if (!fine) bad(`the note for "${wrote}" on "${sc.ins}" is not on the step that slipped`);
+      }
+    }
+  }
+
   // Wording limits.
   if (bd.s.some((sc) => sc.t === 'tap' && sc.after.includes('That is what you must find'))) bad('a tap line says nothing about this question');
   const words = (s) => s.split(/\s+/).filter((w) => /[A-Za-z\d]/.test(w)).length;
@@ -277,6 +400,9 @@ export function checkBreakdown(bd, { text, answer, earlier } = {}) {
   return errors;
 }
 
+// What a served question says a breakdown must agree with.
+export const factsFor = (q, steps) => ({ text: shownText(stripTypingInstructions(q.prompt)), answer: q.answer, earlier: q.earlier, distractors: q.distractors, steps });
+
 // ---------- re-check the written files ----------
 export function checkFile(file, dir = OUT) {
   const data = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
@@ -286,10 +412,10 @@ export function checkFile(file, dir = OUT) {
   for (const [k, bd] of Object.entries(data.q)) {
     const q = served.get(k);
     if (!q) { failures.push(`${k}: not a served question`); continue; }
-    const errors = checkBreakdown(bd, { text: shownText(stripTypingInstructions(q.prompt)), answer: q.answer, earlier: q.earlier });
+    const errors = checkBreakdown(bd, factsFor(q, data.steps));
     if (errors.length) failures.push(`${k}: ${errors.join('; ')}`);
   }
-  const example = checkBreakdown(data.example, { answer: data.example.ans });
+  const example = checkBreakdown(data.example, { answer: data.example.ans, steps: data.steps });
   if (example.length) failures.push(`example: ${example.join('; ')}`);
   const used = [data.example, ...Object.values(data.q)].flatMap((bd) => bd.s.map((s) => s.step)).filter((s) => s !== undefined);
   if (used.some((s) => !data.steps[s])) failures.push('a screen names a step that does not exist');

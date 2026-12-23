@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { checkBreakdown, checkFile, servedQuestions, shownText, PLAYER, OUT } from '../question-generation/breakdowns-check.js';
+import { checkBreakdown, checkFile, factsFor, servedQuestions, shownText, PLAYER, OUT } from '../question-generation/breakdowns-check.js';
 import fractions from '../question-generation/templates/FRAC-8.03.js';
 import fractionsRecipe from '../question-generation/breakdowns/FRAC-8.03.js';
 import { stripTypingInstructions } from '../question-generation/export-player.js';
@@ -16,7 +16,7 @@ function sample(node, has) {
   const file = read(OUT, node);
   for (const { band, question } of servedQuestions(read(PLAYER, node))) {
     const bd = file.q[`${band}|${question.id}`];
-    if (bd && has(bd)) return { bd, facts: { text: shownText(stripTypingInstructions(question.prompt)), answer: question.answer, earlier: question.earlier } };
+    if (bd && has(bd, question)) return { bd, facts: factsFor(question, file.steps) };
   }
   throw new Error(`${node}: no sample`);
 }
@@ -91,3 +91,36 @@ test('a file with fewer breakdowns than served questions fails', () => {
   assert.equal(written, served - 1);
   assert.equal(failures.length, 1);
 });
+
+// One corrupted copy per reviewer fault. `has` picks a breakdown the corruption applies to.
+const checks = (bd) => bd.s.filter((s) => s.t === 'check');
+const drawnLast = (bd) => works(bd).find((s) => s.ans === undefined && s.draw.lines?.at(-1).includes(`[${bd.ans}]`));
+const stepped = (bd) => works(bd).find((s) => s.mine && s.step !== undefined);
+const elsewhere = (bd, from) => bd.s.find((s) => s.t !== 'tap' && s.step !== undefined && s.step !== from.step);
+const FAULTS = [
+  ['FRAC-7.05', 'a drawing that shows the answer to its own check', (bd) => checks(bd).some((c) => c.o[c.r].includes('×') && c.full),
+    (bd) => { const c = checks(bd).find((x) => x.o[x.r].includes('×')); c.draw = { lines: [c.o[c.r]] }; }, /shows the answer/],
+  ['FRAC-7.05', 'the short question where it writes the sum being asked for', (bd) => checks(bd).some((c) => c.full),
+    (bd) => { delete checks(bd).find((c) => c.full).full; }, /the card shows the answer/],
+  ['FRAC-7.01', 'a last line that does not say who', (bd, q) => /\bWho\b/.test(q.prompt),
+    (bd) => { bd.done.sub = `${bd.ans} is bigger.`; }, /does not say who/],
+  ['FRAC-7.01', 'a last line without the answer', () => true,
+    (bd) => { bd.done.sub = 'Well done.'; }, /does not say/],
+  ['FRAC-7.01', 'the answer written twice on one screen', drawnLast,
+    (bd) => { drawnLast(bd).ans = bd.ans; }, /shown twice/],
+  ['FRAC-8.02', 'a reminder moved off the step that slipped', (bd) => stepped(bd) && elsewhere(bd, stepped(bd)),
+    (bd) => { const from = stepped(bd); elsewhere(bd, from).mine = from.mine; delete from.mine; }, /not on the step that slipped/],
+  ['FRAC-8.02', 'a take away written with a hyphen', (bd) => works(bd).some((s) => s.after.includes('+ and −')),
+    (bd) => { const s = works(bd).find((x) => x.after.includes('+ and −')); s.after = `${s.after} 1 - 1 = 0`; }, /hyphen/],
+  ['FRAC-7.08', 'a proper fraction of "litres"', (bd) => / of a litre/.test(bd.done.sub),
+    (bd) => { bd.done.sub = bd.done.sub.replace(' of a litre', ' litres'); }, /should say "of a/],
+];
+for (const [node, name, has, corrupt, says] of FAULTS) {
+  test(`${node}: the checker rejects ${name}`, () => {
+    const { bd, facts } = sample(node, has);
+    assert.deepEqual(checkBreakdown(bd, facts), [], 'the untouched breakdown passes');
+    const broken = structuredClone(bd);
+    corrupt(broken);
+    assert.match(checkBreakdown(broken, facts).join('; '), says);
+  });
+}

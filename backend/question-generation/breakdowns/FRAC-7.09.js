@@ -95,7 +95,7 @@ const example = arrange(fit(2, { n: 1, d: 3 }, { answer: '6', distractors: [] },
 
 export default {
   nodeId: 'FRAC-7.09',
-  steps: ['Ask how many pieces fit', 'Flip the fraction you divide by', 'Multiply, then divide', 'Check the answer makes sense'],
+  steps: ['Say what ÷ asks', 'Flip the fraction you divide by', 'Multiply, then divide', 'Check the answer makes sense'],
   example,
   build,
 };
