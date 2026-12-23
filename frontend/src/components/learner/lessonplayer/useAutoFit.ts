@@ -27,6 +27,8 @@ export function useAutoFit(rootRef: RefObject<HTMLDivElement | null>, topRef: Re
     const PROMPT_MIN = 20
     const overflows = () => root.scrollHeight > root.clientHeight
     const fit = () => {
+      // A recap already fitted above the sheet was laid out at this zoom: leave it (a resize clears the mark first).
+      if (top.querySelector('.tl-stage[data-tight]')) return
       const prompts = [...top.querySelectorAll<HTMLElement>('.tl-prompt')]
       prompts.forEach((el) => el.style.removeProperty('font-size'))
       if (!mq.matches) {

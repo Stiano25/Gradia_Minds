@@ -6,6 +6,7 @@ import { Build, Join } from './BuildJoin'
 import type { StageApi } from './BuildJoin'
 import { Counters } from './Counters'
 import { NoteLayer } from './Notes'
+import { MoreBelow } from './MoreBelow'
 import { Hand } from './handwritten'
 import { InlineYes } from './FeedbackSheet'
 import type { NoteSpec } from './Notes'
@@ -468,10 +469,11 @@ export function IDoScreens({ screen, pos, total, lastLabel = 'Your turn', plain,
           </div>
         )}
 
-        <NoteLayer stageRef={stageRef} notes={notes} />
+        <NoteLayer stageRef={stageRef} notes={notes} fit={!!screen.recap && stageDone} />
       </div>
 
       <Dock el={dockEl}>
+      {screen.recap && stageDone && <MoreBelow stageRef={stageRef} />}
       <div ref={instrRef} className={`tl-instrrow tl-hd ${toast ? 'toasting' : ''}`} onClick={() => reread && endReread()}>
           {/* The short "not that one" message takes the top line's place, so it never covers words on the card. */}
           {toast && (

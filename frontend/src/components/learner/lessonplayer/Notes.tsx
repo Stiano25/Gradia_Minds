@@ -72,6 +72,12 @@ function apart(a: Pt[], b: Pt[], gap: number): boolean {
 
 /** How long one note may spend looking for a clear spot, so a crowded card never freezes a slow phone. */
 const SEARCH_MS = 30
+/** The same while fitting a finished recap above the sheet: a spot is harder to find on a tighter card. */
+const FIT_SEARCH_MS = 60
+/** All the time the fitting may take before it leaves the card as it is. */
+const FIT_BUDGET_MS = 2500
+/** Recap maths is never set smaller than this on screen to make it fit. */
+const FIT_MIN_PX = 15
 
 /** Approximate length of a quadratic curve (for the self-drawing stroke). */
 function qLen(sx: number, sy: number, cx: number, cy: number, ex: number, ey: number) {
@@ -157,7 +163,7 @@ function obstacles(stage: HTMLElement, sr: DOMRect, z: number, self: HTMLElement
  * target's real position in the DOM. Arrows fan outward: two targets fan left and right, many fan from one point.
  * The note never covers a word or a number, its arrows run over nothing, and they stop short of their target.
  */
-function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec): Placed | null {
+function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec, searchMs = SEARCH_MS): Placed | null {
   const sr = stage.getBoundingClientRect()
   // Measurements from getBoundingClientRect are on screen; the note's own left/top and sizes are in the stage's own px.
   // They differ when an ancestor is zoomed (the phone auto-fit sets CSS zoom), so everything is converted to stage px.
@@ -309,7 +315,7 @@ function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec): Placed 
       if (boxFree(px, py, 4) && !build(px, py).bad) return { x: px, y: py }
     }
     for (const clr of [CLEAR, 4]) {
-      const until = performance.now() + SEARCH_MS
+      const until = performance.now() + searchMs
       for (const p of spots) {
         if (!boxFree(p.x, p.y, clr)) continue
         const { bad } = build(p.x, p.y, leastBad)
@@ -365,13 +371,21 @@ function growRoom(stage: HTMLElement, below: boolean): boolean {
 
 /** Room on the side the note wants first, then on the other. */
 function makeRoom(stage: HTMLElement, spec: NoteSpec) {
+  // A recap fitted above the sheet keeps its size.
+  if (stage.dataset.tight) return
   const below = spec.side === 'below'
   // Everything on the stage has moved: every note looks again.
   if (growRoom(stage, below) || growRoom(stage, !below)) stage.dispatchEvent(new Event('tl-room'))
 }
 
 function resetRoom(stage: HTMLElement | null) {
-  if (!stage || !(stage.dataset.noteBaseT || stage.dataset.noteBaseB)) return
+  if (!stage || !(stage.dataset.noteBaseT || stage.dataset.noteBaseB || stage.dataset.tight)) return
+  if (stage.dataset.tight) {
+    delete stage.dataset.tight
+    stage.querySelectorAll<HTMLElement>('.tl-recap > .tl-eq').forEach((r) => { r.style.zoom = ''; r.style.marginTop = '' })
+    const card = stage.querySelector<HTMLElement>('.tl-recap')
+    if (card) card.style.marginTop = ''
+  }
   stage.style.paddingTop = ''
   stage.style.paddingBottom = ''
   const tag = stage.querySelector<HTMLElement>(':scope > .tl-stage-tag')
@@ -381,6 +395,123 @@ function resetRoom(stage: HTMLElement | null) {
   const recap = stage.querySelector<HTMLElement>('.tl-recap')
   if (recap) recap.style.rowGap = ''
   for (const k of ['noteBaseT', 'noteBaseB', 'noteExtraT', 'noteExtraB', 'noteGap']) delete stage.dataset[k]
+}
+
+/** Each note on a stage, so a finished recap can be laid out again as a whole. */
+const specOf = new WeakMap<Element, NoteSpec>()
+
+/** The sheet's top edge when the sheet lies under the card (on a wide screen it sits beside it), else null. */
+export function sheetTop(stage: HTMLElement): { root: HTMLElement; top: number } | null {
+  const root = stage.closest<HTMLElement>('.tl-root.fixed')
+  const d = stage.closest('.tl-col')?.querySelector('.tl-dockbar')?.getBoundingClientRect()
+  const c = stage.getBoundingClientRect()
+  if (!root || !d || !(d.left < c.right - 40 && d.right > c.left + 40)) return null
+  return { root, top: root.getBoundingClientRect().bottom - d.height }
+}
+
+/** The lowest edge of any note or row of recap maths, on screen. */
+export const lowestOnCard = (stage: HTMLElement) =>
+  Math.max(0, ...[...stage.querySelectorAll('[data-note], .tl-recap > .tl-eq')].map((e) => e.getBoundingClientRect().bottom))
+
+/**
+ * A finished recap that runs under the sheet is laid out again in the space above it: first with the room shared out
+ * afresh between the rows, and only then with slightly smaller maths. A layout is taken only when every note finds a
+ * clear spot and keeps all its arrows; if none does, the card is left as it was. Each try is made and undone in one
+ * task, so nothing half-done is ever painted. Returns a function that stops it.
+ */
+function fitRecap(stage: HTMLElement): () => void {
+  let timer = 0
+  const stop = () => window.clearTimeout(timer)
+  const recap = stage.querySelector<HTMLElement>(':scope > .tl-recap')
+  const sheet = sheetTop(stage)
+  if (!recap || !sheet || stage.dataset.tight) return stop
+  const { root } = sheet
+  if (lowestOnCard(stage) + root.scrollTop <= sheet.top - 2) return stop
+  const rows = [...recap.querySelectorAll<HTMLElement>(':scope > .tl-eq')]
+  const notes = [...stage.querySelectorAll<HTMLElement>('[data-note]')]
+  if (!rows.length || notes.some((n) => !specOf.has(n))) return stop
+  const screenZoom = stage.offsetWidth > 0 ? stage.getBoundingClientRect().width / stage.offsetWidth : 1
+  // Only the arrows the child can see count: one added after a note first drew itself stays undrawn.
+  const arrowsBefore = notes.map((n) => [...(n.nextElementSibling?.querySelectorAll<SVGPathElement>('g > g > path:last-child') ?? [])]
+    .filter((head) => head.style.opacity === '1' || head.getAnimations().length > 0).length)
+  // How many notes want to sit above the first row, between each pair, and under the last.
+  const wanted = Array<number>(rows.length + 1).fill(0)
+  for (const n of notes) {
+    const spec = specOf.get(n)!
+    const at = rows.findIndex((r) => spec.targets.some((id) => r.querySelector(`[data-pid="${id}"]`)))
+    if (at >= 0) wanted[spec.side === 'below' ? at + 1 : at]++
+  }
+  const demand = wanted.map((k, i) => (i === 0 ? 46 : 14) + k * 76)
+  const ends = (i: number) => i === 0 || i === rows.length
+  const shares = [
+    demand,
+    demand.map((d, i) => (ends(i) ? d : d * 1.5)),
+    demand.map((d, i) => (ends(i) ? d * 1.5 : d)),
+    demand.map((d, i) => (i === rows.length ? d * 1.8 : d)),
+    demand.map((d, i) => (i === 0 ? d * 1.8 : d)),
+    demand.map(() => 1),
+  ]
+  const tries = [1, 0.9, 0.82, 0.74].flatMap((k) => shares.map((share) => ({ k, share })))
+  let spent = 0
+
+  const attempt = ({ k, share }: (typeof tries)[number]): boolean => {
+    const scroll = root.scrollTop
+    const kept = arrowReg.get(stage)
+    const was = notes.map((n) => ({ last: lastPlaced.get(n), css: n.style.cssText }))
+    const stageCss = stage.style.cssText, recapCss = recap.style.cssText, rowCss = rows.map((r) => r.style.cssText)
+    const undo = () => {
+      stage.style.cssText = stageCss
+      recap.style.cssText = recapCss
+      rows.forEach((r, i) => { r.style.cssText = rowCss[i] })
+      notes.forEach((n, i) => { n.style.cssText = was[i].css; if (was[i].last) lastPlaced.set(n, was[i].last!); else lastPlaced.delete(n) })
+      if (kept) arrowReg.set(stage, kept)
+      delete stage.dataset.tight
+      root.scrollTop = scroll
+    }
+    stage.dataset.tight = '1'
+    root.scrollTop = 0
+    // A row already shrunk to the card's width is left at that size.
+    const scale = rows.map((r) => (!r.style.fontSize && parseFloat(getComputedStyle(r).fontSize) * screenZoom * k >= FIT_MIN_PX ? k : 1))
+    if (k < 1 && scale.every((v) => v === 1)) { undo(); return false }
+    rows.forEach((r, i) => { r.style.zoom = scale[i] < 1 ? String(scale[i]) : ''; r.style.marginTop = '' })
+    recap.style.marginTop = '0px'
+    recap.style.rowGap = '0px'
+    const room = (sheet.top - stage.getBoundingClientRect().top) / screenZoom - 6
+    const rowsH = rows.reduce((t, r) => t + r.getBoundingClientRect().height / screenZoom, 0)
+    const free = room - rowsH
+    const total = share.reduce((a, b) => a + b, 0)
+    // Never more than a comfortable amount: spare height stays spare.
+    const used = Math.min(free, demand.reduce((a, b) => a + b, 0) * 1.25)
+    const slot = share.map((v) => Math.floor((used * v) / total))
+    if (free < 0 || slot[0] < 40) { undo(); return false }
+    stage.style.paddingTop = `${slot[0]}px`
+    stage.style.paddingBottom = `${slot[rows.length]}px`
+    rows.forEach((r, i) => { if (i) r.style.marginTop = `${slot[i] / scale[i]}px` })
+    arrowReg.set(stage, new Map())
+    notes.forEach((n) => { lastPlaced.delete(n); n.style.visibility = 'hidden' })
+    const clear = notes.every((n, i) => {
+      const p = place(stage, n, specOf.get(n)!, FIT_SEARCH_MS)
+      if (!p || !p.ok || p.arrows.length < arrowsBefore[i]) return false
+      n.style.left = `${p.x}px`
+      n.style.top = `${p.y}px`
+      n.style.visibility = 'visible'
+      return true
+    })
+    if (!clear || lowestOnCard(stage) > sheet.top - 4) { undo(); return false }
+    // Kept: the notes on screen are told to look again, and find the spots just chosen.
+    notes.forEach((n, i) => { n.style.cssText = was[i].css })
+    stage.dispatchEvent(new Event('tl-room'))
+    return true
+  }
+  const next = (i: number) => {
+    if (i >= tries.length || spent > FIT_BUDGET_MS) return
+    const t0 = performance.now()
+    if (attempt(tries[i])) return
+    spent += performance.now() - t0
+    timer = window.setTimeout(() => next(i + 1), 0)
+  }
+  next(0)
+  return stop
 }
 
 /** The widest a note may be on this card, so a long one wraps instead of running off it. */
@@ -395,6 +526,10 @@ function NoteView({ spec, stageRef, tick }: { spec: NoteSpec; stageRef: RefObjec
   const [placed, setPlaced] = useState<Placed | null>(null)
   const drawn = useRef(false)
   const [maxW, setMaxW] = useState<number | undefined>(undefined)
+
+  useEffect(() => {
+    if (noteRef.current) specOf.set(noteRef.current, spec)
+  }, [spec])
 
   // Only re-render when the note really moved, so observers never feed on their own result.
   const settle = (p: Placed) =>
@@ -520,7 +655,7 @@ function NoteView({ spec, stageRef, tick }: { spec: NoteSpec; stageRef: RefObjec
 }
 
 /** All handwritten notes for one stage. Waits for fonts and a settled layout before placing anything. */
-export function NoteLayer({ stageRef, notes }: { stageRef: RefObject<HTMLDivElement | null>; notes: NoteSpec[] }) {
+export function NoteLayer({ stageRef, notes, fit }: { stageRef: RefObject<HTMLDivElement | null>; notes: NoteSpec[]; fit?: boolean }) {
   const [ready, setReady] = useState(false)
   const [tick, setTick] = useState(0)
   useEffect(() => {
@@ -532,6 +667,13 @@ export function NoteLayer({ stageRef, notes }: { stageRef: RefObject<HTMLDivElem
     window.addEventListener('resize', onResize)
     return () => { live = false; window.removeEventListener('resize', onResize); resetRoom(stageRef.current) }
   }, [stageRef])
+  // A finished recap (and again after the screen changes size) is fitted above the sheet.
+  useEffect(() => {
+    if (!fit || !ready) return
+    let stop = () => {}
+    const timer = window.setTimeout(() => { if (stageRef.current) stop = fitRecap(stageRef.current) }, 400)
+    return () => { window.clearTimeout(timer); stop() }
+  }, [fit, ready, tick, stageRef])
   if (!ready) return null
   return (
     <>
