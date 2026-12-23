@@ -356,7 +356,7 @@ function shapeErrors(bd, steps) {
 // ---------- a later part shows the earlier parts it uses ----------
 const LETTERS = 'abcde';
 const BOTH = /\b(?:your two|two answers|your answers|two total values)\b/i;
-function unshownErrors({ bd, text, joined, appended, earlier, strings, chains }) {
+function unshownErrors({ bd, text, joined, earlier, strings, chains }) {
   if (text === undefined || !earlier?.length) return [];
   // Worked out here: on a later side of a sum and not on its first side, the right answer of a check with a
   // sum, a listed fact, or a green result line.
@@ -376,14 +376,13 @@ function unshownErrors({ bd, text, joined, appended, earlier, strings, chains })
     const prompt = shownText(e.prompt ?? '').replace(/^\([a-h]\) /, '');
     if (!prompt || joined.includes(prompt)) return;
     const letter = `(${LETTERS[i]})`;
-    const answered = i === 0 && appended !== '';
-    if (!answered && (text.includes(letter) || BOTH.test(text))) out.push(`the question points at part ${letter}, which is not shown`);
+    if (text.includes(letter) || BOTH.test(text)) out.push(`the question points at part ${letter}, which is not shown`);
     // Its own numbers (not single digits) and its answer, unless this breakdown works them out itself.
     // Single digits are too common to tell apart. An answer counts only when it is one number, and not a place
     // value such as 1,000.
     const whole = String(e.answer);
     const one = /^[−-]?(\d[\d,]*(\.\d+)?|\d+\/\d+)$/.test(whole) && !/^10+$/.test(whole.replace(/,/g, ''));
-    const hidden = [...tokensOf(prompt), ...(answered || !one ? [] : tokensOf(String(e.answer)))].filter((t) => t.length > 1);
+    const hidden = [...tokensOf(prompt), ...(one ? tokensOf(String(e.answer)) : [])].filter((t) => t.length > 1);
     for (const t of new Set(hidden)) {
       const k = key(valueOf(t));
       if (used.has(k) && !seen.has(written(t)) && !made.has(k)) out.push(`${t} is from part ${letter}, which is not shown`);
@@ -470,6 +469,63 @@ function roundingError(lhs, c) {
   return exact ? 'is exact, so write =, in' : 'false rounding';
 }
 
+// ---------- a later part: the story, the earlier parts with their answers, then the question ----------
+/** What stands between the story and the question, when it is exactly the stored earlier parts. Else null. */
+function earlierBlock(text, joined, earlier) {
+  if (!earlier?.length || earlier.some((e) => !e.prompt)) return null;
+  const label = text.lastIndexOf(`(${LETTERS[earlier.length]}) `);
+  const [story, rest] = [text.slice(0, Math.max(label, 0)), text.slice(Math.max(label, 0))];
+  if (!joined.startsWith(story) || !joined.endsWith(rest)) return null;
+  const middle = joined.slice(story.length, joined.length - rest.length);
+  // The same numbers in the same order (a unit may follow them); an answer with no number, word for word.
+  const norm = (x) => (String(x).match(/[−-]?\d[\d,./]*/g) || [String(x)]).map((n) => n.replace(/−/g, '-').replace(/,/g, '').replace(/\.$/, '')).join(' ');
+  const prompts = earlier.map((e) => shownText(e.prompt));
+  let at = 0;
+  for (let i = 0; i < prompts.length; i++) {
+    const head = `${prompts[i]} The answer to (${LETTERS[i]}) is `;
+    if (!middle.startsWith(head, at)) return null;
+    at += head.length;
+    const end = i + 1 < prompts.length ? middle.indexOf(`. ${prompts[i + 1]} `, at) : middle.length - 2;
+    if (end < at || middle.slice(end, end + 2) !== '. ' || norm(middle.slice(at, end)) !== norm(earlier[i].answer)) return null;
+    at = end + 2;
+  }
+  return at === middle.length ? middle : null;
+}
+
+// ---------- notes about the learner's own slip, and checks that lean on what was shown ----------
+// Its own reading of "this note fits this screen": a telling word or a number in both.
+const EVERYDAY = new Set(('check that this each with number first then same look step from your what which both only have more than '
+  + 'into every them they does will when here just must need still also again next last count the and not you for its are was '
+  + 'can out how did too any but has had get put use').split(' '));
+const stems = (t) => new Set([
+  ...(t.toLowerCase().match(/[a-z]{3,}/g) || []).map((w) => w.replace(/(?<=...)s$/, '')).filter((w) => !EVERYDAY.has(w)).map((w) => w.slice(0, 5)),
+  ...(t.replace(/,/g, '').match(/\d+(?:\.\d+)?/g) || []),
+]);
+function noteErrors(bd) {
+  const out = [];
+  const seen = new Set();
+  for (const sc of bd.s) {
+    for (const [wrote, line] of Object.entries(sc.mine || {})) {
+      if (sc.t !== 'work') { out.push(`check "${sc.ins}": a wrong option must be answered about that option, not with the slip note`); continue; }
+      if (seen.has(wrote)) out.push(`the note for "${wrote}" is said twice`);
+      seen.add(wrote);
+      const shown = stems([sc.ins, sc.after, ...(sc.draw.lines ?? []), sc.draw.cap ?? ''].join(' '));
+      if (![...stems(line)].some((w) => shown.has(w))) out.push(`the note "${line}" does not fit "${sc.ins}"`);
+    }
+  }
+  // "Which do you keep?" needs what it keeps from on the same screen.
+  for (const sc of bd.s.filter((x) => x.t === 'check' && /counts differ|primes do you take|do you keep\?|grew alike/i.test(x.ins))) {
+    if (!sc.draw?.lines?.length) out.push(`check "${sc.ins}" does not show what it asks about`);
+  }
+  // A chart already showing names and digits answers a later "which place" question about that number.
+  bd.s.forEach((sc, i) => {
+    if (sc.t !== 'check' || !/^Which (place|digit is in)/.test(sc.ins)) return;
+    const n = sc.draw?.chart?.rows[0].n ?? sc.draw?.lines?.[0];
+    if (bd.s.slice(0, i).some((e) => e.t === 'work' && !e.draw.chart?.hide && e.draw.chart?.rows.some((r) => r.n === n))) out.push(`check "${sc.ins}": an earlier chart already shows it`);
+  });
+  return out;
+}
+
 // ---------- the checks ----------
 export function checkBreakdown(bd, { text, answer, earlier, distractors, steps } = {}) {
   const errors = [];
@@ -478,19 +534,11 @@ export function checkBreakdown(bd, { text, answer, earlier, distractors, steps }
   const joined = bd.text.map((x) => (typeof x === 'string' ? x : x.t)).join('');
 
   // 1. The question, and the tap keys.
-  let appended = ''; // the earlier answer added to the question, once it is proved to be the stored one
-  // A part (b) may carry the stored part (a) question in front of its own words, word for word.
-  // Part (c) may carry the stored (a) and (b) in front, in order.
-  const fronts = (earlier ?? []).filter((e) => e.prompt).map((_, i, all) => all.slice(0, i + 1).map((e) => shownText(e.prompt)).join(' '));
-  const asked = text === undefined ? undefined : fronts.find((f) => joined.startsWith(`${f} ${text}`));
-  const lead = asked ? `${asked} ` : '';
-  const body = joined.slice(lead.length);
-  if (text !== undefined && body !== text) {
-    const extra = body.startsWith(text) ? body.slice(text.length) : null;
-    const m = extra === null ? null : /^ The answer to \(a\) is (.+)\.$/.exec(extra);
-    const norm = (x) => (x.match(/[−-]?\d[\d,./]*/g) || []).map((n) => n.replace(/−/g, '-').replace(/,/g, '').replace(/\.$/, '')).join(' ');
-    if (!m || !earlier?.length || norm(m[1]) !== norm(earlier[0].answer)) bad('text is not the question shown');
-    else appended = m[1];
+  // The stored earlier parts, when they are shown: after the story and before the question.
+  let lead = '';
+  if (text !== undefined && joined !== text) {
+    lead = earlierBlock(text, joined, earlier) ?? '';
+    if (!lead) bad('text is not the question shown');
   }
   if (new Set(segs.map((x) => x.k)).size !== segs.length) bad('a tap key is used twice');
   for (const sc of bd.s) if (sc.t === 'tap' && segs.filter((x) => x.k === sc.k).length !== 1) bad(`tap key "${sc.k}" is not in the text once`);
@@ -581,7 +629,7 @@ export function checkBreakdown(bd, { text, answer, earlier, distractors, steps }
     for (const x of t.replace(/,/g, '').match(/\d+/g)) ints.add(Number(x));
   };
   const allowed = (t) => (!noValue(t) && values.has(key(valueOf(t)))) || (/^[\d,]+$/.test(t) && ints.has(Number(t.replace(/,/g, ''))));
-  tokensOf(`${lead}${text ?? joined} ${appended}`).forEach(allow);
+  tokensOf(`${lead}${text ?? joined}`).forEach(allow);
   tokensOf(joined).filter(allowed).forEach(allow);
   if (joined.includes('%')) allow('10');
   wordNumbers(joined).forEach((n) => allow(String(n)));
@@ -593,6 +641,10 @@ export function checkBreakdown(bd, { text, answer, earlier, distractors, steps }
     if (f.ok && f.mask && joined.includes(f.mask)) tokensOf(f.mask).forEach(allow);
     if (f.ok) continue;
     else bad(`false fact "${line}"`);
+  }
+  // A chart that reads as its number shows that number's digits.
+  for (const d of [...bd.s.map((sc) => sc.draw), bd.done.draw]) {
+    if (d?.chart && !chartErrors(d).length) for (const r of d.chart.rows) facts.push({ needs: r.n, gives: r.d.filter(Boolean) });
   }
   for (const sc of bd.s) {
     if (sc.t === 'check') sc.o.forEach((o, i) => { if (i !== sc.r) tokensOf(o).forEach(allow); });
@@ -623,12 +675,14 @@ export function checkBreakdown(bd, { text, answer, earlier, distractors, steps }
   }
 
   // 4b. A later part shows what the part it leans on asked: never a part or a number the learner has not seen.
-  for (const e of unshownErrors({ bd, text, joined, appended, earlier, strings, chains })) bad(e);
+  for (const e of unshownErrors({ bd, text, joined, earlier, strings, chains })) bad(e);
 
   // 5. Bars and number lines.
-  const ratio = /(\d+) : (\d+)(?: : (\d+))?/.exec(joined)?.slice(1).filter(Boolean)
-    ?? /(\d+) to (\d+)/.exec(joined)?.slice(1)
-    ?? /[Ff]or every (\d+) \D+?(\d+)/.exec(joined)?.slice(1);
+  // The question's own ratio first: an earlier part's answer now stands in front of it.
+  const ratioIn = (t) => /(\d+) : (\d+)(?: : (\d+))?/.exec(t)?.slice(1).filter(Boolean)
+    ?? /(\d+) to (\d+)/.exec(t)?.slice(1)
+    ?? /[Ff]or every (\d+) \D+?(\d+)/.exec(t)?.slice(1);
+  const ratio = ratioIn(text ?? joined) ?? ratioIn(joined);
   const draws = [...bd.s.map((sc) => sc.draw), bd.done.draw].filter(Boolean);
   const totalSeg = segs.find((x) => x.k === 'total');
   const total = totalSeg && tokensOf(totalSeg.t).length ? valueOf(tokensOf(totalSeg.t)[0]) : null;
@@ -669,7 +723,7 @@ export function checkBreakdown(bd, { text, answer, earlier, distractors, steps }
   // 5b. Place value charts.
   for (const d of draws.filter((x) => x.chart)) for (const e of chartErrors(d)) bad(e);
   for (const sc of bd.s.filter((x) => x.t === 'check' && x.draw?.chart)) {
-    if (/^Which place /.test(sc.ins) && sc.draw.chart.hide !== 'names') bad(`check "${sc.ins}": the chart names the places`);
+    if (/^Which (place|group|digit is in)/.test(sc.ins) && sc.draw.chart.hide !== 'names') bad(`check "${sc.ins}": the chart names the places`);
     if (sc.draw.chart.rows.length > 1) bad(`check "${sc.ins}": the chart shows the move before it is asked`);
   }
 
@@ -737,6 +791,7 @@ export function checkBreakdown(bd, { text, answer, earlier, distractors, steps }
   }
 
   errors.push(...shapeErrors(bd, steps));
+  errors.push(...noteErrors(bd));
 
   // 11. Each result is found once. Only the learner whose step slipped also gets the check about it.
   for (const sc of bd.s.filter((x) => x.t === 'check' && !x.only)) {

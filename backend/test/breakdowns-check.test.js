@@ -257,7 +257,7 @@ test('a later part that does not show what an earlier part asked is rejected', (
   const { bd, facts } = sample('DEC-8.04', (x, q) => q.templateId.endsWith('exam-rice') && q.earlier?.length === 2);
   assert.deepEqual(checkBreakdown(bd, facts), []);
   const broken = structuredClone(bd);
-  broken.text.shift();
+  broken.text = [facts.text];
   assert.ok(checkBreakdown(broken, facts).some((e) => e.includes('part (b), which is not shown')));
 });
 
@@ -291,4 +291,92 @@ test('a check whose chart names the place it asks for is rejected', () => {
   const broken = structuredClone(bd);
   delete broken.s.find(asks).draw.chart.hide;
   assert.ok(checkBreakdown(broken, facts).some((e) => e.includes('names the places')));
+});
+
+// Every kind of fact line: a corrupted copy of a real one must be refused.
+const factLine = (re) => (x) => works(x).some((s) => s.draw.lines?.some((l) => re.test(l)));
+const listEnd = (l) => l.replace(/(\d+)(?=\D*$)/, (n) => String(Number(n) + 1));
+const FACT_KINDS = [
+  ['WHL-7.11', 'a list of digits', /^Digits of /, listEnd],
+  ['WHL-7.02', 'groups of three', /^Groups of /, listEnd],
+  ['WHL-7.06', 'even endings', /^Even ends: /, listEnd],
+  ['WHL-7.06', 'odd endings', /^Odd ends: /, listEnd],
+  ['WHL-7.07', 'a list of primes', /^Primes: /, (l) => `${l}, 15`],
+  ['WHL-7.09', 'a times table', /^\d+ times table: /, listEnd],
+  ['WHL-7.07', 'the odd numbers in a range', /^Odd numbers between /, listEnd],
+  ['WHL-7.10', 'a filled digit', /^Filled /, (l) => `${l}, 999`],
+  ['WHL-7.06', 'a last digit', /^Last digit of /, listEnd],
+  ['WHL-7.13', 'a count of primes', /^Primes in /, listEnd],
+];
+for (const [node, what, re, change] of FACT_KINDS) {
+  test(`${node}: the checker rejects ${what} that is false`, () => {
+    const { bd, facts } = sample(node, factLine(re));
+    assert.deepEqual(checkBreakdown(bd, facts), []);
+    const s = works(bd).find((x) => x.draw.lines?.some((l) => re.test(l)));
+    const i = s.draw.lines.findIndex((l) => re.test(l));
+    s.draw.lines[i] = change(s.draw.lines[i]);
+    assert.ok(checkBreakdown(bd, facts).some((e) => e.startsWith('false fact')));
+  });
+}
+
+test('WHL-7.02: a figure that the number words do not say is rejected', () => {
+  const named = /^thousands: \d{3}$/;
+  const { bd, facts } = sample('WHL-7.02', (x, q) => /thousand and|thousand,/.test(q.prompt) && factLine(named)(x));
+  assert.deepEqual(checkBreakdown(bd, facts), []);
+  const s = works(bd).find((x) => x.draw.lines?.some((l) => named.test(l)));
+  s.draw.lines = s.draw.lines.map((l) => (named.test(l) ? 'thousands: 987' : l));
+  assert.ok(checkBreakdown(bd, facts).some((e) => e.startsWith('number 987 comes from nowhere')));
+});
+
+test('a later part reads story, earlier part with its stored answer, then the question', () => {
+  const { bd, facts } = sample('WHL-7.03', (x, q) => q.templateId.endsWith('exam-million') && q.earlier);
+  assert.deepEqual(checkBreakdown(bd, facts), []);
+  const joined = bd.text.map((x) => x.t ?? x).join('');
+  const [a] = facts.earlier;
+  assert.ok(joined.indexOf(a.prompt.slice(4)) > joined.indexOf('The number is'), 'the story comes first');
+  assert.ok(joined.indexOf('The answer to (a) is') < joined.indexOf('(b)'), 'the question comes last');
+  const rejected = (change, extra = facts) => {
+    const broken = structuredClone(bd);
+    change(broken);
+    assert.match(checkBreakdown(broken, extra).join('; '), /text is not the question shown/);
+  };
+  // The old order: the earlier part in front of the story.
+  const block = joined.slice(joined.indexOf('(a) '), joined.indexOf('(b) '));
+  rejected((x) => { x.text = [block + joined.replace(block, '')]; });
+  rejected(() => {}, { ...facts, earlier: [{ ...a, answer: String(Number(a.answer) + 100000) }] });
+  rejected(() => {}, { ...facts, earlier: [{ ...a, prompt: a.prompt.replace('Round', 'Cut') }] });
+});
+
+test('a slip note on a check, on two screens, or on a screen it does not fit is rejected', () => {
+  const noted = (x) => x.s.some((s) => s.t === 'work' && s.mine) && x.s.some((s) => s.t === 'check');
+  const { bd, facts } = sample('WHL-7.07', noted);
+  assert.deepEqual(checkBreakdown(bd, facts), []);
+  const corrupt = (change, says) => {
+    const broken = structuredClone(bd);
+    change(broken, broken.s.find((s) => s.t === 'work' && s.mine));
+    assert.match(checkBreakdown(broken, facts).join('; '), says);
+  };
+  corrupt((x, from) => { x.s.find((s) => s.t === 'check').mine = from.mine; }, /answered about that option/);
+  corrupt((x, from) => { x.s.push({ ...structuredClone(from), ins: 'Again.' }); }, /said twice/);
+  corrupt((x, from) => { from.mine = Object.fromEntries(Object.keys(from.mine).map((k) => [k, 'Zebras sleep standing.'])); }, /does not fit/);
+});
+
+test('WHL-7.16: "which do you keep" without the rows of primes is rejected', () => {
+  const keeps = (s) => s.t === 'check' && s.ins.startsWith('The counts differ.');
+  const { bd, facts } = sample('WHL-7.16', (x) => x.s.some(keeps));
+  assert.deepEqual(checkBreakdown(bd, facts), []);
+  delete bd.s.find(keeps).draw;
+  assert.ok(checkBreakdown(bd, facts).some((e) => e.includes('does not show what it asks about')));
+});
+
+test('a chart that has already shown the place asked for, or a group named over it, is rejected', () => {
+  const which = (s) => s.t === 'check' && s.ins.startsWith('Which place ') && s.draw?.chart;
+  const { bd, facts } = sample('WHL-7.01', (x) => x.s.some(which));
+  assert.deepEqual(checkBreakdown(bd, facts), []);
+  const shown = structuredClone(bd);
+  delete shown.s.find((s) => s.t === 'work' && s.draw.chart?.hide === 'digits').draw.chart.hide;
+  assert.ok(checkBreakdown(shown, facts).some((e) => e.includes('already shows it')));
+  const named = structuredClone(bd);
+  delete named.s.find(which).draw.chart.hide;
+  assert.ok(checkBreakdown(named, facts).some((e) => e.includes('names the places')));
 });
