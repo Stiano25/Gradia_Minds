@@ -1,5 +1,5 @@
 // "Show me" for POW-8.01: squares and square roots from tables. Table number and ten part, read, scale back.
-import { num, mark, asks, key, check, work, mineFor, tid, given, used, build, find } from './pow-lib.js';
+import { num, mark, asks, key, check, work, mineFor, tid, given, used, build, find, named } from './pow-lib.js';
 import { dec, trim } from './lib.js';
 
 // ---------- what the tables give ----------
@@ -219,5 +219,5 @@ export default {
   nodeId: 'POW-8.01',
   steps: ['Write with a ten part', 'Read the table', 'Scale back'],
   example: square('36.5', 365, 1, { answer: '1332', distractors: [] }, 'Use tables to find 36.5^2.'),
-  build: recipe,
+  build: named(recipe, { 'exam-plot-fence.1': 'cost', 'exam-root-fence.1': 'cost', 'exam-two-squares.2': 'times' }),
 };

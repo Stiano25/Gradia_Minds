@@ -1,5 +1,5 @@
 // "Show me" for POW-7.02: square a fraction. One fraction, square the top, square the bottom, simplify.
-import { num, mark, asks, key, check, work, mineFor, tid, given, used, build, find } from './pow-lib.js';
+import { num, mark, asks, key, check, work, mineFor, tid, given, used, build, find, named } from './pow-lib.js';
 import { mix, fracTxt, reduce, mixedTxt, tidy, lcm } from './lib.js';
 
 const over = (o) => (o.w ?? 0) * o.d + o.n;
@@ -224,5 +224,5 @@ export default {
   nodeId: 'POW-7.02',
   steps: ['One fraction', 'Square the top', 'Square the bottom', 'Simplest form'],
   example: plain({ w: 1, n: 1, d: 2 }, { answer: '2 1/4', distractors: [] }, 'Work out (1 1/2)^2.', 'work-out'),
-  build: recipe,
+  build: named(recipe, { 'exam-cloths.1': 'total', 'exam-tile-floor.1': 'total', 'exam-tile-floor.2': 'cost', 'exam-two-tiles.2': 'add' }),
 };

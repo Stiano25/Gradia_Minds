@@ -1,5 +1,5 @@
 // "Show me" for POW-8.02: squares and roots by calculator. Choose the key, key what is inside, round at the end.
-import { num, mark, asks, key, check, work, mineFor, tid, given, used, build, find } from './pow-lib.js';
+import { num, mark, asks, key, check, work, mineFor, tid, given, used, build, find, named } from './pow-lib.js';
 import { dec, trim, read } from './lib.js';
 
 const isqrt = (n) => { if (n < 2n) return n; let x = n, y = (x + 1n) / 2n; while (y < x) { x = y; y = (x + n / x) / 2n; } return x; };
@@ -38,7 +38,7 @@ function finish(under, t, p, dp, part, { answer = part.answer, last = true } = {
   const up = (rootAt(t, p, dp + 1).cut % 10n) >= 5n;
   return [
     work('Press equals and read the screen.', { lines: [`√${under} ≈ ${at(rootAt(t, p, q).rounded, q)}`] }, 'The screen shows many digits. Do not copy them all.', { step: 2, ...mineFor(part, slips) }),
-    check('Is the next digit five or more?', ['Yes', 'No'], up ? 'Yes' : 'No', up ? 'Yes. So the digit before it goes up.' : 'No. So the digit before it stays.', `Look just after ${places(dp)}.`, { step: 2 }),
+    check('Is the next digit five or more?', ['Yes', 'No'], up ? 'Yes' : 'No', up ? 'Yes. So the digit before it goes up.' : 'No. So the digit before it stays.', `Look just after ${places(dp)}.`, { step: 2, draw: { lines: [`√${under} ≈ ${at(rootAt(t, p, q).rounded, q)}`] } }),
     work(`Round to ${places(dp)}.`, { lines: [`√${under} ≈ [${answer}]`] }, up ? 'One more on the last place you keep.' : 'Cut off the rest.', { step: 2, ...mineFor(part, slips) }),
   ];
 }
@@ -170,10 +170,11 @@ function ladder(L, F, part, text, pulled) {
     part, shown: text,
     marks: [
       used('L', `${l} m long`, 'Tap the length of the ladder.', 'The ladder is the long sloping side.'),
+      ...(pulled ? [used('O', `${dec(F, 1)} m out`, 'Tap how far out the foot was.', 'That is where it started.')] : []),
       pulled ? used('F', '0.5 m closer', 'Tap how the foot moves.', 'The foot is nearer the wall.') : used('F', `${dec(F, 1)} m out`, 'Tap how far out the foot is.', 'That is along the ground.'),
       asks(phrase, 'The height on the wall.'),
     ],
-    short: pulled ? ['Ladder ', key('L', `${l} m long`, 'y'), ', foot pulled ', key('F', '0.5 m closer', 'y'), '. Find the ', key('asked', 'new height', 'u'), '.'] : ['Ladder ', key('L', `${l} m long`, 'y'), ', foot ', key('F', `${dec(F, 1)} m out`, 'y'), '. Find ', key('asked', phrase, 'u'), '.'],
+    short: pulled ? ['Ladder ', key('L', `${l} m long`, 'y'), ', foot ', key('O', `${dec(F, 1)} m out`, 'y'), ', pulled ', key('F', '0.5 m closer', 'y'), '. Find the ', key('asked', 'new height', 'u'), '.'] : ['Ladder ', key('L', `${l} m long`, 'y'), ', foot ', key('F', `${dec(F, 1)} m out`, 'y'), '. Find ', key('asked', phrase, 'u'), '.'],
     s: [
       work('Wall, ground and ladder make a triangle.', { lines: ['Height squared: ladder squared take away foot squared'] }, 'This is Pythagoras, with a right angle below.', { step: 0 }),
       ...(pulled ? [work('Find the new distance out.', { lines: [`${dec(F, 1)} − 0.5 = ${f}`] }, `The foot is now ${f} metres out.`, { step: 0 })] : []),
@@ -224,5 +225,5 @@ export default {
   nodeId: 'POW-8.02',
   steps: ['Choose the key', 'Key what is inside', 'Press equals, then round'],
   example: rootOne(200, { answer: '14.1', distractors: [] }, 'Use a calculator to find √200 correct to 1 decimal place.'),
-  build: recipe,
+  build: named(recipe, { 'exam-ladder.2': 'further', 'exam-field-side.2': 'further', 'exam-plot-fence.1': 'round', 'exam-plot-fence.2': 'cost' }),
 };

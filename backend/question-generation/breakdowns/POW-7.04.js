@@ -1,5 +1,5 @@
 // "Show me" for POW-7.04: square root of a whole number. What times itself, find it, check by squaring.
-import { num, mark, asks, key, check, work, mineFor, tid, given, used, build, find, times } from './pow-lib.js';
+import { num, mark, asks, key, check, work, mineFor, tid, given, used, build, find, times, named } from './pow-lib.js';
 import { MEANING, findRoot, indexForm, rootSlips } from './pow-root.js';
 
 const metres = (v, u) => `${num(v)} ${u}`;
@@ -178,5 +178,5 @@ export default {
   nodeId: 'POW-7.04',
   steps: ['Read the root sign', 'Find that number', 'One from each pair', 'Check by squaring'],
   example: plain(8, { answer: '8', distractors: [] }, 'Find √64.', 'find'),
-  build: recipe,
+  build: named(recipe, { 'std-side-perimeter.1': 'round', 'exam-factors-root-fence.2': 'round', 'exam-fence-cost.1': 'round', 'exam-fence-cost.2': 'cost', 'exam-two-plots.2': 'longer', 'exam-square-tiles.2': 'tiles' }),
 };

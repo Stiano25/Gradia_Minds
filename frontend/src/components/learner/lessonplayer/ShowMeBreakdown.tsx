@@ -2,6 +2,7 @@ import { Fragment, useEffect, useId, useRef, useState } from 'react'
 import type { CSSProperties, KeyboardEvent, ReactNode } from 'react'
 import { prettyPowers } from '@/pages/learner/player/prettyPowers'
 import { Dock } from './Dock'
+import { BlockCube, Ladder, SquareGrid } from './ShowMeShapes'
 import { Fx } from './mathFraction'
 import type { Draw, Screen, Seg, ShowMe } from './breakdowns'
 import { shownSharePhrase, shownWrote } from '@/pages/learner/player/answerBoxes'
@@ -244,6 +245,14 @@ function Chart({ draw, answered }: { draw: Extract<Draw, { chart: unknown }>; an
 
 function Drawing({ draw, answered }: { draw: Draw; answered?: boolean }) {
   if ('chart' in draw) return <Chart draw={draw} answered={answered} />
+  if ('grid' in draw || 'cube' in draw || 'ladder' in draw) {
+    return (
+      <>
+        {'grid' in draw ? <SquareGrid draw={draw} /> : 'cube' in draw ? <BlockCube draw={draw} /> : <Ladder draw={draw} />}
+        {draw.cap && <p className="tl-bd-cap"><Rich text={draw.cap} /></p>}
+      </>
+    )
+  }
   if ('bars' in draw) return <Bars draw={draw} />
   if ('line' in draw) return <NumberLine draw={draw} />
   return (
@@ -378,7 +387,7 @@ export function ShowMeBreakdown({ show, nextRound, dockEl, onStartNext, onSeen, 
               <>
                 {stepNo !== undefined ? (
                   <p className={`tl-bd-step${slip ? ' slip' : ''}`}>
-                    <span>{'nonum' in page && page.nonum ? null : <>Step {stepNo + 1} · </>}<Rich text={(steps[stepNo] ?? '').replace(/[.\s]+$/, '')} /></span>
+                    <span>{('nonum' in page && page.nonum) || ('name' in page && page.name) ? null : <>Step {stepNo + 1} · </>}<Rich text={(('name' in page && page.name) || steps[stepNo] || '').replace(/[.\s]+$/, '')} /></span>
                     {slip && <em>{mode === 'question' ? 'the step that slipped' : 'the step to practise'}</em>}
                   </p>
                 ) : (

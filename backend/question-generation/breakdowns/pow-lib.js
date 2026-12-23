@@ -2,6 +2,21 @@
 import { mark, asks, key, check, work, finish, num, mineFor } from './lib.js';
 
 export { mark, asks, key, check, work, num, mineFor };
+// A part that does something the lesson's step names do not say gets its own name on its screens.
+const NAMED = {
+  round: 'Find the distance round', cost: 'Find the cost', longer: 'Find how much longer', further: 'Find how much further',
+  tiles: 'Find how many tiles', fit: 'Find how many fit', more: 'Find how many more', diff: 'Find the difference',
+  total: 'Find the total area', add: 'Add the two areas', volume: 'Find the total volume', times: 'Compare the two areas',
+  front: 'Multiply by the front number', root: 'Find the new cube root', edge: 'Find the edge in cm', bigger: 'Find the new volume',
+};
+/** `parts`: { 'exam-compare.2': 'more' }, keyed by template and 0-based part. */
+export const named = (recipe, parts) => (args) => {
+  const bd = recipe(args);
+  const what = parts[`${args.template.id.split('/t-')[1].split('#')[0]}.${args.index}`];
+  // The screens of the first step still teach the lesson's own idea where the part asks a new one.
+  if (bd && what) for (const sc of bd.s) if (sc.t !== 'tap' && sc.step !== undefined && !(what === 'front' && sc.step === 0)) sc.name = NAMED[what];
+  return bd;
+};
 export const tid = (template) => template.id.split('/t-')[1].split('#')[0];
 // A phrase of the question that is boxed green (a given), yellow (a number used) or a name.
 export const given = (k, t, ins, say, extra = {}) => mark(k, t, 'g', ins, say, extra);

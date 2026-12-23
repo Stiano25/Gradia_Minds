@@ -1,5 +1,5 @@
 // "Show me" for POW-7.05: square root of a fraction or a decimal. Root the parts, place them, check by squaring.
-import { num, mark, asks, key, check, work, mineFor, tid, given, used, build, find } from './pow-lib.js';
+import { num, mark, asks, key, check, work, mineFor, tid, given, used, build, find, named } from './pow-lib.js';
 import { dec, trim } from './lib.js';
 
 const WORDS = ['no', 'one', 'two', 'three', 'four'];
@@ -41,7 +41,7 @@ function decRoot(d, k, part, notes, { final = part.answer } = {}) {
     work('Count the places under the root.', { lines: [`${x} has ${places(2 * k)}`] }, 'The root has half as many.', { step: 2, ...mineFor(part, notes) }),
     check('How many decimal places will the root have?', [...new Set([WORDS[k], WORDS[2 * k], WORDS[3]])], WORDS[k], `${WORDS[k][0].toUpperCase()}${WORDS[k].slice(1)}. Half of ${WORDS[2 * k]}.`,
       `Two copies of the root share ${WORDS[2 * k]}.`, { step: 2, ...mineFor(part, notes) }),
-    work(`Give ${d} that many places.`, { lines: [`√${x} = [${r}]`] }, 'Add a zero in front if you need one.', { step: 2, ...(final ? { ans: final } : {}), ...mineFor(part, notes) }),
+    work(`Give ${d} that many places.`, { lines: [`√${x} = [${r}]`] }, String(r).startsWith('0.0') ? 'A zero goes in front to make the places.' : 'Count the places from the right.', { step: 2, ...(final ? { ans: final } : {}), ...mineFor(part, notes) }),
     work('Check: square your answer.', { lines: [`${r} × ${r} = ${trim(x)}`] }, 'It gives the number back.', { step: 3, ...mineFor(part, notes) }),
   ];
 }
@@ -193,5 +193,5 @@ export default {
   nodeId: 'POW-7.05',
   steps: ['Read the root sign', 'Root the numbers', 'Place the root', 'Check by squaring'],
   example: fracPlain(3, 4, { answer: '3/4', distractors: [] }, 'Find √(9/16).', 'root'),
-  build: recipe,
+  build: named(recipe, { 'std-two-parts.1': 'round', 'exam-carpet.1': 'round', 'exam-carpet.2': 'cost', 'exam-two-mats.2': 'longer', 'exam-frac-bed.2': 'tiles', 'exam-frac-bed.3': 'tiles', 'exam-tiles-bed.2': 'tiles', 'exam-tiles-bed.3': 'tiles' }),
 };

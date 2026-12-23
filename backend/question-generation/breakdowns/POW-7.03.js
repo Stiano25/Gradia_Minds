@@ -1,5 +1,5 @@
 // "Show me" for POW-7.03: square a decimal. Square the digits, count the places, put the point in.
-import { mark, asks, key, check, work, mineFor, tid, given, used, build, find, times } from './pow-lib.js';
+import { mark, asks, key, check, work, mineFor, tid, given, used, build, find, times, named } from './pow-lib.js';
 import { dec, trim, num } from './lib.js';
 
 const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six'];
@@ -22,7 +22,7 @@ const which = (ins, x, ok) => check(ins, [`${x} × ${x}`, `${x} × 2`, `${x} + $
 function square(n, p, part, notes, extra = {}) {
   const x = dec(n, p);
   const value = dec(n * n, 2 * p);
-  const short = String(n * n).length <= 2 * p;
+  const short = String(n * n).length < 2 * p;
   return [
     work('First make it a whole number.', { lines: [`${x} = ${n}/${10 ** p}`] }, `So the digits are ${n}. Set the point aside.`, { step: 0 }),
     work('Square those digits.', { lines: times(n, n) }, 'The point goes back afterwards.', { step: 0, ...mineFor(part, notes) }),
@@ -179,5 +179,5 @@ export default {
   nodeId: 'POW-7.03',
   steps: ['Square the digits', 'Count the places', 'Place the point'],
   example: plain(7, 1, { answer: '0.49', distractors: [] }, 'Work out (0.7)^2.', 'work-out'),
-  build: recipe,
+  build: named(recipe, { 'exam-floor-cost.1': 'total', 'exam-floor-cost.2': 'cost', 'exam-two-tiles.2': 'add', 'exam-mats-hall.1': 'total' }),
 };

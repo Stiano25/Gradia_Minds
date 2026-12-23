@@ -1,5 +1,5 @@
 // "Show me" for POW-9.01: cubes. Write three copies, multiply two, then multiply once more.
-import { num, check, work, mineFor, tid, given, used, asks, key, build, times } from './pow-lib.js';
+import { num, check, work, mineFor, tid, given, used, asks, key, build, times, named } from './pow-lib.js';
 import { dec } from './lib.js';
 
 const mul = (a, b, end = false) => (a === 10 || b === 10 ? [`${num(a)} × ${num(b)} = ${end ? `[${num(a * b)}]` : num(a * b)}`] : times(a, b, end));
@@ -67,7 +67,7 @@ function decimal(k, part, text) {
       work('Multiply the first two.', { lines: [...(k > 12 || k === 12 ? [`${x} = ${k}/10`] : []), `${k} × ${k} = ${k * k}`, `${x} × ${x} = ${sq}`] }, 'One decimal place each makes two places.', { step: 1, ...said }),
       check(`How many decimal places in ${sq} × ${x}?`, ['one', 'two', 'three'], 'three', 'Three. Two places and one more.', 'Add the places of both numbers.', { step: 2 }),
       work('Multiply the digits without points.', { lines: mul(k * k, k) }, 'The point goes back in next.', { step: 2, ...said }),
-      work('Put three decimal places back.', { lines: [`${sq} × ${x} = [${part.answer}]`] }, 'Add zeros in front if you need them.', { step: 2, ans: part.answer, ...said }),
+      work('Put three decimal places back.', { lines: [`${sq} × ${x} = [${part.answer}]`] }, String(part.answer).startsWith('0.0') ? 'Zeros go in front to make the places.' : 'Count the places from the right.', { step: 2, ans: part.answer, ...said }),
     ],
     lines: [`${x} × ${x} × ${x} = [${part.answer}]`], sub: `The answer is ${part.answer}.`,
   });
@@ -164,6 +164,7 @@ function coefficient(n, c, part, text) {
     s: [
       work('(a) found the cube.', { lines: [`${n}^3 = ${v}`] }, 'So you know what x cubed is.', { step: 2 }),
       check(`What does ${c}x^3 mean?`, [`${c} × ${v}`, `(${c} × ${n})^3`, `${c} + ${v}`], `${c} × ${v}`, 'Yes. Cube first, then times.', 'The small number sits on x only.', { step: 2 }),
+      work('Only x gets copied.', { lines: [`One ${c}, then three ${n}s`, `${c} × ${n} × ${n} × ${n}`] }, `The ${c} is there once.`, { step: 0, ...mineFor(part, { 7: `Only x is cubed, not the ${c}.` }) }),
       work('Multiply the cube by the front number.', { lines: mul(v, c, true) }, `That is ${c} lots of ${v}.`, { step: 2, ans: part.answer, ...said }),
     ],
     lines: [`${c} × ${v} = [${num(t)}]`], sub: `The value is ${num(t)}.`,
@@ -190,5 +191,5 @@ export default {
   nodeId: 'POW-9.01',
   steps: ['Write three copies', 'Multiply two', 'Multiply once more'],
   example: plain(4, { answer: '64', distractors: [] }, 'Work out 4^3.', 'work-out'),
-  build: recipe,
+  build: named(recipe, { 'exam-dice-word.1': 'more', 'exam-coefficient.1': 'front', 'exam-boxes-packed.1': 'volume' }),
 };

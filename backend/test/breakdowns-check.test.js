@@ -286,6 +286,15 @@ test('a place value chart whose digits are not the number is rejected', () => {
   assert.ok(corrupt((c) => { c.cols[0] -= 1; }).some((e) => e.includes('skip a place')));
 });
 
+test('"a zero goes in front" is rejected where no zero is added', () => {
+  const { bd, facts } = sample('POW-7.03', (x) => x.s.some((s) => s.after?.includes('write zeros in front')));
+  assert.deepEqual(checkBreakdown(bd, facts), []);
+  const broken = structuredClone(bd);
+  const other = broken.s.find((s) => s.t === 'work' && s.draw.lines?.some((l) => l.includes('=')) && !s.draw.lines.some((l) => /= \[?0\.0/.test(l)) && !/^\[?0\.0/.test(String(s.ans ?? '')));
+  other.after = 'Too few digits, so write zeros in front.';
+  assert.ok(checkBreakdown(broken, facts).some((e) => e.includes('no zero is put in front')));
+});
+
 test('a check whose chart names the place it asks for is rejected', () => {
   const asks = (s) => s.t === 'check' && s.ins.startsWith('Which place ') && s.draw?.chart;
   const { bd, facts } = sample('DEC-7.01', (x) => x.s.some(asks));

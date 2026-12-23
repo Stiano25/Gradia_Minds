@@ -441,7 +441,9 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
   const showMe = offer && seenShowMe !== roundKey ? { label: offer.label, stepNo: offer.mode === 'step' && offer.step !== null ? offer.step + 1 : undefined } : undefined
   const openShowMe = () => setShowing(offer)
   const namesOnly = !!offer?.bd.s.some((s) => s.t !== 'tap' && s.nonum)
-  const slipName = namesOnly && offer && offer.step !== null ? offer.steps[offer.step] : undefined
+  // A screen on the slipped step may carry its own name ("Find the difference"); round done says the same one.
+  const ownName = offer?.bd.s.flatMap((s) => (s.t !== 'tap' && s.step === offer.step && s.name ? [s.name] : []))[0]
+  const slipName = ownName ?? (namesOnly && offer && offer.step !== null ? offer.steps[offer.step] : undefined)
   const [leaving, setLeaving] = useState(false)
   const queueStrip = usePlayerStrip()
   const strip = sample ? null : queueStrip

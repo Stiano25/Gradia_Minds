@@ -1,5 +1,5 @@
 // "Show me" for POW-9.02: cube roots by prime factors. Split into primes, share each power by 3, multiply what is left.
-import { num, mark, asks, key, check, work, mineFor, tid, given, used, build, find, times } from './pow-lib.js';
+import { num, mark, asks, key, check, work, mineFor, tid, given, used, build, find, times, named } from './pow-lib.js';
 import { indexForm } from './pow-root.js';
 
 const mul = (a, b, end = false) => (a === 10 || b === 10 ? [`${num(a)} × ${num(b)} = ${end ? `[${num(a * b)}]` : num(a * b)}`] : times(a, b, end));
@@ -193,5 +193,5 @@ export default {
   nodeId: 'POW-9.02',
   steps: ['Split into primes', 'Share the powers', 'Multiply what is left'],
   example: root(216, { answer: '6', distractors: [] }, 'Find the cube root of 216.', { phrase: 'cube root of 216', say: 'A number cubed makes 216.' }),
-  build: recipe,
+  build: named(recipe, { 'exam-times-1000.1': 'root', 'exam-given-primes.1': 'root', 'exam-litres-word.2': 'edge', 'exam-container-word.1': 'bigger' }),
 };

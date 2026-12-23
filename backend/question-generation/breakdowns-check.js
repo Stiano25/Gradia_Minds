@@ -517,6 +517,14 @@ function noteErrors(bd) {
       if (![...stems(line)].some((w) => shown.has(w))) out.push(`the note "${line}" does not fit "${sc.ins}"`);
     }
   }
+  // "A zero goes in front" is said only under a result that really has one: 0.0… or a padded 007.
+  const added = /\b(write|put|add)\b[^.]*\bzeros? in front\b|\bzeros? (goes|go) in front\b/i;
+  for (const sc of bd.s) {
+    const said = [sc.after, sc.draw?.cap, ...Object.values(sc.mine || {})].find((t) => t && added.test(t));
+    if (!said) continue;
+    const results = [sc.ans, sc.is, ...(sc.draw?.lines ?? []).map((l) => l.split(/[=≈]/).pop())];
+    if (!results.some((r) => r !== undefined && /^\[?0(\.0|\d)/.test(String(r).trim()))) out.push(`"${said}": no zero is put in front here`);
+  }
   // "Which do you keep?" needs what it keeps from on the same screen.
   for (const sc of bd.s.filter((x) => x.t === 'check' && /counts differ|primes do you take|do you keep\?|grew alike/i.test(x.ins))) {
     if (!sc.draw?.lines?.length) out.push(`check "${sc.ins}" does not show what it asks about`);
@@ -558,7 +566,7 @@ export function checkBreakdown(bd, { text, answer, earlier, stem, distractors, s
     for (const r of d.chart?.rows || []) { groups.push([r.n]); if (r.tag) groups.push([r.tag]); }
   };
   for (const sc of bd.s) {
-    for (const f of ['ins', 'after', 'ok', 'no', 'ans']) if (sc[f] !== undefined) groups.push([sc[f]]);
+    for (const f of ['ins', 'after', 'ok', 'no', 'ans', 'name']) if (sc[f] !== undefined) groups.push([sc[f]]);
     drawStrings(sc.draw);
     for (const line of Object.values(sc.mine || {})) groups.push([line]);
   }

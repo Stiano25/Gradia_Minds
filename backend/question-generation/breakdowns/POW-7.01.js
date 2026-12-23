@@ -1,5 +1,5 @@
 // "Show me" for POW-7.01: square a whole number. The small 2 means two copies, multiplied.
-import { num, mark, asks, key, check, work, mineFor, tid, given, used, build, find, times } from './pow-lib.js';
+import { num, mark, asks, key, check, work, mineFor, tid, given, used, build, find, times, named } from './pow-lib.js';
 
 const sq = (n) => `${n}^2`;
 const two = (n) => `${n} × ${n}`;
@@ -190,7 +190,7 @@ function difference(n, r, part, text) {
     ],
     short: ['Find the ', key('asked', 'difference', 'u'), ': exact area (side ', key('n', `${n} m`, 'g'), ') and ', key('r', two(r), 'y'), '.'],
     s: [
-      work('(a) asked for the estimate.', { lines: [`${two(r)} = ${y}`] }, 'That is the near area.', { step: 1 }),
+      work('(a) asked for the estimate.', { lines: [`${two(r)} = ${y}`] }, 'That is the estimate.', { step: 1 }),
       work('(b) asked for the exact area.', { lines: [`${two(n)} = ${x}`] }, 'That is the true area.', { step: 1 }),
       check('How do you find the difference?', ['Take the smaller from the bigger', 'Add the two areas'], 'Take the smaller from the bigger',
         'Yes. A difference is a gap.', 'A difference says how far apart two numbers are.', { step: 2 }),
@@ -258,5 +258,5 @@ export default {
   nodeId: 'POW-7.01',
   steps: ['Read the square', 'Write two copies', 'Multiply'],
   example: plain(7, { answer: '49', distractors: [] }, 'Work out 7^2.', 'work-out'),
-  build: recipe,
+  build: named(recipe, { 'exam-compare.2': 'more', 'exam-floor-cost.2': 'cost', 'exam-two-boards.2': 'fit', 'exam-estimate-area.2': 'diff' }),
 };
