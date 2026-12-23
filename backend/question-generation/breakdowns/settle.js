@@ -105,7 +105,7 @@ function sumMethod(expr) {
 function checkMethod(sc) {
   if (sc.ins.startsWith('Flip ') || /flipped\?$|reciprocal of /.test(sc.ins)) return 'flip';
   if (/with bottom \d+\?$/.test(sc.ins)) return 'rewrite';
-  if (sc.ins.endsWith('in simplest form?')) return 'simplest';
+  if (/\d\/\d+ in simplest form\?$/.test(sc.ins)) return 'simplest';
   if (sc.ins.endsWith('as a mixed number?')) return 'mixed';
   if (sc.ins.endsWith('as an improper fraction?')) return 'improper';
   // "How many 4/9 fit in 1 whole?" is a flip. With 1 on top it can be counted in the head.

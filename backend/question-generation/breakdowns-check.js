@@ -175,7 +175,7 @@ function methodOfSum(expr) {
   return a === '1' || b === '1' ? null : 'whole';
 }
 const ASKED_BY_NAME = [
-  [/^Flip |flipped\?$|reciprocal of /, 'flip'], [/with bottom \d+\?$/, 'rewrite'], [/in simplest form\?$/, 'simplest'],
+  [/^Flip |flipped\?$|reciprocal of /, 'flip'], [/with bottom \d+\?$/, 'rewrite'], [/\d\/\d+ in simplest form\?$/, 'simplest'],
   [/as a mixed number\?$/, 'mixed'], [/as an improper fraction\?$/, 'improper'],
 ];
 const methodOfCheck = (sc) => ASKED_BY_NAME.find(([re]) => re.test(sc.ins))?.[1]

@@ -185,6 +185,6 @@ export function tidy(res, final, step) {
   return [
     check(smaller ? `What is ${raw} in simplest form?` : `What is ${raw} as a mixed number?`, options, final,
       `${final}. It has the same value as ${raw}.`, no, { step, only: 1, is: raw, draw: { lines: [`${raw} = ?`] } }),
-    work(ins, { lines: [chain.join(' = ')] }, smaller ? 'Same amount, written as simply as possible.' : `${low.d} of those pieces make 1 whole one.`, { step, ans: final }),
+    work(ins, { lines: [chain.join(' = ')] }, smaller ? 'Same amount, written as simply as possible.' : `${low.d} of those pieces make 1 whole.`, { step, ans: final }),
   ];
 }

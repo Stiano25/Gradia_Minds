@@ -48,7 +48,7 @@ function walk({ text, qty, amt, qtyT, amtT, after = {}, asked, top, per, many, b
     s.push(work('Divide to get the amount for one.', { lines: [`${num(amt)} ÷ ${num(qty)} = *${ans}*`] }, `${num(qty)} equal shares, and each one is the answer for one.`, { step: 1, ...slips }));
   } else {
     const part = rem / qty;
-    s.push(work('Give each one whole ones first.', { lines: [`${num(qty)} × ${floor} = ${num(qty * floor)}`, `${num(amt)} − ${num(qty * floor)} = ${rem}`] },
+    s.push(work('Share out whole numbers first.', { lines: [`${num(qty)} × ${floor} = ${num(qty * floor)}`, `${num(amt)} − ${num(qty * floor)} = ${rem}`] },
       `Each gets ${floor}, and ${rem} is left to share.`, { step: 1 }));
     s.push(work('Share what is left over.', { lines: [`${rem} ÷ ${num(qty)} = ${part}`, `${floor} + ${part} = *${ans}*`] }, 'Sharing the rest gives a decimal.', { step: 1, ...slips }));
   }
