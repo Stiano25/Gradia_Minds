@@ -430,7 +430,9 @@ function fitRecap(stage: HTMLElement): () => void {
   const sheet = sheetTop(stage)
   if (!recap || !sheet || stage.dataset.tight) return stop
   const { root } = sheet
-  if (lowestOnCard(stage) + root.scrollTop <= sheet.top - 2) return stop
+  // The recap scrolled after each note as it was written; a finished one rests at the top, title and all.
+  const toTop = () => root.scrollTo?.({ top: 0, behavior: 'smooth' })
+  if (lowestOnCard(stage) + root.scrollTop <= sheet.top - 2) { toTop(); return stop }
   const rows = [...recap.querySelectorAll<HTMLElement>(':scope > .tl-eq')]
   const notes = [...stage.querySelectorAll<HTMLElement>('[data-note]')]
   if (!rows.length || notes.some((n) => !specOf.has(n))) return stop
@@ -518,7 +520,10 @@ function fitRecap(stage: HTMLElement): () => void {
       return bandOf(middle(n), boxes) === bands[i]
     })
     const sameOrder = order.every((i, k) => !k || middle(notes[order[k - 1]]) <= middle(notes[i]))
-    if (!clear || !sameOrder || lowestOnCard(stage) > sheet.top - 4) { undo(); return false }
+    // A highlight reaches a little past its row: the first row also stays clear of the screen label.
+    const tag = stage.querySelector(':scope > .tl-stage-tag')?.getBoundingClientRect()
+    const clearOfTag = !tag || rows[0].getBoundingClientRect().top >= tag.bottom + 8 * screenZoom
+    if (!clear || !sameOrder || !clearOfTag || lowestOnCard(stage) > sheet.top - 4) { undo(); return false }
     notes.forEach((n) => { const fitted = lastPlaced.get(n); if (fitted) fitted.pinned = true })
     // Kept: the notes on screen are told to look again, and find the spots just chosen.
     notes.forEach((n, i) => { n.style.cssText = was[i].css })
@@ -526,7 +531,8 @@ function fitRecap(stage: HTMLElement): () => void {
     return true
   }
   const next = (i: number) => {
-    if (i >= tries.length || spent > FIT_BUDGET_MS) return
+    // Nothing clean: the card is left as it was, shown from the top, and "More below" takes over.
+    if (i >= tries.length || spent > FIT_BUDGET_MS) { toTop(); return }
     const t0 = performance.now()
     if (attempt(tries[i])) return
     spent += performance.now() - t0
