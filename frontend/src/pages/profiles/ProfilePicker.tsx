@@ -20,7 +20,7 @@ const isAdminProfile = (profile?: FamilyProfile | null) => (profile?.role as str
 export const ProfilePicker = () => {
   const navigate = useNavigate()
   const location = useLocation()
-  const { enterProfile, logout, initializeAuth } = useAuthStore()
+  const { enterProfile, logout, initializeAuth, notMe } = useAuthStore()
 
   const [profiles, setProfiles] = useState<FamilyProfile[]>([])
   const [parentProfile, setParentProfile] = useState<FamilyProfile | null>(null)
@@ -100,6 +100,11 @@ export const ProfilePicker = () => {
       setLoading(false)
     }
   }
+
+  // The phone is changing hands (from the parent area, or a brother or sister in "Not me"): end that turn.
+  useEffect(() => {
+    if ((location.state as { handPhone?: boolean } | null)?.handPhone) notMe()
+  }, [location.state, notMe])
 
   // A child with no PIN yet chooses their own picture and PIN (first login), not the parent
   const startChildSetup = async (profile: FamilyProfile) => {

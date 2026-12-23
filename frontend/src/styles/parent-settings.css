@@ -190,3 +190,11 @@
   .ph-split-settings .lg-pin .lg-dots { margin: 6px 0 2px; }
   .ph-split-settings .lg-pin .lg-pin-msg { min-height: 0; margin: 0; }
 }
+
+/* After paying, with more than one child: tap who gets the phone. */
+.pl-who { width: 100%; margin-top: 28px; text-align: center; }
+.pl-who h2 { margin: 0 0 14px; font-size: 18px; font-weight: 600; color: #F3F2F7; }
+.pl-who-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.pl-kid { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 96px; padding: 10px 4px; border: 0; border-radius: 18px; background: transparent; color: #F3F2F7; font-family: inherit; font-size: 16px; font-weight: 600; line-height: 1.2; cursor: pointer; overflow-wrap: anywhere; }
+.pl-kid:hover, .pl-kid:focus-visible { background: rgba(255, 255, 255, 0.07); outline: none; box-shadow: inset 0 0 0 2px #14D466; }
+.pl-kid:active { transform: scale(0.97); }

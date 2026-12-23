@@ -601,3 +601,7 @@ a.ph-pace:active { opacity: 0.85; }
   .ph-tg-body .ph-tg-usual { margin-top: 20px; }
   .ph-tg-body .ph-tg-why { margin-top: 12px; }
 }
+
+/* Two small links on one line over the main button: the together time and the child's lessons. */
+.ph-links { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 16px; }
+button.ph-hand { border: 0; background: none; padding: 0 4px; font-family: inherit; color: var(--ph-text); font-weight: 600; cursor: pointer; }
