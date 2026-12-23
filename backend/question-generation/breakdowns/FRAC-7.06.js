@@ -4,14 +4,14 @@ import { one, operand, answered, spot, tapping, product, assemble, withEarlier }
 
 const about = (o) => (o.whole ? `${o.t} is a whole number.` : means(o.o));
 
-function times(x, y, part, text, { asked, sub, ins, say, at, area }) {
+function times(x, y, part, text, { asked, sub, ins, say, at, area, why }) {
   const sx = at?.[0] ?? spot(text, x.t);
   const sy = at?.[1] ?? (x.t === y.t ? spot(text, y.t, true) : spot(text, y.t));
   const tapped = tapping(text, [
     { k: 'x', t: x.t, at: sx, ins: ins?.[0] ?? 'Tap one of the numbers.', say: say?.[0] ?? about(x) },
     { k: 'y', t: y.t, at: sy, ins: ins?.[1] ?? 'Tap the other number.', say: say?.[1] ?? about(y) },
   ], asked);
-  return assemble(tapped, x, y, product(x, y, 'mixed', part, { area }), sub, part);
+  return assemble(tapped, x, y, product(x, y, 'mixed', part, { area, why }), sub, part);
 }
 
 const AREA = ['What is the area', 'Area is length times width.'];
@@ -32,8 +32,8 @@ const ASKED = {
 };
 // Part (b): the number to multiply the answer to (a) by.
 const SECOND = {
-  't-exam-garden-word': { phrase: 'How much fertiliser', say: 'You want the kilograms for the whole bed.', one: 'One square metre needs this much.', ins: 'Tap the fertiliser for one square metre.', sub: (a) => `The bed needs ${a} kg of fertiliser.` },
-  't-exam-wall-word': { phrase: 'How many litres of paint', say: 'You want the paint for the whole wall.', one: 'One square metre needs this much.', ins: 'Tap the paint for one square metre.', sub: (a) => `The wall needs ${a} litres of paint.` },
+  't-exam-garden-word': { why: 'Every square metre needs that much.', phrase: 'How much fertiliser', say: 'You want the kilograms for the whole bed.', one: 'One square metre needs this much.', ins: 'Tap the fertiliser for one square metre.', sub: (a) => `The bed needs ${a} kg of fertiliser.` },
+  't-exam-wall-word': { why: 'Every square metre needs that much.', phrase: 'How many litres of paint', say: 'You want the paint for the whole wall.', one: 'One square metre needs this much.', ins: 'Tap the paint for one square metre.', sub: (a) => `The wall needs ${a} litres of paint.` },
   't-exam-flour-word': { phrase: 'What mass is that', say: 'You want the new, bigger mass.', one: 'The shop takes that many times as much.', ins: 'Tap how many times as much.', sub: (a) => `The shop buys ${a} kg.` },
   't-exam-bean-word': { phrase: 'How many acres is that', say: 'You want the acres with maize.', one: 'Maize takes that part of the bean land.', ins: 'Tap the part planted with maize.', sub: (a) => `Maize covers ${a} acres.` },
 };
@@ -73,6 +73,7 @@ function recipe({ template, params, part, index, text }) {
       ins: ['Tap your answer from part (a).', second.ins],
       say: [`Part (a) gave ${x.t}.`, second.one],
       at: [spot(shown, x.t, true), spot(before, y.t, true)],
+      why: second.why,
     });
   }
   const x = operand(params.a), y = operand(params.b);

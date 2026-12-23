@@ -72,7 +72,7 @@ function screens(text, a, phrase, part, { product } = {}) {
     s.push(work(low.d === 1 ? 'Write it as a whole number.' : 'Write it as simply as possible.', { lines: [steps.join(' = ')] }, why, { step: 3, ans: final, ...mine }));
   }
   return {
-    text: seg, ...shorten(seg, ['Partner of ', key('x', a.t, 'g'), ' that makes 1 = ?']), s,
+    text: seg, ...shorten(seg, [key('x', a.t, 'g'), ' × ? = 1']), s,
     done: { draw: { lines: [`${times} = 1`, plain ? `[${final}]` : `${flipped} = [${final}]`] }, sub: `The reciprocal of ${a.t} is ${final}.` }, ans: part.answer,
   };
 }

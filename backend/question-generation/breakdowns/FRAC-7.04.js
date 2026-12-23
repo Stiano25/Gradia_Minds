@@ -42,7 +42,7 @@ function convert(ops, wholes, step) {
     const slips = [...new Set([`${w + n}/${d}`, `${w * d}/${d}`, `${w * n + d}/${d}`])].filter((t) => t !== right).slice(0, 2);
     s.push(check(`What is ${f.t} as an improper fraction?`, [right, ...slips], right,
       `${right}. ${w} × ${d}, then add ${n}.`, 'Whole number times the bottom, then add the top.',
-      { ...(step !== undefined && { step }), only: 1, is: f.t, draw: { lines: [`${f.t} = ?`] } }));
+      { ...(step !== undefined && { step, only: 1 }), is: f.t, draw: { lines: [`${f.t} = ?`] } }));
   }
   const lines = [...new Set(ops.filter((o) => o.mixed || (wholes && o.whole)).map((o) => `${o.t} = ${o.n}/${o.d}`))];
   if (lines.length) {
@@ -56,14 +56,14 @@ function convert(ops, wholes, step) {
  * The screens that multiply x by y.
  * kind: 'whole' (7.04), 'fraction' (7.05), 'mixed' (7.06). Returns the screens and the last worked line.
  */
-export function product(x, y, kind, part, { cancel, area } = {}) {
+export function product(x, y, kind, part, { cancel, area, why } = {}) {
   const final = part.answer;
   const s = [];
   const res = { n: x.n * y.n, d: x.d * y.d };
   const answer = mixedTxt(res);
   if (answer !== final) throw new Error(`worked out ${answer}, the answer is ${final}`);
   s.push(check('Which sum finds it?', [`${x.t} × ${y.t}`, `${x.t} + ${y.t}`], `${x.t} × ${y.t}`,
-    area ? `${x.t} × ${y.t}. Length times width.` : `${x.t} × ${y.t}. Of and lots of mean times.`, area ? 'Area is length times width, not add.' : 'Lots of an amount, or part of it, means times.', { ...(kind === 'whole' && { step: 0 }) }));
+    why ? `${x.t} × ${y.t}. ${why}` : area ? `${x.t} × ${y.t}. Length times width.` : `${x.t} × ${y.t}. Of and lots of mean times.`, area ? 'Area is length times width, not add.' : 'Lots of an amount, or part of it, means times.', { ...(kind === 'whole' && { step: 0 }) }));
 
   // Will it grow or shrink? Judged by the second number against 1.
   const other = y.n !== y.d ? [x, y] : [y, x];
@@ -77,7 +77,7 @@ export function product(x, y, kind, part, { cancel, area } = {}) {
   }
 
   if (kind === 'mixed') s.push(...convert([x, y], true, 0));
-  else s.push(...convert([x, y], false, 1));
+  else s.push(...convert([x, y], false));
 
   const k = kind === 'whole' ? [x, y].find((o) => o.whole) : null;
   if (k) {
@@ -191,12 +191,12 @@ function twice(part, text) {
   const s = [
     check('Which sum finds twice an amount?', [`${a.t} + ${a.t}`, `${a.t} + 1`], `${a.t} + ${a.t}`,
       'Yes. Twice means the amount and the same again.', 'Twice is two lots, not one more.', { step: 0 }),
-    ...convert([a], false, 1),
+    ...convert([a], false),
     check(`What is ${sum}?`, [...new Set([raw, `${a.n + a.n}/${a.d + a.d}`, `${a.n + 1}/${a.d}`])], raw,
       `${raw}. Add the tops, keep the bottom.`, `Keep the bottom, ${a.d}. Add the tops.`,
-      { step: 1, only: 1, is: sum, draw: { lines: [`${sum} = ?`] } }),
+      { is: sum, draw: { lines: [`${sum} = ?`] } }),
     work('Add the two lots.', { lines: [`${sum} = ${raw === part.answer ? `[${raw}]` : raw}`] }, 'The tops add up. The bottom does not change.',
-      { step: 1, ...(raw === part.answer && { ans: part.answer }) }),
+      { ...(raw === part.answer && { ans: part.answer }) }),
     ...tidy({ n: 2 * a.n, d: a.d }, part.answer, 3),
   ];
   const short = [key('x', 'twice', 'g'), ' ', key('y', a.t, 'y'), ' litres = ?'];
@@ -226,11 +226,11 @@ function moreUniforms(extra, f, part, text) {
     check('What do you need to find first?', ['Cloth for the extra uniforms', 'Cloth for one uniform'], 'Cloth for the extra uniforms',
       'Yes. Then add it to the first order.', 'One uniform is already given. Find the extra cloth.', { step: 0 }),
     work(`Cloth for the ${extra} extra uniforms.`, { lines: [`${extra} × ${y.n}/${y.d} = ${moreT}`] }, 'Multiply the top. The bottom stays.', { step: 1 }),
-    ...convert([a], false, 1),
+    ...convert([a], false),
     ...(a.d === L && y.d === L ? [] : [work('Give both amounts the same bottom.', { lines: [[`${a.n}/${a.d}`, `${first}/${L}`], [moreT, `${added}/${L}`]].filter(([p, q]) => p !== q).map((p) => p.join(' = ')) }, 'Now the pieces are the same size.')]),
     check(`What is ${sum}?`, [...new Set([raw, `${total.n}/${2 * L}`, `${total.n + 1}/${L}`])], raw,
-      `${raw}. Add the tops, keep the bottom.`, `Keep the bottom, ${L}. Add the tops.`, { step: 1, only: 1, is: sum, draw: { lines: [`${sum} = ?`] } }),
-    work('Add the two amounts of cloth.', { lines: [`${sum} = ${raw}`] }, 'First order plus the extra cloth.', { step: 1, ...mineFor(part, { 3: 'Lots of means times, not add.' }) }),
+      `${raw}. Add the tops, keep the bottom.`, `Keep the bottom, ${L}. Add the tops.`, { is: sum, draw: { lines: [`${sum} = ?`] } }),
+    work('Add the two amounts of cloth.', { lines: [`${sum} = ${raw}`] }, 'First order plus the extra cloth.', { ...mineFor(part, { 3: 'Lots of means times, not add.' }) }),
     ...tidy(total, part.answer, 3),
   ];
   return { text: tapped.seg, ...shorten(tapped.seg, [key('z', a.t, 'y'), ' + ', key('x', `${extra}`, 'g'), ' × ', key('y', y.t, 'y'), ' = ?']), s: [...tapped.taps, ...s], done: { draw: { lines: [`${sum} = ${raw}`, `= [${part.answer}]`] }, sub: `The whole order needs ${part.answer} metres of cloth.` }, ans: part.answer };

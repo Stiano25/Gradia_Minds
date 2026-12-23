@@ -24,7 +24,7 @@ function compare({ x, y, pick, asked, part, text }) {
     { k: 'b', t: second.t, m: 'y', after: first.t, ins: 'Tap the other fraction.', say: means(b) },
     { k: 'asked', t: asked, m: 'u', ins: 'Tap what the question asks for.', say: `You must pick the one that is ${comp}.` },
   ]);
-  const short = [key('a', mix(a), 'g'), ' or ', key('b', mix(b), 'y'), `: which is ${comp}?`];
+  const short = [`Which is ${comp}: `, key('a', mix(a), 'g'), ' or ', key('b', mix(b), 'y'), '?'];
   const ans = part.answer;
   const s = [...taps];
   const done = (lines) => ({ draw: { lines }, sub: `${mix(win)} is ${word === 'more' ? 'bigger' : word} than ${mix(lose)}.` });
