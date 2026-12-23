@@ -3,8 +3,9 @@ const KEY = 'gradia-onboard-child'
 
 export interface ChildPrefill {
   name: string
-  gid: string
   grade: number
+  birthMonth?: number
+  birthYear?: number
   /** The parent account that signed up: nobody else gets these details. */
   parentId: string
 }
@@ -35,7 +36,7 @@ export function readChildPrefill(parentId: string): ChildPrefill | null {
       clearChildPrefill()
       return null
     }
-    return typeof d.name === 'string' && typeof d.gid === 'string' && [7, 8, 9].includes(d.grade) ? d : null
+    return typeof d.name === 'string' && [7, 8, 9].includes(d.grade) ? d : null
   } catch {
     return null
   }

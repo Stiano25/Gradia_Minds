@@ -312,11 +312,16 @@ export const ProfilePicker = () => {
     if (!parentUnlockToken) throw Object.assign(new Error('PIN needed'), { status: 401 })
     try {
       const res = await api.profiles.createChild(data, parentUnlockToken)
-      return { gradiaId: res.child?.gradiaId ?? null }
+      return { id: res.child?.id, gradiaId: res.child?.gradiaId ?? null }
     } catch (err: any) {
       if (err.status === 401 || err.status === 403) setParentUnlockToken(null)
       throw err
     }
+  }
+
+  const wizardRename = async (childId: string, gradiaId: string) => {
+    if (!parentUnlockToken) throw Object.assign(new Error('PIN needed'), { status: 401 })
+    await api.profiles.updateChild(childId, { gradiaId }, parentUnlockToken)
   }
 
   const learners = profiles.filter((p) => p.role !== 'parent' && !isAdminProfile(p))
@@ -379,6 +384,7 @@ export const ProfilePicker = () => {
         onSetPin={wizardSetPin}
         onUnlock={wizardUnlock}
         onCreate={wizardCreate}
+        onRename={wizardRename}
         onFinish={() => {
           setOnboard(false)
           loadProfiles()
@@ -567,6 +573,7 @@ export const ProfilePicker = () => {
           onSetPin={wizardSetPin}
           onUnlock={wizardUnlock}
           onCreate={wizardCreate}
+          onRename={wizardRename}
           onFinish={() => {
             setShowAddChildModal(false)
             loadProfiles()

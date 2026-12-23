@@ -1,3 +1,4 @@
+// Not in the sign-up flow at present; kept so the screen can come back.
 import { useEffect, useState } from 'react'
 import { Check, IdCard, Lock } from 'lucide-react'
 import { api } from '@/lib/api'

@@ -249,7 +249,7 @@
 /* Stacked fractions and recurring decimals (display only, see mathFraction). Same size as the words round them. */
 .tl-fr { display: inline; white-space: nowrap; margin: 0 .08em; }
 .tl-fr-w { margin-right: .18em; }
-.tl-fr-s { display: inline-flex; flex-direction: column; align-items: stretch; text-align: center; vertical-align: middle; line-height: 1; margin: -.46em 0; }
+.tl-fr-s { display: inline-flex; flex-direction: column; align-items: stretch; text-align: center; vertical-align: middle; line-height: 1; margin: .08em 0; }
 .tl-fr-n { display: block; padding: 0 .14em .02em; border-bottom: .08em solid currentColor; line-height: .92; }
 .tl-fr-d { display: block; padding: .04em .14em 0; line-height: .92; }
 .tl-rec { white-space: nowrap; }

@@ -7,15 +7,23 @@ import { OnbFrame, ObError } from './OnbFrame'
 /** The avatar in the approved pictures; the child picks their own on first login. */
 export const SAMPLE_AVATAR = 'coder-f'
 
+/** The short try for each grade: one lesson and the I do screens (0-based) taken from it. */
+const SAMPLES: Record<number, { nodeId: string; screens: number[] }> = {
+  7: { nodeId: 'POW-7.01', screens: [0, 1, 3] },
+  8: { nodeId: 'RATIO-8.05', screens: [1, 2, 5] },
+  9: { nodeId: 'POW-9.01', screens: [1, 2, 4, 5] },
+}
+
 interface Props {
-  nodeId: string
+  grade: number
   name: string
-  onFinish: (node: PlayerNode) => void
+  onFinish: () => void
   onExit: () => void
 }
 
-/** The whole lesson, played by the parent. Reads only /player-data; nothing is sent or saved. */
-export function SampleLesson({ nodeId, name, onFinish, onExit }: Props) {
+/** A few screens of one lesson, played by the parent. Reads only /player-data; nothing is sent or saved. */
+export function SampleLesson({ grade, name, onFinish, onExit }: Props) {
+  const { nodeId, screens } = SAMPLES[grade]
   const [node, setNode] = useState<PlayerNode | null>(null)
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
@@ -28,12 +36,12 @@ export function SampleLesson({ nodeId, name, onFinish, onExit }: Props) {
         if (!r.ok) throw new Error('missing')
         return r.json()
       })
-      .then((j: PlayerNode) => live && setNode(j))
+      .then((j: PlayerNode) => live && setNode({ ...j, iDoScreens: screens.flatMap((i) => j.iDoScreens?.[i] ?? []) }))
       .catch(() => live && setFailed(true))
     return () => {
       live = false
     }
-  }, [nodeId, attempt])
+  }, [nodeId, screens, attempt])
 
   if (!node)
     return (
@@ -49,7 +57,8 @@ export function SampleLesson({ nodeId, name, onFinish, onExit }: Props) {
       index={[]}
       sample={{
         onExit,
-        onFinish: () => onFinish(node),
+        onFinish,
+        lastLabel: `Set up ${name}'s account`,
         chip: (
           <span className="ob-chip">
             <Avatar id={SAMPLE_AVATAR} size={28} />

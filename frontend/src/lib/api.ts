@@ -837,11 +837,13 @@ class ApiClient {
 
     updateChild: (
       childId: string,
-      data: { name?: string; avatar?: string; grade?: number }
+      data: { name?: string; avatar?: string; grade?: number; gradiaId?: string },
+      parentProfileToken?: string
     ) =>
       this.request<{ message: string; child: FamilyProfile }>(`/profiles/children/${childId}`, {
         method: 'PATCH',
         body: JSON.stringify(data),
+        ...(parentProfileToken ? { headers: { Authorization: `Bearer ${parentProfileToken}` } } : {}),
       }),
 
     resetPin: (targetProfileId: string, data: { password: string; newPin: string }) =>

@@ -415,7 +415,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       return n ? Math.floor(Math.random() * n) : 0
     }
     const base: S = {
-      phase: 'intro',
+      phase: sample ? 'iDo' : 'intro',
       iDoShown: 1,
       input: '',
       unitPick: null,
