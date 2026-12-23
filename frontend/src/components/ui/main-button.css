@@ -16,6 +16,7 @@
 .mb.mb:disabled { background: #282633; box-shadow: none; color: #85819A; cursor: default; filter: none; opacity: 1; }
 /* Inside a slim bar */
 .mb.mb.mb-sm { flex: none; width: auto; min-height: 46px; gap: 10px; margin: 0; padding: 4px 5px 4px 18px; font-size: 16px; }
+.mb.mb.mb-sm.mb-plain { padding: 4px 18px; }
 .mb.mb-sm .mb-chip { width: 34px; height: 34px; }
 
 /* Words only */

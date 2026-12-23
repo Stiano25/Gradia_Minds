@@ -152,7 +152,7 @@ export function Handover({ name, gradiaId: initialId, onRename, onLater }: Props
               <ObError message={state === 'taken' ? 'That Gradia ID is already taken. Please choose another.' : error} />
               <p className="ob-hint">No full surname, for {name}'s privacy.</p>
               <div className="ob-idacts">
-                <MainButton className="ob-save" arrow={false} disabled={saving} onClick={() => void save()}>
+                <MainButton className="ob-save" small arrow={false} disabled={saving} onClick={() => void save()}>
                   {saving ? 'Saving...' : 'Save'}
                 </MainButton>
                 <GhostButton disabled={saving} onClick={closeEdit}>
