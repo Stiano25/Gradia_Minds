@@ -64,7 +64,12 @@ export function indexForm(n, part, { answer, notes, step }) {
   for (const { p, k } of groups) {
     const lines = [];
     for (let j = 0; j < k; j++) { lines.push(`${num(m)} ÷ ${p} = ${num(m / p)}`); m /= p; }
-    s.push(work(`Divide by ${p} while it goes.`, { lines }, m === 1 ? 'You reached one, so stop.' : `${p} does not go in again.`, { step, ...mineFor(part, notes) }));
+    const end = m === 1 ? 'You reached one, so stop.' : `${p} does not go in again.`;
+    if (lines.length > 6) {
+      const half = Math.ceil(lines.length / 2);
+      s.push(work(`Divide by ${p} while it goes.`, { lines: lines.slice(0, half) }, `${p} still goes in.`, { step, ...mineFor(part, notes) }));
+      s.push(work(`Keep dividing by ${p}.`, { lines: lines.slice(half) }, end, { step, ...mineFor(part, notes) }));
+    } else s.push(work(`Divide by ${p} while it goes.`, { lines }, end, { step, ...mineFor(part, notes) }));
   }
   const { p, k } = groups.find((g) => g.k > 1);
   s.push(check(`How many times did you divide by ${p}?`, ['two', 'four', 'six', 'eight'].includes(WORDS[k]) ? ['two', 'four', 'six', 'eight'] : [WORDS[k - 1], WORDS[k], WORDS[k + 1]], WORDS[k],
@@ -72,4 +77,4 @@ export function indexForm(n, part, { answer, notes, step }) {
   s.push(work('Write each prime once, with its power.', { lines: [`${num(n)} = [${answer}]`] }, 'The small number counts the copies.', { step, ans: answer, ...mineFor(part, notes) }));
   return { s, groups };
 }
-export const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+export const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen'];
