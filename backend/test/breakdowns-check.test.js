@@ -126,7 +126,7 @@ for (const [node, name, has, corrupt, says] of FAULTS) {
 }
 
 test('FRAC-7.12: the stored part (a) question may lead a part (b), word for word only', () => {
-  const { bd, facts } = sample('FRAC-7.12', (b) => b.text.map((x) => x.t ?? x).join('').startsWith('(a) The first three terms'));
+  const { bd, facts } = sample('FRAC-7.12', (b, q) => q.earlier && b.text.map((x) => x.t ?? x).join('').startsWith('(a) The first three terms'));
   assert.deepEqual(checkBreakdown(bd, facts), []);
   const changed = structuredClone(bd);
   const i = changed.text.findIndex((x) => typeof x === 'string' && x.includes('first three terms'));
