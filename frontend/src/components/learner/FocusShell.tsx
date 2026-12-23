@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, X } from 'lucide-react'
+import { X } from 'lucide-react'
+import { MainButton } from '@/components/ui/MainButton'
 
 /** Presentational pieces of the Grades 1-3 lesson "focus mode" (no sidebar, full width). */
 
@@ -38,30 +39,19 @@ export const SunButton = ({
   children,
   onClick,
   disabled,
-  young,
+  arrow = true,
   className = '',
 }: {
   children: ReactNode
   onClick?: () => void
   disabled?: boolean
   young: boolean
+  arrow?: boolean
   className?: string
 }) => (
-  <button
-    type="button"
-    onClick={onClick}
-    disabled={disabled}
-    className={`inline-flex w-full items-center justify-center gap-[calc(12_*_var(--ev-s))] rounded-[calc(20_*_var(--ev-s))] px-[calc(32_*_var(--ev-s))] font-lexend text-[max(15px,calc(20_*_var(--ev-s)))] font-semibold transition-transform focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#038A43]/40 sm:w-auto sm:min-w-[calc(240_*_var(--ev-s))] ${
-      young ? 'h-12 md:h-[calc(72_*_var(--ev-s))]' : 'h-12 md:h-[calc(64_*_var(--ev-s))]'
-    } ${
-      disabled
-        ? 'bg-[#FFF4CF] text-[#9a8c7a]'
-        : 'bg-[#FFC81E] text-[#14111F] shadow-[0_5px_0_#A8800A] hover:brightness-105 active:translate-y-[3px] active:shadow-[0_2px_0_#A8800A] motion-reduce:transition-none motion-reduce:active:translate-y-0'
-    } ${className}`}
-  >
+  <MainButton arrow={arrow} onClick={onClick} disabled={disabled} className={`!mr-0 sm:!w-auto sm:!min-w-[260px] ${className}`}>
     {children}
-    <ArrowRight className="h-[calc(24_*_var(--ev-s))] w-[calc(24_*_var(--ev-s))]" aria-hidden />
-  </button>
+  </MainButton>
 )
 
 export const GreenButton = ({ children, onClick, disabled }: { children: ReactNode; onClick?: () => void; disabled?: boolean }) => (

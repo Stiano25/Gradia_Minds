@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useAuthStore } from '@/store/useAuthStore'
 import { RESUME_VERSION, clearResume, resumeKey } from './resumeStore'
 import { softenNote } from './hint'
-import { markAnswer, sameValue, unitReminder, unitVerdict } from './marking'
+import { markAnswer, sameValue, unitVerdict } from './marking'
 import type { CloseSlip, SlipLine } from './marking'
 import { verifiedWorkedSteps } from './workedSteps'
 import { firstMissLead, leadText } from './firstMissLead'
@@ -126,6 +126,8 @@ interface Saved {
 const ROUND_SIZE = 5
 /** Gentle nudge when the number is right but a wrong unit chip was picked: not a wrong answer. */
 const UNIT_NUDGE = 'Your number is right. Check the unit.'
+/** The same nudge when the number is right and no unit chip was picked: they are asked to pick one. */
+const UNIT_PICK = 'Your number is right. Now pick the unit.'
 
 /** Add a question's mark when it counts toward the score (first try only). */
 function addMark(marks: ('right' | 'wrong' | 'close')[] | undefined, sc: { score: number; total: number }, close = false): ('right' | 'wrong' | 'close')[] {
@@ -1233,10 +1235,10 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       }
       const placed = res.status !== 'correct' && !res.close && !d ? placeWrong(s.input, c, node) : null
       const uv = res.status === 'correct' ? unitVerdict(s.unitPick, c.unit) : 'none'
-      // Right number, wrong unit chip: a gentle nudge, never a wrong answer.
-      if (uv === 'wrong') {
+      // Right number, wrong or no unit chip: a gentle nudge, never a wrong answer.
+      if (uv === 'wrong' || uv === 'missed') {
         recordTyped({ questionId: `${node.nodeId}/check`, prompt: c.prompt, phase: 'you_do_check', slot: 'node', nodeId: node.nodeId, band: null, typedAnswer: s.input, result: 'wrong_form', unitPick: s.unitPick, mistakeId: null, failingStepId: null, roundNumber: null, positionInRound: null })
-        return set({ feedback: { kind: 'nudge', text: UNIT_NUDGE } })
+        return set({ feedback: { kind: 'nudge', text: uv === 'missed' ? UNIT_PICK : UNIT_NUDGE } })
       }
       const pending: PendingYouDo = {
         typed: s.input,
@@ -1249,7 +1251,6 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
         prereqId: res.status === 'correct' ? null : miss?.prereq ?? node.prereqNodeId,
         stepMisses: res.status === 'correct' ? s.stepMisses : bumpStep(stepId, s.stepMisses),
         unitPick: s.unitPick,
-        ...(uv === 'missed' && c.unit ? { unitNote: unitReminder(c.unit) } : {}),
       }
       finishYouDo(pending)
       return
@@ -1268,14 +1269,13 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       }
       if (res.status === 'correct') {
         const uv = unitVerdict(s.unitPick, item.unit)
-        // Right number, wrong unit chip: a gentle nudge, never a wrong answer.
-        if (uv === 'wrong') {
+        // Right number, wrong or no unit chip: a gentle nudge, never a wrong answer.
+        if (uv === 'wrong' || uv === 'missed') {
           recordTyped({ questionId: qid, prompt: item.prompt, phase, slot: 'node', nodeId: node.nodeId, band: null, typedAnswer: s.input, result: 'wrong_form', unitPick: s.unitPick, mistakeId: null, failingStepId: item.stepId, roundNumber: null, positionInRound: null })
-          return set({ feedback: { kind: 'nudge', text: UNIT_NUDGE } })
+          return set({ feedback: { kind: 'nudge', text: uv === 'missed' ? UNIT_PICK : UNIT_NUDGE } })
         }
-        const unitNote = uv === 'missed' && item.unit ? unitReminder(item.unit) : undefined
         recordTyped({ questionId: qid, prompt: item.prompt, phase, slot: 'node', nodeId: node.nodeId, band: null, typedAnswer: s.input, result: 'correct', unitPick: s.unitPick, mistakeId: null, failingStepId: item.stepId, roundNumber: null, positionInRound: null })
-        return set({ feedback: { kind: 'correct', text: 'Yes, that is right.', why: whyLine(item.stepId, item), ...(unitNote ? { unitNote } : {}) }, locked: true })
+        return set({ feedback: { kind: 'correct', text: 'Yes, that is right.', why: whyLine(item.stepId, item) }, locked: true })
       }
       const misses = s.weMisses + 1
       const stepMisses = counts ? bumpStep(item.stepId, s.stepMisses) : s.stepMisses
@@ -1327,12 +1327,11 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
 
       if (res.status === 'correct') {
         const uv = unitVerdict(s.unitPick, q.unit)
-        // Right number, wrong unit chip: a gentle nudge, never a wrong answer.
-        if (uv === 'wrong') {
+        // Right number, wrong or no unit chip: a gentle nudge, never a wrong answer.
+        if (uv === 'wrong' || uv === 'missed') {
           recordRound(slot.kind, slot.nodeId, q, usedBand, s.input, 'wrong_form', null, null)
-          return set({ feedback: { kind: 'nudge', text: UNIT_NUDGE } })
+          return set({ feedback: { kind: 'nudge', text: uv === 'missed' ? UNIT_PICK : UNIT_NUDGE } })
         }
-        const unitNote = uv === 'missed' && q.unit ? unitReminder(q.unit) : undefined
         const sc = scoreRoundAnswer(slot.kind, r.attempt, 'correct')
         if (firstTry && isExtra) tally(qNode.nodeId, false)
         if (firstTry && !isExtra) {
@@ -1345,12 +1344,12 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
           recordRound('node', slot.nodeId, q, band, s.input, 'correct', null, null)
           return set({
             round: { ...r, status: 'correct', given: settle(s.input.trim()), score: r.score + sc.score, total: r.total + sc.total, marks: addMark(r.marks, sc), band: nb, streak, missStreak: 0 },
-            feedback: { kind: 'correct', text: 'Correct.', why: whyLine(whyStepOf(q.id, q.distractors), q, qNode), ...(unitNote ? { unitNote } : {}) },
+            feedback: { kind: 'correct', text: 'Correct.', why: whyLine(whyStepOf(q.id, q.distractors), q, qNode) },
             locked: true,
           })
         }
         recordRound(slot.kind, slot.nodeId, q, band, s.input, 'correct', null, null)
-        return set({ round: { ...r, status: 'correct', given: settle(s.input.trim()), score: r.score + sc.score, total: r.total + sc.total, marks: addMark(r.marks, sc) }, feedback: { kind: 'correct', text: 'Correct.', why: whyLine(whyStepOf(q.id, q.distractors), q, qNode), ...(unitNote ? { unitNote } : {}) }, locked: true })
+        return set({ round: { ...r, status: 'correct', given: settle(s.input.trim()), score: r.score + sc.score, total: r.total + sc.total, marks: addMark(r.marks, sc) }, feedback: { kind: 'correct', text: 'Correct.', why: whyLine(whyStepOf(q.id, q.distractors), q, qNode) }, locked: true })
       }
 
       const miss = findMiss(s.input, q, qNode)

@@ -27,7 +27,8 @@ export function useKeyboard(rootRef: RefObject<HTMLDivElement | null>, onEscape:
         onEscape?.()
         return
       }
-      const box = root.querySelector<HTMLInputElement>('.tl-answer:not(:disabled)')
+      // With several answer boxes, typing goes to the active one.
+      const box = root.querySelector<HTMLInputElement>('.tl-answer.on:not(:disabled)') ?? root.querySelector<HTMLInputElement>('.tl-answer:not(:disabled)')
       if (e.key === 'Enter') {
         // A focused button or link keeps its own Enter, unless it is a choice already marked wrong.
         if (at?.closest('button, a, [role="button"], input[type="checkbox"]') && !at.matches('.tl-chip.wrong')) return

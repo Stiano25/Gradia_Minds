@@ -87,3 +87,27 @@ test('a listed sign slip is So close and names the sign', () => {
   assert.equal(close?.slip, 'sign');
   assert.match(close.hint, /sign/i);
 });
+
+test('a ratio answer counts however its numbers are separated', () => {
+  for (const typed of ['2 and 1', '2:1', '2 : 1', '2 to 1', '2, 1', '2,1', '2 1', '2 AND 1']) assert.equal(mark(typed, '2 and 1').status, 'correct', typed);
+  assert.equal(mark('2:3:7', '2 and 3 and 7').status, 'correct');
+  assert.equal(mark('4:1 and 10:7', '4 and 1 and 10 and 7').status, 'correct');
+  assert.equal(mark('1,200 and 800', '1200 and 800').status, 'correct');
+});
+
+test('order still counts in a list answer', () => {
+  for (const typed of ['1:2', '1 and 2', '21']) assert.equal(mark(typed, '2 and 1').status, 'wrong', typed);
+});
+
+test('part of a list is told what is missing, not marked wrong', () => {
+  assert.equal(mark('24', '24 and 18').status, 'nudge');
+  assert.equal(mark('2:3', '2 and 3 and 7').status, 'nudge');
+  assert.equal(mark('42', '24 and 18').status, 'wrong');
+});
+
+test('a listed wrong ratio is still recognised when typed with a colon', () => {
+  const r = mark('1:2', '2 and 1', { distractors: [{ value: '1 and 2' }] });
+  assert.equal(r.status, 'wrong');
+});
+
+test('a fraction list is not accepted in another form', () => assert.notEqual(mark('2/4, 3/5', '1/2, 3/5').status, 'correct'));

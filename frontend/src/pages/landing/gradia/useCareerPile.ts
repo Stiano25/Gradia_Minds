@@ -201,6 +201,9 @@ export function useCareerPile(
         k2: (Math.random() - 0.5) * 160,
         k3: (Math.random() - 0.5) * 2,
       }
+      // Wait above the hero until the drop delay ends; without this the icon shows stacked at the top left.
+      el.style.transform = `translate(${b.x - S / 2}px,${b.y - b.oy}px) rotate(${b.a}rad)`
+      el.style.transformOrigin = `${S / 2}px ${b.oy}px`
       B.push(b)
       el.addEventListener('pointerdown', (e) => {
         e.preventDefault()

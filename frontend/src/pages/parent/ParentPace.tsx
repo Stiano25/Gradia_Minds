@@ -1,7 +1,8 @@
-import { Link, useLocation, useParams } from 'react-router-dom'
+import { useLocation, useParams } from 'react-router-dom'
 import { isSampleMode, PACE_SUBJECT, paceOf, PLANNED_MATHS_LESSONS, withSample } from './home/parentHomeData'
 import { BackLink, Dock, LoadError, Skeleton, Stage, useChildHome } from './home/parentParts'
 import { togetherLink, useTogether } from './home/togetherApi'
+import { GhostButton } from '@/components/ui/MainButton'
 
 /** What this week's pace means over a whole school year (practice-pace-calc-2026-12-20.md: about 300 Maths rounds a grade, 8 a week finishes it in 36 school weeks). */
 export const ParentPace = () => {
@@ -77,7 +78,7 @@ export const ParentPace = () => {
         <Dock
           label="Pick a time together"
           to={togetherLink(`/parent/child/${childId}/together`, sample)}
-          ghost={<Link to={back} className="ph-ghost">Back to {name}</Link>}
+          ghost={<GhostButton to={back} className="ph-ghost">Back to {name}</GhostButton>}
         />
       ) : (
         <Dock label={`Back to ${name}`} to={back} arrow={false} />

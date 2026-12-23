@@ -2,6 +2,7 @@ import { useState, type InputHTMLAttributes, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { Logo } from '@/components/brand/Logo'
 import './auth-ui.css'
+import { BackButton } from '@/components/ui/MainButton'
 
 export interface SideStep {
   label: string
@@ -77,7 +78,14 @@ export function AuthFrame({ title, lead, side, back, overlay, className, heading
             <Logo tone={dark ? 'dark' : 'light'} />
           </Link>
           {back &&
-            (back.to ? (
+            (back.label.startsWith('Back') ? (
+              <BackButton
+                className="ax-back-chevron"
+                to={back.to}
+                onClick={back.onClick}
+                text={back.label === 'Back' ? undefined : back.label}
+              />
+            ) : back.to ? (
               <Link to={back.to} className="ax-back">
                 {back.label}
               </Link>

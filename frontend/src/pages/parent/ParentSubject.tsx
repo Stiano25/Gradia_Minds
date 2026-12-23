@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { Link, useLocation, useParams } from 'react-router-dom'
+import { useLocation, useParams } from 'react-router-dom'
 import { isSampleMode, withSample } from './home/parentHomeData'
 import { BackLink, Dock, LoadError, Skeleton, Split, Stage, useChildHome, useWide } from './home/parentParts'
 import { GoingWell, NeedsHelp, goingWellOf, subjectSentence } from './home/subjectParts'
+import { GhostButton } from '@/components/ui/MainButton'
 
 /** One subject for one child: the most urgent lesson and its mistakes, Next to the one after, then what is going well. */
 export const ParentSubject = () => {
@@ -51,7 +52,7 @@ export const ParentSubject = () => {
       label="See how to help"
       sub={lesson}
       to={withSample(`${base}/stuck?lesson=${index}`, sample)}
-      ghost={<Link to={reportTo} className="ph-ghost">{reportLabel}</Link>}
+      ghost={<GhostButton to={reportTo} className="ph-ghost">{reportLabel}</GhostButton>}
     />
   ) : (
     <Dock label={reportLabel} to={reportTo} arrow={false} />
