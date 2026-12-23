@@ -1,4 +1,4 @@
-# WHL-7.16 · Apply highest common factor and lowest common multiple to word problems
+# WHL-7.16 · Apply GCD and LCM to word problems
 Family: Whole numbers and factors (WHL) · Level 7.16 · Hard prerequisites: WHL-7.14 (GCD), WHL-7.15 (LCM) · Bands 4/5/4 · KICD-checked · Status: generated draft from WHL-7.15-GOLD
 **Why this node:** the maths is already known; the new skill is reading the story and deciding GCD or LCM. The famous wrong answer is choosing LCM when the story needs GCD (and the reverse). It closes the family and feeds fractions and ratio work.
 
