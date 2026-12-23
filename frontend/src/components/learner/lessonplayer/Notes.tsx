@@ -163,7 +163,7 @@ function obstacles(stage: HTMLElement, sr: DOMRect, z: number, self: HTMLElement
  * target's real position in the DOM. Arrows fan outward: two targets fan left and right, many fan from one point.
  * The note never covers a word or a number, its arrows run over nothing, and they stop short of their target.
  */
-function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec, searchMs = SEARCH_MS): Placed | null {
+function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec, searchMs = SEARCH_MS, within?: { lo: number; hi: number }): Placed | null {
   const sr = stage.getBoundingClientRect()
   // Measurements from getBoundingClientRect are on screen; the note's own left/top and sizes are in the stage's own px.
   // They differ when an ancestor is zoomed (the phone auto-fit sets CSS zoom), so everything is converted to stage px.
@@ -308,6 +308,8 @@ function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec, searchMs
     const top = Math.max(0, SH - h - 2)
     for (let cy = 0; cy <= top; cy += 10) for (let cx = minX; cx <= maxX; cx += 10) spots.push({ x: cx, y: cy, c: cost(cx, cy) })
     spots.sort((a, b) => a.c - b.c)
+    // A recap being fitted keeps each note in the gap between rows where it was.
+    const tried = within ? spots.filter((p) => p.y >= within.lo && p.y + h <= within.hi) : spots
     let least: { x: number; y: number } | null = null, leastBad = Infinity
     // A note already placed stays beside its target as long as that spot is still clear, so notes do not jump about.
     if (last?.placed.ok) {
@@ -316,7 +318,7 @@ function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec, searchMs
     }
     for (const clr of [CLEAR, 4]) {
       const until = performance.now() + searchMs
-      for (const p of spots) {
+      for (const p of tried) {
         if (!boxFree(p.x, p.y, clr)) continue
         const { bad } = build(p.x, p.y, leastBad)
         if (!bad) return p
@@ -431,16 +433,31 @@ function fitRecap(stage: HTMLElement): () => void {
   const notes = [...stage.querySelectorAll<HTMLElement>('[data-note]')]
   if (!rows.length || notes.some((n) => !specOf.has(n))) return stop
   const screenZoom = stage.offsetWidth > 0 ? stage.getBoundingClientRect().width / stage.offsetWidth : 1
-  // Only the arrows the child can see count: one added after a note first drew itself stays undrawn.
-  const arrowsBefore = notes.map((n) => [...(n.nextElementSibling?.querySelectorAll<SVGPathElement>('g > g > path:last-child') ?? [])]
-    .filter((head) => head.style.opacity === '1' || head.getAnimations().length > 0).length)
-  // How many notes want to sit above the first row, between each pair, and under the last.
-  const wanted = Array<number>(rows.length + 1).fill(0)
-  for (const n of notes) {
-    const spec = specOf.get(n)!
-    const at = rows.findIndex((r) => spec.targets.some((id) => r.querySelector(`[data-pid="${id}"]`)))
-    if (at >= 0) wanted[spec.side === 'below' ? at + 1 : at]++
+  let spent = 0
+  // What the fitted card must keep: the gap between rows each note is in, the order down the card, and the row each
+  // drawn arrow ends on.
+  const rowBoxes = () => {
+    const top = stage.getBoundingClientRect().top
+    return rows.map((r) => { const b = r.getBoundingClientRect(); return { t: (b.top - top) / screenZoom, b: (b.bottom - top) / screenZoom } })
   }
+  const middle = (n: HTMLElement) => n.offsetTop + n.offsetHeight / 2
+  const bandOf = (y: number, boxes: { t: number; b: number }[]) => boxes.filter((r) => (r.t + r.b) / 2 < y).length
+  const endRow = (pts: Pt[] | undefined, boxes: { t: number; b: number }[]) => {
+    if (!pts) return -1
+    const y = pts[pts.length - 1][1]
+    const far = boxes.map((r) => Math.max(r.t - y, 0, y - r.b))
+    return far.indexOf(Math.min(...far))
+  }
+  const boxesBefore = rowBoxes()
+  const bands = notes.map((n) => bandOf(middle(n), boxesBefore))
+  const order = notes.map((_, i) => i).sort((a, b) => middle(notes[a]) - middle(notes[b]))
+  // Only the arrows the child can see count: one added after a note first drew itself stays undrawn.
+  const drawnBefore = notes.map((n) => [...(n.nextElementSibling?.querySelectorAll<SVGPathElement>('g > g > path:last-child') ?? [])]
+    .flatMap((head, j) => (head.style.opacity === '1' || head.getAnimations().length > 0 ? [{ j, row: endRow(arrowReg.get(stage)?.get(n)?.[j], boxesBefore) }] : [])))
+
+  // How many notes sit above the first row, between each pair, and under the last: each gap gets room to match.
+  const wanted = Array<number>(rows.length + 1).fill(0)
+  bands.forEach((band) => { wanted[band]++ })
   const demand = wanted.map((k, i) => (i === 0 ? 46 : 14) + k * 76)
   const ends = (i: number) => i === 0 || i === rows.length
   const shares = [
@@ -452,7 +469,6 @@ function fitRecap(stage: HTMLElement): () => void {
     demand.map(() => 1),
   ]
   const tries = [1, 0.9, 0.82, 0.74].flatMap((k) => shares.map((share) => ({ k, share })))
-  let spent = 0
 
   const attempt = ({ k, share }: (typeof tries)[number]): boolean => {
     const scroll = root.scrollTop
@@ -489,15 +505,18 @@ function fitRecap(stage: HTMLElement): () => void {
     rows.forEach((r, i) => { if (i) r.style.marginTop = `${slot[i] / scale[i]}px` })
     arrowReg.set(stage, new Map())
     notes.forEach((n) => { lastPlaced.delete(n); n.style.visibility = 'hidden' })
+    const boxes = rowBoxes()
     const clear = notes.every((n, i) => {
-      const p = place(stage, n, specOf.get(n)!, FIT_SEARCH_MS)
-      if (!p || !p.ok || p.arrows.length < arrowsBefore[i]) return false
+      const within = { lo: bands[i] ? boxes[bands[i] - 1].b : 0, hi: bands[i] < rows.length ? boxes[bands[i]].t : Infinity }
+      const p = place(stage, n, specOf.get(n)!, FIT_SEARCH_MS, within)
+      if (!p || !p.ok || drawnBefore[i].some(({ j, row }) => endRow(p.arrows[j]?.pts, boxes) !== row)) return false
       n.style.left = `${p.x}px`
       n.style.top = `${p.y}px`
       n.style.visibility = 'visible'
-      return true
+      return bandOf(middle(n), boxes) === bands[i]
     })
-    if (!clear || lowestOnCard(stage) > sheet.top - 4) { undo(); return false }
+    const sameOrder = order.every((i, k) => !k || middle(notes[order[k - 1]]) <= middle(notes[i]))
+    if (!clear || !sameOrder || lowestOnCard(stage) > sheet.top - 4) { undo(); return false }
     // Kept: the notes on screen are told to look again, and find the spots just chosen.
     notes.forEach((n, i) => { n.style.cssText = was[i].css })
     stage.dispatchEvent(new Event('tl-room'))
