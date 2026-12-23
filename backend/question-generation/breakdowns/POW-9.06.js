@@ -14,7 +14,7 @@ function unfold(t, a, o, part, { final = true, teach = true } = {}) {
   return [
     ...(teach ? [
       work('The outside index copies the bracket.', { lines: [Array(o).fill(inside).join(' × ')] }, `Write ${inside} down ${times(o)}.`, { step: 0 }),
-      check(`What does the outside ${o} mean?`, [`${times(o)} the whole bracket`, `Add ${o} to ${a}`], `${times(o)} the whole bracket`, `Yes. ${o} brackets, multiplied.`, 'An index counts copies of what is under it.', { step: 0 }),
+      check(`What does the outside ${o} mean?`, [`${o} copies of the bracket, multiplied`, `Add ${o} to ${a}`], `${o} copies of the bracket, multiplied`, 'Yes. That is what the index counts.', 'An index counts copies of what is under it.', { step: 0 }),
     ] : []),
     work('Unfold each bracket into its copies.', copies(rows(t, a, o)), `${o} groups with ${a} in each.`, { step: 1 }),
     check(`How many ${/[a-z]/.test(t) ? `${t} tiles` : `${t}s`} are there now?`, [`${p}`, `${a + o}`, `${a ** o === p ? p + 2 : a ** o}`], `${p}`, `Yes. ${a} × ${o} = ${p}.`, `Count ${o} groups of ${a}.`, { step: 1, is: `${a} × ${o}`, draw: copies(rows(t, a, o), { join: true }) }),

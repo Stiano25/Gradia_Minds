@@ -343,6 +343,14 @@ test('a unit after a number is not read as a letter', () => {
   assert.deepEqual(letterSides('a^7 × a^2 = [a^9]'), ['a^7 × a^2', 'a^9']);
 });
 
+test('a log written with = is checked against the power of 10', () => {
+  const { bd, facts } = sample('POW-9.10', (x) => (x.done.draw.lines ?? []).some((l) => /^log 1,?000 = \[3\]$/.test(l)));
+  assert.deepEqual(checkBreakdown(bd, facts), []);
+  const broken = structuredClone(bd);
+  broken.done.draw.lines = broken.done.draw.lines.map((l) => l.replace(/= \[3\]$/, '= [4]'));
+  assert.ok(checkBreakdown(broken, facts).some((e) => e.includes('false sum')));
+});
+
 test('a check whose chart names the place it asks for is rejected', () => {
   const asks = (s) => s.t === 'check' && s.ins.startsWith('Which place ') && s.draw?.chart;
   const { bd, facts } = sample('DEC-7.01', (x) => x.s.some(asks));

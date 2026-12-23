@@ -32,7 +32,14 @@ export const tid = (template) => template.id.split('/t-')[1].split('#')[0];
 // A phrase of the question that is boxed green (a given), yellow (a number used) or a name.
 export const given = (k, t, ins, say, extra = {}) => mark(k, t, 'g', ins, say, extra);
 export const used = (k, t, ins, say, extra = {}) => mark(k, t, 'y', ins, say, extra);
-export const build = ({ part, shown, marks, short, s, lines, sub }) => finish({ part, shown, marks, short, s, lines, sub });
+// Where the copies are too many to draw, there is nothing to count: the count check goes, and the
+// working screen says what is done with the indices instead.
+const unflat = (s) => s.filter((sc) => !(sc.t === 'check' && sc.draw?.flat)).map((sc) => {
+  if (!sc.draw?.flat) return sc;
+  const { flat, ...draw } = sc.draw;
+  return { ...sc, ins: flat, after: 'The indices count the copies.', draw };
+});
+export const build = ({ part, shown, marks, short, s, lines, sub }) => finish({ part, shown, marks, short, s: unflat(s), lines, sub });
 // The phrase of the question matching a pattern, so no number is typed in.
 export const find = (text, re) => {
   const m = re.exec(text);
@@ -72,8 +79,10 @@ export function copies(top, { bottom, cut, cap, join } = {}) {
   const total = (gs) => gs.reduce((s, g) => s + g.n, 0);
   const more = cap ? { cap } : {};
   if (total(top) > 16 || (bottom && total(bottom) > 16)) {
-    const said = (gs) => gs.map((g) => chain(g.t, g.n)).join(' × ');
-    return { lines: [said(top), ...(bottom ? [`÷ ${said(bottom)}`] : []), ...(cap ? [cap] : [])] };
+    const said = (gs) => gs.map((g) => pow(g.t, g.n)).join(' × ');
+    const one = !bottom && top.length > 1 && top.every((g) => g.t === top[0].t);
+    const sum = cap ?? (one ? `${top.map((g) => g.n).join(' + ')} = ${total(top)}` : null);
+    return { lines: [said(top), ...(bottom ? [`÷ ${said(bottom)}`] : []), ...(sum ? [sum] : [])], flat: cut ? 'Take the bottom index from the top.' : bottom ? 'Set out both, top and bottom.' : 'Too many to draw, so use indices.' };
   }
   return { copies: { top, ...(bottom ? { bottom } : {}), ...(cut ? { cut } : {}), ...(join ? { join: 1 } : {}) }, ...more };
 }

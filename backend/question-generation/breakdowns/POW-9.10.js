@@ -8,11 +8,18 @@ const slips = (s) => ({
   1: `Count the 10s in ${s}, not the digits.`,
   2: 'The log is the index itself, not one over it.',
 });
+// A small number answered without its minus sign missed the minus, not the count.
+function missed(part, s) {
+  const said = mineFor(part, slips(s));
+  const n = indexOf(s);
+  if (n < 0 && said.mine?.[String(-n)]) said.mine[String(-n)] = 'The number is smaller than 1, so the index is minus.';
+  return said;
+}
 
 // A number as a power of 10, built from its tens.
 function asPower(s, part, { final = false } = {}) {
   const n = indexOf(s), k = Math.abs(n), v = 10 ** k;
-  const said = mineFor(part, slips(s));
+  const said = missed(part, s);
   const last = final ? { ans: part.answer } : {};
   if (n >= 0) {
     return [
@@ -32,7 +39,7 @@ function logOf(s, part, { final = true, ask = true } = {}) {
   return [
     ...asPower(s, part),
     ...(ask ? [check('What does a log ask for?', ['The index on 10', 'The number ÷ 10'], 'The index on 10', 'Yes. 10 to what power gives it?', 'A log looks for a power.', { step: 1 })] : []),
-    work('The log is that index.', { lines: [`log ${s} is`] }, '10 to that power gives the number.', { step: 1, ...(final ? { ans: part.answer } : {}), ...mineFor(part, slips(s)) }),
+    work('The log is that index.', { lines: [`log ${s} = [${num(n)}]`] }, '10 to that power gives the number.', { step: 1, ...(final ? { ans: part.answer } : {}), ...missed(part, s) }),
   ];
 }
 // log a ± log b: each log first, then the sum.
@@ -42,7 +49,7 @@ function two(a, op, b, part, text, { marks, short, known = false } = {}) {
   const br = (v) => (v < 0 ? `(${num(v)})` : num(v));
   const sum = `log ${a} ${op} log ${b}`;
   const first = known
-    ? [work('You have both logs already.', { lines: [`log ${a} is ${x}`, `log ${b} is ${y}`] }, 'Join them now.', { step: 2 })]
+    ? [work('You have both logs already.', { lines: [`log ${a} = ${num(x)}`, `log ${b} = ${num(y)}`] }, 'Join them now.', { step: 2 })]
     : [
       work('Do one log at a time.', { lines: [`log ${a} first`, `then log ${b}`] }, `${op === '+' ? 'Add' : 'Subtract'} only at the end.`, { step: 2 }),
       ...logOf(a, part, { final: false }).map((sc) => ({ ...sc })),
@@ -63,8 +70,8 @@ function single(s, part, text, { marks, asLog = true, short } = {}) {
   const n = indexOf(s);
   return build({
     part, shown: text, marks, short,
-    s: asLog ? logOf(s, part) : [...asPower(s, part), work('The index is what was asked.', { lines: [`10^${n} = ${s}`, `so the index is`] }, '10 to that power gives the number.', { step: 1, ans: part.answer, ...mineFor(part, slips(s)) })],
-    lines: [`${s} = 10^${n}`, asLog ? `log ${s} is [${num(n)}]` : `so it is [${num(n)}]`], sub: `The answer is ${part.answer}.`,
+    s: asLog ? logOf(s, part) : [...asPower(s, part), work('The index is what was asked.', { lines: [`10^${n} = ${s}`, `log ${s} = [${num(n)}]`] }, '10 to that power gives the number.', { step: 1, ans: part.answer, ...missed(part, s) })],
+    lines: [`${s} = 10^${n}`, `log ${s} = [${num(n)}]`], sub: `The answer is ${part.answer}.`,
   });
 }
 const NUM = String.raw`\d+(?:\.\d+)?`;

@@ -27,7 +27,7 @@ function working(expr) {
 }
 
 // Why a zero index is 1: step the index down and divide each time.
-const why = (b) => work('One step down the index divides once.', { lines: [`${b}^1 = ${b}`, `${b}^0 = ${b} ÷ ${b}`, `${b} ÷ ${b} = 1`] }, `So ${b}^0 is one whole, not nothing.`, { step: 1 });
+const why = (b, from) => work('One step down the index divides once.', { lines: [...(from ? [`${from} = ${b}`] : []), `${b}^1 = ${b}`, `${b}^0 = ${b} ÷ ${b}`, `${b} ÷ ${b} = 1`] }, `So ${b}^0 is one whole, not nothing.`, { step: 1 });
 const whyLetter = (v) => work('Any base with index 0 is 1.', { lines: [`${v}^0 = 1`] }, 'It does not matter which letter it is.', { step: 1 });
 
 const slips = { 1: 'The 0 sits only on what is just before it.', 2: 'A zero index gives 1, not 0.', 3: 'Count every part after swapping in 1.' };
@@ -51,15 +51,19 @@ function reaches(expr) {
 function zero(expr, part, { teach = true, final = true } = {}) {
   const pieces = expr.match(ZERO);
   const first = under(pieces[0]);
-  const base = /^\d+$/.test(first) ? first : /[a-z]/.exec(first)?.[0] ?? first.split(' × ')[0];
+  // A bracket of numbers is one base: (5 × 3)^0 is explained with 15.
+  const whole = /^\d+( × \d+)+$/.test(first) ? String(first.split(' × ').reduce((a, x) => a * Number(x), 1)) : null;
+  const base = whole ?? (/^\d+$/.test(first) ? first : /[a-z]/.exec(first)?.[0] ?? first.split(' × ')[0]);
   const { swapped, ones, lines } = working(expr);
   const ans = final ? { ans: part.answer } : {};
   const one = lines.length === 0;
   const said = mineFor(part, slips);
+  // A learner who wrote 0 is told what a zero index gives.
+  if (said.mine?.['0']) said.mine['0'] = slips[2];
   return [
-    work('Find each small 0.', { lines: [...new Set(pieces.map((p) => `${power(p)}`))] }, pieces.length > 1 ? 'Each one is worked on its own.' : 'The 0 belongs to what is just before it.', { step: 0, ...said }),
+    work(pieces.length > 1 ? 'Find each small 0.' : 'Find the small 0.', { lines: [...new Set(pieces.map((p) => `${power(p)}`))] }, pieces.length > 1 ? 'Each one is worked on its own.' : 'The 0 belongs to what is just before it.', { step: 0, ...said }),
     ...reaches(expr),
-    ...(teach ? [/^\d+$/.test(base) ? why(base) : whyLetter(base)] : []),
+    ...(teach ? [/^\d+$/.test(base) ? why(base, whole && first) : whyLetter(base)] : []),
     check(`What is ${power(pieces[0])} worth?`, ['1', '0', /^\d+$/.test(base) && base !== '1' ? base : '2'], '1', 'Yes. A zero index always gives 1.', 'Think of a number divided by itself.', { step: 1, is: '1' }),
     work('Write 1 where each zero power was.', { lines: one ? [`[${ones}]`] : [ones] }, 'Now the zeros are gone.', { step: 1, ...(one && final ? ans : {}), ...said }),
     ...(one ? [] : [work(swapped.includes(' × ') ? 'Times first, then add.' : 'Add what is left.', { lines }, 'That finishes the sum.', { step: 2, ...ans, ...said })]),

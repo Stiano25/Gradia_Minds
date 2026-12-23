@@ -15,7 +15,7 @@ function cancel(t, m, n, part, { final = true, teach = true } = {}) {
       check('Are the bases the same?', ['Yes', 'No'], 'Yes', `Yes. Both bases are ${t}.`, 'Look at the big ones only.', { step: 0 }),
     ] : []),
     work('Each one below cancels one above.', copies([group(t, m)], { bottom: [group(t, n, 'y')], cut: n }), `One ${t} divided by one ${t} is 1.`, { step: 1 }),
-    check(`How many ${t} tiles stay on top?`, [`${d}`, `${m + n}`, `${n}`], `${d}`, `Yes. ${m} − ${n} = ${d}. We subtracted.`, 'Count only the tiles not struck off.', { step: 1, is: `${m} − ${n}`, draw: copies([group(t, m)], { bottom: [group(t, n, 'y')], cut: n }) }),
+    check(`How many ${/[a-z]/.test(t) ? `${t} tiles` : `${t}s`} stay on top?`, [`${d}`, `${m + n}`, `${n}`], `${d}`, `Yes. ${m} − ${n} = ${d}. We subtracted.`, 'Count only the tiles not struck off.', { step: 1, is: `${m} − ${n}`, draw: copies([group(t, m)], { bottom: [group(t, n, 'y')], cut: n }) }),
     work('Same base: keep it, subtract the indices.', { lines: [`${m} − ${n} = ${d}`, final ? `[${pow(t, d)}]` : pow(t, d)] }, `Top index minus bottom index. The base stays ${t}.`, { step: 2, ...(final ? { ans: part.answer } : {}), ...mineFor(part, slips(t, m, n)) }),
   ];
 }
@@ -27,7 +27,7 @@ function front(v, c1, c2, m, n, part, { final = true } = {}) {
     check('What do you do with the front numbers?', ['Divide them', 'Take one away'], 'Divide them', 'Yes. The whole thing is a division.', 'Look at the sign between the terms.', { step: 2 }),
     work('Divide the front numbers.', { lines: [`${c1} ÷ ${c2} = ${k}`] }, `${k} goes in front.`, { step: 2, ...mineFor(part, { 1: 'Divide the front numbers. Do not add.' }) }),
     work(`Now cancel the ${v} tiles.`, copies([group(v, m)], { bottom: [group(v, n, 'y')], cut: n }), 'One below cancels one above.', { step: 1 }),
-    check(`How many ${v} tiles stay on top?`, [`${d}`, `${m + n}`, `${n}`], `${d}`, `Yes. ${m} − ${n} = ${d}.`, 'Count only the tiles not struck off.', { step: 1, is: `${m} − ${n}`, draw: copies([group(v, m)], { bottom: [group(v, n, 'y')], cut: n }) }),
+    check(`How many ${/[a-z]/.test(v) ? `${v} tiles` : `${v}s`} stay on top?`, [`${d}`, `${m + n}`, `${n}`], `${d}`, `Yes. ${m} − ${n} = ${d}.`, 'Count only the tiles not struck off.', { step: 1, is: `${m} − ${n}`, draw: copies([group(v, m)], { bottom: [group(v, n, 'y')], cut: n }) }),
     work('Write the front number, then the power.', { lines: [`${m} − ${n} = ${d}`, `[${k}${pow(v, d)}]`] }, 'Subtract the indices. Keep the base.', { step: 2, ...(final ? { ans: part.answer } : {}), ...mineFor(part, {
       1: `Subtract the indices: ${m} − ${n}.`, 2: `Keep the ${v} with its index.`,
     }) }),

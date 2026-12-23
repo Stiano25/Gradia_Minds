@@ -682,6 +682,12 @@ export function checkBreakdown(bd, { text, answer, earlier, stem, distractors, s
   for (const g of groups) {
     let last = null;
     for (const line of g) {
+      // "log 10,000 = 4": the log of a number is the index that 10 needs to make it.
+      const log = /^log (\d[\d,]*(?:\.\d+)?) = ([−-]?\d+)$/.exec(line.replace(/[*[\]]/g, ''));
+      if (log) {
+        if (Math.abs(Math.log10(Number(log[1].replace(/,/g, ''))) - Number(log[2].replace('−', '-'))) > 1e-9) bad(`false sum "${line}"`);
+        continue;
+      }
       const letters = letterSides(line);
       if (letters) {
         try {

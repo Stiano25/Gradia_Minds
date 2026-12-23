@@ -15,7 +15,7 @@ function flip(b, n, part, { final = true } = {}) {
   const v = b ** n;
   return [
     work(`The minus sits on the ${b}'s index.`, { lines: [`${b}^-${n}`, `means 1 over ${b}^${n}`] }, 'A minus index says: turn it upside down.', { step: 1 }),
-    check('Will the answer be below 0?', ['No', 'Yes'], 'No', 'Yes, it stays above 0. It is a fraction.', 'The minus is on the index, not the number.', { step: 1 }),
+    check('Will the answer be below 0?', ['No', 'Yes'], 'No', 'Right. It stays above 0.', 'The minus is on the index, not the number.', { step: 1 }),
     work(`Work out the bottom, ${b}^${n}.`, { lines: n === 1 ? [`${b}^1 = ${b}`] : grow(b, n) }, 'This is the number under the 1.', { step: 2, ...mineFor(part, slips(b, n)) }),
     work('Put it under 1.', { lines: [`${b}^-${n} = [1/${v}]`] }, 'One shared into that many parts.', { step: 2, ...(final ? { ans: part.answer } : {}), ...mineFor(part, slips(b, n)) }),
   ];

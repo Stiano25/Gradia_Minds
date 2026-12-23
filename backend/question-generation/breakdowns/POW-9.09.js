@@ -35,7 +35,7 @@ function term(x, part, { final = false, ask = true, known = false } = {}) {
       work('Read the small fraction.', { lines: [`Bottom ${d}: the ${NAME[d]}`, `Top ${m > 1 && !t.startsWith('(') ? m : 1}: the power`] }, 'The bottom is the root. The top is the power.', { step: 0 }),
       check(`What does the bottom ${d} ask for?`, [`The ${NAME[d]}`, `${N} ÷ ${d}`], `The ${NAME[d]}`, `Yes. It undoes a ${d === 2 ? 'square' : 'cube'}.`, 'It is not a share of the number.', { step: 0 }),
     ] : []),
-    work(`Take the ${NAME[d]} of ${N} first.`, { lines: [`${chain(r, d)} = ${N}`, `${SIGN[d]}${N} = ${m === 1 && final ? `[${r}]` : r}`] }, `${r} used ${d === 2 ? 'twice' : 'three times'} makes ${N}.`, { step: 1, ...(m === 1 ? last : {}), ...said }),
+    work(`Take the ${NAME[d]} of ${N}${m > 1 ? ' first' : ''}.`, { lines: [`${chain(r, d)} = ${N}`, `${SIGN[d]}${N} = ${m === 1 && final ? `[${r}]` : r}`] }, `${chain(r, d)} makes ${N}.`, { step: 1, ...(m === 1 ? last : {}), ...said }),
     ...(m > 1 ? [
       work(t.startsWith('(') ? `Now use the outside ${m}.` : `Now use the top number, ${m}.`, { lines: t.startsWith('(') ? [`${r}^${m} = [${v}]`] : grow(r, m, true) }, 'The root is raised to that power.', { step: 2, ...last, ...said }),
     ] : []),
