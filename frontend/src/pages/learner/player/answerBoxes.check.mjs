@@ -126,7 +126,7 @@ for (const file of files.filter((f) => f.startsWith('breakdowns/'))) {
 }
 assert.equal(shownEarlier('4 and 1', { prompt: '(a) Which class has more boys for its girls?', answer: '4 and 1' }, "In Ruth's class the ratio of boys to girls is 10 : 7."), '4 : 1')
 assert.equal(shownEarlier('600 and 200', { prompt: '(a) Find each share.', answer: '600 and 200' }, 'Peter and Sarah share 800 kg of maize in the ratio 3 : 1.'), 'Peter 600, Sarah 200')
-assert.equal(shownEarlier('10 and 7 and 4 and 1', { prompt: 'Write 10 : 7 and 4 : 1 in order.', answer: '10 and 7 and 4 and 1' }), '10 : 7 and 4 : 1')
+assert.equal(shownEarlier('10 and 7 and 4 and 1', { prompt: 'Write 10 : 7, 4 : 1 in order.', answer: '10 and 7 and 4 and 1' }), '10 : 7 and 4 : 1')
 assert.equal(shownEarlier('79 and 83', { prompt: '(a) Write down all the prime numbers between 76 and 84.', answer: '79 and 83' }), '79 and 83')
 for (const [text, unit] of [['2 °C', '°C'], ['726 m²', 'm²'], ['KSh 800', '800'], ['400 g', 'g'], ['2 litres', 'litres']]) assert.ok(oneLine(`It is ${text} now.`).includes(`\u00a0${unit}`), text)
 // "You wrote" on a part (b) prompt still reads a boxed ratio with colons.
