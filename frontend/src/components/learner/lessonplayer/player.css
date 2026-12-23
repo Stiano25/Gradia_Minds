@@ -292,7 +292,7 @@ button.tl-seg::before { content: ""; position: absolute; inset: -16px -1.5px; }
 
 /* ---------- Summary ---------- */
 
-/* ---------- Quiet corners: confidence and plain cards ---------- */
+/* ---------- Quiet corners: plain cards ---------- */
 .tl-opt { min-height: 56px; padding: 0 18px; border: 2px solid var(--lineEdge); border-radius: 8px; background: #fff; color: var(--ink); font: 600 1.05rem/1.2 var(--body); box-shadow: 0 4px 0 var(--lineEdge); cursor: pointer; display: flex; align-items: center; gap: 10px; transition: transform .14s, box-shadow .14s, border-color .14s; text-align: left; }
 .tl-opt:hover { transform: translateY(-3px); box-shadow: 0 7px 0 var(--lineEdge); border-color: var(--ink); }
 .tl-opt:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); background: var(--yellow); border-color: var(--ink); }
@@ -659,7 +659,7 @@ button.tl-seg::before { content: ""; position: absolute; inset: -16px -1.5px; }
 .tl-root.tl-dark .tl-helper { margin-top: 12px; font-size: 14px; }
 .tl-root.tl-dark .tl-open .tl-switch { font-size: 14px; }
 
-/* Hardest-step and confidence screens on a plain card */
+/* Hardest-step screen on a plain card */
 .tl-root.tl-dark .tl-sec-plain h2 { color: #14111F; }
 .tl-root.tl-dark .tl-sec-plain.tl-ask h2 { text-align: center; text-wrap: balance; }
 .tl-root.tl-dark .tl-sheet5 .tl-askopts .tl-chip { gap: 10px; }
