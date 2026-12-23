@@ -135,3 +135,15 @@ test('FRAC-7.12: the stored part (a) question may lead a part (b), word for word
   const earlier = [{ ...facts.earlier[0], prompt: facts.earlier[0].prompt.replace('sequence', 'pattern') }];
   assert.match(checkBreakdown(bd, { ...facts, earlier }).join('; '), /text is not the question shown/);
 });
+
+test('RATIO-8.07: a rounded value must be the true rounding, and an exact one must use =', () => {
+  const rounding = (bd) => bd.done.draw.lines?.some((l) => l.includes('≈'));
+  const { bd, facts } = sample('RATIO-8.07', rounding);
+  assert.deepEqual(checkBreakdown(bd, facts), []);
+  const wrong = structuredClone(bd);
+  wrong.done.draw.lines = wrong.done.draw.lines.map((l) => (l.includes('≈') ? l.replace(/(\d)\]/, (_, d) => `${(Number(d) + 1) % 10}]`) : l));
+  assert.match(checkBreakdown(wrong, facts).join('; '), /false rounding/);
+  const exact = structuredClone(bd);
+  exact.done.draw.lines = ['10 ÷ 4 ≈ 2.5'];
+  assert.match(checkBreakdown(exact, facts).join('; '), /is exact/);
+});

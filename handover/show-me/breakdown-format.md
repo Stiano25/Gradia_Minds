@@ -60,3 +60,6 @@ A breakdown is left out of the file if any of these fail:
 ## Whole-number answers ("how many full plots")
 The division is one screen, then a last screen counts only the full ones. Bars: whole blocks labelled 1, then one `part` block with the piece left over.
 `cap` is the sum of the two. The check proves the whole part and the piece against the answer. When it divides exactly, the last line says nothing is left over.
+
+## Rounded answers ("to 1 decimal place")
+Write the whole line as `a ÷ b ≈ c` (`[c]` to show it green). The check proves c is a ÷ b rounded half up to c's decimal places, and refuses ≈ where the value is exact. A work screen may end on `≈ [answer]` in place of `ans`.

@@ -131,7 +131,7 @@ export function drawnAnswer(sc, answer) {
   if (last === undefined) return false;
   const plain = (x) => x.replace(/−/g, '-').replace(/,/g, '').trim();
   const l = plain(last), a = plain(String(answer));
-  return l === `[${a}]` || l.endsWith(`= [${a}]`) || l.endsWith(`= ${a}`);
+  return l === `[${a}]` || l.endsWith(`= [${a}]`) || l.endsWith(`= ${a}`) || l.endsWith(`≈ [${a}]`);
 }
 
 // The person a "Who ..., A or B?" question picks: the one whose number, read in the question, is the answer.
@@ -235,6 +235,21 @@ export function checkBreakdown(bd, { text, answer, earlier, distractors, steps }
     }
   }
 
+  // 2b. Rounded values: a whole line "a ÷ b ≈ c", c being a ÷ b rounded half up to c's decimal places.
+  const rounded = [];
+  for (const line of strings.filter((x) => x.includes('≈') && /\d/.test(x))) {
+    if (/≈ means/.test(line)) continue;
+    const m = /^([\d,.]+ ÷ [\d,.]+) ≈ (\d+\.(\d+))$/.exec(line.replace(/[*[\]]/g, ''));
+    if (!m) { bad(`cannot read the rounding "${line}"`); continue; }
+    const v = readSide(m[1]);
+    if (!v) continue;
+    const scale = 10 ** m[3].length;
+    const half = Math.floor((v.n * scale * 2 + v.d) / (2 * v.d));
+    if (!same(valueOf(m[2]), frac(half, scale))) bad(`false rounding "${line}"`);
+    else if (same(valueOf(m[2]), v)) bad(`"${line}" is exact, so write =`);
+    else rounded.push([m[1], m[2]]);
+  }
+
   // 3. The final answer.
   if (bd.ans !== answer) bad(`ans "${bd.ans}" is not the stored answer "${answer}"`);
   const plain = (x) => x.replace(/−/g, '-').replace(/,/g, '');
@@ -269,6 +284,7 @@ export function checkBreakdown(bd, { text, answer, earlier, distractors, steps }
   const take = (t) => { if (!seen.has(t)) { allow(t); seen.add(t); return true; } return false; };
   for (let changed = true; changed;) {
     changed = false;
+    for (const [sum, out] of rounded) if (tokensOf(sum).every(allowed) && take(out)) changed = true;
     for (const sides of chains) {
       if (!sides.some((x) => tokensOf(x).every(allowed))) continue;
       for (const t of sides.flatMap(tokensOf)) if (take(t)) changed = true;
