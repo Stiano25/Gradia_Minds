@@ -162,12 +162,14 @@ function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec): Placed 
   const SW = sr.width / z, SH = sr.height / z
   const els = spec.targets.flatMap((id) => [...stage.querySelectorAll<HTMLElement>(`[data-pid="${id}"]`)])
   if (!els.length) return null
-  const rs = els.map((e) => {
+  const each = els.map((e) => {
     const r = e.getBoundingClientRect()
     return { l: (r.left - sr.left) / z, t: (r.top - sr.top) / z, r: (r.right - sr.left) / z, b: (r.bottom - sr.top) / z, cx: ((r.left + r.right) / 2 - sr.left) / z }
   })
-  const U = { l: Math.min(...rs.map((r) => r.l)), t: Math.min(...rs.map((r) => r.t)), r: Math.max(...rs.map((r) => r.r)), b: Math.max(...rs.map((r) => r.b)), cx: 0 }
+  const U = { l: Math.min(...each.map((r) => r.l)), t: Math.min(...each.map((r) => r.t)), r: Math.max(...each.map((r) => r.r)), b: Math.max(...each.map((r) => r.b)), cx: 0 }
   U.cx = (U.l + U.r) / 2
+  // A whole group of tiles takes one arrow to the group: one each would run across the tiles in front.
+  const rs = each.length > 3 ? [U] : each
   const dist = spec.dist ?? 44
   const gap = TIP_GAP
   // A tilted note reaches above and below its own box, so it is placed as the taller box that holds it.
@@ -196,6 +198,14 @@ function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec): Placed 
   if (last && last.sig === sig) return last.placed
   // What each arrow must not run over: everything except the box that holds its own target.
   const blockers = rs.map((r) => obs.filter((o) => !(o.l <= r.l + 1 && o.t <= r.t + 1 && o.r >= r.r - 1 && o.b >= r.b - 1)))
+  // The other rows of maths on the card. A note about two rows that cannot sit between them would send one arrow past a
+  // whole row, over its words or numbers: that arrow is left out, and its target keeps its highlight.
+  const parts = [...stage.querySelectorAll<HTMLElement>('[data-pid]')].map((e) => {
+    const r = e.getBoundingClientRect()
+    return { t: (r.top - sr.top) / z, b: (r.bottom - sr.top) / z, w: r.width }
+  })
+  const passed = (r: { t: number; b: number }, py: number) =>
+    parts.some((o) => o.w > 0 && ((o.t >= r.b - 2 && o.b <= py + 2) || (o.b <= r.t + 2 && o.t >= py + h - 2)))
   /**
    * The arrows for a note placed at (px,py). Each leaves from the side of the note that faces its own target, so a note
    * between two rows points up to one and down to the other. A few curves are tried until one runs over nothing.
@@ -204,7 +214,14 @@ function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec): Placed 
     const own: Box = { l: px, t: py, r: px + w, b: py + h }
     let bad = 0
     const arrows: Arrow[] = []
+    const skip = rs.map((r) => passed(r, py))
+    // At least one arrow is always drawn: the one to the nearest target. Such a spot counts against itself.
+    if (skip.every(Boolean)) {
+      skip[rs.reduce((m, r, i) => (Math.abs(r.t - py) < Math.abs(rs[m].t - py) ? i : m), 0)] = false
+      bad++
+    }
     rs.every((r, k) => {
+      if (skip[k]) return true
       const side = py + h <= r.t + 2 ? 'above' : py >= r.b - 2 ? 'below' : px >= r.r - 2 ? 'right' : px + w <= r.l + 2 ? 'left' : want
       const vertical = side === 'above' || side === 'below'
       const inNote = (v: number) => Math.max(px + 12, Math.min(px + w - 12, v))
@@ -240,6 +257,8 @@ function place(stage: HTMLElement, noteEl: HTMLElement, spec: NoteSpec): Placed 
           for (const l of others) if (linesMeet(pts, l, 6)) n++
           for (const a of arrows) if (linesMeet(pts.slice(0, -3), a.pts.slice(0, -3), 4)) n++
           if (pts.some(([qx]) => qx < 2 || qx > SW - 2)) n++
+          // Nor may it arc past its tip and graze the highlight it points at.
+          if (side === 'above' ? pts.some(([, qy]) => qy > ey + 3) : side === 'below' && pts.some(([, qy]) => qy < ey - 3)) n++
           if (lineHitsBox(pts, { l: own.l - 3, t: own.t - 1, r: own.r + 3, b: own.b + 1 })) n++
           // A very short arrow is only a tick, and its head reaches back into the words.
           if (len < 26) n++
