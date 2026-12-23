@@ -114,11 +114,11 @@ export function wordNumbers(text) {
 
 // A line that states a list or an end of a number: "Digits of 4,395: 4, 3, 9, 5". Each kind is proved.
 const isPrimeNumber = (n) => n > 1 && Array.from({ length: Math.floor(Math.sqrt(n)) - 1 }, (_, i) => i + 2).every((d) => n % d);
-const FACT = /^(Even ends|Odd ends|Primes|(\d+) times table|Digits of ([\d,]+)|Groups of ([\d,]+)|Odd numbers between (\d+) and (\d+)|Last (digit|two digits|three digits) of ([\d,]+)): (\d[\d,]*(?:, \d[\d,]*)*)$/;
+const FACT = /^(Even ends|Odd ends|Primes|(\d+) times table|Digits of ([\d,]+)|Groups of ([\d,]+)|Odd numbers between (\d+) and (\d+)|Filled (\d*■\d*)|Last (digit|two digits|three digits) of ([\d,]+)): (\d[\d,]*(?:, \d[\d,]*)*)$/;
 export function fact(line) {
   const m = FACT.exec(line.replace(/[*[\]]/g, ''));
   if (!m) return null;
-  const [, kind, k, whole, grouped, lo, hi, end, of, listed] = m;
+  const [, kind, k, whole, grouped, lo, hi, mask, end, of, listed] = m;
   const list = listed.split(', ');
   const ns = list.map((x) => Number(x.replace(/,/g, '')));
   const plain = (x) => x.replace(/,/g, '');
@@ -127,12 +127,15 @@ export function fact(line) {
   else if (kind === 'Odd ends') ok = ns.every((n) => n < 10 && n % 2 === 1);
   else if (kind === 'Primes') ok = ns.every(isPrimeNumber);
   else if (lo) ok = list.join() === Array.from({ length: Math.max(0, hi - lo - 1) }, (_, i) => Number(lo) + 1 + i).filter((n) => n % 2).join();
+  // "Filled 3■6: 306, 316": the box filled with a digit.
+  else if (mask) ok = list.every((x) => new RegExp(`^${mask.replace('■', '\\d')}$`).test(x));
   else if (k) ok = ns.length > 2 && ns.every((n) => n % Number(k) === 0);
   else if (whole) ok = list.join('') === plain(whole);
   // "Groups of 4,066,017: 4, 066, 017": the groups of three, cut from the right.
   else if (grouped) ok = list.join(',') === Number(plain(grouped)).toLocaleString('en-US');
   else ok = list.length === 1 && plain(of).endsWith(list[0]) && list[0].length === { digit: 1, 'two digits': 2, 'three digits': 3 }[end];
-  return { ok, needs: k ?? whole ?? grouped ?? lo ?? of, also: hi, gives: list };
+  // The box pattern must be written in the question.
+  return { ok, needs: mask ? undefined : k ?? whole ?? grouped ?? lo ?? of, also: hi, mask, gives: list };
 }
 
 // ---------- what a screen shows ----------
@@ -455,6 +458,8 @@ export function checkBreakdown(bd, { text, answer, earlier, distractors, steps }
     const f = fact(line);
     if (!f) continue;
     if (f.ok) facts.push(f);
+    if (f.ok && f.mask && joined.includes(f.mask)) tokensOf(f.mask).forEach(allow);
+    if (f.ok) continue;
     else bad(`false fact "${line}"`);
   }
   for (const sc of bd.s) {
@@ -466,7 +471,7 @@ export function checkBreakdown(bd, { text, answer, earlier, distractors, steps }
   const take = (t) => { if (!seen.has(t)) { allow(t); seen.add(t); return true; } return false; };
   for (let changed = true; changed;) {
     changed = false;
-    for (const f of facts) if ((!f.needs || allowed(f.needs)) && (!f.also || allowed(f.also))) for (const t of f.gives) if (take(t)) changed = true;
+    for (const f of facts) if ((!f.needs || allowed(f.needs)) && (!f.also || allowed(f.also)) && (!f.mask || joined.includes(f.mask))) for (const t of f.gives) if (take(t)) changed = true;
     for (const [sum, out] of rounded) if (tokensOf(sum).every(allowed) && take(out)) changed = true;
     for (const sides of chains) {
       if (!sides.some((x) => tokensOf(x).every(allowed))) continue;
