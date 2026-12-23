@@ -68,11 +68,11 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Work out 2 + (-9).",
+          "prompt": "Work out 2 + (−9).",
           "why": {
-            "INT-9.01/s2": "Below zero: 9. Above zero: 2. 9 - 2 = 7, so -7.",
-            "INT-9.01/s3": "Below zero: 9. Above zero: 2. 9 - 2 = 7, so -7.",
-            "INT-9.01/s4": "Below zero: 9. Above zero: 2. 9 - 2 = 7, so -7."
+            "INT-9.01/s2": "Below zero: 9. Above zero: 2. 9 − 2 = 7, so −7.",
+            "INT-9.01/s3": "Below zero: 9. Above zero: 2. 9 − 2 = 7, so −7.",
+            "INT-9.01/s4": "Below zero: 9. Above zero: 2. 9 − 2 = 7, so −7."
           },
           "answer": {
             "value": {
@@ -135,11 +135,11 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Find the value of -7 - 3.",
+          "prompt": "Find the value of −7 − 3.",
           "why": {
-            "INT-9.01/s2": "Both are below zero: 7 + 3 = 10, so -10.",
-            "INT-9.01/s3": "Both are below zero: 7 + 3 = 10, so -10.",
-            "INT-9.01/s4": "Both are below zero: 7 + 3 = 10, so -10."
+            "INT-9.01/s2": "Both are below zero: 7 + 3 = 10, so −10.",
+            "INT-9.01/s3": "Both are below zero: 7 + 3 = 10, so −10.",
+            "INT-9.01/s4": "Both are below zero: 7 + 3 = 10, so −10."
           },
           "answer": {
             "value": {
@@ -202,12 +202,12 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Evaluate -4 - (-5).",
+          "prompt": "Evaluate −4 − (−5).",
           "why": {
-            "INT-9.01/s2": "Taking away (-5) is adding 5: -4 + 5 = 1.",
-            "INT-9.01/s3": "Taking away (-5) is adding 5: -4 + 5 = 1.",
-            "INT-9.01/s4": "Taking away (-5) is adding 5: -4 + 5 = 1.",
-            "INT-9.01/s1": "Taking away a negative adds: - (-5) is + 5."
+            "INT-9.01/s2": "Taking away (−5) is adding 5: −4 + 5 = 1.",
+            "INT-9.01/s3": "Taking away (−5) is adding 5: −4 + 5 = 1.",
+            "INT-9.01/s4": "Taking away (−5) is adding 5: −4 + 5 = 1.",
+            "INT-9.01/s1": "Taking away a negative adds: − (−5) is + 5."
           },
           "answer": {
             "value": {
@@ -271,12 +271,12 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Calculate 6 - (-8).",
+          "prompt": "Calculate 6 − (−8).",
           "why": {
-            "INT-9.01/s2": "Taking away (-8) is adding 8: 6 + 8 = 14.",
-            "INT-9.01/s3": "Taking away (-8) is adding 8: 6 + 8 = 14.",
-            "INT-9.01/s4": "Taking away (-8) is adding 8: 6 + 8 = 14.",
-            "INT-9.01/s1": "Taking away a negative adds: - (-8) is + 8."
+            "INT-9.01/s2": "Taking away (−8) is adding 8: 6 + 8 = 14.",
+            "INT-9.01/s3": "Taking away (−8) is adding 8: 6 + 8 = 14.",
+            "INT-9.01/s4": "Taking away (−8) is adding 8: 6 + 8 = 14.",
+            "INT-9.01/s1": "Taking away a negative adds: − (−8) is + 8."
           },
           "answer": {
             "value": {
@@ -341,12 +341,12 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Work out 7 - 10 - (-2).",
+          "prompt": "Work out 7 − 10 − (−2).",
           "why": {
-            "INT-9.01/s2": "Taking away (-2) is adding 2: 7 - 10 + 2 = -1.",
-            "INT-9.01/s3": "Taking away (-2) is adding 2: 7 - 10 + 2 = -1.",
-            "INT-9.01/s4": "Taking away (-2) is adding 2: 7 - 10 + 2 = -1.",
-            "INT-9.01/s1": "Taking away a negative adds: - (-2) is + 2."
+            "INT-9.01/s2": "Taking away (−2) is adding 2: 7 − 10 + 2 = −1.",
+            "INT-9.01/s3": "Taking away (−2) is adding 2: 7 − 10 + 2 = −1.",
+            "INT-9.01/s4": "Taking away (−2) is adding 2: 7 − 10 + 2 = −1.",
+            "INT-9.01/s1": "Taking away a negative adds: − (−2) is + 2."
           },
           "answer": {
             "value": {
@@ -423,11 +423,11 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Simplify -10 + 8 - 9.",
+          "prompt": "Simplify −10 + 8 − 9.",
           "why": {
-            "INT-9.01/s2": "Below zero: 10 + 9 = 19. Above zero: 8. 19 - 8 = 11, so -11.",
-            "INT-9.01/s3": "Below zero: 10 + 9 = 19. Above zero: 8. 19 - 8 = 11, so -11.",
-            "INT-9.01/s4": "Below zero: 10 + 9 = 19. Above zero: 8. 19 - 8 = 11, so -11."
+            "INT-9.01/s2": "Below zero: 10 + 9 = 19. Above zero: 8. 19 − 8 = 11, so −11.",
+            "INT-9.01/s3": "Below zero: 10 + 9 = 19. Above zero: 8. 19 − 8 = 11, so −11.",
+            "INT-9.01/s4": "Below zero: 10 + 9 = 19. Above zero: 8. 19 − 8 = 11, so −11."
           },
           "answer": {
             "value": {
@@ -490,12 +490,12 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Subtract -5 from -19.",
+          "prompt": "Subtract −5 from −19.",
           "why": {
-            "INT-9.01/s2": "Taking away (-5) is adding 5: -19 + 5 = -14.",
-            "INT-9.01/s3": "Taking away (-5) is adding 5: -19 + 5 = -14.",
-            "INT-9.01/s4": "Taking away (-5) is adding 5: -19 + 5 = -14.",
-            "INT-9.01/s1": "Taking away a negative adds: - (-5) is + 5."
+            "INT-9.01/s2": "Taking away (−5) is adding 5: −19 + 5 = −14.",
+            "INT-9.01/s3": "Taking away (−5) is adding 5: −19 + 5 = −14.",
+            "INT-9.01/s4": "Taking away (−5) is adding 5: −19 + 5 = −14.",
+            "INT-9.01/s1": "Taking away a negative adds: − (−5) is + 5."
           },
           "answer": {
             "value": {
@@ -574,9 +574,9 @@
           "label": null,
           "prompt": "Find the floor it ends on. Use a negative number for a basement floor. Leave out the units when you type.",
           "why": {
-            "INT-9.01/s2": "Below zero: 9. Above zero: 4 + 1 = 5. 9 - 5 = 4, so -4.",
-            "INT-9.01/s3": "Below zero: 9. Above zero: 4 + 1 = 5. 9 - 5 = 4, so -4.",
-            "INT-9.01/s4": "Below zero: 9. Above zero: 4 + 1 = 5. 9 - 5 = 4, so -4."
+            "INT-9.01/s2": "Below zero: 9. Above zero: 4 + 1 = 5. 9 − 5 = 4, so −4.",
+            "INT-9.01/s3": "Below zero: 9. Above zero: 4 + 1 = 5. 9 − 5 = 4, so −4.",
+            "INT-9.01/s4": "Below zero: 9. Above zero: 4 + 1 = 5. 9 − 5 = 4, so −4."
           },
           "answer": {
             "value": {
@@ -637,16 +637,16 @@
         "b": 17,
         "c": 53
       },
-      "stem": "Mary's account owes KSh 28, so her balance is -28. A shop cancels a debt of KSh 17, which takes away -17. She then pays out KSh 53.",
+      "stem": "Mary's account owes KSh 28, so her balance is −28. A shop cancels a debt of KSh 17, which takes away −17. She then pays out KSh 53.",
       "parts": [
         {
           "label": null,
-          "prompt": "Work out -28 - (-17) - 53 to find her balance. Leave out the units when you type.",
+          "prompt": "Work out −28 − (−17) − 53 to find her balance. Leave out the units when you type.",
           "why": {
-            "INT-9.01/s2": "Taking away (-17) is adding 17: -28 + 17 - 53 = -64.",
-            "INT-9.01/s3": "Taking away (-17) is adding 17: -28 + 17 - 53 = -64.",
-            "INT-9.01/s4": "Taking away (-17) is adding 17: -28 + 17 - 53 = -64.",
-            "INT-9.01/s1": "Taking away a negative adds: - (-17) is + 17."
+            "INT-9.01/s2": "Taking away (−17) is adding 17: −28 + 17 − 53 = −64.",
+            "INT-9.01/s3": "Taking away (−17) is adding 17: −28 + 17 − 53 = −64.",
+            "INT-9.01/s4": "Taking away (−17) is adding 17: −28 + 17 − 53 = −64.",
+            "INT-9.01/s1": "Taking away a negative adds: − (−17) is + 17."
           },
           "unit": {
             "want": "KSh",
@@ -728,16 +728,16 @@
         "f": 6,
         "r": 13
       },
-      "stem": "The temperature in a town at midnight is -6 °C.",
+      "stem": "The temperature in a town at midnight is −6 °C.",
       "parts": [
         {
           "label": "(a)",
           "prompt": "By 6 a.m. it has fallen by 6 °C. Find the temperature at 6 a.m. Leave out the units when you type.",
           "marks": 1,
           "why": {
-            "INT-9.01/s2": "Both are below zero: 6 + 6 = 12, so -12.",
-            "INT-9.01/s3": "Both are below zero: 6 + 6 = 12, so -12.",
-            "INT-9.01/s4": "Both are below zero: 6 + 6 = 12, so -12."
+            "INT-9.01/s2": "Both are below zero: 6 + 6 = 12, so −12.",
+            "INT-9.01/s3": "Both are below zero: 6 + 6 = 12, so −12.",
+            "INT-9.01/s4": "Both are below zero: 6 + 6 = 12, so −12."
           },
           "unit": {
             "want": "°C",
@@ -796,9 +796,9 @@
           "prompt": "By noon it has risen by 13 °C. Find the temperature at noon. Leave out the units when you type.",
           "marks": 1,
           "why": {
-            "INT-9.01/s2": "Below zero: 12. Above zero: 13. 13 - 12 = 1, so 1.",
-            "INT-9.01/s3": "Below zero: 12. Above zero: 13. 13 - 12 = 1, so 1.",
-            "INT-9.01/s4": "Below zero: 12. Above zero: 13. 13 - 12 = 1, so 1."
+            "INT-9.01/s2": "Below zero: 12. Above zero: 13. 13 − 12 = 1, so 1.",
+            "INT-9.01/s3": "Below zero: 12. Above zero: 13. 13 − 12 = 1, so 1.",
+            "INT-9.01/s4": "Below zero: 12. Above zero: 13. 13 − 12 = 1, so 1."
           },
           "unit": {
             "want": "°C",
@@ -858,10 +858,10 @@
           "prompt": "Find how many degrees warmer noon is than midnight. Leave out the units when you type.",
           "marks": 2,
           "why": {
-            "INT-9.01/s2": "Taking away (-6) is adding 6: 1 + 6 = 7.",
-            "INT-9.01/s3": "Taking away (-6) is adding 6: 1 + 6 = 7.",
-            "INT-9.01/s4": "Taking away (-6) is adding 6: 1 + 6 = 7.",
-            "INT-9.01/s1": "Taking away a negative adds: - (-6) is + 6."
+            "INT-9.01/s2": "Taking away (−6) is adding 6: 1 + 6 = 7.",
+            "INT-9.01/s3": "Taking away (−6) is adding 6: 1 + 6 = 7.",
+            "INT-9.01/s4": "Taking away (−6) is adding 6: 1 + 6 = 7.",
+            "INT-9.01/s1": "Taking away a negative adds: − (−6) is + 6."
           },
           "unit": {
             "want": "°C",
@@ -945,16 +945,16 @@
         "u": 2,
         "s": 28
       },
-      "stem": "A diving robot is at -12 m. The sea bed is at -28 m.",
+      "stem": "A diving robot is at −12 m. The sea bed is at −28 m.",
       "parts": [
         {
           "label": "(a)",
           "prompt": "The robot rises 2 m. Find its new depth. Use a negative number for below the surface. Leave out the units when you type.",
           "marks": 1,
           "why": {
-            "INT-9.01/s2": "Below zero: 12. Above zero: 2. 12 - 2 = 10, so -10.",
-            "INT-9.01/s3": "Below zero: 12. Above zero: 2. 12 - 2 = 10, so -10.",
-            "INT-9.01/s4": "Below zero: 12. Above zero: 2. 12 - 2 = 10, so -10."
+            "INT-9.01/s2": "Below zero: 12. Above zero: 2. 12 − 2 = 10, so −10.",
+            "INT-9.01/s3": "Below zero: 12. Above zero: 2. 12 − 2 = 10, so −10.",
+            "INT-9.01/s4": "Below zero: 12. Above zero: 2. 12 − 2 = 10, so −10."
           },
           "unit": {
             "want": "m",
@@ -1013,10 +1013,10 @@
           "prompt": "Find how far the robot is above the sea bed now. Leave out the units when you type.",
           "marks": 2,
           "why": {
-            "INT-9.01/s2": "Taking away (-28) is adding 28: -10 + 28 = 18.",
-            "INT-9.01/s3": "Taking away (-28) is adding 28: -10 + 28 = 18.",
-            "INT-9.01/s4": "Taking away (-28) is adding 28: -10 + 28 = 18.",
-            "INT-9.01/s1": "Taking away a negative adds: - (-28) is + 28."
+            "INT-9.01/s2": "Taking away (−28) is adding 28: −10 + 28 = 18.",
+            "INT-9.01/s3": "Taking away (−28) is adding 28: −10 + 28 = 18.",
+            "INT-9.01/s4": "Taking away (−28) is adding 28: −10 + 28 = 18.",
+            "INT-9.01/s1": "Taking away a negative adds: − (−28) is + 28."
           },
           "unit": {
             "want": "m",
@@ -1092,13 +1092,13 @@
       "parts": [
         {
           "label": "(a)",
-          "prompt": "Work out 2 - 8 - (-5).",
+          "prompt": "Work out 2 − 8 − (−5).",
           "marks": 2,
           "why": {
-            "INT-9.01/s2": "Taking away (-5) is adding 5: 2 - 8 + 5 = -1.",
-            "INT-9.01/s3": "Taking away (-5) is adding 5: 2 - 8 + 5 = -1.",
-            "INT-9.01/s4": "Taking away (-5) is adding 5: 2 - 8 + 5 = -1.",
-            "INT-9.01/s1": "Taking away a negative adds: - (-5) is + 5."
+            "INT-9.01/s2": "Taking away (−5) is adding 5: 2 − 8 + 5 = −1.",
+            "INT-9.01/s3": "Taking away (−5) is adding 5: 2 − 8 + 5 = −1.",
+            "INT-9.01/s4": "Taking away (−5) is adding 5: 2 − 8 + 5 = −1.",
+            "INT-9.01/s1": "Taking away a negative adds: − (−5) is + 5."
           },
           "answer": {
             "value": {
@@ -1158,13 +1158,13 @@
         },
         {
           "label": "(b)",
-          "prompt": "Use your answer to (a) to work out 2 - 8 - (-5) - 9.",
+          "prompt": "Use your answer to (a) to work out 2 − 8 − (−5) − 9.",
           "marks": 2,
           "why": {
-            "INT-9.01/s2": "Taking away (-5) is adding 5: 2 - 8 + 5 - 9 = -10.",
-            "INT-9.01/s3": "Taking away (-5) is adding 5: 2 - 8 + 5 - 9 = -10.",
-            "INT-9.01/s4": "Taking away (-5) is adding 5: 2 - 8 + 5 - 9 = -10.",
-            "INT-9.01/s1": "Taking away a negative adds: - (-5) is + 5."
+            "INT-9.01/s2": "Taking away (−5) is adding 5: 2 − 8 + 5 − 9 = −10.",
+            "INT-9.01/s3": "Taking away (−5) is adding 5: 2 − 8 + 5 − 9 = −10.",
+            "INT-9.01/s4": "Taking away (−5) is adding 5: 2 − 8 + 5 − 9 = −10.",
+            "INT-9.01/s1": "Taking away a negative adds: − (−5) is + 5."
           },
           "answer": {
             "value": {
@@ -1242,12 +1242,12 @@
       "parts": [
         {
           "label": "(a)",
-          "prompt": "Find the value of -6 + 3.",
+          "prompt": "Find the value of −6 + 3.",
           "marks": 1,
           "why": {
-            "INT-9.01/s2": "Below zero: 6. Above zero: 3. 6 - 3 = 3, so -3.",
-            "INT-9.01/s3": "Below zero: 6. Above zero: 3. 6 - 3 = 3, so -3.",
-            "INT-9.01/s4": "Below zero: 6. Above zero: 3. 6 - 3 = 3, so -3."
+            "INT-9.01/s2": "Below zero: 6. Above zero: 3. 6 − 3 = 3, so −3.",
+            "INT-9.01/s3": "Below zero: 6. Above zero: 3. 6 − 3 = 3, so −3.",
+            "INT-9.01/s4": "Below zero: 6. Above zero: 3. 6 − 3 = 3, so −3."
           },
           "answer": {
             "value": {
@@ -1294,13 +1294,13 @@
         },
         {
           "label": "(b)",
-          "prompt": "Use your answer to (a) to find the value of -6 + 3 - (-6).",
+          "prompt": "Use your answer to (a) to find the value of −6 + 3 − (−6).",
           "marks": 2,
           "why": {
-            "INT-9.01/s2": "Taking away (-6) is adding 6: -6 + 3 + 6 = 3.",
-            "INT-9.01/s3": "Taking away (-6) is adding 6: -6 + 3 + 6 = 3.",
-            "INT-9.01/s4": "Taking away (-6) is adding 6: -6 + 3 + 6 = 3.",
-            "INT-9.01/s1": "Taking away a negative adds: - (-6) is + 6."
+            "INT-9.01/s2": "Taking away (−6) is adding 6: −6 + 3 + 6 = 3.",
+            "INT-9.01/s3": "Taking away (−6) is adding 6: −6 + 3 + 6 = 3.",
+            "INT-9.01/s4": "Taking away (−6) is adding 6: −6 + 3 + 6 = 3.",
+            "INT-9.01/s1": "Taking away a negative adds: − (−6) is + 6."
           },
           "answer": {
             "value": {

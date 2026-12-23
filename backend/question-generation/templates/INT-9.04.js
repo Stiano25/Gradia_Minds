@@ -1,5 +1,6 @@
 // INT-9.04 Combined operations on integers in the correct order.
 // answer = worked out with the order rule and sign rules from the numbers; check = the printed sum evaluated by JavaScript's own order of operations.
+import { realMinus } from '../lib/minus.js';
 import { rat } from '../lib/answers.js';
 
 const N = 'INT-9.04';
@@ -54,7 +55,7 @@ const firstWhy = (text, value, line, x, y) => {
   };
 };
 
-export default {
+export default realMinus({
   nodeId: N,
   steps: [`${N}/s1`, `${N}/s2`, `${N}/s3`, `${N}/s4`],
   mistakes: {
@@ -391,4 +392,4 @@ export default {
       },
     },
   ],
-};
+});

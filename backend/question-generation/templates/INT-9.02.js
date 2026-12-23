@@ -1,5 +1,6 @@
 // INT-9.02 Multiply integers.
 // answer = sign rule on the sizes; check = repeated addition (and minute by minute for the stories).
+import { realMinus } from '../lib/minus.js';
 import { rat } from '../lib/answers.js';
 
 const N = 'INT-9.02';
@@ -64,7 +65,7 @@ const anyNeg = (rng) => { // two signs, at least one negative
   return s;
 };
 
-export default {
+export default realMinus({
   nodeId: N,
   steps: [`${N}/s1`, `${N}/s2`, `${N}/s3`],
   mistakes: {
@@ -325,4 +326,4 @@ export default {
       },
     },
   ],
-};
+});

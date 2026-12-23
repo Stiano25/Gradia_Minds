@@ -999,7 +999,7 @@
     "easy": [
       {
         "id": "INT-9.04/f1-01",
-        "prompt": "Find the value of 9 - 3 × (-5).",
+        "prompt": "Find the value of 9 − 3 × (−5).",
         "context": null,
         "answer": "24",
         "accepted": [
@@ -1010,10 +1010,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 3 × (-5) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 3 × (-5) = (-15).",
-          "INT-9.04/s3": "3 × (-5) = (-15). Put it back: 9 - (-15).",
-          "INT-9.04/s4": "3 × (-5) = (-15), then 9 - (-15) = 24."
+          "INT-9.04/s1": "Do 3 × (−5) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 3 × (−5) = (−15).",
+          "INT-9.04/s3": "3 × (−5) = (−15). Put it back: 9 − (−15).",
+          "INT-9.04/s4": "3 × (−5) = (−15), then 9 − (−15) = 24."
         },
         "templateId": "INT-9.04/t-easy-minus-times",
         "numbers": [
@@ -1046,7 +1046,7 @@
       },
       {
         "id": "INT-9.04/f2-01",
-        "prompt": "Evaluate 6 - 15 ÷ (-3).",
+        "prompt": "Evaluate 6 − 15 ÷ (−3).",
         "context": null,
         "answer": "11",
         "accepted": [
@@ -1057,10 +1057,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 15 ÷ (-3) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 15 ÷ (-3) = (-5).",
-          "INT-9.04/s3": "15 ÷ (-3) = (-5). Put it back: 6 - (-5).",
-          "INT-9.04/s4": "15 ÷ (-3) = (-5), then 6 - (-5) = 11."
+          "INT-9.04/s1": "Do 15 ÷ (−3) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 15 ÷ (−3) = (−5).",
+          "INT-9.04/s3": "15 ÷ (−3) = (−5). Put it back: 6 − (−5).",
+          "INT-9.04/s4": "15 ÷ (−3) = (−5), then 6 − (−5) = 11."
         },
         "templateId": "INT-9.04/t-easy-minus-divide",
         "numbers": [
@@ -1089,7 +1089,7 @@
       },
       {
         "id": "INT-9.04/f3-01",
-        "prompt": "Find the value of 6 - 3 × (-3).",
+        "prompt": "Find the value of 6 − 3 × (−3).",
         "context": null,
         "answer": "15",
         "accepted": [
@@ -1100,10 +1100,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 3 × (-3) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 3 × (-3) = (-9).",
-          "INT-9.04/s3": "3 × (-3) = (-9). Put it back: 6 - (-9).",
-          "INT-9.04/s4": "3 × (-3) = (-9), then 6 - (-9) = 15."
+          "INT-9.04/s1": "Do 3 × (−3) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 3 × (−3) = (−9).",
+          "INT-9.04/s3": "3 × (−3) = (−9). Put it back: 6 − (−9).",
+          "INT-9.04/s4": "3 × (−3) = (−9), then 6 − (−9) = 15."
         },
         "templateId": "INT-9.04/t-easy-minus-times",
         "numbers": [
@@ -1132,7 +1132,7 @@
       },
       {
         "id": "INT-9.04/f4-01",
-        "prompt": "Find the value of 8 - 3 × (-3).",
+        "prompt": "Find the value of 8 − 3 × (−3).",
         "context": null,
         "answer": "17",
         "accepted": [
@@ -1143,10 +1143,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 3 × (-3) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 3 × (-3) = (-9).",
-          "INT-9.04/s3": "3 × (-3) = (-9). Put it back: 8 - (-9).",
-          "INT-9.04/s4": "3 × (-3) = (-9), then 8 - (-9) = 17."
+          "INT-9.04/s1": "Do 3 × (−3) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 3 × (−3) = (−9).",
+          "INT-9.04/s3": "3 × (−3) = (−9). Put it back: 8 − (−9).",
+          "INT-9.04/s4": "3 × (−3) = (−9), then 8 − (−9) = 17."
         },
         "templateId": "INT-9.04/t-easy-minus-times",
         "numbers": [
@@ -1175,7 +1175,7 @@
       },
       {
         "id": "INT-9.04/f5-01",
-        "prompt": "Work out 4 + 4 × (-2).",
+        "prompt": "Work out 4 + 4 × (−2).",
         "context": null,
         "answer": "-4",
         "accepted": [
@@ -1188,10 +1188,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 4 × (-2) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 4 × (-2) = (-8).",
-          "INT-9.04/s3": "4 × (-2) = (-8). Put it back: 4 + (-8).",
-          "INT-9.04/s4": "4 × (-2) = (-8), then 4 + (-8) = -4."
+          "INT-9.04/s1": "Do 4 × (−2) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 4 × (−2) = (−8).",
+          "INT-9.04/s3": "4 × (−2) = (−8). Put it back: 4 + (−8).",
+          "INT-9.04/s4": "4 × (−2) = (−8), then 4 + (−8) = −4."
         },
         "templateId": "INT-9.04/t-easy-plus-times",
         "numbers": [
@@ -1228,7 +1228,7 @@
       },
       {
         "id": "INT-9.04/f6-01",
-        "prompt": "Calculate (2 - 9) × 3.",
+        "prompt": "Calculate (2 − 9) × 3.",
         "context": null,
         "answer": "-21",
         "accepted": [
@@ -1241,8 +1241,8 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 2 - 9 = (-7).",
-          "INT-9.04/s2": "2 - 9 = (-7), then (-7) × 3 = (-21)."
+          "INT-9.04/s1": "You did the bracket first: 2 − 9 = (−7).",
+          "INT-9.04/s2": "2 − 9 = (−7), then (−7) × 3 = (−21)."
         },
         "templateId": "INT-9.04/t-easy-bracket",
         "numbers": [
@@ -1275,7 +1275,7 @@
       },
       {
         "id": "INT-9.04/f7-01",
-        "prompt": "Find the value of 5 - 4 × (-2).",
+        "prompt": "Find the value of 5 − 4 × (−2).",
         "context": null,
         "answer": "13",
         "accepted": [
@@ -1286,10 +1286,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 4 × (-2) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 4 × (-2) = (-8).",
-          "INT-9.04/s3": "4 × (-2) = (-8). Put it back: 5 - (-8).",
-          "INT-9.04/s4": "4 × (-2) = (-8), then 5 - (-8) = 13."
+          "INT-9.04/s1": "Do 4 × (−2) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 4 × (−2) = (−8).",
+          "INT-9.04/s3": "4 × (−2) = (−8). Put it back: 5 − (−8).",
+          "INT-9.04/s4": "4 × (−2) = (−8), then 5 − (−8) = 13."
         },
         "templateId": "INT-9.04/t-easy-minus-times",
         "numbers": [
@@ -1318,7 +1318,7 @@
       },
       {
         "id": "INT-9.04/f8-01",
-        "prompt": "Evaluate 4 - 20 ÷ (-4).",
+        "prompt": "Evaluate 4 − 20 ÷ (−4).",
         "context": null,
         "answer": "9",
         "accepted": [
@@ -1329,10 +1329,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 20 ÷ (-4) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 20 ÷ (-4) = (-5).",
-          "INT-9.04/s3": "20 ÷ (-4) = (-5). Put it back: 4 - (-5).",
-          "INT-9.04/s4": "20 ÷ (-4) = (-5), then 4 - (-5) = 9."
+          "INT-9.04/s1": "Do 20 ÷ (−4) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 20 ÷ (−4) = (−5).",
+          "INT-9.04/s3": "20 ÷ (−4) = (−5). Put it back: 4 − (−5).",
+          "INT-9.04/s4": "20 ÷ (−4) = (−5), then 4 − (−5) = 9."
         },
         "templateId": "INT-9.04/t-easy-minus-divide",
         "numbers": [
@@ -1361,7 +1361,7 @@
       },
       {
         "id": "INT-9.04/f9-01",
-        "prompt": "Find the value of 11 - 2 × (-3).",
+        "prompt": "Find the value of 11 − 2 × (−3).",
         "context": null,
         "answer": "17",
         "accepted": [
@@ -1372,10 +1372,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 2 × (-3) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 2 × (-3) = (-6).",
-          "INT-9.04/s3": "2 × (-3) = (-6). Put it back: 11 - (-6).",
-          "INT-9.04/s4": "2 × (-3) = (-6), then 11 - (-6) = 17."
+          "INT-9.04/s1": "Do 2 × (−3) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 2 × (−3) = (−6).",
+          "INT-9.04/s3": "2 × (−3) = (−6). Put it back: 11 − (−6).",
+          "INT-9.04/s4": "2 × (−3) = (−6), then 11 − (−6) = 17."
         },
         "templateId": "INT-9.04/t-easy-minus-times",
         "numbers": [
@@ -1404,7 +1404,7 @@
       },
       {
         "id": "INT-9.04/f10-01",
-        "prompt": "Calculate (5 - 9) × 4.",
+        "prompt": "Calculate (5 − 9) × 4.",
         "context": null,
         "answer": "-16",
         "accepted": [
@@ -1417,8 +1417,8 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 5 - 9 = (-4).",
-          "INT-9.04/s2": "5 - 9 = (-4), then (-4) × 4 = (-16)."
+          "INT-9.04/s1": "You did the bracket first: 5 − 9 = (−4).",
+          "INT-9.04/s2": "5 − 9 = (−4), then (−4) × 4 = (−16)."
         },
         "templateId": "INT-9.04/t-easy-bracket",
         "numbers": [
@@ -1447,7 +1447,7 @@
       },
       {
         "id": "INT-9.04/f11-01",
-        "prompt": "Work out 9 + 4 × (-2).",
+        "prompt": "Work out 9 + 4 × (−2).",
         "context": null,
         "answer": "1",
         "accepted": [
@@ -1458,10 +1458,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 4 × (-2) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 4 × (-2) = (-8).",
-          "INT-9.04/s3": "4 × (-2) = (-8). Put it back: 9 + (-8).",
-          "INT-9.04/s4": "4 × (-2) = (-8), then 9 + (-8) = 1."
+          "INT-9.04/s1": "Do 4 × (−2) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 4 × (−2) = (−8).",
+          "INT-9.04/s3": "4 × (−2) = (−8). Put it back: 9 + (−8).",
+          "INT-9.04/s4": "4 × (−2) = (−8), then 9 + (−8) = 1."
         },
         "templateId": "INT-9.04/t-easy-plus-times",
         "numbers": [
@@ -1498,7 +1498,7 @@
       },
       {
         "id": "INT-9.04/f12-01",
-        "prompt": "Evaluate 16 - 8 ÷ (-4).",
+        "prompt": "Evaluate 16 − 8 ÷ (−4).",
         "context": null,
         "answer": "18",
         "accepted": [
@@ -1509,10 +1509,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 8 ÷ (-4) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 8 ÷ (-4) = (-2).",
-          "INT-9.04/s3": "8 ÷ (-4) = (-2). Put it back: 16 - (-2).",
-          "INT-9.04/s4": "8 ÷ (-4) = (-2), then 16 - (-2) = 18."
+          "INT-9.04/s1": "Do 8 ÷ (−4) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 8 ÷ (−4) = (−2).",
+          "INT-9.04/s3": "8 ÷ (−4) = (−2). Put it back: 16 − (−2).",
+          "INT-9.04/s4": "8 ÷ (−4) = (−2), then 16 − (−2) = 18."
         },
         "templateId": "INT-9.04/t-easy-minus-divide",
         "numbers": [
@@ -1541,7 +1541,7 @@
       },
       {
         "id": "INT-9.04/f13-01",
-        "prompt": "Work out 5 + 3 × (-2).",
+        "prompt": "Work out 5 + 3 × (−2).",
         "context": null,
         "answer": "-1",
         "accepted": [
@@ -1554,10 +1554,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 3 × (-2) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 3 × (-2) = (-6).",
-          "INT-9.04/s3": "3 × (-2) = (-6). Put it back: 5 + (-6).",
-          "INT-9.04/s4": "3 × (-2) = (-6), then 5 + (-6) = -1."
+          "INT-9.04/s1": "Do 3 × (−2) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 3 × (−2) = (−6).",
+          "INT-9.04/s3": "3 × (−2) = (−6). Put it back: 5 + (−6).",
+          "INT-9.04/s4": "3 × (−2) = (−6), then 5 + (−6) = −1."
         },
         "templateId": "INT-9.04/t-easy-plus-times",
         "numbers": [
@@ -1594,7 +1594,7 @@
       },
       {
         "id": "INT-9.04/f14-01",
-        "prompt": "Work out 9 + 5 × (-5).",
+        "prompt": "Work out 9 + 5 × (−5).",
         "context": null,
         "answer": "-16",
         "accepted": [
@@ -1607,10 +1607,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 5 × (-5) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 5 × (-5) = (-25).",
-          "INT-9.04/s3": "5 × (-5) = (-25). Put it back: 9 + (-25).",
-          "INT-9.04/s4": "5 × (-5) = (-25), then 9 + (-25) = -16."
+          "INT-9.04/s1": "Do 5 × (−5) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 5 × (−5) = (−25).",
+          "INT-9.04/s3": "5 × (−5) = (−25). Put it back: 9 + (−25).",
+          "INT-9.04/s4": "5 × (−5) = (−25), then 9 + (−25) = −16."
         },
         "templateId": "INT-9.04/t-easy-plus-times",
         "numbers": [
@@ -1647,7 +1647,7 @@
       },
       {
         "id": "INT-9.04/f15-01",
-        "prompt": "Calculate (4 - 5) × 4.",
+        "prompt": "Calculate (4 − 5) × 4.",
         "context": null,
         "answer": "-4",
         "accepted": [
@@ -1660,8 +1660,8 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 4 - 5 = (-1).",
-          "INT-9.04/s2": "4 - 5 = (-1), then (-1) × 4 = (-4)."
+          "INT-9.04/s1": "You did the bracket first: 4 − 5 = (−1).",
+          "INT-9.04/s2": "4 − 5 = (−1), then (−1) × 4 = (−4)."
         },
         "templateId": "INT-9.04/t-easy-bracket",
         "numbers": [
@@ -1690,7 +1690,7 @@
       },
       {
         "id": "INT-9.04/f16-01",
-        "prompt": "Work out 4 + 2 × (-5).",
+        "prompt": "Work out 4 + 2 × (−5).",
         "context": null,
         "answer": "-6",
         "accepted": [
@@ -1703,10 +1703,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 2 × (-5) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 2 × (-5) = (-10).",
-          "INT-9.04/s3": "2 × (-5) = (-10). Put it back: 4 + (-10).",
-          "INT-9.04/s4": "2 × (-5) = (-10), then 4 + (-10) = -6."
+          "INT-9.04/s1": "Do 2 × (−5) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 2 × (−5) = (−10).",
+          "INT-9.04/s3": "2 × (−5) = (−10). Put it back: 4 + (−10).",
+          "INT-9.04/s4": "2 × (−5) = (−10), then 4 + (−10) = −6."
         },
         "templateId": "INT-9.04/t-easy-plus-times",
         "numbers": [
@@ -1743,7 +1743,7 @@
       },
       {
         "id": "INT-9.04/f17-01",
-        "prompt": "Calculate (2 - 3) × 4.",
+        "prompt": "Calculate (2 − 3) × 4.",
         "context": null,
         "answer": "-4",
         "accepted": [
@@ -1756,8 +1756,8 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 2 - 3 = (-1).",
-          "INT-9.04/s2": "2 - 3 = (-1), then (-1) × 4 = (-4)."
+          "INT-9.04/s1": "You did the bracket first: 2 − 3 = (−1).",
+          "INT-9.04/s2": "2 − 3 = (−1), then (−1) × 4 = (−4)."
         },
         "templateId": "INT-9.04/t-easy-bracket",
         "numbers": [
@@ -1786,7 +1786,7 @@
       },
       {
         "id": "INT-9.04/f18-01",
-        "prompt": "Work out 5 + 4 × (-4).",
+        "prompt": "Work out 5 + 4 × (−4).",
         "context": null,
         "answer": "-11",
         "accepted": [
@@ -1799,10 +1799,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 4 × (-4) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 4 × (-4) = (-16).",
-          "INT-9.04/s3": "4 × (-4) = (-16). Put it back: 5 + (-16).",
-          "INT-9.04/s4": "4 × (-4) = (-16), then 5 + (-16) = -11."
+          "INT-9.04/s1": "Do 4 × (−4) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 4 × (−4) = (−16).",
+          "INT-9.04/s3": "4 × (−4) = (−16). Put it back: 5 + (−16).",
+          "INT-9.04/s4": "4 × (−4) = (−16), then 5 + (−16) = −11."
         },
         "templateId": "INT-9.04/t-easy-plus-times",
         "numbers": [
@@ -1839,7 +1839,7 @@
       },
       {
         "id": "INT-9.04/f19-01",
-        "prompt": "Calculate (4 - 7) × 2.",
+        "prompt": "Calculate (4 − 7) × 2.",
         "context": null,
         "answer": "-6",
         "accepted": [
@@ -1852,8 +1852,8 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 4 - 7 = (-3).",
-          "INT-9.04/s2": "4 - 7 = (-3), then (-3) × 2 = (-6)."
+          "INT-9.04/s1": "You did the bracket first: 4 − 7 = (−3).",
+          "INT-9.04/s2": "4 − 7 = (−3), then (−3) × 2 = (−6)."
         },
         "templateId": "INT-9.04/t-easy-bracket",
         "numbers": [
@@ -1882,7 +1882,7 @@
       },
       {
         "id": "INT-9.04/f20-01",
-        "prompt": "Find the value of 7 - 4 × (-5).",
+        "prompt": "Find the value of 7 − 4 × (−5).",
         "context": null,
         "answer": "27",
         "accepted": [
@@ -1893,10 +1893,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 4 × (-5) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 4 × (-5) = (-20).",
-          "INT-9.04/s3": "4 × (-5) = (-20). Put it back: 7 - (-20).",
-          "INT-9.04/s4": "4 × (-5) = (-20), then 7 - (-20) = 27."
+          "INT-9.04/s1": "Do 4 × (−5) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 4 × (−5) = (−20).",
+          "INT-9.04/s3": "4 × (−5) = (−20). Put it back: 7 − (−20).",
+          "INT-9.04/s4": "4 × (−5) = (−20), then 7 − (−20) = 27."
         },
         "templateId": "INT-9.04/t-easy-minus-times",
         "numbers": [
@@ -1929,7 +1929,7 @@
       },
       {
         "id": "INT-9.04/f21-01",
-        "prompt": "Find the value of 5 - 2 × (-5).",
+        "prompt": "Find the value of 5 − 2 × (−5).",
         "context": null,
         "answer": "15",
         "accepted": [
@@ -1940,10 +1940,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 2 × (-5) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 2 × (-5) = (-10).",
-          "INT-9.04/s3": "2 × (-5) = (-10). Put it back: 5 - (-10).",
-          "INT-9.04/s4": "2 × (-5) = (-10), then 5 - (-10) = 15."
+          "INT-9.04/s1": "Do 2 × (−5) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 2 × (−5) = (−10).",
+          "INT-9.04/s3": "2 × (−5) = (−10). Put it back: 5 − (−10).",
+          "INT-9.04/s4": "2 × (−5) = (−10), then 5 − (−10) = 15."
         },
         "templateId": "INT-9.04/t-easy-minus-times",
         "numbers": [
@@ -1972,7 +1972,7 @@
       },
       {
         "id": "INT-9.04/f22-01",
-        "prompt": "Find the value of 12 - 2 × (-5).",
+        "prompt": "Find the value of 12 − 2 × (−5).",
         "context": null,
         "answer": "22",
         "accepted": [
@@ -1983,10 +1983,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 2 × (-5) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 2 × (-5) = (-10).",
-          "INT-9.04/s3": "2 × (-5) = (-10). Put it back: 12 - (-10).",
-          "INT-9.04/s4": "2 × (-5) = (-10), then 12 - (-10) = 22."
+          "INT-9.04/s1": "Do 2 × (−5) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 2 × (−5) = (−10).",
+          "INT-9.04/s3": "2 × (−5) = (−10). Put it back: 12 − (−10).",
+          "INT-9.04/s4": "2 × (−5) = (−10), then 12 − (−10) = 22."
         },
         "templateId": "INT-9.04/t-easy-minus-times",
         "numbers": [
@@ -2019,7 +2019,7 @@
       },
       {
         "id": "INT-9.04/f23-01",
-        "prompt": "Evaluate 6 - 9 ÷ (-3).",
+        "prompt": "Evaluate 6 − 9 ÷ (−3).",
         "context": null,
         "answer": "9",
         "accepted": [
@@ -2030,10 +2030,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 9 ÷ (-3) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 9 ÷ (-3) = (-3).",
-          "INT-9.04/s3": "9 ÷ (-3) = (-3). Put it back: 6 - (-3).",
-          "INT-9.04/s4": "9 ÷ (-3) = (-3), then 6 - (-3) = 9."
+          "INT-9.04/s1": "Do 9 ÷ (−3) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 9 ÷ (−3) = (−3).",
+          "INT-9.04/s3": "9 ÷ (−3) = (−3). Put it back: 6 − (−3).",
+          "INT-9.04/s4": "9 ÷ (−3) = (−3), then 6 − (−3) = 9."
         },
         "templateId": "INT-9.04/t-easy-minus-divide",
         "numbers": [
@@ -2062,7 +2062,7 @@
       },
       {
         "id": "INT-9.04/f24-01",
-        "prompt": "Work out 9 + 2 × (-2).",
+        "prompt": "Work out 9 + 2 × (−2).",
         "context": null,
         "answer": "5",
         "accepted": [
@@ -2073,10 +2073,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 2 × (-2) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 2 × (-2) = (-4).",
-          "INT-9.04/s3": "2 × (-2) = (-4). Put it back: 9 + (-4).",
-          "INT-9.04/s4": "2 × (-2) = (-4), then 9 + (-4) = 5."
+          "INT-9.04/s1": "Do 2 × (−2) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 2 × (−2) = (−4).",
+          "INT-9.04/s3": "2 × (−2) = (−4). Put it back: 9 + (−4).",
+          "INT-9.04/s4": "2 × (−2) = (−4), then 9 + (−4) = 5."
         },
         "templateId": "INT-9.04/t-easy-plus-times",
         "numbers": [
@@ -2113,7 +2113,7 @@
       },
       {
         "id": "INT-9.04/f25-01",
-        "prompt": "Calculate (1 - 9) × 3.",
+        "prompt": "Calculate (1 − 9) × 3.",
         "context": null,
         "answer": "-24",
         "accepted": [
@@ -2126,8 +2126,8 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 1 - 9 = (-8).",
-          "INT-9.04/s2": "1 - 9 = (-8), then (-8) × 3 = (-24)."
+          "INT-9.04/s1": "You did the bracket first: 1 − 9 = (−8).",
+          "INT-9.04/s2": "1 − 9 = (−8), then (−8) × 3 = (−24)."
         },
         "templateId": "INT-9.04/t-easy-bracket",
         "numbers": [
@@ -2161,7 +2161,7 @@
       },
       {
         "id": "INT-9.04/f26-01",
-        "prompt": "Work out 9 + 4 × (-4).",
+        "prompt": "Work out 9 + 4 × (−4).",
         "context": null,
         "answer": "-7",
         "accepted": [
@@ -2174,10 +2174,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 4 × (-4) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 4 × (-4) = (-16).",
-          "INT-9.04/s3": "4 × (-4) = (-16). Put it back: 9 + (-16).",
-          "INT-9.04/s4": "4 × (-4) = (-16), then 9 + (-16) = -7."
+          "INT-9.04/s1": "Do 4 × (−4) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 4 × (−4) = (−16).",
+          "INT-9.04/s3": "4 × (−4) = (−16). Put it back: 9 + (−16).",
+          "INT-9.04/s4": "4 × (−4) = (−16), then 9 + (−16) = −7."
         },
         "templateId": "INT-9.04/t-easy-plus-times",
         "numbers": [
@@ -2214,7 +2214,7 @@
       },
       {
         "id": "INT-9.04/f28-01",
-        "prompt": "Find the value of 8 - 5 × (-3).",
+        "prompt": "Find the value of 8 − 5 × (−3).",
         "context": null,
         "answer": "23",
         "accepted": [
@@ -2225,10 +2225,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 5 × (-3) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 5 × (-3) = (-15).",
-          "INT-9.04/s3": "5 × (-3) = (-15). Put it back: 8 - (-15).",
-          "INT-9.04/s4": "5 × (-3) = (-15), then 8 - (-15) = 23."
+          "INT-9.04/s1": "Do 5 × (−3) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 5 × (−3) = (−15).",
+          "INT-9.04/s3": "5 × (−3) = (−15). Put it back: 8 − (−15).",
+          "INT-9.04/s4": "5 × (−3) = (−15), then 8 − (−15) = 23."
         },
         "templateId": "INT-9.04/t-easy-minus-times",
         "numbers": [
@@ -2261,7 +2261,7 @@
       },
       {
         "id": "INT-9.04/f29-01",
-        "prompt": "Calculate (1 - 4) × 4.",
+        "prompt": "Calculate (1 − 4) × 4.",
         "context": null,
         "answer": "-12",
         "accepted": [
@@ -2274,8 +2274,8 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 1 - 4 = (-3).",
-          "INT-9.04/s2": "1 - 4 = (-3), then (-3) × 4 = (-12)."
+          "INT-9.04/s1": "You did the bracket first: 1 − 4 = (−3).",
+          "INT-9.04/s2": "1 − 4 = (−3), then (−3) × 4 = (−12)."
         },
         "templateId": "INT-9.04/t-easy-bracket",
         "numbers": [
@@ -2304,7 +2304,7 @@
       },
       {
         "id": "INT-9.04/f30-01",
-        "prompt": "Find the value of 7 - 4 × (-3).",
+        "prompt": "Find the value of 7 − 4 × (−3).",
         "context": null,
         "answer": "19",
         "accepted": [
@@ -2315,10 +2315,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 4 × (-3) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 4 × (-3) = (-12).",
-          "INT-9.04/s3": "4 × (-3) = (-12). Put it back: 7 - (-12).",
-          "INT-9.04/s4": "4 × (-3) = (-12), then 7 - (-12) = 19."
+          "INT-9.04/s1": "Do 4 × (−3) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 4 × (−3) = (−12).",
+          "INT-9.04/s3": "4 × (−3) = (−12). Put it back: 7 − (−12).",
+          "INT-9.04/s4": "4 × (−3) = (−12), then 7 − (−12) = 19."
         },
         "templateId": "INT-9.04/t-easy-minus-times",
         "numbers": [
@@ -2347,7 +2347,7 @@
       },
       {
         "id": "INT-9.04/f31-01",
-        "prompt": "Find the value of 9 - 4 × (-5).",
+        "prompt": "Find the value of 9 − 4 × (−5).",
         "context": null,
         "answer": "29",
         "accepted": [
@@ -2358,10 +2358,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 4 × (-5) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 4 × (-5) = (-20).",
-          "INT-9.04/s3": "4 × (-5) = (-20). Put it back: 9 - (-20).",
-          "INT-9.04/s4": "4 × (-5) = (-20), then 9 - (-20) = 29."
+          "INT-9.04/s1": "Do 4 × (−5) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 4 × (−5) = (−20).",
+          "INT-9.04/s3": "4 × (−5) = (−20). Put it back: 9 − (−20).",
+          "INT-9.04/s4": "4 × (−5) = (−20), then 9 − (−20) = 29."
         },
         "templateId": "INT-9.04/t-easy-minus-times",
         "numbers": [
@@ -2395,7 +2395,7 @@
       },
       {
         "id": "INT-9.04/f32-01",
-        "prompt": "Find the value of 9 - 5 × (-2).",
+        "prompt": "Find the value of 9 − 5 × (−2).",
         "context": null,
         "answer": "19",
         "accepted": [
@@ -2406,10 +2406,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 5 × (-2) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 5 × (-2) = (-10).",
-          "INT-9.04/s3": "5 × (-2) = (-10). Put it back: 9 - (-10).",
-          "INT-9.04/s4": "5 × (-2) = (-10), then 9 - (-10) = 19."
+          "INT-9.04/s1": "Do 5 × (−2) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 5 × (−2) = (−10).",
+          "INT-9.04/s3": "5 × (−2) = (−10). Put it back: 9 − (−10).",
+          "INT-9.04/s4": "5 × (−2) = (−10), then 9 − (−10) = 19."
         },
         "templateId": "INT-9.04/t-easy-minus-times",
         "numbers": [
@@ -2438,7 +2438,7 @@
       },
       {
         "id": "INT-9.04/f33-01",
-        "prompt": "Evaluate 15 - 15 ÷ (-5).",
+        "prompt": "Evaluate 15 − 15 ÷ (−5).",
         "context": null,
         "answer": "18",
         "accepted": [
@@ -2449,10 +2449,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 15 ÷ (-5) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 15 ÷ (-5) = (-3).",
-          "INT-9.04/s3": "15 ÷ (-5) = (-3). Put it back: 15 - (-3).",
-          "INT-9.04/s4": "15 ÷ (-5) = (-3), then 15 - (-3) = 18."
+          "INT-9.04/s1": "Do 15 ÷ (−5) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 15 ÷ (−5) = (−3).",
+          "INT-9.04/s3": "15 ÷ (−5) = (−3). Put it back: 15 − (−3).",
+          "INT-9.04/s4": "15 ÷ (−5) = (−3), then 15 − (−3) = 18."
         },
         "templateId": "INT-9.04/t-easy-minus-divide",
         "numbers": [
@@ -2481,7 +2481,7 @@
       },
       {
         "id": "INT-9.04/f34-01",
-        "prompt": "Evaluate 20 - 30 ÷ (-5).",
+        "prompt": "Evaluate 20 − 30 ÷ (−5).",
         "context": null,
         "answer": "26",
         "accepted": [
@@ -2492,10 +2492,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 30 ÷ (-5) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 30 ÷ (-5) = (-6).",
-          "INT-9.04/s3": "30 ÷ (-5) = (-6). Put it back: 20 - (-6).",
-          "INT-9.04/s4": "30 ÷ (-5) = (-6), then 20 - (-6) = 26."
+          "INT-9.04/s1": "Do 30 ÷ (−5) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 30 ÷ (−5) = (−6).",
+          "INT-9.04/s3": "30 ÷ (−5) = (−6). Put it back: 20 − (−6).",
+          "INT-9.04/s4": "30 ÷ (−5) = (−6), then 20 − (−6) = 26."
         },
         "templateId": "INT-9.04/t-easy-minus-divide",
         "numbers": [
@@ -2528,7 +2528,7 @@
       },
       {
         "id": "INT-9.04/f35-01",
-        "prompt": "Calculate (1 - 8) × 3.",
+        "prompt": "Calculate (1 − 8) × 3.",
         "context": null,
         "answer": "-21",
         "accepted": [
@@ -2541,8 +2541,8 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 1 - 8 = (-7).",
-          "INT-9.04/s2": "1 - 8 = (-7), then (-7) × 3 = (-21)."
+          "INT-9.04/s1": "You did the bracket first: 1 − 8 = (−7).",
+          "INT-9.04/s2": "1 − 8 = (−7), then (−7) × 3 = (−21)."
         },
         "templateId": "INT-9.04/t-easy-bracket",
         "numbers": [
@@ -2575,7 +2575,7 @@
       },
       {
         "id": "INT-9.04/f36-01",
-        "prompt": "Find the value of 7 - 2 × (-2).",
+        "prompt": "Find the value of 7 − 2 × (−2).",
         "context": null,
         "answer": "11",
         "accepted": [
@@ -2586,10 +2586,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 2 × (-2) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 2 × (-2) = (-4).",
-          "INT-9.04/s3": "2 × (-2) = (-4). Put it back: 7 - (-4).",
-          "INT-9.04/s4": "2 × (-2) = (-4), then 7 - (-4) = 11."
+          "INT-9.04/s1": "Do 2 × (−2) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 2 × (−2) = (−4).",
+          "INT-9.04/s3": "2 × (−2) = (−4). Put it back: 7 − (−4).",
+          "INT-9.04/s4": "2 × (−2) = (−4), then 7 − (−4) = 11."
         },
         "templateId": "INT-9.04/t-easy-minus-times",
         "numbers": [
@@ -2618,7 +2618,7 @@
       },
       {
         "id": "INT-9.04/f37-01",
-        "prompt": "Calculate (2 - 4) × 2.",
+        "prompt": "Calculate (2 − 4) × 2.",
         "context": null,
         "answer": "-4",
         "accepted": [
@@ -2631,8 +2631,8 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 2 - 4 = (-2).",
-          "INT-9.04/s2": "2 - 4 = (-2), then (-2) × 2 = (-4)."
+          "INT-9.04/s1": "You did the bracket first: 2 − 4 = (−2).",
+          "INT-9.04/s2": "2 − 4 = (−2), then (−2) × 2 = (−4)."
         },
         "templateId": "INT-9.04/t-easy-bracket",
         "numbers": [
@@ -2661,7 +2661,7 @@
       },
       {
         "id": "INT-9.04/f38-01",
-        "prompt": "Work out 5 + 3 × (-3).",
+        "prompt": "Work out 5 + 3 × (−3).",
         "context": null,
         "answer": "-4",
         "accepted": [
@@ -2674,10 +2674,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 3 × (-3) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 3 × (-3) = (-9).",
-          "INT-9.04/s3": "3 × (-3) = (-9). Put it back: 5 + (-9).",
-          "INT-9.04/s4": "3 × (-3) = (-9), then 5 + (-9) = -4."
+          "INT-9.04/s1": "Do 3 × (−3) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 3 × (−3) = (−9).",
+          "INT-9.04/s3": "3 × (−3) = (−9). Put it back: 5 + (−9).",
+          "INT-9.04/s4": "3 × (−3) = (−9), then 5 + (−9) = −4."
         },
         "templateId": "INT-9.04/t-easy-plus-times",
         "numbers": [
@@ -2714,7 +2714,7 @@
       },
       {
         "id": "INT-9.04/f39-01",
-        "prompt": "Evaluate 4 - 12 ÷ (-2).",
+        "prompt": "Evaluate 4 − 12 ÷ (−2).",
         "context": null,
         "answer": "10",
         "accepted": [
@@ -2725,10 +2725,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 12 ÷ (-2) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 12 ÷ (-2) = (-6).",
-          "INT-9.04/s3": "12 ÷ (-2) = (-6). Put it back: 4 - (-6).",
-          "INT-9.04/s4": "12 ÷ (-2) = (-6), then 4 - (-6) = 10."
+          "INT-9.04/s1": "Do 12 ÷ (−2) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 12 ÷ (−2) = (−6).",
+          "INT-9.04/s3": "12 ÷ (−2) = (−6). Put it back: 4 − (−6).",
+          "INT-9.04/s4": "12 ÷ (−2) = (−6), then 4 − (−6) = 10."
         },
         "templateId": "INT-9.04/t-easy-minus-divide",
         "numbers": [
@@ -2757,7 +2757,7 @@
       },
       {
         "id": "INT-9.04/f42-01",
-        "prompt": "Evaluate 12 - 12 ÷ (-3).",
+        "prompt": "Evaluate 12 − 12 ÷ (−3).",
         "context": null,
         "answer": "16",
         "accepted": [
@@ -2768,10 +2768,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 12 ÷ (-3) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 12 ÷ (-3) = (-4).",
-          "INT-9.04/s3": "12 ÷ (-3) = (-4). Put it back: 12 - (-4).",
-          "INT-9.04/s4": "12 ÷ (-3) = (-4), then 12 - (-4) = 16."
+          "INT-9.04/s1": "Do 12 ÷ (−3) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 12 ÷ (−3) = (−4).",
+          "INT-9.04/s3": "12 ÷ (−3) = (−4). Put it back: 12 − (−4).",
+          "INT-9.04/s4": "12 ÷ (−3) = (−4), then 12 − (−4) = 16."
         },
         "templateId": "INT-9.04/t-easy-minus-divide",
         "numbers": [
@@ -2800,7 +2800,7 @@
       },
       {
         "id": "INT-9.04/f43-01",
-        "prompt": "Calculate (5 - 7) × 2.",
+        "prompt": "Calculate (5 − 7) × 2.",
         "context": null,
         "answer": "-4",
         "accepted": [
@@ -2813,8 +2813,8 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 5 - 7 = (-2).",
-          "INT-9.04/s2": "5 - 7 = (-2), then (-2) × 2 = (-4)."
+          "INT-9.04/s1": "You did the bracket first: 5 − 7 = (−2).",
+          "INT-9.04/s2": "5 − 7 = (−2), then (−2) × 2 = (−4)."
         },
         "templateId": "INT-9.04/t-easy-bracket",
         "numbers": [
@@ -2843,7 +2843,7 @@
       },
       {
         "id": "INT-9.04/f44-01",
-        "prompt": "Find the value of 9 - 3 × (-4).",
+        "prompt": "Find the value of 9 − 3 × (−4).",
         "context": null,
         "answer": "21",
         "accepted": [
@@ -2854,10 +2854,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 3 × (-4) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 3 × (-4) = (-12).",
-          "INT-9.04/s3": "3 × (-4) = (-12). Put it back: 9 - (-12).",
-          "INT-9.04/s4": "3 × (-4) = (-12), then 9 - (-12) = 21."
+          "INT-9.04/s1": "Do 3 × (−4) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 3 × (−4) = (−12).",
+          "INT-9.04/s3": "3 × (−4) = (−12). Put it back: 9 − (−12).",
+          "INT-9.04/s4": "3 × (−4) = (−12), then 9 − (−12) = 21."
         },
         "templateId": "INT-9.04/t-easy-minus-times",
         "numbers": [
@@ -2890,7 +2890,7 @@
       },
       {
         "id": "INT-9.04/f45-01",
-        "prompt": "Find the value of 5 - 4 × (-4).",
+        "prompt": "Find the value of 5 − 4 × (−4).",
         "context": null,
         "answer": "21",
         "accepted": [
@@ -2901,10 +2901,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 4 × (-4) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 4 × (-4) = (-16).",
-          "INT-9.04/s3": "4 × (-4) = (-16). Put it back: 5 - (-16).",
-          "INT-9.04/s4": "4 × (-4) = (-16), then 5 - (-16) = 21."
+          "INT-9.04/s1": "Do 4 × (−4) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 4 × (−4) = (−16).",
+          "INT-9.04/s3": "4 × (−4) = (−16). Put it back: 5 − (−16).",
+          "INT-9.04/s4": "4 × (−4) = (−16), then 5 − (−16) = 21."
         },
         "templateId": "INT-9.04/t-easy-minus-times",
         "numbers": [
@@ -2937,7 +2937,7 @@
       },
       {
         "id": "INT-9.04/f46-01",
-        "prompt": "Evaluate 4 - 8 ÷ (-2).",
+        "prompt": "Evaluate 4 − 8 ÷ (−2).",
         "context": null,
         "answer": "8",
         "accepted": [
@@ -2948,10 +2948,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 8 ÷ (-2) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 8 ÷ (-2) = (-4).",
-          "INT-9.04/s3": "8 ÷ (-2) = (-4). Put it back: 4 - (-4).",
-          "INT-9.04/s4": "8 ÷ (-2) = (-4), then 4 - (-4) = 8."
+          "INT-9.04/s1": "Do 8 ÷ (−2) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 8 ÷ (−2) = (−4).",
+          "INT-9.04/s3": "8 ÷ (−2) = (−4). Put it back: 4 − (−4).",
+          "INT-9.04/s4": "8 ÷ (−2) = (−4), then 4 − (−4) = 8."
         },
         "templateId": "INT-9.04/t-easy-minus-divide",
         "numbers": [
@@ -2980,7 +2980,7 @@
       },
       {
         "id": "INT-9.04/f47-01",
-        "prompt": "Calculate (1 - 2) × 4.",
+        "prompt": "Calculate (1 − 2) × 4.",
         "context": null,
         "answer": "-4",
         "accepted": [
@@ -2993,8 +2993,8 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 1 - 2 = (-1).",
-          "INT-9.04/s2": "1 - 2 = (-1), then (-1) × 4 = (-4)."
+          "INT-9.04/s1": "You did the bracket first: 1 − 2 = (−1).",
+          "INT-9.04/s2": "1 − 2 = (−1), then (−1) × 4 = (−4)."
         },
         "templateId": "INT-9.04/t-easy-bracket",
         "numbers": [
@@ -3023,7 +3023,7 @@
       },
       {
         "id": "INT-9.04/f49-01",
-        "prompt": "Calculate (4 - 8) × 3.",
+        "prompt": "Calculate (4 − 8) × 3.",
         "context": null,
         "answer": "-12",
         "accepted": [
@@ -3036,8 +3036,8 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 4 - 8 = (-4).",
-          "INT-9.04/s2": "4 - 8 = (-4), then (-4) × 3 = (-12)."
+          "INT-9.04/s1": "You did the bracket first: 4 − 8 = (−4).",
+          "INT-9.04/s2": "4 − 8 = (−4), then (−4) × 3 = (−12)."
         },
         "templateId": "INT-9.04/t-easy-bracket",
         "numbers": [
@@ -3066,7 +3066,7 @@
       },
       {
         "id": "INT-9.04/f50-01",
-        "prompt": "Work out 8 + 3 × (-2).",
+        "prompt": "Work out 8 + 3 × (−2).",
         "context": null,
         "answer": "2",
         "accepted": [
@@ -3077,10 +3077,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 3 × (-2) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 3 × (-2) = (-6).",
-          "INT-9.04/s3": "3 × (-2) = (-6). Put it back: 8 + (-6).",
-          "INT-9.04/s4": "3 × (-2) = (-6), then 8 + (-6) = 2."
+          "INT-9.04/s1": "Do 3 × (−2) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 3 × (−2) = (−6).",
+          "INT-9.04/s3": "3 × (−2) = (−6). Put it back: 8 + (−6).",
+          "INT-9.04/s4": "3 × (−2) = (−6), then 8 + (−6) = 2."
         },
         "templateId": "INT-9.04/t-easy-plus-times",
         "numbers": [
@@ -3117,7 +3117,7 @@
       },
       {
         "id": "INT-9.04/f52-01",
-        "prompt": "Work out 9 + 3 × (-5).",
+        "prompt": "Work out 9 + 3 × (−5).",
         "context": null,
         "answer": "-6",
         "accepted": [
@@ -3130,10 +3130,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 3 × (-5) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 3 × (-5) = (-15).",
-          "INT-9.04/s3": "3 × (-5) = (-15). Put it back: 9 + (-15).",
-          "INT-9.04/s4": "3 × (-5) = (-15), then 9 + (-15) = -6."
+          "INT-9.04/s1": "Do 3 × (−5) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 3 × (−5) = (−15).",
+          "INT-9.04/s3": "3 × (−5) = (−15). Put it back: 9 + (−15).",
+          "INT-9.04/s4": "3 × (−5) = (−15), then 9 + (−15) = −6."
         },
         "templateId": "INT-9.04/t-easy-plus-times",
         "numbers": [
@@ -3170,7 +3170,7 @@
       },
       {
         "id": "INT-9.04/f53-01",
-        "prompt": "Find the value of 6 - 5 × (-3).",
+        "prompt": "Find the value of 6 − 5 × (−3).",
         "context": null,
         "answer": "21",
         "accepted": [
@@ -3181,10 +3181,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 5 × (-3) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 5 × (-3) = (-15).",
-          "INT-9.04/s3": "5 × (-3) = (-15). Put it back: 6 - (-15).",
-          "INT-9.04/s4": "5 × (-3) = (-15), then 6 - (-15) = 21."
+          "INT-9.04/s1": "Do 5 × (−3) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 5 × (−3) = (−15).",
+          "INT-9.04/s3": "5 × (−3) = (−15). Put it back: 6 − (−15).",
+          "INT-9.04/s4": "5 × (−3) = (−15), then 6 − (−15) = 21."
         },
         "templateId": "INT-9.04/t-easy-minus-times",
         "numbers": [
@@ -3217,7 +3217,7 @@
       },
       {
         "id": "INT-9.04/f54-01",
-        "prompt": "Find the value of 5 - 4 × (-3).",
+        "prompt": "Find the value of 5 − 4 × (−3).",
         "context": null,
         "answer": "17",
         "accepted": [
@@ -3228,10 +3228,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 4 × (-3) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 4 × (-3) = (-12).",
-          "INT-9.04/s3": "4 × (-3) = (-12). Put it back: 5 - (-12).",
-          "INT-9.04/s4": "4 × (-3) = (-12), then 5 - (-12) = 17."
+          "INT-9.04/s1": "Do 4 × (−3) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 4 × (−3) = (−12).",
+          "INT-9.04/s3": "4 × (−3) = (−12). Put it back: 5 − (−12).",
+          "INT-9.04/s4": "4 × (−3) = (−12), then 5 − (−12) = 17."
         },
         "templateId": "INT-9.04/t-easy-minus-times",
         "numbers": [
@@ -3260,7 +3260,7 @@
       },
       {
         "id": "INT-9.04/f55-01",
-        "prompt": "Work out 5 + 5 × (-3).",
+        "prompt": "Work out 5 + 5 × (−3).",
         "context": null,
         "answer": "-10",
         "accepted": [
@@ -3273,10 +3273,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 5 × (-3) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 5 × (-3) = (-15).",
-          "INT-9.04/s3": "5 × (-3) = (-15). Put it back: 5 + (-15).",
-          "INT-9.04/s4": "5 × (-3) = (-15), then 5 + (-15) = -10."
+          "INT-9.04/s1": "Do 5 × (−3) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 5 × (−3) = (−15).",
+          "INT-9.04/s3": "5 × (−3) = (−15). Put it back: 5 + (−15).",
+          "INT-9.04/s4": "5 × (−3) = (−15), then 5 + (−15) = −10."
         },
         "templateId": "INT-9.04/t-easy-plus-times",
         "numbers": [
@@ -3313,7 +3313,7 @@
       },
       {
         "id": "INT-9.04/f58-01",
-        "prompt": "Evaluate 12 - 12 ÷ (-4).",
+        "prompt": "Evaluate 12 − 12 ÷ (−4).",
         "context": null,
         "answer": "15",
         "accepted": [
@@ -3324,10 +3324,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 12 ÷ (-4) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 12 ÷ (-4) = (-3).",
-          "INT-9.04/s3": "12 ÷ (-4) = (-3). Put it back: 12 - (-3).",
-          "INT-9.04/s4": "12 ÷ (-4) = (-3), then 12 - (-3) = 15."
+          "INT-9.04/s1": "Do 12 ÷ (−4) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 12 ÷ (−4) = (−3).",
+          "INT-9.04/s3": "12 ÷ (−4) = (−3). Put it back: 12 − (−3).",
+          "INT-9.04/s4": "12 ÷ (−4) = (−3), then 12 − (−3) = 15."
         },
         "templateId": "INT-9.04/t-easy-minus-divide",
         "numbers": [
@@ -3356,7 +3356,7 @@
       },
       {
         "id": "INT-9.04/f59-01",
-        "prompt": "Evaluate 6 - 6 ÷ (-3).",
+        "prompt": "Evaluate 6 − 6 ÷ (−3).",
         "context": null,
         "answer": "8",
         "accepted": [
@@ -3367,10 +3367,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 6 ÷ (-3) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 6 ÷ (-3) = (-2).",
-          "INT-9.04/s3": "6 ÷ (-3) = (-2). Put it back: 6 - (-2).",
-          "INT-9.04/s4": "6 ÷ (-3) = (-2), then 6 - (-2) = 8."
+          "INT-9.04/s1": "Do 6 ÷ (−3) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 6 ÷ (−3) = (−2).",
+          "INT-9.04/s3": "6 ÷ (−3) = (−2). Put it back: 6 − (−2).",
+          "INT-9.04/s4": "6 ÷ (−3) = (−2), then 6 − (−2) = 8."
         },
         "templateId": "INT-9.04/t-easy-minus-divide",
         "numbers": [
@@ -3399,7 +3399,7 @@
       },
       {
         "id": "INT-9.04/f60-01",
-        "prompt": "Evaluate 3 - 18 ÷ (-3).",
+        "prompt": "Evaluate 3 − 18 ÷ (−3).",
         "context": null,
         "answer": "9",
         "accepted": [
@@ -3410,10 +3410,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 18 ÷ (-3) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 18 ÷ (-3) = (-6).",
-          "INT-9.04/s3": "18 ÷ (-3) = (-6). Put it back: 3 - (-6).",
-          "INT-9.04/s4": "18 ÷ (-3) = (-6), then 3 - (-6) = 9."
+          "INT-9.04/s1": "Do 18 ÷ (−3) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 18 ÷ (−3) = (−6).",
+          "INT-9.04/s3": "18 ÷ (−3) = (−6). Put it back: 3 − (−6).",
+          "INT-9.04/s4": "18 ÷ (−3) = (−6), then 3 − (−6) = 9."
         },
         "templateId": "INT-9.04/t-easy-minus-divide",
         "numbers": [
@@ -3442,7 +3442,7 @@
       },
       {
         "id": "INT-9.04/f62-01",
-        "prompt": "Work out 7 + 5 × (-3).",
+        "prompt": "Work out 7 + 5 × (−3).",
         "context": null,
         "answer": "-8",
         "accepted": [
@@ -3455,10 +3455,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 5 × (-3) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 5 × (-3) = (-15).",
-          "INT-9.04/s3": "5 × (-3) = (-15). Put it back: 7 + (-15).",
-          "INT-9.04/s4": "5 × (-3) = (-15), then 7 + (-15) = -8."
+          "INT-9.04/s1": "Do 5 × (−3) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 5 × (−3) = (−15).",
+          "INT-9.04/s3": "5 × (−3) = (−15). Put it back: 7 + (−15).",
+          "INT-9.04/s4": "5 × (−3) = (−15), then 7 + (−15) = −8."
         },
         "templateId": "INT-9.04/t-easy-plus-times",
         "numbers": [
@@ -3495,7 +3495,7 @@
       },
       {
         "id": "INT-9.04/f63-01",
-        "prompt": "Work out 2 + 3 × (-3).",
+        "prompt": "Work out 2 + 3 × (−3).",
         "context": null,
         "answer": "-7",
         "accepted": [
@@ -3508,10 +3508,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 3 × (-3) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 3 × (-3) = (-9).",
-          "INT-9.04/s3": "3 × (-3) = (-9). Put it back: 2 + (-9).",
-          "INT-9.04/s4": "3 × (-3) = (-9), then 2 + (-9) = -7."
+          "INT-9.04/s1": "Do 3 × (−3) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 3 × (−3) = (−9).",
+          "INT-9.04/s3": "3 × (−3) = (−9). Put it back: 2 + (−9).",
+          "INT-9.04/s4": "3 × (−3) = (−9), then 2 + (−9) = −7."
         },
         "templateId": "INT-9.04/t-easy-plus-times",
         "numbers": [
@@ -3548,7 +3548,7 @@
       },
       {
         "id": "INT-9.04/f64-01",
-        "prompt": "Work out 6 + 5 × (-4).",
+        "prompt": "Work out 6 + 5 × (−4).",
         "context": null,
         "answer": "-14",
         "accepted": [
@@ -3561,10 +3561,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 5 × (-4) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 5 × (-4) = (-20).",
-          "INT-9.04/s3": "5 × (-4) = (-20). Put it back: 6 + (-20).",
-          "INT-9.04/s4": "5 × (-4) = (-20), then 6 + (-20) = -14."
+          "INT-9.04/s1": "Do 5 × (−4) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 5 × (−4) = (−20).",
+          "INT-9.04/s3": "5 × (−4) = (−20). Put it back: 6 + (−20).",
+          "INT-9.04/s4": "5 × (−4) = (−20), then 6 + (−20) = −14."
         },
         "templateId": "INT-9.04/t-easy-plus-times",
         "numbers": [
@@ -3601,7 +3601,7 @@
       },
       {
         "id": "INT-9.04/f65-01",
-        "prompt": "Work out 5 + 3 × (-4).",
+        "prompt": "Work out 5 + 3 × (−4).",
         "context": null,
         "answer": "-7",
         "accepted": [
@@ -3614,10 +3614,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 3 × (-4) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 3 × (-4) = (-12).",
-          "INT-9.04/s3": "3 × (-4) = (-12). Put it back: 5 + (-12).",
-          "INT-9.04/s4": "3 × (-4) = (-12), then 5 + (-12) = -7."
+          "INT-9.04/s1": "Do 3 × (−4) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 3 × (−4) = (−12).",
+          "INT-9.04/s3": "3 × (−4) = (−12). Put it back: 5 + (−12).",
+          "INT-9.04/s4": "3 × (−4) = (−12), then 5 + (−12) = −7."
         },
         "templateId": "INT-9.04/t-easy-plus-times",
         "numbers": [
@@ -3654,7 +3654,7 @@
       },
       {
         "id": "INT-9.04/f66-01",
-        "prompt": "Evaluate 8 - 24 ÷ (-4).",
+        "prompt": "Evaluate 8 − 24 ÷ (−4).",
         "context": null,
         "answer": "14",
         "accepted": [
@@ -3665,10 +3665,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 24 ÷ (-4) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 24 ÷ (-4) = (-6).",
-          "INT-9.04/s3": "24 ÷ (-4) = (-6). Put it back: 8 - (-6).",
-          "INT-9.04/s4": "24 ÷ (-4) = (-6), then 8 - (-6) = 14."
+          "INT-9.04/s1": "Do 24 ÷ (−4) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 24 ÷ (−4) = (−6).",
+          "INT-9.04/s3": "24 ÷ (−4) = (−6). Put it back: 8 − (−6).",
+          "INT-9.04/s4": "24 ÷ (−4) = (−6), then 8 − (−6) = 14."
         },
         "templateId": "INT-9.04/t-easy-minus-divide",
         "numbers": [
@@ -3697,7 +3697,7 @@
       },
       {
         "id": "INT-9.04/f67-01",
-        "prompt": "Find the value of 8 - 4 × (-2).",
+        "prompt": "Find the value of 8 − 4 × (−2).",
         "context": null,
         "answer": "16",
         "accepted": [
@@ -3708,10 +3708,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 4 × (-2) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 4 × (-2) = (-8).",
-          "INT-9.04/s3": "4 × (-2) = (-8). Put it back: 8 - (-8).",
-          "INT-9.04/s4": "4 × (-2) = (-8), then 8 - (-8) = 16."
+          "INT-9.04/s1": "Do 4 × (−2) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 4 × (−2) = (−8).",
+          "INT-9.04/s3": "4 × (−2) = (−8). Put it back: 8 − (−8).",
+          "INT-9.04/s4": "4 × (−2) = (−8), then 8 − (−8) = 16."
         },
         "templateId": "INT-9.04/t-easy-minus-times",
         "numbers": [
@@ -3740,7 +3740,7 @@
       },
       {
         "id": "INT-9.04/f68-01",
-        "prompt": "Evaluate 10 - 25 ÷ (-5).",
+        "prompt": "Evaluate 10 − 25 ÷ (−5).",
         "context": null,
         "answer": "15",
         "accepted": [
@@ -3751,10 +3751,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do 25 ÷ (-5) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 25 ÷ (-5) = (-5).",
-          "INT-9.04/s3": "25 ÷ (-5) = (-5). Put it back: 10 - (-5).",
-          "INT-9.04/s4": "25 ÷ (-5) = (-5), then 10 - (-5) = 15."
+          "INT-9.04/s1": "Do 25 ÷ (−5) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 25 ÷ (−5) = (−5).",
+          "INT-9.04/s3": "25 ÷ (−5) = (−5). Put it back: 10 − (−5).",
+          "INT-9.04/s4": "25 ÷ (−5) = (−5), then 10 − (−5) = 15."
         },
         "templateId": "INT-9.04/t-easy-minus-divide",
         "numbers": [
@@ -3785,7 +3785,7 @@
     "standard": [
       {
         "id": "INT-9.04/f1-01",
-        "prompt": "Simplify 2 + (3 - 8) × 2.",
+        "prompt": "Simplify 2 + (3 − 8) × 2.",
         "context": null,
         "answer": "-8",
         "accepted": [
@@ -3798,10 +3798,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 3 - 8 = (-5).",
-          "INT-9.04/s2": "3 - 8 = (-5), then (-5) × 2 = (-10).",
-          "INT-9.04/s3": "(3 - 8) × 2 = (-10). Put it back: 2 + (-10).",
-          "INT-9.04/s4": "(3 - 8) × 2 = (-10), then 2 + (-10) = -8."
+          "INT-9.04/s1": "You did the bracket first: 3 − 8 = (−5).",
+          "INT-9.04/s2": "3 − 8 = (−5), then (−5) × 2 = (−10).",
+          "INT-9.04/s3": "(3 − 8) × 2 = (−10). Put it back: 2 + (−10).",
+          "INT-9.04/s4": "(3 − 8) × 2 = (−10), then 2 + (−10) = −8."
         },
         "templateId": "INT-9.04/t-std-bracket-first",
         "numbers": [
@@ -3850,10 +3850,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do both × parts before the +: 8 × 3, then 2 × (-3).",
-          "INT-9.04/s2": "Same signs: 8 × 3 = 24. Different signs: 2 × (-3) = (-6).",
-          "INT-9.04/s3": "8 × 3 = 24 and 2 × (-3) = (-6). Put them back: 24 + (-6).",
-          "INT-9.04/s4": "8 × 3 = 24 and 2 × (-3) = (-6), so 24 + (-6) = 18."
+          "INT-9.04/s1": "Do both × parts before the +: 8 × 3, then 2 × (−3).",
+          "INT-9.04/s2": "Same signs: 8 × 3 = 24. Different signs: 2 × (−3) = (−6).",
+          "INT-9.04/s3": "8 × 3 = 24 and 2 × (−3) = (−6). Put them back: 24 + (−6).",
+          "INT-9.04/s4": "8 × 3 = 24 and 2 × (−3) = (−6), so 24 + (−6) = 18."
         },
         "templateId": "INT-9.04/t-std-quiz-points",
         "numbers": [
@@ -3894,7 +3894,7 @@
       },
       {
         "id": "INT-9.04/f3-01",
-        "prompt": "Evaluate (-8) ÷ 2 + 5 × 5.",
+        "prompt": "Evaluate (−8) ÷ 2 + 5 × 5.",
         "context": null,
         "answer": "21",
         "accepted": [
@@ -3906,9 +3906,9 @@
         "form": null,
         "whys": {
           "INT-9.04/s1": "You did the ÷ and the × before the +.",
-          "INT-9.04/s2": "Different signs: (-8) ÷ 2 = (-4). Same signs: 5 × 5 = 25.",
-          "INT-9.04/s3": "(-8) ÷ 2 = (-4) and 5 × 5 = 25. Put them back: (-4) + 25.",
-          "INT-9.04/s4": "(-8) ÷ 2 = (-4) and 5 × 5 = 25, so (-4) + 25 = 21."
+          "INT-9.04/s2": "Different signs: (−8) ÷ 2 = (−4). Same signs: 5 × 5 = 25.",
+          "INT-9.04/s3": "(−8) ÷ 2 = (−4) and 5 × 5 = 25. Put them back: (−4) + 25.",
+          "INT-9.04/s4": "(−8) ÷ 2 = (−4) and 5 × 5 = 25, so (−4) + 25 = 21."
         },
         "templateId": "INT-9.04/t-std-divide-then-times",
         "numbers": [
@@ -3953,7 +3953,7 @@
       },
       {
         "id": "INT-9.04/f4-01",
-        "prompt": "Work out (3 - 7) × (-4).",
+        "prompt": "Work out (3 − 7) × (−4).",
         "context": null,
         "answer": "16",
         "accepted": [
@@ -3964,8 +3964,8 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 3 - 7 = (-4).",
-          "INT-9.04/s2": "3 - 7 = (-4), then (-4) × (-4) = 16."
+          "INT-9.04/s1": "You did the bracket first: 3 − 7 = (−4).",
+          "INT-9.04/s2": "3 − 7 = (−4), then (−4) × (−4) = 16."
         },
         "templateId": "INT-9.04/t-std-bracket-negative",
         "numbers": [
@@ -4014,10 +4014,10 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "Do (-20) ÷ 4 first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: (-20) ÷ 4 = (-5).",
-          "INT-9.04/s3": "(-20) ÷ 4 = (-5). Put it back: 12 + (-5).",
-          "INT-9.04/s4": "(-20) ÷ 4 = (-5), then 12 + (-5) = 7."
+          "INT-9.04/s1": "Do (−20) ÷ 4 first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: (−20) ÷ 4 = (−5).",
+          "INT-9.04/s3": "(−20) ÷ 4 = (−5). Put it back: 12 + (−5).",
+          "INT-9.04/s4": "(−20) ÷ 4 = (−5), then 12 + (−5) = 7."
         },
         "templateId": "INT-9.04/t-std-shared-bill",
         "numbers": [
@@ -4065,10 +4065,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do both × parts before the +: 7 × 3, then 3 × (-3).",
-          "INT-9.04/s2": "Same signs: 7 × 3 = 21. Different signs: 3 × (-3) = (-9).",
-          "INT-9.04/s3": "7 × 3 = 21 and 3 × (-3) = (-9). Put them back: 21 + (-9).",
-          "INT-9.04/s4": "7 × 3 = 21 and 3 × (-3) = (-9), so 21 + (-9) = 12."
+          "INT-9.04/s1": "Do both × parts before the +: 7 × 3, then 3 × (−3).",
+          "INT-9.04/s2": "Same signs: 7 × 3 = 21. Different signs: 3 × (−3) = (−9).",
+          "INT-9.04/s3": "7 × 3 = 21 and 3 × (−3) = (−9). Put them back: 21 + (−9).",
+          "INT-9.04/s4": "7 × 3 = 21 and 3 × (−3) = (−9), so 21 + (−9) = 12."
         },
         "templateId": "INT-9.04/t-std-quiz-points",
         "numbers": [
@@ -4109,7 +4109,7 @@
       },
       {
         "id": "INT-9.04/f7-01",
-        "prompt": "Evaluate (-10) ÷ 2 + 4 × 3.",
+        "prompt": "Evaluate (−10) ÷ 2 + 4 × 3.",
         "context": null,
         "answer": "7",
         "accepted": [
@@ -4121,9 +4121,9 @@
         "form": null,
         "whys": {
           "INT-9.04/s1": "You did the ÷ and the × before the +.",
-          "INT-9.04/s2": "Different signs: (-10) ÷ 2 = (-5). Same signs: 4 × 3 = 12.",
-          "INT-9.04/s3": "(-10) ÷ 2 = (-5) and 4 × 3 = 12. Put them back: (-5) + 12.",
-          "INT-9.04/s4": "(-10) ÷ 2 = (-5) and 4 × 3 = 12, so (-5) + 12 = 7."
+          "INT-9.04/s2": "Different signs: (−10) ÷ 2 = (−5). Same signs: 4 × 3 = 12.",
+          "INT-9.04/s3": "(−10) ÷ 2 = (−5) and 4 × 3 = 12. Put them back: (−5) + 12.",
+          "INT-9.04/s4": "(−10) ÷ 2 = (−5) and 4 × 3 = 12, so (−5) + 12 = 7."
         },
         "templateId": "INT-9.04/t-std-divide-then-times",
         "numbers": [
@@ -4184,10 +4184,10 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "Do (-21) ÷ 3 first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: (-21) ÷ 3 = (-7).",
-          "INT-9.04/s3": "(-21) ÷ 3 = (-7). Put it back: 15 + (-7).",
-          "INT-9.04/s4": "(-21) ÷ 3 = (-7), then 15 + (-7) = 8."
+          "INT-9.04/s1": "Do (−21) ÷ 3 first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: (−21) ÷ 3 = (−7).",
+          "INT-9.04/s3": "(−21) ÷ 3 = (−7). Put it back: 15 + (−7).",
+          "INT-9.04/s4": "(−21) ÷ 3 = (−7), then 15 + (−7) = 8."
         },
         "templateId": "INT-9.04/t-std-shared-bill",
         "numbers": [
@@ -4246,10 +4246,10 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "Do (-28) ÷ 4 first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: (-28) ÷ 4 = (-7).",
-          "INT-9.04/s3": "(-28) ÷ 4 = (-7). Put it back: 4 + (-7).",
-          "INT-9.04/s4": "(-28) ÷ 4 = (-7), then 4 + (-7) = -3."
+          "INT-9.04/s1": "Do (−28) ÷ 4 first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: (−28) ÷ 4 = (−7).",
+          "INT-9.04/s3": "(−28) ÷ 4 = (−7). Put it back: 4 + (−7).",
+          "INT-9.04/s4": "(−28) ÷ 4 = (−7), then 4 + (−7) = −3."
         },
         "templateId": "INT-9.04/t-std-shared-bill",
         "numbers": [
@@ -4286,7 +4286,7 @@
       },
       {
         "id": "INT-9.04/f10-01",
-        "prompt": "Evaluate (-4) ÷ 2 + 2 × 2.",
+        "prompt": "Evaluate (−4) ÷ 2 + 2 × 2.",
         "context": null,
         "answer": "2",
         "accepted": [
@@ -4298,9 +4298,9 @@
         "form": null,
         "whys": {
           "INT-9.04/s1": "You did the ÷ and the × before the +.",
-          "INT-9.04/s2": "Different signs: (-4) ÷ 2 = (-2). Same signs: 2 × 2 = 4.",
-          "INT-9.04/s3": "(-4) ÷ 2 = (-2) and 2 × 2 = 4. Put them back: (-2) + 4.",
-          "INT-9.04/s4": "(-4) ÷ 2 = (-2) and 2 × 2 = 4, so (-2) + 4 = 2."
+          "INT-9.04/s2": "Different signs: (−4) ÷ 2 = (−2). Same signs: 2 × 2 = 4.",
+          "INT-9.04/s3": "(−4) ÷ 2 = (−2) and 2 × 2 = 4. Put them back: (−2) + 4.",
+          "INT-9.04/s4": "(−4) ÷ 2 = (−2) and 2 × 2 = 4, so (−2) + 4 = 2."
         },
         "templateId": "INT-9.04/t-std-divide-then-times",
         "numbers": [
@@ -4341,7 +4341,7 @@
       },
       {
         "id": "INT-9.04/f11-01",
-        "prompt": "Evaluate (-9) ÷ 3 + 5 × 4.",
+        "prompt": "Evaluate (−9) ÷ 3 + 5 × 4.",
         "context": null,
         "answer": "17",
         "accepted": [
@@ -4353,9 +4353,9 @@
         "form": null,
         "whys": {
           "INT-9.04/s1": "You did the ÷ and the × before the +.",
-          "INT-9.04/s2": "Different signs: (-9) ÷ 3 = (-3). Same signs: 5 × 4 = 20.",
-          "INT-9.04/s3": "(-9) ÷ 3 = (-3) and 5 × 4 = 20. Put them back: (-3) + 20.",
-          "INT-9.04/s4": "(-9) ÷ 3 = (-3) and 5 × 4 = 20, so (-3) + 20 = 17."
+          "INT-9.04/s2": "Different signs: (−9) ÷ 3 = (−3). Same signs: 5 × 4 = 20.",
+          "INT-9.04/s3": "(−9) ÷ 3 = (−3) and 5 × 4 = 20. Put them back: (−3) + 20.",
+          "INT-9.04/s4": "(−9) ÷ 3 = (−3) and 5 × 4 = 20, so (−3) + 20 = 17."
         },
         "templateId": "INT-9.04/t-std-divide-then-times",
         "numbers": [
@@ -4396,7 +4396,7 @@
       },
       {
         "id": "INT-9.04/f12-01",
-        "prompt": "Simplify 6 + (4 - 9) × 2.",
+        "prompt": "Simplify 6 + (4 − 9) × 2.",
         "context": null,
         "answer": "-4",
         "accepted": [
@@ -4409,10 +4409,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 4 - 9 = (-5).",
-          "INT-9.04/s2": "4 - 9 = (-5), then (-5) × 2 = (-10).",
-          "INT-9.04/s3": "(4 - 9) × 2 = (-10). Put it back: 6 + (-10).",
-          "INT-9.04/s4": "(4 - 9) × 2 = (-10), then 6 + (-10) = -4."
+          "INT-9.04/s1": "You did the bracket first: 4 − 9 = (−5).",
+          "INT-9.04/s2": "4 − 9 = (−5), then (−5) × 2 = (−10).",
+          "INT-9.04/s3": "(4 − 9) × 2 = (−10). Put it back: 6 + (−10).",
+          "INT-9.04/s4": "(4 − 9) × 2 = (−10), then 6 + (−10) = −4."
         },
         "templateId": "INT-9.04/t-std-bracket-first",
         "numbers": [
@@ -4450,7 +4450,7 @@
       },
       {
         "id": "INT-9.04/f13-01",
-        "prompt": "Evaluate (-6) ÷ 3 + 5 × 2.",
+        "prompt": "Evaluate (−6) ÷ 3 + 5 × 2.",
         "context": null,
         "answer": "8",
         "accepted": [
@@ -4462,9 +4462,9 @@
         "form": null,
         "whys": {
           "INT-9.04/s1": "You did the ÷ and the × before the +.",
-          "INT-9.04/s2": "Different signs: (-6) ÷ 3 = (-2). Same signs: 5 × 2 = 10.",
-          "INT-9.04/s3": "(-6) ÷ 3 = (-2) and 5 × 2 = 10. Put them back: (-2) + 10.",
-          "INT-9.04/s4": "(-6) ÷ 3 = (-2) and 5 × 2 = 10, so (-2) + 10 = 8."
+          "INT-9.04/s2": "Different signs: (−6) ÷ 3 = (−2). Same signs: 5 × 2 = 10.",
+          "INT-9.04/s3": "(−6) ÷ 3 = (−2) and 5 × 2 = 10. Put them back: (−2) + 10.",
+          "INT-9.04/s4": "(−6) ÷ 3 = (−2) and 5 × 2 = 10, so (−2) + 10 = 8."
         },
         "templateId": "INT-9.04/t-std-divide-then-times",
         "numbers": [
@@ -4505,7 +4505,7 @@
       },
       {
         "id": "INT-9.04/f14-01",
-        "prompt": "Work out (4 - 3) × (-2).",
+        "prompt": "Work out (4 − 3) × (−2).",
         "context": null,
         "answer": "-2",
         "accepted": [
@@ -4518,8 +4518,8 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 4 - 3 = 1.",
-          "INT-9.04/s2": "4 - 3 = 1, then 1 × (-2) = (-2)."
+          "INT-9.04/s1": "You did the bracket first: 4 − 3 = 1.",
+          "INT-9.04/s2": "4 − 3 = 1, then 1 × (−2) = (−2)."
         },
         "templateId": "INT-9.04/t-std-bracket-negative",
         "numbers": [
@@ -4548,7 +4548,7 @@
       },
       {
         "id": "INT-9.04/f15-01",
-        "prompt": "Evaluate (-16) ÷ 4 + 2 × 4.",
+        "prompt": "Evaluate (−16) ÷ 4 + 2 × 4.",
         "context": null,
         "answer": "4",
         "accepted": [
@@ -4560,9 +4560,9 @@
         "form": null,
         "whys": {
           "INT-9.04/s1": "You did the ÷ and the × before the +.",
-          "INT-9.04/s2": "Different signs: (-16) ÷ 4 = (-4). Same signs: 2 × 4 = 8.",
-          "INT-9.04/s3": "(-16) ÷ 4 = (-4) and 2 × 4 = 8. Put them back: (-4) + 8.",
-          "INT-9.04/s4": "(-16) ÷ 4 = (-4) and 2 × 4 = 8, so (-4) + 8 = 4."
+          "INT-9.04/s2": "Different signs: (−16) ÷ 4 = (−4). Same signs: 2 × 4 = 8.",
+          "INT-9.04/s3": "(−16) ÷ 4 = (−4) and 2 × 4 = 8. Put them back: (−4) + 8.",
+          "INT-9.04/s4": "(−16) ÷ 4 = (−4) and 2 × 4 = 8, so (−4) + 8 = 4."
         },
         "templateId": "INT-9.04/t-std-divide-then-times",
         "numbers": [
@@ -4603,7 +4603,7 @@
       },
       {
         "id": "INT-9.04/f16-01",
-        "prompt": "Evaluate (-6) ÷ 3 + 4 × 4.",
+        "prompt": "Evaluate (−6) ÷ 3 + 4 × 4.",
         "context": null,
         "answer": "14",
         "accepted": [
@@ -4615,9 +4615,9 @@
         "form": null,
         "whys": {
           "INT-9.04/s1": "You did the ÷ and the × before the +.",
-          "INT-9.04/s2": "Different signs: (-6) ÷ 3 = (-2). Same signs: 4 × 4 = 16.",
-          "INT-9.04/s3": "(-6) ÷ 3 = (-2) and 4 × 4 = 16. Put them back: (-2) + 16.",
-          "INT-9.04/s4": "(-6) ÷ 3 = (-2) and 4 × 4 = 16, so (-2) + 16 = 14."
+          "INT-9.04/s2": "Different signs: (−6) ÷ 3 = (−2). Same signs: 4 × 4 = 16.",
+          "INT-9.04/s3": "(−6) ÷ 3 = (−2) and 4 × 4 = 16. Put them back: (−2) + 16.",
+          "INT-9.04/s4": "(−6) ÷ 3 = (−2) and 4 × 4 = 16, so (−2) + 16 = 14."
         },
         "templateId": "INT-9.04/t-std-divide-then-times",
         "numbers": [
@@ -4669,10 +4669,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do both × parts before the +: 4 × 3, then 4 × (-2).",
-          "INT-9.04/s2": "Same signs: 4 × 3 = 12. Different signs: 4 × (-2) = (-8).",
-          "INT-9.04/s3": "4 × 3 = 12 and 4 × (-2) = (-8). Put them back: 12 + (-8).",
-          "INT-9.04/s4": "4 × 3 = 12 and 4 × (-2) = (-8), so 12 + (-8) = 4."
+          "INT-9.04/s1": "Do both × parts before the +: 4 × 3, then 4 × (−2).",
+          "INT-9.04/s2": "Same signs: 4 × 3 = 12. Different signs: 4 × (−2) = (−8).",
+          "INT-9.04/s3": "4 × 3 = 12 and 4 × (−2) = (−8). Put them back: 12 + (−8).",
+          "INT-9.04/s4": "4 × 3 = 12 and 4 × (−2) = (−8), so 12 + (−8) = 4."
         },
         "templateId": "INT-9.04/t-std-quiz-points",
         "numbers": [
@@ -4733,10 +4733,10 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "Do (-12) ÷ 4 first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: (-12) ÷ 4 = (-3).",
-          "INT-9.04/s3": "(-12) ÷ 4 = (-3). Put it back: 16 + (-3).",
-          "INT-9.04/s4": "(-12) ÷ 4 = (-3), then 16 + (-3) = 13."
+          "INT-9.04/s1": "Do (−12) ÷ 4 first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: (−12) ÷ 4 = (−3).",
+          "INT-9.04/s3": "(−12) ÷ 4 = (−3). Put it back: 16 + (−3).",
+          "INT-9.04/s4": "(−12) ÷ 4 = (−3), then 16 + (−3) = 13."
         },
         "templateId": "INT-9.04/t-std-shared-bill",
         "numbers": [
@@ -4773,7 +4773,7 @@
       },
       {
         "id": "INT-9.04/f19-01",
-        "prompt": "Simplify 8 + (1 - 5) × 4.",
+        "prompt": "Simplify 8 + (1 − 5) × 4.",
         "context": null,
         "answer": "-8",
         "accepted": [
@@ -4786,10 +4786,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 1 - 5 = (-4).",
-          "INT-9.04/s2": "1 - 5 = (-4), then (-4) × 4 = (-16).",
-          "INT-9.04/s3": "(1 - 5) × 4 = (-16). Put it back: 8 + (-16).",
-          "INT-9.04/s4": "(1 - 5) × 4 = (-16), then 8 + (-16) = -8."
+          "INT-9.04/s1": "You did the bracket first: 1 − 5 = (−4).",
+          "INT-9.04/s2": "1 − 5 = (−4), then (−4) × 4 = (−16).",
+          "INT-9.04/s3": "(1 − 5) × 4 = (−16). Put it back: 8 + (−16).",
+          "INT-9.04/s4": "(1 − 5) × 4 = (−16), then 8 + (−16) = −8."
         },
         "templateId": "INT-9.04/t-std-bracket-first",
         "numbers": [
@@ -4827,7 +4827,7 @@
       },
       {
         "id": "INT-9.04/f20-01",
-        "prompt": "Work out (2 - 1) × (-3).",
+        "prompt": "Work out (2 − 1) × (−3).",
         "context": null,
         "answer": "-3",
         "accepted": [
@@ -4840,8 +4840,8 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 2 - 1 = 1.",
-          "INT-9.04/s2": "2 - 1 = 1, then 1 × (-3) = (-3)."
+          "INT-9.04/s1": "You did the bracket first: 2 − 1 = 1.",
+          "INT-9.04/s2": "2 − 1 = 1, then 1 × (−3) = (−3)."
         },
         "templateId": "INT-9.04/t-std-bracket-negative",
         "numbers": [
@@ -4870,7 +4870,7 @@
       },
       {
         "id": "INT-9.04/f21-01",
-        "prompt": "Simplify 8 + (1 - 4) × 3.",
+        "prompt": "Simplify 8 + (1 − 4) × 3.",
         "context": null,
         "answer": "-1",
         "accepted": [
@@ -4883,10 +4883,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 1 - 4 = (-3).",
-          "INT-9.04/s2": "1 - 4 = (-3), then (-3) × 3 = (-9).",
-          "INT-9.04/s3": "(1 - 4) × 3 = (-9). Put it back: 8 + (-9).",
-          "INT-9.04/s4": "(1 - 4) × 3 = (-9), then 8 + (-9) = -1."
+          "INT-9.04/s1": "You did the bracket first: 1 − 4 = (−3).",
+          "INT-9.04/s2": "1 − 4 = (−3), then (−3) × 3 = (−9).",
+          "INT-9.04/s3": "(1 − 4) × 3 = (−9). Put it back: 8 + (−9).",
+          "INT-9.04/s4": "(1 − 4) × 3 = (−9), then 8 + (−9) = −1."
         },
         "templateId": "INT-9.04/t-std-bracket-first",
         "numbers": [
@@ -4924,7 +4924,7 @@
       },
       {
         "id": "INT-9.04/f23-01",
-        "prompt": "Simplify 7 + (1 - 7) × 4.",
+        "prompt": "Simplify 7 + (1 − 7) × 4.",
         "context": null,
         "answer": "-17",
         "accepted": [
@@ -4937,10 +4937,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 1 - 7 = (-6).",
-          "INT-9.04/s2": "1 - 7 = (-6), then (-6) × 4 = (-24).",
-          "INT-9.04/s3": "(1 - 7) × 4 = (-24). Put it back: 7 + (-24).",
-          "INT-9.04/s4": "(1 - 7) × 4 = (-24), then 7 + (-24) = -17."
+          "INT-9.04/s1": "You did the bracket first: 1 − 7 = (−6).",
+          "INT-9.04/s2": "1 − 7 = (−6), then (−6) × 4 = (−24).",
+          "INT-9.04/s3": "(1 − 7) × 4 = (−24). Put it back: 7 + (−24).",
+          "INT-9.04/s4": "(1 − 7) × 4 = (−24), then 7 + (−24) = −17."
         },
         "templateId": "INT-9.04/t-std-bracket-first",
         "numbers": [
@@ -4998,10 +4998,10 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "Do (-15) ÷ 3 first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: (-15) ÷ 3 = (-5).",
-          "INT-9.04/s3": "(-15) ÷ 3 = (-5). Put it back: 12 + (-5).",
-          "INT-9.04/s4": "(-15) ÷ 3 = (-5), then 12 + (-5) = 7."
+          "INT-9.04/s1": "Do (−15) ÷ 3 first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: (−15) ÷ 3 = (−5).",
+          "INT-9.04/s3": "(−15) ÷ 3 = (−5). Put it back: 12 + (−5).",
+          "INT-9.04/s4": "(−15) ÷ 3 = (−5), then 12 + (−5) = 7."
         },
         "templateId": "INT-9.04/t-std-shared-bill",
         "numbers": [
@@ -5038,7 +5038,7 @@
       },
       {
         "id": "INT-9.04/f25-01",
-        "prompt": "Work out (2 - 8) × (-2).",
+        "prompt": "Work out (2 − 8) × (−2).",
         "context": null,
         "answer": "12",
         "accepted": [
@@ -5049,8 +5049,8 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 2 - 8 = (-6).",
-          "INT-9.04/s2": "2 - 8 = (-6), then (-6) × (-2) = 12."
+          "INT-9.04/s1": "You did the bracket first: 2 − 8 = (−6).",
+          "INT-9.04/s2": "2 − 8 = (−6), then (−6) × (−2) = 12."
         },
         "templateId": "INT-9.04/t-std-bracket-negative",
         "numbers": [
@@ -5079,7 +5079,7 @@
       },
       {
         "id": "INT-9.04/f26-01",
-        "prompt": "Simplify 4 + (1 - 3) × 4.",
+        "prompt": "Simplify 4 + (1 − 3) × 4.",
         "context": null,
         "answer": "-4",
         "accepted": [
@@ -5092,10 +5092,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 1 - 3 = (-2).",
-          "INT-9.04/s2": "1 - 3 = (-2), then (-2) × 4 = (-8).",
-          "INT-9.04/s3": "(1 - 3) × 4 = (-8). Put it back: 4 + (-8).",
-          "INT-9.04/s4": "(1 - 3) × 4 = (-8), then 4 + (-8) = -4."
+          "INT-9.04/s1": "You did the bracket first: 1 − 3 = (−2).",
+          "INT-9.04/s2": "1 − 3 = (−2), then (−2) × 4 = (−8).",
+          "INT-9.04/s3": "(1 − 3) × 4 = (−8). Put it back: 4 + (−8).",
+          "INT-9.04/s4": "(1 − 3) × 4 = (−8), then 4 + (−8) = −4."
         },
         "templateId": "INT-9.04/t-std-bracket-first",
         "numbers": [
@@ -5155,10 +5155,10 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "Do (-32) ÷ 4 first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: (-32) ÷ 4 = (-8).",
-          "INT-9.04/s3": "(-32) ÷ 4 = (-8). Put it back: 4 + (-8).",
-          "INT-9.04/s4": "(-32) ÷ 4 = (-8), then 4 + (-8) = -4."
+          "INT-9.04/s1": "Do (−32) ÷ 4 first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: (−32) ÷ 4 = (−8).",
+          "INT-9.04/s3": "(−32) ÷ 4 = (−8). Put it back: 4 + (−8).",
+          "INT-9.04/s4": "(−32) ÷ 4 = (−8), then 4 + (−8) = −4."
         },
         "templateId": "INT-9.04/t-std-shared-bill",
         "numbers": [
@@ -5206,10 +5206,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do both × parts before the +: 5 × 4, then 4 × (-4).",
-          "INT-9.04/s2": "Same signs: 5 × 4 = 20. Different signs: 4 × (-4) = (-16).",
-          "INT-9.04/s3": "5 × 4 = 20 and 4 × (-4) = (-16). Put them back: 20 + (-16).",
-          "INT-9.04/s4": "5 × 4 = 20 and 4 × (-4) = (-16), so 20 + (-16) = 4."
+          "INT-9.04/s1": "Do both × parts before the +: 5 × 4, then 4 × (−4).",
+          "INT-9.04/s2": "Same signs: 5 × 4 = 20. Different signs: 4 × (−4) = (−16).",
+          "INT-9.04/s3": "5 × 4 = 20 and 4 × (−4) = (−16). Put them back: 20 + (−16).",
+          "INT-9.04/s4": "5 × 4 = 20 and 4 × (−4) = (−16), so 20 + (−16) = 4."
         },
         "templateId": "INT-9.04/t-std-quiz-points",
         "numbers": [
@@ -5250,7 +5250,7 @@
       },
       {
         "id": "INT-9.04/f29-01",
-        "prompt": "Evaluate (-20) ÷ 4 + 3 × 2.",
+        "prompt": "Evaluate (−20) ÷ 4 + 3 × 2.",
         "context": null,
         "answer": "1",
         "accepted": [
@@ -5262,9 +5262,9 @@
         "form": null,
         "whys": {
           "INT-9.04/s1": "You did the ÷ and the × before the +.",
-          "INT-9.04/s2": "Different signs: (-20) ÷ 4 = (-5). Same signs: 3 × 2 = 6.",
-          "INT-9.04/s3": "(-20) ÷ 4 = (-5) and 3 × 2 = 6. Put them back: (-5) + 6.",
-          "INT-9.04/s4": "(-20) ÷ 4 = (-5) and 3 × 2 = 6, so (-5) + 6 = 1."
+          "INT-9.04/s2": "Different signs: (−20) ÷ 4 = (−5). Same signs: 3 × 2 = 6.",
+          "INT-9.04/s3": "(−20) ÷ 4 = (−5) and 3 × 2 = 6. Put them back: (−5) + 6.",
+          "INT-9.04/s4": "(−20) ÷ 4 = (−5) and 3 × 2 = 6, so (−5) + 6 = 1."
         },
         "templateId": "INT-9.04/t-std-divide-then-times",
         "numbers": [
@@ -5305,7 +5305,7 @@
       },
       {
         "id": "INT-9.04/f30-01",
-        "prompt": "Simplify 5 + (1 - 2) × 3.",
+        "prompt": "Simplify 5 + (1 − 2) × 3.",
         "context": null,
         "answer": "2",
         "accepted": [
@@ -5316,10 +5316,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 1 - 2 = (-1).",
-          "INT-9.04/s2": "1 - 2 = (-1), then (-1) × 3 = (-3).",
-          "INT-9.04/s3": "(1 - 2) × 3 = (-3). Put it back: 5 + (-3).",
-          "INT-9.04/s4": "(1 - 2) × 3 = (-3), then 5 + (-3) = 2."
+          "INT-9.04/s1": "You did the bracket first: 1 − 2 = (−1).",
+          "INT-9.04/s2": "1 − 2 = (−1), then (−1) × 3 = (−3).",
+          "INT-9.04/s3": "(1 − 2) × 3 = (−3). Put it back: 5 + (−3).",
+          "INT-9.04/s4": "(1 − 2) × 3 = (−3), then 5 + (−3) = 2."
         },
         "templateId": "INT-9.04/t-std-bracket-first",
         "numbers": [
@@ -5357,7 +5357,7 @@
       },
       {
         "id": "INT-9.04/f31-01",
-        "prompt": "Simplify 8 + (5 - 8) × 4.",
+        "prompt": "Simplify 8 + (5 − 8) × 4.",
         "context": null,
         "answer": "-4",
         "accepted": [
@@ -5370,10 +5370,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 5 - 8 = (-3).",
-          "INT-9.04/s2": "5 - 8 = (-3), then (-3) × 4 = (-12).",
-          "INT-9.04/s3": "(5 - 8) × 4 = (-12). Put it back: 8 + (-12).",
-          "INT-9.04/s4": "(5 - 8) × 4 = (-12), then 8 + (-12) = -4."
+          "INT-9.04/s1": "You did the bracket first: 5 − 8 = (−3).",
+          "INT-9.04/s2": "5 − 8 = (−3), then (−3) × 4 = (−12).",
+          "INT-9.04/s3": "(5 − 8) × 4 = (−12). Put it back: 8 + (−12).",
+          "INT-9.04/s4": "(5 − 8) × 4 = (−12), then 8 + (−12) = −4."
         },
         "templateId": "INT-9.04/t-std-bracket-first",
         "numbers": [
@@ -5431,10 +5431,10 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "Do (-9) ÷ 3 first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: (-9) ÷ 3 = (-3).",
-          "INT-9.04/s3": "(-9) ÷ 3 = (-3). Put it back: 18 + (-3).",
-          "INT-9.04/s4": "(-9) ÷ 3 = (-3), then 18 + (-3) = 15."
+          "INT-9.04/s1": "Do (−9) ÷ 3 first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: (−9) ÷ 3 = (−3).",
+          "INT-9.04/s3": "(−9) ÷ 3 = (−3). Put it back: 18 + (−3).",
+          "INT-9.04/s4": "(−9) ÷ 3 = (−3), then 18 + (−3) = 15."
         },
         "templateId": "INT-9.04/t-std-shared-bill",
         "numbers": [
@@ -5471,7 +5471,7 @@
       },
       {
         "id": "INT-9.04/f33-01",
-        "prompt": "Work out (5 - 6) × (-2).",
+        "prompt": "Work out (5 − 6) × (−2).",
         "context": null,
         "answer": "2",
         "accepted": [
@@ -5482,8 +5482,8 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 5 - 6 = (-1).",
-          "INT-9.04/s2": "5 - 6 = (-1), then (-1) × (-2) = 2."
+          "INT-9.04/s1": "You did the bracket first: 5 − 6 = (−1).",
+          "INT-9.04/s2": "5 − 6 = (−1), then (−1) × (−2) = 2."
         },
         "templateId": "INT-9.04/t-std-bracket-negative",
         "numbers": [
@@ -5512,7 +5512,7 @@
       },
       {
         "id": "INT-9.04/f34-01",
-        "prompt": "Evaluate (-10) ÷ 2 + 5 × 3.",
+        "prompt": "Evaluate (−10) ÷ 2 + 5 × 3.",
         "context": null,
         "answer": "10",
         "accepted": [
@@ -5524,9 +5524,9 @@
         "form": null,
         "whys": {
           "INT-9.04/s1": "You did the ÷ and the × before the +.",
-          "INT-9.04/s2": "Different signs: (-10) ÷ 2 = (-5). Same signs: 5 × 3 = 15.",
-          "INT-9.04/s3": "(-10) ÷ 2 = (-5) and 5 × 3 = 15. Put them back: (-5) + 15.",
-          "INT-9.04/s4": "(-10) ÷ 2 = (-5) and 5 × 3 = 15, so (-5) + 15 = 10."
+          "INT-9.04/s2": "Different signs: (−10) ÷ 2 = (−5). Same signs: 5 × 3 = 15.",
+          "INT-9.04/s3": "(−10) ÷ 2 = (−5) and 5 × 3 = 15. Put them back: (−5) + 15.",
+          "INT-9.04/s4": "(−10) ÷ 2 = (−5) and 5 × 3 = 15, so (−5) + 15 = 10."
         },
         "templateId": "INT-9.04/t-std-divide-then-times",
         "numbers": [
@@ -5567,7 +5567,7 @@
       },
       {
         "id": "INT-9.04/f35-01",
-        "prompt": "Evaluate (-6) ÷ 2 + 3 × 4.",
+        "prompt": "Evaluate (−6) ÷ 2 + 3 × 4.",
         "context": null,
         "answer": "9",
         "accepted": [
@@ -5579,9 +5579,9 @@
         "form": null,
         "whys": {
           "INT-9.04/s1": "You did the ÷ and the × before the +.",
-          "INT-9.04/s2": "Different signs: (-6) ÷ 2 = (-3). Same signs: 3 × 4 = 12.",
-          "INT-9.04/s3": "(-6) ÷ 2 = (-3) and 3 × 4 = 12. Put them back: (-3) + 12.",
-          "INT-9.04/s4": "(-6) ÷ 2 = (-3) and 3 × 4 = 12, so (-3) + 12 = 9."
+          "INT-9.04/s2": "Different signs: (−6) ÷ 2 = (−3). Same signs: 3 × 4 = 12.",
+          "INT-9.04/s3": "(−6) ÷ 2 = (−3) and 3 × 4 = 12. Put them back: (−3) + 12.",
+          "INT-9.04/s4": "(−6) ÷ 2 = (−3) and 3 × 4 = 12, so (−3) + 12 = 9."
         },
         "templateId": "INT-9.04/t-std-divide-then-times",
         "numbers": [
@@ -5622,7 +5622,7 @@
       },
       {
         "id": "INT-9.04/f36-01",
-        "prompt": "Simplify 9 + (4 - 6) × 3.",
+        "prompt": "Simplify 9 + (4 − 6) × 3.",
         "context": null,
         "answer": "3",
         "accepted": [
@@ -5633,10 +5633,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 4 - 6 = (-2).",
-          "INT-9.04/s2": "4 - 6 = (-2), then (-2) × 3 = (-6).",
-          "INT-9.04/s3": "(4 - 6) × 3 = (-6). Put it back: 9 + (-6).",
-          "INT-9.04/s4": "(4 - 6) × 3 = (-6), then 9 + (-6) = 3."
+          "INT-9.04/s1": "You did the bracket first: 4 − 6 = (−2).",
+          "INT-9.04/s2": "4 − 6 = (−2), then (−2) × 3 = (−6).",
+          "INT-9.04/s3": "(4 − 6) × 3 = (−6). Put it back: 9 + (−6).",
+          "INT-9.04/s4": "(4 − 6) × 3 = (−6), then 9 + (−6) = 3."
         },
         "templateId": "INT-9.04/t-std-bracket-first",
         "numbers": [
@@ -5674,7 +5674,7 @@
       },
       {
         "id": "INT-9.04/f37-01",
-        "prompt": "Evaluate (-16) ÷ 4 + 2 × 5.",
+        "prompt": "Evaluate (−16) ÷ 4 + 2 × 5.",
         "context": null,
         "answer": "6",
         "accepted": [
@@ -5686,9 +5686,9 @@
         "form": null,
         "whys": {
           "INT-9.04/s1": "You did the ÷ and the × before the +.",
-          "INT-9.04/s2": "Different signs: (-16) ÷ 4 = (-4). Same signs: 2 × 5 = 10.",
-          "INT-9.04/s3": "(-16) ÷ 4 = (-4) and 2 × 5 = 10. Put them back: (-4) + 10.",
-          "INT-9.04/s4": "(-16) ÷ 4 = (-4) and 2 × 5 = 10, so (-4) + 10 = 6."
+          "INT-9.04/s2": "Different signs: (−16) ÷ 4 = (−4). Same signs: 2 × 5 = 10.",
+          "INT-9.04/s3": "(−16) ÷ 4 = (−4) and 2 × 5 = 10. Put them back: (−4) + 10.",
+          "INT-9.04/s4": "(−16) ÷ 4 = (−4) and 2 × 5 = 10, so (−4) + 10 = 6."
         },
         "templateId": "INT-9.04/t-std-divide-then-times",
         "numbers": [
@@ -5729,7 +5729,7 @@
       },
       {
         "id": "INT-9.04/f38-01",
-        "prompt": "Simplify 6 + (1 - 6) × 3.",
+        "prompt": "Simplify 6 + (1 − 6) × 3.",
         "context": null,
         "answer": "-9",
         "accepted": [
@@ -5742,10 +5742,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 1 - 6 = (-5).",
-          "INT-9.04/s2": "1 - 6 = (-5), then (-5) × 3 = (-15).",
-          "INT-9.04/s3": "(1 - 6) × 3 = (-15). Put it back: 6 + (-15).",
-          "INT-9.04/s4": "(1 - 6) × 3 = (-15), then 6 + (-15) = -9."
+          "INT-9.04/s1": "You did the bracket first: 1 − 6 = (−5).",
+          "INT-9.04/s2": "1 − 6 = (−5), then (−5) × 3 = (−15).",
+          "INT-9.04/s3": "(1 − 6) × 3 = (−15). Put it back: 6 + (−15).",
+          "INT-9.04/s4": "(1 − 6) × 3 = (−15), then 6 + (−15) = −9."
         },
         "templateId": "INT-9.04/t-std-bracket-first",
         "numbers": [
@@ -5783,7 +5783,7 @@
       },
       {
         "id": "INT-9.04/f39-01",
-        "prompt": "Evaluate (-8) ÷ 4 + 5 × 3.",
+        "prompt": "Evaluate (−8) ÷ 4 + 5 × 3.",
         "context": null,
         "answer": "13",
         "accepted": [
@@ -5795,9 +5795,9 @@
         "form": null,
         "whys": {
           "INT-9.04/s1": "You did the ÷ and the × before the +.",
-          "INT-9.04/s2": "Different signs: (-8) ÷ 4 = (-2). Same signs: 5 × 3 = 15.",
-          "INT-9.04/s3": "(-8) ÷ 4 = (-2) and 5 × 3 = 15. Put them back: (-2) + 15.",
-          "INT-9.04/s4": "(-8) ÷ 4 = (-2) and 5 × 3 = 15, so (-2) + 15 = 13."
+          "INT-9.04/s2": "Different signs: (−8) ÷ 4 = (−2). Same signs: 5 × 3 = 15.",
+          "INT-9.04/s3": "(−8) ÷ 4 = (−2) and 5 × 3 = 15. Put them back: (−2) + 15.",
+          "INT-9.04/s4": "(−8) ÷ 4 = (−2) and 5 × 3 = 15, so (−2) + 15 = 13."
         },
         "templateId": "INT-9.04/t-std-divide-then-times",
         "numbers": [
@@ -5838,7 +5838,7 @@
       },
       {
         "id": "INT-9.04/f40-01",
-        "prompt": "Simplify 3 + (2 - 6) × 3.",
+        "prompt": "Simplify 3 + (2 − 6) × 3.",
         "context": null,
         "answer": "-9",
         "accepted": [
@@ -5851,10 +5851,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 2 - 6 = (-4).",
-          "INT-9.04/s2": "2 - 6 = (-4), then (-4) × 3 = (-12).",
-          "INT-9.04/s3": "(2 - 6) × 3 = (-12). Put it back: 3 + (-12).",
-          "INT-9.04/s4": "(2 - 6) × 3 = (-12), then 3 + (-12) = -9."
+          "INT-9.04/s1": "You did the bracket first: 2 − 6 = (−4).",
+          "INT-9.04/s2": "2 − 6 = (−4), then (−4) × 3 = (−12).",
+          "INT-9.04/s3": "(2 − 6) × 3 = (−12). Put it back: 3 + (−12).",
+          "INT-9.04/s4": "(2 − 6) × 3 = (−12), then 3 + (−12) = −9."
         },
         "templateId": "INT-9.04/t-std-bracket-first",
         "numbers": [
@@ -5892,7 +5892,7 @@
       },
       {
         "id": "INT-9.04/f41-01",
-        "prompt": "Simplify 7 + (1 - 4) × 5.",
+        "prompt": "Simplify 7 + (1 − 4) × 5.",
         "context": null,
         "answer": "-8",
         "accepted": [
@@ -5905,10 +5905,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 1 - 4 = (-3).",
-          "INT-9.04/s2": "1 - 4 = (-3), then (-3) × 5 = (-15).",
-          "INT-9.04/s3": "(1 - 4) × 5 = (-15). Put it back: 7 + (-15).",
-          "INT-9.04/s4": "(1 - 4) × 5 = (-15), then 7 + (-15) = -8."
+          "INT-9.04/s1": "You did the bracket first: 1 − 4 = (−3).",
+          "INT-9.04/s2": "1 − 4 = (−3), then (−3) × 5 = (−15).",
+          "INT-9.04/s3": "(1 − 4) × 5 = (−15). Put it back: 7 + (−15).",
+          "INT-9.04/s4": "(1 − 4) × 5 = (−15), then 7 + (−15) = −8."
         },
         "templateId": "INT-9.04/t-std-bracket-first",
         "numbers": [
@@ -5957,10 +5957,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do both × parts before the +: 8 × 5, then 4 × (-3).",
-          "INT-9.04/s2": "Same signs: 8 × 5 = 40. Different signs: 4 × (-3) = (-12).",
-          "INT-9.04/s3": "8 × 5 = 40 and 4 × (-3) = (-12). Put them back: 40 + (-12).",
-          "INT-9.04/s4": "8 × 5 = 40 and 4 × (-3) = (-12), so 40 + (-12) = 28."
+          "INT-9.04/s1": "Do both × parts before the +: 8 × 5, then 4 × (−3).",
+          "INT-9.04/s2": "Same signs: 8 × 5 = 40. Different signs: 4 × (−3) = (−12).",
+          "INT-9.04/s3": "8 × 5 = 40 and 4 × (−3) = (−12). Put them back: 40 + (−12).",
+          "INT-9.04/s4": "8 × 5 = 40 and 4 × (−3) = (−12), so 40 + (−12) = 28."
         },
         "templateId": "INT-9.04/t-std-quiz-points",
         "numbers": [
@@ -6004,7 +6004,7 @@
       },
       {
         "id": "INT-9.04/f43-01",
-        "prompt": "Work out (3 - 4) × (-5).",
+        "prompt": "Work out (3 − 4) × (−5).",
         "context": null,
         "answer": "5",
         "accepted": [
@@ -6015,8 +6015,8 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 3 - 4 = (-1).",
-          "INT-9.04/s2": "3 - 4 = (-1), then (-1) × (-5) = 5."
+          "INT-9.04/s1": "You did the bracket first: 3 − 4 = (−1).",
+          "INT-9.04/s2": "3 − 4 = (−1), then (−1) × (−5) = 5."
         },
         "templateId": "INT-9.04/t-std-bracket-negative",
         "numbers": [
@@ -6065,10 +6065,10 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "Do (-32) ÷ 4 first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: (-32) ÷ 4 = (-8).",
-          "INT-9.04/s3": "(-32) ÷ 4 = (-8). Put it back: 16 + (-8).",
-          "INT-9.04/s4": "(-32) ÷ 4 = (-8), then 16 + (-8) = 8."
+          "INT-9.04/s1": "Do (−32) ÷ 4 first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: (−32) ÷ 4 = (−8).",
+          "INT-9.04/s3": "(−32) ÷ 4 = (−8). Put it back: 16 + (−8).",
+          "INT-9.04/s4": "(−32) ÷ 4 = (−8), then 16 + (−8) = 8."
         },
         "templateId": "INT-9.04/t-std-shared-bill",
         "numbers": [
@@ -6125,10 +6125,10 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "Do (-12) ÷ 2 first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: (-12) ÷ 2 = (-6).",
-          "INT-9.04/s3": "(-12) ÷ 2 = (-6). Put it back: 10 + (-6).",
-          "INT-9.04/s4": "(-12) ÷ 2 = (-6), then 10 + (-6) = 4."
+          "INT-9.04/s1": "Do (−12) ÷ 2 first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: (−12) ÷ 2 = (−6).",
+          "INT-9.04/s3": "(−12) ÷ 2 = (−6). Put it back: 10 + (−6).",
+          "INT-9.04/s4": "(−12) ÷ 2 = (−6), then 10 + (−6) = 4."
         },
         "templateId": "INT-9.04/t-std-shared-bill",
         "numbers": [
@@ -6165,7 +6165,7 @@
       },
       {
         "id": "INT-9.04/f46-01",
-        "prompt": "Work out (5 - 1) × (-2).",
+        "prompt": "Work out (5 − 1) × (−2).",
         "context": null,
         "answer": "-8",
         "accepted": [
@@ -6178,8 +6178,8 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 5 - 1 = 4.",
-          "INT-9.04/s2": "5 - 1 = 4, then 4 × (-2) = (-8)."
+          "INT-9.04/s1": "You did the bracket first: 5 − 1 = 4.",
+          "INT-9.04/s2": "5 − 1 = 4, then 4 × (−2) = (−8)."
         },
         "templateId": "INT-9.04/t-std-bracket-negative",
         "numbers": [
@@ -6208,7 +6208,7 @@
       },
       {
         "id": "INT-9.04/f47-01",
-        "prompt": "Simplify 6 + (2 - 6) × 4.",
+        "prompt": "Simplify 6 + (2 − 6) × 4.",
         "context": null,
         "answer": "-10",
         "accepted": [
@@ -6221,10 +6221,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 2 - 6 = (-4).",
-          "INT-9.04/s2": "2 - 6 = (-4), then (-4) × 4 = (-16).",
-          "INT-9.04/s3": "(2 - 6) × 4 = (-16). Put it back: 6 + (-16).",
-          "INT-9.04/s4": "(2 - 6) × 4 = (-16), then 6 + (-16) = -10."
+          "INT-9.04/s1": "You did the bracket first: 2 − 6 = (−4).",
+          "INT-9.04/s2": "2 − 6 = (−4), then (−4) × 4 = (−16).",
+          "INT-9.04/s3": "(2 − 6) × 4 = (−16). Put it back: 6 + (−16).",
+          "INT-9.04/s4": "(2 − 6) × 4 = (−16), then 6 + (−16) = −10."
         },
         "templateId": "INT-9.04/t-std-bracket-first",
         "numbers": [
@@ -6262,7 +6262,7 @@
       },
       {
         "id": "INT-9.04/f48-01",
-        "prompt": "Work out (5 - 6) × (-4).",
+        "prompt": "Work out (5 − 6) × (−4).",
         "context": null,
         "answer": "4",
         "accepted": [
@@ -6273,8 +6273,8 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 5 - 6 = (-1).",
-          "INT-9.04/s2": "5 - 6 = (-1), then (-1) × (-4) = 4."
+          "INT-9.04/s1": "You did the bracket first: 5 − 6 = (−1).",
+          "INT-9.04/s2": "5 − 6 = (−1), then (−1) × (−4) = 4."
         },
         "templateId": "INT-9.04/t-std-bracket-negative",
         "numbers": [
@@ -6314,10 +6314,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do both × parts before the +: 7 × 4, then 5 × (-2).",
-          "INT-9.04/s2": "Same signs: 7 × 4 = 28. Different signs: 5 × (-2) = (-10).",
-          "INT-9.04/s3": "7 × 4 = 28 and 5 × (-2) = (-10). Put them back: 28 + (-10).",
-          "INT-9.04/s4": "7 × 4 = 28 and 5 × (-2) = (-10), so 28 + (-10) = 18."
+          "INT-9.04/s1": "Do both × parts before the +: 7 × 4, then 5 × (−2).",
+          "INT-9.04/s2": "Same signs: 7 × 4 = 28. Different signs: 5 × (−2) = (−10).",
+          "INT-9.04/s3": "7 × 4 = 28 and 5 × (−2) = (−10). Put them back: 28 + (−10).",
+          "INT-9.04/s4": "7 × 4 = 28 and 5 × (−2) = (−10), so 28 + (−10) = 18."
         },
         "templateId": "INT-9.04/t-std-quiz-points",
         "numbers": [
@@ -6358,7 +6358,7 @@
       },
       {
         "id": "INT-9.04/f51-01",
-        "prompt": "Simplify 8 + (2 - 4) × 2.",
+        "prompt": "Simplify 8 + (2 − 4) × 2.",
         "context": null,
         "answer": "4",
         "accepted": [
@@ -6369,10 +6369,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 2 - 4 = (-2).",
-          "INT-9.04/s2": "2 - 4 = (-2), then (-2) × 2 = (-4).",
-          "INT-9.04/s3": "(2 - 4) × 2 = (-4). Put it back: 8 + (-4).",
-          "INT-9.04/s4": "(2 - 4) × 2 = (-4), then 8 + (-4) = 4."
+          "INT-9.04/s1": "You did the bracket first: 2 − 4 = (−2).",
+          "INT-9.04/s2": "2 − 4 = (−2), then (−2) × 2 = (−4).",
+          "INT-9.04/s3": "(2 − 4) × 2 = (−4). Put it back: 8 + (−4).",
+          "INT-9.04/s4": "(2 − 4) × 2 = (−4), then 8 + (−4) = 4."
         },
         "templateId": "INT-9.04/t-std-bracket-first",
         "numbers": [
@@ -6421,10 +6421,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do both × parts before the +: 7 × 5, then 3 × (-3).",
-          "INT-9.04/s2": "Same signs: 7 × 5 = 35. Different signs: 3 × (-3) = (-9).",
-          "INT-9.04/s3": "7 × 5 = 35 and 3 × (-3) = (-9). Put them back: 35 + (-9).",
-          "INT-9.04/s4": "7 × 5 = 35 and 3 × (-3) = (-9), so 35 + (-9) = 26."
+          "INT-9.04/s1": "Do both × parts before the +: 7 × 5, then 3 × (−3).",
+          "INT-9.04/s2": "Same signs: 7 × 5 = 35. Different signs: 3 × (−3) = (−9).",
+          "INT-9.04/s3": "7 × 5 = 35 and 3 × (−3) = (−9). Put them back: 35 + (−9).",
+          "INT-9.04/s4": "7 × 5 = 35 and 3 × (−3) = (−9), so 35 + (−9) = 26."
         },
         "templateId": "INT-9.04/t-std-quiz-points",
         "numbers": [
@@ -6481,10 +6481,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do both × parts before the +: 7 × 4, then 2 × (-2).",
-          "INT-9.04/s2": "Same signs: 7 × 4 = 28. Different signs: 2 × (-2) = (-4).",
-          "INT-9.04/s3": "7 × 4 = 28 and 2 × (-2) = (-4). Put them back: 28 + (-4).",
-          "INT-9.04/s4": "7 × 4 = 28 and 2 × (-2) = (-4), so 28 + (-4) = 24."
+          "INT-9.04/s1": "Do both × parts before the +: 7 × 4, then 2 × (−2).",
+          "INT-9.04/s2": "Same signs: 7 × 4 = 28. Different signs: 2 × (−2) = (−4).",
+          "INT-9.04/s3": "7 × 4 = 28 and 2 × (−2) = (−4). Put them back: 28 + (−4).",
+          "INT-9.04/s4": "7 × 4 = 28 and 2 × (−2) = (−4), so 28 + (−4) = 24."
         },
         "templateId": "INT-9.04/t-std-quiz-points",
         "numbers": [
@@ -6529,7 +6529,7 @@
       },
       {
         "id": "INT-9.04/f55-01",
-        "prompt": "Work out (9 - 2) × (-5).",
+        "prompt": "Work out (9 − 2) × (−5).",
         "context": null,
         "answer": "-35",
         "accepted": [
@@ -6542,8 +6542,8 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 9 - 2 = 7.",
-          "INT-9.04/s2": "9 - 2 = 7, then 7 × (-5) = (-35)."
+          "INT-9.04/s1": "You did the bracket first: 9 − 2 = 7.",
+          "INT-9.04/s2": "9 − 2 = 7, then 7 × (−5) = (−35)."
         },
         "templateId": "INT-9.04/t-std-bracket-negative",
         "numbers": [
@@ -6588,10 +6588,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do both × parts before the +: 5 × 5, then 2 × (-3).",
-          "INT-9.04/s2": "Same signs: 5 × 5 = 25. Different signs: 2 × (-3) = (-6).",
-          "INT-9.04/s3": "5 × 5 = 25 and 2 × (-3) = (-6). Put them back: 25 + (-6).",
-          "INT-9.04/s4": "5 × 5 = 25 and 2 × (-3) = (-6), so 25 + (-6) = 19."
+          "INT-9.04/s1": "Do both × parts before the +: 5 × 5, then 2 × (−3).",
+          "INT-9.04/s2": "Same signs: 5 × 5 = 25. Different signs: 2 × (−3) = (−6).",
+          "INT-9.04/s3": "5 × 5 = 25 and 2 × (−3) = (−6). Put them back: 25 + (−6).",
+          "INT-9.04/s4": "5 × 5 = 25 and 2 × (−3) = (−6), so 25 + (−6) = 19."
         },
         "templateId": "INT-9.04/t-std-quiz-points",
         "numbers": [
@@ -6643,10 +6643,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "Do both × parts before the +: 3 × 4, then 5 × (-2).",
-          "INT-9.04/s2": "Same signs: 3 × 4 = 12. Different signs: 5 × (-2) = (-10).",
-          "INT-9.04/s3": "3 × 4 = 12 and 5 × (-2) = (-10). Put them back: 12 + (-10).",
-          "INT-9.04/s4": "3 × 4 = 12 and 5 × (-2) = (-10), so 12 + (-10) = 2."
+          "INT-9.04/s1": "Do both × parts before the +: 3 × 4, then 5 × (−2).",
+          "INT-9.04/s2": "Same signs: 3 × 4 = 12. Different signs: 5 × (−2) = (−10).",
+          "INT-9.04/s3": "3 × 4 = 12 and 5 × (−2) = (−10). Put them back: 12 + (−10).",
+          "INT-9.04/s4": "3 × 4 = 12 and 5 × (−2) = (−10), so 12 + (−10) = 2."
         },
         "templateId": "INT-9.04/t-std-quiz-points",
         "numbers": [
@@ -6687,7 +6687,7 @@
       },
       {
         "id": "INT-9.04/f58-01",
-        "prompt": "Simplify 4 + (2 - 5) × 2.",
+        "prompt": "Simplify 4 + (2 − 5) × 2.",
         "context": null,
         "answer": "-2",
         "accepted": [
@@ -6700,10 +6700,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 2 - 5 = (-3).",
-          "INT-9.04/s2": "2 - 5 = (-3), then (-3) × 2 = (-6).",
-          "INT-9.04/s3": "(2 - 5) × 2 = (-6). Put it back: 4 + (-6).",
-          "INT-9.04/s4": "(2 - 5) × 2 = (-6), then 4 + (-6) = -2."
+          "INT-9.04/s1": "You did the bracket first: 2 − 5 = (−3).",
+          "INT-9.04/s2": "2 − 5 = (−3), then (−3) × 2 = (−6).",
+          "INT-9.04/s3": "(2 − 5) × 2 = (−6). Put it back: 4 + (−6).",
+          "INT-9.04/s4": "(2 − 5) × 2 = (−6), then 4 + (−6) = −2."
         },
         "templateId": "INT-9.04/t-std-bracket-first",
         "numbers": [
@@ -6741,7 +6741,7 @@
       },
       {
         "id": "INT-9.04/f60-01",
-        "prompt": "Work out (2 - 6) × (-2).",
+        "prompt": "Work out (2 − 6) × (−2).",
         "context": null,
         "answer": "8",
         "accepted": [
@@ -6752,8 +6752,8 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 2 - 6 = (-4).",
-          "INT-9.04/s2": "2 - 6 = (-4), then (-4) × (-2) = 8."
+          "INT-9.04/s1": "You did the bracket first: 2 − 6 = (−4).",
+          "INT-9.04/s2": "2 − 6 = (−4), then (−4) × (−2) = 8."
         },
         "templateId": "INT-9.04/t-std-bracket-negative",
         "numbers": [
@@ -6782,7 +6782,7 @@
       },
       {
         "id": "INT-9.04/f61-01",
-        "prompt": "Evaluate (-20) ÷ 4 + 4 × 5.",
+        "prompt": "Evaluate (−20) ÷ 4 + 4 × 5.",
         "context": null,
         "answer": "15",
         "accepted": [
@@ -6794,9 +6794,9 @@
         "form": null,
         "whys": {
           "INT-9.04/s1": "You did the ÷ and the × before the +.",
-          "INT-9.04/s2": "Different signs: (-20) ÷ 4 = (-5). Same signs: 4 × 5 = 20.",
-          "INT-9.04/s3": "(-20) ÷ 4 = (-5) and 4 × 5 = 20. Put them back: (-5) + 20.",
-          "INT-9.04/s4": "(-20) ÷ 4 = (-5) and 4 × 5 = 20, so (-5) + 20 = 15."
+          "INT-9.04/s2": "Different signs: (−20) ÷ 4 = (−5). Same signs: 4 × 5 = 20.",
+          "INT-9.04/s3": "(−20) ÷ 4 = (−5) and 4 × 5 = 20. Put them back: (−5) + 20.",
+          "INT-9.04/s4": "(−20) ÷ 4 = (−5) and 4 × 5 = 20, so (−5) + 20 = 15."
         },
         "templateId": "INT-9.04/t-std-divide-then-times",
         "numbers": [
@@ -6837,7 +6837,7 @@
       },
       {
         "id": "INT-9.04/f62-01",
-        "prompt": "Simplify 9 + (2 - 8) × 4.",
+        "prompt": "Simplify 9 + (2 − 8) × 4.",
         "context": null,
         "answer": "-15",
         "accepted": [
@@ -6850,10 +6850,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 2 - 8 = (-6).",
-          "INT-9.04/s2": "2 - 8 = (-6), then (-6) × 4 = (-24).",
-          "INT-9.04/s3": "(2 - 8) × 4 = (-24). Put it back: 9 + (-24).",
-          "INT-9.04/s4": "(2 - 8) × 4 = (-24), then 9 + (-24) = -15."
+          "INT-9.04/s1": "You did the bracket first: 2 − 8 = (−6).",
+          "INT-9.04/s2": "2 − 8 = (−6), then (−6) × 4 = (−24).",
+          "INT-9.04/s3": "(2 − 8) × 4 = (−24). Put it back: 9 + (−24).",
+          "INT-9.04/s4": "(2 − 8) × 4 = (−24), then 9 + (−24) = −15."
         },
         "templateId": "INT-9.04/t-std-bracket-first",
         "numbers": [
@@ -6911,10 +6911,10 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "Do (-18) ÷ 3 first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: (-18) ÷ 3 = (-6).",
-          "INT-9.04/s3": "(-18) ÷ 3 = (-6). Put it back: 18 + (-6).",
-          "INT-9.04/s4": "(-18) ÷ 3 = (-6), then 18 + (-6) = 12."
+          "INT-9.04/s1": "Do (−18) ÷ 3 first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: (−18) ÷ 3 = (−6).",
+          "INT-9.04/s3": "(−18) ÷ 3 = (−6). Put it back: 18 + (−6).",
+          "INT-9.04/s4": "(−18) ÷ 3 = (−6), then 18 + (−6) = 12."
         },
         "templateId": "INT-9.04/t-std-shared-bill",
         "numbers": [
@@ -6951,7 +6951,7 @@
       },
       {
         "id": "INT-9.04/f64-01",
-        "prompt": "Simplify 9 + (3 - 5) × 5.",
+        "prompt": "Simplify 9 + (3 − 5) × 5.",
         "context": null,
         "answer": "-1",
         "accepted": [
@@ -6964,10 +6964,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 3 - 5 = (-2).",
-          "INT-9.04/s2": "3 - 5 = (-2), then (-2) × 5 = (-10).",
-          "INT-9.04/s3": "(3 - 5) × 5 = (-10). Put it back: 9 + (-10).",
-          "INT-9.04/s4": "(3 - 5) × 5 = (-10), then 9 + (-10) = -1."
+          "INT-9.04/s1": "You did the bracket first: 3 − 5 = (−2).",
+          "INT-9.04/s2": "3 − 5 = (−2), then (−2) × 5 = (−10).",
+          "INT-9.04/s3": "(3 − 5) × 5 = (−10). Put it back: 9 + (−10).",
+          "INT-9.04/s4": "(3 − 5) × 5 = (−10), then 9 + (−10) = −1."
         },
         "templateId": "INT-9.04/t-std-bracket-first",
         "numbers": [
@@ -7007,7 +7007,7 @@
     "exam": [
       {
         "id": "INT-9.04/f1-01.1",
-        "prompt": "(a) Work out (7 - 9) × (-5).",
+        "prompt": "(a) Work out (7 − 9) × (−5).",
         "group": "INT-9.04/f1-01",
         "part": 1,
         "parts": 2,
@@ -7021,8 +7021,8 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 7 - 9 = (-2).",
-          "INT-9.04/s2": "You used the sign rule: (-2) × (-5) = 10."
+          "INT-9.04/s1": "You did the bracket first: 7 − 9 = (−2).",
+          "INT-9.04/s2": "You used the sign rule: (−2) × (−5) = 10."
         },
         "templateId": "INT-9.04/t-exam-chain",
         "numbers": [
@@ -7051,13 +7051,13 @@
       },
       {
         "id": "INT-9.04/f1-01.2",
-        "prompt": "(b) Use your answer to (a) to work out 18 - (7 - 9) × (-5).",
+        "prompt": "(b) Use your answer to (a) to work out 18 − (7 − 9) × (−5).",
         "group": "INT-9.04/f1-01",
         "part": 2,
         "parts": 2,
         "earlier": [
           {
-            "prompt": "(a) Work out (7 - 9) × (-5).",
+            "prompt": "(a) Work out (7 − 9) × (−5).",
             "answer": "10"
           }
         ],
@@ -7071,10 +7071,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket and the × before the -.",
-          "INT-9.04/s2": "7 - 9 = (-2), then (-2) × (-5) = 10.",
-          "INT-9.04/s3": "(7 - 9) × (-5) = 10. Put it back: 18 - 10.",
-          "INT-9.04/s4": "(7 - 9) × (-5) = 10, then 18 - 10 = 8."
+          "INT-9.04/s1": "You did the bracket and the × before the −.",
+          "INT-9.04/s2": "7 − 9 = (−2), then (−2) × (−5) = 10.",
+          "INT-9.04/s3": "(7 − 9) × (−5) = 10. Put it back: 18 − 10.",
+          "INT-9.04/s4": "(7 − 9) × (−5) = 10, then 18 − 10 = 8."
         },
         "templateId": "INT-9.04/t-exam-chain",
         "numbers": [
@@ -7108,11 +7108,11 @@
       },
       {
         "id": "INT-9.04/f2-01.1",
-        "prompt": "Peter is a diver at -11 m, which is 11 m below the surface. He swims up 3 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.",
+        "prompt": "Peter is a diver at −11 m, which is 11 m below the surface. He swims up 3 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.",
         "group": "INT-9.04/f2-01",
         "part": 1,
         "parts": 2,
-        "stem": "Peter is a diver at -11 m, which is 11 m below the surface. He swims up 3 m every minute for 3 minutes.",
+        "stem": "Peter is a diver at −11 m, which is 11 m below the surface. He swims up 3 m every minute for 3 minutes.",
         "context": "diver",
         "answer": "-2",
         "accepted": [
@@ -7134,10 +7134,10 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "Do 3 × 3 first, before the last + or -.",
+          "INT-9.04/s1": "Do 3 × 3 first, before the last + or −.",
           "INT-9.04/s2": "Work out the signs: 3 × 3 = 9.",
-          "INT-9.04/s3": "3 × 3 = 9. Put it back: (-11) + 9.",
-          "INT-9.04/s4": "3 × 3 = 9, then (-11) + 9 = -2."
+          "INT-9.04/s3": "3 × 3 = 9. Put it back: (−11) + 9.",
+          "INT-9.04/s4": "3 × 3 = 9, then (−11) + 9 = −2."
         },
         "templateId": "INT-9.04/t-exam-diver",
         "numbers": [
@@ -7178,11 +7178,11 @@
       },
       {
         "id": "INT-9.04/f2-01.2",
-        "prompt": "Peter is a diver at -11 m, which is 11 m below the surface. He swims up 3 m every minute for 3 minutes.\n(b) Then he dives 6 m. Find his depth. Leave out the units when you type.",
+        "prompt": "Peter is a diver at −11 m, which is 11 m below the surface. He swims up 3 m every minute for 3 minutes.\n(b) Then he dives 6 m. Find his depth. Leave out the units when you type.",
         "group": "INT-9.04/f2-01",
         "part": 2,
         "parts": 2,
-        "stem": "Peter is a diver at -11 m, which is 11 m below the surface. He swims up 3 m every minute for 3 minutes.",
+        "stem": "Peter is a diver at −11 m, which is 11 m below the surface. He swims up 3 m every minute for 3 minutes.",
         "earlier": [
           {
             "prompt": "(a) Write a calculation and work out his depth now. Use a negative number for below the surface.",
@@ -7210,9 +7210,9 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "No × or ÷ here: start from the depth in (a), (-2).",
+          "INT-9.04/s1": "No × or ÷ here: start from the depth in (a), (−2).",
           "INT-9.04/s2": "Just one step: he went 6 m further down, so take 6 away.",
-          "INT-9.04/s4": "He dived 6 m further down: (-2) - 6 = (-8)."
+          "INT-9.04/s4": "He dived 6 m further down: (−2) − 6 = (−8)."
         },
         "templateId": "INT-9.04/t-exam-diver",
         "numbers": [
@@ -7270,10 +7270,10 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "Do 5 × (-5) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 5 × (-5) = (-25).",
-          "INT-9.04/s3": "5 × (-5) = (-25). Put it back: 5 + (-25).",
-          "INT-9.04/s4": "5 × (-5) = (-25), then 5 + (-25) = -20."
+          "INT-9.04/s1": "Do 5 × (−5) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 5 × (−5) = (−25).",
+          "INT-9.04/s3": "5 × (−5) = (−25). Put it back: 5 + (−25).",
+          "INT-9.04/s4": "5 × (−5) = (−25), then 5 + (−25) = −20."
         },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
@@ -7347,9 +7347,9 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "No × or ÷ here: start from your answer to (a), (-20).",
-          "INT-9.04/s2": "Just one step: it fell 10 more, so take 10 away from (-20).",
-          "INT-9.04/s4": "You took 10 away from (-20): (-20) - 10 = (-30)."
+          "INT-9.04/s1": "No × or ÷ here: start from your answer to (a), (−20).",
+          "INT-9.04/s2": "Just one step: it fell 10 more, so take 10 away from (−20).",
+          "INT-9.04/s4": "You took 10 away from (−20): (−20) − 10 = (−30)."
         },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
@@ -7419,9 +7419,9 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "No × or ÷ here: compare 5 with the new temperature, (-30).",
-          "INT-9.04/s2": "Just one step: find how far (-30) is from 5.",
-          "INT-9.04/s4": "You took the colder temperature from 5: 5 - (-30) = 35."
+          "INT-9.04/s1": "No × or ÷ here: compare 5 with the new temperature, (−30).",
+          "INT-9.04/s2": "Just one step: find how far (−30) is from 5.",
+          "INT-9.04/s4": "You took the colder temperature from 5: 5 − (−30) = 35."
         },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
@@ -7491,10 +7491,10 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "Do 6 × (-3) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 6 × (-3) = (-18).",
-          "INT-9.04/s3": "6 × (-3) = (-18). Put it back: 8 + (-18).",
-          "INT-9.04/s4": "6 × (-3) = (-18), then 8 + (-18) = -10."
+          "INT-9.04/s1": "Do 6 × (−3) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 6 × (−3) = (−18).",
+          "INT-9.04/s3": "6 × (−3) = (−18). Put it back: 8 + (−18).",
+          "INT-9.04/s4": "6 × (−3) = (−18), then 8 + (−18) = −10."
         },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
@@ -7565,9 +7565,9 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "No × or ÷ here: start from your answer to (a), (-10).",
-          "INT-9.04/s2": "Just one step: it fell 8 more, so take 8 away from (-10).",
-          "INT-9.04/s4": "You took 8 away from (-10): (-10) - 8 = (-18)."
+          "INT-9.04/s1": "No × or ÷ here: start from your answer to (a), (−10).",
+          "INT-9.04/s2": "Just one step: it fell 8 more, so take 8 away from (−10).",
+          "INT-9.04/s4": "You took 8 away from (−10): (−10) − 8 = (−18)."
         },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
@@ -7633,9 +7633,9 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "No × or ÷ here: compare 8 with the new temperature, (-18).",
-          "INT-9.04/s2": "Just one step: find how far (-18) is from 8.",
-          "INT-9.04/s4": "You took the colder temperature from 8: 8 - (-18) = 26."
+          "INT-9.04/s1": "No × or ÷ here: compare 8 with the new temperature, (−18).",
+          "INT-9.04/s2": "Just one step: find how far (−18) is from 8.",
+          "INT-9.04/s4": "You took the colder temperature from 8: 8 − (−18) = 26."
         },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
@@ -7703,9 +7703,9 @@
         },
         "whys": {
           "INT-9.04/s1": "You did the × and the ÷ before the +.",
-          "INT-9.04/s2": "Different signs: 3 × (-120) = (-360). Different signs: (-135) ÷ 3 = (-45).",
-          "INT-9.04/s3": "3 × (-120) = (-360) and (-135) ÷ 3 = (-45). Add them: (-360) + (-45).",
-          "INT-9.04/s4": "3 × (-120) = (-360), (-135) ÷ 3 = (-45), and (-360) + (-45) = (-405)."
+          "INT-9.04/s2": "Different signs: 3 × (−120) = (−360). Different signs: (−135) ÷ 3 = (−45).",
+          "INT-9.04/s3": "3 × (−120) = (−360) and (−135) ÷ 3 = (−45). Add them: (−360) + (−45).",
+          "INT-9.04/s4": "3 × (−120) = (−360), (−135) ÷ 3 = (−45), and (−360) + (−45) = (−405)."
         },
         "templateId": "INT-9.04/t-exam-account",
         "numbers": [
@@ -7773,9 +7773,9 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "No × or ÷ here: you already have the change, (-405).",
+          "INT-9.04/s1": "No × or ÷ here: you already have the change, (−405).",
           "INT-9.04/s2": "Just one step: add the change to 480.",
-          "INT-9.04/s4": "Add the change to 480: 480 + (-405) = 75."
+          "INT-9.04/s4": "Add the change to 480: 480 + (−405) = 75."
         },
         "templateId": "INT-9.04/t-exam-account",
         "numbers": [
@@ -7841,9 +7841,9 @@
         },
         "whys": {
           "INT-9.04/s1": "You did the × and the ÷ before the +.",
-          "INT-9.04/s2": "Different signs: 4 × (-80) = (-320). Different signs: (-160) ÷ 4 = (-40).",
-          "INT-9.04/s3": "4 × (-80) = (-320) and (-160) ÷ 4 = (-40). Add them: (-320) + (-40).",
-          "INT-9.04/s4": "4 × (-80) = (-320), (-160) ÷ 4 = (-40), and (-320) + (-40) = (-360)."
+          "INT-9.04/s2": "Different signs: 4 × (−80) = (−320). Different signs: (−160) ÷ 4 = (−40).",
+          "INT-9.04/s3": "4 × (−80) = (−320) and (−160) ÷ 4 = (−40). Add them: (−320) + (−40).",
+          "INT-9.04/s4": "4 × (−80) = (−320), (−160) ÷ 4 = (−40), and (−320) + (−40) = (−360)."
         },
         "templateId": "INT-9.04/t-exam-account",
         "numbers": [
@@ -7912,9 +7912,9 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "No × or ÷ here: you already have the change, (-360).",
+          "INT-9.04/s1": "No × or ÷ here: you already have the change, (−360).",
           "INT-9.04/s2": "Just one step: add the change to 425.",
-          "INT-9.04/s4": "Add the change to 425: 425 + (-360) = 65."
+          "INT-9.04/s4": "Add the change to 425: 425 + (−360) = 65."
         },
         "templateId": "INT-9.04/t-exam-account",
         "numbers": [
@@ -7979,10 +7979,10 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "Do 4 × (-3) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 4 × (-3) = (-12).",
-          "INT-9.04/s3": "4 × (-3) = (-12). Put it back: 9 + (-12).",
-          "INT-9.04/s4": "4 × (-3) = (-12), then 9 + (-12) = -3."
+          "INT-9.04/s1": "Do 4 × (−3) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 4 × (−3) = (−12).",
+          "INT-9.04/s3": "4 × (−3) = (−12). Put it back: 9 + (−12).",
+          "INT-9.04/s4": "4 × (−3) = (−12), then 9 + (−12) = −3."
         },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
@@ -8053,9 +8053,9 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "No × or ÷ here: start from your answer to (a), (-3).",
-          "INT-9.04/s2": "Just one step: it fell 12 more, so take 12 away from (-3).",
-          "INT-9.04/s4": "You took 12 away from (-3): (-3) - 12 = (-15)."
+          "INT-9.04/s1": "No × or ÷ here: start from your answer to (a), (−3).",
+          "INT-9.04/s2": "Just one step: it fell 12 more, so take 12 away from (−3).",
+          "INT-9.04/s4": "You took 12 away from (−3): (−3) − 12 = (−15)."
         },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
@@ -8121,9 +8121,9 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "No × or ÷ here: compare 9 with the new temperature, (-15).",
-          "INT-9.04/s2": "Just one step: find how far (-15) is from 9.",
-          "INT-9.04/s4": "You took the colder temperature from 9: 9 - (-15) = 24."
+          "INT-9.04/s1": "No × or ÷ here: compare 9 with the new temperature, (−15).",
+          "INT-9.04/s2": "Just one step: find how far (−15) is from 9.",
+          "INT-9.04/s4": "You took the colder temperature from 9: 9 − (−15) = 24."
         },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
@@ -8167,11 +8167,11 @@
       },
       {
         "id": "INT-9.04/f8-01.1",
-        "prompt": "James is a diver at -12 m, which is 12 m below the surface. He swims up 2 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.",
+        "prompt": "James is a diver at −12 m, which is 12 m below the surface. He swims up 2 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.",
         "group": "INT-9.04/f8-01",
         "part": 1,
         "parts": 2,
-        "stem": "James is a diver at -12 m, which is 12 m below the surface. He swims up 2 m every minute for 3 minutes.",
+        "stem": "James is a diver at −12 m, which is 12 m below the surface. He swims up 2 m every minute for 3 minutes.",
         "context": "diver",
         "answer": "-6",
         "accepted": [
@@ -8193,10 +8193,10 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "Do 3 × 2 first, before the last + or -.",
+          "INT-9.04/s1": "Do 3 × 2 first, before the last + or −.",
           "INT-9.04/s2": "Work out the signs: 3 × 2 = 6.",
-          "INT-9.04/s3": "3 × 2 = 6. Put it back: (-12) + 6.",
-          "INT-9.04/s4": "3 × 2 = 6, then (-12) + 6 = -6."
+          "INT-9.04/s3": "3 × 2 = 6. Put it back: (−12) + 6.",
+          "INT-9.04/s4": "3 × 2 = 6, then (−12) + 6 = −6."
         },
         "templateId": "INT-9.04/t-exam-diver",
         "numbers": [
@@ -8226,11 +8226,11 @@
       },
       {
         "id": "INT-9.04/f8-01.2",
-        "prompt": "James is a diver at -12 m, which is 12 m below the surface. He swims up 2 m every minute for 3 minutes.\n(b) Then he dives 6 m. Find his depth. Leave out the units when you type.",
+        "prompt": "James is a diver at −12 m, which is 12 m below the surface. He swims up 2 m every minute for 3 minutes.\n(b) Then he dives 6 m. Find his depth. Leave out the units when you type.",
         "group": "INT-9.04/f8-01",
         "part": 2,
         "parts": 2,
-        "stem": "James is a diver at -12 m, which is 12 m below the surface. He swims up 2 m every minute for 3 minutes.",
+        "stem": "James is a diver at −12 m, which is 12 m below the surface. He swims up 2 m every minute for 3 minutes.",
         "earlier": [
           {
             "prompt": "(a) Write a calculation and work out his depth now. Use a negative number for below the surface.",
@@ -8258,9 +8258,9 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "No × or ÷ here: start from the depth in (a), (-6).",
+          "INT-9.04/s1": "No × or ÷ here: start from the depth in (a), (−6).",
           "INT-9.04/s2": "Just one step: he went 6 m further down, so take 6 away.",
-          "INT-9.04/s4": "He dived 6 m further down: (-6) - 6 = (-12)."
+          "INT-9.04/s4": "He dived 6 m further down: (−6) − 6 = (−12)."
         },
         "templateId": "INT-9.04/t-exam-diver",
         "numbers": [
@@ -8292,7 +8292,7 @@
       },
       {
         "id": "INT-9.04/f9-01.1",
-        "prompt": "(a) Work out (8 - 9) × (-4).",
+        "prompt": "(a) Work out (8 − 9) × (−4).",
         "group": "INT-9.04/f9-01",
         "part": 1,
         "parts": 2,
@@ -8306,8 +8306,8 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 8 - 9 = (-1).",
-          "INT-9.04/s2": "You used the sign rule: (-1) × (-4) = 4."
+          "INT-9.04/s1": "You did the bracket first: 8 − 9 = (−1).",
+          "INT-9.04/s2": "You used the sign rule: (−1) × (−4) = 4."
         },
         "templateId": "INT-9.04/t-exam-chain",
         "numbers": [
@@ -8336,13 +8336,13 @@
       },
       {
         "id": "INT-9.04/f9-01.2",
-        "prompt": "(b) Use your answer to (a) to work out 28 - (8 - 9) × (-4).",
+        "prompt": "(b) Use your answer to (a) to work out 28 − (8 − 9) × (−4).",
         "group": "INT-9.04/f9-01",
         "part": 2,
         "parts": 2,
         "earlier": [
           {
-            "prompt": "(a) Work out (8 - 9) × (-4).",
+            "prompt": "(a) Work out (8 − 9) × (−4).",
             "answer": "4"
           }
         ],
@@ -8356,10 +8356,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket and the × before the -.",
-          "INT-9.04/s2": "8 - 9 = (-1), then (-1) × (-4) = 4.",
-          "INT-9.04/s3": "(8 - 9) × (-4) = 4. Put it back: 28 - 4.",
-          "INT-9.04/s4": "(8 - 9) × (-4) = 4, then 28 - 4 = 24."
+          "INT-9.04/s1": "You did the bracket and the × before the −.",
+          "INT-9.04/s2": "8 − 9 = (−1), then (−1) × (−4) = 4.",
+          "INT-9.04/s3": "(8 − 9) × (−4) = 4. Put it back: 28 − 4.",
+          "INT-9.04/s4": "(8 − 9) × (−4) = 4, then 28 − 4 = 24."
         },
         "templateId": "INT-9.04/t-exam-chain",
         "numbers": [
@@ -8423,10 +8423,10 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "Do 6 × (-5) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 6 × (-5) = (-30).",
-          "INT-9.04/s3": "6 × (-5) = (-30). Put it back: 9 + (-30).",
-          "INT-9.04/s4": "6 × (-5) = (-30), then 9 + (-30) = -21."
+          "INT-9.04/s1": "Do 6 × (−5) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 6 × (−5) = (−30).",
+          "INT-9.04/s3": "6 × (−5) = (−30). Put it back: 9 + (−30).",
+          "INT-9.04/s4": "6 × (−5) = (−30), then 9 + (−30) = −21."
         },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
@@ -8497,9 +8497,9 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "No × or ÷ here: start from your answer to (a), (-21).",
-          "INT-9.04/s2": "Just one step: it fell 11 more, so take 11 away from (-21).",
-          "INT-9.04/s4": "You took 11 away from (-21): (-21) - 11 = (-32)."
+          "INT-9.04/s1": "No × or ÷ here: start from your answer to (a), (−21).",
+          "INT-9.04/s2": "Just one step: it fell 11 more, so take 11 away from (−21).",
+          "INT-9.04/s4": "You took 11 away from (−21): (−21) − 11 = (−32)."
         },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
@@ -8568,9 +8568,9 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "No × or ÷ here: compare 9 with the new temperature, (-32).",
-          "INT-9.04/s2": "Just one step: find how far (-32) is from 9.",
-          "INT-9.04/s4": "You took the colder temperature from 9: 9 - (-32) = 41."
+          "INT-9.04/s1": "No × or ÷ here: compare 9 with the new temperature, (−32).",
+          "INT-9.04/s2": "Just one step: find how far (−32) is from 9.",
+          "INT-9.04/s4": "You took the colder temperature from 9: 9 − (−32) = 41."
         },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
@@ -8611,7 +8611,7 @@
       },
       {
         "id": "INT-9.04/f11-01.1",
-        "prompt": "(a) Work out (2 - 3) × (-4).",
+        "prompt": "(a) Work out (2 − 3) × (−4).",
         "group": "INT-9.04/f11-01",
         "part": 1,
         "parts": 2,
@@ -8625,8 +8625,8 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 2 - 3 = (-1).",
-          "INT-9.04/s2": "You used the sign rule: (-1) × (-4) = 4."
+          "INT-9.04/s1": "You did the bracket first: 2 − 3 = (−1).",
+          "INT-9.04/s2": "You used the sign rule: (−1) × (−4) = 4."
         },
         "templateId": "INT-9.04/t-exam-chain",
         "numbers": [
@@ -8655,13 +8655,13 @@
       },
       {
         "id": "INT-9.04/f11-01.2",
-        "prompt": "(b) Use your answer to (a) to work out 14 - (2 - 3) × (-4).",
+        "prompt": "(b) Use your answer to (a) to work out 14 − (2 − 3) × (−4).",
         "group": "INT-9.04/f11-01",
         "part": 2,
         "parts": 2,
         "earlier": [
           {
-            "prompt": "(a) Work out (2 - 3) × (-4).",
+            "prompt": "(a) Work out (2 − 3) × (−4).",
             "answer": "4"
           }
         ],
@@ -8675,10 +8675,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket and the × before the -.",
-          "INT-9.04/s2": "2 - 3 = (-1), then (-1) × (-4) = 4.",
-          "INT-9.04/s3": "(2 - 3) × (-4) = 4. Put it back: 14 - 4.",
-          "INT-9.04/s4": "(2 - 3) × (-4) = 4, then 14 - 4 = 10."
+          "INT-9.04/s1": "You did the bracket and the × before the −.",
+          "INT-9.04/s2": "2 − 3 = (−1), then (−1) × (−4) = 4.",
+          "INT-9.04/s3": "(2 − 3) × (−4) = 4. Put it back: 14 − 4.",
+          "INT-9.04/s4": "(2 − 3) × (−4) = 4, then 14 − 4 = 10."
         },
         "templateId": "INT-9.04/t-exam-chain",
         "numbers": [
@@ -8739,9 +8739,9 @@
         },
         "whys": {
           "INT-9.04/s1": "You did the × and the ÷ before the +.",
-          "INT-9.04/s2": "Different signs: 2 × (-70) = (-140). Different signs: (-50) ÷ 2 = (-25).",
-          "INT-9.04/s3": "2 × (-70) = (-140) and (-50) ÷ 2 = (-25). Add them: (-140) + (-25).",
-          "INT-9.04/s4": "2 × (-70) = (-140), (-50) ÷ 2 = (-25), and (-140) + (-25) = (-165)."
+          "INT-9.04/s2": "Different signs: 2 × (−70) = (−140). Different signs: (−50) ÷ 2 = (−25).",
+          "INT-9.04/s3": "2 × (−70) = (−140) and (−50) ÷ 2 = (−25). Add them: (−140) + (−25).",
+          "INT-9.04/s4": "2 × (−70) = (−140), (−50) ÷ 2 = (−25), and (−140) + (−25) = (−165)."
         },
         "templateId": "INT-9.04/t-exam-account",
         "numbers": [
@@ -8810,9 +8810,9 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "No × or ÷ here: you already have the change, (-165).",
+          "INT-9.04/s1": "No × or ÷ here: you already have the change, (−165).",
           "INT-9.04/s2": "Just one step: add the change to 215.",
-          "INT-9.04/s4": "Add the change to 215: 215 + (-165) = 50."
+          "INT-9.04/s4": "Add the change to 215: 215 + (−165) = 50."
         },
         "templateId": "INT-9.04/t-exam-account",
         "numbers": [
@@ -8876,9 +8876,9 @@
         },
         "whys": {
           "INT-9.04/s1": "You did the × and the ÷ before the +.",
-          "INT-9.04/s2": "Different signs: 4 × (-60) = (-240). Different signs: (-80) ÷ 4 = (-20).",
-          "INT-9.04/s3": "4 × (-60) = (-240) and (-80) ÷ 4 = (-20). Add them: (-240) + (-20).",
-          "INT-9.04/s4": "4 × (-60) = (-240), (-80) ÷ 4 = (-20), and (-240) + (-20) = (-260)."
+          "INT-9.04/s2": "Different signs: 4 × (−60) = (−240). Different signs: (−80) ÷ 4 = (−20).",
+          "INT-9.04/s3": "4 × (−60) = (−240) and (−80) ÷ 4 = (−20). Add them: (−240) + (−20).",
+          "INT-9.04/s4": "4 × (−60) = (−240), (−80) ÷ 4 = (−20), and (−240) + (−20) = (−260)."
         },
         "templateId": "INT-9.04/t-exam-account",
         "numbers": [
@@ -8947,9 +8947,9 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "No × or ÷ here: you already have the change, (-260).",
+          "INT-9.04/s1": "No × or ÷ here: you already have the change, (−260).",
           "INT-9.04/s2": "Just one step: add the change to 283.",
-          "INT-9.04/s4": "Add the change to 283: 283 + (-260) = 23."
+          "INT-9.04/s4": "Add the change to 283: 283 + (−260) = 23."
         },
         "templateId": "INT-9.04/t-exam-account",
         "numbers": [
@@ -8985,11 +8985,11 @@
       },
       {
         "id": "INT-9.04/f14-01.1",
-        "prompt": "James is a diver at -7 m, which is 7 m below the surface. He swims up 2 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.",
+        "prompt": "James is a diver at −7 m, which is 7 m below the surface. He swims up 2 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.",
         "group": "INT-9.04/f14-01",
         "part": 1,
         "parts": 2,
-        "stem": "James is a diver at -7 m, which is 7 m below the surface. He swims up 2 m every minute for 3 minutes.",
+        "stem": "James is a diver at −7 m, which is 7 m below the surface. He swims up 2 m every minute for 3 minutes.",
         "context": "diver",
         "answer": "-1",
         "accepted": [
@@ -9011,10 +9011,10 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "Do 3 × 2 first, before the last + or -.",
+          "INT-9.04/s1": "Do 3 × 2 first, before the last + or −.",
           "INT-9.04/s2": "Work out the signs: 3 × 2 = 6.",
-          "INT-9.04/s3": "3 × 2 = 6. Put it back: (-7) + 6.",
-          "INT-9.04/s4": "3 × 2 = 6, then (-7) + 6 = -1."
+          "INT-9.04/s3": "3 × 2 = 6. Put it back: (−7) + 6.",
+          "INT-9.04/s4": "3 × 2 = 6, then (−7) + 6 = −1."
         },
         "templateId": "INT-9.04/t-exam-diver",
         "numbers": [
@@ -9055,11 +9055,11 @@
       },
       {
         "id": "INT-9.04/f14-01.2",
-        "prompt": "James is a diver at -7 m, which is 7 m below the surface. He swims up 2 m every minute for 3 minutes.\n(b) Then he dives 4 m. Find his depth. Leave out the units when you type.",
+        "prompt": "James is a diver at −7 m, which is 7 m below the surface. He swims up 2 m every minute for 3 minutes.\n(b) Then he dives 4 m. Find his depth. Leave out the units when you type.",
         "group": "INT-9.04/f14-01",
         "part": 2,
         "parts": 2,
-        "stem": "James is a diver at -7 m, which is 7 m below the surface. He swims up 2 m every minute for 3 minutes.",
+        "stem": "James is a diver at −7 m, which is 7 m below the surface. He swims up 2 m every minute for 3 minutes.",
         "earlier": [
           {
             "prompt": "(a) Write a calculation and work out his depth now. Use a negative number for below the surface.",
@@ -9087,9 +9087,9 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "No × or ÷ here: start from the depth in (a), (-1).",
+          "INT-9.04/s1": "No × or ÷ here: start from the depth in (a), (−1).",
           "INT-9.04/s2": "Just one step: he went 4 m further down, so take 4 away.",
-          "INT-9.04/s4": "He dived 4 m further down: (-1) - 4 = (-5)."
+          "INT-9.04/s4": "He dived 4 m further down: (−1) − 4 = (−5)."
         },
         "templateId": "INT-9.04/t-exam-diver",
         "numbers": [
@@ -9121,7 +9121,7 @@
       },
       {
         "id": "INT-9.04/f15-01.1",
-        "prompt": "(a) Work out (6 - 9) × (-2).",
+        "prompt": "(a) Work out (6 − 9) × (−2).",
         "group": "INT-9.04/f15-01",
         "part": 1,
         "parts": 2,
@@ -9135,8 +9135,8 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 6 - 9 = (-3).",
-          "INT-9.04/s2": "You used the sign rule: (-3) × (-2) = 6."
+          "INT-9.04/s1": "You did the bracket first: 6 − 9 = (−3).",
+          "INT-9.04/s2": "You used the sign rule: (−3) × (−2) = 6."
         },
         "templateId": "INT-9.04/t-exam-chain",
         "numbers": [
@@ -9165,13 +9165,13 @@
       },
       {
         "id": "INT-9.04/f15-01.2",
-        "prompt": "(b) Use your answer to (a) to work out 16 - (6 - 9) × (-2).",
+        "prompt": "(b) Use your answer to (a) to work out 16 − (6 − 9) × (−2).",
         "group": "INT-9.04/f15-01",
         "part": 2,
         "parts": 2,
         "earlier": [
           {
-            "prompt": "(a) Work out (6 - 9) × (-2).",
+            "prompt": "(a) Work out (6 − 9) × (−2).",
             "answer": "6"
           }
         ],
@@ -9185,10 +9185,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket and the × before the -.",
-          "INT-9.04/s2": "6 - 9 = (-3), then (-3) × (-2) = 6.",
-          "INT-9.04/s3": "(6 - 9) × (-2) = 6. Put it back: 16 - 6.",
-          "INT-9.04/s4": "(6 - 9) × (-2) = 6, then 16 - 6 = 10."
+          "INT-9.04/s1": "You did the bracket and the × before the −.",
+          "INT-9.04/s2": "6 − 9 = (−3), then (−3) × (−2) = 6.",
+          "INT-9.04/s3": "(6 − 9) × (−2) = 6. Put it back: 16 − 6.",
+          "INT-9.04/s4": "(6 − 9) × (−2) = 6, then 16 − 6 = 10."
         },
         "templateId": "INT-9.04/t-exam-chain",
         "numbers": [
@@ -9222,11 +9222,11 @@
       },
       {
         "id": "INT-9.04/f16-01.1",
-        "prompt": "David is a diver at -9 m, which is 9 m below the surface. He swims up 2 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.",
+        "prompt": "David is a diver at −9 m, which is 9 m below the surface. He swims up 2 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.",
         "group": "INT-9.04/f16-01",
         "part": 1,
         "parts": 2,
-        "stem": "David is a diver at -9 m, which is 9 m below the surface. He swims up 2 m every minute for 3 minutes.",
+        "stem": "David is a diver at −9 m, which is 9 m below the surface. He swims up 2 m every minute for 3 minutes.",
         "context": "diver",
         "answer": "-3",
         "accepted": [
@@ -9248,10 +9248,10 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "Do 3 × 2 first, before the last + or -.",
+          "INT-9.04/s1": "Do 3 × 2 first, before the last + or −.",
           "INT-9.04/s2": "Work out the signs: 3 × 2 = 6.",
-          "INT-9.04/s3": "3 × 2 = 6. Put it back: (-9) + 6.",
-          "INT-9.04/s4": "3 × 2 = 6, then (-9) + 6 = -3."
+          "INT-9.04/s3": "3 × 2 = 6. Put it back: (−9) + 6.",
+          "INT-9.04/s4": "3 × 2 = 6, then (−9) + 6 = −3."
         },
         "templateId": "INT-9.04/t-exam-diver",
         "numbers": [
@@ -9292,11 +9292,11 @@
       },
       {
         "id": "INT-9.04/f16-01.2",
-        "prompt": "David is a diver at -9 m, which is 9 m below the surface. He swims up 2 m every minute for 3 minutes.\n(b) Then he dives 5 m. Find his depth. Leave out the units when you type.",
+        "prompt": "David is a diver at −9 m, which is 9 m below the surface. He swims up 2 m every minute for 3 minutes.\n(b) Then he dives 5 m. Find his depth. Leave out the units when you type.",
         "group": "INT-9.04/f16-01",
         "part": 2,
         "parts": 2,
-        "stem": "David is a diver at -9 m, which is 9 m below the surface. He swims up 2 m every minute for 3 minutes.",
+        "stem": "David is a diver at −9 m, which is 9 m below the surface. He swims up 2 m every minute for 3 minutes.",
         "earlier": [
           {
             "prompt": "(a) Write a calculation and work out his depth now. Use a negative number for below the surface.",
@@ -9324,9 +9324,9 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "No × or ÷ here: start from the depth in (a), (-3).",
+          "INT-9.04/s1": "No × or ÷ here: start from the depth in (a), (−3).",
           "INT-9.04/s2": "Just one step: he went 5 m further down, so take 5 away.",
-          "INT-9.04/s4": "He dived 5 m further down: (-3) - 5 = (-8)."
+          "INT-9.04/s4": "He dived 5 m further down: (−3) − 5 = (−8)."
         },
         "templateId": "INT-9.04/t-exam-diver",
         "numbers": [
@@ -9358,11 +9358,11 @@
       },
       {
         "id": "INT-9.04/f17-01.1",
-        "prompt": "Daniel is a diver at -12 m, which is 12 m below the surface. He swims up 3 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.",
+        "prompt": "Daniel is a diver at −12 m, which is 12 m below the surface. He swims up 3 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.",
         "group": "INT-9.04/f17-01",
         "part": 1,
         "parts": 2,
-        "stem": "Daniel is a diver at -12 m, which is 12 m below the surface. He swims up 3 m every minute for 3 minutes.",
+        "stem": "Daniel is a diver at −12 m, which is 12 m below the surface. He swims up 3 m every minute for 3 minutes.",
         "context": "diver",
         "answer": "-3",
         "accepted": [
@@ -9384,10 +9384,10 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "Do 3 × 3 first, before the last + or -.",
+          "INT-9.04/s1": "Do 3 × 3 first, before the last + or −.",
           "INT-9.04/s2": "Work out the signs: 3 × 3 = 9.",
-          "INT-9.04/s3": "3 × 3 = 9. Put it back: (-12) + 9.",
-          "INT-9.04/s4": "3 × 3 = 9, then (-12) + 9 = -3."
+          "INT-9.04/s3": "3 × 3 = 9. Put it back: (−12) + 9.",
+          "INT-9.04/s4": "3 × 3 = 9, then (−12) + 9 = −3."
         },
         "templateId": "INT-9.04/t-exam-diver",
         "numbers": [
@@ -9428,11 +9428,11 @@
       },
       {
         "id": "INT-9.04/f17-01.2",
-        "prompt": "Daniel is a diver at -12 m, which is 12 m below the surface. He swims up 3 m every minute for 3 minutes.\n(b) Then he dives 5 m. Find his depth. Leave out the units when you type.",
+        "prompt": "Daniel is a diver at −12 m, which is 12 m below the surface. He swims up 3 m every minute for 3 minutes.\n(b) Then he dives 5 m. Find his depth. Leave out the units when you type.",
         "group": "INT-9.04/f17-01",
         "part": 2,
         "parts": 2,
-        "stem": "Daniel is a diver at -12 m, which is 12 m below the surface. He swims up 3 m every minute for 3 minutes.",
+        "stem": "Daniel is a diver at −12 m, which is 12 m below the surface. He swims up 3 m every minute for 3 minutes.",
         "earlier": [
           {
             "prompt": "(a) Write a calculation and work out his depth now. Use a negative number for below the surface.",
@@ -9460,9 +9460,9 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "No × or ÷ here: start from the depth in (a), (-3).",
+          "INT-9.04/s1": "No × or ÷ here: start from the depth in (a), (−3).",
           "INT-9.04/s2": "Just one step: he went 5 m further down, so take 5 away.",
-          "INT-9.04/s4": "He dived 5 m further down: (-3) - 5 = (-8)."
+          "INT-9.04/s4": "He dived 5 m further down: (−3) − 5 = (−8)."
         },
         "templateId": "INT-9.04/t-exam-diver",
         "numbers": [
@@ -9520,10 +9520,10 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "Do 5 × (-4) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 5 × (-4) = (-20).",
-          "INT-9.04/s3": "5 × (-4) = (-20). Put it back: 8 + (-20).",
-          "INT-9.04/s4": "5 × (-4) = (-20), then 8 + (-20) = -12."
+          "INT-9.04/s1": "Do 5 × (−4) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 5 × (−4) = (−20).",
+          "INT-9.04/s3": "5 × (−4) = (−20). Put it back: 8 + (−20).",
+          "INT-9.04/s4": "5 × (−4) = (−20), then 8 + (−20) = −12."
         },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
@@ -9594,9 +9594,9 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "No × or ÷ here: start from your answer to (a), (-12).",
-          "INT-9.04/s2": "Just one step: it fell 19 more, so take 19 away from (-12).",
-          "INT-9.04/s4": "You took 19 away from (-12): (-12) - 19 = (-31)."
+          "INT-9.04/s1": "No × or ÷ here: start from your answer to (a), (−12).",
+          "INT-9.04/s2": "Just one step: it fell 19 more, so take 19 away from (−12).",
+          "INT-9.04/s4": "You took 19 away from (−12): (−12) − 19 = (−31)."
         },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
@@ -9662,9 +9662,9 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "No × or ÷ here: compare 8 with the new temperature, (-31).",
-          "INT-9.04/s2": "Just one step: find how far (-31) is from 8.",
-          "INT-9.04/s4": "You took the colder temperature from 8: 8 - (-31) = 39."
+          "INT-9.04/s1": "No × or ÷ here: compare 8 with the new temperature, (−31).",
+          "INT-9.04/s2": "Just one step: find how far (−31) is from 8.",
+          "INT-9.04/s4": "You took the colder temperature from 8: 8 − (−31) = 39."
         },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
@@ -9731,10 +9731,10 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "Do 3 × (-5) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 3 × (-5) = (-15).",
-          "INT-9.04/s3": "3 × (-5) = (-15). Put it back: 4 + (-15).",
-          "INT-9.04/s4": "3 × (-5) = (-15), then 4 + (-15) = -11."
+          "INT-9.04/s1": "Do 3 × (−5) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 3 × (−5) = (−15).",
+          "INT-9.04/s3": "3 × (−5) = (−15). Put it back: 4 + (−15).",
+          "INT-9.04/s4": "3 × (−5) = (−15), then 4 + (−15) = −11."
         },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
@@ -9805,9 +9805,9 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "No × or ÷ here: start from your answer to (a), (-11).",
-          "INT-9.04/s2": "Just one step: it fell 14 more, so take 14 away from (-11).",
-          "INT-9.04/s4": "You took 14 away from (-11): (-11) - 14 = (-25)."
+          "INT-9.04/s1": "No × or ÷ here: start from your answer to (a), (−11).",
+          "INT-9.04/s2": "Just one step: it fell 14 more, so take 14 away from (−11).",
+          "INT-9.04/s4": "You took 14 away from (−11): (−11) − 14 = (−25)."
         },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
@@ -9873,9 +9873,9 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "No × or ÷ here: compare 4 with the new temperature, (-25).",
-          "INT-9.04/s2": "Just one step: find how far (-25) is from 4.",
-          "INT-9.04/s4": "You took the colder temperature from 4: 4 - (-25) = 29."
+          "INT-9.04/s1": "No × or ÷ here: compare 4 with the new temperature, (−25).",
+          "INT-9.04/s2": "Just one step: find how far (−25) is from 4.",
+          "INT-9.04/s4": "You took the colder temperature from 4: 4 − (−25) = 29."
         },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
@@ -9919,7 +9919,7 @@
       },
       {
         "id": "INT-9.04/f20-01.1",
-        "prompt": "(a) Work out (8 - 9) × (-3).",
+        "prompt": "(a) Work out (8 − 9) × (−3).",
         "group": "INT-9.04/f20-01",
         "part": 1,
         "parts": 2,
@@ -9933,8 +9933,8 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 8 - 9 = (-1).",
-          "INT-9.04/s2": "You used the sign rule: (-1) × (-3) = 3."
+          "INT-9.04/s1": "You did the bracket first: 8 − 9 = (−1).",
+          "INT-9.04/s2": "You used the sign rule: (−1) × (−3) = 3."
         },
         "templateId": "INT-9.04/t-exam-chain",
         "numbers": [
@@ -9963,13 +9963,13 @@
       },
       {
         "id": "INT-9.04/f20-01.2",
-        "prompt": "(b) Use your answer to (a) to work out 11 - (8 - 9) × (-3).",
+        "prompt": "(b) Use your answer to (a) to work out 11 − (8 − 9) × (−3).",
         "group": "INT-9.04/f20-01",
         "part": 2,
         "parts": 2,
         "earlier": [
           {
-            "prompt": "(a) Work out (8 - 9) × (-3).",
+            "prompt": "(a) Work out (8 − 9) × (−3).",
             "answer": "3"
           }
         ],
@@ -9983,10 +9983,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket and the × before the -.",
-          "INT-9.04/s2": "8 - 9 = (-1), then (-1) × (-3) = 3.",
-          "INT-9.04/s3": "(8 - 9) × (-3) = 3. Put it back: 11 - 3.",
-          "INT-9.04/s4": "(8 - 9) × (-3) = 3, then 11 - 3 = 8."
+          "INT-9.04/s1": "You did the bracket and the × before the −.",
+          "INT-9.04/s2": "8 − 9 = (−1), then (−1) × (−3) = 3.",
+          "INT-9.04/s3": "(8 − 9) × (−3) = 3. Put it back: 11 − 3.",
+          "INT-9.04/s4": "(8 − 9) × (−3) = 3, then 11 − 3 = 8."
         },
         "templateId": "INT-9.04/t-exam-chain",
         "numbers": [
@@ -10020,7 +10020,7 @@
       },
       {
         "id": "INT-9.04/f21-01.1",
-        "prompt": "(a) Work out (8 - 9) × (-5).",
+        "prompt": "(a) Work out (8 − 9) × (−5).",
         "group": "INT-9.04/f21-01",
         "part": 1,
         "parts": 2,
@@ -10034,8 +10034,8 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 8 - 9 = (-1).",
-          "INT-9.04/s2": "You used the sign rule: (-1) × (-5) = 5."
+          "INT-9.04/s1": "You did the bracket first: 8 − 9 = (−1).",
+          "INT-9.04/s2": "You used the sign rule: (−1) × (−5) = 5."
         },
         "templateId": "INT-9.04/t-exam-chain",
         "numbers": [
@@ -10064,13 +10064,13 @@
       },
       {
         "id": "INT-9.04/f21-01.2",
-        "prompt": "(b) Use your answer to (a) to work out 22 - (8 - 9) × (-5).",
+        "prompt": "(b) Use your answer to (a) to work out 22 − (8 − 9) × (−5).",
         "group": "INT-9.04/f21-01",
         "part": 2,
         "parts": 2,
         "earlier": [
           {
-            "prompt": "(a) Work out (8 - 9) × (-5).",
+            "prompt": "(a) Work out (8 − 9) × (−5).",
             "answer": "5"
           }
         ],
@@ -10084,10 +10084,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket and the × before the -.",
-          "INT-9.04/s2": "8 - 9 = (-1), then (-1) × (-5) = 5.",
-          "INT-9.04/s3": "(8 - 9) × (-5) = 5. Put it back: 22 - 5.",
-          "INT-9.04/s4": "(8 - 9) × (-5) = 5, then 22 - 5 = 17."
+          "INT-9.04/s1": "You did the bracket and the × before the −.",
+          "INT-9.04/s2": "8 − 9 = (−1), then (−1) × (−5) = 5.",
+          "INT-9.04/s3": "(8 − 9) × (−5) = 5. Put it back: 22 − 5.",
+          "INT-9.04/s4": "(8 − 9) × (−5) = 5, then 22 − 5 = 17."
         },
         "templateId": "INT-9.04/t-exam-chain",
         "numbers": [
@@ -10147,10 +10147,10 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "Do 5 × (-3) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 5 × (-3) = (-15).",
-          "INT-9.04/s3": "5 × (-3) = (-15). Put it back: 5 + (-15).",
-          "INT-9.04/s4": "5 × (-3) = (-15), then 5 + (-15) = -10."
+          "INT-9.04/s1": "Do 5 × (−3) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 5 × (−3) = (−15).",
+          "INT-9.04/s3": "5 × (−3) = (−15). Put it back: 5 + (−15).",
+          "INT-9.04/s4": "5 × (−3) = (−15), then 5 + (−15) = −10."
         },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
@@ -10221,9 +10221,9 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "No × or ÷ here: start from your answer to (a), (-10).",
-          "INT-9.04/s2": "Just one step: it fell 13 more, so take 13 away from (-10).",
-          "INT-9.04/s4": "You took 13 away from (-10): (-10) - 13 = (-23)."
+          "INT-9.04/s1": "No × or ÷ here: start from your answer to (a), (−10).",
+          "INT-9.04/s2": "Just one step: it fell 13 more, so take 13 away from (−10).",
+          "INT-9.04/s4": "You took 13 away from (−10): (−10) − 13 = (−23)."
         },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
@@ -10293,9 +10293,9 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "No × or ÷ here: compare 5 with the new temperature, (-23).",
-          "INT-9.04/s2": "Just one step: find how far (-23) is from 5.",
-          "INT-9.04/s4": "You took the colder temperature from 5: 5 - (-23) = 28."
+          "INT-9.04/s1": "No × or ÷ here: compare 5 with the new temperature, (−23).",
+          "INT-9.04/s2": "Just one step: find how far (−23) is from 5.",
+          "INT-9.04/s4": "You took the colder temperature from 5: 5 − (−23) = 28."
         },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
@@ -10340,7 +10340,7 @@
       },
       {
         "id": "INT-9.04/f23-01.1",
-        "prompt": "(a) Work out (5 - 8) × (-3).",
+        "prompt": "(a) Work out (5 − 8) × (−3).",
         "group": "INT-9.04/f23-01",
         "part": 1,
         "parts": 2,
@@ -10354,8 +10354,8 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 5 - 8 = (-3).",
-          "INT-9.04/s2": "You used the sign rule: (-3) × (-3) = 9."
+          "INT-9.04/s1": "You did the bracket first: 5 − 8 = (−3).",
+          "INT-9.04/s2": "You used the sign rule: (−3) × (−3) = 9."
         },
         "templateId": "INT-9.04/t-exam-chain",
         "numbers": [
@@ -10384,13 +10384,13 @@
       },
       {
         "id": "INT-9.04/f23-01.2",
-        "prompt": "(b) Use your answer to (a) to work out 18 - (5 - 8) × (-3).",
+        "prompt": "(b) Use your answer to (a) to work out 18 − (5 − 8) × (−3).",
         "group": "INT-9.04/f23-01",
         "part": 2,
         "parts": 2,
         "earlier": [
           {
-            "prompt": "(a) Work out (5 - 8) × (-3).",
+            "prompt": "(a) Work out (5 − 8) × (−3).",
             "answer": "9"
           }
         ],
@@ -10404,10 +10404,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket and the × before the -.",
-          "INT-9.04/s2": "5 - 8 = (-3), then (-3) × (-3) = 9.",
-          "INT-9.04/s3": "(5 - 8) × (-3) = 9. Put it back: 18 - 9.",
-          "INT-9.04/s4": "(5 - 8) × (-3) = 9, then 18 - 9 = 9."
+          "INT-9.04/s1": "You did the bracket and the × before the −.",
+          "INT-9.04/s2": "5 − 8 = (−3), then (−3) × (−3) = 9.",
+          "INT-9.04/s3": "(5 − 8) × (−3) = 9. Put it back: 18 − 9.",
+          "INT-9.04/s4": "(5 − 8) × (−3) = 9, then 18 − 9 = 9."
         },
         "templateId": "INT-9.04/t-exam-chain",
         "numbers": [
@@ -10438,11 +10438,11 @@
       },
       {
         "id": "INT-9.04/f24-01.2",
-        "prompt": "Daniel is a diver at -12 m, which is 12 m below the surface. He swims up 3 m every minute for 3 minutes.\n(b) Then he dives 3 m. Find his depth. Leave out the units when you type.",
+        "prompt": "Daniel is a diver at −12 m, which is 12 m below the surface. He swims up 3 m every minute for 3 minutes.\n(b) Then he dives 3 m. Find his depth. Leave out the units when you type.",
         "group": "INT-9.04/f24-01",
         "part": 2,
         "parts": 2,
-        "stem": "Daniel is a diver at -12 m, which is 12 m below the surface. He swims up 3 m every minute for 3 minutes.",
+        "stem": "Daniel is a diver at −12 m, which is 12 m below the surface. He swims up 3 m every minute for 3 minutes.",
         "earlier": [
           {
             "prompt": "(a) Write a calculation and work out his depth now. Use a negative number for below the surface.",
@@ -10470,9 +10470,9 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "No × or ÷ here: start from the depth in (a), (-3).",
+          "INT-9.04/s1": "No × or ÷ here: start from the depth in (a), (−3).",
           "INT-9.04/s2": "Just one step: he went 3 m further down, so take 3 away.",
-          "INT-9.04/s4": "He dived 3 m further down: (-3) - 3 = (-6)."
+          "INT-9.04/s4": "He dived 3 m further down: (−3) − 3 = (−6)."
         },
         "templateId": "INT-9.04/t-exam-diver",
         "numbers": [
@@ -10504,7 +10504,7 @@
       },
       {
         "id": "INT-9.04/f25-01.1",
-        "prompt": "(a) Work out (3 - 7) × (-2).",
+        "prompt": "(a) Work out (3 − 7) × (−2).",
         "group": "INT-9.04/f25-01",
         "part": 1,
         "parts": 2,
@@ -10518,8 +10518,8 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 3 - 7 = (-4).",
-          "INT-9.04/s2": "You used the sign rule: (-4) × (-2) = 8."
+          "INT-9.04/s1": "You did the bracket first: 3 − 7 = (−4).",
+          "INT-9.04/s2": "You used the sign rule: (−4) × (−2) = 8."
         },
         "templateId": "INT-9.04/t-exam-chain",
         "numbers": [
@@ -10548,13 +10548,13 @@
       },
       {
         "id": "INT-9.04/f25-01.2",
-        "prompt": "(b) Use your answer to (a) to work out 10 - (3 - 7) × (-2).",
+        "prompt": "(b) Use your answer to (a) to work out 10 − (3 − 7) × (−2).",
         "group": "INT-9.04/f25-01",
         "part": 2,
         "parts": 2,
         "earlier": [
           {
-            "prompt": "(a) Work out (3 - 7) × (-2).",
+            "prompt": "(a) Work out (3 − 7) × (−2).",
             "answer": "8"
           }
         ],
@@ -10568,10 +10568,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket and the × before the -.",
-          "INT-9.04/s2": "3 - 7 = (-4), then (-4) × (-2) = 8.",
-          "INT-9.04/s3": "(3 - 7) × (-2) = 8. Put it back: 10 - 8.",
-          "INT-9.04/s4": "(3 - 7) × (-2) = 8, then 10 - 8 = 2."
+          "INT-9.04/s1": "You did the bracket and the × before the −.",
+          "INT-9.04/s2": "3 − 7 = (−4), then (−4) × (−2) = 8.",
+          "INT-9.04/s3": "(3 − 7) × (−2) = 8. Put it back: 10 − 8.",
+          "INT-9.04/s4": "(3 − 7) × (−2) = 8, then 10 − 8 = 2."
         },
         "templateId": "INT-9.04/t-exam-chain",
         "numbers": [
@@ -10631,10 +10631,10 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "Do 4 × (-3) first, before the last + or -.",
-          "INT-9.04/s2": "Work out the signs: 4 × (-3) = (-12).",
-          "INT-9.04/s3": "4 × (-3) = (-12). Put it back: 8 + (-12).",
-          "INT-9.04/s4": "4 × (-3) = (-12), then 8 + (-12) = -4."
+          "INT-9.04/s1": "Do 4 × (−3) first, before the last + or −.",
+          "INT-9.04/s2": "Work out the signs: 4 × (−3) = (−12).",
+          "INT-9.04/s3": "4 × (−3) = (−12). Put it back: 8 + (−12).",
+          "INT-9.04/s4": "4 × (−3) = (−12), then 8 + (−12) = −4."
         },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
@@ -10705,9 +10705,9 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "No × or ÷ here: start from your answer to (a), (-4).",
-          "INT-9.04/s2": "Just one step: it fell 13 more, so take 13 away from (-4).",
-          "INT-9.04/s4": "You took 13 away from (-4): (-4) - 13 = (-17)."
+          "INT-9.04/s1": "No × or ÷ here: start from your answer to (a), (−4).",
+          "INT-9.04/s2": "Just one step: it fell 13 more, so take 13 away from (−4).",
+          "INT-9.04/s4": "You took 13 away from (−4): (−4) − 13 = (−17)."
         },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
@@ -10773,9 +10773,9 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "No × or ÷ here: compare 8 with the new temperature, (-17).",
-          "INT-9.04/s2": "Just one step: find how far (-17) is from 8.",
-          "INT-9.04/s4": "You took the colder temperature from 8: 8 - (-17) = 25."
+          "INT-9.04/s1": "No × or ÷ here: compare 8 with the new temperature, (−17).",
+          "INT-9.04/s2": "Just one step: find how far (−17) is from 8.",
+          "INT-9.04/s4": "You took the colder temperature from 8: 8 − (−17) = 25."
         },
         "templateId": "INT-9.04/t-exam-mountain",
         "numbers": [
@@ -10820,7 +10820,7 @@
       },
       {
         "id": "INT-9.04/f27-01.1",
-        "prompt": "(a) Work out (1 - 5) × (-5).",
+        "prompt": "(a) Work out (1 − 5) × (−5).",
         "group": "INT-9.04/f27-01",
         "part": 1,
         "parts": 2,
@@ -10834,8 +10834,8 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket first: 1 - 5 = (-4).",
-          "INT-9.04/s2": "You used the sign rule: (-4) × (-5) = 20."
+          "INT-9.04/s1": "You did the bracket first: 1 − 5 = (−4).",
+          "INT-9.04/s2": "You used the sign rule: (−4) × (−5) = 20."
         },
         "templateId": "INT-9.04/t-exam-chain",
         "numbers": [
@@ -10874,11 +10874,11 @@
     "exam": [
       {
         "id": "INT-9.04/f24-01.1",
-        "prompt": "Daniel is a diver at -12 m, which is 12 m below the surface. He swims up 3 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.",
+        "prompt": "Daniel is a diver at −12 m, which is 12 m below the surface. He swims up 3 m every minute for 3 minutes.\n(a) Write a calculation and work out his depth now. Use a negative number for below the surface. Leave out the units when you type.",
         "group": "INT-9.04/f24-01",
         "part": 1,
         "parts": 2,
-        "stem": "Daniel is a diver at -12 m, which is 12 m below the surface. He swims up 3 m every minute for 3 minutes.",
+        "stem": "Daniel is a diver at −12 m, which is 12 m below the surface. He swims up 3 m every minute for 3 minutes.",
         "context": "diver",
         "answer": "-3",
         "accepted": [
@@ -10900,10 +10900,10 @@
           ]
         },
         "whys": {
-          "INT-9.04/s1": "Do 3 × 3 first, before the last + or -.",
+          "INT-9.04/s1": "Do 3 × 3 first, before the last + or −.",
           "INT-9.04/s2": "Work out the signs: 3 × 3 = 9.",
-          "INT-9.04/s3": "3 × 3 = 9. Put it back: (-12) + 9.",
-          "INT-9.04/s4": "3 × 3 = 9, then (-12) + 9 = -3."
+          "INT-9.04/s3": "3 × 3 = 9. Put it back: (−12) + 9.",
+          "INT-9.04/s4": "3 × 3 = 9, then (−12) + 9 = −3."
         },
         "templateId": "INT-9.04/t-exam-diver",
         "numbers": [
@@ -10944,13 +10944,13 @@
       },
       {
         "id": "INT-9.04/f27-01.2",
-        "prompt": "(b) Use your answer to (a) to work out 28 - (1 - 5) × (-5).",
+        "prompt": "(b) Use your answer to (a) to work out 28 − (1 − 5) × (−5).",
         "group": "INT-9.04/f27-01",
         "part": 2,
         "parts": 2,
         "earlier": [
           {
-            "prompt": "(a) Work out (1 - 5) × (-5).",
+            "prompt": "(a) Work out (1 − 5) × (−5).",
             "answer": "20"
           }
         ],
@@ -10964,10 +10964,10 @@
         ],
         "form": null,
         "whys": {
-          "INT-9.04/s1": "You did the bracket and the × before the -.",
-          "INT-9.04/s2": "1 - 5 = (-4), then (-4) × (-5) = 20.",
-          "INT-9.04/s3": "(1 - 5) × (-5) = 20. Put it back: 28 - 20.",
-          "INT-9.04/s4": "(1 - 5) × (-5) = 20, then 28 - 20 = 8."
+          "INT-9.04/s1": "You did the bracket and the × before the −.",
+          "INT-9.04/s2": "1 − 5 = (−4), then (−4) × (−5) = 20.",
+          "INT-9.04/s3": "(1 − 5) × (−5) = 20. Put it back: 28 − 20.",
+          "INT-9.04/s4": "(1 − 5) × (−5) = 20, then 28 − 20 = 8."
         },
         "templateId": "INT-9.04/t-exam-chain",
         "numbers": [

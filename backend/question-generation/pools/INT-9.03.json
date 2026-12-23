@@ -67,11 +67,11 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Work out (-56) ÷ 7.",
+          "prompt": "Work out (−56) ÷ 7.",
           "why": {
             "INT-9.03/s1": "Divide without the signs first: 56 ÷ 7 = 8.",
             "INT-9.03/s2": "One minus sign, so the answer is negative.",
-            "INT-9.03/s3": "You multiplied back: (-8) × 7 = (-56)."
+            "INT-9.03/s3": "You multiplied back: (−8) × 7 = (−56)."
           },
           "answer": {
             "value": {
@@ -147,11 +147,11 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Divide (-9) by (-3).",
+          "prompt": "Divide (−9) by (−3).",
           "why": {
             "INT-9.03/s1": "Divide without the signs first: 9 ÷ 3 = 3.",
             "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
-            "INT-9.03/s3": "You multiplied back: 3 × (-3) = (-9)."
+            "INT-9.03/s3": "You multiplied back: 3 × (−3) = (−9)."
           },
           "answer": {
             "value": {
@@ -230,11 +230,11 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Find the quotient of (-21) and (-7).",
+          "prompt": "Find the quotient of (−21) and (−7).",
           "why": {
             "INT-9.03/s1": "Divide without the signs first: 21 ÷ 7 = 3.",
             "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
-            "INT-9.03/s3": "You multiplied back: 3 × (-7) = (-21)."
+            "INT-9.03/s3": "You multiplied back: 3 × (−7) = (−21)."
           },
           "answer": {
             "value": {
@@ -313,11 +313,11 @@
       "parts": [
         {
           "label": null,
-          "prompt": "A fraction bar means divide. Work out 25 ÷ (-5), written as 25/(-5).",
+          "prompt": "A fraction bar means divide. Work out 25 ÷ (−5), written as 25/(−5).",
           "why": {
             "INT-9.03/s1": "Divide without the signs first: 25 ÷ 5 = 5.",
             "INT-9.03/s2": "One minus sign, so the answer is negative.",
-            "INT-9.03/s3": "You multiplied back: (-5) × (-5) = 25."
+            "INT-9.03/s3": "You multiplied back: (−5) × (−5) = 25."
           },
           "answer": {
             "value": {
@@ -395,11 +395,11 @@
       "parts": [
         {
           "label": null,
-          "prompt": "What is (-54) divided by (-9)?",
+          "prompt": "What is (−54) divided by (−9)?",
           "why": {
             "INT-9.03/s1": "Divide without the signs first: 54 ÷ 9 = 6.",
             "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
-            "INT-9.03/s3": "You multiplied back: 6 × (-9) = (-54)."
+            "INT-9.03/s3": "You multiplied back: 6 × (−9) = (−54)."
           },
           "answer": {
             "value": {
@@ -476,11 +476,11 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Work out (-75) ÷ (-15).",
+          "prompt": "Work out (−75) ÷ (−15).",
           "why": {
             "INT-9.03/s1": "Divide without the signs first: 75 ÷ 15 = 5.",
             "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
-            "INT-9.03/s3": "You multiplied back: 5 × (-15) = (-75)."
+            "INT-9.03/s3": "You multiplied back: 5 × (−15) = (−75)."
           },
           "answer": {
             "value": {
@@ -561,11 +561,11 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Work out 36 ÷ 6 ÷ (-3).",
+          "prompt": "Work out 36 ÷ 6 ÷ (−3).",
           "why": {
             "INT-9.03/s1": "Divide without the signs first: 36 ÷ 6 ÷ 3 = 2.",
             "INT-9.03/s2": "One minus sign, so the answer is negative.",
-            "INT-9.03/s3": "You multiplied back: (-2) × (-3) = 6, then × 6 = 36."
+            "INT-9.03/s3": "You multiplied back: (−2) × (−3) = 6, then × 6 = 36."
           },
           "answer": {
             "value": {
@@ -646,7 +646,7 @@
           "why": {
             "INT-9.03/s1": "Divide without the signs first: 45 ÷ 5 = 9.",
             "INT-9.03/s2": "One minus sign, so the answer is negative.",
-            "INT-9.03/s3": "You multiplied back: (-9) × 5 = (-45)."
+            "INT-9.03/s3": "You multiplied back: (−9) × 5 = (−45)."
           },
           "unit": {
             "want": "KSh",
@@ -727,7 +727,7 @@
         "q": 8,
         "b": 3
       },
-      "stem": "A water tank loses 24 litres in total, so its change is -24 litres. It loses 3 litres every hour, a change of -3 litres each hour.",
+      "stem": "A water tank loses 24 litres in total, so its change is −24 litres. It loses 3 litres every hour, a change of −3 litres each hour.",
       "parts": [
         {
           "label": null,
@@ -735,7 +735,7 @@
           "why": {
             "INT-9.03/s1": "Divide without the signs first: 24 ÷ 3 = 8.",
             "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
-            "INT-9.03/s3": "You multiplied back: 8 × (-3) = (-24)."
+            "INT-9.03/s3": "You multiplied back: 8 × (−3) = (−24)."
           },
           "unit": {
             "want": "hours",
@@ -827,7 +827,7 @@
           "why": {
             "INT-9.03/s1": "Divide without the signs first: 32 ÷ 8 = 4.",
             "INT-9.03/s2": "One minus sign, so the answer is negative.",
-            "INT-9.03/s3": "You multiplied back: (-4) × 8 = (-32)."
+            "INT-9.03/s3": "You multiplied back: (−4) × 8 = (−32)."
           },
           "unit": {
             "want": "°C per hour",
@@ -901,7 +901,7 @@
           "why": {
             "INT-9.03/s1": "Divide without the signs first: 16 ÷ 4 = 4.",
             "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
-            "INT-9.03/s3": "You multiplied back: 4 × (-4) = (-16)."
+            "INT-9.03/s3": "You multiplied back: 4 × (−4) = (−16)."
           },
           "unit": {
             "want": "hours",
@@ -995,7 +995,7 @@
           "why": {
             "INT-9.03/s1": "Divide without the signs first: 50 ÷ 5 = 10.",
             "INT-9.03/s2": "One minus sign, so the answer is negative.",
-            "INT-9.03/s3": "You multiplied back: (-10) × 5 = (-50)."
+            "INT-9.03/s3": "You multiplied back: (−10) × 5 = (−50)."
           },
           "unit": {
             "want": "KSh per month",
@@ -1069,7 +1069,7 @@
           "why": {
             "INT-9.03/s1": "Divide without the signs first: 40 ÷ 10 = 4.",
             "INT-9.03/s2": "Two minus signs cancel, so the answer is positive.",
-            "INT-9.03/s3": "You multiplied back: 4 × (-10) = (-40)."
+            "INT-9.03/s3": "You multiplied back: 4 × (−10) = (−40)."
           },
           "unit": {
             "want": "months",
@@ -1158,12 +1158,12 @@
       "parts": [
         {
           "label": "(a)",
-          "prompt": "Work out (-24) ÷ 8.",
+          "prompt": "Work out (−24) ÷ 8.",
           "marks": 1,
           "why": {
             "INT-9.03/s1": "Divide without the signs first: 24 ÷ 8 = 3.",
             "INT-9.03/s2": "One minus sign, so the answer is negative.",
-            "INT-9.03/s3": "You multiplied back: (-3) × 8 = (-24)."
+            "INT-9.03/s3": "You multiplied back: (−3) × 8 = (−24)."
           },
           "answer": {
             "value": {
@@ -1223,12 +1223,12 @@
         },
         {
           "label": "(b)",
-          "prompt": "Use your answer to (a) to work out 15 ÷ ((-24) ÷ 8).",
+          "prompt": "Use your answer to (a) to work out 15 ÷ ((−24) ÷ 8).",
           "marks": 2,
           "why": {
             "INT-9.03/s1": "Divide without the signs first: 15 ÷ 3 = 5.",
             "INT-9.03/s2": "One minus sign, so the answer is negative.",
-            "INT-9.03/s3": "You multiplied back: (-5) × (-3) = 15."
+            "INT-9.03/s3": "You multiplied back: (−5) × (−3) = 15."
           },
           "answer": {
             "value": {
@@ -1309,12 +1309,12 @@
       "parts": [
         {
           "label": "(a)",
-          "prompt": "Work out 54 ÷ (-6).",
+          "prompt": "Work out 54 ÷ (−6).",
           "marks": 1,
           "why": {
             "INT-9.03/s1": "Divide without the signs first: 54 ÷ 6 = 9.",
             "INT-9.03/s2": "One minus sign, so the answer is negative.",
-            "INT-9.03/s3": "You multiplied back: (-9) × (-6) = 54."
+            "INT-9.03/s3": "You multiplied back: (−9) × (−6) = 54."
           },
           "answer": {
             "value": {
@@ -1374,12 +1374,12 @@
         },
         {
           "label": "(b)",
-          "prompt": "Use your answer to (a) to work out 54 ÷ (-6) ÷ 3.",
+          "prompt": "Use your answer to (a) to work out 54 ÷ (−6) ÷ 3.",
           "marks": 2,
           "why": {
             "INT-9.03/s1": "Divide without the signs first: 54 ÷ 6 ÷ 3 = 3.",
             "INT-9.03/s2": "One minus sign, so the answer is negative.",
-            "INT-9.03/s3": "You multiplied back: (-3) × 3 = (-9), then × (-6) = 54."
+            "INT-9.03/s3": "You multiplied back: (−3) × 3 = (−9), then × (−6) = 54."
           },
           "answer": {
             "value": {
