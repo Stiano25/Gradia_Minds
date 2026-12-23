@@ -4,7 +4,7 @@ import { useAutoFit } from './useAutoFit'
 import { useKeyboard } from './useKeyboard'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { createPortal } from 'react-dom'
-import { CircleAlert, CircleHelp, ListOrdered, Pencil, PenLine, Play, Star, X } from 'lucide-react'
+import { CircleAlert, CircleHelp, ListOrdered, Pencil, PenLine, Play, X } from 'lucide-react'
 import { RoundMomentStage } from '@/components/learner/celebrations/RoundMoments'
 import type { RoundCardMeta, RoundItem, RoundMomentData, StepBackInfo } from '@/components/learner/celebrations/RoundMoments'
 import { distinctNames } from '@/components/learner/celebrations/questionName'
@@ -706,7 +706,7 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
         </section>
       )}
 
-      {p.phase === 'youDo' && !p.confidencePending && (
+      {p.phase === 'youDo' && (
         <section>
           <QuestionPaper
             icon={PenLine}
@@ -742,31 +742,6 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
               </button>
             </Dock>
           )}
-        </section>
-      )}
-
-      {p.phase === 'youDo' && p.confidencePending && (
-        <section className="tl-sec-plain tl-ask">
-          <h2 className="font-heading text-2xl font-bold leading-snug">How sure are you?</h2>
-          {(() => {
-            const choices = ([['Not sure', 1], ['Quite sure', 2], ['Very sure', 3]] as const).map(([text, n]) => (
-              <button key={n} type="button" className={wide ? 'tl-chip' : 'tl-opt'} onClick={() => p.submitConfidence(n)}>
-                <span className="inline-flex gap-0.5" aria-hidden="true">
-                  {Array.from({ length: n }, (_, k) => (
-                    <Star key={k} size={20} strokeWidth={2.4} fill="#FFC81E" />
-                  ))}
-                </span>
-                {text}
-              </button>
-            ))
-            return wide ? (
-              <Dock el={dockEl}>
-                <div className="tl-opts tl-askopts" role="group" aria-label="Choices">{choices}</div>
-              </Dock>
-            ) : (
-              <div className="mt-4 flex flex-col gap-3">{choices}</div>
-            )
-          })()}
         </section>
       )}
 
