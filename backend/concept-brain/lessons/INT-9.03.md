@@ -45,10 +45,10 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 ## Mistake map
 | ID | Wrong answer (for (−56) ÷ (−7)) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| INT-9.03/m1 | −8 | two negatives stay negative | s2 | INT-9.02 | "Multiply back: (−8) × (−7) = 56, not −56. What sign makes it work?" |
-| INT-9.03/m2 | 49 | took the sizes away, 56 − 7, instead of dividing | s1 | ROOT-whole-numbers-divide | "Divide asks how many 7s fit into 56. Check: 49 × 7 is far more than 56." |
+| INT-9.03/m1 | −8 | got the sign wrong where two signs were the same | s2 | INT-9.02 | "Multiply back: (−8) × (−7) = 56, not −56. What sign makes it work?" |
+| INT-9.03/m2 | 49 | took the sizes away instead of dividing | s1 | ROOT-whole-numbers-divide | "Divide asks how many 7s fit into 56. Check: 49 × 7 is far more than 56." |
 | INT-9.03/m3 | 392 | multiplied instead of dividing | s1 | INT-9.02 | "The question says divide. Check: 392 × (−7) is far bigger than −56." |
-| INT-9.03/m4 | −49 | worked out (−56) − (−7) by mixing up the signs | s1 | INT-9.01 | "Divide means how many 7s are in 56. Subtracting does not answer that. Multiply back to check." |
+| INT-9.03/m4 | −49 | subtracted instead of dividing | s1 | INT-9.01 | "Divide means how many 7s are in 56. Subtracting does not answer that. Multiply back to check." |
 
 ## Wording variations
 "Work out", "Find the quotient of −56 and −7", "Divide −56 by −7", "What is −56 shared by −7?", "(−56)/(−7)", "−56 ÷ −7 with no brackets".

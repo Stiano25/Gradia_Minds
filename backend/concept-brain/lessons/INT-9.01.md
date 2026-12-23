@@ -49,10 +49,10 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 ## Mistake map
 | ID | Wrong answer (for 4 − 9 − (−3)) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| INT-9.01/m1 | −8 | read − (−3) as −3, so 4 − 9 − 3 | s1 | INT-8.04 | "Taking away a negative makes the answer go up. Is −8 lower than where 4 − 9 already is?" |
-| INT-9.01/m2 | 16 | added all the sizes, 4 + 9 + 3 | s3 | INT-8.03 | "4 and 9 have different signs. Add only when the signs match." |
-| INT-9.01/m3 | 2 | swapped 4 − 9 to 9 − 4 = 5, then took away 3 | s4 | INT-8.04 | "4 − 9: you owe more than you have. Is the result above zero?" |
-| INT-9.01/m4 | 8 | swapped 4 − 9 to 9 − 4 = 5, then added 3 | s4 | INT-8.04 | "The bigger size in 4 − 9 is 9, and it is the minus one. What sign does the answer get?" |
+| INT-9.01/m1 | −8 | read taking away a negative as plain take away | s1 | INT-8.04 | "Taking away a negative makes the answer go up. Is −8 lower than where 4 − 9 already is?" |
+| INT-9.01/m2 | 16 | added all the sizes and ignored the signs | s3 | INT-8.03 | "4 and 9 have different signs. Add only when the signs match." |
+| INT-9.01/m3 | 2 | found the gap between the first two sizes and ignored their signs | s4 | INT-8.04 | "4 − 9: you owe more than you have. Is the result above zero?" |
+| INT-9.01/m4 | 8 | found the gap between the first two sizes, ignored their signs, then carried on | s4 | INT-8.04 | "The bigger size in 4 − 9 is 9, and it is the minus one. What sign does the answer get?" |
 
 ## Wording variations
 "Work out", "Find the value of", "Evaluate", "Simplify", "What is −7 add 3?", "Subtract −3 from 4", brackets and no brackets: 4 − (−3), 4 + 3.

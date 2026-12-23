@@ -198,6 +198,9 @@ export interface PQ {
   /** Rounding questions: how it rounds and the exact value before rounding, so a rounding slip can be spotted. */
   round?: { places?: number; nearest?: number } | null
   exact?: string | null
+  /** Written by the player export: wrong answers that are a small slip, and part-way results. */
+  nearOk?: string[]
+  partials?: string[]
   /** Unit chips: the unit the answer is in and the wrong chips to pick from. */
   unit?: QuestionUnit
   /** Why-lines written for this exact question, by step id (numbers already filled in). */

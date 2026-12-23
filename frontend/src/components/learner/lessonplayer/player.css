@@ -707,6 +707,7 @@ button.tl-seg::before { content: ""; position: absolute; inset: -16px -1.5px; }
 .tl-root.tl-dark .tl-fixwalk > .tl-instrwrap .tl-instr { font: 600 20px/1.3 var(--head); text-align: center; }
 .tl-root.tl-dark .tl-fixstep { padding: 12px 14px; border-radius: 18px; background: #24212F; color: #fff; list-style: none; }
 .tl-root.tl-dark .tl-fixstep.slip { background: rgba(255, 200, 30, .12); color: #FFC81E; }
+.tl-root.tl-dark .tl-fixwalk > .tl-note { color: #FFC81E; transform: none; }
 .tl-root.tl-dark .tl-fixstep .tl-note { color: inherit; font: 500 18px/1.4 var(--hand); }
 .tl-root.tl-dark .tl-fixstep .tl-note .tl-dg, .tl-root.tl-dark .tl-fixstep .tl-note span { font-family: inherit; }
 .tl-root.tl-dark .tl-fixstep .tl-step-pill { border: 0; border-radius: 99px; font-size: 14px; }
@@ -763,7 +764,7 @@ button.tl-seg::before { content: ""; position: absolute; inset: -16px -1.5px; }
 /* A fixed row width, so the fit-to-width shrink can finish (a shrink-to-fit row always overflowed by its highlight). */
 .tl-root.tl-dark .tl-stage .tl-recap .tl-eq { align-self: stretch; --g: .45em; }
 .tl-root.tl-dark .tl-cempty { font-size: 14px; }
-.tl-root.tl-dark .tl-slp.gap { width: 34px; }
+.tl-root.tl-dark .tl-slp.gap { width: 34px; margin: 0 9px; }
 .tl-root.tl-dark .tl-slp.gap .tl-cir { width: 46px; height: 40px; margin-top: -21px; margin-left: -23px; }
 .tl-root.tl-dark .tl-stage .tl-txt.tl-hl { padding: 0 6px; margin: 0 2px; }
 

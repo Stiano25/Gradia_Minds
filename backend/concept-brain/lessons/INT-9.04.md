@@ -50,10 +50,10 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 ## Mistake map
 | ID | Wrong answer (for 3 + 2 × (−4)) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| INT-9.04/m1 | −20 | wrong order: worked left to right (3 + 2 = 5, then 5 × (−4)), or ignored the brackets | s1 | INT-9.04 | "Brackets first, then × and ÷, then + and −. What is 2 × (−4) on its own?" |
-| INT-9.04/m2 | 11 | got the sign of the × or ÷ answer wrong: 2 × (−4) came out as +8, so 3 + 8 | s2 | INT-9.02 | "Different signs give a negative, same signs give a positive. What is 2 × (−4)?" |
-| INT-9.04/m3 | 5 | got −8, then did 8 − 3 and dropped the sign | s4 | INT-9.01 | "3 + (−8): which size is bigger, and is it positive or negative?" |
-| INT-9.04/m4 | −11 | got −8, then added the sizes, 3 + 8, and kept minus | s4 | INT-9.01 | "3 and −8 have different signs. Add sizes only when the signs match." |
+| INT-9.04/m1 | −20 | did the steps in the wrong order, or ignored the brackets | s1 | INT-9.04 | "Brackets first, then × and ÷, then + and −. What is 2 × (−4) on its own?" |
+| INT-9.04/m2 | 11 | used the wrong sign on one number or one part | s2 | INT-9.02 | "Different signs give a negative, same signs give a positive. What is 2 × (−4)?" |
+| INT-9.04/m3 | 5 | dropped the minus sign on the last step | s4 | INT-9.01 | "3 + (−8): which size is bigger, and is it positive or negative?" |
+| INT-9.04/m4 | −11 | added the sizes and put a minus sign on the total | s4 | INT-9.01 | "3 and −8 have different signs. Add sizes only when the signs match." |
 
 ## Wording variations
 "Work out", "Evaluate", "Find the value of", "Simplify", "Calculate", a story that must first be written as a sum ("Write a calculation, then work it out"), with and without brackets: 3 + 2(−4), 3 + 2 × (−4), 3 + (2 × (−4)).

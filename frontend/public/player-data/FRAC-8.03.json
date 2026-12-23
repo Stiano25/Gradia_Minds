@@ -3437,10 +3437,7 @@
         "context": null,
         "answer": "5 1/8",
         "accepted": [
-          "41/8",
-          "5 1/8",
-          "5.125",
-          "5.1250"
+          "5 1/8"
         ],
         "form": "mixed",
         "whys": {
@@ -3749,7 +3746,6 @@
         "context": null,
         "answer": "4 4/9",
         "accepted": [
-          "40/9",
           "4 4/9"
         ],
         "form": "mixed",
@@ -3890,7 +3886,6 @@
         "context": null,
         "answer": "2 2/9",
         "accepted": [
-          "20/9",
           "2 2/9"
         ],
         "form": "mixed",
@@ -4055,7 +4050,6 @@
         "context": null,
         "answer": "3 1/3",
         "accepted": [
-          "10/3",
           "3 1/3"
         ],
         "form": "mixed",
@@ -4102,10 +4096,7 @@
         "context": null,
         "answer": "3 1/8",
         "accepted": [
-          "25/8",
-          "3 1/8",
-          "3.125",
-          "3.1250"
+          "3 1/8"
         ],
         "form": "mixed",
         "whys": {
@@ -4543,10 +4534,7 @@
         "context": null,
         "answer": "5 1/4",
         "accepted": [
-          "21/4",
-          "5 1/4",
-          "5.25",
-          "5.250"
+          "5 1/4"
         ],
         "form": "mixed",
         "whys": {
@@ -5289,6 +5277,9 @@
               "ROOT-mixed-numbers-to-improper-fractions"
             ]
           }
+        ],
+        "nearOk": [
+          "42"
         ]
       },
       {
@@ -5391,7 +5382,6 @@
         "context": null,
         "answer": "5 5/36",
         "accepted": [
-          "185/36",
           "5 5/36"
         ],
         "form": "mixed",
@@ -5438,7 +5428,6 @@
         "context": null,
         "answer": "5 5/9",
         "accepted": [
-          "50/9",
           "5 5/9"
         ],
         "form": "mixed",
@@ -5556,10 +5545,7 @@
         "context": null,
         "answer": "4 3/8",
         "accepted": [
-          "35/8",
-          "4 3/8",
-          "4.375",
-          "4.3750"
+          "4 3/8"
         ],
         "form": "mixed",
         "whys": {
@@ -5814,7 +5800,6 @@
         "context": null,
         "answer": "3 17/36",
         "accepted": [
-          "125/36",
           "3 17/36"
         ],
         "form": "mixed",

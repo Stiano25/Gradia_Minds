@@ -32,7 +32,7 @@
         {"t":"dividing always makes it bigger","why":"6 ÷ 2 = 3 is smaller. Small pieces make it bigger."},
         {"t":"the 3 was flipped","why":"Flip the fraction, not the 3."}
       ]},
-      "rule": {"text":"Ask: how many pieces fit?\nFlip the fraction. Change ÷ to ×.\nThe answer gets bigger.","say":"Flip the fraction, then multiply. Many small pieces fit."}
+      "rule": {"text":"Ask: how many pieces fit?\nFlip the fraction. Change ÷ to ×.\nDivide by less than 1: the answer gets bigger.","say":"Flip the fraction, then multiply. Many small pieces fit."}
     },
     {
       "instruction": "Work out 2 ÷ 1/4.",

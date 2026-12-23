@@ -8,6 +8,7 @@ import { loadModules } from './build.js';
 import { freshQuestions } from './lib/engine.js';
 import { acceptedForms, formsAsked, parseRat, parseMono, parsePrimes } from './lib/answers.js';
 import { unitAnswerOk, unitErrors, unitFor } from './lib/units.js';
+import { addNearAnswers } from './lib/nearAnswers.js';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const BRAIN = path.join(DIR, '..', 'concept-brain');
@@ -654,10 +655,15 @@ function buildNode(mod, node, byId, edges, warnings, nodes) {
   if (sc) {
     if (sc.youDoInstruction) youDoCheck.instruction = sc.youDoInstruction;
     (sc.weDoInstructions || []).forEach((t, i) => { if (weDo[i]) weDo[i].instruction = t; });
+    // The instruction line can name the form too ("Type the mixed number.").
+    for (const q of [youDoCheck, ...weDo]) {
+      if (q.instruction && q.answer) q.accepted = formsAsked(`${q.instruction} ${q.prompt}`, q.answer, q.accepted, q.round).accepted;
+    }
   } else {
     throw new Error(`${mod.nodeId}: no <NODE>.screens.json. Write its understand-first screens.`);
   }
   const { bands, partners } = makeBands(mod, node);
+  addNearAnswers({ bands, partners });
   const bundle = {
     nodeId: mod.nodeId,
     title: title || byId.get(mod.nodeId).name,

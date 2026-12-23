@@ -47,10 +47,10 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 ## Mistake map
 | ID | Wrong answer (for (p²)⁵) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| POW-9.06/m1 | p^7 | added the indices (2 + 5) | s2 | POW-9.04 | "(p²)⁵ is p² written five times. How many p's is that in total?" |
-| POW-9.06/m2 | p^32 | worked out 2⁵ instead of 2 × 5 | s2 | POW-9.03 | "The indices are multiplied: 2 × 5. They are not a power of each other." |
-| POW-9.06/m3 | p^25 | worked out 5² instead of 2 × 5 | s2 | POW-9.03 | "Do not raise one index to the other. Two groups of five is 2 × 5." |
-| POW-9.06/m4 | 10p | multiplied the indices but wrote the answer as a coefficient | s2 | POW-9.03 | "The 10 counts how many p's, so it is a small number above p." |
+| POW-9.06/m1 | p^7 | added the indices | s2 | POW-9.04 | "(p²)⁵ is p² written five times. How many p's is that in total?" |
+| POW-9.06/m2 | p^32 | raised the inside index to the outside index | s2 | POW-9.03 | "The indices are multiplied: 2 × 5. They are not a power of each other." |
+| POW-9.06/m3 | p^25 | raised the outside index to the inside index | s2 | POW-9.03 | "Do not raise one index to the other. Two groups of five is 2 × 5." |
+| POW-9.06/m4 | 10p | multiplied the indices but did not finish the answer | s2 | POW-9.03 | "The 10 counts how many p's, so it is a small number above p." |
 
 ## Wording variations
 "Simplify", "Write as a single power", "Express with one index", "Find n if (aᵐ)ⁿ = ...", "Evaluate" (with a number base), "Expand and simplify" for (2a³)².

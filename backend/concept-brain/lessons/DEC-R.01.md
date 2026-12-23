@@ -48,7 +48,7 @@ Family: Decimals (DEC) · Level R.1 · Hard prerequisites: none (refresher) · B
 |---|---|---|---|---|---|
 | DEC-R.01/m1 | 67 | moved the point 1 place, as if × 10 | s1 | ROOT-place-value-of-4-6-digit-numbers | "100 has two zeros. Move the point two places." |
 | DEC-R.01/m2 | 6700 | moved the point 3 places, as if × 1000 | s1 | ROOT-place-value-of-4-6-digit-numbers | "Count the zeros in 100: there are 2, not 3." |
-| DEC-R.01/m3 | 6.7 | added zeros after the point (6.700) | s2 | DEC-R.01 | "6.700 is the same as 6.7. Multiplying by 100 must make it bigger. Slide the digits instead." |
+| DEC-R.01/m3 | 6.7 | kept the same number, so the point did not move | s2 | DEC-R.01 | "6.700 is the same as 6.7. Multiplying by 100 must make it bigger. Slide the digits instead." |
 | DEC-R.01/m4 | 0.067 | moved the point left instead of right (6.7 ÷ 100) | s2 | ROOT-decimals-to-hundredths | "Times makes it bigger. Which way does the point go to make it bigger?" |
 
 ## Wording variations

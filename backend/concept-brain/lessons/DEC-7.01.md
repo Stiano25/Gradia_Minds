@@ -48,9 +48,9 @@ Family: Decimals (DEC) · Level 7.1 · Hard prerequisites: ROOT-decimals-to-hund
 ## Mistake map
 | ID | Wrong answer (for the 7 in 4.0753) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| DEC-7.01/m1 | 0.7 | skipped the zero and called the 7 tenths | s2 | DEC-7.01 | "The 0 is in the tenths place. Count it. The 7 is the second place after the point." |
+| DEC-7.01/m1 | 0.7 | used the wrong column for a digit | s2 | DEC-7.01 | "The 0 is in the tenths place. Count it. The 7 is the second place after the point." |
 | DEC-7.01/m2 | 0.007 | counted places from the right end of the number | s2 | DEC-7.01 | "Start counting from the decimal point, not from the last digit." |
-| DEC-7.01/m3 | 7 | gave the digit instead of its total value | s3 | ROOT-place-value-of-4-6-digit-numbers | "7 is only the digit. In which column is it? What is that column worth?" |
+| DEC-7.01/m3 | 7 | used the digit itself, not its total value | s3 | ROOT-place-value-of-4-6-digit-numbers | "7 is only the digit. In which column is it? What is that column worth?" |
 | DEC-7.01/m4 | 700 | mixed up hundredths with hundreds (7 × 100) | s1 | ROOT-decimals-to-hundredths | "Hundredths are parts of 1, not lots of 100. They are after the point." |
 
 ## Wording variations

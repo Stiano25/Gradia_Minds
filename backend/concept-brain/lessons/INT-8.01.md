@@ -51,9 +51,9 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 |---|---|---|---|---|---|
 | INT-8.01/m1 | 150 | found the size but left off the minus sign | INT-8.01/s3 | INT-8.01 | "Does Grace have more than she owes, or less? Which side of zero is that?" |
 | INT-8.01/m2 | 550 | added the two amounts instead of finding the gap | INT-8.01/s2 | ROOT-whole-number-line-and-subtraction | "Her KSh 200 pays back part of the debt. How much is left to pay?" |
-| INT-8.01/m3 | −550 | added the amounts, then put a minus on the total | INT-8.01/s2 | ROOT-whole-number-line-and-subtraction | "Her KSh 200 is not extra debt. It cancels part of it." |
-| INT-8.01/m4 | −350 | used only the debt and forgot the money she has | INT-8.01/s2 | INT-8.01 | "She has KSh 200 too. Use both amounts." |
-| INT-8.01/m5 | 200 | used only the money she has and forgot the debt | INT-8.01/s1 | INT-8.01 | "Zero means no money and no debt. Where is she compared with that?" |
+| INT-8.01/m3 | −550 | added the two amounts, then put a minus sign on the total | INT-8.01/s2 | ROOT-whole-number-line-and-subtraction | "Her KSh 200 is not extra debt. It cancels part of it." |
+| INT-8.01/m4 | −350 | used only one of the two amounts | INT-8.01/s2 | INT-8.01 | "She has KSh 200 too. Use both amounts." |
+| INT-8.01/m5 | 200 | used only one amount and left out what happens next | INT-8.01/s1 | INT-8.01 | "Zero means no money and no debt. Where is she compared with that?" |
 
 ## Wording variations
 "Write as an integer", "Represent using a positive or negative number", "What number shows ...", "below sea level", "overdrawn", "owes", "falls by", "basement floor 3".

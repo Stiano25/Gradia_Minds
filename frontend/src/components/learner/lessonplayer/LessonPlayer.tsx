@@ -18,6 +18,7 @@ import { QuestionPaper } from './QuestionPaper'
 import { splitDigits } from './handwritten'
 import { StepBoxes } from './StepBoxes'
 import { Dock } from './Dock'
+import { Fx } from './mathFraction'
 import { MathText } from './MathText'
 import { SignedMath } from './signedMath'
 import { IDoScreens } from './IDoScreens'
@@ -196,6 +197,11 @@ function FixWalk({ fix, lessonSteps }: { fix: Fix; lessonSteps: PlayerStep[] }) 
   return (
     <div className="mt-2 tl-fixwalk">
       <GlossLine text="Let's fix it step by step" />
+      {fix.compare && (
+        <p className="tl-note mt-2">
+          Compare each line with yours.
+        </p>
+      )}
       <ol className="mt-3 space-y-3">
         {fix.steps.slice(0, shown).map((st, i) => {
           const slip = i === fix.slipIdx
@@ -677,7 +683,7 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
               <div className="tl-opts tl-askopts" role="group" aria-label="Choices">
                 {node.steps.map((st, i) => (
                   <button key={st.id} type="button" className="tl-chip" onClick={() => p.tapHardestLine(st.id)}>
-                    Step {i + 1}: {pp(st.label)}
+                    Step {i + 1}: <Fx text={pp(st.label)} />
                   </button>
                 ))}
                 <button type="button" className="tl-chip" onClick={() => p.tapHardestLine(null)}>
@@ -690,7 +696,7 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
               {node.steps.map((st, i) => (
                 <li key={st.id}>
                   <button type="button" className="tl-opt w-full" onClick={() => p.tapHardestLine(st.id)}>
-                    Step {i + 1}: {pp(st.label)}
+                    Step {i + 1}: <Fx text={pp(st.label)} />
                   </button>
                 </li>
               ))}
@@ -906,7 +912,7 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
           <h2 className="font-heading text-2xl font-bold leading-snug">{earlierOpen ? 'Let us go back a step' : 'Let us keep practising this one'}</h2>
           {earlierOpen && (
             <p className="mt-2">
-              This one builds on <strong>{pp(earlierTitle)}</strong>. A quick look there will help.
+              This one builds on <strong><Fx text={pp(earlierTitle)} /></strong>. A quick look there will help.
             </p>
           )}
           {missStepNo && missStepLabel && (

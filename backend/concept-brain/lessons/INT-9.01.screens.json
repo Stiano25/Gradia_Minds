@@ -405,7 +405,6 @@
   },
   {
    "instruction": "@point Times now. [[Pick]] the answer.",
-   "lines": ["In times, two minus signs give plus."],
    "big": [
     [
      {
@@ -428,7 +427,7 @@
      {
       "t": "12",
       "ok": true,
-      "why": "Yes. Times has its own sign rule."
+      "why": "Yes. In times, two minus signs give plus."
      },
      {
       "t": "−7",
@@ -441,7 +440,7 @@
     ]
    },
    "rule": {
-    "text": "add-and-keep rule\nis not for ×",
+    "text": "Adding two negatives:\nthe answer stays negative.\nMultiplying two negatives:\nthe answer is positive.",
     "say": "Times has its own sign rule."
    }
   },

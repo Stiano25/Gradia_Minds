@@ -540,9 +540,7 @@
         "context": null,
         "answer": "1/2",
         "accepted": [
-          "1/2",
-          "0.5",
-          "0.50"
+          "1/2"
         ],
         "form": null,
         "whys": {
@@ -1114,9 +1112,7 @@
         "context": null,
         "answer": "1/8",
         "accepted": [
-          "1/8",
-          "0.125",
-          "0.1250"
+          "1/8"
         ],
         "form": null,
         "whys": {
@@ -1258,9 +1254,7 @@
         "context": null,
         "answer": "1/5",
         "accepted": [
-          "1/5",
-          "0.2",
-          "0.20"
+          "1/5"
         ],
         "form": null,
         "whys": {
@@ -1456,9 +1450,7 @@
         "context": null,
         "answer": "1/4",
         "accepted": [
-          "1/4",
-          "0.25",
-          "0.250"
+          "1/4"
         ],
         "form": null,
         "whys": {
@@ -3597,9 +3589,7 @@
         "context": null,
         "answer": "1/20",
         "accepted": [
-          "1/20",
-          "0.05",
-          "0.050"
+          "1/20"
         ],
         "form": null,
         "whys": {
@@ -3838,9 +3828,7 @@
         "context": null,
         "answer": "1/16",
         "accepted": [
-          "1/16",
-          "0.0625",
-          "0.06250"
+          "1/16"
         ],
         "form": null,
         "whys": {
@@ -5187,7 +5175,6 @@
         "context": "rope-3-4",
         "answer": "1 1/3",
         "accepted": [
-          "4/3",
           "1 1/3"
         ],
         "form": "mixed",
@@ -5306,10 +5293,7 @@
         "context": "rope-5-6",
         "answer": "1 1/5",
         "accepted": [
-          "6/5",
-          "1 1/5",
-          "1.2",
-          "1.20"
+          "1 1/5"
         ],
         "form": "mixed",
         "whys": {
@@ -5546,10 +5530,7 @@
         "context": "rope-5-7",
         "answer": "1 2/5",
         "accepted": [
-          "7/5",
-          "1 2/5",
-          "1.4",
-          "1.40"
+          "1 2/5"
         ],
         "form": "mixed",
         "whys": {
@@ -5730,9 +5711,7 @@
         "answer": "1 3/5",
         "accepted": [
           "8/5",
-          "1 3/5",
-          "1.6",
-          "1.60"
+          "1 3/5"
         ],
         "form": null,
         "whys": {
@@ -5970,10 +5949,7 @@
         "context": "rope-4-5",
         "answer": "1 1/4",
         "accepted": [
-          "5/4",
-          "1 1/4",
-          "1.25",
-          "1.250"
+          "1 1/4"
         ],
         "form": "mixed",
         "whys": {
@@ -6275,7 +6251,6 @@
         "context": "rope-7-8",
         "answer": "1 1/7",
         "accepted": [
-          "8/7",
           "1 1/7"
         ],
         "form": "mixed",
@@ -7049,9 +7024,7 @@
         "answer": "1 1/4",
         "accepted": [
           "5/4",
-          "1 1/4",
-          "1.25",
-          "1.250"
+          "1 1/4"
         ],
         "form": null,
         "whys": {
@@ -7168,10 +7141,7 @@
         "context": "rope-4-7",
         "answer": "1 3/4",
         "accepted": [
-          "7/4",
-          "1 3/4",
-          "1.75",
-          "1.750"
+          "1 3/4"
         ],
         "form": "mixed",
         "whys": {
@@ -7472,9 +7442,7 @@
         "answer": "1 1/5",
         "accepted": [
           "6/5",
-          "1 1/5",
-          "1.2",
-          "1.20"
+          "1 1/5"
         ],
         "form": null,
         "whys": {
@@ -7656,10 +7624,7 @@
         "context": "rope-2-7",
         "answer": "3 1/2",
         "accepted": [
-          "7/2",
-          "3 1/2",
-          "3.5",
-          "3.50"
+          "3 1/2"
         ],
         "form": "mixed",
         "whys": {
@@ -8079,10 +8044,7 @@
         "context": "rope-2-5",
         "answer": "2 1/2",
         "accepted": [
-          "5/2",
-          "2 1/2",
-          "2.5",
-          "2.50"
+          "2 1/2"
         ],
         "form": "mixed",
         "whys": {

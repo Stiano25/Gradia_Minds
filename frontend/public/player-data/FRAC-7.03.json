@@ -498,9 +498,7 @@
       "stepId": "FRAC-7.03/s2",
       "answer": "3/10",
       "accepted": [
-        "3/10",
-        "0.3",
-        "0.30"
+        "3/10"
       ],
       "instruction": "Work out 7/10 − 2/5. Type the fraction."
     },
@@ -518,7 +516,6 @@
       "stepId": "FRAC-7.03/s4",
       "answer": "2 5/12",
       "accepted": [
-        "29/12",
         "2 5/12"
       ],
       "instruction": "Work out 5 1/4 − 2 5/6. Type the mixed number."
@@ -3453,10 +3450,7 @@
         "context": null,
         "answer": "3 3/4",
         "accepted": [
-          "15/4",
-          "3 3/4",
-          "3.75",
-          "3.750"
+          "3 3/4"
         ],
         "form": "mixed",
         "whys": {
@@ -3656,10 +3650,7 @@
         "context": null,
         "answer": "2 3/4",
         "accepted": [
-          "11/4",
-          "2 3/4",
-          "2.75",
-          "2.750"
+          "2 3/4"
         ],
         "form": "mixed",
         "whys": {
@@ -3710,7 +3701,6 @@
         "context": null,
         "answer": "2 13/15",
         "accepted": [
-          "43/15",
           "2 13/15"
         ],
         "form": "mixed",
@@ -4060,10 +4050,7 @@
         "context": null,
         "answer": "3 9/20",
         "accepted": [
-          "69/20",
-          "3 9/20",
-          "3.45",
-          "3.450"
+          "3 9/20"
         ],
         "form": "mixed",
         "whys": {
@@ -4312,7 +4299,6 @@
         "context": null,
         "answer": "1 5/6",
         "accepted": [
-          "11/6",
           "1 5/6"
         ],
         "form": "mixed",
@@ -4609,10 +4595,7 @@
         "context": null,
         "answer": "2 9/10",
         "accepted": [
-          "29/10",
-          "2 9/10",
-          "2.9",
-          "2.90"
+          "2 9/10"
         ],
         "form": "mixed",
         "whys": {
@@ -4716,10 +4699,7 @@
         "context": null,
         "answer": "1 7/10",
         "accepted": [
-          "17/10",
-          "1 7/10",
-          "1.7",
-          "1.70"
+          "1 7/10"
         ],
         "form": "mixed",
         "whys": {
@@ -4823,9 +4803,7 @@
         "context": "fuel-23-16",
         "answer": "1/2",
         "accepted": [
-          "1/2",
-          "0.5",
-          "0.50"
+          "1/2"
         ],
         "form": null,
         "whys": {
@@ -5274,7 +5252,6 @@
         "context": null,
         "answer": "3 13/15",
         "accepted": [
-          "58/15",
           "3 13/15"
         ],
         "form": "mixed",
@@ -5424,10 +5401,7 @@
         "context": null,
         "answer": "1 3/4",
         "accepted": [
-          "7/4",
-          "1 3/4",
-          "1.75",
-          "1.750"
+          "1 3/4"
         ],
         "form": "mixed",
         "whys": {
@@ -5970,9 +5944,7 @@
         "context": "fuel-56-13",
         "answer": "1/2",
         "accepted": [
-          "1/2",
-          "0.5",
-          "0.50"
+          "1/2"
         ],
         "form": null,
         "whys": {
@@ -6119,7 +6091,6 @@
         "context": null,
         "answer": "1 5/6",
         "accepted": [
-          "11/6",
           "1 5/6"
         ],
         "form": "mixed",
@@ -6269,7 +6240,6 @@
         "context": null,
         "answer": "1 11/12",
         "accepted": [
-          "23/12",
           "1 11/12"
         ],
         "form": "mixed",
@@ -6969,9 +6939,7 @@
         "context": "rover-drive-3/4-1/5",
         "answer": "11/20",
         "accepted": [
-          "11/20",
-          "0.55",
-          "0.550"
+          "11/20"
         ],
         "form": null,
         "whys": {
@@ -7424,9 +7392,7 @@
         "context": "rover-drive-4/5-1/4",
         "answer": "11/20",
         "accepted": [
-          "11/20",
-          "0.55",
-          "0.550"
+          "11/20"
         ],
         "form": null,
         "whys": {
@@ -8675,9 +8641,7 @@
         "context": "rover-drive-3/5-1/5",
         "answer": "2/5",
         "accepted": [
-          "2/5",
-          "0.4",
-          "0.40"
+          "2/5"
         ],
         "form": null,
         "whys": {
@@ -10002,9 +9966,7 @@
         "context": "rover-drive-3/5-1/4",
         "answer": "7/20",
         "accepted": [
-          "7/20",
-          "0.35",
-          "0.350"
+          "7/20"
         ],
         "form": null,
         "whys": {
