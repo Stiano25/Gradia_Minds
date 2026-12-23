@@ -273,3 +273,6 @@
 .tl-root.tl-dark .tl-prompt:has(sup.tl-sup) { line-height: 1.5; padding-top: .3em; }
 /* A tappable or highlighted stacked fraction is as tall as it looks, so its handwritten note sits below it. */
 .tl-root.tl-dark .tl-stage .tl-eq .tl-base:has(> .tl-fr) { display: inline-flex; align-items: center; }
+
+/* A power after a bracketed fraction sits at the top of the bracket, so it does not read as "times 2". */
+.tl-root .tl-paren + .tl-idx { align-self: flex-start; margin-top: -.15em; }

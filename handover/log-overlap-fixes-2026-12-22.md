@@ -38,3 +38,5 @@ The hits left at 360 and 768 are words or arrows that are scrolled under the bot
 ## Sheets
 
 In the project files, `handover/buttons-overlaps-renders/overlaps/`: `sheet-recap-arrows-*`, `sheet-sheet-last-line-*`, `sheet-notes-and-labels-*` for 360, 390, 768 and 1280.
+
+- tile.css: a power after a bracketed fraction now sits at the top of the bracket (POW-7.02 s15 read as "times 2").
