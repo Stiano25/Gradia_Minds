@@ -72,7 +72,7 @@ export function times(a, b, step, extra = {}) {
       { step, only: 1, is: sum, draw: { lines: [`${sum} = ?`] } }),
     work('Multiply the tops.', { lines: [`${a.n} × ${b.n} = ${raw.n}`] }, 'This is the new top number.', { step }),
     work('Multiply the bottoms.', { lines: [`${a.d} × ${b.d} = ${raw.d}`] }, 'Bottoms multiply too. Never add them.', { step }),
-    work('Put the top over the bottom.', { lines: [`${sum} = ${right}`] }, raw.d === 1 ? `Over 1 means ${raw.n} wholes.` : 'Now it is one fraction.', { step, ...extra }),
+    work('Put the top over the bottom.', { lines: [`${sum} = ${right}`] }, raw.d === 1 ? 'A bottom of 1 means a whole number.' : 'Now it is one fraction.', { step, ...extra }),
   ];
   return { s, raw, line: `${sum} = ${right}` };
 }
