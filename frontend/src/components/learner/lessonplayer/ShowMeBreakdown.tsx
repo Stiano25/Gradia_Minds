@@ -195,10 +195,14 @@ interface Props {
   nextRound: number
   dockEl: HTMLElement | null
   onStartNext: () => void
+  /** The last screen, the finished correction, has been reached. */
+  onSeen?: () => void
+  /** The finished lesson's card is next, not another round. */
+  cardNext?: boolean
 }
 
 /** "Show me": a question broken down, one idea per screen. Nothing in it is recorded or counts as an answer. */
-export function ShowMeBreakdown({ show, nextRound, dockEl, onStartNext }: Props) {
+export function ShowMeBreakdown({ show, nextRound, dockEl, onStartNext, onSeen, cardNext }: Props) {
   const { bd, mode, step, steps, n, wrote, prompt, answer } = show
   const pages: Page[] = [{ t: 'read' }, ...bd.s.filter((s) => s.t === 'tap' || !s.only || mode === 'again' || s.step === step), { t: 'done' }]
   const [at, setAt] = useState(0)
@@ -206,6 +210,11 @@ export function ShowMeBreakdown({ show, nextRound, dockEl, onStartNext }: Props)
   const [picked, setPicked] = useState<number | null>(null)
   const [tries, setTries] = useState(0)
   const page = pages[Math.min(at, pages.length - 1)]
+  const atEnd = page.t === 'done'
+  useEffect(() => {
+    if (atEnd) onSeen?.()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [atEnd])
   const cardRef = useRef<HTMLElement>(null)
   const goRef = useRef<HTMLButtonElement>(null)
   const byKeys = useRef(false)
@@ -340,7 +349,7 @@ export function ShowMeBreakdown({ show, nextRound, dockEl, onStartNext }: Props)
           {say && <p key={`${at}-${tries}-${tapped}-${picked}`} className={tone}>{say}</p>}
         </div>
         <MainButton ref={goRef} className={`tl-next show tl-bd-go${goOn ? '' : ' wait'}`} onClick={go}>
-          {page.t === 'done' ? `Start round ${nextRound}` : again ? 'Try again' : 'Next'}
+          {page.t === 'done' ? (cardNext ? 'See your card' : `Start round ${nextRound}`) : again ? 'Try again' : 'Next'}
         </MainButton>
       </Dock>
     </>

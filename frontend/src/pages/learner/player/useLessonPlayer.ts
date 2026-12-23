@@ -10,7 +10,6 @@ import type { Lead } from './firstMissLead'
 import { BANDS } from './types'
 import type { Band, Distractor, PQ, PlayerIndexEntry, PlayerNode, WeDoItem } from './types'
 import { makeUuid, recordAnswer } from './answerQueue'
-import { recordRoundCheckin } from './checkinQueue'
 import { planRound, recordPractised, scoreRoundAnswer } from './roundPlan'
 import type { ReviewPick } from './roundPlan'
 import { placeUnmatched } from './placeMistake'
@@ -19,7 +18,7 @@ import type { Cursors, Given } from './parts'
 import type { RoundSlot, SlotKind, PractisedLesson } from './roundPlan'
 
 export { clearResume }
-export type Phase = 'intro' | 'iDo' | 'hardestLine' | 'youDo' | 'confirm' | 'weDo' | 'practice' | 'round' | 'summary' | 'stepDown'
+export type Phase = 'intro' | 'iDo' | 'youDo' | 'confirm' | 'weDo' | 'practice' | 'round' | 'summary' | 'stepDown'
 
 export interface Feedback {
   kind: 'nudge' | 'wrong' | 'correct' | 'reveal' | 'close'
@@ -201,8 +200,6 @@ interface S {
   /** Extra lessons loaded for the current round's review/probe questions (never persisted). */
   extraNodes: Record<string, PlayerNode>
   // Check-in state (persisted so a refresh keeps them).
-  tappedLine: string | null
-  roundCheckinAsked: boolean
 }
 
 interface PendingYouDo {
@@ -222,7 +219,7 @@ interface PendingYouDo {
 }
 
 // ---- Resume after refresh: this device only, never sent anywhere ----
-const RESUME_PHASES: Phase[] = ['iDo', 'hardestLine', 'youDo', 'confirm', 'weDo', 'practice', 'round', 'stepDown']
+const RESUME_PHASES: Phase[] = ['iDo', 'youDo', 'confirm', 'weDo', 'practice', 'round', 'stepDown']
 
 type RoundSnap = Omit<RoundState, 'current' | 'qs'> & { currentKey: string | null; qKeys: string[] }
 
@@ -271,8 +268,6 @@ function writeResume(node: PlayerNode, s: S) {
         practiceIdx: s.practiceIdx,
         fix: s.fix,
         weFix: s.weFix,
-        tappedLine: s.tappedLine,
-        roundCheckinAsked: s.roundCheckinAsked,
       },
     }
     localStorage.setItem(resumeKey(node.nodeId), JSON.stringify(snap))
@@ -294,7 +289,8 @@ function readResume(node: PlayerNode): Partial<S> | null {
     const strOrNull = (v: unknown) => v === null || typeof v === 'string'
     const counts = (o: unknown): o is Record<string, number> =>
       !!o && typeof o === 'object' && Object.values(o as Record<string, unknown>).every(nat)
-    const phase = x.phase as Phase
+    // A place saved on the removed "hardest step" question reopens on the check that followed it.
+    const phase = (x.phase === 'hardestLine' ? 'youDo' : x.phase) as Phase
     if (!RESUME_PHASES.includes(phase)) return null
     if (!nat(x.iDoShown) || x.iDoShown < 1 || !nat(x.weIdx) || !nat(x.weMisses) || !nat(x.roundCount) || !nat(x.visitRoundCount) || !nat(x.practiceIdx)) return null
     if (typeof x.input !== 'string' || typeof x.locked !== 'boolean' || typeof x.checked !== 'boolean') return null
@@ -385,8 +381,6 @@ function readResume(node: PlayerNode): Partial<S> | null {
       fix: x.fix as Fix | null,
       weFix: x.weFix as Fix | null,
       extraNodes: {},
-      tappedLine: strOrNull(x.tappedLine) ? (x.tappedLine as string) : null,
-      roundCheckinAsked: typeof x.roundCheckinAsked === 'boolean' ? x.roundCheckinAsked : false,
     }
   } catch {
     return null
@@ -434,8 +428,6 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       fix: null,
       weFix: null,
       extraNodes: {},
-      tappedLine: null,
-      roundCheckinAsked: false,
     }
     const restored = sample ? null : readResume(node)
     return restored ? { ...base, ...restored } : base
@@ -568,7 +560,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
   // skips straight to rounds (or goes straight from You do) still gets the review
   // and probe questions. Best effort: never blocks, and a missing file falls back.
   useEffect(() => {
-    if (!['intro', 'iDo', 'hardestLine', 'youDo', 'confirm', 'weDo'].includes(s.phase)) return
+    if (!['intro', 'iDo', 'youDo', 'confirm', 'weDo'].includes(s.phase)) return
     prefetchExtras(nextRoundPlan(s.roundCount))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [s.phase, s.roundCount, node.nodeId, playableKey])
@@ -742,7 +734,6 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     failingStepId: string | null
     roundNumber: number | null
     positionInRound: number | null
-    tappedLine?: string | null
   }) => {
     if (sample) return
     const key = questionKeyFor(s)
@@ -782,7 +773,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       failing_step_id: opts.failingStepId,
       time_ms: timeMs,
       confidence_stars: null,
-      tapped_line: opts.tappedLine ?? null,
+      tapped_line: null,
       round_number: opts.roundNumber,
       position_in_round: opts.positionInRound,
     })
@@ -1158,7 +1149,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
   const advanceIDo = (from: number) => from + 1
   const nextIDo = () => {
     if (s.iDoShown < iDoTotal) set({ iDoShown: advanceIDo(s.iDoShown) })
-    else set({ phase: 'hardestLine', input: '', unitPick: null, feedback: null, locked: false, activeStep: null })
+    else set({ phase: 'youDo', input: '', unitPick: null, feedback: null, locked: false, activeStep: null })
   }
   const prevIDo = () => set({ iDoShown: Math.max(1, s.iDoShown - 1) })
   /** Dev-only review: jump straight to I do screen n (1-based). Never wired to learner controls. */
@@ -1166,10 +1157,6 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
   const replayIDo = () => set({ iDoShown: 1 })
 
   // ---- Check-in answers ----
-  const tapHardestLine = (stepId: string | null) => {
-    // stepId is a node.steps id, or null for "All clear".
-    set({ tappedLine: stepId ?? 'all_clear', phase: 'youDo', input: '', unitPick: null, confirmUnit: null, feedback: null, locked: false, activeStep: null })
-  }
   const finishYouDo = (pending: PendingYouDo) => {
     recordTyped({
       questionId: `${node.nodeId}/check`,
@@ -1186,21 +1173,13 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
       failingStepId: pending.failingStepId,
       roundNumber: null,
       positionInRound: null,
-      tappedLine: s.tappedLine,
     })
-    const clearTapped = s.tappedLine ? { tappedLine: null as string | null } : {}
     if (pending.result === 'correct') {
-      set({ phase: 'confirm', confirmVia: 'check', confirmWhy: whyLine(whyStepOf(`${node.nodeId}/check`, node.youDoCheck.distractors), { answer: node.youDoCheck.answer }), confirmUnit: pending.unitNote ?? null, checked: true, input: '', unitPick: null, feedback: null, locked: false, activeStep: null, ...clearTapped })
+      set({ phase: 'confirm', confirmVia: 'check', confirmWhy: whyLine(whyStepOf(`${node.nodeId}/check`, node.youDoCheck.distractors), { answer: node.youDoCheck.answer }), confirmUnit: pending.unitNote ?? null, checked: true, input: '', unitPick: null, feedback: null, locked: false, activeStep: null })
     } else {
-      set({ feedback: pending.feedback, locked: true, activeStep: pending.activeStep, stepMisses: pending.stepMisses, prereqId: pending.prereqId, confirmUnit: null, ...clearTapped })
+      set({ feedback: pending.feedback, locked: true, activeStep: pending.activeStep, stepMisses: pending.stepMisses, prereqId: pending.prereqId, confirmUnit: null })
     }
   }
-  const submitRoundCheckin = (rating: 'too_easy' | 'just_right' | 'too_hard') => {
-    set({ roundCheckinAsked: true })
-    if (sample) return
-    void recordRoundCheckin({ session_id: sessionId, lesson_node_id: node.nodeId, round_number: s.roundCount, rating })
-  }
-
   const setInput = (v: string) => setS((p) => ({ ...p, input: v, feedback: p.feedback?.kind === 'nudge' || p.feedback?.kind === 'wrong' ? null : p.feedback }))
   /** Tap a unit chip (tap again to clear it). A nudge hint clears as soon as the unit changes. */
   const setUnitPick = (u: string | null) => setS((p) => ({ ...p, unitPick: p.unitPick === u ? null : u, feedback: p.feedback?.kind === 'nudge' || p.feedback?.kind === 'wrong' ? null : p.feedback }))
@@ -1500,7 +1479,7 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
   // Progress 0..100
   let progress = 0
   if (s.phase === 'iDo') progress = (s.iDoShown / Math.max(1, iDoTotal)) * 25
-  else if (s.phase === 'youDo' || s.phase === 'hardestLine') progress = 30
+  else if (s.phase === 'youDo') progress = 30
   else if (s.phase === 'confirm') progress = 50
   else if (s.phase === 'weDo' || s.phase === 'practice') progress = 30 + (s.weIdx / Math.max(1, node.weDo.length)) * 20
   else if (s.phase === 'round' || s.phase === 'stepDown') {
@@ -1533,7 +1512,5 @@ export function useLessonPlayer(node: PlayerNode, index: PlayerIndexEntry[] = []
     hasBundle,
     continueAfterStepDown,
     another,
-    tapHardestLine,
-    submitRoundCheckin,
   }
 }

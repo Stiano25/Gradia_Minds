@@ -27,12 +27,14 @@ export function TextStep({
   lead,
   field,
   whatsapp,
-}: Common & { title: string; lead?: string; field: Field; whatsapp?: { checked: boolean; onChange: (v: boolean) => void } }) {
+  button = 'Next',
+  ghost,
+}: Common & { title: string; lead?: string; field: Field; whatsapp?: { checked: boolean; onChange: (v: boolean) => void }; button?: string; ghost?: { label: string; onClick: () => void } }) {
   return (
-    <OnbFrame progress={progress} onBack={onBack} onSubmit={onNext} button="Next">
+    <OnbFrame progress={progress} onBack={onBack} onSubmit={onNext} button={button} ghost={ghost}>
       <h1 className="ob-h">{title}</h1>
       {lead && <p className="ob-lead">{lead}</p>}
-      <Input {...field} autoFocus />
+      <Input {...field} aria-invalid={Boolean(error)} autoFocus />
       <ObError message={error} />
       {whatsapp && (
         <label className="ob-tick plain">
@@ -53,15 +55,16 @@ export function PasswordStep({
   confirm,
   onPassword,
   onConfirm,
-}: Common & { password: string; confirm: string; onPassword: (v: string) => void; onConfirm: (v: string) => void }) {
+  button = 'Next',
+}: Common & { password: string; confirm: string; onPassword: (v: string) => void; onConfirm: (v: string) => void; button?: string }) {
   const [shown, setShown] = useState(false)
   const type = shown ? 'text' : 'password'
   return (
-    <OnbFrame progress={progress} onBack={onBack} onSubmit={onNext} button="Next">
+    <OnbFrame progress={progress} onBack={onBack} onSubmit={onNext} button={button}>
       <h1 className="ob-h">Choose a password</h1>
       <p className="ob-lead">At least 6 characters.</p>
-      <Input label="Password" type={type} value={password} onChange={(e) => onPassword(e.target.value)} autoComplete="new-password" autoFocus />
-      <Input label="Confirm password" type={type} value={confirm} onChange={(e) => onConfirm(e.target.value)} autoComplete="new-password" />
+      <Input label="Password" type={type} value={password} onChange={(e) => onPassword(e.target.value)} aria-invalid={Boolean(error) && password.length < 6} autoComplete="new-password" autoFocus />
+      <Input label="Confirm password" type={type} value={confirm} onChange={(e) => onConfirm(e.target.value)} aria-invalid={Boolean(error) && password.length >= 6} autoComplete="new-password" />
       <ObError message={error} />
       <button type="button" className="ob-show" onClick={() => setShown(!shown)}>
         {shown ? <EyeOff size={18} aria-hidden /> : <Eye size={18} aria-hidden />}

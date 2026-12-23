@@ -1,5 +1,5 @@
-// Round check-in queue: the end-of-round "How was this round?" rating is stored in
-// this browser and synced to the server in small batches. It is separate from the answer
+// Round check-in queue. The "How was this round?" question is no longer asked (Stiano, Dec 23);
+// this still sends ratings already saved in a browser: they are synced to the server in small batches. It is separate from the answer
 // queue so a check-in failure (offline, a missing table, a 500) can never stop answers
 // from sending or affect the lesson.
 

@@ -99,8 +99,8 @@ export const LearnerFrame = ({ children }: { children: ReactNode }) => {
   // Picked someone else: same switch the profile picker does (their PIN pad), so go there with them selected
   const handlePick = (profile: FamilyProfile) => {
     setNotMeOpen(false)
-    notMe()
-    navigate('/profiles', { replace: true, state: { pickProfileId: profile.id } })
+    // "Who's learning?" ends this session as it opens. Ending it here would redirect first and forget who was picked.
+    navigate('/profiles', { replace: true, state: { pickProfileId: profile.id, handPhone: true } })
   }
 
   // "Not me": parent phone keeps the account and goes back to the picker; a Gradia ID session signs out fully

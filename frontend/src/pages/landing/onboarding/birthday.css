@@ -1,0 +1,15 @@
+/* Month and year wheels, in sign-up and in the add-learner wizard. Rows are 52px (ROW in BirthdayWheels). */
+.bw{--bw-h:260px;display:flex;flex-direction:column;gap:12px;color:#F3F2F7}
+.bw-wheels{position:relative;display:grid;grid-template-columns:1fr 1fr;height:var(--bw-h)}
+.bw-wheels::before{content:'';position:absolute;left:0;right:0;top:calc(50% - 26px);height:52px;border-radius:16px;background:linear-gradient(#353146,#2A2738);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 10px 24px rgba(0,0,0,.35)}
+.bw-col{position:relative;height:var(--bw-h);overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;cursor:grab;user-select:none;outline:none;border-radius:16px;-webkit-mask:linear-gradient(transparent,#000 34%,#000 66%,transparent);mask:linear-gradient(transparent,#000 34%,#000 66%,transparent)}
+.bw-col::-webkit-scrollbar{display:none}
+.bw-col.is-drag{scroll-snap-type:none;cursor:grabbing}
+.bw-col:focus-visible .bw-item.is-on{color:#05BE55;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
+.bw-pad{height:calc((var(--bw-h) - 52px) / 2)}
+.bw-item{height:52px;display:flex;align-items:center;justify-content:center;scroll-snap-align:center;font:500 24px 'Encode Sans',Lexend,sans-serif;font-variant-numeric:tabular-nums;color:#B9B6C6}
+.bw-item.is-on{color:#fff;font-weight:700;font-size:28px}
+.bw-note{min-height:26px;margin:0;text-align:center;color:#FFC81E;font:600 18px/1.4 'Shantell Sans',Caveat,cursive;transform:rotate(-1.5deg)}
+.bw-note.bad{color:#FF6B73;font:500 14px/1.4 Lexend,sans-serif;transform:none}
+.ax-wiz .bw{--bw-h:156px}
+@media (max-height:700px){.bw{--bw-h:156px}}

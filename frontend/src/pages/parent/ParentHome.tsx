@@ -9,6 +9,7 @@ import {
 } from './home/parentHomeData'
 import { Dock, LoadError, PaceTrack, Skeleton, Split, Stage, SubjectRow, useWide } from './home/parentParts'
 import { HomeDetail } from './home/HomeDetail'
+import { useHandPhone } from './home/useHandPhone'
 import { TogetherAsk } from './home/TogetherAsk'
 import { formatSlot, togetherLink, useTogether } from './home/togetherApi'
 
@@ -23,6 +24,7 @@ export const ParentHome = () => {
   const [tick, setTick] = useState(0)
   const wide = useWide()
   const [together, setTogetherSlot] = useTogether(childId, sample)
+  const handPhone = useHandPhone()
   const retry = useCallback(() => setTick((value) => value + 1), [])
 
   useEffect(() => {
@@ -113,14 +115,21 @@ export const ParentHome = () => {
 
   const setLink = setLine || (together && !together.slot) ? <Link to={pickPath} className="ph-tg-set">{setLine || 'Pick a time together'}</Link> : null
 
+  // The way to the child's lessons from the screen a parent lands on. It shares the line above the button.
+  const links = child ? (
+    <div className="ph-links">
+      {setLink}
+      <button type="button" className="ph-tg-set ph-hand" onClick={() => handPhone(child.id)}>{name.trim().split(/\s+/)[0]}’s turn</button>
+    </div>
+  ) : setLink
   let dock = null
   if (moment?.lesson && moment.subjectKey) {
-    dock = <Dock label={`Sit with ${name}`} sub={moment.lesson} to={withSample(`/parent/child/${childId}/subject/${moment.subjectKey}/stuck?lesson=0`, sample)} above={setLink} />
+    dock = <Dock label={`Sit with ${name}`} sub={moment.lesson} to={withSample(`/parent/child/${childId}/subject/${moment.subjectKey}/stuck?lesson=0`, sample)} above={links} />
   } else if (subjects[0]) {
     const label = moment?.kind === 'away' ? `Sit with ${name} for one lesson` : `Sit with ${name} this week`
     dock = together
-      ? <Dock label={label} sub={setLine || 'Pick a time together'} to={pickPath} />
-      : <Dock label={label} sub="See how to help" to={childPath(subjects[0].key)} />
+      ? <Dock label={label} sub={setLine || 'Pick a time together'} to={pickPath} above={links} />
+      : <Dock label={label} sub="See how to help" to={childPath(subjects[0].key)} above={links} />
   }
 
   const left = (
@@ -169,7 +178,7 @@ export const ParentHome = () => {
           )}
         </div>
       ) : null}
-      {dock}
+      {dock || (child && <div className="ph-dock"><div className="ph-dock-in">{links}</div></div>)}
     </>
   )
 
