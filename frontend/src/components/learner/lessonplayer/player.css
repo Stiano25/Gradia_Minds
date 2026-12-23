@@ -1238,6 +1238,7 @@ button.tl-seg::before { content: ""; position: absolute; inset: -16px -1.5px; }
 @media (min-width: 768px) and (min-height: 700px) {
   .tl-root.tl-dark .tl-bd-shape:is(.grid, .cube, .ladder, .square, .box, .tri) { max-width: 460px; max-height: 38vh; }
   .tl-root.tl-dark .tl-bd-card.work:has(.tl-bd-shape) .tl-bd-q { font-size: 18px; }
+  .tl-root.tl-dark .tl-bd-shape.ladder { max-height: 32vh; }
 }
 @media (prefers-reduced-motion: reduce) { .tl-root.tl-dark .tl-bd-shape :is(.row, .layer, .lid, .lid-in) { animation: none; } }
 
