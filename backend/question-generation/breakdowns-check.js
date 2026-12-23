@@ -125,7 +125,7 @@ export function wordNumbers(text) {
 
 // A line that states a list or an end of a number: "Digits of 4,395: 4, 3, 9, 5". Each kind is proved.
 const isPrimeNumber = (n) => n > 1 && Array.from({ length: Math.floor(Math.sqrt(n)) - 1 }, (_, i) => i + 2).every((d) => n % d);
-const FACT = /^(?:Primes in ((?:\d+ × )*\d+): (\d+)$)|^(Even ends|Odd ends|Primes|(\d+) times table|Digits of ([\d,■]+)|Groups of ([\d,]+)|Odd numbers between (\d+) and (\d+)|Filled (\d*■\d*)|Last (digit|two digits|three digits) of ([\d,]+)): (\d[\d,]*(?:, \d[\d,]*)*)$/;
+const FACT = /^(?:Primes in ((?:\d+ × )*\d+): (\d+)$)|^(Even ends|Odd ends|Primes|(\d+) times table|Digits of ([\d,■]+)|Groups of ([\d,]+)|Odd numbers between (\d+) and (\d+)|(\d*■\d*)|Last (digit|two digits|three digits) of ([\d,]+)): (\d[\d,]*(?:, \d[\d,]*)*)$/;
 export function fact(line) {
   const m = FACT.exec(line.replace(/[*[\]]/g, ''));
   if (!m) return null;
@@ -143,8 +143,8 @@ export function fact(line) {
   else if (kind === 'Odd ends') ok = ns.every((n) => n < 10 && n % 2 === 1);
   else if (kind === 'Primes') ok = ns.every(isPrimeNumber);
   else if (lo) ok = list.join() === Array.from({ length: Math.max(0, hi - lo - 1) }, (_, i) => Number(lo) + 1 + i).filter((n) => n % 2).join();
-  // "Filled 3■6: 306, 316": the box filled with a digit.
-  else if (mask) ok = list.every((x) => new RegExp(`^${mask.replace('■', '\\d')}$`).test(x));
+  // "3■6: 306, 316, ..., 396": the box filled with every digit from 0 to 9, in order.
+  else if (mask) ok = list.join() === Array.from({ length: 10 }, (_, i) => mask.replace('■', i)).join();
   else if (k) ok = ns.length > 2 && ns.every((n) => n % Number(k) === 0);
   else if (whole) ok = list.join('') === plain(whole).replace('■', '');
   // "Groups of 4,066,017: 4, 066, 017": the groups of three, cut from the right.
@@ -152,7 +152,7 @@ export function fact(line) {
   else ok = list.length === 1 && plain(of).endsWith(list[0]) && list[0].length === { digit: 1, 'two digits': 2, 'three digits': 3 }[end];
   // The box pattern must be written in the question.
   const boxed = mask ?? (whole?.includes('■') ? whole : undefined);
-  return { ok, needs: boxed ? undefined : k ?? whole ?? grouped ?? lo ?? of, also: hi, mask: boxed, gives: list };
+  return { ok, needs: boxed ? undefined : k ?? whole ?? grouped ?? lo ?? of, also: hi, mask: boxed, gives: mask ? [...list, '0', '9'] : list };
 }
 
 // ---------- what a screen shows ----------
@@ -340,6 +340,7 @@ function shapeErrors(bd, steps) {
     }
     if (sc.t === 'tap' && /counts (up|down)wards|^Tap the start\.$/.test(sc.ins)) out.push(`"${sc.ins}" does not say what to tap`);
     if (sc.t === 'tap' && sc.ins === 'Tap the number that waits.' && !/^\d+$/.test(bd.text.find((x) => x.k === sc.k)?.t ?? '')) out.push(`"${sc.ins}" marks more than the number`);
+    if (sc.t === 'tap' && (sc.k === 'asked' || /what the question asks/.test(sc.ins)) && /^hence\b/i.test(bd.text.find((x) => x.k === sc.k)?.t ?? '')) out.push('"Hence" is marked as what is asked');
     if (sc.t === 'tap' && /what the question asks/.test(sc.ins)) {
       const phrase = bd.text.find((x) => x.k === sc.k)?.t ?? '';
       if (/^(cancel|quick method|giving)\b|before you|^(in )?(its )?(simplest form|lowest terms)|^as an? (mixed number|improper fraction|decimal|percentage)/i.test(phrase)) out.push(`"${phrase}" is an instruction, not what is asked`);

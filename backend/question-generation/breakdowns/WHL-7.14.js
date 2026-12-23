@@ -39,12 +39,14 @@ const numsMark = (xs, shown) => {
   const t = [list(xs), xs.length === 2 ? new RegExp(`${num(xs[0])} (cm )?[a-z ]*?(and|by) ${num(xs[1])}( cm| [a-z]+)?`).exec(shown)?.[0] : null].find((x) => x && shown.includes(x));
   return mark('n', t, 'g', 'Tap the numbers.', `Work with ${list(xs)}.`, { last: true });
 };
+// The short question reads as words: "highest common factor of 12 and 18".
+const joining = (phrase) => (/^highest common factor/.test(phrase) || phrase === 'GCD' ? ' of ' : /^lowest power/.test(phrase) ? ' in ' : ': ');
 const frame = (xs, part, shown, phrase, say, extra, s, line, sub) => {
   const n = numsMark(xs, shown);
   return build({
     part, shown,
     marks: [n, asks(phrase, say), ...extra],
-    short: [key('asked', phrase, 'u'), ': ', key('n', n.t, 'g'), ...extra.flatMap((m) => [', ', key(m.k, m.t, 'g')]), '.'],
+    short: [key('asked', phrase, 'u'), joining(phrase), key('n', n.t, 'g'), ...extra.flatMap((m) => [', ', key(m.k, m.t, 'g')]), '.'],
     s, lines: [line], sub,
   });
 };

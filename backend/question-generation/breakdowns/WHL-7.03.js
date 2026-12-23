@@ -18,7 +18,7 @@ function rounding(n, u, served, { last = true, find = true } = {}) {
   const all = digits(n), i = all.length - 1 - Math.log10(u);
   const s = [
     ...(find ? [work(`Find the ${NAME[u]}s place.`, { chart: chart([num(n)], { hide: 'digits' }) }, 'Count from the last digit: ones first.', { step: 0, ...notes(served, NOTES) }),
-      check(`Which digit is in the ${NAME[u]}s place?`, near(d, [r, all[i - 1] ?? (d + 1) % 10, (d + 2) % 10]), String(d), `${d}. Keep your eye on it.`, 'Count the places from the right.', { step: 0, is: String(d), draw: { lines: [num(n)] }, ...notes(served, NOTES) })] : []),
+      check(`Which digit is in the ${NAME[u]}s place?`, near(d, [r, all[i - 1] ?? (d + 1) % 10, (d + 2) % 10]), String(d), `${d}. Keep your eye on it.`, 'Count the places from the right.', { step: 0, is: String(d), draw: u === M ? { chart: chart([num(n)], { hide: 'names' }) } : { lines: [num(n)] }, ...notes(served, NOTES) })] : []),
     check('Which digit is just to its right?', near(r, [d, all[i + 2] ?? (r + 1) % 10, (r + 3) % 10]), String(r), `${r}. This digit decides.`, 'Go one place to the right.', { step: 1, is: String(r), draw: { lines: [num(n)] }, ...notes(served, NOTES) }),
     yn('Is that digit five or more?', up(n, u), up(n, u) ? `Yes. ${r} is five or more.` : `No. ${r} is four or less.`, 'Five, six, seven, eight and nine are five or more.', { step: 2, draw: { lines: [String(r)] } }),
     work(up(n, u) ? 'Round up: add one to the place.' : 'Round down: the place digit stays.', { lines: [up(n, u) ? `${d} + 1 = ${d + 1}` : `${d} stays ${d}`] },
@@ -30,13 +30,14 @@ function rounding(n, u, served, { last = true, find = true } = {}) {
 
 const nmark = (n) => mark('n', num(n), 'g', 'Tap the number to round.', `We start from ${num(n)}.`);
 const pmark = (u, extra = {}) => mark('p', NAME[u], 'y', 'Tap the place to round to.', `Round to the nearest ${NAME[u]}.`, extra);
+const toDo = (t, say) => mark('asked', t, 'u', 'Tap what you must do.', say);
 const VERB = /Round off|Round|correct to|Approximate/;
 
 function one(n, part, text) {
   const verb = VERB.exec(text)[0];
   return build({
     part, shown: text,
-    marks: [nmark(n), pmark(H), asks(verb, 'A simpler number close to it.')],
+    marks: [nmark(n), pmark(H), toDo(verb, 'A simpler number close to it.')],
     short: [key('asked', verb, 'u'), ' ', key('n', num(n), 'g'), ' to the nearest ', key('p', NAME[H], 'y'), '.'],
     s: rounding(n, H, part), lines: lines(n, H).slice(-1), sub: `To the nearest hundred thousand it is ${num(roundTo(n, H))}.`,
   });
@@ -76,10 +77,11 @@ function after(n, part, text, kind) {
     sub = `It is ${num(ans)} above the real number.`;
   } else {
     const ans = roundTo(r, M);
-    s = [from, ...rounding(r, M, {}, { find: true }).map((x) => ({ ...x, step: x.step }))];
+    // (a)'s answer is given on the card, so it is not worked out again.
+    s = rounding(r, M, {}, { find: true });
     line = lines(r, M).at(-1);
-    marks = [nmark(n), mark('p', NAME[M], 'y', 'Tap the new place to round to.', 'This time it is the nearest million.', { last: true }), asks('round your answer to (a)', 'Round the answer you already have.')];
-    short = [key('asked', 'round your answer to (a)', 'u'), ' to the nearest ', key('p', NAME[M], 'y'), '. Start: ', key('n', num(n), 'g'), '.'];
+    marks = [mark('n', num(n), 'g', 'Tap the number (a) began with.', `(a) rounded it to ${num(r)}. Start from that.`), mark('p', NAME[M], 'y', 'Tap the new place to round to.', 'This time it is the nearest million.', { last: true }), asks('round your answer to (a)', 'Round the answer you already have.')];
+    short = [key('asked', 'round your answer to (a)', 'u'), ' to the nearest ', key('p', NAME[M], 'y'), `. Start: ${num(r)}.`];
     sub = `To the nearest million it is ${num(ans)}.`;
   }
   // The stored part (a) goes in front: it names the place to round to.

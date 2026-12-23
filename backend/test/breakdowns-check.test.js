@@ -243,8 +243,10 @@ test('numbers in words are read, and a false digit or times-table fact is reject
   assert.equal(fact('Groups of 4,066,017: 40, 66, 017').ok, false);
   assert.equal(fact('Odd numbers between 44 and 52: 45, 47, 49, 51').ok, true);
   assert.equal(fact('Odd numbers between 44 and 52: 45, 47, 51').ok, false);
-  assert.equal(fact('Filled 3■6: 306, 316').ok, true);
-  assert.equal(fact('Filled 3■6: 306, 317').ok, false);
+  const boxed = '3■6: 306, 316, 326, 336, 346, 356, 366, 376, 386, 396';
+  assert.equal(fact(boxed).ok, true);
+  assert.equal(fact(boxed.replace('316', '317')).ok, false);
+  assert.equal(fact('3■6: 306, 316').ok, false, 'every digit from 0 to 9 is listed');
   assert.equal(fact('Digits of 1■48: 1, 4, 8').ok, true);
   assert.equal(fact('Digits of 1■48: 1, 4, 9').ok, false);
   assert.equal(fact('Primes in 2 × 2 × 3: 3').ok, true);
@@ -304,7 +306,7 @@ const FACT_KINDS = [
   ['WHL-7.07', 'a list of primes', /^Primes: /, (l) => `${l}, 15`],
   ['WHL-7.09', 'a times table', /^\d+ times table: /, listEnd],
   ['WHL-7.07', 'the odd numbers in a range', /^Odd numbers between /, listEnd],
-  ['WHL-7.10', 'a filled digit', /^Filled /, (l) => `${l}, 999`],
+  ['WHL-7.10', 'a filled digit', /^\d*■\d*: /, (l) => `${l}, 999`],
   ['WHL-7.06', 'a last digit', /^Last digit of /, listEnd],
   ['WHL-7.13', 'a count of primes', /^Primes in /, listEnd],
 ];
@@ -318,6 +320,16 @@ for (const [node, what, re, change] of FACT_KINDS) {
     assert.ok(checkBreakdown(bd, facts).some((e) => e.startsWith('false fact')));
   });
 }
+
+test('WHL-7.15: "Hence" marked as what is asked is rejected', () => {
+  const { bd, facts } = sample('WHL-7.15', (x) => x.text.some((y) => typeof y === 'string' && y.includes('Hence, ')));
+  assert.deepEqual(checkBreakdown(bd, facts), []);
+  const at = bd.text.findIndex((y) => typeof y === 'string' && y.includes('Hence, '));
+  const [before, after] = bd.text[at].split('Hence');
+  bd.text.splice(at, 1, before, { k: 'h', t: 'Hence', m: 'u' }, after);
+  bd.s.unshift({ t: 'tap', k: 'h', ins: 'Tap what the question asks for.', after: 'Use your answer to (a).' });
+  assert.ok(checkBreakdown(bd, facts).some((e) => e.includes('"Hence" is marked')));
+});
 
 test('WHL-7.02: a figure that the number words do not say is rejected', () => {
   const named = /^thousands: \d{3}$/;

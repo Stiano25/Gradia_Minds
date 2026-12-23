@@ -32,7 +32,7 @@ const ASKED = {
   ],
   't-exam-two-more-terms': [
     { asked: 'Write down the 4th term', brief: 'the 4th term', more: 1, sub: (a) => `The 4th term is ${a}.` },
-    { asked: 'Hence write down the 5th term', brief: 'the 5th term', more: 1, given: 'term', sub: (a) => `The 5th term is ${a}.` },
+    { asked: 'write down the 5th term', brief: 'the 5th term', more: 1, given: 'term', sub: (a) => `The 5th term is ${a}.` },
   ],
   't-exam-stacking': [
     { asked: 'Work out the height added from one shelf to the next', brief: 'the height added each time', sub: (a) => `Each shelf is ${a} of a metre higher.` },

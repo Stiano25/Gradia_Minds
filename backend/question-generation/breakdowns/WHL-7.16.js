@@ -50,7 +50,7 @@ const bananas = (xs, part, shown) => then('hcf', xs, part, shown, 'How many bana
     out: q, line: `${xs[0]} ÷ ${g} = [${q}]`,
     extra: [
       check('What do you do with the bananas?', ['Share them between the packs', 'Multiply them by the packs'], 'Share them between the packs', 'Yes. Each pack gets the same.', 'The bananas are split up.', { step: 3, ...notes(part, NOTES) }),
-      work('Share the bananas between the packs.', { lines: [`${xs[0]} ÷ ${g} = [${q}]`] }, 'That is one pack.', { step: 3, ans: String(q), ...notes(part, NOTES) }),
+      work('Share the bananas between the packs.', { lines: [`${xs[0]} ÷ ${g} = [${q}]`] }, 'That is what goes in one pack.', { step: 3, ans: String(q), ...notes(part, NOTES) }),
     ],
   };
 }, (q) => `There are ${q} bananas in each pack.`);

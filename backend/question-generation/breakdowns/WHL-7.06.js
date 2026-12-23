@@ -34,7 +34,8 @@ function move(n, want, up, served, ans) {
 }
 
 function next(n, want, up, part, text, first = []) {
-  const phrase = new RegExp(`(next|largest) ${want} (ticket )?number`).exec(text)[0];
+  // The last such phrase: an earlier part shown in front may ask for another number.
+  const phrase = [...text.matchAll(new RegExp(`(next|largest) ${want} (ticket )?number`, 'g'))].at(-1)[0];
   const m = move(n, want, up, part, true);
   const side = up ? `after ${n}` : `smaller than ${n}`;
   const yours = text.includes('after your answer');
@@ -44,7 +45,7 @@ function next(n, want, up, part, text, first = []) {
     : mark('n', `${n}`, 'g', 'Tap the number you start from.', `Start at ${n} and go up.`);
   return build({
     part, shown: text,
-    marks: [asks(phrase, `An ${want} number, ${up ? 'bigger' : 'smaller'} than the start.`), nm],
+    marks: [asks(phrase, `An ${want} number, ${up ? 'bigger' : 'smaller'} than the start.`, { last: true }), nm],
     short: [key('asked', phrase, 'u'), ' ', key('n', nm.t, 'g'), '?'],
     s: [...first, ...m.s], lines: [m.line], sub: `The number is ${m.v}.`,
   });

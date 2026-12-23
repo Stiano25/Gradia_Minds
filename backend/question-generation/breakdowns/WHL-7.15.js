@@ -3,10 +3,12 @@ import { num, mark, asks, key, check, work, notes, list, build, long, copies, gr
 
 const NOTES = { 1: 'Multiplying the numbers can count shared primes twice.', 2: 'The lowest common multiple needs every prime.', 3: 'Keep every prime from both numbers.', 4: 'Keep dividing until every factor is prime.', 5: 'Check the last multiplication again.' };
 
-const frame = (part, shown, nums, phrase, say, s, line, sub, extra = []) => build({
+// The short question reads as words: "lowest common multiple of 4 and 6".
+const joining = (phrase) => (/common multiple$|^LCM$/.test(phrase) ? ' of ' : /divisible$/.test(phrase) ? ' by ' : ': ');
+const frame = (part, shown, nums, phrase, say, s, line, sub, extra = [], lead = []) => build({
   part, shown,
-  marks: [mark('n', nums, 'g', 'Tap the numbers.', 'These are the numbers given.', { last: true }), asks(phrase, say), ...extra],
-  short: [key('asked', phrase, 'u'), ': ', key('n', nums, 'g'), ...extra.flatMap((m) => [', ', key(m.k, m.t, 'g')]), '.'],
+  marks: [mark('n', nums, 'g', 'Tap the numbers.', 'These are the numbers given.', { last: true }), asks(phrase, say, { last: lead.length > 0 }), ...extra],
+  short: [...lead, key('asked', phrase, 'u'), joining(phrase), key('n', nums, 'g'), ...extra.flatMap((m) => [', ', key(m.k, m.t, 'g')]), '.'],
   s, lines: [line], sub,
 });
 
@@ -63,7 +65,8 @@ function hence({ a, b, k }, part, shown) {
     work('Scale the answer from (a).', { lines: [`${first} × ${k} = [${num(value)}]`] }, 'That is what hence means here.', { step: 3, ans: String(value), ...notes(part, NOTES) }),
   ];
   const nums = `${x * k} and ${y * k}`;
-  return frame(part, shown, nums, 'Hence', 'Use your answer to (a).', s, `${first} × ${k} = [${num(value)}]`, `The lowest common multiple is ${num(value)}.`);
+  // "Hence" only says to use (a): what is asked is the multiple.
+  return frame(part, shown, nums, 'lowest common multiple', 'The smallest number both go into. Use (a).', s, `${first} × ${k} = [${num(value)}]`, `The lowest common multiple is ${num(value)}.`, [], ['Hence: ']);
 }
 const lead = (part, text) => `${part.earlier.map((e) => e.prompt.replace(/^([a-h]) /, '($1) ')).join(' ')} ${text}`;
 

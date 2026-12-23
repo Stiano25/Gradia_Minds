@@ -53,7 +53,7 @@ function hall({ p, c }, part, text) {
 }
 function times({ p, c }, part, text) {
   return story(part, text, [
-    asks('Multiply', 'Put equal groups together.'),
+    mark('asked', 'Multiply', 'u', 'Tap what you must do.', 'Put equal groups together.'),
     tapN('p', num(p), 'Tap the size of one group.', `Each group has ${num(p)}.`),
     tapN('c', `by ${c}`, 'Tap how many groups.', `We want ${c} groups.`, 'y'),
   ], undefined, [[p, '×', c, { step: 1, after: `That is ${c} groups of ${num(p)}.` }]], (v) => `The answer is ${num(v)}.`);
@@ -61,7 +61,7 @@ function times({ p, c }, part, text) {
 function divided({ s: k, q }, part, text) {
   const total = k * q;
   return story(part, text, [
-    asks('Divide', 'Cut into equal groups.'),
+    mark('asked', 'Divide', 'u', 'Tap what you must do.', 'Cut into equal groups.'),
     tapN('t', num(total), 'Tap the number to cut up.', 'This is the whole amount.'),
     tapN('g', `by ${k}`, 'Tap what you divide by.', `Find how many ${k}s fit, or make ${k} shares.`, 'y'),
   ], undefined, [[total, '÷', k, { step: 2, after: `${k} of those make the whole amount.` }]], (v) => `The answer is ${num(v)}.`);
@@ -88,7 +88,7 @@ function maize({ s: k, p, c }, part, text) {
 }
 function calc({ s: k, p, c }, part, text) {
   return story(part, text, [
-    asks('Calculate', 'Work the whole sum out.'),
+    mark('asked', 'Calculate', 'u', 'Tap what you must do.', 'Work the whole sum out.'),
     tapN('b', `(${num(p)} × ${c})`, 'Tap the part in brackets.', 'Brackets are worked first.', 'y'),
     tapN('s', `÷ ${k}`, 'Tap what you do after.', `Then divide by ${k}.`),
   ], undefined, [[p, '×', c, { step: 1, after: 'The brackets are done.' }], [p * c, '÷', k, { step: 2, after: 'Now the whole sum is done.' }]], (v) => `The answer is ${num(v)}.`);
@@ -130,7 +130,7 @@ function solar({ e, c, w, cap }, part, index, text) {
       [day, all], (v) => `${num(v)} kWh is left to store.`);
   }
   return story(part, front(part, text), [...stem, tapN('c', `${c} days`, 'Tap how many days.', `Count ${c} days of it.`), tapN('b', `batteries of ${num(cap)} kWh`, 'Tap the size of one battery.', 'Each battery holds this much.'), asks('to store all of it', 'Enough batteries for all the spare energy.')],
-    ['Batteries ', key('asked', 'to store all of it', 'u'), ' from ', key('c', `${c} days`, 'g'), ' of spare energy? ', key('b', `batteries of ${num(cap)} kWh`, 'g')],
+    ['How many ', key('b', `batteries of ${num(cap)} kWh`, 'g'), ' ', key('asked', 'to store all of it', 'u'), ' from ', key('c', `${c} days`, 'g'), ' of spare energy?'],
     [day, all, [left, '÷', cap, { ask: 'How do you fill batteries with it?', step: 2, after: 'Each battery holds the same amount.' }]], (v) => `${num(v)} batteries are needed.`);
 }
 function bus({ q, c, f, b }, part, index, text) {

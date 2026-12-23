@@ -129,7 +129,7 @@ function nth({ a, d, n }, part, text) {
 function seats({ a, d, m }, part, index, text) {
   const ts = terms(a, d, 3);
   const firsts = termMarks([['a', `${ts[0]} seats`], ['b', `${ts[1]} seats`], ['c', `${ts[2]} seats`]]);
-  const short = (t) => [key('a', `${ts[0]} seats`, 'g'), ', ', key('b', `${ts[1]} seats`, 'g'), ', ', key('c', `${ts[2]} seats`, 'g'), '. ', key('asked', t, 'u'), '?'];
+  const short = (t) => [key('a', `${ts[0]} seats`, 'g'), ', ', key('b', `${ts[1]} seats`, 'g'), ', ', key('c', `${ts[2]} seats`, 'g'), '. How many seats ', key('asked', t, 'u'), '?'];
   if (!index) return out(part, text, [...firsts, asks('in row 4', 'The fourth number in the pattern.')], short('in row 4'), neighbours(ts), d, [next(ts[2], d, 1, part, String(a + 3 * d))], `Row 4 has ${a + 3 * d} seats.`, steps(ts[2], d, 1));
   if (index === 1) {
     const row = Number(/in row (\d+)/.exec(text)[1]);
@@ -151,7 +151,7 @@ function battery({ a, d, n }, part, index, text) {
       [next(ts[3], d, 2, part, `${ts[3] + d} and ${ts[3] + 2 * d}`)], `The next readings are ${ts[3] + d} and ${ts[3] + 2 * d}.`, lines);
   }
   const f = far(a, d, n, part, 'hour');
-  return out(part, text, [listMark(text, shown), asks(`at the end of hour ${n}`, `The reading in place ${n}.`)], shortList(shown, `at the end of hour ${n}`), neighbours(ts), d, f.s,
+  return out(part, text, [listMark(text, shown), asks(`at the end of hour ${n}`, `The reading in place ${n}.`)], shortList(shown, `at the end of hour ${n}`, ['. Reading']), neighbours(ts), d, f.s,
     `At the end of hour ${n} it reads ${a + (n - 1) * d}%.`, [f.line]);
 }
 function houses({ a, d, n }, part, index, text) {

@@ -61,7 +61,7 @@ function walk(n, dir, part, shown, { phrase, say, who } = {}) {
   return build({
     part, shown,
     marks: [asks(phrase, say), nm],
-    short: [key('asked', phrase, 'u'), ' ', key('n', nm.t, 'g'), '?'],
+    short: [key('asked', phrase, 'u'), start ? ' ' : ' than ', key('n', nm.t, 'g'), '?'],
     s: w.s, lines: [line], sub: `${who ? `${who} finds ${w.found}` : `The prime number is ${w.found}`}.`,
   });
 }
@@ -174,12 +174,12 @@ function recipe({ template, params, part, index, text }) {
     if (index === 0) return walk(n, -1, part, text, smaller);
     if (index === 1) return walk(n, 1, part, text, bigger);
     return join([n, -1], [n, 1], false, part, lead(part, text), [startMark('a', `smaller than ${n}`, `(a) walks down from ${n}.`), startMark('b', `bigger than ${n}`, `(b) walks up from ${n}.`)],
-      ['Find the ', key('asked', 'the difference between your two answers', 'u'), ' for ', key('a', `smaller than ${n}`, 'g'), ' and ', key('b', `bigger than ${n}`, 'g'), '.']);
+      ['Find ', key('asked', 'the difference between your two answers', 'u'), ' for ', key('a', `smaller than ${n}`, 'g'), ' and ', key('b', `bigger than ${n}`, 'g'), '.']);
   }
   if (id === 'exam-two-next') {
     if (index < 2) return walk(index ? n2 : n1, 1, part, text, bigger);
     return join([n1, 1], [n2, 1], true, part, lead(part, text), [startMark('a', `bigger than ${n1}`, `(a) walks up from ${n1}.`), startMark('b', `bigger than ${n2}`, `(b) walks up from ${n2}.`)],
-      ['Find the ', key('asked', 'the sum of your two answers', 'u'), ': next primes ', key('a', `bigger than ${n1}`, 'g'), ', ', key('b', `bigger than ${n2}`, 'g'), '.']);
+      ['Find ', key('asked', 'the sum of your two answers', 'u'), ': next primes ', key('a', `bigger than ${n1}`, 'g'), ', ', key('b', `bigger than ${n2}`, 'g'), '.']);
   }
   if (id === 'exam-which-next') return index ? walk(params.p, 1, part, lead(part, text), bigger) : which(params, part, text);
   return null;

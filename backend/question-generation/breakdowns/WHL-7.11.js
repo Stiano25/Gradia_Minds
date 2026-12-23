@@ -5,6 +5,7 @@ const NOTES = { 1: 'Passing for three is not enough. It must be even.', 2: 'Even
 const sumOf = (xs) => xs.reduce((a, b) => a + b, 0);
 const ds = (n) => sumOf(digits(n));
 const passes = (n) => n % 6 === 0;
+const oddThree = (n) => n % 2 === 1 && ds(n) % 3 === 0;
 const EVEN = 'Even ends: 0, 2, 4, 6, 8';
 const three = (t) => (t % 3 ? `3 × ${Math.floor(t / 3)} + ${t % 3} = ${t}` : `3 × ${t / 3} = ${t}`);
 const ones = (k) => Array(k).fill(1).join(' + ');
@@ -14,20 +15,26 @@ const rules = (served) => work('Six needs two tests.', { lines: ['Test one: it i
 // Both tests on one number. `ask` puts the two small questions in front.
 function test(n, served, ask) {
   const d = n % 10, even = d % 2 === 0, t = ds(n);
+  // The note about passing for three only fits a number that does pass for three and is odd.
+  const { 1: onlyThree, ...others } = NOTES;
+  const trap = oddThree(n);
+  const said = trap ? NOTES : others;
+  const sumLines = [digitLine(n), `${digits(n).join(' + ')} = ${t}`, three(t)];
+  const trapLine = 'Three fits, but it is not even: fails.';
   // Once the method is shown, each other number takes one screen.
   if (!ask) {
-    const lines = [`Last digit of ${num(n)}: ${d}`, ...(even ? [digitLine(n), `${digits(n).join(' + ')} = ${t}`, three(t)] : [])];
-    return [work(`Test ${num(n)}.`, { lines }, !even ? 'It is odd, so it fails.' : t % 3 ? 'The sum is not in threes: fails.' : 'Even, and in threes: passes.', { step: even ? 2 : 0, ...notes(served, NOTES) })];
+    const lines = [`Last digit of ${num(n)}: ${d}`, ...(even || trap ? sumLines : [])];
+    return [work(`Test ${num(n)}.`, { lines }, trap ? trapLine : !even ? 'It is odd, so it fails.' : t % 3 ? 'The sum is not in threes: fails.' : 'Even, and in threes: passes.', { step: even ? 2 : 0, ...notes(served, said) })];
   }
   const s = [
-    ...(ask ? [yn(`Is ${num(n)} even?`, even, even ? `Yes. It ends in ${d}.` : `No. It ends in ${d}.`, `Look at the last digit: ${d}.`, { step: 0, draw: { lines: [num(n)] }, ...notes(served, NOTES) })] : []),
-    work('Look at the last digit.', { lines: [`Last digit of ${num(n)}: ${d}`] }, even ? 'It is even, so it passes test one.' : 'It is odd, so it fails.', { step: 0, ...notes(served, NOTES) }),
+    ...(ask ? [yn(`Is ${num(n)} even?`, even, even ? `Yes. It ends in ${d}.` : `No. It ends in ${d}.`, `Look at the last digit: ${d}.`, { step: 0, draw: { lines: [num(n)] }, ...notes(served, said) })] : []),
+    work('Look at the last digit.', { lines: [`Last digit of ${num(n)}: ${d}`, ...(trap ? sumLines : [])] }, even ? 'It is even, so it passes test one.' : trap ? trapLine : 'It is odd, so it fails.', { step: 0, ...notes(served, said) }),
   ];
   if (!even) return s;
   s.push(
-    work('Add all the digits.', { lines: [digitLine(n), `${digits(n).join(' + ')} = ${t}`] }, `The digit sum is ${t}.`, { step: 1, ...notes(served, NOTES) }),
-    ...(ask ? [yn(`Is ${t} in the 3 times table?`, t % 3 === 0, t % 3 === 0 ? `Yes. ${t} is in that table.` : `No. ${t} is not in that table.`, 'Count up in threes.', { step: 2, draw: { lines: [`${t}`] }, ...notes(served, NOTES) })] : []),
-    work('Count the sum in threes.', { lines: [three(t)] }, t % 3 === 0 ? `Yes, so ${num(n)} passes both tests.` : `No, so ${num(n)} fails.`, { step: 2, ...notes(served, NOTES) }),
+    work('Add all the digits.', { lines: [digitLine(n), `${digits(n).join(' + ')} = ${t}`] }, `The digit sum is ${t}.`, { step: 1, ...notes(served, said) }),
+    ...(ask ? [yn(`Is ${t} in the 3 times table?`, t % 3 === 0, t % 3 === 0 ? `Yes. ${t} is in that table.` : `No. ${t} is not in that table.`, 'Count up in threes.', { step: 2, draw: { lines: [`${t}`] }, ...notes(served, said) })] : []),
+    work('Count the sum in threes.', { lines: [three(t)] }, t % 3 === 0 ? `Yes, so ${num(n)} passes both tests.` : `No, so ${num(n)} fails.`, { step: 2, ...notes(served, said) }),
   );
   return s;
 }
@@ -42,7 +49,7 @@ function which(nums, part, text) {
   return build({
     part, shown: text,
     marks: [mark('k', phrase, 'y', 'Tap the test to pass.', 'It must pass both tests for six.'), mark('n', found, 'g', 'Tap the numbers to test.', 'Test each one.', { last: true })],
-    short: ['Which is ', key('k', phrase, 'y'), ': ', key('n', found, 'g'), '?'],
+    short: [phrase.startsWith('fills') ? 'Which one ' : 'Which is ', key('k', phrase, 'y'), ': ', key('n', found, 'g'), '?'],
     s, lines: [`[${num(right)}]`], sub: `The one that works is ${num(right)}.`,
   });
 }

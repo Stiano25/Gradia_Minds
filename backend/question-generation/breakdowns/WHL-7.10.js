@@ -1,7 +1,7 @@
 // "Show me" for WHL-7.10: the tests for 4 and 8. Cut off the end of the number, then look for it in the table.
 import { num, mark, asks, key, check, work, notes, yn, build } from './whl-lib.js';
 
-const NOTES = { 1: 'Passing for four is not enough for eight.', 2: 'Even is not enough. Check the table.', 3: 'The four is in the test, not the box.', 4: 'The eight is in the test, not the box.', 5: 'One digit is not enough. Take more.', 6: 'Count how many digits this test needs.', 7: 'Check which test the question asks for.' };
+const NOTES = { 1: 'Passing for four is not enough for eight.', 2: 'Even is not enough. Check the table.', 5: 'One digit is not enough. Take more.', 6: 'Count how many digits this test needs.', 7: 'Check which test the question asks for.' };
 const LEN = { 4: 2, 8: 3 };
 const WORD = { 2: 'two', 3: 'three' };
 const tail = (n, k) => String(n).slice(-LEN[k]);
@@ -76,7 +76,7 @@ function missing(mask, k, part, text) {
   const s = [
     howMany(k, part),
     work('Cut off the end with the box.', { lines: [shownMask, end] }, 'Only this end decides the test.', { step: 0, ...notes(part, NOTES) }),
-    work('Put zero in the box first.', { lines: [`Filled ${end}: ${atEnd ? end.replace('■', '0') : Array.from({ length: 10 }, (_, x) => end.replace('■', x)).join(', ')}`] }, atEnd ? 'Zero is the smallest digit.' : 'Go from the smallest digit upwards.', { step: step(k), ...notes(part, NOTES) }),
+    work('The box can be 0 to 9.', { lines: [`${end}: ${Array.from({ length: 10 }, (_, x) => end.replace('■', x)).join(', ')}`] }, atEnd ? 'Zero is the smallest digit.' : 'Go from the smallest digit upwards.', { step: step(k), ...notes(part, NOTES) }),
     yn(`Is ${low} in the ${k} table?`, d === 0, d === 0 ? 'Yes. Nothing is left over.' : 'No. Something is left over.', 'Count up in the table.', { step: step(k), draw: { lines: [String(low)] } }),
     work(`See where ${low} falls in the table.`, { lines: fits(low, k) }, d ? 'Something is left, so go higher.' : 'Nothing is left. Zero works.', { step: step(k) }),
   ];
@@ -102,7 +102,7 @@ const lead = (part, text) => `${part.earlier.map((e) => e.prompt.replace(/^([a-h
 function recipe({ template, params, part, index, text }) {
   const id = template.id.split('/t-')[1].split('#')[0];
   const { n, order, mask, m4, m8 } = params;
-  const later = (k) => ({ marks: [asks('remainder', 'What is left over.'), nmark(n), mark('k', `divided by ${k}`, 'y', 'Tap what you divide by.', `Use the test for ${k}.`, { last: true })] });
+  const later = (k) => ({ marks: [asks('remainder', 'What is left over.', { last: true }), nmark(n), mark('k', `divided by ${k}`, 'y', 'Tap what you divide by.', `Use the test for ${k}.`, { last: true })] });
   if (id === 'easy-which4') return which(order, 4, part, text);
   if (id === 'std-which8') return which(order, 8, part, text);
   if (id === 'easy-cut4') return cut(n, 4, part, text);
