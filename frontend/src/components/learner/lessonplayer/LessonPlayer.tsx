@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { useAutoFit } from './useAutoFit'
 import { useKeyboard } from './useKeyboard'
@@ -64,15 +64,6 @@ interface Cta {
   onClick: () => void
   extra?: { label: string; onClick: () => void }
 }
-
-/** Wider than a phone (the same bounds as the tablet and laptop rules in player.css). */
-const WIDE = '(min-width: 700px) and (min-height: 500px)'
-const onWideChange = (cb: () => void) => {
-  const mq = window.matchMedia(WIDE)
-  mq.addEventListener('change', cb)
-  return () => mq.removeEventListener('change', cb)
-}
-const useWide = () => useSyncExternalStore(onWideChange, () => window.matchMedia(WIDE).matches)
 
 /** Put the cursor back in the answer box. */
 function reopenAnswer() {
@@ -294,8 +285,6 @@ export function SummaryView({
   missCounts,
   failedSteps,
   marks,
-  askCheckin,
-  onRate,
   onAnother,
   lessonTitle = 'This lesson',
   round = 1,
@@ -314,9 +303,6 @@ export function SummaryView({
   missCounts: Record<string, number>
   marks?: ('right' | 'wrong' | 'close')[]
   failedSteps: string[]
-  /** Show the "How was this round?" question instead of the primary button. */
-  askCheckin: boolean
-  onRate: (rating: 'too_easy' | 'just_right' | 'too_hard') => void
   onAnother: () => void
   lessonTitle?: string
   /** Rounds finished on this lesson, counting this one. */
@@ -338,8 +324,6 @@ export function SummaryView({
   return (
     <RoundMomentStage
       data={data}
-      askCheckin={askCheckin}
-      onRate={onRate}
       onStartNext={g(onAnother)}
       onShowMe={onShowMe ?? (() => {})}
       onBack={g(() => navigate(learnTabPath()))}
@@ -437,7 +421,10 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
   const breakdown = p.phase === 'summary' ? showing : null
   // The breakdown file is only asked for when a finished round has a miss.
   const offer = useShowMe(!sample && p.phase === 'summary' && p.round ? wantedShowMe(p.round, node.nodeId, node.steps.map((x) => x.id)) : null)
-  const showMe = offer ? { label: offer.label, stepNo: offer.mode === 'step' && offer.step !== null ? offer.step + 1 : undefined } : undefined
+  // Once the correction has been seen to its end, "Show me" is not offered again for that round.
+  const roundKey = `${node.nodeId}:${p.roundCount}`
+  const [seenShowMe, setSeenShowMe] = useState<string | null>(null)
+  const showMe = offer && seenShowMe !== roundKey ? { label: offer.label, stepNo: offer.mode === 'step' && offer.step !== null ? offer.step + 1 : undefined } : undefined
   const openShowMe = () => setShowing(offer)
   const [leaving, setLeaving] = useState(false)
   const queueStrip = usePlayerStrip()
@@ -458,7 +445,6 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
   // In the sign-up sample nothing is saved, so Esc does what its X does.
   const askLeave = breakdown ? () => setShowing(null) : sample ? sample.onExit : p.phase === 'intro' || p.phase === 'summary' || leaving ? null : () => setLeaving(true)
   useKeyboard(rootRef, askLeave)
-  const wide = useWide()
   useEffect(() => {
     topRef.current?.scrollIntoView?.({ block: 'start' })
   }, [p.phase, p.round?.idx])
@@ -498,7 +484,7 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
     p.phase === 'summary' ? 12
     : p.phase === 'intro' ? 0
     : p.phase === 'iDo' ? grp(0, (p.iDoShown - 1) / Math.max(1, nScreens))
-    : p.phase === 'hardestLine' || p.phase === 'youDo' ? grp(1, 0)
+    : p.phase === 'youDo' ? grp(1, 0)
     : p.phase === 'confirm' ? grp(1, 0.99)
     : p.phase === 'weDo' ? grp(1, 0.3 + 0.65 * (weTotal ? p.weIdx / weTotal : 0))
     : p.phase === 'practice' ? grp(1, 0.6)
@@ -676,41 +662,6 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
           onBack={p.prevIDo}
           onAnswer={p.recordIDoAnswer}
         />
-      )}
-
-      {p.phase === 'hardestLine' && (
-        <section className="tl-sec-plain tl-ask">
-          <h2 className="font-heading text-2xl font-bold leading-snug">Tap the step that was hardest to follow.</h2>
-          {wide ? (
-            <Dock el={dockEl}>
-              <div className="tl-opts tl-askopts" role="group" aria-label="Choices">
-                {node.steps.map((st, i) => (
-                  <button key={st.id} type="button" className="tl-chip" onClick={() => p.tapHardestLine(st.id)}>
-                    Step {i + 1}: <Fx text={pp(st.label)} />
-                  </button>
-                ))}
-                <button type="button" className="tl-chip" onClick={() => p.tapHardestLine(null)}>
-                  All clear
-                </button>
-              </div>
-            </Dock>
-          ) : (
-            <ol className="mt-4 space-y-3">
-              {node.steps.map((st, i) => (
-                <li key={st.id}>
-                  <button type="button" className="tl-opt w-full" onClick={() => p.tapHardestLine(st.id)}>
-                    Step {i + 1}: <Fx text={pp(st.label)} />
-                  </button>
-                </li>
-              ))}
-              <li>
-                <button type="button" className="tl-opt w-full" onClick={() => p.tapHardestLine(null)}>
-                  All clear
-                </button>
-              </li>
-            </ol>
-          )}
-        </section>
       )}
 
       {p.phase === 'youDo' && (
@@ -921,6 +872,8 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
         <ShowMeBreakdown
           show={breakdown}
           nextRound={p.roundCount + 1}
+          onSeen={() => setSeenShowMe(roundKey)}
+          cardNext={lm.pending}
           dockEl={dockEl}
           onStartNext={lm.gate(() => {
             setShowing(null)
@@ -947,8 +900,6 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
             showMe,
           })}
           stepBack={stepBackInfo}
-          askCheckin={p.visitRoundCount === 1 && !p.roundCheckinAsked}
-          onRate={p.submitRoundCheckin}
           onStartNext={lm.gate(p.another)}
           onShowMe={openShowMe}
           onBack={lm.gate(() => navigateOut(learnTabPath()))}
@@ -964,8 +915,6 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
           missCounts={p.round?.missCounts ?? {}}
           marks={p.round?.marks}
           failedSteps={failedSteps}
-          askCheckin={p.visitRoundCount === 1 && !p.roundCheckinAsked}
-          onRate={p.submitRoundCheckin}
           onAnother={p.another}
           gate={lm.gate}
           lessonTitle={pp(node.title)}
