@@ -42,7 +42,7 @@ const valueOf = (t) => {
 const tokensOf = (s) => s.match(NUMBER) || [];
 
 export function evaluate(expr) {
-  const tokens = expr.match(new RegExp(`${NUMBER.source}|[()+−×÷-]|\\S`, 'g')) || [];
+  const tokens = expr.match(new RegExp(`${NUMBER.source}|[()+−×÷^-]|\\S`, 'g')) || [];
   let i = 0;
   const atom = () => {
     const t = tokens[i++];
@@ -52,10 +52,20 @@ export function evaluate(expr) {
     if (!t || !/^\d/.test(t)) throw new Error(`cannot read "${expr}"`);
     return valueOf(t);
   };
+  // A power: 10^−3. The power is a whole number.
+  const factor = () => {
+    const x = atom();
+    if (tokens[i] !== '^') return x;
+    i++;
+    const e = atom();
+    if (e.d !== 1) throw new Error(`cannot read "${expr}"`);
+    const [n, d] = e.n < 0 ? [x.d, x.n] : [x.n, x.d];
+    return frac(n ** Math.abs(e.n), d ** Math.abs(e.n));
+  };
   const term = () => {
-    let x = atom();
+    let x = factor();
     while (tokens[i] === '×' || tokens[i] === '÷') {
-      const s = tokens[i++], y = atom();
+      const s = tokens[i++], y = factor();
       x = s === '×' ? frac(x.n * y.n, x.d * y.d) : frac(x.n * y.d, x.d * y.n);
     }
     return x;
@@ -76,7 +86,7 @@ export function evaluate(expr) {
 // The sums written inside a string: runs of numbers and signs that hold an "=".
 function sumsIn(s) {
   const clean = s.replace(/[*[\]]/g, '');
-  const runs = clean.split(/[^\d\s()+−×÷=/,.?]+|[,.](?=\s|$)|\?(?=\s+[A-Za-z])/);
+  const runs = clean.split(/[^\d\s()+−×÷=/,.?^-]+|[,.](?=\s|$)|\?(?=\s+[A-Za-z])/);
   return runs.map((r) => r.trim()).filter((r) => r.includes('='));
 }
 

@@ -191,3 +191,15 @@ test('recurring decimals in a sum are worked exactly', () => {
   s.draw.lines[i] = s.draw.lines[i].replace(/\((\d+)\)/, (_, d) => `(${d}1)`);
   assert.ok(checkBreakdown(bd, facts).some((e) => e.startsWith('false sum')));
 });
+
+test('powers in a sum are worked exactly', () => {
+  assert.deepEqual(evaluate('6.4 × 10^−6'), evaluate('0.0000064'));
+  assert.deepEqual(evaluate('10^3'), evaluate('1000'));
+  const has = (s) => s.draw.lines?.some((l) => l.includes('^') && l.includes('='));
+  const { bd, facts } = sample('DEC-8.06', (x) => works(x).some(has));
+  assert.deepEqual(checkBreakdown(bd, facts), []);
+  const s = works(bd).find(has);
+  const i = s.draw.lines.findIndex((l) => l.includes('^') && l.includes('='));
+  s.draw.lines[i] = s.draw.lines[i].replace(/\^(−?)(\d+)/, (_, m, d) => `^${m}${Number(d) + 1}`);
+  assert.ok(checkBreakdown(bd, facts).some((e) => e.startsWith('false sum')));
+});
