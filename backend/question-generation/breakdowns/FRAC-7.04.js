@@ -118,12 +118,12 @@ export function product(x, y, kind, part, { cancel, area } = {}) {
       s.push(check('Which number divides a top and a bottom?', [`${g}`, `${g + 1}`], `${g}`,
         `${g}. It goes into ${t.n} and ${l.d}.`, `Find a number that goes into ${t.n} and ${l.d}.`,
         { step: 2, only: 1, is: `${g}`, draw: { lines: [`${x.n}/${x.d} × ${y.n}/${y.d}`] } }));
-      s.push(work('Cancel before you multiply.', { lines: [`${t.n} ÷ ${g} = ${t.n / g}`, `${l.d} ÷ ${g} = ${l.d / g}`] },
-        'Divide one top and one bottom by the same number.', { step: 2 }));
       // Multiply the smaller numbers from here on.
       const cut = (o) => ({ ...o, n: o === t ? o.n / g : o.n, d: o === l ? o.d / g : o.d });
       a = cut(x);
       b = cut(y);
+      s.push(work('Cancel before you multiply.', { lines: [`${t.n} ÷ ${g} = ${t.n / g}`, `${l.d} ÷ ${g} = ${l.d / g}`, `${x.n}/${x.d} × ${y.n}/${y.d} = ${a.n}/${a.d} × ${b.n}/${b.d}`] },
+        'Divide one top and one bottom by the same number.', { step: 2 }));
     }
   }
   const raw = { n: a.n * b.n, d: a.d * b.d };
