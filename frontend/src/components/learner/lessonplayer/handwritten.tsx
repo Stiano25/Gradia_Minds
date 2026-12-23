@@ -24,6 +24,7 @@ export function splitDigits(text: string, className = 'tl-dg'): ReactNode[] {
     for (const seg of splitFractions(part.text)) {
       if (seg.kind === 'frac') { out.push(<Frac key={`f${k++}`} raw={seg.raw} whole={seg.whole} n={seg.n} d={seg.d} />); continue }
       if (seg.kind === 'rec') { out.push(<Rec key={`f${k++}`} raw={seg.raw} head={seg.head} rep={seg.rep} />); continue }
+      if (seg.paren) { out.push(<span key={`p${k++}`} className="tl-paren">{seg.text}</span>); continue }
       let at = 0
       for (const m of seg.text.matchAll(NUMBER_RUN)) {
         const i = m.index ?? 0

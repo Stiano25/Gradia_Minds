@@ -253,9 +253,17 @@ export function Eq({ rows, rowOffset = 0, size, values, hl, rings, tapRole, onTa
               </span>
             )
           } else {
-            nodes.push(
+            const isFr = (t?: string) => /^\d+\/\d+$/.test(t ?? '')
+            const opens = part.t.endsWith('(') && isFr(row[i + 1]?.t) && !!row[i + 2]?.t.startsWith(')')
+            const closes = part.t.startsWith(')') && isFr(row[i - 1]?.t) && !!row[i - 2]?.t.endsWith('(')
+            const plainPart = part.t.slice(closes ? 1 : 0, opens ? -1 : undefined)
+            if (closes) nodes.push(<span key={`c${i}`} className="tl-paren">)</span>)
+            if (opens) {
+              if (plainPart) nodes.push(<span key={i} data-pid={pid} className={`tl-txt ${tone} ${hlc}`.trim()}><Fx text={pp(plainPart)} /></span>)
+              nodes.push(<span key={`o${i}`} className="tl-paren">(</span>)
+            } else if (plainPart) nodes.push(
               <span key={i} data-pid={pid} className={`tl-txt ${tone} ${hlc} ${/^[,.;:)!?]/.test(part.t) ? 'glue' : ''}`.replace(/\s+/g, ' ').trim()}>
-                <Fx text={pp(part.t)} />
+                <Fx text={pp(plainPart)} />
               </span>
             )
           }

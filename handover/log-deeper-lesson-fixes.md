@@ -214,3 +214,10 @@ Lessons: claims reworded (FRAC-7.05 s4, FRAC-7.08 s12, FRAC-7.09 s4); questions 
 One new mistake id: POW-7.05/m17 "gave one side instead of the distance round" (replaces m9 on the distance-round parts of t-std-two-parts and t-exam-carpet). No id renamed or removed.
 
 After checking the changed screens in the player, `frontend/src/components/learner/lessonplayer/tile.css` was adjusted: more room under a stacked fraction for its handwritten note, raised numbers set a little lower, and the raised index keeps its small size on practice questions (16^(1/2) was drawing full size over the words above it).
+
+## Four drawing and wording faults (shared code)
+
+- `mathFraction.ts`, `mathRuns.ts`, `ReadAid.tsx`: a number written with a space or comma (100 000, 1,000) stays one number under a fraction bar. POW-9.10 screen 10 had drawn 1/100 000 as 1/100 followed by 000.
+- `mathFraction.ts`, `mathFraction.tsx`, `handwritten.tsx`, `TileParts.tsx`, `tile.css`: brackets round one stacked fraction are as tall as the fraction.
+- `tile.css`: more room over a fraction index on practice questions, and handwritten notes now sit below a tappable stacked fraction.
+- `INT-9.01.screens.json` (re-exported): the rule on screen 12 is now "Adding two negatives: the answer stays negative. Multiplying two negatives: the answer is positive."

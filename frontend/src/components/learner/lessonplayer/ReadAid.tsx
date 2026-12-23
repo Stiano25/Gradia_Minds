@@ -115,7 +115,7 @@ type Tok = { kind: 'plain' | 'pill' | 'num'; text: string; trail: string }
 function tokenize(body: string): Tok[] {
   const out: Tok[] = []
   // A mixed number (2 1/2) and a bracketed power with spaces (a^(m × n)) stay one word, so they can be drawn whole.
-  const re = /\[\[([^\]]+)\]\](\S*)|\{([^}]+)\}(\S*)|\d{1,3} \d{1,4}\/\d{1,4}(?![\w/])\S*|[^\s[{]*\^\((?:[^()]|\([^()]*\))*\)\S*|\S+/g
+  const re = /\[\[([^\]]+)\]\](\S*)|\{([^}]+)\}(\S*)|\d{1,4}\/\d{1,3}(?:[ \u00a0]\d{3})+(?!\d)\S*|\d{1,3} \d{1,4}\/\d{1,4}(?![\w/])\S*|[^\s[{]*\^\((?:[^()]|\([^()]*\))*\)\S*|\S+/g
   let m: RegExpExecArray | null
   while ((m = re.exec(body))) {
     if (m[1] !== undefined) out.push({ kind: 'pill', text: m[1], trail: m[2] })

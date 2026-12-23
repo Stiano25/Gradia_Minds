@@ -35,7 +35,7 @@ export function fractionNodes(text: string, plain: (s: string) => ReactNode = (s
     p.sup ? [<sup key={`s${j}`} className="tl-sup">{p.text}</sup>] : splitFractions(p.text).map((s, i) =>
       s.kind === 'frac' ? <Frac key={`${j}.${i}`} raw={s.raw} whole={s.whole} n={s.n} d={s.d} /> :
       s.kind === 'rec' ? <Rec key={`${j}.${i}`} raw={s.raw} head={s.head} rep={s.rep} /> :
-      <span key={`${j}.${i}`} className="tl-fr-t">{plain(s.text)}</span>
+      <span key={`${j}.${i}`} className={s.paren ? 'tl-paren' : 'tl-fr-t'}>{plain(s.text)}</span>
     )
   )
 }
@@ -45,7 +45,8 @@ export function Fx({ text }: { text: string }) {
   return <>{splitRaised(text).flatMap((p, j) =>
     p.sup ? [<sup key={`s${j}`} className="tl-sup">{p.text}</sup>] : splitFractions(p.text).map((s, i) =>
       s.kind === 'frac' ? <Frac key={`${j}.${i}`} raw={s.raw} whole={s.whole} n={s.n} d={s.d} /> :
-      s.kind === 'rec' ? <Rec key={`${j}.${i}`} raw={s.raw} head={s.head} rep={s.rep} /> : s.text
+      s.kind === 'rec' ? <Rec key={`${j}.${i}`} raw={s.raw} head={s.head} rep={s.rep} /> :
+      s.paren ? <span key={`${j}.${i}`} className="tl-paren">{s.text}</span> : s.text
     )
   )}</>
 }
