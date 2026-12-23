@@ -133,15 +133,20 @@ export function product(x, y, kind, part, { cancel, area, why } = {}) {
   s.push(check(`What is ${sum}?`, [...new Set([right, ...slips])].filter((t, i) => !i || t !== right).slice(0, 3), right,
     `${right}. Tops together, then bottoms together.`, 'Multiply the tops. Then multiply the bottoms too.',
     { step: tops, only: 1, is: sum, draw: { lines: [`${sum} = ?`] } }));
-  s.push(work('Multiply the tops.', { lines: [`${a.n} × ${b.n} = ${raw.n}`] }, 'This is the new top number.', { step: tops }));
-  s.push(work('Multiply the bottoms.', { lines: [`${a.d} × ${b.d} = ${raw.d}`] }, 'Bottoms multiply too. Never add them.', { step: bottoms }));
   const mine = kind === 'mixed'
     ? { 1: 'Change to improper fractions first. Then multiply.', 2: 'Whole number times the bottom, then add the top.', 3: 'Keep the whole part of both numbers.', 4: 'Multiply the bottoms as well as the tops.' }
     : { 1: 'This is times, not add. Multiply the tops as they are.', 2: 'Multiply the bottoms as well as the tops.', 3: 'Multiply the bottoms. Do not add them.', 4: 'Do not flip. Flipping is for dividing.' };
   const low = mixedTxt(raw);
-  s.push(work('Put the top over the bottom.', { lines: [`${sum} = ${right === final ? `[${right}]` : right}`] },
-    low === right ? `The answer is ${final}.` : 'Now check if it can be written more simply.',
-    { step: bottoms, ...(right === final && { ans: final }), ...mineFor(part, mine) }));
+  const shown = `${sum} = ${right === final ? `[${right}]` : right}`;
+  const said = low === right ? `The answer is ${final}.` : 'Now check if it can be written more simply.';
+  const last = { step: bottoms, ...(right === final && { ans: final }), ...mineFor(part, mine) };
+  // Tops and bottoms share a screen when they are one step of the lesson. The result is written once.
+  if (tops === bottoms) {
+    s.push(work('Multiply tops, then bottoms.', { lines: [`${a.n} × ${b.n} = ${raw.n}`, `${a.d} × ${b.d} = ${raw.d}`, shown] }, said, last));
+  } else {
+    s.push(work('Multiply the tops.', { lines: [`${a.n} × ${b.n} = ${raw.n}`] }, 'This is the new top number.', { step: tops }));
+    s.push(work('Multiply the bottoms.', { lines: [`${a.d} × ${b.d} = ${raw.d}`, shown] }, said, last));
+  }
   s.push(...tidy(raw, final, gcd(raw.n, raw.d) > 1 ? 2 : kind === 'mixed' ? 3 : 2));
   return { s, line: `${sum} = ${right}`, res: raw };
 }

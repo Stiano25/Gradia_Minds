@@ -159,3 +159,16 @@ test('RATIO-8.07: a rounded value must be the true rounding, and an exact one mu
   exact.done.draw.lines = ['10 ÷ 4 ≈ 2.5'];
   assert.match(checkBreakdown(exact, facts).join('; '), /is exact/);
 });
+
+test('the checker rejects a result found twice', () => {
+  // A check that only the slipped learner gets, handed to everyone although a screen works out the same result.
+  const { bd, facts } = sample('FRAC-8.02', (b) => b.s.some((s) => s.t === 'check' && s.only && s.ins.startsWith('What is') && b.s.some((w) => w.t === 'work' && !w.only && w.draw.lines?.some((l) => l.includes(`${s.is} =`)))));
+  assert.deepEqual(checkBreakdown(bd, facts), [], 'the untouched breakdown passes');
+  const twice = structuredClone(bd);
+  delete twice.s.find((s) => s.t === 'check' && s.only && s.ins.startsWith('What is') && twice.s.some((w) => w.t === 'work' && !w.only && w.draw.lines?.some((l) => l.includes(`${s.is} =`)))).only;
+  assert.ok(checkBreakdown(twice, facts).some((e) => e.includes('works out')));
+  const again = structuredClone(bd);
+  const at = again.s.findIndex((w) => w.t === 'work' && !w.only && w.draw.lines?.some((l) => /[+−×÷][^=]*=/.test(l)));
+  again.s.splice(at + 1, 0, structuredClone(again.s[at]));
+  assert.ok(checkBreakdown(again, facts).some((e) => e.includes('same sum again')));
+});

@@ -53,7 +53,7 @@ function walk({ text, qty, amt, qtyT, amtT, after = {}, asked, top, per, many, b
     s.push(work('Share what is left over.', { lines: [`${rem} ÷ ${num(qty)} = ${part}`, `${floor} + ${part} = *${ans}*`] }, 'Sharing the rest gives a decimal.', { step: 1, ...slips }));
   }
   s.push(check('Which unit goes with your answer?', [rate, flipped], rate, `Yes: ${rate}.`, `You shared among the ${many}, so it is for one ${per}.`, { step: 2 }));
-  s.push(work('Say the rate with its units.', { lines: [`${num(amt)} ÷ ${num(qty)} = [${ans}]`] }, `This is in ${money ? 'KSh' : top}, for one ${per}.`, { step: 2, ans: served.answer }));
+  s.push(work('Say the rate with its units.', { lines: [`[${ans}]`] }, `This is in ${money ? 'KSh' : top}, for one ${per}.`, { step: 2, ans: served.answer }));
   return {
     text: seg,
     ...shorten(seg, [key('qty', qtyT, 'y'), money ? ' cost ' : ' and ', key('amt', amtT, 'g'), '. Find ', key('asked', brief, 'u'), '.']),

@@ -134,6 +134,48 @@ export function drawnAnswer(sc, answer) {
   return l === `[${a}]` || l.endsWith(`= [${a}]`) || l.endsWith(`= ${a}`) || l.endsWith(`≈ [${a}]`);
 }
 
+// ---------- each result is found once ----------
+const bare = (t) => String(t).replace(/[*[\]]/g, '').replace(/,/g, '').replace(/-/g, '−').trim();
+const linesOf = (sc) => [...(sc.draw?.lines ?? []), sc.draw?.cap ?? ''].filter(Boolean).map(bare);
+
+/** The work screen, seen by every learner, that already finds what a check asks. */
+export function foundElsewhere(bd, sc) {
+  const right = bare(sc.o?.[sc.r] ?? '');
+  if (!right) return null;
+  const asked = sc.is ?? /^What is (.+)\?$/.exec(sc.ins)?.[1];
+  const side = /^(left|right)( end)?$/i.exec(right)?.[1];
+  return bd.s.find((w) => {
+    if (w.t !== 'work' || w.only) return false;
+    const lines = linesOf(w);
+    // "a + b = c": the sum asked, then its value further along.
+    if (asked && lines.some((l) => {
+      const sides = l.split(/[=→≈]/).map((x) => x.trim());
+      const at = sides.indexOf(bare(asked));
+      return at >= 0 && sides.indexOf(right, at + 1) > at;
+    })) return true;
+    if (w.step !== sc.step) return false;
+    // The answer of the check is the whole of a line: a part of the sum to do first, a number to read off, or "... is *x*".
+    if (/\d/.test(right) && lines.some((l) => l === right || l === `First: ${right}` || l.endsWith(` is ${right}`))) return true;
+    // Which way, or which end, said in words.
+    return !!side && new RegExp(`moves? ${side}|${side} of 0|${side} end`, 'i').test(`${w.ins} ${w.after}`);
+  }) ?? null;
+}
+
+// Work screens that only find again what earlier ones have found.
+function againErrors(bd) {
+  const out = [];
+  const seen = new Set();
+  for (const sc of bd.s.filter((x) => x.t === 'work' && !x.only)) {
+    const results = linesOf(sc).filter((l) => /^[^=]*[+−×÷][^=]*=/.test(l));
+    if (results.length && results.every((l) => seen.has(l))) out.push(`"${sc.ins}" works the same sum again`);
+    // "a/b × c/d = e/f" on its own, after the tops and the bottoms were each multiplied.
+    const m = results.length === 1 && linesOf(sc).length === 1 && /^(\d+)\/(\d+) × (\d+)\/(\d+) = (\d+)\/(\d+)$/.exec(results[0]);
+    if (m && seen.has(`${m[1]} × ${m[3]} = ${m[5]}`) && seen.has(`${m[2]} × ${m[4]} = ${m[6]}`)) out.push(`"${sc.ins}" puts together a product already found`);
+    results.forEach((l) => seen.add(l));
+  }
+  return out;
+}
+
 // The person a "Who ..., A or B?" question picks: the one whose number, read in the question, is the answer.
 function winnerOf(text, answer) {
   const m = /\bWho\b[^?]*?, (\p{Lu}\p{L}+) or (\p{Lu}\p{L}+)\?/u.exec(text);
@@ -456,6 +498,13 @@ export function checkBreakdown(bd, { text, answer, earlier, distractors, steps }
   }
 
   errors.push(...shapeErrors(bd));
+
+  // 11. Each result is found once. Only the learner whose step slipped also gets the check about it.
+  for (const sc of bd.s.filter((x) => x.t === 'check' && !x.only)) {
+    const w = foundElsewhere(bd, sc);
+    if (w) errors.push(`check "${sc.ins}" asks what "${w.ins}" works out`);
+  }
+  errors.push(...againErrors(bd));
 
   // Wording limits.
   if (bd.s.some((sc) => sc.t === 'tap' && sc.after.includes('That is what you must find'))) bad('a tap line says nothing about this question');

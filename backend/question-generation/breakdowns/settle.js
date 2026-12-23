@@ -1,6 +1,6 @@
 // Run on every built breakdown, before the checker: rules that hold for every lesson family.
 // The checker (../breakdowns-check.js) proves them again from the written file with its own code.
-import { givesAway } from '../breakdowns-check.js';
+import { givesAway, foundElsewhere } from '../breakdowns-check.js';
 
 // A check must not be answered by its own screen. The short question often writes the sum being asked for:
 // show the full question there. Where the question itself says the answer, there is nothing to ask.
@@ -76,6 +76,32 @@ function wording(bd) {
   for (const sc of bd.s) {
     for (const f of ['ins', 'after', 'ok', 'no']) if (sc[f]) sc[f] = ofOne(sc[f]);
     for (const k of Object.keys(sc.mine || {})) sc.mine[k] = ofOne(sc.mine[k]);
+  }
+}
+
+// Each result is found once. A check whose result a screen works out for everyone is left to the learner
+// whose step slipped; with no step to slip, it goes.
+function oneFind(bd) {
+  for (const sc of bd.s.filter((x) => x.t === 'check' && !x.only)) {
+    const w = foundElsewhere(bd, sc);
+    if (!w) continue;
+    if (sc.step !== undefined) sc.only = 1;
+    else {
+      if (sc.mine) w.mine = { ...sc.mine, ...w.mine };
+      bd.s.splice(bd.s.indexOf(sc), 1);
+    }
+  }
+}
+
+// A sum already worked is not written out again: the later screen keeps only the number it now states.
+function restate(bd) {
+  const seen = new Set();
+  for (const sc of bd.s.filter((x) => x.t === 'work' && !x.only)) {
+    const lines = sc.draw?.lines;
+    if (!lines) continue;
+    const sums = lines.map((l) => l.replace(/[*[\]]/g, '')).filter((l) => /^[^=]*[+−×÷][^=]*=/.test(l));
+    if (sums.length === 1 && lines.length === 1 && seen.has(sums[0])) sc.draw = { lines: [`[${sums[0].split('=').at(-1).trim()}]`] };
+    sums.forEach((l) => seen.add(l));
   }
 }
 
@@ -160,6 +186,8 @@ export function settle(bd, served, steps) {
   wording(bd);
   unask(bd, steps);
   placeNotes(bd, served);
+  oneFind(bd);
+  restate(bd);
   teach(bd);
   unrepeat(bd);
   howTaps(bd);

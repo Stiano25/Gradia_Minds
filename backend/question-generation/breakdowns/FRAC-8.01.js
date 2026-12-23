@@ -52,16 +52,19 @@ function reciprocal(x, part, tapped, { asked, sum, sub }) {
   s.push(work('Swap the top and the bottom.', { lines: [`${over} → ${flipped}`] }, `${flipped} is the partner of ${x.t}.`, { step: 1 }));
   s.push(check(`What is ${over} × ${flipped}?`, ['1', `${all + 1}/${all}`], '1', '1. The top and bottom are the same.',
     'Multiply the tops, then the bottoms.', { step: 2, only: 1, is: `${over} × ${flipped}`, draw: { lines: [`${over} × ${flipped} = ?`] } }));
-  s.push(work('Check: multiply the two numbers.', { lines: [`${over} × ${flipped} = ${all}/${all} = 1`] }, `They make 1, so ${flipped} is right.`, { step: 2 }));
+  s.push(work('Check: multiply the two numbers.', { lines: [`${over} × ${flipped} = ${all}/${all} = 1`] }, `A number times its reciprocal makes 1, so ${flipped} is right.`, { step: 2 }));
   if (sum) {
     s.push(work('Dividing 1 is the same as flipping.', { lines: [`1 ÷ ${over} = 1 × ${flipped}`] }, 'To divide, multiply by the reciprocal.', { step: 3 }));
   }
   const low = reduce(turned);
   const chain = [...new Set([flipped, frac(low), final])];
   chain[chain.length - 1] = `[${final}]`;
-  const why = flipped === final ? `The answer is ${final}.` : low.d === 1 ? 'A bottom of 1 means a whole number.' : final === frac(low) ? 'Same amount, smaller numbers.' : 'Take the whole ones out of the top.';
-  const ins = flipped === final ? 'So the answer is the flipped one.' : low.d === 1 ? 'Write it as a whole number.' : 'Write it as simply as possible.';
-  s.push(work(ins, { lines: [chain.join(' = ')] }, why, { step: 1, ans: final, ...mineFor(part, MINE_R) }));
+  // Where the flipped number is the answer, the last screen already stands: no line that only repeats it.
+  if (flipped === final) Object.assign(s.at(-1), { ans: final, ...mineFor(part, MINE_R) });
+  else {
+    const why = low.d === 1 ? 'A bottom of 1 means a whole number.' : final === frac(low) ? 'Same amount, smaller numbers.' : 'Take the whole ones out of the top.';
+    s.push(work(low.d === 1 ? 'Write it as a whole number.' : 'Write it as simply as possible.', { lines: [chain.join(' = ')] }, why, { step: 1, ans: final, ...mineFor(part, MINE_R) }));
+  }
   const done = { draw: { lines: [`${over} × ${flipped} = 1`, flipped === final ? `[${final}]` : `${flipped} = [${final}]`] }, sub };
   return whole1(tapped, [{ k: 'x', t: x.t, m: 'g' }, ' × ? = 1'], s, done, final);
 }

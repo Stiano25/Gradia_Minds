@@ -1,4 +1,4 @@
-# RATIO-R.01 · basic percentages (e.g. 10% of 350, 25% as a fraction)
+# RATIO-R.01 · Basic percentages (e.g. 10% of 350, 25% as a fraction)
 Family: Ratio, rates, proportion, percentages (RATIO) · Level R.1 · Hard prerequisites: none (refresher) · Bands 4/5/3 · KICD-checked · Status: generated draft from RATIO-8.05-GOLD
 **Why this node:** this is a Grade 6 refresher. "Per cent" means "out of 100", so a percentage is just a fraction with 100 on the bottom. The famous wrong answers are multiplying by the percentage number (350 × 30) and writing 30% as 0.03. It feeds percentage change (8.7), interest, trade and probability.
 

@@ -62,10 +62,9 @@ function screens(text, a, phrase, part, { product } = {}) {
     4: 'Both numbers move: top goes down, bottom goes up.',
   });
   const plain = flipped === final;
-  s.push(work('Check: multiply the two numbers.', { lines: [chain] }, `They make 1, so ${flipped} is right.`, { step: 2 }));
-  if (plain) {
-    s.push(work('So the reciprocal is the flipped one.', { lines: [`[${final}]`] }, `The answer is ${final}.`, { step: 0, ans: final, ...mine }));
-  } else {
+  s.push(work('Check: multiply the two numbers.', { lines: [chain] }, `A number times its reciprocal makes 1, so ${flipped} is right.`,
+    { step: 2, ...(plain && { ans: final, ...mine }) }));
+  if (!plain) {
     const steps = [...new Set([flipped, fracTxt(low), final])];
     steps[steps.length - 1] = `[${final}]`;
     const why = low.d === 1 ? 'A bottom of 1 means a whole number.' : final === fracTxt(low) ? 'Same amount, smaller numbers.' : 'Take the whole ones out of the top.';

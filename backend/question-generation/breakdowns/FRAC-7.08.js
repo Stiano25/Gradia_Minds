@@ -70,9 +70,8 @@ export function times(a, b, step, extra = {}) {
     check(`What is ${sum}?`, [right, ...slips.slice(0, 2)], right,
       `${right}. Tops together, then bottoms together.`, 'Multiply the tops. Then multiply the bottoms too.',
       { step, only: 1, is: sum, draw: { lines: [`${sum} = ?`] } }),
-    work('Multiply the tops.', { lines: [`${a.n} × ${b.n} = ${raw.n}`] }, 'This is the new top number.', { step }),
-    work('Multiply the bottoms.', { lines: [`${a.d} × ${b.d} = ${raw.d}`] }, 'Bottoms multiply too. Never add them.', { step }),
-    work('Put the top over the bottom.', { lines: [`${sum} = ${right}`] }, raw.d === 1 ? 'A bottom of 1 means a whole number.' : 'Now it is one fraction.', { step, ...extra }),
+    work('Multiply tops, then bottoms.', { lines: [`${a.n} × ${b.n} = ${raw.n}`, `${a.d} × ${b.d} = ${raw.d}`, `${sum} = ${right}`] },
+      raw.d === 1 ? 'A bottom of 1 means a whole number.' : 'Tops together, bottoms together. Never add the bottoms.', { step, ...extra }),
   ];
   return { s, raw, line: `${sum} = ${right}` };
 }
@@ -84,7 +83,7 @@ export function finish(product, final, step, mine) {
   if (after.length) Object.assign(after.at(-1), mine);
   else {
     if (frac(product.raw) !== final) throw new Error(`worked out ${frac(product.raw)}, the answer is ${final}`);
-    Object.assign(last, { ans: final, draw: { lines: [product.line.replace(/= [^=]*$/, `= [${final}]`)] }, after: `The answer is ${final}.`, ...mine });
+    Object.assign(last, { ans: final, draw: { lines: [...last.draw.lines.slice(0, -1), product.line.replace(/= [^=]*$/, `= [${final}]`)] }, after: `The answer is ${final}.`, ...mine });
   }
   return [...product.s, ...after];
 }
@@ -120,9 +119,11 @@ function share(x, k, part, tapped, { sub, quick } = {}) {
     check('One share is which part of it?', [`1/${k}`, `${k}/1`], `1/${k}`,
       `1/${k}. One out of ${k} equal parts.`, `There are ${k} equal parts and you take one.`, { step: 1, only: 1, is: `1 ÷ ${k}`, draw: { lines: [`${x.t} ÷ ${k}`] } }),
     work('So flip, and change ÷ to ×.', { lines: [`${xt} ÷ ${k}/1 = ${xt} × 1/${k}`] }, `Sharing by ${k} is the same as taking 1/${k}.`, { step: 1 }),
-    ...(quick ? [work('The quick method uses only the bottom.', { lines: [`${x.d} × ${k} = ${x.d * k}`] }, `The top stays ${x.n}. The new bottom is ${x.d * k}.`, { step: 2 })] : []),
+    ...(quick ? [work('The quick method uses only the bottom.', { lines: [`${x.d} × ${k} = ${x.d * k}`, `${xt} ÷ ${k} = ${x.n}/${x.d * k}`] }, `The top stays ${x.n}. The new bottom is ${x.d * k}.`, { step: 2 })] : []),
   ];
   const product = times(x, one, 2);
+  // After the quick method, the long multiplying is only for the learner who slipped on it.
+  if (quick && frac(product.raw) !== part.answer) product.s.at(-1).only = 1;
   s.push(...finish(product, part.answer, 3, mineFor(part, MINE)));
   return whole1(tapped, divShort(x, K), s, closing(`${xt} × 1/${k} = ${frac(product.raw)}`, part.answer, sub), part.answer);
 }

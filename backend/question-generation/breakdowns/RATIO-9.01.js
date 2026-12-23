@@ -52,7 +52,7 @@ function walk({ text, start, want, changes, asked, ans, served }) {
     const [n, d] = factors[i];
     s.push(check(`Which factor goes with the ${c.name}?`, [`${n}/${d}`, `${d}/${n}`], `${n}/${d}`, `${n}/${d}, because it is ${c.dir}.`,
       c.dir === 'direct' ? 'Direct: new number on top, old below.' : 'Indirect: old number on top, new below.', { step: 2, only: 1, is: `${n} ÷ ${d}` }));
-    s.push(work(`Write the factor for the ${c.name}.`, { lines: [`${num(n)} ÷ ${num(d)} = *${n}/${d}*`] },
+    s.push(work(`Write the factor for the ${c.name}.`, { lines: [`${c.name}: ${num(n)} ÷ ${num(d)} = *${n}/${d}*`] },
       c.dir === 'direct' ? 'Direct, so it is new over old.' : 'Indirect, so it is old over new.', { step: 2 }));
   });
   // Multiply: through a whole number on the way where there is one.

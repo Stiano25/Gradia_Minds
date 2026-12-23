@@ -202,7 +202,7 @@ export function signScreens(x, y, step, served, lines = {}) {
       'A number with no minus in front is plus.', { step }),
     check('Do the two signs match?', ['Yes', 'No'], same ? 'Yes' : 'No',
       x === y ? `Yes. Both are ${x < 0 ? 'minus' : 'plus'}.` : `${same ? 'Yes' : 'No'}. ${each}.`,
-      'Look for a minus in front of each number.', { step, draw: pair }),
+      'Look for a minus in front of each number.', { step, only: 1, draw: pair }),
     check('Will the answer be plus or minus?', ['Plus', 'Minus'], sign,
       `${sign}. ${same ? 'Same' : 'Different'} signs give ${sign.toLowerCase()}.`,
       `The signs are ${same ? 'the same' : 'different'}. Which rule is that?`, { step, draw: pair, ...mineFor(served, lines) }),

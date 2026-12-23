@@ -38,7 +38,7 @@ function fit(W, b, part, tapped, { sub, named = true }) {
     check(`What is ${W} × ${d}?`, [`${all}`, `${W + d}`, `${all + 1}`], `${all}`, `${all}. ${W} lots of ${d}.`, `Times, not add: ${W} lots of ${d}.`,
       { step: 2, only: 1, is: `${W} × ${d}`, draw: { lines: [`${W} × ${d} = ?`] } }),
     work(n > 1 ? 'Multiply, then divide.' : 'Multiply.', { lines: [`${W} × ${d} = ${all}`, ...(n > 1 ? [`${all} ÷ ${n} = ${final}`] : [])] },
-      n > 1 ? `Times ${d} first, then divide by ${n}.` : `${W} times ${d} gives ${all}.`, { step: 2 }),
+      n > 1 ? `Times ${d} first, then divide by ${n}.` : `${W} times ${d} gives ${all}.`, { step: 2, only: 1 }),
     work('Check that it makes sense.', { lines: [`${W} ÷ ${bt} = [${final}]`] }, `More than ${W}, because each piece is smaller than one whole.`,
       { step: 3, ans: final, ...mineFor(part, MINE) }),
   ];

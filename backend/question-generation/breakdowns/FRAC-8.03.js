@@ -227,7 +227,7 @@ function firstCheck(root, served) {
   const m = mineFor({ distractors: (served.distractors || []).filter((d) => d.value === mixedTxt(value)) }, { 1: `That skips the bracket. That is how ${mixedTxt(value)} came.` });
   return check('What do you work out first?', [right, wrong], right,
     nested ? `The bracket inside: ${right}.` : `The bracket: ${right}.`,
-    nested ? 'Start with the bracket inside the other bracket.' : 'That is not the bracket. The bracket comes first.', m);
+    nested ? 'Start with the bracket inside the other bracket.' : 'That is not the bracket. The bracket comes first.', { ...m, step: 1, only: 1 });
 }
 
 // ---------- word questions ----------
