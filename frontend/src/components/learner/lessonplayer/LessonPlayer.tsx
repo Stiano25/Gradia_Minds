@@ -776,7 +776,7 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
 
       {p.phase === 'confirm' && (
         <section className="tl-sec-plain">
-          <h2 className="font-heading text-2xl font-bold leading-snug">
+          <h2 className="text-center font-heading text-2xl font-bold leading-snug">
             {p.confirmVia === 'weDo' ? 'Good work. Now try some on your own.' : 'Correct. Straight to the rounds.'}
           </h2>
           {p.confirmVia === 'weDo' ? (
