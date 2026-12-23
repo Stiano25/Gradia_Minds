@@ -1,5 +1,5 @@
 // "Show me" for POW-9.02: cube roots by prime factors. Split into primes, share each power by 3, multiply what is left.
-import { num, mark, asks, key, check, work, mineFor, tid, given, used, build, find, times, named } from './pow-lib.js';
+import { num, mark, asks, key, check, work, mineFor, tid, given, used, build, find, times, named, drawBox } from './pow-lib.js';
 import { indexForm } from './pow-root.js';
 
 const mul = (a, b, end = false) => (a === 10 || b === 10 ? [`${num(a)} × ${num(b)} = ${end ? `[${num(a * b)}]` : num(a * b)}`] : times(a, b, end));
@@ -17,7 +17,7 @@ const MEANING = (under) => [
     'Yes. It goes backwards from a cube.', 'The small 3 on the sign means cube.', { step: 0 }),
 ];
 const EDGE = (n, what) => [
-  work('How a cube is filled.', { lines: ['Edge × edge × edge'] }, `Go backwards to find one ${what}.`, { step: 0 }),
+  work('How a cube is filled.', drawBox('?', num(n)), `Go backwards to find one ${what}.`, { step: 0 }),
   check(`Which one finds the ${what} from the volume?`, [`∛${n}`, `${n} ÷ 3`, `√${n}`], `∛${n}`, 'Yes. A cube root undoes cubing.', 'Which undoes three equal edges?', { step: 0 }),
 ];
 

@@ -1203,9 +1203,17 @@ button.tl-seg::before { content: ""; position: absolute; inset: -16px -1.5px; }
 .tl-root.tl-dark .tl-bd-card.work:has(.tl-bd-shape) { padding-block: 12px 10px; }
 .tl-root.tl-dark .tl-bd-card.work:has(.tl-bd-shape) .tl-bd-q { margin-top: 6px; font-size: 15px; line-height: 1.45; }
 .tl-root.tl-dark .tl-bd-card.work:has(.tl-bd-shape) :is(.tl-bd-ins, .tl-bd-work) { margin-top: 6px; }
-.tl-root.tl-dark .tl-bd-shape.cube { max-height: 25vh; }
+.tl-root.tl-dark .tl-bd-shape.cube { max-height: 31vh; }
+.tl-root.tl-dark .tl-bd-shape:is(.square, .box, .tri) { max-height: 27vh; }
+.tl-root.tl-dark .tl-bd-shape:is(.square, .box, .tri) text { font-size: 23px; }
+.tl-root.tl-dark .tl-bd-shape:is(.square, .box, .tri) text.in { fill: #14111F; font-size: 24px; }
+.tl-root.tl-dark .tl-bd-shape:is(.square, .box, .tri) text.end { fill: #027A3B; font-size: 36px; }
+.tl-root.tl-dark .tl-bd-shape .bar { stroke: #14111F; stroke-width: 2.4; }
+.tl-root.tl-dark .tl-bd-shape .seam { fill: none; stroke: #fff; stroke-width: 1.6; stroke-linejoin: round; }
+.tl-root.tl-dark .tl-bd-shape .long { fill: none; stroke: #06B455; stroke-width: 6; stroke-linecap: round; }
+.tl-root.tl-dark .tl-bd-shape .lid-in { animation: tl-bd-drop .45s cubic-bezier(.34, 1.4, .64, 1) .15s both; }
 .tl-root.tl-dark .tl-bd-shape.cube text { font-size: 24px; }
-.tl-root.tl-dark .tl-bd-shape.ladder { max-height: min(29vh, 320px); }
+.tl-root.tl-dark .tl-bd-shape.ladder { max-height: min(33vh, 340px); }
 .tl-root.tl-dark .tl-bd-shape.ladder text { font-size: 22px; }
 .tl-root.tl-dark .tl-bd-shape.ladder text.end { font-size: 40px; }
 .tl-root.tl-dark .tl-bd-shape .floor { fill: rgba(20, 17, 31, .14); filter: blur(4px); }
@@ -1228,10 +1236,10 @@ button.tl-seg::before { content: ""; position: absolute; inset: -16px -1.5px; }
 .tl-root.tl-dark .tl-bd-shape .ask { fill: none; stroke: #06B455; stroke-width: 3; }
 @keyframes tl-bd-drop { from { opacity: 0; transform: translateY(-14px); } }
 @media (min-width: 768px) and (min-height: 700px) {
-  .tl-root.tl-dark .tl-bd-shape:is(.grid, .cube, .ladder) { max-width: 460px; max-height: 38vh; }
+  .tl-root.tl-dark .tl-bd-shape:is(.grid, .cube, .ladder, .square, .box, .tri) { max-width: 460px; max-height: 38vh; }
   .tl-root.tl-dark .tl-bd-card.work:has(.tl-bd-shape) .tl-bd-q { font-size: 18px; }
 }
-@media (prefers-reduced-motion: reduce) { .tl-root.tl-dark .tl-bd-shape :is(.row, .layer, .lid) { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .tl-root.tl-dark .tl-bd-shape :is(.row, .layer, .lid, .lid-in) { animation: none; } }
 
 /* Keep a closing bracket clear of the raised number just inside it, and of the arrow to that number. */
 .tl-root.tl-dark .tl-stage .tl-eq .tl-txt.tl-br-after { margin-left: .2em; }

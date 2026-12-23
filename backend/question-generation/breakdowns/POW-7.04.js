@@ -1,5 +1,5 @@
 // "Show me" for POW-7.04: square root of a whole number. What times itself, find it, check by squaring.
-import { num, mark, asks, key, check, work, mineFor, tid, given, used, build, find, times, named } from './pow-lib.js';
+import { num, mark, asks, key, check, work, mineFor, tid, given, used, build, find, times, named, drawSquare, squareUnit, tileGrid } from './pow-lib.js';
 import { MEANING, findRoot, indexForm, rootSlips } from './pow-root.js';
 
 const metres = (v, u) => `${num(v)} ${u}`;
@@ -31,7 +31,7 @@ function side(r, part, text, u, thing, { notes, sub, extra = {} } = {}) {
     marks: [given('n', area, `Tap the area of the ${thing}.`, `The space inside is ${n}.`, extra), asks(phrase, 'How long one edge is.')],
     short: ['Area ', key('n', area, 'g'), '. Find the ', key('asked', phrase, 'u'), '.'],
     s: [
-      work('Area of a square: side × side.', { lines: [`Here side × side = ${n}`.replace(' = ', ' must make ')] }, 'So the side is the square root.', { step: 0 }),
+      work('Area of a square: side × side.', drawSquare('?', squareUnit(text, num(n))), 'So the side is the square root.', { step: 0 }),
       check('Which one finds the side from the area?', [`√${n}`, `${n} × 2`, `${n} ÷ 4`], `√${n}`, `Yes. Root ${n}: the number times itself.`, 'Which undoes side × side?', { step: 0 }),
       ...findRoot(n, r, part, notes ? { notes } : {}),
     ],
@@ -115,7 +115,7 @@ function tiles(a, b, part, text) {
     s: [
       work('(a) and (b) asked for both sides.', { lines: [`√${a * a} = ${a}`, `√${b * b} = ${b}`] }, 'Tiles go in rows along the floor.', { step: 3 }),
       check(`How many ${a} cm tiles fit along ${b} cm?`, [...new Set([k - 1, k, k + 1])].map(String), String(k), `${k} tiles fit in one row.`, `How many lots of ${a} make ${b}?`, { step: 3, is: `${b} ÷ ${a}` }),
-      work('Count the rows too.', { lines: [`${k} rows of ${k}`, `${k} × ${k} = [${k * k}]`] }, 'The floor is square, so rows match.', { step: 3, ans: String(k * k), ...mineFor(part, {
+      work('Count the rows too.', tileGrid(k, { lines: [`${k} rows of ${k}`, `${k} × ${k} = [${k * k}]`] }, `${k} × ${k} = [${k * k}]`), 'The floor is square, so rows match.', { step: 3, ans: String(k * k), ...mineFor(part, {
         10: `${k} is one row. There are ${k} rows.`, 8: `Divide the floor side by the tile side first.`, 13: `${k} rows of ${k}, so multiply, not add.`,
       }) }),
     ],

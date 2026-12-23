@@ -295,6 +295,24 @@ test('"a zero goes in front" is rejected where no zero is added', () => {
   assert.ok(checkBreakdown(broken, facts).some((e) => e.includes('no zero is put in front')));
 });
 
+test('a drawing whose numbers are not the question\'s is rejected', () => {
+  for (const [node, kind, change] of [
+    ['POW-7.04', 'grid', (d) => { d.grid.side += 1; d.cap = 'Count them.'; }],
+    ['POW-7.03', 'square', (d) => { d.square.side = '7.77'; }],
+    ['POW-9.01', 'cube', (d) => { d.cube.side += 1; }],
+    ['POW-9.02', 'box', (d) => { d.box.inside = '999,999'; }],
+    ['POW-8.02', 'ladder', (d) => { d.ladder.long += 1; }],
+    ['POW-8.02', 'tri', (d) => { d.tri.a += 1; }],
+  ]) {
+    const has = (x) => x.s.some((s) => s.draw?.[kind]);
+    const { bd, facts } = sample(node, has);
+    assert.deepEqual(checkBreakdown(bd, facts), [], node);
+    const broken = structuredClone(bd);
+    change(broken.s.find((s) => s.draw?.[kind]).draw);
+    assert.ok(checkBreakdown(broken, facts).some((e) => e.includes('does not match the question')), `${node} ${kind}`);
+  }
+});
+
 test('a check whose chart names the place it asks for is rejected', () => {
   const asks = (s) => s.t === 'check' && s.ins.startsWith('Which place ') && s.draw?.chart;
   const { bd, facts } = sample('DEC-7.01', (x) => x.s.some(asks));

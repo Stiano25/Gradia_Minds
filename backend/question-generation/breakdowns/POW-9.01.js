@@ -1,5 +1,5 @@
 // "Show me" for POW-9.01: cubes. Write three copies, multiply two, then multiply once more.
-import { num, check, work, mineFor, tid, given, used, asks, key, build, times, named } from './pow-lib.js';
+import { num, check, work, mineFor, tid, given, used, asks, key, build, times, named, drawSquare, drawBox, tileGrid, blocks } from './pow-lib.js';
 import { dec } from './lib.js';
 
 const mul = (a, b, end = false) => (a === 10 || b === 10 ? [`${num(a)} × ${num(b)} = ${end ? `[${num(a * b)}]` : num(a * b)}`] : times(a, b, end));
@@ -15,7 +15,7 @@ const MEANING = (n) => [
   check(`Which sum gives the cube of ${n}?`, [`${n} × ${n} × ${n}`, `${n} × 3`, `${n} × ${n}`], `${n} × ${n} × ${n}`, `Yes. Three ${n}s multiplied.`, 'Count the copies being multiplied.', { step: 0 }),
 ];
 const VOLUME = (n, thing) => [
-  work('How to fill a cube.', { lines: ['Edge × edge × edge'] }, 'All three edges are the same length.', { step: 0 }),
+  work('How to fill a cube.', blocks(n, drawBox(n)), 'All three edges are the same length.', { step: 0 }),
   check(`Which sum gives the ${thing}?`, [`${n} × ${n} × ${n}`, `${n} × 3`, `${n} × ${n}`], `${n} × ${n} × ${n}`, 'Yes. Length, width and height.', 'A cube has three directions.', { step: 0 }),
 ];
 // The two multiplications, ending on the answer.
@@ -113,7 +113,7 @@ function floor(n, part, text) {
     part, shown: text,
     marks: [given('n', `edges of ${n} m`, 'Tap the length of each edge.', `Every edge is ${n} metres.`), asks('area of the floor', 'The flat square you stand on.')],
     s: [
-      work('The floor is one square face.', { lines: ['Edge × edge'] }, 'A flat face uses two edges.', { step: 1 }),
+      work('The floor is one square face.', tileGrid(n, drawSquare(n)), 'A flat face uses two edges.', { step: 1 }),
       check('Which sum gives the floor?', [`${n} × ${n}`, `${n} + ${n}`, `${n} × ${n} × ${n}`], `${n} × ${n}`, 'Yes. Two edges.', 'The floor is flat. It has no height.', { step: 1 }),
       work('Multiply the two edges.', { lines: [`${n} × ${n} = [${f}]`] }, 'The answer is in square metres.', { step: 1, ans: part.answer, ...mineFor(part, { 1: 'Times the edge by itself, not two.', 4: 'Do not add. Multiply the two edges.' }) }),
     ],

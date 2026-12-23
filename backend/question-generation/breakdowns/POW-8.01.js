@@ -1,5 +1,5 @@
 // "Show me" for POW-8.01: squares and square roots from tables. Table number and ten part, read, scale back.
-import { num, mark, asks, key, check, work, mineFor, tid, given, used, build, find, named } from './pow-lib.js';
+import { num, mark, asks, key, check, work, mineFor, tid, given, used, build, find, named, drawSquare } from './pow-lib.js';
 import { dec, trim } from './lib.js';
 
 // ---------- what the tables give ----------
@@ -108,7 +108,7 @@ function area(x, a, t, part, text, side, thing, unit) {
     marks: [used('n', side, `Tap the side of the ${thing}.`, `Each side is ${side}.`), howMark(text), asks(phrase, 'Side times side.')],
     short: ['Side ', key('n', side, 'y'), '. Find ', ...(phrase === 'its area' ? [] : ['the ']), key('asked', phrase, 'u'), ' with tables.'],
     s: [
-      work('Area of a square: side × side.', { lines: [`So you need ${x}^2`] }, 'The table of squares does this.', { step: 0 }),
+      work('Area of a square: side × side.', drawSquare(`${x} ${unit === 'metres' ? 'm' : 'cm'}`, '?'), 'The table of squares does this.', { step: 0 }),
       ...squareSteps(x, a, t, part, part.answer),
     ],
     lines: [`${x}^2 ${squareOf(a).sign} [${part.answer}]`], sub: `The area is about ${big(part.answer)} square ${unit}.`,
@@ -123,7 +123,7 @@ function sideOf(x, a, c, part, text) {
     marks: [given('n', areaTxt, 'Tap the area of the plot.', `The space inside is ${x}.`), howMark(text), asks(phrase, 'How long one edge is.')],
     short: ['Area ', key('n', areaTxt, 'g'), '. Find the ', key('asked', phrase, 'u'), ' with tables.'],
     s: [
-      work('Side × side gives the area.', { lines: [`So the side is √${x}`] }, 'The table of roots finds it.', { step: 0 }),
+      work('Side × side gives the area.', drawSquare('?', `${x} m²`), 'The table of roots finds it.', { step: 0 }),
       ...rootSteps(x, a, c, part, part.answer),
     ],
     lines: [`√${x} ${rootOf(a).sign} [${part.answer}]`], sub: `One side is about ${part.answer} metres.`,

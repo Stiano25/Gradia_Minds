@@ -538,6 +538,30 @@ function noteErrors(bd) {
   return out;
 }
 
+// A drawing must be the numbers of this question: never a grid or cube with the wrong count, never a label from elsewhere.
+function shapeDrawingErrors(bd, question) {
+  const out = [];
+  const read = (t) => (String(t).replace(/,/g, '').match(/\d+(\.\d+)?/g) || []).map(Number);
+  const asked = new Set(read(question));
+  const sums = [...bd.s.flatMap((sc) => [...(sc.o?.[sc.r] === undefined ? [] : [sc.o[sc.r]]), ...(sc.draw?.lines ?? []), sc.draw?.cap ?? '']), ...(bd.done.draw?.lines ?? [])].join(' | ').replace(/[,[\]]/g, '');
+  for (const sc of [...bd.s, bd.done]) {
+    const d = sc.draw;
+    if (!d) continue;
+    const cap = String(d.cap ?? '').replace(/,/g, '');
+    const known = (label) => label === undefined || label === '?' || read(label).every((v) => asked.has(v) || read(cap).includes(v));
+    const bad = (what) => out.push(`the ${what} drawing on "${sc.ins}" does not match the question`);
+    // The count drawn must be the count multiplied: the same number twice (or three times) in the sums.
+    const times = (n, k) => new RegExp(`(?<![\\d.])${Array(k).fill(n).join(' × ')}(?![\\d.])`).test(sums);
+    if (d.grid && !(Number.isInteger(d.grid.side) && d.grid.side >= 2 && d.grid.side <= 12 && times(d.grid.side, 2))) bad('grid');
+    if (d.cube && !(Number.isInteger(d.cube.side) && d.cube.side >= 2 && d.cube.side <= 5 && times(d.cube.side, 3))) bad('cube');
+    if (d.square && !(known(d.square.side) && known(d.square.inside))) bad('square');
+    if (d.box && !(known(d.box.side) && known(d.box.inside))) bad('plain cube');
+    if (d.ladder && !(asked.has(d.ladder.long) && known(String(d.ladder.out)) && d.ladder.out < d.ladder.long && d.ladder.up === '?')) bad('ladder');
+    if (d.tri && !(asked.has(d.tri.a) && asked.has(d.tri.b))) bad('triangle');
+  }
+  return out;
+}
+
 // ---------- the checks ----------
 export function checkBreakdown(bd, { text, answer, earlier, stem, distractors, steps } = {}) {
   const errors = [];
@@ -564,6 +588,7 @@ export function checkBreakdown(bd, { text, answer, earlier, stem, distractors, s
     if (d.cap) groups.push([d.cap]);
     for (const b of d.bars || []) { if (b.l !== undefined) groups.push([b.l]); if (b.who) groups.push([b.who]); }
     for (const r of d.chart?.rows || []) { groups.push([r.n]); if (r.tag) groups.push([r.tag]); }
+    for (const v of [d.square?.side, d.square?.inside, d.box?.side, d.box?.inside]) if (v !== undefined) groups.push([v]);
   };
   for (const sc of bd.s) {
     for (const f of ['ins', 'after', 'ok', 'no', 'ans', 'name']) if (sc[f] !== undefined) groups.push([sc[f]]);
@@ -804,6 +829,7 @@ export function checkBreakdown(bd, { text, answer, earlier, stem, distractors, s
 
   errors.push(...shapeErrors(bd, steps));
   errors.push(...noteErrors(bd));
+  for (const e of shapeDrawingErrors(bd, [text, ...[earlier ?? []].flat().map((x) => x?.prompt ?? x?.text ?? '')].join(' '))) bad(e);
 
   // 11. Each result is found once. Only the learner whose step slipped also gets the check about it.
   for (const sc of bd.s.filter((x) => x.t === 'check' && !x.only)) {

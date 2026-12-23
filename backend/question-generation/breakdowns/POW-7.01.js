@@ -1,5 +1,5 @@
 // "Show me" for POW-7.01: square a whole number. The small 2 means two copies, multiplied.
-import { num, mark, asks, key, check, work, mineFor, tid, given, used, build, find, times, named } from './pow-lib.js';
+import { num, mark, asks, key, check, work, mineFor, tid, given, used, build, find, times, named, tileGrid, drawSquare } from './pow-lib.js';
 
 const sq = (n) => `${n}^2`;
 const two = (n) => `${n} × ${n}`;
@@ -60,13 +60,13 @@ function rows(n, part, text) {
   });
 }
 
-const AREA = () => meaning(['Area of a square: side × side', 'All four sides are the same length'], 'So the side is written twice.');
+const AREA = (side) => work('What squaring means.', drawSquare(side, '?'), 'So the side is written twice.', { step: 0 });
 // The area of a square plot or board.
 function area(n, part, text, unit, { marks, short, subject }) {
   return build({
     part, shown: text, marks, short,
     s: [
-      AREA(),
+      AREA(`${n} ${unit.includes('centi') ? 'cm' : 'm'}`),
       which('Which sum gives the area?', n, `Yes. Side × side: ${two(n)}.`),
       multiply(n, part, { 1: `Area is ${two(n)}, not ${n} × 2.`, 2: `Multiply the side by itself. Do not add 2.`, 3: `Do not put a 2 after ${n}. Multiply.`, 4: `That is one row short of ${two(n)}.` }),
     ],
@@ -155,7 +155,7 @@ function fit(n, k, part, text) {
     s: [
       work('Fit boards in rows.', { lines: ['First count along one side', 'Then count the rows'] }, 'The boards go side by side, with no gaps.', { step: 0 }),
       check(`How many ${n} cm sides fit along ${k} cm?`, ['1', '2', '3'], String(along), `${along} boards fit in one row.`, `${n} + ${n} makes ${k}.`, { step: 1, is: `${k} ÷ ${n}`, draw: { lines: [`${k} ÷ ${n} = ?`] } }),
-      work('Count the rows too.', { lines: [`${along} rows of ${along}`, `${along} × ${along} = [${along * along}]`] }, 'The big board is just as tall as it is wide.', { step: 2, ans: String(along * along), ...mineFor(part, {
+      work('Count the rows too.', tileGrid(along, { lines: [`${along} rows of ${along}`, `${along} × ${along} = [${along * along}]`] }, `${along} × ${along} = [${along * along}]`), 'The big board is just as tall as it is wide.', { step: 2, ans: String(along * along), ...mineFor(part, {
         11: 'Fitting means dividing, not taking the areas away.', 12: `${along} is one row only. There are ${along} rows.`,
       }) }),
     ],

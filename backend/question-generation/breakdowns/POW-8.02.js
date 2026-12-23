@@ -1,5 +1,5 @@
 // "Show me" for POW-8.02: squares and roots by calculator. Choose the key, key what is inside, round at the end.
-import { num, mark, asks, key, check, work, mineFor, tid, given, used, build, find, named } from './pow-lib.js';
+import { num, mark, asks, key, check, work, mineFor, tid, given, used, build, find, named, drawSquare, squareUnit } from './pow-lib.js';
 import { dec, trim, read } from './lib.js';
 
 const isqrt = (n) => { if (n < 2n) return n; let x = n, y = (x + 1n) / 2n; while (y < x) { x = y; y = (x + n / x) / 2n; } return x; };
@@ -84,7 +84,7 @@ function rootOne(n, part, text, { side = false } = {}) {
   return build({
     part, shown: text, marks,
     short: side ? ['Area ', key('n', `${n} m^2`, 'g'), '. Find the ', key('asked', phrase, 'u'), ', ', key('dp', find(text, /\d decimal places?/), 'u'), '.'] : [key('n', phrase, 'g'), ' to ', key('dp', find(text, /\d decimal places?/), 'u'), '.'],
-    s: [...(side ? [work('A side is the root of the area.', { lines: [`Side of this square: √${n}`] }, 'Side × side gives the area back.', { step: 0 })] : [KEYS()]), pickRoot(side ? 'the side' : `√${n}`), ...finish(`${n}`, n, 0, dp, part)],
+    s: [...(side ? [work('A side is the root of the area.', drawSquare('?', squareUnit(text, num(n))), 'Side × side gives the area back.', { step: 0 })] : [KEYS()]), pickRoot(side ? 'the side' : `√${n}`), ...finish(`${n}`, n, 0, dp, part)],
     lines: [`√${n} ≈ [${part.answer}]`], sub: side ? `One side is about ${part.answer} metres.` : `√${n} is about ${part.answer}.`,
   });
 }
@@ -101,7 +101,7 @@ function squared(x, part, text, unit) {
     part, shown: text, marks,
     short: word ? ['Side ', key('n', `${x} ${unit}`, 'y'), '. Find the ', key('asked', phrase, 'u'), '.'] : [key('n', shownX, 'g'), ': use the x² key.'],
     s: [
-      word ? work('Area of a square: side × side.', { lines: [`So you need ${shownX}`] }, 'That is the side squared.', { step: 0 }) : KEYS(),
+      word ? work('Area of a square: side × side.', drawSquare(`${x} ${unit}`, '?'), 'That is the side squared.', { step: 0 }) : KEYS(),
       pickSquare(),
       work('Key in the number.', { lines: [`You type ${x}`] }, 'Keep any point, then press x² once.', { step: 1, ...mineFor(part, slips) }),
       work('Press equals and copy the screen.', { lines: [`${x}^2 = [${part.answer}]`] }, 'Nothing needs rounding here.', { step: 2, ans: part.answer, ...mineFor(part, slips) }),
@@ -118,7 +118,7 @@ function diagonal(L, W, part, text) {
     marks: [used('L', `${L} m long`, 'Tap the length of the pitch.', `One side is ${L} metres.`), used('W', `${W} m wide`, 'Tap the width of the pitch.', `The other side is ${W} metres.`), asks(phrase, 'Straight across, corner to corner.'), roundMark(text)],
     short: ['Pitch ', key('L', `${L} m long`, 'y'), ', ', key('W', `${W} m wide`, 'y'), '. Find ', key('asked', phrase, 'u'), ' corner to corner.'],
     s: [
-      work('The run cuts across a right angle.', { lines: ['Run squared: length squared plus width squared'] }, 'This is Pythagoras: the long side of a triangle.', { step: 0 }),
+      work('The run cuts across a right angle.', { tri: { a: Number(L), b: Number(W), unit: 'm' }, cap: 'Run squared: length squared plus width squared' }, 'This is Pythagoras: the long side of a triangle.', { step: 0 }),
       check('Which one finds the straight run?', [`√(${L}^2 + ${W}^2)`, `${L} + ${W}`, `√(${L}^2) + √(${W}^2)`], `√(${L}^2 + ${W}^2)`, 'Yes. One root over both squares.', 'Square both, add, then take one root.', { step: 0, ...mineFor(part, slips) }),
       work('Key everything under the root.', { lines: [`${L}^2 = ${num(L * L)}`, `${W}^2 = ${num(W * W)}`, `${num(L * L)} + ${num(W * W)} = ${num(total)}`] }, 'Close the bracket before you press equals.', { step: 1, ...mineFor(part, slips) }),
       ...finish(num(total), total, 0, 2, part),
@@ -176,8 +176,8 @@ function ladder(L, F, part, text, pulled) {
     ],
     short: pulled ? ['Ladder ', key('L', `${l} m long`, 'y'), ', foot ', key('O', `${dec(F, 1)} m out`, 'y'), ', pulled ', key('F', '0.5 m closer', 'y'), '. Find the ', key('asked', 'new height', 'u'), '.'] : ['Ladder ', key('L', `${l} m long`, 'y'), ', foot ', key('F', `${dec(F, 1)} m out`, 'y'), '. Find ', key('asked', phrase, 'u'), '.'],
     s: [
-      work('Wall, ground and ladder make a triangle.', { lines: ['Height squared: ladder squared take away foot squared'] }, 'This is Pythagoras, with a right angle below.', { step: 0 }),
-      ...(pulled ? [work('Find the new distance out.', { lines: [`${dec(F, 1)} − 0.5 = ${f}`] }, `The foot is now ${f} metres out.`, { step: 0 })] : []),
+      work('Wall, ground and ladder make a triangle.', { ladder: { long: Number(l), out: Number(dec(F, 1)), up: '?', unit: 'm' }, cap: 'Height squared: ladder squared take away foot squared' }, 'This is Pythagoras, with a right angle below.', { step: 0 }),
+      ...(pulled ? [work('Find the new distance out.', { ladder: { long: Number(l), out: Number(f), up: '?', unit: 'm' }, cap: `${dec(F, 1)} − 0.5 = ${f}` }, `The foot is now ${f} metres out.`, { step: 0 })] : []),
       check('Which one finds the height?', [`√(${l}^2 − ${f}^2)`, `√(${l}^2 + ${f}^2)`, `${l} − ${f}`], `√(${l}^2 − ${f}^2)`, 'Yes. The ladder is longest, so take away.', 'The ladder is the longest side.', { step: 0 }),
       work('Key everything under the root.', { lines: [`${l}^2 = ${dec(L * L, 2)}`, `${f}^2 = ${dec(foot * foot, 2)}`, `${dec(L * L, 2)} − ${dec(foot * foot, 2)} = ${trim(dec(total, 2))}`] }, 'Close the bracket before you press equals.', { step: 1, ...mineFor(part, slips) }),
       ...finish(trim(dec(total, 2)), total, 2, 2, part),

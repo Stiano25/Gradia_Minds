@@ -14,6 +14,9 @@ export type Draw =
   | { grid: { side: number; unit?: string }; cap?: string }
   | { cube: { side: number; unit?: string }; cap?: string }
   | { ladder: { long: number; out: number; up: string; unit: string }; cap?: string }
+  | { square: { side: string; inside?: string }; cap?: string }
+  | { box: { side: string; inside?: string }; cap?: string }
+  | { tri: { a: number; b: number; unit: string }; cap?: string }
   | { chart: PlaceChart; cap?: string }
   | { bars: Bar[]; cap?: string }
   | { lines: string[]; dim?: 1 }

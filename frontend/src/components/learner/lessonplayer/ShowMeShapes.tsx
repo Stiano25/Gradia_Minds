@@ -42,7 +42,7 @@ export function SquareGrid({ draw }: { draw: Extract<Draw, { grid: unknown }> })
 /** side × side × side as blocks, built layer by layer; the top layer lifts off in yellow: one layer. */
 export function BlockCube({ draw }: { draw: Extract<Draw, { cube: unknown }> }) {
   const { side, unit } = draw.cube
-  const w = 112 / side, h = w * 0.56, d = w * 1.08 // half width, half depth, height of one block
+  const w = 104 / side, h = w * 0.56, d = w * 1.08 // half width, half depth, height of one block
   const lift = d * 0.9, cx = 160, top = 24 + lift
   const p = (i: number, j: number, k: number) => [cx + (i - j) * w, top + (i + j) * h + (side - k) * d]
   const face = (q: number[][], fill: string) => <polygon points={pts(q)} fill={fill} />
@@ -68,7 +68,7 @@ export function BlockCube({ draw }: { draw: Extract<Draw, { cube: unknown }> }) 
   const [lx, ly] = p(0, side, 0), [mx, my] = p(side, side, 0), [rx, ry] = p(side, 0, 0)
   const label = `${side}${unit ? ` ${unit}` : ''}`
   return (
-    <svg className="tl-bd-shape cube" viewBox={`0 0 320 ${bottom + 34}`} role="img" aria-label={`A cube made of ${side} layers. Each layer is ${side} rows of ${side} blocks.`}>
+    <svg className="tl-bd-shape cube" viewBox={`0 0 320 ${bottom + 50}`} role="img" aria-label={`A cube made of ${side} layers. Each layer is ${side} rows of ${side} blocks.`}>
       <ellipse className="floor" cx={cx} cy={bottom - h * 0.6} rx={side * w * 1.08} ry={side * h * 0.55} />
       {Array.from({ length: side - 1 }, (_, k) => <g key={k} className="layer" style={at(k)}>{layer(k, false)}</g>)}
       {/* what the lifted layer uncovers */}
@@ -80,9 +80,11 @@ export function BlockCube({ draw }: { draw: Extract<Draw, { cube: unknown }> }) 
         </g>
       ))}
       <g className="lid">{layer(side - 1, true)}</g>
-      <text x={(lx + mx) / 2 - 20} y={(ly + my) / 2 + 22}>{label}</text>
-      <text x={(mx + rx) / 2 + 20} y={(my + ry) / 2 + 22}>{label}</text>
-      <text x={rx + 30} y={ry - ((side - 1) * d) / 2}>{label}</text>
+      <text x={(lx + mx) / 2 - 30} y={(ly + my) / 2 + 36}>{label}</text>
+      <text x={(mx + rx) / 2 + 30} y={(my + ry) / 2 + 36}>{label}</text>
+      {/* the height covers every layer, the lifted one too */}
+      <path className="rule" d={`M${rx + 7} ${ry}h6V${ry - side * d - lift}h-6`} />
+      <text x={rx + 34} y={ry - (side * d + lift) / 2}>{label}</text>
     </svg>
   )
 }
@@ -99,7 +101,7 @@ export function Ladder({ draw }: { draw: Extract<Draw, { ladder: unknown }> }) {
   const rail = (o: number) => ({ x1: wallX - uy * o, y1: headY + ux * o, x2: footX - uy * o, y2: floorY + ux * o })
   const rungs = 11
   return (
-    <svg className="tl-bd-shape ladder" viewBox={`24 2 ${Math.max(footX + 40, (wallX + footX) / 2 + 112) - 24} 270`} role="img" aria-label={`A ladder ${long} ${unit} long leans on a wall. Its foot is ${out} ${unit} from the wall.`}>
+    <svg className="tl-bd-shape ladder" viewBox={`24 2 ${Math.max(footX + 40, (wallX + footX) / 2 + 112) - 24} 288`} role="img" aria-label={`A ladder ${long} ${unit} long leans on a wall. Its foot is ${out} ${unit} from the wall.`}>
       <defs>
         <linearGradient id="tl-ld-w" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#D9D4C8" /><stop offset="1" stopColor="#F1EDE3" /></linearGradient>
         <linearGradient id="tl-ld-f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#E4DFD3" /><stop offset="1" stopColor="#FBFAF6" /></linearGradient>
@@ -112,19 +114,108 @@ export function Ladder({ draw }: { draw: Extract<Draw, { ladder: unknown }> }) {
       <path className="edge" d={`M${wallX} 6V${floorY}H${footX + 28}`} />
       <path className="square" d={`M${wallX} ${floorY - 14}h14v14`} />
       <ellipse className="floor" cx={footX + 6} cy={floorY + 3} rx="18" ry="3.5" />
-      <g className="lean">
+      <clipPath id="tl-ld-c"><rect x={wallX} y="0" width="320" height={floorY} /></clipPath>
+      <g clipPath="url(#tl-ld-c)"><g className="lean">
         <line className="rail back" {...rail(-7)} />
         {Array.from({ length: rungs }, (_, i) => {
           const f = (i + 0.7) / (rungs + 0.4), x = wallX + (footX - wallX) * f, y = headY + (floorY - headY) * f
           return <line key={i} className="rung" x1={x + uy * 7} y1={y - ux * 7} x2={x - uy * 7} y2={y + ux * 7} />
         })}
         <line className="rail" {...rail(7)} />
-      </g>
+      </g></g>
       <path className="ask" d={`M${wallX - 9} ${headY}h-7v${floorY - headY}h7`} />
       <text className="end" x={wallX - 40} y={(headY + floorY) / 2}>{up}</text>
       <path className="rule" d={`M${wallX} ${floorY + 24}v6h${footX - wallX}v-6`} />
-      <text x={(wallX + footX) / 2} y={floorY + 41}>{out} {unit}</text>
+      <text x={(wallX + footX) / 2} y={floorY + 49}>{out} {unit}</text>
       <text x={(wallX + footX) / 2 + 16} y={(headY + floorY) / 2 - 24} textAnchor="start" style={{ textAnchor: 'start' }}>{long} {unit}</text>
+    </svg>
+  )
+}
+
+const sideText = (side: string) => (side === '?' ? 'an unknown length' : side)
+
+// A label inside a shape, with a fraction stacked as the rest of the player shows it.
+function Inside({ x, y, text }: { x: number; y: number; text: string }) {
+  const f = /^(\d+)\/(\d+)(?: (.+))?$/.exec(text)
+  if (!f) return <text className="in" x={x} y={y}>{text}</text>
+  const [, top, bottom, unit] = f, w = Math.max(top.length, bottom.length) * 15 + 6, mid = unit ? x - 18 : x
+  return (
+    <g>
+      <text className="in" x={mid} y={y - 17}>{top}</text>
+      <path className="bar" d={`M${mid - w / 2} ${y}h${w}`} />
+      <text className="in" x={mid} y={y + 19}>{bottom}</text>
+      {unit && <text className="in" x={mid + w / 2 + 24} y={y}>{unit}</text>}
+    </g>
+  )
+}
+
+/** A square with its sides labelled, for numbers too big or too broken to count in tiles. */
+export function PlainSquare({ draw }: { draw: Extract<Draw, { square: unknown }> }) {
+  const { side, inside } = draw.square
+  const x = 62, y = 40, S = 220
+  return (
+    <svg className="tl-bd-shape square" viewBox="0 0 320 278" role="img" aria-label={`A square. Each side is ${sideText(side)}.${inside ? ` Inside: ${inside}.` : ''}`}>
+      <defs><linearGradient id="tl-ps-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8EF0B5" /><stop offset="1" stopColor="#17BC5B" /></linearGradient></defs>
+      <ellipse className="floor" cx={x + S / 2} cy={y + S + 13} rx={S / 2 + 8} ry="9" />
+      <g className="lid-in">
+        <rect className="under g" x={x} y={y + 6} width={S} height={S} rx="14" />
+        <rect x={x} y={y} width={S} height={S} rx="14" fill="url(#tl-ps-g)" />
+        <rect className="shine" x={x + 16} y={y + 10} width={S - 32} height="9" rx="4.5" />
+      </g>
+      {inside && <Inside x={x + S / 2} y={y + S / 2} text={inside} />}
+      <path className="rule" d={`M${x} ${y - 9}v-6h${S}v6`} />
+      <text className={side === '?' ? 'end' : undefined} x={x + S / 2} y={y - 30}>{side}</text>
+      <path className="rule" d={`M${x - 9} ${y}h-6v${S}h6`} />
+      <text className={side === '?' ? 'end' : undefined} x={x - 34} y={y + S / 2} transform={side === '?' ? undefined : `rotate(-90 ${x - 34} ${y + S / 2})`}>{side}</text>
+    </svg>
+  )
+}
+
+/** A cube with its three edges labelled. */
+export function PlainCube({ draw }: { draw: Extract<Draw, { box: unknown }> }) {
+  const { side, inside } = draw.box
+  const cx = 160, w = 100, h = 54, d = 112, top = 16
+  const t = [cx, top], l = [cx - w, top + h], m = [cx, top + 2 * h], r = [cx + w, top + h]
+  const down = ([x, y]: number[]) => [x, y + d]
+  const q = side === '?' ? 'end' : undefined
+  return (
+    <svg className="tl-bd-shape box" viewBox="0 0 320 290" role="img" aria-label={`A cube. Each edge is ${sideText(side)}.${inside ? ` Inside: ${inside}.` : ''}`}>
+      <ellipse className="floor" cx={cx} cy={top + 2 * h + d - 6} rx={w * 0.95} ry="16" />
+      <g className="lid-in">
+        <polygon points={pts([t, r, m, l])} fill="#A9F4C8" />
+        <polygon points={pts([l, m, down(m), down(l)])} fill="#17BC5B" />
+        <polygon points={pts([m, r, down(r), down(m)])} fill="#0C8A41" />
+        <polyline className="seam" points={pts([l, m, r])} />
+        <polyline className="seam" points={pts([m, down(m)])} />
+      </g>
+      {inside && <text className="in" x={cx} y={top + h}>{inside}</text>}
+      <text className={q} x={cx - w / 2 - 22} y={top + h * 1.5 + d + 30}>{side}</text>
+      <text className={q} x={cx + w / 2 + 22} y={top + h * 1.5 + d + 30}>{side}</text>
+      <path className="rule" d={`M${cx + w + 7} ${top + h}h6v${d}h-6`} />
+      <text className={q} x={cx + w + 36} y={top + h + d / 2}>{side}</text>
+    </svg>
+  )
+}
+
+/** A right triangle: two known sides, and the long side asked for. */
+export function Triangle({ draw }: { draw: Extract<Draw, { tri: unknown }> }) {
+  const { a, b, unit } = draw.tri
+  const run = Math.max(a, b * 0.6), rise = Math.max(b, a * 0.45)
+  const k = Math.min(230 / run, 170 / rise)
+  const x0 = 64, y1 = 30 + rise * k, x1 = x0 + run * k, y0 = 30
+  return (
+    <svg className="tl-bd-shape tri" viewBox={`0 0 ${x1 + 26} ${y1 + 62}`} role="img" aria-label={`A right triangle with sides ${a} ${unit} and ${b} ${unit}. The long side is asked.`}>
+      <defs><linearGradient id="tl-tr-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFF3C4" /><stop offset="1" stopColor="#FFDF6B" /></linearGradient></defs>
+      <ellipse className="floor" cx={(x0 + x1) / 2} cy={y1 + 7} rx={(x1 - x0) / 2} ry="6" />
+      <polygon className="lid-in" points={pts([[x0, y0], [x0, y1], [x1, y1]])} fill="url(#tl-tr-g)" />
+      <path className="edge" d={`M${x0} ${y0}V${y1}H${x1}`} />
+      <path className="square" d={`M${x0} ${y1 - 14}h14v14`} />
+      <path className="long" d={`M${x0} ${y0}L${x1} ${y1}`} />
+      <text className="end" x={(x0 + x1) / 2 + 22} y={(y0 + y1) / 2 - 18}>?</text>
+      <path className="rule" d={`M${x0} ${y1 + 16}v6h${x1 - x0}v-6`} />
+      <text x={(x0 + x1) / 2} y={y1 + 46}>{a} {unit}</text>
+      <path className="rule" d={`M${x0 - 10} ${y0}h-6v${y1 - y0}h6`} />
+      <text x={x0 - 32} y={(y0 + y1) / 2} transform={`rotate(-90 ${x0 - 32} ${(y0 + y1) / 2})`}>{b} {unit}</text>
     </svg>
   )
 }

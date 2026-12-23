@@ -1,5 +1,5 @@
 // "Show me" for POW-7.05: square root of a fraction or a decimal. Root the parts, place them, check by squaring.
-import { num, mark, asks, key, check, work, mineFor, tid, given, used, build, find, named } from './pow-lib.js';
+import { num, mark, asks, key, check, work, mineFor, tid, given, used, build, find, named, drawSquare, squareUnit, tileGrid } from './pow-lib.js';
 import { dec, trim } from './lib.js';
 
 const WORDS = ['no', 'one', 'two', 'three', 'four'];
@@ -12,8 +12,8 @@ const MEANING = (under) => [
     'Yes. It goes backwards from a square.', 'A root asks what was squared.', { step: 0 }),
 ];
 const under = (x) => (x.includes('/') ? `(${x})` : x);
-const AREA = (x) => [
-  work('Area of a square: side × side.', { lines: [`Here side × side must make ${x}`] }, 'So the side is the square root.', { step: 0 }),
+const AREA = (x, text) => [
+  work('Area of a square: side × side.', drawSquare('?', squareUnit(text, x)), 'So the side is the square root.', { step: 0 }),
   check('Which one finds the side from the area?', [`√${under(x)}`, `${x} × 2`, `${x} ÷ 4`], `√${under(x)}`, 'Yes. Root it: the number times itself.', 'Which undoes side × side?', { step: 0 }),
 ];
 // "Which number times itself makes N?"
@@ -74,7 +74,7 @@ function side(part, text, thing, x, body, { unit = 'metres', after = null } = {}
     part, shown: text,
     marks: [given('n', area, `Tap the area of the ${thing}.`, `The space inside is ${x}.`, after ? { after } : {}), asks(phrase, 'How long one edge is.')],
     short: ['Area ', key('n', area, 'g'), '. Find the ', key('asked', phrase, 'u'), '.'],
-    s: [...AREA(x), ...body], lines: [`√${x.includes('/') ? `(${x})` : x} = [${part.answer}]`], sub: `One side is ${part.answer} ${unit}.`,
+    s: [...AREA(x, text), ...body], lines: [`√${x.includes('/') ? `(${x})` : x} = [${part.answer}]`], sub: `One side is ${part.answer} ${unit}.`,
   });
 }
 const fracSide = (a, b, part, text, thing, extra) => side(part, text, thing, `${a * a}/${b * b}`, fracRoot(a, b, part, fracSlips(a, b)), extra);
@@ -154,7 +154,7 @@ function cover(s1, t, m, areas, part, text) {
     short: ['Bed ', key('a', `${A} m^2`, 'y'), ', tile ', key('b', `${B} m^2`, 'y'), '. ', key('asked', 'How many tiles cover the bed', 'u'), '?'],
     s: [
       work('(c) asked for one row.', { lines: [`√${A.includes('/') ? `(${A})` : A} = ${s1}`, `√${B.includes('/') ? `(${B})` : B} = ${t}`, `${s1} ÷ ${t} = ${m}`] }, `One row has ${m} tiles. The rows match.`, { step: 3 }),
-      work('Count the rows too.', { lines: [`${m} rows of ${m}`, `${m} × ${m} = [${m * m}]`] }, 'Rows times tiles in each row.', { step: 3, ans: String(m * m), ...mineFor(part, { 13: `${m} is one row. There are ${m} rows.`, 16: `${m} rows of ${m}, so multiply, not add.`, 14: 'Count whole tiles, not metres.' }) }),
+      work('Count the rows too.', tileGrid(m, { lines: [`${m} rows of ${m}`, `${m} × ${m} = [${m * m}]`] }, `${m} × ${m} = [${m * m}]`), 'Rows times tiles in each row.', { step: 3, ans: String(m * m), ...mineFor(part, { 13: `${m} is one row. There are ${m} rows.`, 16: `${m} rows of ${m}, so multiply, not add.`, 14: 'Count whole tiles, not metres.' }) }),
     ],
     lines: [`${m} × ${m} = [${m * m}]`], sub: `${m * m} tiles cover the bed.`,
   });

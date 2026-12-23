@@ -17,6 +17,13 @@ export const named = (recipe, parts) => (args) => {
   if (bd && what) for (const sc of bd.s) if (sc.t !== 'tap' && sc.step !== undefined && !(what === 'front' && sc.step === 0)) sc.name = NAMED[what];
   return bd;
 };
+// The powers drawings. A drawing takes the place of a text screen that says the same thing.
+// Tiles and blocks are drawn only while they can be counted on a small phone; otherwise the sides are labelled.
+export const drawSquare = (side = '?', inside, cap) => ({ square: { side: String(side), ...(inside === undefined ? {} : { inside }) }, ...(cap ? { cap } : {}) });
+export const squareUnit = (text, n) => { const u = /(c?m)\^2/.exec(text); return u ? `${n} ${u[1]}²` : String(n); };
+export const drawBox = (side = '?', inside, cap) => ({ box: { side: String(side), ...(inside === undefined ? {} : { inside }) }, ...(cap ? { cap } : {}) });
+export const tileGrid = (side, fallback, cap) => (Number.isInteger(side) && side >= 2 && side <= 12 ? { grid: { side }, ...(cap ? { cap } : {}) } : fallback);
+export const blocks = (side, fallback) => (Number.isInteger(side) && side >= 2 && side <= 5 ? { cube: { side } } : fallback);
 export const tid = (template) => template.id.split('/t-')[1].split('#')[0];
 // A phrase of the question that is boxed green (a given), yellow (a number used) or a name.
 export const given = (k, t, ins, say, extra = {}) => mark(k, t, 'g', ins, say, extra);
