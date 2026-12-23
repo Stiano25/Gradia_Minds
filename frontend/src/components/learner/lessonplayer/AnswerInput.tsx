@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { ArrowRight, CornerDownLeft } from 'lucide-react'
+import { CornerDownLeft } from 'lucide-react'
 import { StatusIcon } from './FeedbackSheet'
 import type { AnswerStatus } from './FeedbackSheet'
 import { Keypad } from './Keypad'
@@ -12,6 +12,7 @@ import { hasFraction } from '@/pages/learner/player/mathFraction'
 import { fractionNodes } from './mathFraction'
 import { SavingMark } from '@/components/learner/states/States'
 import './player.css'
+import { MainButton } from '@/components/ui/MainButton'
 
 interface Props {
   value: string
@@ -165,18 +166,17 @@ export function AnswerInput({ value, onChange, onSubmit, keys, form, disabled, s
       )}
       {feedback}
         {collapse && onRetry && !disabled && (
-          <button type="button" onClick={onRetry} className="tl-enter green">
+          <MainButton onClick={onRetry} className="tl-enter green">
             Try again
-            <ArrowRight size={22} strokeWidth={3} aria-hidden="true" />
-          </button>
+          </MainButton>
         )}
         {!hideKeys && (
           <div className={hideKeysNow ? 'hidden' : ''}>
             <Keypad keys={keys} value={value} onChange={onChange} disabled={disabled} prompt={prompt} needs={needs} />
-            <button type="button" disabled={disabled || !value.trim()} onClick={onSubmit} className="tl-enter">
+            <MainButton arrow={false} disabled={disabled || !value.trim()} onClick={onSubmit} className="tl-enter">
               {submitLabel}
               <CornerDownLeft size={20} strokeWidth={2.5} aria-hidden="true" />
-            </button>
+            </MainButton>
           </div>
         )}
       </Dock>

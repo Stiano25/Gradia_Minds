@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react'
-import { Link } from 'react-router-dom'
 import { Check, CloudCheck, Lock, WifiOff, X } from 'lucide-react'
 import { Avatar } from '@/components/avatars'
 import { useAuthStore } from '@/store/useAuthStore'
 import { getQueueStatus, subscribeQueueStatus, flush as flushAnswers } from '@/pages/learner/player/answerQueue'
 import { LoginPinPad, type LoginPinResult } from '@/components/auth/LoginPinPad'
 import './states.css'
+import { GhostButton, MainButton } from '@/components/ui/MainButton'
 
 /*
  * Pages and system states agreed in the states and feedback board (chunk 3).
@@ -264,22 +264,22 @@ export function ProblemPage({ kind = 'load', title, text, onRetry, homeTo = '/le
         />
       ) : null}
       {kind === 'load' && onRetry ? (
-        <button type="button" className="st-gb ink" onClick={onRetry}>
+        <MainButton className="st-gb" arrow={false} onClick={onRetry}>
           {w.primary}
-        </button>
+        </MainButton>
       ) : kind === 'signedout' ? (
-        <button type="button" className="st-gb ink" onClick={onSignIn}>
+        <MainButton className="st-gb" onClick={onSignIn}>
           {w.primary}
-        </button>
+        </MainButton>
       ) : kind === 'notfound' ? (
-        <Link to={homeTo ?? '/learner'} className="st-gb ink">
+        <MainButton to={homeTo ?? '/learner'} className="st-gb">
           {w.primary}
-        </Link>
+        </MainButton>
       ) : null}
       {kind !== 'notfound' && homeTo ? (
-        <Link to={homeTo} className="st-tb">
+        <GhostButton to={homeTo} className="st-tb">
           Go home
-        </Link>
+        </GhostButton>
       ) : null}
     </div>
   )
@@ -414,13 +414,13 @@ export function EmptyPage({ title, text, progress, action }: EmptyProps) {
         </div>
       ) : null}
       {action?.to ? (
-        <Link to={action.to} className="st-gb">
+        <MainButton to={action.to} className="st-gb" arrow={!/^(Back|Try again)/.test(action.label)}>
           {action.label}
-        </Link>
+        </MainButton>
       ) : action ? (
-        <button type="button" className="st-gb" onClick={action.onClick}>
+        <MainButton className="st-gb" arrow={!/^(Back|Try again)/.test(action.label)} onClick={action.onClick}>
           {action.label}
-        </button>
+        </MainButton>
       ) : null}
     </div>
   )
@@ -467,12 +467,12 @@ export function LeaveSheet({ done, total, onKeep, onLeave }: { done: number; tot
         <h2>Leave this lesson?</h2>
         <p>{offline ? "Saved on this phone. We'll send them when you're online." : 'Your answers so far are saved.'}</p>
         {total > 0 ? <Segments done={done} total={total} /> : <div style={{ height: 14 }} />}
-        <button ref={keepRef} type="button" className="st-gb" onClick={onKeep}>
+        <MainButton ref={keepRef} className="st-gb" onClick={onKeep}>
           Keep going
-        </button>
-        <button type="button" className="st-tb" style={{ maxWidth: 'none' }} onClick={onLeave}>
+        </MainButton>
+        <GhostButton className="st-tb" style={{ maxWidth: 'none' }} onClick={onLeave}>
           Leave
-        </button>
+        </GhostButton>
       </div>
     </>
   )
@@ -497,9 +497,9 @@ export function ResumeBlock({ stopped, done, total, onStartAgain }: { stopped: n
         </>
       ) : null}
       {onStartAgain ? (
-        <button type="button" className="st-again" onClick={onStartAgain}>
+        <GhostButton className="st-again" onClick={onStartAgain}>
           Start again
-        </button>
+        </GhostButton>
       ) : null}
     </div>
   )

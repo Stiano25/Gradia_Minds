@@ -7,6 +7,7 @@ import { Dock, LoadError, Skeleton, Stage } from './home/parentParts'
 import {
   DAY_NAMES, formatSlot, formatTime, getTogether, saveTogether, stopTogether, togetherLink, type Together,
 } from './home/togetherApi'
+import { GhostButton } from '@/components/ui/MainButton'
 
 const HOURS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(String)
 const MINUTES = ['00', '15', '30', '45']
@@ -106,7 +107,7 @@ export const ParentTogether = () => {
   }, [childId, sample, tick])
 
   const home = togetherLink('/parent', sample)
-  const close = <Link to={home} className="ph-back" aria-label="Close"><X size={24} aria-hidden="true" /></Link>
+  const close = <Link to={home} className="mb-back ph-back" aria-label="Close"><X size={24} aria-hidden="true" /></Link>
 
   if (state.status === 'loading') return <Stage>{close}<Skeleton /></Stage>
   if (state.status === 'error') return <Stage>{close}<LoadError message="We couldn't load together time." onRetry={retry} /></Stage>
@@ -196,7 +197,7 @@ export const ParentTogether = () => {
         onClick={save}
         disabled={day === null || saving}
         arrow={day !== null}
-        ghost={together.slot && <button type="button" className="ph-ghost" onClick={stop} disabled={saving}>Stop Together time</button>}
+        ghost={together.slot && <GhostButton className="ph-ghost" onClick={stop} disabled={saving}>Stop Together time</GhostButton>}
       />
     </Stage>
   )

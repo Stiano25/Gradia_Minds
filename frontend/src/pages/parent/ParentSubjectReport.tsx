@@ -1,9 +1,10 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { Link, useLocation, useParams } from 'react-router-dom'
+import { useLocation, useParams } from 'react-router-dom'
 import { Avatar } from '@/components/avatars'
 import { Logo } from '@/components/brand/Logo'
 import { isSampleMode, loadWalkthrough, withSample, type SubjectSummary, type SampleWalkthrough } from './home/parentHomeData'
 import { BackLink, Dock, LoadError, Marked, Maths, Skeleton, Stage, useChildHome } from './home/parentParts'
+import { GhostButton } from '@/components/ui/MainButton'
 
 /** Longest a step-by-step section can be: never more than two stuck lessons get their own pages. */
 const MAX_STEP_LESSONS = 2
@@ -334,7 +335,7 @@ export const ParentSubjectReport = () => {
         label={`Download ${name}'s ${subject.name} report`}
         onClick={() => window.print()}
         arrow={false}
-        ghost={<Link to={subjectPath} className="ph-ghost">Back</Link>}
+        ghost={<GhostButton to={subjectPath} className="ph-ghost">Back</GhostButton>}
       />
     </Stage>
   )

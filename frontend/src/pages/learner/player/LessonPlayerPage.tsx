@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
+import { useNavigate, useParams } from 'react-router-dom'
 import { api } from '@/lib/api'
 import { DarkStage } from '@/components/stage/DarkStage'
 import { LessonPlayer } from '@/components/learner/lessonplayer/LessonPlayer'
 import { ReadLogGate } from '@/components/learner/lessonplayer/ReadLogPanel'
 import { Arriving, Piece, ProblemPage } from '@/components/learner/states/States'
 import type { PlayerIndexEntry, PlayerNode } from './types'
+import { GhostButton, MainButton } from '@/components/ui/MainButton'
 
 async function loadIndex(): Promise<PlayerIndexEntry[]> {
   try {
@@ -88,15 +88,12 @@ export function LessonPlayerPage() {
         framed
         footer={
           <>
-            <Link to="/learner" className="gs-btn">
+            <MainButton className="gs-btn" to="/learner">
               Go to dashboard
-              <span className="gs-chip">
-                <ArrowRight strokeWidth={2.5} aria-hidden />
-              </span>
-            </Link>
-            <button type="button" onClick={() => navigate(-1)} className="gs-ghost">
+            </MainButton>
+            <GhostButton onClick={() => navigate(-1)} className="gs-ghost">
               Back
-            </button>
+            </GhostButton>
           </>
         }
       >

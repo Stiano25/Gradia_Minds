@@ -12,6 +12,7 @@ import { Logo } from '@/components/brand/Logo'
 import { LearnerWizard, type NewLearner } from '@/pages/auth-ui/LearnerWizard'
 import '@/styles/login-flow.css'
 import '@/styles/stage.css'
+import { GhostButton, MainButton } from '@/components/ui/MainButton'
 
 // Admin accounts have no children: their own card unlocks the admin area
 const isAdminProfile = (profile?: FamilyProfile | null) => (profile?.role as string) === 'admin'
@@ -547,17 +548,17 @@ export const ProfilePicker = () => {
 
           <div className="gs-foot">
             {error ? (
-              <button type="button" className="gs-btn" onClick={() => loadProfiles()}>
+              <MainButton className="gs-btn" arrow={false} onClick={() => loadProfiles()}>
                 Try again
-              </button>
+              </MainButton>
             ) : learnersLocked && parentProfile ? (
-              <button type="button" className="gs-btn" onClick={() => handleProfileClick(parentProfile)}>
+              <MainButton className="gs-btn" onClick={() => handleProfileClick(parentProfile)}>
                 Renew plan
-              </button>
+              </MainButton>
             ) : null}
             <div className="gs-note">Gradia remembers you on this device</div>
-            <button
-              type="button"
+            <GhostButton
+             
               className="gs-ghost"
               onClick={() => {
                 logout()
@@ -565,7 +566,7 @@ export const ProfilePicker = () => {
               }}
             >
               Not your device? Sign out
-            </button>
+            </GhostButton>
           </div>
         </>
 
