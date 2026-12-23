@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { useReducedMotion } from 'framer-motion'
 import { useSearchParams } from 'react-router-dom'
-import { BadgeCheck, Clock3, LoaderCircle, Minus, Plus } from 'lucide-react'
+import { Clock3, LoaderCircle, Minus, Plus } from 'lucide-react'
 import { api, type FamilyAccessSummary, type PaymentPlan, type SubscriptionStatus } from '@/lib/api'
 import { useAuthStore } from '@/store/useAuthStore'
 import { BackLink, Dock, Stage } from './home/parentParts'
 import { useHandPhone } from './home/useHandPhone'
-import { Avatar } from '@/components/avatars'
+import { PlanConfirmed } from './PlanConfirmed'
 import type { FamilyProfile } from '@/types'
 import '@/styles/parent-settings.css'
 import { GhostButton } from '@/components/ui/MainButton'
@@ -16,12 +16,6 @@ type PaymentState = 'selecting' | 'waiting' | 'success' | 'failed'
 
 const formatDate = (date: string) =>
   new Intl.DateTimeFormat('en-KE', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(date))
-
-const confettiPieces = [
-  ['8%', '#05BE55'], ['18%', '#FFC81E'], ['28%', '#14111F'], ['40%', '#05BE55'],
-  ['52%', '#FFC81E'], ['64%', '#038A43'], ['76%', '#FFC81E'], ['88%', '#05BE55'],
-  ['14%', '#038A43'], ['34%', '#FFC81E'], ['58%', '#14111F'], ['82%', '#05BE55'],
-]
 
 export const Plans = () => {
   const { accountUser, user } = useAuthStore()
@@ -245,53 +239,14 @@ export const Plans = () => {
   }
 
   if (paymentState === 'success') {
-    const only = childrenCount === 1 ? children[0] : null
-    const stay = <GhostButton to="/parent" className="ph-ghost">Stay in parent area</GhostButton>
     return (
-      <Stage>
-        <div className="ph-center pl-state" role="status">
-          {!reduceMotion && (
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-40 overflow-hidden" aria-hidden="true">
-              {confettiPieces.map(([left, color], index) => (
-                <motion.span
-                  key={`${left}-${color}-${index}`}
-                  className="absolute top-0 h-3 w-2 rounded-sm"
-                  style={{ left, backgroundColor: color }}
-                  initial={{ y: -16, opacity: 1 }}
-                  animate={{ y: 120, opacity: 0 }}
-                  transition={{ duration: 1.4, delay: index * 0.06, repeat: 1 }}
-                />
-              ))}
-            </div>
-          )}
-          <BadgeCheck className="h-16 w-16 pl-ok" aria-hidden />
-          <h1 className="ph-h">Payment confirmed</h1>
-          <p className="ph-sub">
-            {subscription?.plan?.name || selectedPlan?.name || 'Your plan'} is ready.
-          </p>
-          {subscription && <p className="pl-strong">Access until {formatDate(subscription.ends_at)}</p>}
-          {childrenCount > 1 && (
-            <div className="pl-who">
-              <h2 id="pl-who-title">Who gets the phone?</h2>
-              <div className="pl-who-row" role="group" aria-labelledby="pl-who-title">
-                {children.map((child) => (
-                  <button key={child.id} type="button" className="pl-kid" onClick={() => handPhone(child.id)}>
-                    <Avatar id={child.avatar} name={child.name} size={72} />
-                    <span>{child.name.trim().split(/\s+/)[0]}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-        {only ? (
-          <Dock label={`Hand the phone to ${only.name.trim().split(/\s+/)[0]}`} onClick={() => handPhone(only.id)} ghost={stay} />
-        ) : childrenCount === 0 ? (
-          <Dock label="Add your child" to="/profiles" ghost={stay} />
-        ) : (
-          <div className="ph-dock"><div className="ph-dock-in">{stay}</div></div>
-        )}
-      </Stage>
+      <PlanConfirmed
+        subscription={subscription}
+        justPaid={Boolean(paymentId)}
+        planName={selectedPlan?.name}
+        kids={children}
+        onHandPhone={handPhone}
+      />
     )
   }
 

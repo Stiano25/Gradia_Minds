@@ -1,0 +1,110 @@
+/* Payment confirmed / free trial started, design A "The child". Class names start with plc- so nothing leaks.
+   Sizes follow the screen box itself (container queries), as in the approved drawing. */
+
+/* The names are drawn at weight 800, which the shared 600/700 files do not have. */
+@font-face { font-family: 'Encode Sans PLC'; font-weight: 100 900; font-style: normal; font-display: swap; src: url('/fonts/encode-sans-latin-wght-normal.woff2') format('woff2'); }
+
+.ph-col.plc-col { max-width: none; margin: 0; padding: 0; }
+
+:where(.plc, .plc *) { box-sizing: border-box; margin: 0; }
+.plc { container: plc / size; position: relative; width: 100%; height: 100vh; height: 100dvh; overflow: hidden; color: #F3F2F7; font: 400 16px/1.5 Lexend, system-ui, sans-serif; background: radial-gradient(120% 70% at 20% 0%, #2A2540 0%, #18151F 55%, #100E16 100%); -webkit-font-smoothing: antialiased; text-align: center; }
+.plc-in { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.plc-h { font: 600 30px/1.12 'Encode Sans', Lexend, sans-serif; letter-spacing: -.02em; text-wrap: balance; }
+.plc-l1 { font-size: 17px; line-height: 1.4; color: #F3F2F7; text-wrap: balance; }
+.plc-l1 b { font-weight: 600; }
+.plc-l2 { font-size: 15px; line-height: 1.4; color: #B9B6C6; margin-top: -2px; }
+.plc-q { font: 600 20px/1.2 'Encode Sans', Lexend, sans-serif; }
+.plc-txt { flex: none; padding: 24px 24px 26px; display: grid; gap: 8px; justify-items: center; }
+.plc-dock { flex: none; width: 100%; padding: 0 20px calc(14px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 4px; align-items: center; position: relative; z-index: 5; }
+
+/* The child's own world */
+.plc-world { display: block; position: relative; flex: 1; min-height: 0; overflow: hidden; border-radius: 0 0 50% 50% / 0 0 34px 34px; }
+.plc-world svg { position: absolute; display: block; }
+.plc-world .plc-bg { inset: 0; width: 100%; height: 100%; }
+/* Background props (not the flat colour or rings) stay quiet behind the name. */
+.plc-world .plc-bg > :not(rect):not(circle):not(defs) { opacity: .38; }
+/* The animal art's little dots would otherwise read as marks on the letters of the name. */
+.plc-world .plc-bg.is-animal > circle:not([opacity]) { opacity: .25; }
+.plc-world .plc-kid { left: 50%; bottom: -2%; width: min(112%, 60cqh); max-width: none; transform: translateX(-50%); overflow: visible; filter: drop-shadow(0 -2px 18px rgba(20, 17, 31, .18)); }
+.plc-letter { font-family: 'Encode Sans PLC', Lexend, sans-serif; font-weight: 800; font-size: 124px; }
+.plc-nm { position: absolute; left: 0; right: 0; top: 9.5%; font: 800 100px/1 'Encode Sans PLC', Lexend, sans-serif; letter-spacing: -.045em; white-space: nowrap; color: #14111F; }
+.plc-nm.is-white { color: #fff; }
+.plc-shade { position: absolute; inset: 0; box-shadow: inset 0 -30px 40px -20px rgba(20, 17, 31, .28); border-radius: inherit; }
+
+/* No drawn picture: the child's initial */
+.plc-world .plc-stack { position: absolute; inset: 0 0 34px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2cqh; }
+.plc-stack .plc-nm { position: static; flex: none; }
+.plc-world .plc-initial.is-one { position: static; flex: none; width: min(80%, 38cqh); height: auto; aspect-ratio: 170 / 130; animation: plc-up .8s cubic-bezier(.2, 1.25, .4, 1) .15s both; }
+.plc-cols .plc-initial.is-col { right: 4%; top: 6%; height: 88%; width: 44%; }
+.plc.is-k4 .plc-cols .plc-initial.is-col { left: 8%; right: auto; width: 84%; top: 4px; height: calc(100% - 36px); }
+
+/* Two to six children: one tap each */
+.plc.is-multi .plc-txt { padding: 44px 24px 0; }
+.plc.is-multi .plc-q { margin: 30px 0 14px; }
+.plc-cols { overflow: hidden; flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(var(--c), 1fr); grid-auto-rows: 1fr; gap: 4px; margin-bottom: 8px; }
+.plc-cols .plc-world { width: 100%; height: 100%; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; cursor: pointer; container: plc-band / size; }
+.ph-stage .plc-cols .plc-world:focus-visible { outline: 3px solid #FFC81E; outline-offset: -3px; }
+.plc-cols .plc-kid.is-col { left: auto; right: 2%; bottom: -3%; height: min(118%, 50cqw); width: auto; transform: none; }
+.plc-cols .plc-nm { right: auto; left: 24px; top: 50%; transform: translateY(-50%); font-size: min(44px, 30cqh, 17cqw); letter-spacing: -.035em; max-width: 50%; overflow: hidden; text-overflow: ellipsis; line-height: 1.25; text-align: left; }
+/* Four to six: two columns, the name on a dark strip */
+.plc.is-k4 .plc-cols .plc-nm { left: 0; right: 0; top: auto; bottom: 0; transform: none; font-size: 17px; font-weight: 600; letter-spacing: -.01em; max-width: none; background: #14111F; color: #F3F2F7; text-align: center; z-index: 2; padding: 4px 8px; }
+.plc.is-k4 .plc-cols .plc-kid.is-col { height: 92%; left: 50%; right: auto; bottom: 20px; transform: translateX(-50%); }
+
+/* No child yet */
+.plc-crowd { display: block; position: absolute; left: 50%; bottom: 0; width: min(104%, 60cqh); aspect-ratio: 1 / 1.12; transform: translateX(-50%); }
+.plc-crowd > span { display: block; position: absolute; }
+.plc-world .plc-crowd svg { position: static; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 0 10px rgba(20, 17, 31, .22)); }
+
+/* Motion */
+.plc-kid.is-one { animation: plc-rise .8s cubic-bezier(.2, 1.25, .4, 1) .15s both; }
+@keyframes plc-rise { from { transform: translate(-50%, 80%); } }
+.plc-nm.is-big { animation: plc-name .7s cubic-bezier(.23, 1, .32, 1) .45s both; }
+@keyframes plc-name { from { transform: translateY(120%); } }
+.plc-lid { transform: scaleY(0); transform-box: fill-box; transform-origin: 50% 0; animation: plc-blink .2s ease-in-out 1.35s 2; }
+@keyframes plc-blink { 50% { transform: scaleY(1); } }
+.plc-cols > * { animation: plc-up .65s cubic-bezier(.2, 1.1, .4, 1) calc(.12s * var(--i) + .1s) both; }
+@keyframes plc-up { from { transform: translateY(105%); } }
+.plc-crowd > span { animation: plc-up .6s cubic-bezier(.2, 1.2, .4, 1) calc(.08s * var(--i) + .1s) both; }
+.plc-txt > * { animation: plc-in .4s ease-out .1s both; }
+@keyframes plc-in { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .plc * { animation: none !important; transition: none !important; } }
+
+/* Short phones */
+@container plc (max-height: 700px) and (max-width: 767px) {
+  .plc-in > .plc-txt { padding: 16px 20px; gap: 5px; }
+  .plc.is-multi .plc-txt { padding-top: 26px; }
+  .plc.is-multi .plc-q { margin: 16px 0 10px; }
+  .plc-h { font-size: 26px; }
+}
+/* Tablet held upright: the phone layout, larger */
+@container plc (min-width: 700px) and (orientation: portrait) {
+  .plc-h { font-size: 42px; }
+  .plc-l1 { font-size: 21px; }
+  .plc-l2 { font-size: 18px; }
+  .plc-q { font-size: 27px; }
+  .plc .plc-in > .plc-txt { padding-top: 44px; }
+  .plc-dock { padding-bottom: 36px; }
+  .plc-cols .plc-nm { left: 56px; font-size: min(76px, 30cqh); }
+  .plc-cols .plc-kid.is-col { right: 9%; }
+  .plc.is-k4 .plc-cols .plc-initial.is-col { height: calc(100% - 44px); }
+  .plc.is-k4 .plc-cols .plc-nm { left: 0; font-size: 22px; }
+}
+/* Laptop: picture on the left, words on the right */
+@container plc (min-width: 768px) and (orientation: landscape) {
+  .plc-h { font-size: 44px; }
+  .plc-l1 { font-size: 20px; }
+  .plc-l2 { font-size: 17px; }
+  .plc-q { font-size: 26px; }
+  .plc-in { display: grid; grid-template-columns: 55fr 45fr; grid-template-rows: 1fr auto auto 1fr; }
+  .plc .plc-in > .plc-txt { grid-column: 2; grid-row: 2; padding: 0 48px 30px; gap: 12px; }
+  .plc-in > .plc-dock { grid-column: 2; grid-row: 3; }
+  .plc-in > .plc-world { grid-column: 1; grid-row: 1 / -1; border-radius: 0 56px 56px 0 / 0 50% 50% 0; }
+  .plc-world .plc-kid.is-one { width: min(94%, 96cqh); }
+  .plc-crowd { width: min(90%, 86cqh); }
+  .plc-world .plc-stack { inset: 0; }
+  .plc-world .plc-initial.is-one { width: min(80%, 62cqh); }
+  .plc.is-multi .plc-cols { grid-column: 1; grid-row: 1 / -1; margin: 0; }
+  .plc.is-multi .plc-q { margin: 14px 0 0; }
+  .plc-cols .plc-kid.is-col { right: 8%; }
+  .plc-cols .plc-nm { left: 48px; font-size: min(72px, 30cqh, 15cqw); }
+}
