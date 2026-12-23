@@ -495,7 +495,7 @@
         ]
       },
       "rule": {
-        "text": "add-and-keep rule\nis not for ×",
+        "text": "Adding two negatives:\nthe answer stays negative.\nMultiplying two negatives:\nthe answer is positive.",
         "say": "Times has its own sign rule."
       }
     },

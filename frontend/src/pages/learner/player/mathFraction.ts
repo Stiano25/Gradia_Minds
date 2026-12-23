@@ -2,13 +2,15 @@
 // Never use on marking or stored data. No imports, so `node --experimental-strip-types` can run the check script.
 
 export type FracSeg =
-  | { kind: 'text'; text: string }
+  | { kind: 'text'; text: string; paren?: true }
   | { kind: 'frac'; raw: string; whole: string; n: string; d: string }
   | { kind: 'rec'; raw: string; head: string; rep: string }
 
 // Not part of a longer number, word, date (12/05/2024), decimal (0.5/2) or unit (km/h has no digits so never matches).
 const NOT_AFTER = '(?<![\\w/.,])'
-const FRACTION = `(?:(?<whole>\\d{1,3}) )?(?<n>\\d{1,4})\\/(?<d>\\d{1,9}[⁰¹²³⁴⁵⁶⁷⁸⁹]*)(?![\\w/]|[.,]\\d)`
+// 100 000 and 1,000 are one number: a fraction never stops at the space or comma inside it.
+const GROUPED = `\\d{1,3}(?:[ ,\\u00a0]\\d{3})+`
+const FRACTION = `(?:(?<whole>\\d{1,3}) )?(?<n>\\d{1,4})\\/(?<d>(?:${GROUPED}|\\d{1,9})[⁰¹²³⁴⁵⁶⁷⁸⁹]*)(?![\\w/]|[.,]\\d)`
 const RECURRING = `(?<head>\\d+\\.\\d*)\\((?<rep>\\d+)\\)(?![\\w(])`
 const FIND = new RegExp(`${NOT_AFTER}(?:${RECURRING}|${FRACTION})`, 'g')
 
@@ -27,7 +29,30 @@ export function splitFractions(text: string): FracSeg[] {
   }
   if (!out.length) return [{ kind: 'text', text }]
   if (at < text.length) out.push({ kind: 'text', text: text.slice(at) })
-  return out
+  return tallBrackets(out)
+}
+
+/** Brackets right round one stacked fraction, "(3/5)", are marked so they are drawn as tall as the fraction. */
+function tallBrackets(segs: FracSeg[]): FracSeg[] {
+  const open = new Set<number>()
+  const close = new Set<number>()
+  segs.forEach((s, i) => {
+    const before = segs[i - 1]
+    const after = segs[i + 1]
+    if (s.kind === 'frac' && before?.kind === 'text' && before.text.endsWith('(') && after?.kind === 'text' && after.text.startsWith(')')) {
+      open.add(i - 1)
+      close.add(i + 1)
+    }
+  })
+  return segs.flatMap((s, i): FracSeg[] => {
+    if (s.kind !== 'text' || (!open.has(i) && !close.has(i))) return [s]
+    const mid = s.text.slice(close.has(i) ? 1 : 0, open.has(i) ? -1 : undefined)
+    return [
+      ...(close.has(i) ? [{ kind: 'text', text: ')', paren: true } as const] : []),
+      ...(mid ? [{ kind: 'text', text: mid } as const] : []),
+      ...(open.has(i) ? [{ kind: 'text', text: '(', paren: true } as const] : []),
+    ]
+  })
 }
 
 export const hasFraction = (text: string): boolean => splitFractions(text).some((s) => s.kind !== 'text')

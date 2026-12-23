@@ -258,7 +258,7 @@
 .tl-idx:has(.tl-fr-s) { height: auto; overflow: visible; }
 .tl-idx .tl-fr-s { font-size: .85em; }
 /* Room under a stacked fraction for the handwritten note that points at its bottom number. */
-.tl-stage:has(.tl-eqfr) > .tl-note { margin-top: 80px; }
+.tl-stage:has(.tl-eqfr) > .tl-note, .tl-root .tl-stage:has(.tl-base > .tl-fr) > .tl-note { margin-top: 80px; }
 .tl-eqfr > .tl-fr-d { padding: .06em .14em 0; }
 .tl-root sup.tl-sup, .tl-root.tl-dark .tl-prompt sup.tl-sup { font-size: .65em; line-height: 0; vertical-align: .46em; }
 .tl-fr-s { display: inline-flex; flex-direction: column; align-items: stretch; text-align: center; vertical-align: middle; line-height: 1; margin: .08em 0; }
@@ -270,3 +270,10 @@
 .tl-pretty .tl-fr-s { font-size: .75em; }
 .tl-root .tl-prompt:has(.tl-fr-s) { line-height: 1.5; }
 .tl-root .tl-prompt:has(.tl-fr-s):has(.tl-rd) { line-height: 1.85; }
+
+/* Brackets round one stacked fraction are as tall as the fraction. */
+.tl-paren { display: inline-block; font-weight: 400; transform: scaleY(2.1); align-self: center; }
+/* A raised fraction index (64^(2/3)) on a practice question needs room under the line above it. */
+.tl-root.tl-dark .tl-prompt:has(sup.tl-sup) { line-height: 1.5; padding-top: .3em; }
+/* A tappable or highlighted stacked fraction is as tall as it looks, so its handwritten note sits below it. */
+.tl-root.tl-dark .tl-stage .tl-eq .tl-base:has(> .tl-fr) { display: inline-flex; align-items: center; }

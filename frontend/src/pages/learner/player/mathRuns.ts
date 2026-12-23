@@ -11,7 +11,7 @@ const POWER = `(?:[${SUPS}]+|\\^(?:\\([^()]*\\)|[-−]?[A-Za-z0-9]+))`
 // Three letters in a row is a word, not algebra.
 const LETTER = '(?![A-Za-z]{3})[A-Za-z]'
 const GROUP = `\\((?:(?![A-Za-z]{3})[0-9A-Za-z${SUPS} ^×÷·*+=−\\-])+\\)`
-const TERM = `(?<![A-Za-z])[-−]?(?:(?:\\d+(?:[.,]\\d+)*|${LETTER}|${GROUP})(?:${POWER})*)+(?![A-Za-z])`
+const TERM = `(?<![A-Za-z])[-−]?(?:(?:\\d+(?:[.,]\\d+|[ \\u00a0]\\d{3}(?!\\d))*|${LETTER}|${GROUP})(?:${POWER})*)+(?![A-Za-z])`
 const OP = '(?:\\s*[×÷=+−·*/-]\\s*|\\s+x\\s+)'
 const RUN = new RegExp(`${TERM}(?:${OP}(?:${TERM}|\\?))*`, 'g')
 const HAS_POWER = new RegExp(POWER)

@@ -8,6 +8,10 @@ const joined = (t) => splitFractions(t).map((s) => (s.kind === 'text' ? s.text :
 // Fractions
 assert.deepEqual(kinds('Add 3/4 and 1/2'), ['frac:3/4', 'frac:1/2'])
 assert.deepEqual(kinds('(3/4)'), ['frac:3/4'])
+// A spaced or comma number is one number, and brackets round one fraction are marked to be drawn tall.
+assert.deepEqual(kinds('1/100 000 = 10'), ['frac:1/100 000'])
+assert.deepEqual(kinds('1/100,000'), ['frac:1/100,000'])
+assert.equal(splitFractions('(3/5)²').filter((s) => s.paren).length, 2)
 assert.deepEqual(kinds('1/2 + 1/3 = 5/6.'), ['frac:1/2', 'frac:1/3', 'frac:5/6'])
 const mixed = splitFractions('Write 1 1/33 now')[1]
 assert.equal(mixed.kind, 'frac'); assert.equal(mixed.whole, '1'); assert.equal(mixed.n, '1'); assert.equal(mixed.d, '33')
