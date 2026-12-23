@@ -28,7 +28,8 @@ function fracRoot(a, b, part, notes, { final = part.answer } = {}) {
     rootCheck(A, a, part, notes),
     work(`Now the bottom, ${B}.`, { lines: [`${b} × ${b} = ${B}`] }, `So the root of ${B} is ${b}.`, { step: 1 }),
     work('Put the top root over the bottom root.', { lines: [`√(${A}/${B}) = [${a}/${b}]`] }, 'Top stays on top.', { step: 2, ...(final ? { ans: final } : {}), ...mineFor(part, notes) }),
-    work('Check: square your answer.', { lines: [`${a}/${b} × ${a}/${b} = ${A}/${B}`] }, 'It gives the fraction back.', { step: 3, ...mineFor(part, notes) }),
+    // With a top root under 3, the two squaring lines above are already the check.
+    ...(a < 3 ? [] : [work('Check: square your answer.', { lines: [`${a}/${b} × ${a}/${b} = ${A}/${B}`] }, 'It gives the fraction back.', { step: 3, ...mineFor(part, notes) })]),
   ];
 }
 // √(d² / 10^2k) = d / 10^k
@@ -53,7 +54,7 @@ function fracPlain(a, b, part, text, id) {
   if (id === 'to-dec') marks.push(mark('f', 'as a decimal', 'u', 'Tap how to write the answer.', 'With a point, not as a fraction.'));
   const dp = id === 'to-dec';
   const s = [...MEANING(`(${under})`), ...fracRoot(a, b, part, fracSlips(a, b), { final: dp ? null : part.answer })];
-  if (dp) s.splice(-1, 0, work('Now write it as a decimal.', { lines: [`${a}/${b} = [${part.answer}]`] }, 'Tenths go one place after the point.', { step: 2, ans: part.answer, ...mineFor(part, { 5: 'Tenths need one place after the point.', 6: 'Put the decimal point back.', 1: '√ goes backwards. Do not square the parts.' }) }));
+  if (dp) s.splice(a < 3 ? s.length : -1, 0, work('Now write it as a decimal.', { lines: [`${a}/${b} = [${part.answer}]`] }, 'Tenths go one place after the point.', { step: 2, ans: part.answer, ...mineFor(part, { 5: 'Tenths need one place after the point.', 6: 'Put the decimal point back.', 1: '√ goes backwards. Do not square the parts.' }) }));
   return build({ part, shown: text, marks, s, lines: [`√(${under}) = [${part.answer}]`], sub: `The root is ${part.answer}.` });
 }
 
