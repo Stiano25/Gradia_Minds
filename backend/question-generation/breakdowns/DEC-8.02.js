@@ -1,5 +1,5 @@
 // "Show me" for DEC-8.02: a fraction that gives a recurring decimal. Divide until what is left comes back.
-import { mark, asks, key, check, work, mineFor, finish, longDivide, PLACE } from './lib.js';
+import { mark, asks, key, check, work, mineFor, finish, longDivide, tenthsScreen, PLACE } from './lib.js';
 
 const NOTES = {
   turn: { 5: 'Divide the top by the bottom.', 6: 'The two numbers do not sit each side of a point.' },
@@ -17,21 +17,18 @@ export function recurring(p, q) {
 
 function solve(p, q, served) {
   const d = recurring(p, q);
-  const step = (x) => `${x.r} × 10 = ${x.q} × ${q} + ${x.rest}`;
   const [one, ...more] = d.digits;
   const back = d.digits.at(-1).rest;
   const s = [
-    work('See how many whole ones fit.', { lines: [`${p} = ${d.q0} × ${q} + ${d.whole.r}`] },
-      `Write ${d.q0}, then the point. ${d.whole.r} is left.`, { step: 0, ...mineFor(served, NOTES.turn) }),
-    work('One whole is ten tenths.', { lines: ['1 = 10 × 0.1'] }, 'So multiply what is left by 10 each time.', { step: 0 }),
+    work('See how many whole ones fit.', { lines: d.whole.lines },
+      d.q0 ? `Write ${d.q0}, then the point. ${d.whole.r} is left.` : 'So write 0, then the point.', { step: 0, ...mineFor(served, NOTES.turn) }),
+    tenthsScreen(d.whole.r, { step: 0 }),
     check(`How many times does ${q} go into ${one.t}?`, [...new Set([one.q, one.q + 1, one.q ? one.q - 1 : one.q + 2])].sort((a, b) => a - b).map(String), String(one.q),
       `${one.q}. One more would be too big.`, `Count in steps of ${q}. Do not go past ${one.t}.`,
       { step: 0, only: 1, is: `(${one.t} − ${one.rest}) ÷ ${q}`, draw: { lines: [`${one.t} ÷ ${q}`] } }),
     work(`Find the ${PLACE[1]}.`, { lines: one.lines }, `Write ${one.q}. ${one.rest} is left over.`, { step: 0 }),
   ];
-  if (more.length) {
-    s.push(work('Carry on the same way.', { lines: more.map(step) }, more.length === 1 ? `The next digit is ${more[0].q}.` : `The next digits are ${more.map((x) => x.q).join(', ')}.`, { step: 0 }));
-  }
+  more.forEach((x, i) => s.push(work(`Find the ${PLACE[i + 2]}.`, { lines: x.lines }, `Write ${x.q}. ${x.rest} is left over.`, { step: 0 })));
   s.push(
     check(`${back} is left over again. What happens next?`, ['The digits repeat', 'The division ends'], 'The digits repeat',
       'Yes. The same steps come round again.', 'You had that left over before. What came after it?', { step: 1 }),
@@ -44,7 +41,7 @@ function solve(p, q, served) {
   const gcd = (a, b) => (b ? gcd(b, a % b) : a);
   const low = q / gcd(p, q);
   const factor = [3, 7, 11, 13].find((f) => low % f === 0);
-  s.push(work('Check the bottom number.', { lines: [...(low !== q ? [`${p}/${q} = ${p / (q / low)}/${low}`] : []), `${low} = ${factor} × ${low / factor}`] },
+  s.push(work('Check the bottom number.', { lines: [...(low !== q ? [`${p}/${q} = ${p / (q / low)}/${low}`] : []), low === factor ? `the bottom is ${low}` : `${factor} × ${low / factor} = ${low}`] },
     `It has ${factor} in it, not just twos and fives. So it recurs.`, { step: 3 }));
   return { s, d, line: `${p} ÷ ${q} = [${d.text}]` };
 }

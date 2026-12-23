@@ -66,7 +66,7 @@ function senseScreens(a, b, ans) {
   }
   const [x, y] = a.p ? [a, b] : [b, a];
   const lo = Math.floor(x.n / 10 ** x.p);
-  const parts = [`${txt(x)} = ${lo} + ${txt({ n: x.n - lo * 10 ** x.p, p: x.p })}`, `${lo + 1} = ${lo} + 1`];
+  const parts = [`${txt(x)} = ${lo} + ${txt({ n: x.n - lo * 10 ** x.p, p: x.p })}`, `the next whole number: ${lo} + 1 = ${lo + 1}`];
   if (!y.p) {
     return [
       work('Round to check the size.', { lines: parts }, `${txt(x)} is between ${lo} and ${lo + 1}.`, { step: 3 }),

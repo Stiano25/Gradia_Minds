@@ -5,11 +5,11 @@ import { dec, trim, read, mark, asks, key, check, work, mineFor, finish } from '
 const pow = (p) => 10 ** p;
 // A place value as text: place 2 is 0.01, place -3 is 1000.
 const unitText = (k) => (k > 0 ? dec(1, k) : String(pow(-k)));
-// Lines that show how big one step is at that place.
-function unitLines(k) {
-  if (k === 1) return ['1 = 10 × 0.1'];
-  return [`1 = ${Array(k).fill('10').join(' × ')} × ${unitText(k)}`];
-}
+// How big one step is at that place, said in words. The sum is its meaning: ten tenths make 1.
+const STEP = ['tenth', 'hundredth', 'thousandth', 'ten-thousandth', 'hundred-thousandth', 'millionth'];
+const MANY = ['ten', 'a hundred', 'a thousand', 'ten thousand', 'a hundred thousand', 'a million'];
+const unitScreen = (k, extra) => work(`We kept ${STEP[k - 1]}s.`, { lines: [`${pow(k)} × ${unitText(k)} = 1`] },
+  `${MANY[k - 1].replace(/^./, (c) => c.toUpperCase())} ${STEP[k - 1]}s make 1. So one ${STEP[k - 1]} is ${unitText(k)}.`, extra);
 
 /**
  * Round n / 10^p at place k (k places after the point; negative for tens, hundreds...).
@@ -37,7 +37,7 @@ export function roundScreens({ n, p }, k, served, { shown, notes = {}, drop = []
   const split = `${N} = ${[cut, ...tail.map((t) => t.text)].join(' + ')}`;
   // In a whole number, say what the deciding value is made of.
   const tens = digits.length - 1 - at - p;
-  const worth = tens >= 1 && decider ? [`${tail[0].text} = ${decider} × ${pow(tens)}`] : [];
+  const worth = tens >= 1 && decider ? [`${decider} × ${pow(tens)} = ${tail[0].text}`] : [];
   const s = [
     ...lead,
     work('Split after the last digit we keep.', { lines: [split, ...worth] }, `We keep ${cut}. The rest is cut off.`, { step: on.keep, ...mineFor(served, notes.keep ?? {}) }),
@@ -49,7 +49,8 @@ export function roundScreens({ n, p }, k, served, { shown, notes = {}, drop = []
   ];
   if (up) {
     const bumped = k >= 0 ? dec(kept + 1, k) : String((kept + 1) * pow(-k));
-    if (k !== 0) s.push(work('One step at the last kept place.', { lines: k > 0 ? unitLines(k) : [`${cut} = ${kept} × ${unitText(k)}`] }, `That step is ${unitText(k)}.`, { step: on.up }));
+    if (k > 0) s.push(unitScreen(k, { step: on.up }));
+    if (k < 0) s.push(work('One step at the last kept place.', { lines: [`${kept} × ${unitText(k)} = ${cut}`] }, `That step is ${unitText(k)}.`, { step: on.up }));
     s.push(work('Add one to the last kept digit.', { lines: [`${cut} + ${unitText(k)} = ${bumped}`] },
       /9$/.test(String(kept)) ? 'A nine becomes ten, so carry one to the left.' : 'Only the last kept digit goes up.', { step: on.up, ...mineFor(served, notes.carry ?? {}) }));
   }

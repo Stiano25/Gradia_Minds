@@ -4,6 +4,7 @@ import { scaleScreens } from './DEC-7.02.js';
 
 const PLACES = ['tenths', 'hundredths', 'thousandths', 'ten-thousandths'];
 const ORD = ['first', 'second', 'third', 'fourth'];
+const PARTS = ['tenth: one of ten parts', 'hundredth: one of a hundred parts', 'thousandth: one of a thousand parts', 'ten-thousandth: one of ten thousand parts'];
 const NOTES = {
   column: { 1: 'Check the place of the digit. Count from the point.', 2: 'Count from the point, not from the last digit.' },
   value: { 3: 'That is the digit. What is it worth in this place?' },
@@ -26,7 +27,7 @@ function solve(n, p, k, served) {
       'Count the places from the point, going right.', { step: 0, ...mineFor(served, NOTES.parts) }),
     check(`Which place is the ${d} in?`, opts, place, `Yes. It is the ${ORD[k - 1]} place after the point.`, 'Count from the point. Include any zeros.',
       { step: 1, draw: { lines: [N] }, ...mineFor(served, NOTES.column) }),
-    work('A digit is worth digit times place.', { lines: [`1 = 10 × 0.1`] }, `Each place is ten times smaller than the one before.`, { step: 2 }),
+    work('Each place is a smaller part of one.', { lines: PARTS.slice(0, k) }, 'A digit counts how many of those parts you have.', { step: 2 }),
     check(`What is the ${d} worth here?`, [...new Set([v, k > 1 ? dec(d, k - 1) : dec(d, k + 1), String(d)])], v, `${v}. It is ${d} ${place}.`, `The ${d} is in the ${place} place.`,
       { step: 2, is: `${d} × ${dec(1, k)}`, ...mineFor(served, NOTES.value) }),
     work('Multiply the digit by its place.', { lines: [`${d} × ${dec(1, k)} = [${v}]`] }, `${d} ${d === 1 ? 'lot' : 'lots'} of one ${place.replace(/s$/, '')}.`, { step: 2 }),

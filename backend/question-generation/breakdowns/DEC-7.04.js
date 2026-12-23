@@ -1,5 +1,5 @@
 // "Show me" for DEC-7.04: a decimal divided by a whole number. Long division, one digit at a time.
-import { dec, trim, mark, asks, key, check, work, mineFor, finish } from './lib.js';
+import { dec, trim, mark, asks, key, check, work, mineFor, finish, shares, tenthsScreen } from './lib.js';
 import { scaleScreens } from './DEC-7.02.js';
 
 const NOTES = { point: { 1: 'The point has to go in the answer too.', 2: 'Check where the point goes.', 3: 'Check where the point goes.' } };
@@ -31,7 +31,8 @@ function solve(k, p, f, served) {
   s.push(check(`How many times does ${f} go into ${whole}?`, [...new Set([first, first + 1, first ? first - 1 : first + 2])].map(String), String(first),
     `${first}. One more would be too big.`, `Count in steps of ${f}. Do not go past ${whole}.`,
     { step: 1, only: 1, is: `(${whole} − ${r}) ÷ ${f}`, draw: { lines: [`${whole} ÷ ${f}`] } }));
-  s.push(work('Start with the whole ones.', { lines: [`${whole} = ${first} × ${f} + ${r}`] }, `Write ${first} before the point. ${r} is left over.`, { step: 1 }));
+  s.push(work('Start with the whole ones.', { lines: shares(whole, f) }, `Write ${first} before the point. ${r} is left over.`, { step: 1 }));
+  let cut = false; // what is left has been turned into the next place once
   for (let j = 1; j <= p; j++) {
     const d = digit(j);
     const t = r * 10 + d;
@@ -40,8 +41,8 @@ function solve(k, p, f, served) {
     const added = j > dv.p;
     const lines = [];
     if (r) lines.push(d ? `${r} × 10 + ${d} = ${t}` : `${r} × 10 = ${t}`);
-    lines.push(`${t} = ${q} × ${f} + ${rest}`);
-    if (j === 1) s.push(work('One whole is ten tenths.', { lines: ['1 = 10 × 0.1'] }, 'So what is left over moves to the next place.', { step: 1 }));
+    lines.push(...shares(t, f));
+    if (r && !cut) { s.push(tenthsScreen(r, { step: 1 }, j)); cut = true; }
     s.push(work(added ? 'Write a zero and keep dividing.' : `Now the ${PLACE[j]}.`, { lines },
       `Write ${q} in the ${PLACE[j]} place. ${rest ? `${rest} is left over.` : 'Nothing is left over.'}`,
       { step: added ? 2 : 1, ...mineFor(served, { 4: 'Carry what is left over to the next digit.' }) }));

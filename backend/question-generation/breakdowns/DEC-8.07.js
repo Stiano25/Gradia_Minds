@@ -37,13 +37,15 @@ function divide(a, b, step, served) {
   const A = (a * 10) / 1000, B = (b * 10) / 1000, ans = A / B;
   return [
     work('Count both numbers in tenths.', { lines: [`${show(a)} = ${A} × 0.1`, `${show(b)} = ${B} × 0.1`] }, `So this is ${A} shared by ${B}.`, { step }),
-    work('Now divide.', { lines: [`${A} = ${B} × ${ans}`, `${show(a)} ÷ ${show(b)} = ${ans}`] }, `${ans} lots of ${B} make ${A}.`, { step, ...mineFor(served, { 2: NOTES[2] }) }),
+    work('Now divide.', { lines: [`${B} × ${ans} = ${A}`, `${show(a)} ÷ ${show(b)} = ${ans}`] }, `${ans} lots of ${B} make ${A}.`, { step, ...mineFor(served, { 2: NOTES[2] }) }),
   ];
 }
 
 const join = (x, op, y, step, served, ins, after, extra = {}) => work(ins, { lines: [`${show(x)} ${op} ${show(y)} = ${extra.final ? `[${extra.final}]` : show(op === '+' ? x + y : x - y)}`] }, after, { step, ...mineFor(served, { 1: NOTES[1], 4: NOTES[4], 5: NOTES[5] }) });
 const first = (right, wrong, rule, step, served) => [
-  work('There is an order to follow.', { lines: ['first: brackets', 'next: times and divide', 'last: plus and take away'] }, rule, { step }),
+  work('There is an order to follow.', { lines: right.includes('brackets')
+    ? ['first: brackets', 'next: times and divide', 'last: plus and take away']
+    : ['first: times and divide', 'last: plus and take away'] }, rule, { step }),
   check('What do we work out first?', [right, wrong], right, `${right}. It comes first in the order.`, 'Look at the list of the order.', { step, ...mineFor(served, { 1: NOTES[1] }) }),
 ];
 
@@ -187,8 +189,7 @@ function make(id, p, part, index, text) {
         ], `100 − ${show(cost)} = [${part.answer}]`, `Her change is KSh ${part.answer}.`, ['Change from ', key('b', 'KSh 100 note', 'y'), ' for a cost of ', key('v', show(cost), 'g'), '.']);
       }
       const body = rounding(change, 1, [
-        work('She paid with a note of 100.', { lines: ['1 = 10 × 0.1', '100 = 10 × 10'] }, 'Ten tens make 100. She paid that.'),
-        work('Find the change first.', { lines: [`100 − ${show(cost)} = ${show(change)}`] }, 'The note take away the cost.', { step: 2 }),
+        work('Find the change from 100 first.', { lines: [`100 − ${show(cost)} = ${show(change)}`, `check: 100 − ${show(change)} = ${show(cost)}`] }, 'The note take away the cost. Taking the change away gives the cost.', { step: 2 }),
       ]);
       return later(show(cost), [mark('how', '1 significant figure', 'u', 'Tap how to write the answer.', 'Keep one figure.')], body.s, body.line, `Her change is about KSh ${part.answer}.`, ['Her change to ', key('how', '1 significant figure', 'u'), '. Cost: ', key('v', show(cost), 'g'), '.']);
     }

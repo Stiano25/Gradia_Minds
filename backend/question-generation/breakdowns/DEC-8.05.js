@@ -28,7 +28,7 @@ function solve({ n, p }, sf, served, shown, lead = []) {
   const value = trim(dec(d1 * 10 ** (power + p), p));
   const rest = trim(dec(n - d1 * 10 ** (power + p), p));
   const lines = [`${N} = ${value} + ${rest}`];
-  if (power >= 1 && d1 > 1) lines.push(`${value} = ${d1} × ${10 ** power}`);
+  if (power >= 1 && d1 > 1) lines.push(`${d1} × ${10 ** power} = ${value}`);
   const others = [0, Number(digits.at(-1)), (d1 % 9) + 1].filter((x) => x !== d1);
   const first = [
     check('Which is the first digit that is not zero?', [...new Set([d1, others[0], others[1]])].map(String), String(d1), `${d1}. This is the first significant figure.`,

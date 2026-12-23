@@ -166,7 +166,7 @@ function make(id, p, part, index, text) {
         s: [
           work('One million has six zeros.', { lines: ['1000000 = 10^6'] }, 'A million is a thousand thousands.', { step: 1 }),
           check('How do we count the millions?', ['Divide by a million', 'Multiply by a million'], 'Divide by a million', 'Yes. See how many millions fit.', 'Count how many millions fit inside.', {}),
-          work('Take the six zeros off.', { lines: [`${N} = ${millions} × 1000000`, `${N} ÷ 1000000 = [${millions}]`] }, 'That many millions.', { step: 3 }),
+          work('Take the six zeros off.', { lines: [`${millions} × 1000000 = ${N}`, `${N} ÷ 1000000 = [${millions}]`] }, 'That many millions.', { step: 3 }),
         ],
         line: `${N} ÷ 1000000 = [${millions}]`,
       };

@@ -228,11 +228,21 @@ export function finish({ part, shown, marks, short, s, lines, sub }) {
   return arrange({ text: seg, ...(short ? shorten(seg, short) : {}), s: [...taps, ...s], done: { draw: { lines }, sub }, ans: part.answer }, part.id ?? 'example');
 }
 
+// How many b fit into t, said in the order it is worked out: "16 × 9 = 144", then "144 + 6 = 150".
+export function shares(t, b) {
+  const q = Math.floor(t / b);
+  if (!q) return [`${b} does not fit into ${t}`];
+  return t === q * b ? [`${b} × ${q} = ${t}`] : [`${b} × ${q} = ${q * b}`, `${q * b} + ${t - q * b} = ${t}`];
+}
+// What is left over, cut into tenths (or the next smaller place): "3 = 30/10", so 3 is 30 tenths.
+export const tenthsScreen = (r, extra, j = 1) => work(`Turn what is left into ${PLACE[j]}.`, { lines: [`${r} = ${r * 10}/10`] },
+  j === 1 ? `${r} ${r === 1 ? 'whole one is' : 'whole ones are'} the same as ${r * 10} tenths.` : `Each ${PLACE[j - 1].replace(/s$/, '')} left is ten ${PLACE[j]}.`, extra);
+
 // Long division of a by b, written as true sums. Each decimal digit: what is left becomes tenths of the next place.
 export function longDivide(a, b, max = 8) {
   const q0 = Math.floor(a / b);
   let r = a - q0 * b;
-  const whole = { value: a, q: q0, r, line: `${a} = ${q0} × ${b} + ${r}` };
+  const whole = { value: a, q: q0, r, lines: shares(a, b) };
   const digits = [];
   const seen = [r];
   let repeatAt = null;
@@ -240,7 +250,7 @@ export function longDivide(a, b, max = 8) {
     const t = r * 10;
     const q = Math.floor(t / b);
     const rest = t - q * b;
-    digits.push({ r, t, q, rest, lines: [`${r} × 10 = ${t}`, `${t} = ${q} × ${b} + ${rest}`] });
+    digits.push({ r, t, q, rest, lines: [`${r} × 10 = ${t}`, ...shares(t, b)] });
     r = rest;
     const at = seen.indexOf(r);
     if (r && at >= 0) { repeatAt = at; break; }

@@ -1,5 +1,5 @@
 // "Show me" for DEC-8.01: a fraction as a decimal. The line means divide; divide until nothing is left.
-import { dec, trim, read, mix, mark, asks, key, check, work, mineFor, finish, longDivide, PLACE } from './lib.js';
+import { dec, trim, read, mix, mark, asks, key, check, work, mineFor, finish, longDivide, tenthsScreen, PLACE } from './lib.js';
 
 const NOTES = {
   read: { 1: 'The two numbers do not sit each side of a point.', 2: 'Top divided by bottom, not the other way.' },
@@ -23,8 +23,8 @@ function solve(a, b, w, served) {
     work('The line in a fraction means divide.', { lines: ['top ÷ bottom'] }, 'The top is shared by the bottom number.', { step: 0 }),
     check(`Which division does ${frac} mean?`, [`${a} ÷ ${b}`, `${b} ÷ ${a}`], `${a} ÷ ${b}`, `${a} ÷ ${b}. The top comes first.`, 'The top number is the one being shared.',
       { step: 0, ...mineFor(served, NOTES.read) }),
-    work('See how many whole ones fit.', { lines: [d.whole.line] }, `${b} goes into ${a} ${d.q0 === 0 ? 'no times' : `${d.q0} times`}. Write ${d.q0}, then the point.`, { step: 1, ...mineFor(served, NOTES.top) }),
-    work('One whole is ten tenths.', { lines: ['1 = 10 × 0.1'] }, 'So multiply what is left by 10 each time.', { step: 1 }),
+    work('See how many whole ones fit.', { lines: d.whole.lines }, d.q0 ? `${b} goes into ${a} ${d.q0 === 1 ? 'once' : `${d.q0} times`}. Write ${d.q0}, then the point.` : 'So write 0, then the point.', { step: 1, ...mineFor(served, NOTES.top) }),
+    tenthsScreen(d.whole.r, { step: 1 }),
   ];
   d.digits.forEach((x, i) => {
     if (i === 0) {
@@ -46,7 +46,7 @@ function solve(a, b, w, served) {
   const half = d.n * 2;
   const more = half === 10 ** d.p ? 'exactly a half' : half > 10 ** d.p ? 'more than a half' : 'less than a half';
   s.push(w
-    ? work('Check the size.', { lines: [`[${total}] is between ${w} and ${w + 1}`, `${w} + 1 = ${whole}`] }, `${mix({ w, n: a, d: b })} is also between them. It makes sense.`, { step: 3 })
+    ? work('Check the size.', { lines: [`the next whole number: ${w} + 1 = ${whole}`, `[${total}] is between ${w} and ${whole}`] }, `${mix({ w, n: a, d: b })} is also between them. It makes sense.`, { step: 3 })
     : work('Check the size.', { lines: [`[${total}] is ${more}`, `[${total}] is less than 1`] }, `${frac} is a part of one whole. It makes sense.`, { step: 3 }));
   return { s, ans: total, line: w ? `${w} + ${d.text} = [${total}]` : `${a} ÷ ${b} = [${total}]` };
 }

@@ -17,8 +17,8 @@ function divided(A, B, K, pq) {
   const small = K % unit;
   const big = K - small;
   const t = (x) => trim(dec(x, pq));
-  if (!big || !small) return [`${t(B * K)} = ${B} × ${t(K)}`, `${A} ÷ ${B} = [${t(K)}]`];
-  return [`${A} = ${t(B * big)} + ${t(B * small)}`, `${t(B * big)} = ${B} × ${t(big)}`, `${t(B * small)} = ${B} × ${t(small)}`, `${t(big)} + ${t(small)} = [${t(K)}]`];
+  if (!big || !small) return [`${B} × ${t(K)} = ${t(B * K)}`, `${A} ÷ ${B} = [${t(K)}]`];
+  return [`${A} = ${t(B * big)} + ${t(B * small)}`, `${B} × ${t(big)} = ${t(B * big)}`, `${B} × ${t(small)} = ${t(B * small)}`, `${t(big)} + ${t(small)} = [${t(K)}]`];
 }
 
 function solve({ B, pb, K, pq }, served) {
