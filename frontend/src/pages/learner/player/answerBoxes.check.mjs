@@ -140,6 +140,9 @@ assert.equal(answerBoxes('Put these fractions in order, largest first: 7/9, 1/4,
 assert.equal(shownWrote('9 and 9', 'Write 600 g : 2 kg as a ratio in simplest form.', '3 and 10'), '9 : 9')
 assert.equal(shownWrote('9 and 9 and 9 and 9', 'Write 3 : 4 and 5 : 6 in order, smallest first.', '3 and 4 and 5 and 6'), '9 : 9, 9 : 9')
 assert.equal(shownWrote('9 and 9', 'Divide 84 in the ratio 3 : 4.', '36 and 48'), '9 and 9')
+assert.equal(shownWrote('50600000', 'Round the number to the nearest million.', '51000000'), '50,600,000')
+assert.equal(shownWrote('1234.56789', 'Round it.', '1234.6'), '1,234.56789')
+assert.equal(shownWrote('50,600,000', 'Round it.', '51000000'), '50,600,000')
 assert.ok(Object.keys(perNode).every((n) => n.startsWith('RATIO')), Object.keys(perNode).join())
 
 console.log('boxed per node:', perNode)

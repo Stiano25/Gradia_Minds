@@ -1,7 +1,9 @@
 // "Show me" for WHL-7.05: number patterns. Find the gaps, check them all, say the rule, use it.
 import { num, mark, asks, key, check, work, notes, list, build } from './whl-lib.js';
 
-const NOTES = { 1: 'The first number is not the gap. Subtract two neighbours.', 2: 'Test the rule on every pair before using it.', 3: 'The gap stays the same each time.', 4: 'Count the jumps again. There is one less than the place.' };
+const NOTES = { 1: 'The first number is not the gap. Subtract two neighbours.', 2: 'Test the rule on every pair before using it.', 3: 'The gap stays the same each time.' };
+// The jump-count slip, said with the numbers of this question.
+const jumped = (n, name) => ({ ...NOTES, 4: `${n - 1} jumps from ${name} 1 lands on ${name} ${n}.` });
 const terms = (a, d, k) => Array.from({ length: k }, (_, i) => a + i * d);
 const size = Math.abs;
 const sign = (d) => (d < 0 ? '−' : '+');
@@ -32,10 +34,10 @@ function far(a, d, n, served, name) {
   return {
     line,
     s: [
-      work('Count jumps, not numbers.', { lines: [`first ${name}: no jump yet`, `second ${name}: one jump`, `third ${name}: two jumps`] }, 'There is always one jump less.', { step: 3, ...notes(served, NOTES) }),
-      check(`How many jumps to ${name} ${n}?`, [String(jumps), String(n), String(n + 1)], String(jumps), `${jumps}. One less than ${n}.`, 'The first one needs no jump.', { step: 3, is: `${n} − 1`, ...notes(served, NOTES) }),
-      work('Multiply the jumps by the gap.', { lines: [`${jumps} × ${size(d)} = ${total}`] }, 'That is the whole distance moved.', { step: 3, ...notes(served, NOTES) }),
-      work(d < 0 ? 'Take that from the first number.' : 'Add that to the first number.', { lines: [line] }, `Now you are at ${name} ${n}.`, { step: 3, ans: String(v), ...notes(served, NOTES) }),
+      work('Count jumps, not numbers.', { lines: [`first ${name}: no jump yet`, `second ${name}: one jump`, `third ${name}: two jumps`] }, 'There is always one jump less.', { step: 3, ...notes(served, jumped(n, name)) }),
+      check(`How many jumps to ${name} ${n}?`, [String(jumps), String(n), String(n + 1)], String(jumps), `${jumps}. One less than ${n}.`, 'The first one needs no jump.', { step: 3, is: `${n} − 1`, ...notes(served, jumped(n, name)) }),
+      work('Multiply the jumps by the gap.', { lines: [`${jumps} × ${size(d)} = ${total}`] }, 'That is the whole distance moved.', { step: 3, ...notes(served, jumped(n, name)) }),
+      work(d < 0 ? 'Take that from the first number.' : 'Add that to the first number.', { lines: [line] }, `Now you are at ${name} ${n}.`, { step: 3, ans: String(v), ...notes(served, jumped(n, name)) }),
     ],
   };
 }
@@ -46,9 +48,9 @@ function which(a, d, target, served, name) {
     line,
     s: [
       work('How far from the first number?', { lines: [d < 0 ? `${a} − ${target} = ${dist}` : `${target} − ${a} = ${dist}`] }, 'This is the whole distance moved.', { step: 3 }),
-      check(`How many jumps of ${size(d)} fit in ${dist}?`, [String(jumps), String(jumps - 1), String(jumps + 2)], String(jumps), `${jumps} jumps.`, 'Divide the distance by the gap.', { step: 3, is: `${dist} ÷ ${size(d)}`, ...notes(served, NOTES) }),
+      check(`How many jumps of ${size(d)} fit in ${dist}?`, [String(jumps), String(jumps - 1), String(jumps + 2)], String(jumps), `${jumps} jumps.`, 'Divide the distance by the gap.', { step: 3, is: `${dist} ÷ ${size(d)}`, ...notes(served, jumped(n, name)) }),
       work('Divide the distance by the gap.', { lines: [`${dist} ÷ ${size(d)} = ${jumps}`] }, 'Each jump is one gap.', { step: 3 }),
-      work(`Add one for the first ${name}.`, { lines: [line] }, 'The first one is there before any jump.', { step: 3, ans: String(n), ...notes(served, NOTES) }),
+      work(`Add one for the first ${name}.`, { lines: [line] }, 'The first one is there before any jump.', { step: 3, ans: String(n), ...notes(served, jumped(n, name)) }),
     ],
   };
 }

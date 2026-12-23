@@ -4,6 +4,7 @@ import type { CSSProperties, ReactNode, ReactPortal } from 'react'
 import { createPortal } from 'react-dom'
 import { Avatar } from '@/components/avatars'
 import { didPhraseForCheck as didPhrase } from '@/pages/learner/player/firstMissLead'
+import { shownWrote } from '@/pages/learner/player/answerBoxes'
 import { useAuthStore } from '@/store/useAuthStore'
 import { GhostButton, MainButton } from '@/components/ui/MainButton'
 import { LessonCard } from './CardMoments'
@@ -201,7 +202,7 @@ export function roundLines(d: RoundMomentData) {
   const slipped = wrongIdx.filter((i) => items[i]?.stepNo === step)
   const why = one && one.wrong ? (
     <>
-      {' '}You wrote <span className="fm-ytx"><Fx text={one.wrong} /></span>
+      {' '}You wrote <span className="fm-ytx"><Fx text={shownWrote(one.wrong)} /></span>
       {one.did ? `: ${oneLine(lowerFirst(plain(didPhrase(one.did))))}.` : '.'}
     </>
   ) : null

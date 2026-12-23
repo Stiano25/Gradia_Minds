@@ -123,6 +123,8 @@ export const joinValue = (parts: string[], boxes: AnswerBoxes): string => (parts
 
 /** A boxed ratio answer as read back in feedback: "9 : 9", "9 : 9, 9 : 9". Anything else is left as typed. */
 export function shownWrote(wrote: string, prompt?: string, answer?: string | null): string {
+  // Large numbers are read back with their commas. Digits after a point are left alone.
+  wrote = wrote.replace(/(?<![\d.,])\d{5,}|(?<![\d.,])\d{4}(?![\d,])/g, (n) => n.replace(/\B(?=(\d{3})+(?!\d))/g, ','))
   const boxes = answerBoxes(prompt, answer)
   if (!boxes || boxes.mark !== ':') return wrote
   const parts = wrote.split(boxes.joiner)
