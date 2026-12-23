@@ -188,3 +188,23 @@ export function tidy(res, final, step) {
     work(ins, { lines: [chain.join(' = ')] }, smaller ? 'Same amount, written as simply as possible.' : `${low.d} of those pieces make 1 whole.`, { step, ans: final }),
   ];
 }
+
+// ---------- integer lessons: sizes and signs ----------
+export const size = (n) => Math.abs(n);
+// Which sign a × or ÷ of x and y gets: the rule, the two signs, then plus or minus.
+export function signScreens(x, y, step, served, lines = {}) {
+  const same = (x < 0) === (y < 0);
+  const sign = same ? 'Plus' : 'Minus';
+  const pair = { lines: [`${br(x)} and ${br(y)}`] };
+  const each = [x, y].map((v) => `${num(v)} is ${v < 0 ? 'minus' : 'plus'}`).join(x === y ? '' : ', ');
+  return [
+    work('Two rules give the sign.', { lines: ['Same signs give plus', 'Different signs give minus'] },
+      'A number with no minus in front is plus.', { step }),
+    check('Do the two signs match?', ['Yes', 'No'], same ? 'Yes' : 'No',
+      x === y ? `Yes. Both are ${x < 0 ? 'minus' : 'plus'}.` : `${same ? 'Yes' : 'No'}. ${each}.`,
+      'Look for a minus in front of each number.', { step, draw: pair }),
+    check('Will the answer be plus or minus?', ['Plus', 'Minus'], sign,
+      `${sign}. ${same ? 'Same' : 'Different'} signs give ${sign.toLowerCase()}.`,
+      `The signs are ${same ? 'the same' : 'different'}. Which rule is that?`, { step, draw: pair, ...mineFor(served, lines) }),
+  ];
+}
