@@ -48,10 +48,10 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 ## Mistake map
 | ID | Wrong answer (for the check question) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| WHL-7.09/m1 | 1 | used the 3 test (digit sum 12) for the 9 question | WHL-7.09/s3 | WHL-7.09, ROOT-multiplication-facts | "12 is in the 3 table but not the 9 table. For 9 you need 9, 18, 27 ..." |
+| WHL-7.09/m1 | 1 | used the test for three when the question was about nine | WHL-7.09/s3 | WHL-7.09, ROOT-multiplication-facts | "12 is in the 3 table but not the 9 table. For 9 you need 9, 18, 27 ..." |
 | WHL-7.09/m2 | 9 | thought the missing digit must be 9 because the number is divisible by 9 | WHL-7.09/s4 | WHL-7.09 | "Add the digits of 479: is it in the 9 table? The digit sum is what matters." |
 | WHL-7.09/m3 | 18 | typed the digit sum needed, not the missing digit | WHL-7.09/s4 | WHL-7.09, ROOT-add-several-digits | "18 is the target for all the digits together. What do you add to 4 + 7 to get 18?" |
-| WHL-7.09/m4 | 2 | took 9 away from the digit sum (11 − 9) | WHL-7.09/s4 | WHL-7.09, ROOT-add-several-digits | "Add the digits of 472. Do you reach 18?" |
+| WHL-7.09/m4 | 2 | took the test number away from the digit sum instead of using the right multiple | WHL-7.09/s4 | WHL-7.09, ROOT-add-several-digits | "Add the digits of 472. Do you reach 18?" |
 
 ## Wording variations
 "Is ... divisible by 3?", "Use the digit sum to test whether ... is a multiple of 9", "Find the missing digit so the number divides by 9", "State, with a reason, whether ...", "wanted vs unwanted": "Which is divisible by 3?" and "Which is not divisible by 3?"

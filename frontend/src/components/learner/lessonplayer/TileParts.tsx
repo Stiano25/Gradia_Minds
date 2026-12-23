@@ -136,7 +136,52 @@ export function Eq({ rows, rowOffset = 0, size, values, hl, rings, tapRole, onTa
                 }
               : {}),
           })
-          if (PARTS.test(part.t)) {
+          // A fraction written in pieces ("1" "/" "2", "2/" "3", "10" "/15 ...") is drawn stacked; each number stays its own part.
+          const after = row[i + 1]?.t ?? ''
+          const top = /^(.*?)(\d+)\/$/.exec(part.t) // may carry words before it: "4 × 3/"
+          const split = top && /^\d+$/.test(after) ? 1 : /^\d+$/.test(part.t) && after === '/' && /^\d+$/.test(row[i + 2]?.t ?? '') ? 2 : 0
+          const tail = !split && /^\d+$/.test(part.t) ? /^\/(\d+)/.exec(after) : null
+          if (split || tail) {
+            const half = (j: number, text: string, cls: string) => {
+              const p = row[j]
+              const id = pidOf(gri, j, p)
+              const can = !!tapRole && p.role === tapRole
+              const bad = !!tapRole && !can && !!p.role
+              const act = (el: HTMLElement) => (can ? onTap?.(id, el) : onWrong?.(id, el))
+              const look = `${p.tone ? `tone-${p.tone}` : ''} ${hl?.[id] === 'y' ? 'tl-hl' : hl?.[id] === 'r' ? 'tl-hlr' : ''}`
+              return (
+                <span
+                  data-pid={id}
+                  className={`${cls} ${can || bad ? 'tl-base tap' : ''} ${can ? 'want' : ''} ${look} ${rings?.has(id) ? 'ring-on' : ''}`.replace(/\s+/g, ' ').trim()}
+                  {...(can || bad
+                    ? {
+                        role: 'button' as const,
+                        tabIndex: 0,
+                        'aria-label': `Tap ${text}`,
+                        onClick: (e: React.MouseEvent<HTMLElement>) => act(e.currentTarget),
+                        onKeyDown: (e: React.KeyboardEvent<HTMLElement>) => {
+                          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(e.currentTarget) }
+                        },
+                      }
+                    : {})}
+                >
+                  {text}
+                  {rings?.has(id) ? <Ring /> : null}
+                </span>
+              )
+            }
+            const before = split === 1 ? top![1] : ''
+            if (before.trim()) nodes.push(<span key={`b${i}`} className="tl-txt"><Fx text={pp(before.trim())} /></span>)
+            nodes.push(
+              <span key={i} className="tl-eqfr">
+                {half(i, split === 1 ? top![2] : part.t, 'tl-fr-n')}
+                {tail ? <span className="tl-fr-d">{tail[1]}</span> : half(i + split, row[i + split].t, 'tl-fr-d')}
+              </span>
+            )
+            const rest = tail ? after.slice(tail[0].length) : ''
+            if (rest.trim()) nodes.push(<span key={i + 1} data-pid={pidOf(gri, i + 1, row[i + 1])} className="tl-txt"><Fx text={pp(rest)} /></span>)
+            i += split || 1
+          } else if (PARTS.test(part.t)) {
             // "[A] [A] [B]" in a lesson file means drawn, equal parts: one box for each, never the brackets.
             const letters = part.t.match(/[A-Z]/g) ?? []
             nodes.push(

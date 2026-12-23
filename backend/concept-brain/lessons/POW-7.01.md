@@ -47,10 +47,10 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 ## Mistake map
 | ID | Wrong answer (for 7²) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| POW-7.01/m1 | 14 | multiplied the number by the index (7 × 2) | s1 | POW-7.01 | "The small 2 says how many 7s to multiply. 7 × 7 is a square of 7 rows of 7." |
-| POW-7.01/m2 | 9 | added the number and the index (7 + 2) | s1 | POW-7.01 | "The small 2 is not added. It means two copies of 7 are multiplied." |
+| POW-7.01/m1 | 14 | multiplied the number by the index | s1 | POW-7.01 | "The small 2 says how many 7s to multiply. 7 × 7 is a square of 7 rows of 7." |
+| POW-7.01/m2 | 9 | added the number and the index | s1 | POW-7.01 | "The small 2 is not added. It means two copies of 7 are multiplied." |
 | POW-7.01/m3 | 72 | wrote the index next to the number | s2 | POW-7.01 | "7² is not 7 and 2 side by side. Write 7 × 7 first." |
-| POW-7.01/m4 | 42 | wrote 7 × 7 but used the wrong multiplication fact (7 × 6) | s3 | ROOT-multiplication-facts | "Check 7 × 7 on the table. 7 × 6 is the one before." |
+| POW-7.01/m4 | 42 | used the multiplication fact one row down | s3 | ROOT-multiplication-facts | "Check 7 × 7 on the table. 7 × 6 is the one before." |
 
 ## Wording variations
 "Work out 7²", "Find the square of 7", "7 squared", "Evaluate 7²", "Find the area of a square of side 7 cm", "Write 7 × 7 as a power, then work it out".

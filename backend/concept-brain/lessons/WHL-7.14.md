@@ -50,9 +50,9 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 ## Mistake map
 | ID | Wrong answer (for 24 and 36) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| WHL-7.14/m1 | 72 | took the highest powers (the LCM) | s3 | WHL-7.14 | "72 is bigger than 24. Can a factor of 24 be bigger than 24?" |
+| WHL-7.14/m1 | 72 | took the highest powers, which is for the LCM | s3 | WHL-7.14 | "72 is bigger than 24. Can a factor of 24 be bigger than 24?" |
 | WHL-7.14/m2 | 864 | multiplied the numbers | s3 | WHL-7.14 | "A factor of 24 must be 24 or smaller. Which primes do they share?" |
-| WHL-7.14/m3 | 6 | kept each shared prime once (2 × 3) and ignored the powers | s3 | WHL-7.14 | "24 and 36 both divide by 12. Is 6 the biggest? Compare 2³ and 2²." |
+| WHL-7.14/m3 | 6 | did not use the lowest power of each shared prime | s3 | WHL-7.14 | "24 and 36 both divide by 12. Is 6 the biggest? Compare 2³ and 2²." |
 | WHL-7.14/m4 | 4 | kept only 2² and lost the shared 3 | s2 | WHL-7.13 | "3 is in both 24 and 36. Did it make your list?" |
 | WHL-7.14/m5 | 2 | stopped after the first shared prime | s2 | WHL-7.13 | "List every prime that is in both numbers, then take the lowest power of each." |
 

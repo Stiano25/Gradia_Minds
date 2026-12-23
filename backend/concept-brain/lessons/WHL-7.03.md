@@ -48,10 +48,10 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 ## Mistake map
 | ID | Wrong answer (for 6,485,372 to the nearest hundred thousand) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| WHL-7.03/m1 | 6400000 | cut the number off and never rounded up | s3 | WHL-7.03 | "The next digit is 8. Is 6,485,372 nearer 6,400,000 or 6,500,000?" |
-| WHL-7.03/m2 | 6000000 | rounded to the nearest million, the wrong place | s1 | WHL-7.01 | "The question asks for hundred thousands. Underline that digit first." |
-| WHL-7.03/m3 | 6490000 | rounded to the nearest ten thousand, the wrong place | s1 | WHL-7.01 | "Count the places again: ones, tens, hundreds, thousands, ten thousands, hundred thousands." |
-| WHL-7.03/m4 | 6485000 | rounded to the nearest thousand, the wrong place | s1 | WHL-7.01 | "How many zeros should a number rounded to hundred thousands end with?" |
+| WHL-7.03/m1 | 6400000 | did not finish a step, or cut the number off without rounding up | s3 | WHL-7.03 | "The next digit is 8. Is 6,485,372 nearer 6,400,000 or 6,500,000?" |
+| WHL-7.03/m2 | 6000000 | used the wrong place or the wrong number | s1 | WHL-7.01 | "The question asks for hundred thousands. Underline that digit first." |
+| WHL-7.03/m3 | 6490000 | used the wrong place value | s1 | WHL-7.01 | "Count the places again: ones, tens, hundreds, thousands, ten thousands, hundred thousands." |
+| WHL-7.03/m4 | 6485000 | used a place that is too small, or added a wrong amount | s1 | WHL-7.01 | "How many zeros should a number rounded to hundred thousands end with?" |
 
 ## Wording variations
 "Round off to the nearest", "Give the answer correct to the nearest", "Approximate to the nearest", "Write ... to the nearest ten thousand", "Estimate by rounding each number first".

@@ -49,9 +49,9 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 ## Mistake map
 | ID | Wrong answer (for 8.4 − 0.6 × 2.5) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| DEC-8.07/m1 | 19.5 | worked left to right: (8.4 − 0.6) × 2.5 | s2 | DEC-8.07 | "Multiply comes before subtract. Is 0.6 x 2.5 bigger or smaller than 8.4?" |
-| DEC-8.07/m2 | -6.6 | forgot the point in the product: 0.6 × 2.5 = 15 | s2 | DEC-7.03 | "0.6 of 2.5 is less than 2.5. Is 15 reasonable?" |
-| DEC-8.07/m3 | 8.25 | counted only 2 places in the product: 0.6 × 2.5 = 0.15 | s2 | DEC-7.03 | "Count the places in both numbers: 1 + 1 = 2. 6 × 25 = 150, so 1.50." |
+| DEC-8.07/m1 | 19.5 | did the steps in the wrong order | s2 | DEC-8.07 | "Multiply comes before subtract. Is 0.6 x 2.5 bigger or smaller than 8.4?" |
+| DEC-8.07/m2 | -6.6 | got a place value wrong, often by losing the point | s2 | DEC-7.03 | "0.6 of 2.5 is less than 2.5. Is 15 reasonable?" |
+| DEC-8.07/m3 | 8.25 | put the point or the rounding in the wrong place | s2 | DEC-7.03 | "Count the places in both numbers: 1 + 1 = 2. 6 × 25 = 150, so 1.50." |
 | DEC-8.07/m4 | -6.9 | subtracted the wrong way round: 1.5 − 8.4 | s3 | DEC-8.07 | "You start with 8.4 and take 1.5 away. Is the answer bigger or smaller than 8.4?" |
 | DEC-8.07/m5 | 9.9 | added the product instead of subtracting it | s3 | DEC-8.07 | "Read the sign between 8.4 and 0.6 x 2.5. Is it + or −?" |
 

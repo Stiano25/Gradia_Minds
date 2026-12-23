@@ -416,7 +416,7 @@
      {
       "t": "No. He has more than he owes: +5",
       "ok": true,
-      "why": "Yes. His KSh 8 pays the KSh 3 debt. KSh 5 is left over."
+      "why": "Yes. His KSh 8 pays the KSh 3 debt. No minus sign: KSh 5 is left over."
      },
      {
       "t": "Yes, because he owes money",
@@ -427,10 +427,7 @@
       "why": "It would be zero only if he had KSh 3."
      }
     ]
-   },
-   "lines": [
-    "No minus sign when you have more than you owe."
-   ]
+   }
   },
   {
    "instruction": "Try one with money.",

@@ -50,11 +50,11 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 ## Mistake map
 | ID | Wrong answer (for 72 red and 108 blue beads) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| WHL-7.16/m1 | 216 | found the LCM instead of the GCD | s2 | WHL-7.15 | "216 bracelets would need 216 red beads. He has 72. Is this a splitting story?" |
-| WHL-7.16/m2 | 7776 | multiplied 72 × 108 | s3 | WHL-7.15 | "Far more bracelets than beads is impossible. Use shared prime factors." |
-| WHL-7.16/m3 | 12 | kept 2² × 3 and lost a shared 3 | s3 | WHL-7.14 | "72 and 108 both divide by 3 twice. Check: can 12 bracelets use all 72 red beads?" |
-| WHL-7.16/m4 | 2 | gave the red beads in each bracelet, not the number of bracelets | s4 | WHL-7.16 | "2 is beads in one bracelet. Re-read: how many bracelets?" |
-| WHL-7.16/m5 | 180 | added 72 + 108 | s2 | WHL-7.04 | "Adding gives the total beads, not the number of equal groups." |
+| WHL-7.16/m1 | 216 | mixed up the GCD and the LCM | s2 | WHL-7.15 | "216 bracelets would need 216 red beads. He has 72. Is this a splitting story?" |
+| WHL-7.16/m2 | 7776 | multiplied the two numbers together | s3 | WHL-7.15 | "Far more bracelets than beads is impossible. Use shared prime factors." |
+| WHL-7.16/m3 | 12 | lost a prime or a power | s3 | WHL-7.14 | "72 and 108 both divide by 3 twice. Check: can 12 bracelets use all 72 red beads?" |
+| WHL-7.16/m4 | 2 | answered a different question from the one asked | s4 | WHL-7.16 | "2 is beads in one bracelet. Re-read: how many bracelets?" |
+| WHL-7.16/m5 | 180 | added the two numbers | s2 | WHL-7.04 | "Adding gives the total beads, not the number of equal groups." |
 
 ## Wording variations
 "greatest number of", "largest possible size", "as many ... as possible", "no ... left over", "equal groups", "at the same time again", "next together", "smallest number that", "least number of". Wanted vs unwanted pair: "How many bracelets?" (GCD) against "After how many days will they next meet?" (LCM).

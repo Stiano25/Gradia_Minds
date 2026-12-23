@@ -48,9 +48,9 @@ Family: Fractions (FRAC) · Level 7.03 · Hard prerequisites: FRAC-7.02 (add fra
 | ID | Wrong answer (for 5/6 − 1/4) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
 | FRAC-7.03/m1 | 4/2 | subtracted the tops and subtracted the bottoms | FRAC-7.03/s1 | FRAC-7.02 | "4/2 is 2. Is 2 smaller than 5/6? Taking away cannot make it bigger." |
-| FRAC-7.03/m2 | 4/12 | found 12 but did not rescale the tops (5 − 1 = 4) | FRAC-7.03/s2 | FRAC-7.01 | "5/6 is not 5/12. What do you multiply top and bottom of 5/6 by to get twelfths?" |
-| FRAC-7.03/m3 | 9/12 | rescaled 5/6 to 10/12 but left 1/4 as 1/12 | FRAC-7.03/s2 | FRAC-7.01 | "Both fractions need the same bottom. What is 1/4 in twelfths?" |
-| FRAC-7.03/m4 | 13/12 | added the tops instead of subtracting | FRAC-7.03/s3 | FRAC-7.03 | "The sign is a minus. 13/12 is more than 5/6. Should taking away give more?" |
+| FRAC-7.03/m2 | 4/12 | did not change the tops to match the common bottom | FRAC-7.03/s2 | FRAC-7.01 | "5/6 is not 5/12. What do you multiply top and bottom of 5/6 by to get twelfths?" |
+| FRAC-7.03/m3 | 9/12 | changed the top of one fraction but not the other | FRAC-7.03/s2 | FRAC-7.01 | "Both fractions need the same bottom. What is 1/4 in twelfths?" |
+| FRAC-7.03/m4 | 13/12 | added instead of subtracting | FRAC-7.03/s3 | FRAC-7.03 | "The sign is a minus. 13/12 is more than 5/6. Should taking away give more?" |
 
 ## Wording variations
 "Subtract", "Find the difference between", "How much is left", "What is 1/4 less than 5/6", "Take away", "How much more is 5/6 than 1/4", "Give the answer as a mixed number". Wanted vs unwanted: "How much is left" (subtract) against "How much altogether" (add).

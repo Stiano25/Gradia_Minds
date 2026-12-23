@@ -554,9 +554,7 @@
       "stepId": "FRAC-8.01/s1",
       "answer": "3/5",
       "accepted": [
-        "3/5",
-        "0.6",
-        "0.60"
+        "3/5"
       ],
       "instruction": "Find the reciprocal of the mixed number. Type a fraction."
     },
@@ -630,10 +628,7 @@
         "context": null,
         "answer": "3 1/2",
         "accepted": [
-          "7/2",
-          "3 1/2",
-          "3.5",
-          "3.50"
+          "3 1/2"
         ],
         "form": "mixed",
         "whys": {
@@ -951,7 +946,6 @@
         "context": null,
         "answer": "3 1/3",
         "accepted": [
-          "10/3",
           "3 1/3"
         ],
         "form": "mixed",
@@ -1148,10 +1142,7 @@
         "context": null,
         "answer": "2 1/2",
         "accepted": [
-          "5/2",
-          "2 1/2",
-          "2.5",
-          "2.50"
+          "2 1/2"
         ],
         "form": "mixed",
         "whys": {
@@ -1349,10 +1340,7 @@
         "context": null,
         "answer": "1 1/2",
         "accepted": [
-          "3/2",
-          "1 1/2",
-          "1.5",
-          "1.50"
+          "1 1/2"
         ],
         "form": "mixed",
         "whys": {
@@ -1511,7 +1499,6 @@
         "context": null,
         "answer": "1 1/6",
         "accepted": [
-          "7/6",
           "1 1/6"
         ],
         "form": "mixed",
@@ -1633,7 +1620,6 @@
         "context": null,
         "answer": "1 1/3",
         "accepted": [
-          "4/3",
           "1 1/3"
         ],
         "form": "mixed",
@@ -1911,10 +1897,7 @@
         "context": null,
         "answer": "1 3/5",
         "accepted": [
-          "8/5",
-          "1 3/5",
-          "1.6",
-          "1.60"
+          "1 3/5"
         ],
         "form": "mixed",
         "whys": {
@@ -2341,7 +2324,6 @@
         "context": null,
         "answer": "1 2/7",
         "accepted": [
-          "9/7",
           "1 2/7"
         ],
         "form": "mixed",
@@ -2536,10 +2518,7 @@
         "context": null,
         "answer": "1 1/4",
         "accepted": [
-          "5/4",
-          "1 1/4",
-          "1.25",
-          "1.250"
+          "1 1/4"
         ],
         "form": "mixed",
         "whys": {
@@ -2577,7 +2556,6 @@
         "context": null,
         "answer": "2 2/3",
         "accepted": [
-          "8/3",
           "2 2/3"
         ],
         "form": "mixed",
@@ -2616,7 +2594,6 @@
         "context": null,
         "answer": "1 3/7",
         "accepted": [
-          "10/7",
           "1 3/7"
         ],
         "form": "mixed",
@@ -2655,7 +2632,6 @@
         "context": null,
         "answer": "1 1/7",
         "accepted": [
-          "8/7",
           "1 1/7"
         ],
         "form": "mixed",
@@ -2771,10 +2747,7 @@
         "context": null,
         "answer": "1 2/5",
         "accepted": [
-          "7/5",
-          "1 2/5",
-          "1.4",
-          "1.40"
+          "1 2/5"
         ],
         "form": "mixed",
         "whys": {
@@ -2812,7 +2785,6 @@
         "context": null,
         "answer": "2 1/3",
         "accepted": [
-          "7/3",
           "2 1/3"
         ],
         "form": "mixed",
@@ -2972,10 +2944,7 @@
         "context": null,
         "answer": "2 1/4",
         "accepted": [
-          "9/4",
-          "2 1/4",
-          "2.25",
-          "2.250"
+          "2 1/4"
         ],
         "form": "mixed",
         "whys": {

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { splitFractions } from '@/pages/learner/player/mathFraction'
+import { splitFractions, splitRaised } from '@/pages/learner/player/mathFraction'
 import { Frac, Rec } from './mathFraction'
 
 /** Superscript characters that prettyPowers produces. They stay attached to the digits they raise. */
@@ -19,21 +19,24 @@ export function splitDigits(text: string, className = 'tl-dg'): ReactNode[] {
   if (!text) return []
   const out: ReactNode[] = []
   let k = 0
-  for (const seg of splitFractions(text)) {
-    if (seg.kind === 'frac') { out.push(<Frac key={`f${k++}`} raw={seg.raw} whole={seg.whole} n={seg.n} d={seg.d} />); continue }
-    if (seg.kind === 'rec') { out.push(<Rec key={`f${k++}`} raw={seg.raw} head={seg.head} rep={seg.rep} />); continue }
-    let at = 0
-    for (const m of seg.text.matchAll(NUMBER_RUN)) {
-      const i = m.index ?? 0
-      if (i > at) out.push(seg.text.slice(at, i))
-      out.push(
-        <span key={k++} className={className}>
-          {m[0]}
-        </span>
-      )
-      at = i + m[0].length
+  for (const part of splitRaised(text)) {
+    if (part.sup) { out.push(<sup key={`s${k++}`} className={`tl-sup ${className}`}>{part.text}</sup>); continue }
+    for (const seg of splitFractions(part.text)) {
+      if (seg.kind === 'frac') { out.push(<Frac key={`f${k++}`} raw={seg.raw} whole={seg.whole} n={seg.n} d={seg.d} />); continue }
+      if (seg.kind === 'rec') { out.push(<Rec key={`f${k++}`} raw={seg.raw} head={seg.head} rep={seg.rep} />); continue }
+      let at = 0
+      for (const m of seg.text.matchAll(NUMBER_RUN)) {
+        const i = m.index ?? 0
+        if (i > at) out.push(seg.text.slice(at, i))
+        out.push(
+          <span key={k++} className={className}>
+            {m[0]}
+          </span>
+        )
+        at = i + m[0].length
+      }
+      if (at < seg.text.length) out.push(seg.text.slice(at))
     }
-    if (at < seg.text.length) out.push(seg.text.slice(at))
   }
   return out
 }

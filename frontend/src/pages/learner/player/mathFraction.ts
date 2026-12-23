@@ -8,7 +8,7 @@ export type FracSeg =
 
 // Not part of a longer number, word, date (12/05/2024), decimal (0.5/2) or unit (km/h has no digits so never matches).
 const NOT_AFTER = '(?<![\\w/.,])'
-const FRACTION = `(?:(?<whole>\\d{1,3}) )?(?<n>\\d{1,4})\\/(?<d>\\d{1,4})(?![\\w/]|[.,]\\d)`
+const FRACTION = `(?:(?<whole>\\d{1,3}) )?(?<n>\\d{1,4})\\/(?<d>\\d{1,9}[⁰¹²³⁴⁵⁶⁷⁸⁹]*)(?![\\w/]|[.,]\\d)`
 const RECURRING = `(?<head>\\d+\\.\\d*)\\((?<rep>\\d+)\\)(?![\\w(])`
 const FIND = new RegExp(`${NOT_AFTER}(?:${RECURRING}|${FRACTION})`, 'g')
 
@@ -31,3 +31,21 @@ export function splitFractions(text: string): FracSeg[] {
 }
 
 export const hasFraction = (text: string): boolean => splitFractions(text).some((s) => s.kind !== 'text')
+
+/** A power still written with ^ after prettyPowers: a^n, 10^?, 16^(1/2), (a^m)^n. A lone ^ (the key itself) is left alone. */
+const RAISED = /(?<=[A-Za-z0-9)\]⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ])\^(?:\(((?:[^()]|\([^()]*\))+)\)|([-−]?(?:\d+|[a-z]|index)(?![A-Za-z0-9])|\?))/g
+
+/** Splits text into level parts and raised parts (the ^ and any outer brackets dropped, a hyphen shown as minus). */
+export function splitRaised(text: string): { text: string; sup: boolean }[] {
+  if (!text || !text.includes('^')) return [{ text, sup: false }]
+  const out: { text: string; sup: boolean }[] = []
+  let at = 0
+  for (const m of text.matchAll(RAISED)) {
+    const i = m.index ?? 0
+    if (i > at) out.push({ text: text.slice(at, i), sup: false })
+    out.push({ text: (m[1] ?? m[2] ?? '').replace(/-/g, '−'), sup: true })
+    at = i + m[0].length
+  }
+  if (at < text.length) out.push({ text: text.slice(at), sup: false })
+  return out
+}

@@ -51,9 +51,9 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 | ID | Wrong answer (for 132) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
 | WHL-7.13/m1 | 2 × 66 | stopped after one split | s2 | WHL-7.13 | "Is 66 a prime? It is even, so it divides by 2 again." |
-| WHL-7.13/m2 | 4 × 3 × 11 | left the composite 4 unsplit | s3 | WHL-7.07 | "4 = 2 × 2. Every factor must be a prime." |
-| WHL-7.13/m3 | 2^2 × 3 | dropped the 11 | s2 | WHL-7.13 | "Multiply back: 12 is not 132. Where did the 11 go?" |
-| WHL-7.13/m4 | 3 × 44 | started at 3 and stopped | s1 | WHL-7.08 | "Try the smallest prime first. 132 is even, so start with 2." |
+| WHL-7.13/m2 | 4 × 3 × 11 | left a factor that is not a prime | s3 | WHL-7.07 | "4 = 2 × 2. Every factor must be a prime." |
+| WHL-7.13/m3 | 2^2 × 3 | dropped one of the primes | s2 | WHL-7.13 | "Multiply back: 12 is not 132. Where did the 11 go?" |
+| WHL-7.13/m4 | 3 × 44 | started at three and stopped | s1 | WHL-7.08 | "Try the smallest prime first. 132 is even, so start with 2." |
 | WHL-7.13/m5 | 2 + 2 + 3 + 11 | added the primes instead of multiplying | s4 | ROOT-multiplication-facts | "Factors are multiplied: 2 × 2 × 3 × 11. The sum is 18, not 132." |
 
 ## Wording variations

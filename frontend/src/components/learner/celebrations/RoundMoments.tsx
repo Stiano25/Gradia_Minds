@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { Fx } from '../lessonplayer/mathFraction'
 import type { CSSProperties, ReactNode, ReactPortal } from 'react'
 import { createPortal } from 'react-dom'
 import { Avatar } from '@/components/avatars'
@@ -174,7 +175,7 @@ export function roundLines(d: RoundMomentData) {
     const other = best.find((i) => i !== a && items[i].name !== items[a].name)
     b2 = (
       <>
-        {upperFirst(itemName(items, a))} came to <span className="fm-gtx">{listed(items[a].answer)}</span>.
+        {upperFirst(itemName(items, a))} came to <span className="fm-gtx"><Fx text={listed(items[a].answer)} /></span>.
         {other !== undefined && ` Then ${itemName(items, other)}.`}
       </>
     )
@@ -200,7 +201,7 @@ export function roundLines(d: RoundMomentData) {
   const slipped = wrongIdx.filter((i) => items[i]?.stepNo === step)
   const why = one && one.wrong ? (
     <>
-      {' '}You wrote <span className="fm-ytx">{one.wrong}</span>
+      {' '}You wrote <span className="fm-ytx"><Fx text={one.wrong} /></span>
       {one.did ? `: ${oneLine(lowerFirst(plain(didPhrase(one.did))))}.` : '.'}
     </>
   ) : null
@@ -405,7 +406,7 @@ function Thread(p: RoundMomentProps) {
           </div>
         )}
         {at === 4 && typing}
-        {at >= 5 && <div className="fm-b">{c.b2}</div>}
+        {at >= 5 && <div className="fm-b">{typeof c.b2 === 'string' ? <Fx text={c.b2} /> : c.b2}</div>}
         {at === 6 && typing}
         {at >= 7 && (
           <div className={`fm-b${yellow ? ' yl' : ''}`}>

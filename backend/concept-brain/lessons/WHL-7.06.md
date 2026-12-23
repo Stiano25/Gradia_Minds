@@ -47,12 +47,12 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 ## Mistake map
 | ID | Wrong answer (for the check question) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| WHL-7.06/m1 | 4839 (4 837 + 2) | mixed up the two cases: added 2 to an odd number (or 1 to an even number) | s4 | WHL-7.06, ROOT-skip-counting-in-2s | "Adding 2 to an odd number gives another odd number. Check the ones digit of your answer: is it even?" |
-| WHL-7.06/m2 | 4836 (4 837 − 1) | went to the even number below, not after | s4 | WHL-7.06 | "Your answer comes before the number in the question. 'After' means bigger. Which even number is bigger?" |
+| WHL-7.06/m1 | 4839 (4 837 + 2) | took the wrong step or left one number out | s4 | WHL-7.06, ROOT-skip-counting-in-2s | "Adding 2 to an odd number gives another odd number. Check the ones digit of your answer: is it even?" |
+| WHL-7.06/m2 | 4836 (4 837 − 1) | went to the wrong side of the number | s4 | WHL-7.06 | "Your answer comes before the number in the question. 'After' means bigger. Which even number is bigger?" |
 | WHL-7.06/m3 | 4840 | thought only numbers ending in 0 are even | s2 | WHL-7.06, ROOT-skip-counting-in-2s | "Even numbers end in 0, 2, 4, 6 or 8. Is there an even number sooner than yours?" |
 | WHL-7.06/m4 | 2418.5 (4 837 ÷ 2) | halved the number instead of looking at the ones digit | s1 | WHL-7.06 | "You only need the ones digit. Which digit is in the ones place?" |
-| WHL-7.06/m5 | 4837 (the number itself) | looked at the first digit, saw it was even, and kept the number | s1 | WHL-7.06 | "Only the ones digit decides, not the first digit. Which digit is in the ones place?" |
-| WHL-7.06/m6 | none for this question: shows up in sum questions | used a wrong sum rule, for example odd + odd = odd | s3 | WHL-7.06 | "Two odd numbers make an even number: each has one left over, and the two left-overs pair up. Try 3 + 5." |
+| WHL-7.06/m5 | 4837 (the number itself) | kept a number already given instead of finding a new one | s1 | WHL-7.06 | "Only the ones digit decides, not the first digit. Which digit is in the ones place?" |
+| WHL-7.06/m6 | none for this question: shows up in sum questions | used a wrong odd and even rule | s3 | WHL-7.06 | "Two odd numbers make an even number: each has one left over, and the two left-overs pair up. Try 3 + 5." |
 | WHL-7.06/m7 | none for this question: shows up in sum and product questions | mixed up the sum rules and the product rules | s3 | WHL-7.06 | "A sum is odd only when exactly one number is odd. A product is odd only when both are odd. Test with small numbers." |
 
 ## Wording variations

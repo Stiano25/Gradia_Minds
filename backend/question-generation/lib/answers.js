@@ -104,6 +104,10 @@ export function format(a, opts = {}) {
 const AS_DECIMAL = /\b(?:as|to|into) a (?:terminating )?decimal\b(?! places?)|\bin decimal form\b/i;
 const EITHER_FORM = /fraction or (?:a )?decimal|decimal or (?:a )?fraction/i;
 const AS_IMPROPER = /\b(?:as|to|into) an improper fraction\b/i;
+// "as a mixed number" alone wants a mixed number; "a fraction or a mixed number" takes either, but not a decimal.
+const AS_MIXED = /\b(?:(?:as|to|into) a|type (?:a|the)) mixed number\b/i;
+const AS_FRACTION = /\b(?:as|to|into|type|give) (?:a|the|one) (?:(?:simplest|greater|smaller|single) )?fraction\b|\bwhat fraction\b|\bfraction or (?:a )?mixed number\b/i;
+const OR_MIXED = /\bfraction or (?:a )?mixed number\b/i;
 const ASKS_ROUNDING = /decimal places?\b|\bd\.p\b|significant figures?\b|\bs\.f\b/i;
 
 // Returns { accepted, round }: the accepted forms the wording allows, and the rounding spec with the
@@ -116,6 +120,12 @@ export function formsAsked(prompt, answer, accepted, round) {
     keep = (f) => !f.includes('/');
   } else if (AS_IMPROPER.test(prompt) && /^-?\d+\/\d+$/.test(answer)) {
     keep = (f) => /^[-−]?\d+\/\d+$/.test(f);
+  } else if (answer.includes('/') && !EITHER_FORM.test(prompt)) {
+    if (AS_MIXED.test(prompt) && !OR_MIXED.test(prompt) && /^[-−]?\d+ \d+\/\d+$/.test(answer)) {
+      keep = (f) => /^[-−]?\d+ \d+\/\d+$/.test(f);
+    } else if (AS_FRACTION.test(prompt) || AS_MIXED.test(prompt)) {
+      keep = (f) => !f.includes('.');
+    }
   }
   return {
     accepted: accepted.filter((f) => f === answer || keep(f)),

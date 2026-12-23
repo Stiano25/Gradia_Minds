@@ -28,3 +28,15 @@ for (const t of ['(3) apples', 'Question (3)', 'f(3)', '0.8(3)x', 'step 3 (4)', 
 // Joining gives the text back
 for (const t of ['Add 3/4 and 1 1/2 = 0.(27) ok', '12/05/2024', 'plain']) assert.equal(joined(t), t)
 console.log('mathFraction ok')
+
+// Powers that prettyPowers leaves with ^ are drawn raised; a fraction keeps a raised bottom.
+{
+  const { splitRaised } = await import('./mathFraction.ts')
+  const sups = (t) => splitRaised(t).filter((p) => p.sup).map((p) => p.text)
+  assert.deepEqual(sups('(a^m)^n = a^(m × n)'), ['m', 'n', 'm × n'])
+  assert.deepEqual(sups('a^-n, 10^? and 16^(1/2) = 4'), ['−n', '?', '1/2'])
+  assert.deepEqual(sups('p^(7/3)'), ['7/3'])
+  assert.deepEqual(sups('(base^index) with 10^n.'), ['index', 'n'])
+  assert.deepEqual(sups('Use the ^ key. Use x 10^ notation. Write it with ^, like this.'), [])
+  assert.deepEqual(splitFractions('1/5² = 1/25').filter((s) => s.kind === 'frac').map((s) => s.d), ['5²', '25'])
+}
