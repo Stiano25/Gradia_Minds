@@ -68,7 +68,8 @@ export function Rule({ text }: { text: string }) {
  * phone may also break before an operator, never between an operator and its number.
  */
 const keepSums = (t: string) => {
-  const glued = t.replace(/(?<=\d) (?=[−+×÷:] \d)/g, '\u00a0').replace(/(?<=\d[ \u00a0][−+×÷:]|=) (?=\d)/g, '\u00a0')
+  // A price stays with its currency, and a times or divide stays with the words on both sides of it.
+  const glued = t.replace(/KSh (?=\d)/g, 'KSh\u00a0').replace(/(?<=[a-z]) ([×÷]) (?=[a-z])/g, '\u00a0$1\u00a0').replace(/(?<=\d) (?=[−+×÷:] \d)/g, '\u00a0').replace(/(?<=\d[ \u00a0][−+×÷:]|=) (?=\d)/g, '\u00a0')
   const tooLong = glued.split(/[ \n]/).some((run) => run.length > 18)
   return tooLong ? t.replace(/(?<=\d[ \u00a0][−+×÷:]|=) (?=\d)/g, '\u00a0') : glued
 }
