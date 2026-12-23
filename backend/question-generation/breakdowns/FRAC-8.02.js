@@ -5,7 +5,7 @@ import { operand, whole, spot, tapping } from './FRAC-7.04.js';
 import { flip, convert, closing } from './FRAC-7.08.js';
 
 const MINE = {
-  1: 'Do × and ÷ before any + or −.',
+  1: 'Look along the whole sum before you start.',
   2: 'Give both fractions the same bottom before you add.',
   3: 'Check the sign. Only ÷ flips the second fraction.',
   4: 'There is more to do: the + or − part.',
@@ -58,7 +58,8 @@ function weak(a, op, b) {
   const start = `${over(a)} ${op} ${over(b)}`, ready = `${over(x)} ${op} ${over(y)}`;
   const s = [];
   if (a.d !== L || b.d !== L) {
-    s.push(work('Give both fractions the same bottom.', { lines: [[over(a), over(x)], [over(b), over(y)]].filter(([p, q]) => p !== q).map((p) => p.join(' = ')) },
+    const changed = [[over(a), over(x)], [over(b), over(y)]].filter(([p, q]) => p !== q).map((p) => p.join(' = '));
+    s.push(work(changed.length > 1 ? 'Give both fractions the same bottom.' : 'Change one fraction to match.', { lines: changed },
       `${L} works for both. Change the tops too.`, { step: 2 }));
   }
   s.push(check(`What is ${ready}?`, options(over(res), [`${res.n}/${2 * L}`, `${res.n + 1}/${L}`, `${op === '+' ? Math.abs(x.n - y.n) : x.n + y.n}/${L}`]), over(res),
