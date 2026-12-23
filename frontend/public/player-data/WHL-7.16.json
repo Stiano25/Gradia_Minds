@@ -312,7 +312,7 @@
     {
       "instruction": "Most identical bracelets, no beads left over.",
       "check": {
-        "question": "72 red and 108 blue beads. How many bracelets?",
+        "question": "72 red and 108 blue beads, all used. Greatest number of identical bracelets?",
         "choices": [
           {
             "t": "36",
@@ -333,7 +333,7 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "72 red, 108 blue beads in equal bracelets. Ama wrote 216 bracelets. What did she do?",
+        "question": "Greatest number of identical bracelets from all 72 red, 108 blue beads? Ama wrote 216. What did she do?",
         "choices": [
           {
             "t": "used the LCM",
@@ -358,7 +358,7 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "72 red, 108 blue beads in equal bracelets. Ben wrote 12 bracelets. What went wrong?",
+        "question": "Greatest number of identical bracelets from all 72 red, 108 blue beads? Ben wrote 12. What went wrong?",
         "choices": [
           {
             "t": "lost a shared 3",

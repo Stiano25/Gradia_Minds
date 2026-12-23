@@ -676,9 +676,7 @@
     "prompt": "Work out 2⁻⁴.",
     "answer": "1/16",
     "accepted": [
-      "1/16",
-      "0.0625",
-      "0.06250"
+      "1/16"
     ],
     "form": null,
     "distractors": [
@@ -716,9 +714,7 @@
       "stepId": "POW-9.08/s2",
       "answer": "1/25",
       "accepted": [
-        "1/25",
-        "0.04",
-        "0.040"
+        "1/25"
       ],
       "instruction": "Work out 5^-2. Type a fraction like 1/25."
     },
@@ -4247,9 +4243,7 @@
         "context": "millimetre",
         "answer": "1/100",
         "accepted": [
-          "1/100",
-          "0.01",
-          "0.010"
+          "1/100"
         ],
         "form": null,
         "unit": {
@@ -4519,9 +4513,7 @@
         "context": "millimetre",
         "answer": "1/1000",
         "accepted": [
-          "1/1000",
-          "0.001",
-          "0.0010"
+          "1/1000"
         ],
         "form": null,
         "unit": {
@@ -5884,9 +5876,7 @@
         "context": "grain-mass",
         "answer": "1/1000",
         "accepted": [
-          "1/1000",
-          "0.001",
-          "0.0010"
+          "1/1000"
         ],
         "form": null,
         "unit": {
@@ -6102,9 +6092,7 @@
         "context": "grain-mass",
         "answer": "1/100",
         "accepted": [
-          "1/100",
-          "0.01",
-          "0.010"
+          "1/100"
         ],
         "form": null,
         "unit": {
@@ -6227,9 +6215,7 @@
         "context": null,
         "answer": "1/64",
         "accepted": [
-          "1/64",
-          "0.015625",
-          "0.0156250"
+          "1/64"
         ],
         "form": null,
         "whys": {
@@ -6493,9 +6479,7 @@
         "context": null,
         "answer": "1/25",
         "accepted": [
-          "1/25",
-          "0.04",
-          "0.040"
+          "1/25"
         ],
         "form": null,
         "whys": {
@@ -6667,9 +6651,7 @@
         "context": null,
         "answer": "1/100",
         "accepted": [
-          "1/100",
-          "0.01",
-          "0.010"
+          "1/100"
         ],
         "form": null,
         "whys": {
@@ -7099,9 +7081,7 @@
         "context": null,
         "answer": "1/4",
         "accepted": [
-          "1/4",
-          "0.25",
-          "0.250"
+          "1/4"
         ],
         "form": null,
         "whys": {
@@ -7257,9 +7237,7 @@
         "context": null,
         "answer": "1/1000",
         "accepted": [
-          "1/1000",
-          "0.001",
-          "0.0010"
+          "1/1000"
         ],
         "form": null,
         "whys": {
@@ -7892,9 +7870,7 @@
         "context": null,
         "answer": "1/16",
         "accepted": [
-          "1/16",
-          "0.0625",
-          "0.06250"
+          "1/16"
         ],
         "form": null,
         "whys": {
@@ -8480,9 +8456,7 @@
         "context": null,
         "answer": "1/125",
         "accepted": [
-          "1/125",
-          "0.008",
-          "0.0080"
+          "1/125"
         ],
         "form": null,
         "whys": {
@@ -9247,9 +9221,7 @@
         "context": "grain-mass",
         "answer": "1/1000",
         "accepted": [
-          "1/1000",
-          "0.001",
-          "0.0010"
+          "1/1000"
         ],
         "form": null,
         "unit": {
@@ -9436,9 +9408,7 @@
         "context": "grain-mass",
         "answer": "1/1000",
         "accepted": [
-          "1/1000",
-          "0.001",
-          "0.0010"
+          "1/1000"
         ],
         "form": null,
         "unit": {
@@ -9498,9 +9468,7 @@
         "context": "grain-mass",
         "answer": "1/100",
         "accepted": [
-          "1/100",
-          "0.01",
-          "0.010"
+          "1/100"
         ],
         "form": null,
         "unit": {
@@ -9559,9 +9527,7 @@
         "context": null,
         "answer": "1/64",
         "accepted": [
-          "1/64",
-          "0.015625",
-          "0.0156250"
+          "1/64"
         ],
         "form": null,
         "whys": {
@@ -9611,9 +9577,7 @@
         "context": null,
         "answer": "1/16",
         "accepted": [
-          "1/16",
-          "0.0625",
-          "0.06250"
+          "1/16"
         ],
         "form": null,
         "whys": {
@@ -9756,9 +9720,7 @@
         "context": null,
         "answer": "1/8",
         "accepted": [
-          "1/8",
-          "0.125",
-          "0.1250"
+          "1/8"
         ],
         "form": null,
         "whys": {
@@ -9809,9 +9771,7 @@
         "context": "grain-mass",
         "answer": "1/100",
         "accepted": [
-          "1/100",
-          "0.01",
-          "0.010"
+          "1/100"
         ],
         "form": null,
         "unit": {

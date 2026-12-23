@@ -49,11 +49,11 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 ## Mistake map
 | ID | Wrong answer (for 3, −5, 0, −2, 4) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| INT-8.02/m1 | −2 | thought −5 is bigger than −2 because 5 is bigger than 2 | INT-8.02/s3 | INT-8.02 | "Which is further left, −5 or −2? Which is colder?" |
-| INT-8.02/m2 | 0 | picked the number with the smallest size, ignoring signs | INT-8.02/s3 | INT-8.02 | "Is any number on your line to the left of 0?" |
-| INT-8.02/m3 | 4 | read the line from the right and chose the largest | INT-8.02/s3 | INT-8.02 | "Smallest is on the left. Which end did you read from?" |
-| INT-8.02/m4 | 5 | dropped the minus sign on −5 and wrote it as 5 | INT-8.02/s2 | INT-8.01 | "Is −5 above zero or below zero? Which side does it go?" |
-| INT-8.02/m5 | (for "how many steps" questions: 14 for −11 to −3) | combined the sizes the wrong way: added them when both numbers are on the same side of 0, or gave only one of the sizes | INT-8.02/s2 | INT-8.02 | "Count the steps from the first number to the second, not from 0. Are they on the same side of 0?" |
+| INT-8.02/m1 | −2 | thought a number below zero is bigger because its size is bigger | INT-8.02/s3 | INT-8.02 | "Which is further left, −5 or −2? Which is colder?" |
+| INT-8.02/m2 | 0 | looked at the sizes and ignored the signs | INT-8.02/s3 | INT-8.02 | "Is any number on your line to the left of 0?" |
+| INT-8.02/m3 | 4 | read the line from the wrong end, or moved the wrong way | INT-8.02/s3 | INT-8.02 | "Smallest is on the left. Which end did you read from?" |
+| INT-8.02/m4 | 5 | dropped or ignored a minus sign | INT-8.02/s2 | INT-8.01 | "Is −5 above zero or below zero? Which side does it go?" |
+| INT-8.02/m5 | (for "how many steps" questions: 14 for −11 to −3) | added or took away the sizes the wrong way, or gave only one size | INT-8.02/s2 | INT-8.02 | "Count the steps from the first number to the second, not from 0. Are they on the same side of 0?" |
 
 ## Wording variations
 "Arrange in ascending order", "Arrange in descending order", "Write in order of size, smallest first", "Which is greater, −3 or −8?", "Use < or > to compare", "Mark −4 on the number line", "Which number is 3 to the left of 1?".

@@ -11,7 +11,7 @@ const POWER = `(?:[${SUPS}]+|\\^(?:\\([^()]*\\)|[-−]?[A-Za-z0-9]+))`
 // Three letters in a row is a word, not algebra.
 const LETTER = '(?![A-Za-z]{3})[A-Za-z]'
 const GROUP = `\\((?:(?![A-Za-z]{3})[0-9A-Za-z${SUPS} ^×÷·*+=−\\-])+\\)`
-const TERM = `(?<![A-Za-z])[-−]?(?:(?:\\d+(?:[.,]\\d+)*|${LETTER}|${GROUP})(?:${POWER})*)+(?![A-Za-z])`
+const TERM = `(?<![A-Za-z])[-−]?(?:(?:\\d+(?:[.,]\\d+|[ \\u00a0]\\d{3}(?!\\d))*|${LETTER}|${GROUP})(?:${POWER})*)+(?![A-Za-z])`
 const OP = '(?:\\s*[×÷=+−·*/-]\\s*|\\s+x\\s+)'
 const RUN = new RegExp(`${TERM}(?:${OP}(?:${TERM}|\\?))*`, 'g')
 const HAS_POWER = new RegExp(POWER)
@@ -41,12 +41,18 @@ const PLAIN: Record<string, string> = {
   '⁺': '+', '⁻': '−', '⁼': '=', 'ⁿ': 'n', 'ⁱ': 'i',
 }
 
+const RAISEDS = '[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ]'
+const POWERED_FRACTION = new RegExp(`((?<![\\w/.,])(?:\\d+${RAISEDS}+\\/(?:\\d+|[a-z])${RAISEDS}*|\\d+\\/(?:\\d+|[a-z])${RAISEDS}+))`)
+
 /** Breaks one expression into base and raised parts, raised ones written with ordinary characters. */
 export function powerParts(run: string): { text: string; sup: boolean }[] {
+  // A fraction with a power inside (3²/5², 1/2⁴) is kept whole: split off, the power would read as raising the whole fraction.
   return run
-    .split(new RegExp(`(${POWER})`))
+    .split(POWERED_FRACTION)
+    .flatMap((bit, i) => (i % 2 ? [bit] : bit.split(new RegExp(`(${POWER})`))))
     .filter(Boolean)
     .map((p) => {
+      if (new RegExp(`^(?:${POWERED_FRACTION.source})$`).test(p)) return { text: p, sup: false }
       if (p.startsWith('^')) return { text: p.slice(1).replace(/^\((.*)\)$/, '$1'), sup: true }
       if (SUPS.includes(p[0])) return { text: [...p].map((c) => PLAIN[c]).join(''), sup: true }
       return { text: p, sup: false }

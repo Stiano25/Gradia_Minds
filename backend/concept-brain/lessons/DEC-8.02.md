@@ -56,7 +56,7 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 | DEC-8.02/m1 | 0.83 | stopped dividing and wrote the digits seen (no bracket) | DEC-8.02/s3 | DEC-8.02 | "0.83 × 6 = 4.98, not 5. The 3 goes on for ever. Show that with a bracket." |
 | DEC-8.02/m2 | 0.(83) | put both digits in the bracket | DEC-8.02/s2 | DEC-8.02 | "50 ÷ 6 = 8 remainder 2, then 20 ÷ 6 = 3 remainder 2. Which remainder came back? Only the 3 repeats." |
 | DEC-8.02/m3 | 0.(3) | saw the repeat and lost the 8 | DEC-8.02/s3 | DEC-8.02 | "0.(3) is 1/3. Is 5/6 as small as 1/3? Write the 8 before the bracket." |
-| DEC-8.02/m4 | 0.(8) | bracketed the first digit instead of the repeating one | DEC-8.02/s2 | DEC-8.02 | "Check the remainders. The remainder 2 comes after the 8 and again after the 3, so the 3 is the digit that repeats." |
+| DEC-8.02/m4 | 0.(8) | put the bracket round the wrong digits | DEC-8.02/s2 | DEC-8.02 | "Check the remainders. The remainder 2 comes after the 8 and again after the 3, so the 3 is the digit that repeats." |
 | DEC-8.02/m5 | 1.2 | divided the bottom by the top (6 ÷ 5) | DEC-8.02/s1 | DEC-8.01 | "5/6 is less than 1. Top ÷ bottom, not bottom ÷ top." |
 | DEC-8.02/m6 | 0.56 | put the top and the bottom either side of a point | DEC-8.02/s1 | DEC-7.01 | "5/6 is more than 0.6. Check it is more than 0.5 and do the division." |
 

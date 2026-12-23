@@ -50,10 +50,10 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 ## Mistake map
 | ID | Wrong answer (for (−3) − 4) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| INT-8.04/m1 | 1 | treated it as 4 − 3, or moved right from −3 | INT-8.04/s2 | INT-8.03 | "You take away 4, a positive. Which way does that move you?" |
-| INT-8.04/m2 | −1 | ignored the minus on 3 and worked out 3 − 4 | INT-8.04/s1 | INT-8.02 | "Where does the dot start? Is −3 left or right of 0?" |
-| INT-8.04/m3 | 7 | added the sizes 3 + 4 and lost the sign | INT-8.04/s4 | INT-8.02 | "Which side of 0 did you finish? Is your answer less than −3?" |
-| INT-8.04/m4 | −6 | counted the starting dot as step 1, so moved only 3 steps | INT-8.04/s3 | ROOT-whole-number-line | "Count jumps, not dots. 4 jumps left from −3 lands where?" |
+| INT-8.04/m1 | 1 | moved the wrong way for the number you take away | INT-8.04/s2 | INT-8.03 | "You take away 4, a positive. Which way does that move you?" |
+| INT-8.04/m2 | −1 | ignored the minus sign on the first number | INT-8.04/s1 | INT-8.02 | "Where does the dot start? Is −3 left or right of 0?" |
+| INT-8.04/m3 | 7 | added the two sizes and lost the sign | INT-8.04/s4 | INT-8.02 | "Which side of 0 did you finish? Is your answer less than −3?" |
+| INT-8.04/m4 | −6 | counted the starting dot as a step, so moved one step too few | INT-8.04/s3 | ROOT-whole-number-line | "Count jumps, not dots. 4 jumps left from −3 lands where?" |
 
 ## Wording variations
 "Work out", "Subtract 4 from −3", "Find −3 minus 4", "Use the number line to subtract", "Take away", "How many degrees warmer?", "difference between 3 °C and −4 °C", brackets and no brackets: −3 − 4, (−3) − 4, 3 − (−4).

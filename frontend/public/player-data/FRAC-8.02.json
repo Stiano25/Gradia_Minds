@@ -537,9 +537,7 @@
       "stepId": "FRAC-8.02/s1",
       "answer": "1/2",
       "accepted": [
-        "1/2",
-        "0.5",
-        "0.50"
+        "1/2"
       ],
       "instruction": "Do the × first, then subtract. Type one fraction."
     },
@@ -548,10 +546,7 @@
       "stepId": "FRAC-8.02/s2",
       "answer": "2 2/5",
       "accepted": [
-        "12/5",
-        "2 2/5",
-        "2.4",
-        "2.40"
+        "2 2/5"
       ],
       "instruction": "Do the ÷ first, then add. Type a mixed number."
     },
@@ -560,9 +555,7 @@
       "stepId": "FRAC-8.02/s3",
       "answer": "3/4",
       "accepted": [
-        "3/4",
-        "0.75",
-        "0.750"
+        "3/4"
       ],
       "instruction": "Do the × first, then subtract. Type one fraction."
     }
@@ -3748,7 +3741,6 @@
         "context": null,
         "answer": "1 1/15",
         "accepted": [
-          "16/15",
           "1 1/15"
         ],
         "form": "mixed",
@@ -4124,7 +4116,6 @@
         "context": null,
         "answer": "2 17/24",
         "accepted": [
-          "65/24",
           "2 17/24"
         ],
         "form": "mixed",
@@ -4776,7 +4767,6 @@
         "context": null,
         "answer": "2 5/12",
         "accepted": [
-          "29/12",
           "2 5/12"
         ],
         "form": "mixed",
@@ -4829,10 +4819,7 @@
         "context": null,
         "answer": "1 1/4",
         "accepted": [
-          "5/4",
-          "1 1/4",
-          "1.25",
-          "1.250"
+          "1 1/4"
         ],
         "form": "mixed",
         "whys": {
@@ -4994,10 +4981,7 @@
         "context": null,
         "answer": "2 3/5",
         "accepted": [
-          "13/5",
-          "2 3/5",
-          "2.6",
-          "2.60"
+          "2 3/5"
         ],
         "form": "mixed",
         "whys": {
@@ -5742,10 +5726,7 @@
         "context": null,
         "answer": "1 1/8",
         "accepted": [
-          "9/8",
-          "1 1/8",
-          "1.125",
-          "1.1250"
+          "1 1/8"
         ],
         "form": "mixed",
         "whys": {
@@ -6174,10 +6155,7 @@
         "context": null,
         "answer": "2 2/5",
         "accepted": [
-          "12/5",
-          "2 2/5",
-          "2.4",
-          "2.40"
+          "2 2/5"
         ],
         "form": "mixed",
         "whys": {
@@ -6601,7 +6579,6 @@
         "context": null,
         "answer": "1 1/18",
         "accepted": [
-          "19/18",
           "1 1/18"
         ],
         "form": "mixed",
@@ -6927,7 +6904,6 @@
         "context": null,
         "answer": "1 5/6",
         "accepted": [
-          "11/6",
           "1 5/6"
         ],
         "form": "mixed",

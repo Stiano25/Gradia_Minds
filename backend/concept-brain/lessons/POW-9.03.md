@@ -47,9 +47,9 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 ## Mistake map
 | ID | Wrong answer (for 3 × 3 × 3 × 3 × 3) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| POW-9.03/m1 | 15 | multiplied the base by how many there are (3 × 5) | s3 | POW-7.01 | "3 × 5 adds five 3s. This is five 3s multiplied together. Count them, then raise the index." |
-| POW-9.03/m2 | 5^3 | swapped the base and the index | s3 | POW-9.01 | "The thing repeated is the base. What is written five times, 3 or 5?" |
-| POW-9.03/m3 | 3^4 | counted the × signs instead of the 3s | s2 | POW-7.01 | "Count the 3s, not the signs between them. How many 3s?" |
+| POW-9.03/m1 | 15 | multiplied by how many there are | s3 | POW-7.01 | "3 × 5 adds five 3s. This is five 3s multiplied together. Count them, then raise the index." |
+| POW-9.03/m2 | 5^3 | put the numbers in the wrong places | s3 | POW-9.01 | "The thing repeated is the base. What is written five times, 3 or 5?" |
+| POW-9.03/m3 | 3^4 | counted the × signs instead of the copies | s2 | POW-7.01 | "Count the 3s, not the signs between them. How many 3s?" |
 | POW-9.03/m4 | 35 | wrote the base and the count side by side | s3 | POW-9.01 | "Write the 5 small and raised above the 3. 35 would mean thirty-five." |
 
 ## Wording variations

@@ -48,7 +48,7 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 ## Mistake map
 | ID | Wrong answer (for 0.4²) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| POW-7.03/m1 | 0.8 | multiplied by the index (0.4 × 2) | s1 | POW-7.01 | "The small 2 means 0.4 × 0.4, not 0.4 × 2." |
+| POW-7.03/m1 | 0.8 | doubled the number instead of squaring it | s1 | POW-7.01 | "The small 2 means 0.4 × 0.4, not 0.4 × 2." |
 | POW-7.03/m2 | 1.6 | squared the 4 to get 16, but kept 1 decimal place | s2 | DEC-7.03 | "0.4 is less than 1, so 0.4² is less than 0.4. 1.6 is bigger. How many places should 0.4 × 0.4 have?" |
 | POW-7.03/m3 | 16 | squared the digits and forgot the point | s3 | DEC-7.03 | "0.4 × 0.4 is 4 tenths of 4 tenths. Can that be 16?" |
 | POW-7.03/m4 | 0.016 | put 3 decimal places instead of 2 | s3 | DEC-7.03 | "1 place doubled is 2 places, not 3. Is 0.4² bigger or smaller than 0.1?" |

@@ -87,6 +87,7 @@ const node = {
     [M(14)]: { id: M(14), did: 'multiplied the two numbers where the question needed a division', step: S(3), reveals: [N], feedback: 'To see how many fit, divide the big length by the small one.' },
     [M(15)]: { id: M(15), did: 'added the two lengths instead of subtracting them', step: S(4), reveals: [N], feedback: '"How much longer" is a difference: take the smaller length away from the bigger one.' },
     [M(16)]: { id: M(16), did: 'added the two sides instead of multiplying them', step: S(4), reveals: [N], feedback: 'A square of tiles has as many rows as tiles in one row, so multiply. Do not add.' },
+    [M(17)]: { id: M(17), did: 'gave one side instead of the distance round', step: S(1), reveals: [N], feedback: 'That is one side. The distance round is all four sides.' },
   },
   templates: [
     // ---------------- easy (4) ----------------
@@ -295,7 +296,7 @@ const node = {
                 [S(4)]: `Check: ${dec(4 * d, k)} ÷ 4 = ${dec(d, k)} m, the side. ✓`,
               },
               distractors: take(round, [
-                D(side, M(9)),
+                D(side, M(17)),
                 D(area, M(10)),
               ]),
             },
@@ -339,7 +340,7 @@ const node = {
                 [S(3)]: `4 × ${dec(d, 1)} = ${dec(4 * d, 1)} m.`,
                 [S(4)]: `Check: ${dec(4 * d, 1)} ÷ 4 = ${dec(d, 1)} m, the side. ✓`,
               },
-              distractors: take(round, [D(side, M(9)), D(area, M(10))]),
+              distractors: take(round, [D(side, M(17)), D(area, M(10))]),
             },
             {
               label: '(c)', marks: 1,

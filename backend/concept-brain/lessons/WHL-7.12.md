@@ -48,9 +48,9 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 ## Mistake map
 | ID | Wrong answer (for 7d25) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| WHL-7.12/m1 | 8 | added all the digits and looked for 22 (7 + 8 + 2 + 5 = 22) | s1 | WHL-7.09 | "That is the digit sum test. For 11 the digits take turns: 7 − d + 2 − 5." |
+| WHL-7.12/m1 | 8 | added all the digits, as in a digit sum test | s1 | WHL-7.09 | "That is the digit sum test. For 11 the digits take turns: 7 − d + 2 − 5." |
 | WHL-7.12/m2 | 0 | paired the digits as 7 + d = 2 + 5 | s1 | WHL-7.12 | "Alternate: the first and third digits go together, the second and fourth go together." |
-| WHL-7.12/m3 | 1 | used the test for 3 (7 + 1 + 2 + 5 = 15) | s4 | WHL-7.09 | "15 is for the 3 times table. For 11, subtract the two totals." |
+| WHL-7.12/m3 | 1 | used the test for three | s4 | WHL-7.09 | "15 is for the 3 times table. For 11, subtract the two totals." |
 | WHL-7.12/m4 | 9 | stopped after adding the plus digits (7 + 2 = 9) | s3 | ROOT-add-and-subtract-whole-numbers | "9 is only one total. Subtract the minus digits, d + 5." |
 
 ## Wording variations

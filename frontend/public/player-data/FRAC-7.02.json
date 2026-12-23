@@ -540,9 +540,7 @@
       "stepId": "FRAC-7.02/s4",
       "answer": "1/2",
       "accepted": [
-        "1/2",
-        "0.5",
-        "0.50"
+        "1/2"
       ],
       "instruction": "Add the fractions. Type one fraction or a mixed number."
     },
@@ -606,10 +604,7 @@
         "context": null,
         "answer": "1 3/10",
         "accepted": [
-          "13/10",
-          "1 3/10",
-          "1.3",
-          "1.30"
+          "1 3/10"
         ],
         "form": "mixed",
         "whys": {
@@ -742,10 +737,7 @@
         "context": null,
         "answer": "1 1/10",
         "accepted": [
-          "11/10",
-          "1 1/10",
-          "1.1",
-          "1.10"
+          "1 1/10"
         ],
         "form": "mixed",
         "whys": {
@@ -1252,10 +1244,7 @@
         "context": null,
         "answer": "1 3/20",
         "accepted": [
-          "23/20",
-          "1 3/20",
-          "1.15",
-          "1.150"
+          "1 3/20"
         ],
         "form": "mixed",
         "whys": {
@@ -1696,7 +1685,6 @@
         "context": null,
         "answer": "1 1/12",
         "accepted": [
-          "13/12",
           "1 1/12"
         ],
         "form": "mixed",
@@ -1897,7 +1885,6 @@
         "context": null,
         "answer": "1 2/15",
         "accepted": [
-          "17/15",
           "1 2/15"
         ],
         "form": "mixed",
@@ -1944,7 +1931,6 @@
         "context": null,
         "answer": "1 1/6",
         "accepted": [
-          "7/6",
           "1 1/6"
         ],
         "form": "mixed",
@@ -2225,7 +2211,6 @@
         "context": null,
         "answer": "1 4/15",
         "accepted": [
-          "19/15",
           "1 4/15"
         ],
         "form": "mixed",
@@ -2431,10 +2416,7 @@
         "context": null,
         "answer": "1 1/20",
         "accepted": [
-          "21/20",
-          "1 1/20",
-          "1.05",
-          "1.050"
+          "1 1/20"
         ],
         "form": "mixed",
         "whys": {
@@ -2519,7 +2501,6 @@
         "context": null,
         "answer": "1 5/12",
         "accepted": [
-          "17/12",
           "1 5/12"
         ],
         "form": "mixed",
@@ -2651,10 +2632,7 @@
         "context": null,
         "answer": "1 7/20",
         "accepted": [
-          "27/20",
-          "1 7/20",
-          "1.35",
-          "1.350"
+          "1 7/20"
         ],
         "form": "mixed",
         "whys": {
@@ -2780,7 +2758,6 @@
         "context": null,
         "answer": "1 1/15",
         "accepted": [
-          "16/15",
           "1 1/15"
         ],
         "form": "mixed",
@@ -3480,7 +3457,6 @@
         "context": null,
         "answer": "4 7/30",
         "accepted": [
-          "127/30",
           "4 7/30"
         ],
         "form": "mixed",
@@ -3622,7 +3598,6 @@
         "context": null,
         "answer": "5 1/6",
         "accepted": [
-          "31/6",
           "5 1/6"
         ],
         "form": "mixed",
@@ -3671,7 +3646,6 @@
         "context": null,
         "answer": "4 1/6",
         "accepted": [
-          "25/6",
           "4 1/6"
         ],
         "form": "mixed",
@@ -4009,10 +3983,7 @@
         "context": null,
         "answer": "6 3/20",
         "accepted": [
-          "123/20",
-          "6 3/20",
-          "6.15",
-          "6.150"
+          "6 3/20"
         ],
         "form": "mixed",
         "whys": {
@@ -4578,10 +4549,7 @@
         "context": null,
         "answer": "7 11/20",
         "accepted": [
-          "151/20",
-          "7 11/20",
-          "7.55",
-          "7.550"
+          "7 11/20"
         ],
         "form": "mixed",
         "whys": {
@@ -4903,7 +4871,6 @@
         "context": null,
         "answer": "8 1/12",
         "accepted": [
-          "97/12",
           "8 1/12"
         ],
         "form": "mixed",
@@ -5554,7 +5521,6 @@
         "context": null,
         "answer": "4 5/12",
         "accepted": [
-          "53/12",
           "4 5/12"
         ],
         "form": "mixed",
@@ -5938,7 +5904,6 @@
         "context": null,
         "answer": "2 1/12",
         "accepted": [
-          "25/12",
           "2 1/12"
         ],
         "form": "mixed",
@@ -5987,7 +5952,6 @@
         "context": null,
         "answer": "1 7/12",
         "accepted": [
-          "19/12",
           "1 7/12"
         ],
         "form": "mixed",
@@ -6036,7 +6000,6 @@
         "context": null,
         "answer": "1 5/24",
         "accepted": [
-          "29/24",
           "1 5/24"
         ],
         "form": "mixed",
@@ -6085,10 +6048,7 @@
         "context": null,
         "answer": "1 3/8",
         "accepted": [
-          "11/8",
-          "1 3/8",
-          "1.375",
-          "1.3750"
+          "1 3/8"
         ],
         "form": "mixed",
         "whys": {
@@ -6136,7 +6096,6 @@
         "context": null,
         "answer": "2 5/24",
         "accepted": [
-          "53/24",
           "2 5/24"
         ],
         "form": "mixed",
@@ -6185,7 +6144,6 @@
         "context": null,
         "answer": "1 17/24",
         "accepted": [
-          "41/24",
           "1 17/24"
         ],
         "form": "mixed",
@@ -6234,10 +6192,7 @@
         "context": null,
         "answer": "2 3/8",
         "accepted": [
-          "19/8",
-          "2 3/8",
-          "2.375",
-          "2.3750"
+          "2 3/8"
         ],
         "form": "mixed",
         "whys": {
@@ -6285,7 +6240,6 @@
         "context": null,
         "answer": "1 17/24",
         "accepted": [
-          "41/24",
           "1 17/24"
         ],
         "form": "mixed",
@@ -6334,7 +6288,6 @@
         "context": null,
         "answer": "1 5/24",
         "accepted": [
-          "29/24",
           "1 5/24"
         ],
         "form": "mixed",
@@ -6383,7 +6336,6 @@
         "context": null,
         "answer": "1 5/24",
         "accepted": [
-          "29/24",
           "1 5/24"
         ],
         "form": "mixed",
@@ -6432,7 +6384,6 @@
         "context": null,
         "answer": "1 1/24",
         "accepted": [
-          "25/24",
           "1 1/24"
         ],
         "form": "mixed",
@@ -6481,7 +6432,6 @@
         "context": null,
         "answer": "1 1/3",
         "accepted": [
-          "4/3",
           "1 1/3"
         ],
         "form": "mixed",
@@ -6530,7 +6480,6 @@
         "context": null,
         "answer": "1 23/24",
         "accepted": [
-          "47/24",
           "1 23/24"
         ],
         "form": "mixed",
@@ -6579,7 +6528,6 @@
         "context": null,
         "answer": "1 23/24",
         "accepted": [
-          "47/24",
           "1 23/24"
         ],
         "form": "mixed",
@@ -6628,7 +6576,6 @@
         "context": null,
         "answer": "1 13/24",
         "accepted": [
-          "37/24",
           "1 13/24"
         ],
         "form": "mixed",
@@ -6677,7 +6624,6 @@
         "context": null,
         "answer": "1 11/24",
         "accepted": [
-          "35/24",
           "1 11/24"
         ],
         "form": "mixed",
@@ -6726,7 +6672,6 @@
         "context": null,
         "answer": "2 5/24",
         "accepted": [
-          "53/24",
           "2 5/24"
         ],
         "form": "mixed",
@@ -6775,7 +6720,6 @@
         "context": null,
         "answer": "1 19/24",
         "accepted": [
-          "43/24",
           "1 19/24"
         ],
         "form": "mixed",
@@ -6824,10 +6768,7 @@
         "context": null,
         "answer": "1 3/4",
         "accepted": [
-          "7/4",
-          "1 3/4",
-          "1.75",
-          "1.750"
+          "1 3/4"
         ],
         "form": "mixed",
         "whys": {
@@ -6875,10 +6816,7 @@
         "context": null,
         "answer": "1 7/8",
         "accepted": [
-          "15/8",
-          "1 7/8",
-          "1.875",
-          "1.8750"
+          "1 7/8"
         ],
         "form": "mixed",
         "whys": {
@@ -6926,10 +6864,7 @@
         "context": null,
         "answer": "1 3/8",
         "accepted": [
-          "11/8",
-          "1 3/8",
-          "1.375",
-          "1.3750"
+          "1 3/8"
         ],
         "form": "mixed",
         "whys": {
@@ -6977,7 +6912,6 @@
         "context": null,
         "answer": "1 11/24",
         "accepted": [
-          "35/24",
           "1 11/24"
         ],
         "form": "mixed",
@@ -7026,7 +6960,6 @@
         "context": null,
         "answer": "1 7/12",
         "accepted": [
-          "19/12",
           "1 7/12"
         ],
         "form": "mixed",
@@ -7075,10 +7008,7 @@
         "context": null,
         "answer": "1 5/8",
         "accepted": [
-          "13/8",
-          "1 5/8",
-          "1.625",
-          "1.6250"
+          "1 5/8"
         ],
         "form": "mixed",
         "whys": {
@@ -7126,7 +7056,6 @@
         "context": null,
         "answer": "1 2/3",
         "accepted": [
-          "5/3",
           "1 2/3"
         ],
         "form": "mixed",
@@ -7175,7 +7104,6 @@
         "context": null,
         "answer": "1 1/24",
         "accepted": [
-          "25/24",
           "1 1/24"
         ],
         "form": "mixed",
@@ -7224,7 +7152,6 @@
         "context": null,
         "answer": "1 19/24",
         "accepted": [
-          "43/24",
           "1 19/24"
         ],
         "form": "mixed",
@@ -7273,7 +7200,6 @@
         "context": null,
         "answer": "1 19/24",
         "accepted": [
-          "43/24",
           "1 19/24"
         ],
         "form": "mixed",
@@ -7322,10 +7248,7 @@
         "context": null,
         "answer": "1 7/8",
         "accepted": [
-          "15/8",
-          "1 7/8",
-          "1.875",
-          "1.8750"
+          "1 7/8"
         ],
         "form": "mixed",
         "whys": {
@@ -7373,7 +7296,6 @@
         "context": null,
         "answer": "2 11/24",
         "accepted": [
-          "59/24",
           "2 11/24"
         ],
         "form": "mixed",
@@ -7422,7 +7344,6 @@
         "context": null,
         "answer": "1 5/24",
         "accepted": [
-          "29/24",
           "1 5/24"
         ],
         "form": "mixed",
@@ -7471,7 +7392,6 @@
         "context": null,
         "answer": "2 1/12",
         "accepted": [
-          "25/12",
           "2 1/12"
         ],
         "form": "mixed",
@@ -7520,7 +7440,6 @@
         "context": null,
         "answer": "1 23/24",
         "accepted": [
-          "47/24",
           "1 23/24"
         ],
         "form": "mixed",
@@ -7569,7 +7488,6 @@
         "context": null,
         "answer": "1 11/12",
         "accepted": [
-          "23/12",
           "1 11/12"
         ],
         "form": "mixed",
@@ -7618,7 +7536,6 @@
         "context": null,
         "answer": "1 17/24",
         "accepted": [
-          "41/24",
           "1 17/24"
         ],
         "form": "mixed",
@@ -7667,7 +7584,6 @@
         "context": null,
         "answer": "1 7/12",
         "accepted": [
-          "19/12",
           "1 7/12"
         ],
         "form": "mixed",
@@ -7716,7 +7632,6 @@
         "context": null,
         "answer": "1 5/24",
         "accepted": [
-          "29/24",
           "1 5/24"
         ],
         "form": "mixed",
@@ -7765,10 +7680,7 @@
         "context": null,
         "answer": "1 5/8",
         "accepted": [
-          "13/8",
-          "1 5/8",
-          "1.625",
-          "1.6250"
+          "1 5/8"
         ],
         "form": "mixed",
         "whys": {
@@ -7816,7 +7728,6 @@
         "context": null,
         "answer": "1 5/12",
         "accepted": [
-          "17/12",
           "1 5/12"
         ],
         "form": "mixed",
@@ -7865,7 +7776,6 @@
         "context": null,
         "answer": "2 11/24",
         "accepted": [
-          "59/24",
           "2 11/24"
         ],
         "form": "mixed",
@@ -7914,10 +7824,7 @@
         "context": null,
         "answer": "1 1/2",
         "accepted": [
-          "3/2",
-          "1 1/2",
-          "1.5",
-          "1.50"
+          "1 1/2"
         ],
         "form": "mixed",
         "whys": {
@@ -7965,7 +7872,6 @@
         "context": null,
         "answer": "1 5/12",
         "accepted": [
-          "17/12",
           "1 5/12"
         ],
         "form": "mixed",
@@ -8014,7 +7920,6 @@
         "context": null,
         "answer": "2 1/12",
         "accepted": [
-          "25/12",
           "2 1/12"
         ],
         "form": "mixed",
@@ -8063,10 +7968,7 @@
         "context": null,
         "answer": "1 7/8",
         "accepted": [
-          "15/8",
-          "1 7/8",
-          "1.875",
-          "1.8750"
+          "1 7/8"
         ],
         "form": "mixed",
         "whys": {
@@ -8114,7 +8016,6 @@
         "context": null,
         "answer": "1 11/24",
         "accepted": [
-          "35/24",
           "1 11/24"
         ],
         "form": "mixed",
@@ -8163,7 +8064,6 @@
         "context": null,
         "answer": "1 19/24",
         "accepted": [
-          "43/24",
           "1 19/24"
         ],
         "form": "mixed",
@@ -8212,7 +8112,6 @@
         "context": null,
         "answer": "1 1/3",
         "accepted": [
-          "4/3",
           "1 1/3"
         ],
         "form": "mixed",
@@ -8261,7 +8160,6 @@
         "context": null,
         "answer": "1 17/24",
         "accepted": [
-          "41/24",
           "1 17/24"
         ],
         "form": "mixed",
@@ -8310,7 +8208,6 @@
         "context": null,
         "answer": "2 5/24",
         "accepted": [
-          "53/24",
           "2 5/24"
         ],
         "form": "mixed",
@@ -8359,10 +8256,7 @@
         "context": null,
         "answer": "1 3/4",
         "accepted": [
-          "7/4",
-          "1 3/4",
-          "1.75",
-          "1.750"
+          "1 3/4"
         ],
         "form": "mixed",
         "whys": {
@@ -8410,7 +8304,6 @@
         "context": null,
         "answer": "1 5/6",
         "accepted": [
-          "11/6",
           "1 5/6"
         ],
         "form": "mixed",
@@ -8459,10 +8352,7 @@
         "context": null,
         "answer": "1 1/4",
         "accepted": [
-          "5/4",
-          "1 1/4",
-          "1.25",
-          "1.250"
+          "1 1/4"
         ],
         "form": "mixed",
         "whys": {
@@ -8510,10 +8400,7 @@
         "context": null,
         "answer": "1 3/8",
         "accepted": [
-          "11/8",
-          "1 3/8",
-          "1.375",
-          "1.3750"
+          "1 3/8"
         ],
         "form": "mixed",
         "whys": {
@@ -8561,7 +8448,6 @@
         "context": null,
         "answer": "2 7/24",
         "accepted": [
-          "55/24",
           "2 7/24"
         ],
         "form": "mixed",
@@ -8610,7 +8496,6 @@
         "context": null,
         "answer": "1 5/24",
         "accepted": [
-          "29/24",
           "1 5/24"
         ],
         "form": "mixed",
@@ -8659,10 +8544,7 @@
         "context": null,
         "answer": "1 1/2",
         "accepted": [
-          "3/2",
-          "1 1/2",
-          "1.5",
-          "1.50"
+          "1 1/2"
         ],
         "form": "mixed",
         "whys": {
@@ -8710,7 +8592,6 @@
         "context": null,
         "answer": "1 5/12",
         "accepted": [
-          "17/12",
           "1 5/12"
         ],
         "form": "mixed",
@@ -8759,7 +8640,6 @@
         "context": null,
         "answer": "1 5/12",
         "accepted": [
-          "17/12",
           "1 5/12"
         ],
         "form": "mixed",
@@ -8808,7 +8688,6 @@
         "context": null,
         "answer": "2 1/6",
         "accepted": [
-          "13/6",
           "2 1/6"
         ],
         "form": "mixed",
@@ -8857,7 +8736,6 @@
         "context": null,
         "answer": "1 1/24",
         "accepted": [
-          "25/24",
           "1 1/24"
         ],
         "form": "mixed",
