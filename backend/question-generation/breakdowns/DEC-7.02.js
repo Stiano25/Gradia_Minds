@@ -52,7 +52,7 @@ export function productScreens(a, b, served, notes, { known } = {}) {
   }
   const raw = dec(prod, P);
   s.push(work('Put the point back.', { lines: [`${prod} ÷ ${10 ** P} = ${raw === ans ? `[${ans}]` : `${raw} = [${ans}]`}`] },
-    raw === ans ? `Start at the right end and move ${places(P)} left.` : 'A zero at the end after the point can be left off.', { step: 2, ...mineFor(served, notes.point) }));
+    raw === ans ? `Start at the right end and move ${places(P)} left.` : 'A zero at the end after the point can be left off.', { step: 2, ...mineFor(served, notes.point ?? {}) }));
   s.push(...senseScreens(a, b, ans));
   return { s, ans, line: `${out(a)} × ${out(b)} = [${ans}]` };
 }
@@ -82,19 +82,19 @@ function senseScreens(a, b, ans) {
 }
 
 // "Hence, 10 (or 100, or 2) times the answer to (a)".
-export function scaleScreens(value, mult, served, notes) {
+export function scaleScreens(value, mult, served, notes, { s0 = 0, s2 = 2 } = {}) {
   const { n, p } = value;
   const ans = trim(dec(n * mult, p));
   const x = trim(dec(n, p));
   const s = [];
   if (mult === 2) {
-    s.push(work('Twice as many means double.', { lines: [`${x} × 2 = ${x} + ${x}`] }, 'You already have one lot. Take it two times.', { step: 0 }));
-    s.push(work('Add the two lots.', { lines: [`${x} + ${x} = [${ans}]`] }, 'Line up the points when you add.', { step: 2, ...mineFor(served, notes.point) }));
+    s.push(work('Twice as many means double.', { lines: [`${x} × 2 = ${x} + ${x}`] }, 'You already have one lot. Take it two times.', { step: s0 }));
+    s.push(work('Add the two lots.', { lines: [`${x} + ${x} = [${ans}]`] }, 'Line up the points when you add.', { step: s2, ...mineFor(served, notes.point ?? {}) }));
   } else {
     const zeros = String(mult).length - 1;
-    s.push(check('Which way does the point move?', ['Left', 'Right'], 'Right', 'Right. Times makes a number bigger.', 'Should the answer get bigger or smaller?', { step: 2 }));
+    s.push(check('Which way does the point move?', ['Left', 'Right'], 'Right', 'Right. Times makes a number bigger.', 'Should the answer get bigger or smaller?', { step: s2 }));
     s.push(work(zeros === 1 ? '10 has one zero.' : 'Count the zeros.', { lines: [...(zeros > 1 ? [`${mult} = ${Array(zeros).fill(10).join(' × ')}`] : []), `${x} × ${mult} = [${ans}]`] },
-      zeros === 1 ? 'Move the point 1 place to the right.' : 'Each ten moves the point one place to the right.', { step: 2, ...mineFor(served, notes.point) }));
+      zeros === 1 ? 'Move the point 1 place to the right.' : 'Each ten moves the point one place to the right.', { step: s2, ...mineFor(served, notes.point ?? {}) }));
   }
   return { s, ans, line: `${x} × ${mult} = [${ans}]` };
 }
