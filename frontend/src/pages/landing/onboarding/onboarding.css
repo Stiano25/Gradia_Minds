@@ -75,6 +75,10 @@
 .ob-chip>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 @media (max-height:700px){
+ /* hand-over: a smaller picture keeps the closing note above the buttons */
+ .ob-who{gap:4px}
+ .ob-who>span{padding:8px;border-radius:22px}
+ .ob-who>span>*{width:64px!important;height:64px!important}
  .ob-q{padding-top:12px;gap:10px}
  .ob-pic{padding-top:10px}
  .ob-foot{padding-bottom:12px}
