@@ -2,11 +2,9 @@
 
 Branch `fix/small-slips`, built from `fix/deeper-lesson-check` (3fd2589). Spec: the small-slips plan (sections 3 to 5).
 
-## Switching the listed-mistake rule back
+## Listed mistakes and "So close!"
 
-A listed method mistake is never "So close!", even for a sign or decimal point slip. The owner has not confirmed this yet.
-
-To undo it, set `LISTED_MISTAKE_NEVER_CLOSE` to `false` in `frontend/src/pages/learner/player/marking.ts` (or revert the commit "Never call a listed method mistake So close, with one switch to undo it"). Listed sign, point, places and rounding slips are then "So close!" again, and the validator and tests that check the rule switch themselves off. Sum, digit-order and part-way results never include listed mistakes either way, because the export leaves them out.
+Decided by Stiano on 23 Dec: a sign, point, places or rounding slip stays "So close!" even when it is a listed mistake, so the learner knows what went wrong. `LISTED_MISTAKE_NEVER_CLOSE` in `frontend/src/pages/learner/player/marking.ts` is now `false`. Setting it to `true` names the listed mistake instead, and turns its validator check and test back on. Sum, digit-order and part-way results never include listed mistakes, because the export leaves them out.
 
 ## Files
 

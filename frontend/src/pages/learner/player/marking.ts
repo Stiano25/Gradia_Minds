@@ -1,10 +1,10 @@
 export type MarkStatus = 'correct' | 'nudge' | 'wrong' | 'empty'
 
 /**
- * A listed method mistake is never "So close!", even when it is only a sign or a decimal point.
- * Set to false to let a listed sign, point, places or rounding slip be called close again.
+ * Off (Stiano, 23 Dec): a sign, point, places or rounding slip is "So close!" even when it is also a listed
+ * mistake, so the learner is told what went wrong. Set to true to name the listed mistake instead.
  */
-export const LISTED_MISTAKE_NEVER_CLOSE: boolean = true
+export const LISTED_MISTAKE_NEVER_CLOSE: boolean = false
 
 /** What the small number line on the close sheet draws, from this question's own numbers. */
 export type SlipLine =

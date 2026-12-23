@@ -82,6 +82,8 @@ test('no listed mistake in the exported lessons is called close', { skip: !LISTE
   assert.deepEqual(called.slice(0, 10), [], `${called.length} listed mistakes called close`);
 });
 
-test('a listed sign slip is not called close', { skip: !LISTED_MISTAKE_NEVER_CLOSE }, () => {
-  assert.equal(mark('5', '-5', { distractors: [{ value: '5' }] }).close, undefined);
+test('a listed sign slip is So close and names the sign', () => {
+  const close = mark('5', '-5', { distractors: [{ value: '5' }] }).close;
+  assert.equal(close?.slip, 'sign');
+  assert.match(close.hint, /sign/i);
 });
