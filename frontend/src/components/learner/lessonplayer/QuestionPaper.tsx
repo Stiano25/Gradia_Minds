@@ -29,7 +29,9 @@ interface Props {
 export function QuestionPaper({ icon: Icon, instruction, tagText, meta, prompt, table, marked }: Props) {
   // We do / You do (they pass an instruction): the question shows once, big, with only what is left of the line under it.
   const split = instruction !== undefined ? splitQuestion(prompt, instruction) : null
-  const shown = partLetters(pp(split?.big ?? prompt))
+  const said = split?.big ?? prompt
+  // With a table on the card, a part already answered is kept as its answer only, so the text stays readable on a small phone.
+  const shown = partLetters(pp(table ? said.replace(/^(\([a-h]\)) .*\n(Your answer: )/gm, '$1 $2') : said))
   return (
     <div className={`tl-paper tl-qcard${table ? ' tl-has-cut' : ''}`}>
       {meta && <p className="tl-meta">{meta}</p>}

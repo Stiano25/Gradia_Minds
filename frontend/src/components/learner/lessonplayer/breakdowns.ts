@@ -1,5 +1,6 @@
 // "Show me" breakdowns: the data (handover/show-me/breakdown-format.md), how it is loaded, and which one
 // the round done screen offers. Read only: nothing here calls the backend or changes progress.
+import type { TablePiece } from '@/pages/learner/player/types'
 import { useEffect, useState } from 'react'
 import type { RoundLogEntry } from '@/pages/learner/player/useLessonPlayer'
 
@@ -30,8 +31,8 @@ export type Mine = Record<string, string>
 
 export type Screen =
   | { t: 'tap'; k: string; ins: string; after: string; dim?: 1 }
-  | { t: 'check'; ins: string; o: string[]; r: number; ok: string; no: string; step?: number; draw?: Draw; only?: 1; is?: string; mine?: Mine; full?: 1; nonum?: 1; name?: string }
-  | { t: 'work'; step?: number; ins: string; draw: Draw; after: string; ans?: string; mine?: Mine; only?: 1; nonum?: 1; rule?: string; name?: string }
+  | { t: 'check'; ins: string; o: string[]; r: number; ok: string; no: string; step?: number; draw?: Draw; only?: 1; is?: string; mine?: Mine; full?: 1; nonum?: 1; name?: string; table?: TablePiece }
+  | { t: 'work'; step?: number; ins: string; draw: Draw; after: string; ans?: string; mine?: Mine; only?: 1; nonum?: 1; rule?: string; name?: string; table?: TablePiece; lit?: boolean }
 
 export interface Breakdown { text: Seg[]; short?: Seg[]; s: Screen[]; done: { draw: Draw; sub: string }; ans: string }
 

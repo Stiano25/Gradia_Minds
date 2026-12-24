@@ -13,4 +13,8 @@ The lesson asked learners to "use tables" and never showed one.
 
 ## Open
 - The layout is not verified against a printed KNEC table. A photo of the squares and square-root pages would settle it.
-- The step-by-step breakdowns (`breakdowns/POW-8.01.js`) still say "column 0.05" and show no table. Not changed (other Show me work is paused).
+
+## Review fixes (same day)
+- A right answer in practice now shows every step to the answer (`whyRight`, from the template).
+- Step-by-step breakdowns for this lesson use columns 0 to 9 and show the table (`breakdowns/POW-8.01.js`, `ShowMeBreakdown.tsx`, `breakdowns.ts`). Other lessons' breakdowns are unchanged.
+- With a table on the card, an answered earlier part shows as its answer only, so long questions stay at 17px on a small phone.

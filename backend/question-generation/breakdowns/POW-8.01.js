@@ -1,11 +1,12 @@
 // "Show me" for POW-8.01: squares and square roots from tables. Table number and ten part, read, scale back.
 import { num, mark, asks, key, check, work, mineFor, tid, given, used, build, find, named, drawSquare } from './pow-lib.js';
 import { dec, trim } from './lib.js';
+import { buildTable } from '../lib/tables.js';
 
 // ---------- what the tables give ----------
 const read = (a) => {
   const [h, t, o] = String(a).split('').map(Number);
-  return { A: dec(a, 2), row: `${h}.${t}`, col: o ? `0.0${o}` : '0', swapped: `Row ${h}.${o}, column ${t ? `0.0${t}` : '0'}`, next: `Row ${h}.${t}, column 0.0${o === 9 ? 8 : o + 1}` };
+  return { A: dec(a, 2), row: `${h}.${t}`, col: String(o), swapped: `Row ${h}.${o}, column ${t}`, next: `Row ${h}.${t}, column ${o === 9 ? 8 : o + 1}` };
 };
 function squareOf(a) {
   const sq = a * a;
@@ -21,12 +22,12 @@ function rootOf(a) {
 const big = (v) => (v.includes('.') ? v : Number(v).toLocaleString('en-US'));
 const ten = (t) => (t === 1 ? '10' : `10^${t < 0 ? '−' : ''}${Math.abs(t)}`);
 
-const lookUp = (a, step, part, notes) => {
+const lookUp = (a, step, part, notes, kind) => {
   const r = read(a);
   return [
-    work('Split the table number to find it.', { lines: [r.col === '0' ? `${r.A} ends in 0` : `${r.A} = ${r.row} + ${r.col}`] }, 'First two digits: the row. Third: the column.', { step }),
+    work('Find it in the table.', { lines: [`Look for ${r.A}`] }, 'First two digits: the row. Third: the column.', { step, table: buildTable(kind, a / 100) }),
     check('Where do you read in the table?', [`Row ${r.row}, column ${r.col}`, r.swapped, r.next].filter((x, i, all) => all.indexOf(x) === i), `Row ${r.row}, column ${r.col}`,
-      'Yes. Go along the row to that column.', 'Keep the digits in order: row first, then column.', { step, ...mineFor(part, notes) }),
+      'Yes. Go along the row to that column.', 'Keep the digits in order: row first, then column.', { step, table: buildTable(kind, a / 100), ...mineFor(part, notes) }),
   ];
 };
 const slips = (col) => ({
@@ -42,8 +43,8 @@ function squareSteps(x, a, t, part, answer) {
     t === 0
       ? work('The table has numbers from one to ten.', { lines: [`${x} is already in that range`] }, 'So look it up as it is.', { step: 0 })
       : work('The table has numbers from one to ten.', { lines: [`${x} = ${r.A} × ${ten(t)}`] }, `So ${r.A} is the number to look up.`, { step: 0, ...mineFor(part, notes) }),
-    ...lookUp(a, 1, part, notes),
-    work('Read the square there.', { lines: [`${r.A}^2 ${tab.sign} ${t ? tab.value : `[${answer}]`}`] }, 'The table gives four figures.', { step: 1, ...mineFor(part, notes) }),
+    ...lookUp(a, 1, part, notes, 'square'),
+    work('Read the square there.', { lines: [`${r.A}^2 ${tab.sign} ${t ? tab.value : `[${answer}]`}`] }, 'The table gives four figures.', { step: 1, table: buildTable('square', a / 100), lit: true, ...mineFor(part, notes) }),
   ];
   if (t) {
     s.push(
@@ -61,8 +62,8 @@ function rootSteps(x, a, c, part, answer) {
     c === 0
       ? work('The table has numbers from one to ten.', { lines: [`${x} is already in that range`] }, 'So look it up as it is.', { step: 0 })
       : work('Take out an even power of ten.', { lines: [`${x} = ${r.A} × ${ten(2 * c)}`] }, `${r.A} is the number to look up.`, { step: 0, ...mineFor(part, notes) }),
-    ...lookUp(a, 1, part, notes),
-    work('Read the root there.', { lines: [`√${r.A} ${tab.sign} ${c ? tab.value : `[${answer}]`}`] }, 'The table gives four figures.', { step: 1, ...mineFor(part, notes) }),
+    ...lookUp(a, 1, part, notes, 'root'),
+    work('Read the root there.', { lines: [`√${r.A} ${tab.sign} ${c ? tab.value : `[${answer}]`}`] }, 'The table gives four figures.', { step: 1, table: buildTable('root', a / 100), lit: true, ...mineFor(part, notes) }),
   ];
   if (c) {
     s.push(

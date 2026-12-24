@@ -41,7 +41,7 @@
       "instruction": "The table gives 4.37² = 19.10. What is 43.7²?",
       "big": [[{"t":"43.7^2 = 4.37^2 × 100"}]],
       "check": {"choices": [
-        {"t":"1910","ok":true,"why":"Yes. 19.10 × 100 = 1910."},
+        {"t":"1,910","ok":true,"why":"Yes. 19.10 × 100 = 1910."},
         {"t":"191","why":"10² is 100, not 10. So × 100, not × 10."},
         {"t":"19.1","why":"You have not scaled back yet. × 100 gives 1910."},
         {"t":"0.191","why":"Squaring 43.7 gives a bigger number, not a smaller one."}
@@ -66,7 +66,7 @@
     },
     {
       "instruction": "Use the table: square 62.8. [[Press]] the buttons.",
-      "big": [[{"t":"62.8","role":"base","id":"a-base"},{"t":"^2","role":"index","id":"a-idx"}]],
+      "big": [[{"t":"62.8^2"}]],
       "table": {"kind": "square", "A": 6.28},
       "reveal": [
         {"button":"Write as a table number × 10","rows":[[{"t":"62.8 = 6.28 × 10"}]]},
@@ -77,7 +77,7 @@
     {
       "steps": ["s2"],
       "instruction": "Use row 3.8 of the table. What is 3.85²?",
-      "big": [[{"t":"3.85","role":"base","id":"a-base"},{"t":"^2","role":"index","id":"a-idx"}]],
+      "big": [[{"t":"3.85^2"}]],
       "table": {"kind": "square", "A": 3.85},
       "check": {"choices": [
         {"t":"14.82","ok":true,"why":"Yes. Row 3.8, column 5 gives 14.82."},
@@ -88,6 +88,7 @@
     {
       "steps": ["s2"],
       "instruction": "The root table has two parts. [[Press]] the buttons.",
+      "big": [[{"t":"Find √4.37 and √43.7"}]],
       "table": {"kind": "root", "A": 4.37},
       "reveal": [
         {"button":"√4.37: use 1 to 10","mark":"cell","part":0,"rows":[[{"t":"√4.37 = 2.090"}]]},
@@ -105,7 +106,7 @@
     },
     {
       "instruction": "Root with tables. [[Press]] the buttons.",
-      "big": [[{"t":"√"},{"t":"437","id":"a-num"}]],
+      "big": [[{"t":"√437"}]],
       "table": {"kind": "root", "A": 4.37},
       "reveal": [
         {"button":"Write 437 = 4.37 × 100","rows":[[{"t":"437 = 4.37 × 100"}]]},
@@ -115,7 +116,7 @@
     },
     {
       "instruction": "So what is √437?",
-      "big": [[{"t":"√"},{"t":"437","id":"a-num"}]],
+      "big": [[{"t":"√437"}]],
       "check": {"choices": [
         {"t":"20.9","ok":true,"why":"Yes. 2.090 × 10 = 20.90."},
         {"t":"2.09","why":"You have not scaled back. × 10 gives 20.9."},
@@ -166,11 +167,10 @@
       "instruction": "Spot the mistake.",
       "table": {"kind": "square", "A": 4.37},
       "check": {"question":"Ben wrote 43.7² = 2237. What should he read?","choices": [
-        {"t":"row 4.3, column 7","ok":true,"why":"Yes. 43.7 starts with 4.3; the column is 7."},
+        {"t":"row 4.3, column 7","ok":true,"why":"Yes. 43.7 is 4.37 × 10, so the row is 4.3 and the column is 7."},
         {"t":"row 4.7, column 3","why":"That is 4.73. The first two digits give the row."},
         {"t":"row 4.3, column 70","why":"The column is one digit: 7."}
-      ]},
-      "mistake": {"wrong":"43.7² = 2237","note":"Row 4.3, column 7 gives 19.10, then × 100 = 1910."}
+      ]}
     },
     {
       "instruction": "Careful. Which estimate is sensible for 43.7²?",
@@ -183,7 +183,7 @@
     {
       "instruction": "Stage done. Here is what you found.",
       "big": [
-        [{"t":"43.7","role":"base","id":"a-base"},{"t":"^2","role":"index","id":"a-idx"},{"t":" = "},{"t":"4.37","role":"base","id":"b-base"},{"t":"^2","role":"index","id":"b-idx"},{"t":" × "},{"t":"10","role":"base","id":"c-base"},{"t":"^2","role":"index","id":"c-idx"},{"t":" = 1910","id":"res"}],
+        [{"t":"43.7","role":"base","id":"a-base"},{"t":"^2","role":"index","id":"a-idx"},{"t":" = "},{"t":"4.37","role":"base","id":"b-base"},{"t":"^2","role":"index","id":"b-idx"},{"t":" × "},{"t":"10","role":"base","id":"c-base"},{"t":"^2","role":"index","id":"c-idx"},{"t":" = 1,910","id":"res"}],
         [{"t":"√437","id":"q"},{"t":" = "},{"t":"2.090 × 10 = 20.9","id":"res2"}]
       ],
       "recap": [

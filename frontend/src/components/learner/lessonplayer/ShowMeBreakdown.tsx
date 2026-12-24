@@ -4,6 +4,7 @@ import { prettyPowers } from '@/pages/learner/player/prettyPowers'
 import { Dock } from './Dock'
 import { BlockCube, CopyTiles, Ladder, PlainCube, PlainSquare, SquareGrid, Triangle } from './ShowMeShapes'
 import { Fx } from './mathFraction'
+import { TableCutout } from './TableCutout'
 import type { Draw, Screen, Seg, ShowMe } from './breakdowns'
 import { shownSharePhrase, shownWrote } from '@/pages/learner/player/answerBoxes'
 import { oneLine } from '@/pages/learner/player/oneLine'
@@ -328,6 +329,9 @@ export function ShowMeBreakdown({ show, nextRound, dockEl, onStartNext, onSeen, 
   // So does a check whose short question would show what it asks (`full`).
   const whole = page.t === 'check' ? !!page.full : page.t === 'work' && page.ins === 'Write it as one sum.'
   const short = (page.t === 'check' || page.t === 'work') && !whole ? bd.short : undefined
+  const table = page.t === 'check' || page.t === 'work' ? page.table : undefined
+  // The cell is marked once it has been read: after the right choice, or on the screen that reads it.
+  const lit = (page.t === 'check' && picked === page.r) || (page.t === 'work' && !!page.lit)
 
   let say: ReactNode = null
   let tone = ''
@@ -368,7 +372,7 @@ export function ShowMeBreakdown({ show, nextRound, dockEl, onStartNext, onSeen, 
         {pages.map((_, i) => <span key={i} className={i < at ? 'done' : i === at ? 'cur' : ''} />)}
       </div>
       <section ref={cardRef} className="tl-bd">
-        <div className={`tl-paper tl-bd-card${draw ? ' work' : ''}${page.t === 'done' ? ' end' : ''}`}>
+        <div className={`tl-paper tl-bd-card${table ? ' tl-has-cut' : ''}${draw ? ' work' : ''}${page.t === 'done' ? ' end' : ''}`}>
           <Fragment key={`${at}-${tries}`}>
             {page.t === 'done' ? (
               <>
@@ -396,6 +400,7 @@ export function ShowMeBreakdown({ show, nextRound, dockEl, onStartNext, onSeen, 
                 <h2 className="tl-bd-ins"><Rich text={ins} /></h2>
                 <Question text={short ?? bd.text} marks={marks} want={page.t === 'tap' ? page.k : null} dim={dim} big={!draw} onTap={tap} />
                 {draw && <div className="tl-bd-work"><Drawing draw={draw} answered={page.t === 'check' && picked === page.r} /></div>}
+                {table && <TableCutout table={table} marks={lit ? [{ s: table.target.s, what: 'cell' }] : []} />}
                 {page.t === 'work' && page.ans && <p className="tl-bd-ans"><Rich text={page.ans} /></p>}
               </>
             )}

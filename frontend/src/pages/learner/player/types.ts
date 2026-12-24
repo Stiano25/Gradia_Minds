@@ -218,6 +218,8 @@ export interface PQ {
   /** Unit chips: the unit the answer is in and the wrong chips to pick from. */
   unit?: QuestionUnit
   /** Questions that need a lookup: the piece of the printed table. */
+  /** What a right answer is told, when the lesson writes it: every step to the answer. */
+  whyRight?: string
   table?: TablePiece
   /** Why-lines written for this exact question, by step id (numbers already filled in). */
   whys?: Record<string, string> | null

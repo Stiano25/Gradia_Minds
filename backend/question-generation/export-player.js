@@ -326,6 +326,7 @@ function flatten(q, mod) {
       ...(p.round ? { exact: p.exact } : {}),
       ...(p.why ? { whys: p.why } : {}),
       ...tableOf(built[i].table),
+      ...(built[i].right ? { whyRight: built[i].right } : {}),
       templateId: q.templateId ?? null,
       numbers: numbersOf(bits.join(' ')),
       distractors: p.distractors.map((d) => ({ value: shownAnswer(p.prompt, d.display), mistakeId: d.mistakeId, failingStep: d.failingStep, reveals: Array.isArray(d.reveals) ? [...d.reveals] : [] })),
