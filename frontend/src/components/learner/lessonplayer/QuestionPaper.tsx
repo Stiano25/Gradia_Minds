@@ -5,6 +5,8 @@ import { oneLine } from '@/pages/learner/player/oneLine'
 import { isShortSum, splitQuestion } from '@/pages/learner/player/splitQuestion'
 import { GlossLine, HearButton, plainInstruction } from './ReadAid'
 import { splitDigits } from './handwritten'
+import { TableCutout } from './TableCutout'
+import type { TablePiece } from '@/pages/learner/player/types'
 import './player.css'
 
 interface Props {
@@ -17,15 +19,19 @@ interface Props {
   /** Small muted label at the top of the card (for example "We do · 2 of 3"). */
   meta?: string
   prompt: string
+  /** The piece of the printed table the question needs. */
+  table?: TablePiece
+  /** The answer is in (or the working is shown): mark the cell that was to be read. */
+  marked?: boolean
 }
 
 /** The question on a clear white paper panel: small tagged instruction, then a large Encode Sans prompt with Lexend numbers. */
-export function QuestionPaper({ icon: Icon, instruction, tagText, meta, prompt }: Props) {
+export function QuestionPaper({ icon: Icon, instruction, tagText, meta, prompt, table, marked }: Props) {
   // We do / You do (they pass an instruction): the question shows once, big, with only what is left of the line under it.
   const split = instruction !== undefined ? splitQuestion(prompt, instruction) : null
   const shown = partLetters(pp(split?.big ?? prompt))
   return (
-    <div className="tl-paper tl-qcard">
+    <div className={`tl-paper tl-qcard${table ? ' tl-has-cut' : ''}`}>
       {meta && <p className="tl-meta">{meta}</p>}
       <div className="tl-tag">
         <span className="tl-tag-ico">
@@ -41,7 +47,8 @@ export function QuestionPaper({ icon: Icon, instruction, tagText, meta, prompt }
         )}
       </div>
       {split?.lead ? <p className="tl-lead">{oneLine(split.lead)}</p> : null}
-      <p className={`tl-prompt ${shown.length > 140 ? 'long' : ''}${split && isShortSum(shown) ? ' sum' : ''}`}>{splitDigits(oneLine(shown), 'tl-pn')}</p>
+      <p className={`tl-prompt ${shown.length > (table ? 110 : 140) ? 'long' : ''}${split && isShortSum(shown) ? ' sum' : ''}`}>{splitDigits(oneLine(shown), 'tl-pn')}</p>
+      {table && <TableCutout table={table} marks={marked ? [{ s: table.target.s, what: 'cell' }] : []} />}
     </div>
   )
 }

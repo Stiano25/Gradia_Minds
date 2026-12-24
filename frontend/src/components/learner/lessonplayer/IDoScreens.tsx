@@ -5,6 +5,8 @@ import { MathText } from './MathText'
 import { Build, Join } from './BuildJoin'
 import type { StageApi } from './BuildJoin'
 import { Counters } from './Counters'
+import { TableCutout } from './TableCutout'
+import type { TableMark } from './TableCutout'
 import { NoteLayer } from './Notes'
 import { MoreBelow } from './MoreBelow'
 import { Hand } from './handwritten'
@@ -378,6 +380,13 @@ export function IDoScreens({ screen, pos, total, lastLabel = 'Your turn', plain,
     !screen.build && !screen.join && !screen.counters && !screen.reveal
   const eqProps = { size, hl, tapRole, onTap: onTapPart, onWrong: onWrongPart, rings: new Set(tapped) }
 
+  // The table is marked by the reveal buttons pressed so far, or once the check is answered right.
+  const table = screen.table
+  const tableMarks: TableMark[] = !table ? [] : checkOk
+    ? [{ s: table.target.s, what: 'cell' }]
+    : (screen.reveal ?? []).slice(0, revealed).flatMap((r) => (r.mark ? [{ s: r.part ?? table.target.s, what: r.mark }] : []))
+  const cutout = table && <TableCutout table={table} marks={tableMarks} />
+
   useEffect(() => {
     if (showCheck && checkT0Ref.current === null) checkT0Ref.current = performance.now()
   }, [showCheck])
@@ -399,7 +408,7 @@ export function IDoScreens({ screen, pos, total, lastLabel = 'Your turn', plain,
           </button>
         </div>
       )}
-      <div ref={stageRef} className={`tl-stage ${reread && !cardInstruction ? 'tl-blur' : ''} ${screen.check && ruleShown && screen.rule ? 'tl-has-rule' : ''} ${screen.mistake && checkOk ? 'tl-has-mistake' : ''} ${screen.notes?.length || screen.tap?.notes || screen.recap ? 'tl-has-notes' : ''} ${screen.check && !screen.notes?.length && !screen.tap && !screen.build && !screen.join && !screen.counters ? 'tl-stage-plain' : ''}`}>
+      <div ref={stageRef} className={`tl-stage ${table ? 'tl-has-cut' : ''} ${reread && !cardInstruction ? 'tl-blur' : ''} ${screen.check && ruleShown && screen.rule ? 'tl-has-rule' : ''} ${screen.mistake && checkOk ? 'tl-has-mistake' : ''} ${screen.notes?.length || screen.tap?.notes || screen.recap ? 'tl-has-notes' : ''} ${screen.check && !screen.notes?.length && !screen.tap && !screen.build && !screen.join && !screen.counters ? 'tl-stage-plain' : ''}`}>
         {(screen.check || (!isReplay && !plain)) && <span className="tl-stage-tag" data-avoid>{screen.check ? 'Quick check' : `I do · ${pos} of ${total}`}</span>}
         {!lookLines &&
           screen.lines?.map((l, i) => (
@@ -417,9 +426,11 @@ export function IDoScreens({ screen, pos, total, lastLabel = 'Your turn', plain,
 
         {tapDone && screen.tap?.done && <p className="tl-note"><Hand text={pp(screen.tap.done)} /></p>}
 
+        {screen.reveal && cutout}
+
         {screen.reveal && (
           <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 12 }}>
-            {screen.reveal.slice(0, revealed).map((r, i) => (
+            {screen.reveal.slice(0, revealed).map((r, i) => (r.rows || r.lines) && (
               <div key={i} ref={i === revealed - 1 ? lastRef : undefined} className="tl-card" style={{ scrollMarginBottom: 'calc(var(--dock-h, 0px) + 12px)' }}>
                 {r.rows && <Eq rows={r.rows} rowOffset={100 * (i + 1)} size="md" fresh />}
                 {r.lines?.map((l, j) => (
@@ -458,6 +469,8 @@ export function IDoScreens({ screen, pos, total, lastLabel = 'Your turn', plain,
             </div>
           </div>
         )}
+
+        {!screen.reveal && cutout}
 
         {ruleShown && screen.rule && <Rule text={screen.rule.text} />}
 

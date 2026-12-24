@@ -687,6 +687,7 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
           <QuestionPaper
             icon={PenLine}
             meta="You do"
+            table={node.youDoCheck.table}
             {...paperText(node.youDoCheck, node.youDoCheck.instruction ?? 'Work it out and type your answer.')}
           />
           <AnswerInput
@@ -747,6 +748,8 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
             icon={PenLine}
             meta={`${p.phase === 'practice' ? 'Practise' : 'We do'} · ${(p.phase === 'practice' ? p.practiceIdx : p.weIdx) + 1} of ${weTotal}`}
             {...paperText(weItem, ('instruction' in weItem && weItem.instruction) || WORK_IT_OUT)}
+            table={weItem.table}
+            marked={p.feedback?.kind === 'correct' || !!p.weFix}
           />
           {weItem.answer === null ? (
             <Dock el={dockEl}>
@@ -802,7 +805,7 @@ export function LessonPlayer({ node, index, loadMs = null, sample }: Props) {
 
       {p.phase === 'round' && p.round && curQ && qNode && (
         <section>
-          <QuestionPaper icon={CircleHelp} tagText={`Question ${p.round.idx + 1} of ${p.roundSize}`} {...paperText({ prompt: composePrompt(curQ, p.round.given, (v, e) => shownEarlier(v, e, curQ.stem)), answer: curQ.answer, unit: curQ.unit })} />
+          <QuestionPaper icon={CircleHelp} tagText={`Question ${p.round.idx + 1} of ${p.roundSize}`} {...paperText({ prompt: composePrompt(curQ, p.round.given, (v, e) => shownEarlier(v, e, curQ.stem)), answer: curQ.answer, unit: curQ.unit })} table={curQ.table} marked={p.round.status !== 'asking'} />
           {fixing ? (
             <FixWalk fix={p.fix as Fix} lessonSteps={node.steps} />
           ) : (

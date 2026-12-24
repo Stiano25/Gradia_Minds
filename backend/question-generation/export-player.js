@@ -9,6 +9,7 @@ import { freshQuestions } from './lib/engine.js';
 import { acceptedForms, formsAsked, parseRat, parseMono, parsePrimes } from './lib/answers.js';
 import { unitAnswerOk, unitErrors, unitFor } from './lib/units.js';
 import { addNearAnswers } from './lib/nearAnswers.js';
+import { buildTable } from './lib/tables.js';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const BRAIN = path.join(DIR, '..', 'concept-brain');
@@ -282,8 +283,13 @@ function parseCheckDistractors(body, mod, warnings) {
 }
 
 // ---------- fresh questions ----------
-function flatten(q) {
+// `{ kind, A }` in a template part or a screens file becomes the piece of the table the player draws.
+const tableOf = (spec) => (spec ? { table: buildTable(spec.kind, spec.A) } : {});
+
+function flatten(q, mod) {
   const out = [];
+  // The stored question keeps no table spec, so the template is asked again.
+  const built = mod.templates.find((t) => t.id === q.templateId).build(q.params).parts;
   q.parts.forEach((p, i) => {
     // `bits` is the short form (earlier parts as answers only). It is only the source of `numbers` (the why
     // placeholders {n1..n4} count along it) and of the duplicate check. The learner reads `prompt`: the
@@ -319,6 +325,7 @@ function flatten(q) {
       ...(asked.round ? { round: asked.round } : {}),
       ...(p.round ? { exact: p.exact } : {}),
       ...(p.why ? { whys: p.why } : {}),
+      ...tableOf(built[i].table),
       templateId: q.templateId ?? null,
       numbers: numbersOf(bits.join(' ')),
       distractors: p.distractors.map((d) => ({ value: shownAnswer(p.prompt, d.display), mistakeId: d.mistakeId, failingStep: d.failingStep, reveals: Array.isArray(d.reveals) ? [...d.reveals] : [] })),
@@ -334,7 +341,7 @@ function makeBands(mod, node) {
     for (let salt = 1; salt <= SALT_CAP && list.length < TARGET; salt++) {
       let batch;
       try { batch = freshQuestions(mod, node, band, 1, salt); } catch { continue; }
-      for (const q of batch) for (const { dedupeKey, ...pq } of flatten(q)) {
+      for (const q of batch) for (const { dedupeKey, ...pq } of flatten(q, mod)) {
         if (pq.group) groups.set(pq.group, [...(groups.get(pq.group) || []), pq]);
         if (seen.has(dedupeKey) || list.length >= TARGET) continue;
         const sig = `${pq.templateId}|${[...pq.numbers].sort().join(',')}`;
@@ -583,7 +590,7 @@ export function validateBundle(b, warnings = []) {
       const rows = [...(sc.big || []), ...(sc.reveal || []).flatMap((r) => r.rows || [])];
       rows.forEach((row) => must(Array.isArray(row) && row.every((p) => typeof p.t === 'string'), `${at}: bad row`));
       if (sc.tap) must(isStr(sc.tap.role) && isStr(sc.tap.done) && (sc.big || []).flat().some((p) => p.role === sc.tap.role), `${at}: tap needs a role, a done line and parts with that role`);
-      if (sc.reveal) sc.reveal.forEach((r) => must(isStr(r.button) && ((r.rows || []).length || (r.lines || []).length), `${at}: reveal step`));
+      if (sc.reveal) sc.reveal.forEach((r) => must(isStr(r.button) && ((r.rows || []).length || (r.lines || []).length || (r.mark && sc.table)), `${at}: reveal step`));
       if (sc.check) {
         const ch = sc.check.choices || [];
         must((sc.check.question === undefined || isStr(sc.check.question)) && ch.length >= 2 && ch.filter((x) => x.ok).length === 1 && ch.every((x) => isStr(x.t) && isStr(x.why)), `${at}: check needs a question, 2+ choices with a reason each, exactly one correct`);
@@ -683,6 +690,8 @@ function buildNode(mod, node, byId, edges, warnings, nodes) {
   if (sc) {
     if (sc.youDoInstruction) youDoCheck.instruction = sc.youDoInstruction;
     (sc.weDoInstructions || []).forEach((t, i) => { if (weDo[i]) weDo[i].instruction = t; });
+    Object.assign(youDoCheck, tableOf(sc.youDoTable));
+    (sc.weDoTables || []).forEach((t, i) => { if (weDo[i]) Object.assign(weDo[i], tableOf(t)); });
     // The instruction line can name the form too ("Type the mixed number.").
     for (const q of [youDoCheck, ...weDo]) {
       if (q.instruction && q.answer) q.accepted = formsAsked(`${q.instruction} ${q.prompt}`, q.answer, q.accepted, q.round).accepted;
@@ -702,7 +711,7 @@ function buildNode(mod, node, byId, edges, warnings, nodes) {
     nextNodeTitle: next ? next.name : null,
     steps,
     iDo: { heading: iDoParsed.heading, lines: iDoParsed.lines, mistake: iDoParsed.mistake },
-    ...(sc && sc.iDoScreens ? { iDoScreens: sc.iDoScreens.map((s) => (s.check?.question ? { ...s, check: { ...s.check, question: unquote(s.check.question) } } : s)) } : {}),
+    ...(sc && sc.iDoScreens ? { iDoScreens: sc.iDoScreens.map((s) => ({ ...s, ...(s.check?.question ? { check: { ...s.check, question: unquote(s.check.question) } } : {}), ...tableOf(s.table) })) } : {}),
     youDoCheck,
     weDo,
     mistakes,

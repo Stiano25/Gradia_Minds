@@ -6,6 +6,7 @@
 // a square question is A × 10^t and its answer is the table value × 10^(2t); a root question is A × 10^(2c)
 // (an even power, so the root is a whole power of ten) and its answer is the table root × 10^c.
 // Every answer is a rat(); the check is a second route that never uses the table value.
+// A part with `table` needs a lookup: the player export draws that piece of the table (lib/tables.js).
 import { rat, format } from '../lib/answers.js';
 import { take } from '../lib/qkit.js';
 import { dec, pow10, rv, sfOf, sq4, root4 } from '../lib/pow.js';
@@ -117,7 +118,7 @@ const node = {
           wording: 'Square from the table',
           parts: [{
             prompt: `Use tables to find ${dec(a, 2)}^2.`,
-            answer: sqAt(a, 0), check: sqCheck(a, 0),
+            answer: sqAt(a, 0), check: sqCheck(a, 0), table: { kind: 'square', A: a / 100 },
             why: sqWhy(a, 0),
             distractors: take(sqAt(a, 0), [w.m3, w.m6, w.m4]),
           }],
@@ -133,7 +134,7 @@ const node = {
           wording: 'Root from the table',
           parts: [{
             prompt: `Use tables to find √${dec(a, 2)}.`,
-            answer: rtAt(a, 0), check: rtCheck(a, 0),
+            answer: rtAt(a, 0), check: rtCheck(a, 0), table: { kind: 'root', A: a / 100 },
             why: rtWhy(a, 0),
             distractors: take(rtAt(a, 0), [w.m3, w.m6, w.m7]),
           }],
@@ -150,7 +151,7 @@ const node = {
           context: 'table-tile',
           parts: [{
             prompt: `A square tile has sides of ${dec(a, 2)} m. Use tables to find its area in m^2. (Leave out the units when you type.)`,
-            answer: sqAt(a, 0), check: sqCheck(a, 0),
+            answer: sqAt(a, 0), check: sqCheck(a, 0), table: { kind: 'square', A: a / 100 },
             why: {
               ...sqWhy(a, 0),
               [S(1)]: `The area of a square is a side times itself: ${dec(a, 2)} × ${dec(a, 2)}. The table number is ${dec(a, 2)} itself.`,
@@ -170,7 +171,7 @@ const node = {
           context: 'table-plot',
           parts: [{
             prompt: `A square plot has an area of ${dec(a, 2)} m^2. Use tables to find the length of one side in m. (Leave out the units when you type.)`,
-            answer: rtAt(a, 0), check: rtCheck(a, 0),
+            answer: rtAt(a, 0), check: rtCheck(a, 0), table: { kind: 'root', A: a / 100 },
             why: {
               ...rtWhy(a, 0),
               [S(1)]: `The side times itself gives ${dec(a, 2)}, which is between 1 and 100, so the table number is ${dec(a, 2)}.`,
@@ -191,7 +192,7 @@ const node = {
           wording: 'Square of a number over ten',
           parts: [{
             prompt: `Use tables to find ${dec(a, 2 - t)}^2.`,
-            answer: sqAt(a, 2 * t), check: sqCheck(a, t),
+            answer: sqAt(a, 2 * t), check: sqCheck(a, t), table: { kind: 'square', A: a / 100 },
             why: sqWhy(a, t),
             distractors: take(sqAt(a, 2 * t), [w.m1, w.m2, w.m3]),
           }],
@@ -208,7 +209,7 @@ const node = {
           wording: 'Square of a number below one',
           parts: [{
             prompt: `From the tables, work out the square of ${dec(a, 2 - t)}.`,
-            answer: sqAt(a, 2 * t), check: sqCheck(a, t),
+            answer: sqAt(a, 2 * t), check: sqCheck(a, t), table: { kind: 'square', A: a / 100 },
             why: sqWhy(a, t),
             distractors: take(sqAt(a, 2 * t), [w.m1, w.m2, w.m5]),
           }],
@@ -225,7 +226,7 @@ const node = {
           wording: 'Root of a number over ten',
           parts: [{
             prompt: `Use tables to find √${dec(a, 2 - 2 * c)}.`,
-            answer: rtAt(a, c), check: rtCheck(a, c),
+            answer: rtAt(a, c), check: rtCheck(a, c), table: { kind: 'root', A: a / 100 },
             why: rtWhy(a, c),
             distractors: take(rtAt(a, c), [w.m2, w.m8, w.m3]),
           }],
@@ -242,7 +243,7 @@ const node = {
           wording: 'Root of a number below one',
           parts: [{
             prompt: `Use tables to find √${dec(a, 2 - 2 * c)}.`,
-            answer: rtAt(a, c), check: rtCheck(a, c),
+            answer: rtAt(a, c), check: rtCheck(a, c), table: { kind: 'root', A: a / 100 },
             why: rtWhy(a, c),
             distractors: take(rtAt(a, c), [w.m2, w.m8, w.m5]),
           }],
@@ -259,7 +260,7 @@ const node = {
           wording: 'Square of a whole number',
           parts: [{
             prompt: `Use mathematical tables to evaluate ${dec(a, 2 - t)}^2.`,
-            answer: sqAt(a, 2 * t), check: sqCheck(a, t),
+            answer: sqAt(a, 2 * t), check: sqCheck(a, t), table: { kind: 'square', A: a / 100 },
             why: sqWhy(a, t),
             distractors: take(sqAt(a, 2 * t), [w.m1, w.m2, w.m3]),
           }],
@@ -282,7 +283,7 @@ const node = {
             {
               label: '(a)', marks: 1,
               prompt: `Use tables to find ${A}^2.`,
-              answer: sqAt(a, 0), check: sqCheck(a, 0),
+              answer: sqAt(a, 0), check: sqCheck(a, 0), table: { kind: 'square', A: a / 100 },
               why: sqWhy(a, 0),
               distractors: take(sqAt(a, 0), [w0.m3, w0.m6, w0.m4]),
             },
@@ -330,7 +331,7 @@ const node = {
             {
               label: '(a)', marks: 2,
               prompt: 'Use tables to find the area of the plot in m^2. (Leave out the units when you type.)',
-              answer: area, check: sqCheck(a, 1),
+              answer: area, check: sqCheck(a, 1), table: { kind: 'square', A: a / 100 },
               why: {
                 [S(1)]: `The area of a square is a side times itself: ${sideTxt} × ${sideTxt}, and ${sideTxt} = ${dec(a, 2)} × 10.`,
                 [S(2)]: `Row ${rowTxt(a)}, column ${colTxt(a)}: ${dec(a, 2)}² = ${sqTxt(a, 0)}.`,
@@ -376,7 +377,7 @@ const node = {
             {
               label: '(a)', marks: 2,
               prompt: 'Use tables to find the length of one side of the plot in m. (Leave out the units when you type.)',
-              answer: side, check: rtCheck(a, 1),
+              answer: side, check: rtCheck(a, 1), table: { kind: 'root', A: a / 100 },
               why: {
                 [S(1)]: `The side multiplies by itself to give the area ${a}, and ${a} = ${dec(a, 2)} × 100.`,
                 [S(2)]: `Row ${rowTxt(a)}, column ${colTxt(a)}: √${dec(a, 2)} = ${rtTxt(a, 0)}.`,
@@ -423,14 +424,14 @@ const node = {
             {
               label: '(a)', marks: 1,
               prompt: 'Use tables to find the area of the first tile in cm^2. (Leave out the units when you type.)',
-              answer: small, check: sqCheck(a, 0),
+              answer: small, check: sqCheck(a, 0), table: { kind: 'square', A: a / 100 },
               why: sqWhy(a, 0),
               distractors: take(small, [w0.m3, w0.m6, w0.m4]),
             },
             {
               label: '(b)', marks: 1,
               prompt: 'Use tables to find the area of the second tile in cm^2. (Leave out the units when you type.)',
-              answer: big, check: sqCheck(a, 1),
+              answer: big, check: sqCheck(a, 1), table: { kind: 'square', A: a / 100 },
               why: sqWhy(a, 1),
               distractors: take(big, [w1.m1, w1.m2, w1.m3]),
             },
