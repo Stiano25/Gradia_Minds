@@ -124,7 +124,7 @@ function momentOf(d: RoundMomentData): MomentId {
 
 const plain = (t: string) => t.replace(/[.\s]+$/, '')
 /** A step's label without its aside, for a chat line. */
-const shortStep = (t: string) => plain(t.replace(/\s*\([^)]*\)/g, '').split(':')[0])
+const shortStep = (t: string) => plain(t.replace(/\s+\([^)]*\)/g, '').split(':')[0])
 const lowerFirst = (t: string) => t.replace(/^[A-Z](?=[a-z\s])/, (ch) => ch.toLowerCase())
 const upperFirst = (t: string) => t.charAt(0).toUpperCase() + t.slice(1)
 /** "450 and 750 and 300" reads as "450, 750 and 300". */
@@ -217,7 +217,7 @@ export function roundLines(d: RoundMomentData) {
     const where = d.slipName ? `the step “${plain(d.slipName)}”` : at
     b3 = (
       <>
-        Question {wrongIdx[0] + 1} slipped at {where}.{why} Next round practises it.
+        Question {wrongIdx[0] + 1} slipped at <Fx text={where} />.{why} Next round practises it.
       </>
     )
     v3 = `Question ${wrongIdx[0] + 1} slipped at ${d.slipName ? where : `step ${step}`}.`
@@ -402,10 +402,10 @@ function Thread(p: RoundMomentProps) {
                 ) : (
                   "Let's keep practising this one."
                 )}
-                {stepLine && <><br />{stepLine}</>}
+                {stepLine && <><br /><Fx text={stepLine} /></>}
               </>
             ) : (
-              c.b3
+              typeof c.b3 === 'string' ? <Fx text={c.b3} /> : c.b3
             )}
           </div>
         )}
@@ -657,7 +657,7 @@ function Story(p: RoundMomentProps) {
                 <div key={i} className={`fm-sr ${slip ? 'no' : counted ? 'ok' : 'na'}`} style={{ '--d': `${0.35 + i * 0.48}s` } as CSSProperties}>
                   <i />
                   <span>
-                    {shortStep(s.label)}
+                    <Fx text={shortStep(s.label)} />
                     {d.focusStepNo === i + 1 && (
                       <em>
                         <svg width="16" height="20" viewBox="0 0 22 26" aria-hidden="true"><path d="M14 24C9 18 7 12 8 3M3 8l5-6 5 6" stroke="currentColor" strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>

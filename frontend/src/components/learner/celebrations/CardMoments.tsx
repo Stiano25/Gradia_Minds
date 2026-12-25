@@ -3,6 +3,7 @@ import type { CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 import { Avatar } from '@/components/avatars'
 import { FamilyArt, tintFor } from '@/components/learner/cards/FamilyArt'
+import { Fx } from '@/components/learner/lessonplayer/mathFraction'
 import { useAuthStore } from '@/store/useAuthStore'
 import './celebrations.css'
 import './finishing.css'
@@ -83,7 +84,7 @@ export function LessonCard({ title, family, familyId, grade, steps = [], context
           {rows.map((s, i) => (
             <div key={i} className="row" style={play ? ({ '--d': `${0.7 + i * 0.42}s` } as CSSProperties) : undefined}>
               <i>{i + 1}</i>
-              <span>{s.replace(/[.\s]+$/, '')}</span>
+              <span><Fx text={s.replace(/[.\s]+$/, '')} /></span>
             </div>
           ))}
         </div>

@@ -1,3 +1,4 @@
+import { splitRaised } from '@/pages/learner/player/mathFraction'
 import { Fragment, useCallback, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { ChevronRight, Flag } from 'lucide-react'
@@ -64,14 +65,17 @@ export const Stage = ({ children, wide, className }: { children: ReactNode; wide
   )
 }
 
-const fractions = (text: string) => {
+const fractions = (text: string): ReactNode[] =>
+  splitRaised(text).flatMap<ReactNode>((p, i) => (p.sup ? [<sup key={`s${i}`}>{p.text}</sup>] : stacked(p.text, i)))
+
+const stacked = (text: string, at: number) => {
   const parts: ReactNode[] = []
   const re = /(\d+)\/(\d+)/g
   let last = 0
   let match: RegExpExecArray | null
   while ((match = re.exec(text))) {
     if (match.index > last) parts.push(text.slice(last, match.index))
-    parts.push(<span key={match.index} className="ph-frac"><span>{match[1]}</span><span>{match[2]}</span></span>)
+    parts.push(<span key={`${at}.${match.index}`} className="ph-frac"><span>{match[1]}</span><span>{match[2]}</span></span>)
     last = match.index + match[0].length
   }
   if (last < text.length) parts.push(text.slice(last))

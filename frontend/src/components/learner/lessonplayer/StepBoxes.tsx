@@ -1,3 +1,4 @@
+import { Fx } from './mathFraction'
 import { prettyPowers } from '@/pages/learner/player/prettyPowers'
 import type { PlayerStep } from '@/pages/learner/player/types'
 
@@ -36,7 +37,7 @@ export function StepBoxes({ steps, active = null, failed = [] }: Props) {
       </ol>
       {shown.length > 0 && (
         <p className="mt-2 text-sm text-[#14111F]">
-          {shown.map(({ st, n }) => `Step ${n}: ${prettyPowers(st.label)}`).join(' · ')}
+          {shown.map(({ st, n }, k) => <span key={st.id}>{k > 0 && ' · '}Step {n}: <Fx text={prettyPowers(st.label)} /></span>)}
         </p>
       )}
     </div>
