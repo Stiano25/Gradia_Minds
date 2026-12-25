@@ -1,3 +1,4 @@
+import { Fx } from '@/components/learner/lessonplayer/mathFraction'
 import { useEffect, useState, type ReactNode } from 'react'
 import { useLocation, useParams } from 'react-router-dom'
 import { Avatar } from '@/components/avatars'
@@ -131,12 +132,12 @@ export const ParentSubjectReport = () => {
       entry: 'What clicked',
       body: (
         <>
-          <h2 className="rp-h1">{mastered[0].title} is mastered.</h2>
+          <h2 className="rp-h1"><Fx text={mastered[0].title} /> is mastered.</h2>
           <p className="rp-lead">Right on every check, spread over weeks. Worth a well done.</p>
           {mastered.length > 1 && (
             <>
               <p className="rp-cap">Also mastered</p>
-              <ul className="rp-list">{mastered.slice(1).map((lesson) => <li key={lesson.title}>{lesson.title}</li>)}</ul>
+              <ul className="rp-list">{mastered.slice(1).map((lesson) => <li key={lesson.title}><Fx text={lesson.title} /></li>)}</ul>
             </>
           )}
         </>
@@ -206,7 +207,7 @@ export const ParentSubjectReport = () => {
         </>
       ) : (
         <>
-          <h2 className="rp-h1">Ask {name} to say out loud how they work out a {lesson} question.</h2>
+          <h2 className="rp-h1">Ask {name} to say out loud how they work out a <Fx text={lesson} /> question.</h2>
           <p className="rp-lead">Listen first. Don&rsquo;t correct yet.</p>
         </>
       ),
@@ -228,7 +229,7 @@ export const ParentSubjectReport = () => {
           <ul className="rp-list rp-gap">
             {subject.lessons.map((lesson) => (
               <li key={`${lesson.state}-${lesson.title}`} className="rp-row">
-                <span>{lesson.title}</span>
+                <span><Fx text={lesson.title} /></span>
                 <span className={`rp-pill is-${lesson.state}`}>{words[lesson.state]}</span>
               </li>
             ))}
@@ -250,7 +251,7 @@ export const ParentSubjectReport = () => {
             <thead><tr><th>Lesson</th><th>How {name} is doing</th></tr></thead>
             <tbody>
               {subject.lessons.map((lesson) => (
-                <tr key={`${lesson.state}-${lesson.title}`}><td>{lesson.title}</td><td>{teacherWords[lesson.state]}</td></tr>
+                <tr key={`${lesson.state}-${lesson.title}`}><td><Fx text={lesson.title} /></td><td>{teacherWords[lesson.state]}</td></tr>
               ))}
             </tbody>
           </table>
@@ -273,7 +274,7 @@ export const ParentSubjectReport = () => {
         ? `${name} is still settling into ${subject.name}.`
         : `${name} has not started ${subject.name} yet.`
   const lead: ReactNode = gapLessons.length
-    ? <>A few minutes together on {gapLessons.map((lesson, i) => <span key={lesson}>{i > 0 && ' and '}<span className="rp-hl">{lesson}</span></span>)} will help most.</>
+    ? <>A few minutes together on {gapLessons.map((lesson, i) => <span key={lesson}>{i > 0 && ' and '}<span className="rp-hl"><Fx text={lesson} /></span></span>)} will help most.</>
     : subject.started
       ? 'Nothing needs your help right now. A little practice on most days keeps lessons fresh.'
       : 'One short lesson gets it going.'
@@ -302,7 +303,7 @@ export const ParentSubjectReport = () => {
             {group.items.map((page) => (
               <p key={page.key} className="rp-toc-line">
                 <b>{pageOf(page.key)}</b>
-                <span>{page.entry}</span>
+                <span><Fx text={page.entry} /></span>
                 {page.note && <small>{page.note}</small>}
               </p>
             ))}
@@ -321,7 +322,7 @@ export const ParentSubjectReport = () => {
       {pages.map((page, i) => (
         <section key={page.key} className="rp-page" aria-label={page.label}>
           <div className="rp-progress" aria-hidden="true">{pages.map((item, k) => <i key={item.key} className={k === i ? 'is-on' : ''} />)}</div>
-          <p className="rp-kicker ph-num">{i + 1} of {pages.length} · {page.label}</p>
+          <p className="rp-kicker ph-num">{i + 1} of {pages.length} · <Fx text={page.label} /></p>
           {page.body}
           <footer className="rp-foot">
             <Logo variant="horizontal" tone="light" alt="Gradia Minds" />

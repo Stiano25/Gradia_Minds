@@ -382,7 +382,7 @@ function Thread(p: RoundMomentProps) {
           <b>{me.label}</b>
           <span className="fm-mute">Your avatar</span>
         </div>
-        {at >= 1 && <div className="fm-sys">{p.data.lessonTitle} · round {p.data.round} done</div>}
+        {at >= 1 && <div className="fm-sys"><Fx text={p.data.lessonTitle} /> · round {p.data.round} done</div>}
         {at === 2 && typing}
         {at >= 3 && (
           <div className="fm-b big">
@@ -398,7 +398,7 @@ function Thread(p: RoundMomentProps) {
             {sb ? (
               <>
                 {sb.earlierTitle ? (
-                  <>This one builds on <b>{sb.earlierTitle}</b>. A quick look there will help.</>
+                  <>This one builds on <b><Fx text={sb.earlierTitle} /></b>. A quick look there will help.</>
                 ) : (
                   "Let's keep practising this one."
                 )}
@@ -497,7 +497,7 @@ function Voice(p: RoundMomentProps) {
     <div ref={root} className={`fm-in-root fm-ph fm-voice${!done ? ' fm-talk' : ''}${start.lift ? ' fm-lift' : ''}`}>
       <div className="fm-lh">
         <Close onClick={p.onBack} />
-        <span>{p.data.lessonTitle}</span>
+        <span><Fx text={p.data.lessonTitle} /></span>
       </div>
       <div className="fm-vtop">
         <div className="fm-vring" />
@@ -625,7 +625,7 @@ function Story(p: RoundMomentProps) {
       <div className="fm-shd">
         <span className="fm-sav"><Avatar id={me.id} name={me.name} size={34} /></span>
         <b>{me.label}</b>
-        <span className="t">{d.lessonTitle}</span>
+        <span className="t"><Fx text={d.lessonTitle} /></span>
       </div>
       {f === 0 && (
         <div className={`fm-sf fm-f1${low ? ' low' : ''}`}>

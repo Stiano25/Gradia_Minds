@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react'
+import { Fx } from '@/components/learner/lessonplayer/mathFraction'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { api, type FamilyCertificate, type LearnerLessonCatalog, type LearnerLessonChoice, type LearnerNodeCatalog, type LearnerNodeChoice } from '@/lib/api'
@@ -118,7 +120,7 @@ const Thumb = ({ familyId, state }: { familyId: string; state: CardState }) => (
   </span>
 )
 
-const MainButton = ({ children, onClick, disabled }: { children: string; onClick: () => void; disabled?: boolean }) => (
+const MainButton = ({ children, onClick, disabled }: { children: ReactNode; onClick: () => void; disabled?: boolean }) => (
   <SharedButton className="ld-main" onClick={onClick} disabled={disabled}>
     {children}
   </SharedButton>
@@ -425,7 +427,7 @@ export const LessonCatalog = () => {
               <span className="ld-sub">
                 {learnedCount === familyLessons.length
                   ? `All ${familyLessons.length} learned`
-                  : `${learnedCount} of ${familyLessons.length} learned · next: ${next.title}`}
+                  : <>{learnedCount} of {familyLessons.length} learned · next: <Fx text={next.title} /></>}
               </span>
             </button>
           )
@@ -458,7 +460,7 @@ export const LessonCatalog = () => {
                         <Thumb familyId={lesson.familyId} state={lesson.learned ? 'earned' : lesson.inProgress ? 'ink' : 'sketch'} />
                       </span>
                       <span className="ld-rt">
-                        <span className="ld-rn">{lesson.title}</span>
+                        <span className="ld-rn"><Fx text={lesson.title} /></span>
                         {status ? <span className="ld-rs">{status}</span> : null}
                       </span>
                     </button>
@@ -476,7 +478,7 @@ export const LessonCatalog = () => {
               <MainButton onClick={closeDeck}>Back to my lessons</MainButton>
             ) : (
               <MainButton disabled={busy} onClick={() => selectLesson(picked)}>
-                {fresh && picked.id === nextUp?.id ? 'Start the next lesson' : `Start ${picked.title}`}
+                {fresh && picked.id === nextUp?.id ? 'Start the next lesson' : <>Start <Fx text={picked.title} /></>}
               </MainButton>
             )}
           </>
@@ -500,12 +502,12 @@ export const LessonCatalog = () => {
               <div className="ld-pre">
                 <span className="ld-pthumb"><Thumb familyId={known?.familyId || pendingLesson.familyId} state="sketch" /></span>
                 <span className="ld-ptx">
-                  <b>{first.title}</b>
+                  <b><Fx text={first.title} /></b>
                   <small>{[known && 'Grade ' + known.grade, subject].filter(Boolean).join(' · ')}</small>
                 </span>
               </div>
             ) : null}
-            <p className="ld-note-y">{pendingLesson.title} uses it. It’s quicker with this one done.</p>
+            <p className="ld-note-y"><Fx text={pendingLesson.title} /> uses it. It’s quicker with this one done.</p>
             <MainButton
               disabled={busy}
               onClick={() => {

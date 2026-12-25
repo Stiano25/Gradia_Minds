@@ -1,3 +1,4 @@
+import { Fx } from '@/components/learner/lessonplayer/mathFraction'
 import { splitRaised } from '@/pages/learner/player/mathFraction'
 import { Fragment, useCallback, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
@@ -142,7 +143,7 @@ export const Dock = ({
           onClick={onClick}
           disabled={disabled}
         >
-          <span className="ph-main-text"><span className="ph-main-label">{label}</span>{sub && <small className="ph-main-sub">{sub}</small>}</span>
+          <span className="ph-main-text"><span className="ph-main-label">{label}</span>{sub && <small className="ph-main-sub"><Fx text={sub} /></small>}</span>
         </MainButton>
         {ghost}
       </div>

@@ -1,3 +1,4 @@
+import { Fx } from '@/components/learner/lessonplayer/mathFraction'
 import { useEffect, useState, type ReactNode } from 'react'
 import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { X } from 'lucide-react'
@@ -118,10 +119,10 @@ export const ParentStuckWalkthrough = () => {
   const real = data?.real
   const aside = (underline = false) => (
     <div className="ph-paper ph-wk-aside">
-      <p className="ph-cap">{real?.gapTitle ? 'A question from ' : data ? (data.topic ? `${data.topic} · ` : '') : `${subject.name} · `}{data ? data.lessonTitle : 'The lesson'}</p>
+      <p className="ph-cap">{real?.gapTitle ? 'A question from ' : data ? (data.topic ? `${data.topic} · ` : '') : `${subject.name} · `}<Fx text={data ? data.lessonTitle : 'The lesson'} /></p>
       {real && data ? <Question text={data.question} big /> : (
         <p className={`ph-math ${data ? 'ph-math-big' : ''}`}>
-          {!data ? lessonTitle : underline ? <Underlined text={data.question} part={data.check?.options.find((option) => option.correct)?.label} /> : <Maths text={data.question} />}
+          {!data ? <Fx text={lessonTitle} /> : underline ? <Underlined text={data.question} part={data.check?.options.find((option) => option.correct)?.label} /> : <Maths text={data.question} />}
         </p>
       )}
     </div>
@@ -159,13 +160,13 @@ export const ParentStuckWalkthrough = () => {
       <div className="ph-fade">
         {step === 0 ? (
           <>
-            <h2 className="ph-h ph-h-step">{name} needs help with {lessonTitle}</h2>
+            <h2 className="ph-h ph-h-step">{name} needs help with <Fx text={lessonTitle} /></h2>
             <p className="ph-sub">Gradia picked this from {name}&rsquo;s practice. A few minutes together helps.</p>
           </>
         ) : (
           <>
             <h2 className="ph-h ph-h-step">One thing you can do</h2>
-            <p className="ph-sub">Ask {name} to say out loud how they work out a {lessonTitle} question. Listen first. Don&rsquo;t correct yet.</p>
+            <p className="ph-sub">Ask {name} to say out loud how they work out a <Fx text={lessonTitle} /> question. Listen first. Don&rsquo;t correct yet.</p>
           </>
         )}
       </div>,
@@ -225,7 +226,7 @@ export const ParentStuckWalkthrough = () => {
       heading = many ? `${name} keeps getting questions like this wrong` : `${name} got this one wrong`
       body = !wide && (
         <div className="ph-paper">
-          <p className="ph-cap">{real.gapTitle ? `A question from ${data.lessonTitle}` : data.lessonTitle}</p>
+          <p className="ph-cap">{real.gapTitle && 'A question from '}<Fx text={data.lessonTitle} /></p>
           <Question text={data.question} big />
         </div>
       )

@@ -1,3 +1,4 @@
+import { Fx } from '@/components/learner/lessonplayer/mathFraction'
 import { useState } from 'react'
 import type { ChildHome, LessonState, SubjectSummary } from './parentHomeData'
 
@@ -32,7 +33,7 @@ export const NeedsHelp = ({ name, subject, index, onNext }: { name: string; subj
   return (
     <section className="ph-group" aria-live="polite">
       <h2 className="ph-grouphead">Needs help{count > 1 ? ` · ${index + 1} of ${count}` : ''}</h2>
-      <h3 className="ph-h ph-h-issue ph-yellow">{lesson}</h3>
+      <h3 className="ph-h ph-h-issue ph-yellow"><Fx text={lesson} /></h3>
       {mistakes.length > 0 && (
         <ul className="ph-mistakes" aria-label={`Mistakes ${name} keeps making`}>
           {mistakes.map((mistake) => (
@@ -44,7 +45,7 @@ export const NeedsHelp = ({ name, subject, index, onNext }: { name: string; subj
         </ul>
       )}
       {mistakes.length > 0 && subject.mistakesFrom?.[lesson] && (
-        <p className="ph-seen">Seen in {name}&rsquo;s answers on {subject.mistakesFrom[lesson]}.</p>
+        <p className="ph-seen">Seen in {name}&rsquo;s answers on <Fx text={subject.mistakesFrom[lesson]} />.</p>
       )}
       {count > 1 && (
         <button type="button" className="ph-more" onClick={onNext}>
@@ -68,7 +69,7 @@ export const GoingWell = ({ subject }: { subject: SubjectSummary }) => {
           <section key={group.state} className="ph-group" aria-label={group.title}>
             <h2 className="ph-grouphead">{group.title} · {lessons.length}</h2>
             {shown.map((item, i) => (
-              <div key={`${item.title}-${i}`} className="ph-lesson" style={{ cursor: 'default' }}><span>{item.title}</span></div>
+              <div key={`${item.title}-${i}`} className="ph-lesson" style={{ cursor: 'default' }}><span><Fx text={item.title} /></span></div>
             ))}
             {lessons.length > 5 && !expanded && (
               <button type="button" className="ph-more" onClick={() => setOpen((current) => ({ ...current, [group.state]: true }))}>

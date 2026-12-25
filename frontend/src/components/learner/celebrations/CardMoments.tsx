@@ -89,7 +89,7 @@ export function LessonCard({ title, family, familyId, grade, steps = [], context
           ))}
         </div>
         )}
-        <div className="fm-card-t" style={ink(3)}>{title}</div>
+        <div className="fm-card-t" style={ink(3)}><Fx text={title} /></div>
         {context && <div className="fm-card-c" style={ink(4)}>{context}</div>}
         <div className="fm-card-l">
           <span>{sketch ? 'In pencil' : LEVELS[level - 1]}</span>
@@ -157,7 +157,7 @@ export function EarnedCardStage({ kind, title, family, familyId, grade, steps, c
       <div className="fm-ph fm-earn">
         <div className="fm-body">
           <h2>{head}</h2>
-          {(mastered || !familyId) && <p className="sub">{sub}</p>}
+          {(mastered || !familyId) && <p className="sub"><Fx text={sub} /></p>}
           <LessonCard title={title} family={family} familyId={familyId} grade={grade} steps={steps} context={context} level={mastered ? 5 : 1} rising={mastered} play fly={flying} width="min(290px, 100vw - 80px, (100dvh - 340px) / 1.34)" />
           {deck && (
             <div className="fm-stk">

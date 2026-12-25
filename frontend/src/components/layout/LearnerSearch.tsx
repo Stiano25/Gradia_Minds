@@ -1,3 +1,4 @@
+import { Fx } from '@/components/learner/lessonplayer/mathFraction'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router-dom'
@@ -160,7 +161,7 @@ const EngineSearchModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () =
                   className={`flex h-11 cursor-pointer items-center gap-3 rounded-[10px] px-3 text-[15px] text-[#1F2228] ${i === sel ? 'bg-[#F2F1F6]' : ''}`}
                 >
                   <span className="flex h-5 w-5 shrink-0 items-center justify-center"><StateIcon state={r.state} /></span>
-                  <span className="min-w-0 flex-1 truncate font-medium">{r.title}</span>
+                  <span className="min-w-0 flex-1 truncate font-medium"><Fx text={r.title} /></span>
                   {r.context ? <span className="hidden shrink-0 truncate text-[13px] text-[#6C727F] sm:inline sm:max-w-[160px]">{r.context}</span> : null}
                 </div>
               </div>
