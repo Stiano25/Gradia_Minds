@@ -87,6 +87,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "3/4 × 2/5: what do you do with the bottoms?",
       "check": {
         "choices": [
@@ -107,6 +110,9 @@
       }
     },
     {
+      "stepsInExample": [
+        "s1"
+      ],
       "instruction": "Work 1/2 × 3/4. [[Press]] the buttons.",
       "big": [
         [
@@ -168,8 +174,8 @@
             "why": "Yes. 2 × 4 = 8, so 3/8."
           },
           {
-            "t": "3/6 came from 2 + 4",
-            "why": "True. Bottoms multiply, they do not add."
+            "t": "the tops should be added",
+            "why": "Tops multiply too: 1 × 3 = 3."
           },
           {
             "t": "half of 3/4 is bigger",
@@ -178,7 +184,7 @@
         ]
       },
       "rule": {
-        "text": "Multiply the tops.\nMultiply the bottoms.\nSimplify. The answer gets smaller.",
+        "text": "Multiply the tops.\nMultiply the bottoms.\nSimplify. Times a fraction below 1 makes it smaller.",
         "say": "Multiply tops and bottoms. No common bottom needed."
       }
     },
@@ -237,7 +243,10 @@
       }
     },
     {
-      "instruction": "3/5 of a class are girls; 2/3 walk. [[Press]] the buttons.",
+      "stepsInExample": [
+        "s3"
+      ],
+      "instruction": "3/5 of a class are girls. 2/3 of girls walk. [[Press]].",
       "big": [
         [
           {
@@ -299,7 +308,7 @@
           },
           {
             "t": "5/8",
-            "why": "Adding gives 3/5 + 2/3. Multiply instead."
+            "why": "That adds the tops and adds the bottoms. Multiply instead."
           },
           {
             "t": "2/15",
@@ -319,7 +328,7 @@
           },
           {
             "t": "5/7",
-            "why": "Adding gives 5/7. Multiply instead."
+            "why": "That adds the tops and adds the bottoms. Multiply instead."
           },
           {
             "t": "6/7",
@@ -379,6 +388,9 @@
       }
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "Careful. Is 3/4 × 2/5 smaller than 3/4?",
       "check": {
         "choices": [
@@ -451,9 +463,7 @@
     "prompt": "3/4 × 2/5",
     "answer": "3/10",
     "accepted": [
-      "3/10",
-      "0.3",
-      "0.30"
+      "3/10"
     ],
     "form": null,
     "distractors": [
@@ -504,9 +514,7 @@
       "stepId": "FRAC-7.05/s4",
       "answer": "1/2",
       "accepted": [
-        "1/2",
-        "0.5",
-        "0.50"
+        "1/2"
       ],
       "instruction": "Work out 2/3 × 3/4. Type the simplest fraction."
     }
@@ -517,28 +525,28 @@
       "did": "found a common bottom and added instead of multiplying",
       "stepId": "FRAC-7.05/s1",
       "prereqNodeId": "FRAC-7.04",
-      "feedback": "A part of a fraction must be smaller than the fraction you started with. Did you add or multiply? Times does not need a common bottom."
+      "feedback": "Multiply two fractions below 1 and the answer is smaller than each. Did you add or multiply? Times needs no common bottom."
     },
     {
       "id": "FRAC-7.05/m2",
       "did": "multiplied the tops but kept one bottom",
       "stepId": "FRAC-7.05/s2",
       "prereqNodeId": null,
-      "feedback": "Quarters and fifths together make smaller pieces, not quarters. What do you do with both bottoms?"
+      "feedback": "Both bottoms count, because the pieces get smaller. What do you do with both bottoms?"
     },
     {
       "id": "FRAC-7.05/m3",
       "did": "multiplied the tops but added the bottoms",
       "stepId": "FRAC-7.05/s2",
       "prereqNodeId": null,
-      "feedback": "Picture the grid: 4 columns and 5 rows make how many small boxes? Adding the bottoms gives the wrong count."
+      "feedback": "Picture a grid of columns and rows. You multiply to count the small boxes. Multiply the bottoms, do not add them."
     },
     {
       "id": "FRAC-7.05/m4",
       "did": "flipped the second fraction and multiplied, as if dividing",
       "stepId": "FRAC-7.05/s1",
       "prereqNodeId": null,
-      "feedback": "Flipping is for dividing. The sign here is times, so the second fraction stays as it is."
+      "feedback": "Flipping is for dividing. This question needs multiplying, so do not flip the second fraction."
     }
   ],
   "nudges": [],
@@ -660,7 +668,7 @@
       },
       {
         "id": "FRAC-7.05/f3-01",
-        "prompt": "Imagine 1/3 of a class walks to school and 1/3 of those walkers are in Form 1.\nWhat fraction of the whole class are Form 1 learners who walk? Type the answer.",
+        "prompt": "Imagine 1/3 of a class walks to school and 1/3 of those walkers are girls.\nWhat fraction of the whole class are girls who walk? Type the answer.",
         "context": "class-13-13",
         "answer": "1/9",
         "accepted": [
@@ -671,16 +679,14 @@
           "FRAC-7.05/s1": "You multiplied the tops: 1 × 1 = 1.",
           "FRAC-7.05/s2": "You multiplied the bottoms as well: 3 × 3 = 9, so the new pieces are 9ths of a whole.",
           "FRAC-7.05/s3": "1/3 × 1/3 = 1/9. Nothing cancels, so it is already simplest.",
-          "FRAC-7.05/s4": "The answer 1/9 is smaller than both 1/3 and 1/3, which is what a part of a part must be."
+          "FRAC-7.05/s4": "The answer 1/9 is smaller than 1/3, which is what a part of a part must be."
         },
         "templateId": "FRAC-7.05/t-easy-class-word",
         "numbers": [
           "1",
           "3",
           "1",
-          "3",
-          "1",
-          "1"
+          "3"
         ],
         "distractors": [
           {
@@ -1065,7 +1071,7 @@
       },
       {
         "id": "FRAC-7.05/f12-01",
-        "prompt": "Imagine 1/2 of a class walks to school and 1/3 of those walkers are in Form 1.\nWhat fraction of the whole class are Form 1 learners who walk? Type the answer.",
+        "prompt": "Imagine 1/2 of a class walks to school and 1/3 of those walkers are girls.\nWhat fraction of the whole class are girls who walk? Type the answer.",
         "context": "class-12-13",
         "answer": "1/6",
         "accepted": [
@@ -1083,9 +1089,7 @@
           "1",
           "2",
           "1",
-          "3",
-          "1",
-          "1"
+          "3"
         ],
         "distractors": [
           {
@@ -1183,7 +1187,7 @@
       },
       {
         "id": "FRAC-7.05/f15-01",
-        "prompt": "Imagine 1/3 of a class walks to school and 4/5 of those walkers are in Form 1.\nWhat fraction of the whole class are Form 1 learners who walk? Type the answer.",
+        "prompt": "Imagine 1/3 of a class walks to school and 4/5 of those walkers are girls.\nWhat fraction of the whole class are girls who walk? Type the answer.",
         "context": "class-13-45",
         "answer": "4/15",
         "accepted": [
@@ -1201,9 +1205,7 @@
           "1",
           "3",
           "4",
-          "5",
-          "1",
-          "1"
+          "5"
         ],
         "distractors": [
           {
@@ -1310,7 +1312,7 @@
           "FRAC-7.05/s1": "You multiplied the tops: 1 × 1 = 1.",
           "FRAC-7.05/s2": "You multiplied the bottoms as well: 3 × 3 = 9, so the new pieces are 9ths of a whole.",
           "FRAC-7.05/s3": "1/3 × 1/3 = 1/9. Nothing cancels, so it is already simplest.",
-          "FRAC-7.05/s4": "The answer 1/9 is smaller than both 1/3 and 1/3, which is what a part of a part must be."
+          "FRAC-7.05/s4": "The answer 1/9 is smaller than 1/3, which is what a part of a part must be."
         },
         "templateId": "FRAC-7.05/t-easy-half-of-unit",
         "numbers": [
@@ -1413,7 +1415,7 @@
       },
       {
         "id": "FRAC-7.05/f27-01",
-        "prompt": "Imagine 1/4 of a class walks to school and 1/3 of those walkers are in Form 1.\nWhat fraction of the whole class are Form 1 learners who walk? Type the answer.",
+        "prompt": "Imagine 1/4 of a class walks to school and 1/3 of those walkers are girls.\nWhat fraction of the whole class are girls who walk? Type the answer.",
         "context": "class-14-13",
         "answer": "1/12",
         "accepted": [
@@ -1431,9 +1433,7 @@
           "1",
           "4",
           "1",
-          "3",
-          "1",
-          "1"
+          "3"
         ],
         "distractors": [
           {
@@ -1645,7 +1645,7 @@
       },
       {
         "id": "FRAC-7.05/f35-01",
-        "prompt": "Imagine 1/4 of a class walks to school and 2/3 of those walkers are in Form 1.\nWhat fraction of the whole class are Form 1 learners who walk? Type the answer.",
+        "prompt": "Imagine 1/4 of a class walks to school and 2/3 of those walkers are girls.\nWhat fraction of the whole class are girls who walk? Type the answer.",
         "context": "class-14-23",
         "answer": "1/6",
         "accepted": [
@@ -1663,9 +1663,7 @@
           "1",
           "4",
           "2",
-          "3",
-          "1",
-          "1"
+          "3"
         ],
         "distractors": [
           {
@@ -1820,7 +1818,7 @@
       },
       {
         "id": "FRAC-7.05/f41-01",
-        "prompt": "Imagine 1/3 of a class walks to school and 2/3 of those walkers are in Form 1.\nWhat fraction of the whole class are Form 1 learners who walk? Type the answer.",
+        "prompt": "Imagine 1/3 of a class walks to school and 2/3 of those walkers are girls.\nWhat fraction of the whole class are girls who walk? Type the answer.",
         "context": "class-13-23",
         "answer": "2/9",
         "accepted": [
@@ -1838,9 +1836,7 @@
           "1",
           "3",
           "2",
-          "3",
-          "1",
-          "1"
+          "3"
         ],
         "distractors": [
           {
@@ -1879,13 +1875,11 @@
       },
       {
         "id": "FRAC-7.05/f42-01",
-        "prompt": "Imagine 1/2 of a class walks to school and 2/5 of those walkers are in Form 1.\nWhat fraction of the whole class are Form 1 learners who walk? Type the answer.",
+        "prompt": "Imagine 1/2 of a class walks to school and 2/5 of those walkers are girls.\nWhat fraction of the whole class are girls who walk? Type the answer.",
         "context": "class-12-25",
         "answer": "1/5",
         "accepted": [
-          "1/5",
-          "0.2",
-          "0.20"
+          "1/5"
         ],
         "form": null,
         "whys": {
@@ -1899,9 +1893,7 @@
           "1",
           "2",
           "2",
-          "5",
-          "1",
-          "1"
+          "5"
         ],
         "distractors": [
           {
@@ -2290,7 +2282,7 @@
       },
       {
         "id": "FRAC-7.05/f76-01",
-        "prompt": "Imagine 1/3 of a class walks to school and 2/5 of those walkers are in Form 1.\nWhat fraction of the whole class are Form 1 learners who walk? Type the answer.",
+        "prompt": "Imagine 1/3 of a class walks to school and 2/5 of those walkers are girls.\nWhat fraction of the whole class are girls who walk? Type the answer.",
         "context": "class-13-25",
         "answer": "2/15",
         "accepted": [
@@ -2308,9 +2300,7 @@
           "1",
           "3",
           "2",
-          "5",
-          "1",
-          "1"
+          "5"
         ],
         "distractors": [
           {
@@ -2349,7 +2339,7 @@
       },
       {
         "id": "FRAC-7.05/f92-01",
-        "prompt": "Imagine 1/3 of a class walks to school and 1/5 of those walkers are in Form 1.\nWhat fraction of the whole class are Form 1 learners who walk? Type the answer.",
+        "prompt": "Imagine 1/3 of a class walks to school and 1/5 of those walkers are girls.\nWhat fraction of the whole class are girls who walk? Type the answer.",
         "context": "class-13-15",
         "answer": "1/15",
         "accepted": [
@@ -2367,9 +2357,7 @@
           "1",
           "3",
           "1",
-          "5",
-          "1",
-          "1"
+          "5"
         ],
         "distractors": [
           {
@@ -2408,13 +2396,11 @@
       },
       {
         "id": "FRAC-7.05/f98-01",
-        "prompt": "Imagine 1/2 of a class walks to school and 4/5 of those walkers are in Form 1.\nWhat fraction of the whole class are Form 1 learners who walk? Type the answer.",
+        "prompt": "Imagine 1/2 of a class walks to school and 4/5 of those walkers are girls.\nWhat fraction of the whole class are girls who walk? Type the answer.",
         "context": "class-12-45",
         "answer": "2/5",
         "accepted": [
-          "2/5",
-          "0.4",
-          "0.40"
+          "2/5"
         ],
         "form": null,
         "whys": {
@@ -2428,9 +2414,7 @@
           "1",
           "2",
           "4",
-          "5",
-          "1",
-          "1"
+          "5"
         ],
         "distractors": [
           {
@@ -2469,7 +2453,7 @@
       },
       {
         "id": "FRAC-7.05/f99-01",
-        "prompt": "Imagine 1/2 of a class walks to school and 2/3 of those walkers are in Form 1.\nWhat fraction of the whole class are Form 1 learners who walk? Type the answer.",
+        "prompt": "Imagine 1/2 of a class walks to school and 2/3 of those walkers are girls.\nWhat fraction of the whole class are girls who walk? Type the answer.",
         "context": "class-12-23",
         "answer": "1/3",
         "accepted": [
@@ -2487,9 +2471,7 @@
           "1",
           "2",
           "2",
-          "3",
-          "1",
-          "1"
+          "3"
         ],
         "distractors": [
           {
@@ -2585,13 +2567,11 @@
       },
       {
         "id": "FRAC-7.05/f121-01",
-        "prompt": "Imagine 1/3 of a class walks to school and 3/5 of those walkers are in Form 1.\nWhat fraction of the whole class are Form 1 learners who walk? Type the answer.",
+        "prompt": "Imagine 1/3 of a class walks to school and 3/5 of those walkers are girls.\nWhat fraction of the whole class are girls who walk? Type the answer.",
         "context": "class-13-35",
         "answer": "1/5",
         "accepted": [
-          "1/5",
-          "0.2",
-          "0.20"
+          "1/5"
         ],
         "form": null,
         "whys": {
@@ -2605,9 +2585,7 @@
           "1",
           "3",
           "3",
-          "5",
-          "1",
-          "1"
+          "5"
         ],
         "distractors": [
           {
@@ -2992,13 +2970,11 @@
       },
       {
         "id": "FRAC-7.05/f194-01",
-        "prompt": "Imagine 1/2 of a class walks to school and 1/5 of those walkers are in Form 1.\nWhat fraction of the whole class are Form 1 learners who walk? Type the answer.",
+        "prompt": "Imagine 1/2 of a class walks to school and 1/5 of those walkers are girls.\nWhat fraction of the whole class are girls who walk? Type the answer.",
         "context": "class-12-15",
         "answer": "1/10",
         "accepted": [
-          "1/10",
-          "0.1",
-          "0.10"
+          "1/10"
         ],
         "form": null,
         "whys": {
@@ -3012,9 +2988,7 @@
           "1",
           "2",
           "1",
-          "5",
-          "1",
-          "1"
+          "5"
         ],
         "distractors": [
           {
@@ -3053,13 +3027,11 @@
       },
       {
         "id": "FRAC-7.05/f219-01",
-        "prompt": "Imagine 1/4 of a class walks to school and 4/5 of those walkers are in Form 1.\nWhat fraction of the whole class are Form 1 learners who walk? Type the answer.",
+        "prompt": "Imagine 1/4 of a class walks to school and 4/5 of those walkers are girls.\nWhat fraction of the whole class are girls who walk? Type the answer.",
         "context": "class-14-45",
         "answer": "1/5",
         "accepted": [
-          "1/5",
-          "0.2",
-          "0.20"
+          "1/5"
         ],
         "form": null,
         "whys": {
@@ -3073,9 +3045,7 @@
           "1",
           "4",
           "4",
-          "5",
-          "1",
-          "1"
+          "5"
         ],
         "distractors": [
           {
@@ -3114,13 +3084,11 @@
       },
       {
         "id": "FRAC-7.05/f233-01",
-        "prompt": "Imagine 1/4 of a class walks to school and 1/5 of those walkers are in Form 1.\nWhat fraction of the whole class are Form 1 learners who walk? Type the answer.",
+        "prompt": "Imagine 1/4 of a class walks to school and 1/5 of those walkers are girls.\nWhat fraction of the whole class are girls who walk? Type the answer.",
         "context": "class-14-15",
         "answer": "1/20",
         "accepted": [
-          "1/20",
-          "0.05",
-          "0.050"
+          "1/20"
         ],
         "form": null,
         "whys": {
@@ -3134,9 +3102,7 @@
           "1",
           "4",
           "1",
-          "5",
-          "1",
-          "1"
+          "5"
         ],
         "distractors": [
           {
@@ -3299,9 +3265,7 @@
         "context": null,
         "answer": "7/20",
         "accepted": [
-          "7/20",
-          "0.35",
-          "0.350"
+          "7/20"
         ],
         "form": null,
         "whys": {
@@ -3472,9 +3436,7 @@
         "context": "mat-15-14",
         "answer": "1/20",
         "accepted": [
-          "1/20",
-          "0.05",
-          "0.050"
+          "1/20"
         ],
         "form": null,
         "unit": {
@@ -3540,9 +3502,7 @@
         "context": null,
         "answer": "3/8",
         "accepted": [
-          "3/8",
-          "0.375",
-          "0.3750"
+          "3/8"
         ],
         "form": null,
         "whys": {
@@ -3715,9 +3675,7 @@
         "context": "maize-58-25",
         "answer": "1/4",
         "accepted": [
-          "1/4",
-          "0.25",
-          "0.250"
+          "1/4"
         ],
         "form": null,
         "whys": {
@@ -3774,9 +3732,7 @@
         "context": "maize-58-35",
         "answer": "3/8",
         "accepted": [
-          "3/8",
-          "0.375",
-          "0.3750"
+          "3/8"
         ],
         "form": null,
         "whys": {
@@ -3947,9 +3903,7 @@
         "context": "mat-13-35",
         "answer": "1/5",
         "accepted": [
-          "1/5",
-          "0.2",
-          "0.20"
+          "1/5"
         ],
         "form": null,
         "unit": {
@@ -4138,9 +4092,7 @@
         "context": "maize-512-34",
         "answer": "5/16",
         "accepted": [
-          "5/16",
-          "0.3125",
-          "0.31250"
+          "5/16"
         ],
         "form": null,
         "whys": {
@@ -4598,9 +4550,7 @@
         "context": null,
         "answer": "3/10",
         "accepted": [
-          "3/10",
-          "0.3",
-          "0.30"
+          "3/10"
         ],
         "form": null,
         "whys": {
@@ -4714,9 +4664,7 @@
         "context": null,
         "answer": "2/5",
         "accepted": [
-          "2/5",
-          "0.4",
-          "0.40"
+          "2/5"
         ],
         "form": null,
         "whys": {
@@ -5007,9 +4955,7 @@
         "context": null,
         "answer": "1/2",
         "accepted": [
-          "1/2",
-          "0.5",
-          "0.50"
+          "1/2"
         ],
         "form": null,
         "whys": {
@@ -5189,9 +5135,7 @@
         "context": "maize-58-710",
         "answer": "7/16",
         "accepted": [
-          "7/16",
-          "0.4375",
-          "0.43750"
+          "7/16"
         ],
         "form": null,
         "whys": {
@@ -5362,9 +5306,7 @@
         "context": "mat-35-16",
         "answer": "1/10",
         "accepted": [
-          "1/10",
-          "0.1",
-          "0.10"
+          "1/10"
         ],
         "form": null,
         "unit": {
@@ -5956,9 +5898,7 @@
         "context": "maize-35-56",
         "answer": "1/2",
         "accepted": [
-          "1/2",
-          "0.5",
-          "0.50"
+          "1/2"
         ],
         "form": null,
         "whys": {
@@ -6311,9 +6251,7 @@
         "context": null,
         "answer": "9/20",
         "accepted": [
-          "9/20",
-          "0.45",
-          "0.450"
+          "9/20"
         ],
         "form": null,
         "whys": {
@@ -6370,9 +6308,7 @@
         "context": null,
         "answer": "7/25",
         "accepted": [
-          "7/25",
-          "0.28",
-          "0.280"
+          "7/25"
         ],
         "form": null,
         "whys": {
@@ -6429,9 +6365,7 @@
         "context": null,
         "answer": "1/2",
         "accepted": [
-          "1/2",
-          "0.5",
-          "0.50"
+          "1/2"
         ],
         "form": null,
         "whys": {
@@ -6716,9 +6650,7 @@
         "context": "maize-12-25",
         "answer": "1/5",
         "accepted": [
-          "1/5",
-          "0.2",
-          "0.20"
+          "1/5"
         ],
         "form": null,
         "whys": {
@@ -6775,9 +6707,7 @@
         "context": "maize-13-34",
         "answer": "1/4",
         "accepted": [
-          "1/4",
-          "0.25",
-          "0.250"
+          "1/4"
         ],
         "form": null,
         "whys": {
@@ -6840,9 +6770,7 @@
         "context": "farm-13-34",
         "answer": "1/4",
         "accepted": [
-          "1/4",
-          "0.25",
-          "0.250"
+          "1/4"
         ],
         "form": null,
         "whys": {
@@ -6895,7 +6823,7 @@
       },
       {
         "id": "FRAC-7.05/f1-01.2",
-        "prompt": "Imagine 1/3 of a farm is planted with maize and 3/4 of the maize part is harvested.\n(b) Then 3/4 of the harvested maize is sold. What fraction of the whole farm is sold?",
+        "prompt": "Imagine 1/3 of a farm is planted with maize and 3/4 of the maize part is harvested.\n(b) Then 3/4 of the harvested maize is sold. The maize that is sold grew on what fraction of the whole farm?",
         "group": "FRAC-7.05/f1-01",
         "part": 2,
         "parts": 2,
@@ -6909,9 +6837,7 @@
         "context": "farm-13-34",
         "answer": "3/16",
         "accepted": [
-          "3/16",
-          "0.1875",
-          "0.18750"
+          "3/16"
         ],
         "form": null,
         "whys": {
@@ -6976,9 +6902,7 @@
         "context": "cloth-piece-710-34",
         "answer": "21/40",
         "accepted": [
-          "21/40",
-          "0.525",
-          "0.5250"
+          "21/40"
         ],
         "form": null,
         "whys": {
@@ -7045,9 +6969,7 @@
         "context": "cloth-piece-710-34",
         "answer": "21/100",
         "accepted": [
-          "21/100",
-          "0.21",
-          "0.210"
+          "21/100"
         ],
         "form": null,
         "whys": {
@@ -7244,9 +7166,7 @@
         "context": "cloth-piece-23-34",
         "answer": "1/2",
         "accepted": [
-          "1/2",
-          "0.5",
-          "0.50"
+          "1/2"
         ],
         "form": null,
         "whys": {
@@ -7313,9 +7233,7 @@
         "context": "cloth-piece-23-34",
         "answer": "2/5",
         "accepted": [
-          "2/5",
-          "0.4",
-          "0.40"
+          "2/5"
         ],
         "form": null,
         "whys": {
@@ -7512,9 +7430,7 @@
         "context": "plot-23-34",
         "answer": "1/2",
         "accepted": [
-          "1/2",
-          "0.5",
-          "0.50"
+          "1/2"
         ],
         "form": null,
         "whys": {
@@ -7567,7 +7483,7 @@
       },
       {
         "id": "FRAC-7.05/f6-01.2",
-        "prompt": "Imagine 2/3 of a family plot is farmland and 3/4 of the farmland is under maize.\n(b) 3/4 of the maize is sold at the market. What fraction of the whole plot is sold?",
+        "prompt": "Imagine 2/3 of a family plot is farmland and 3/4 of the farmland is under maize.\n(b) 3/4 of the maize is sold at the market. The maize that is sold grew on what fraction of the whole plot?",
         "group": "FRAC-7.05/f6-01",
         "part": 2,
         "parts": 2,
@@ -7581,9 +7497,7 @@
         "context": "plot-23-34",
         "answer": "3/8",
         "accepted": [
-          "3/8",
-          "0.375",
-          "0.3750"
+          "3/8"
         ],
         "form": null,
         "whys": {
@@ -7648,9 +7562,7 @@
         "context": "station-35-58",
         "answer": "3/8",
         "accepted": [
-          "3/8",
-          "0.375",
-          "0.3750"
+          "3/8"
         ],
         "form": null,
         "whys": {
@@ -7717,9 +7629,7 @@
         "context": "station-35-58",
         "answer": "9/32",
         "accepted": [
-          "9/32",
-          "0.28125",
-          "0.281250"
+          "9/32"
         ],
         "form": null,
         "whys": {
@@ -7908,9 +7818,7 @@
         "context": "cloth-piece-25-58",
         "answer": "1/4",
         "accepted": [
-          "1/4",
-          "0.25",
-          "0.250"
+          "1/4"
         ],
         "form": null,
         "whys": {
@@ -7977,9 +7885,7 @@
         "context": "cloth-piece-25-58",
         "answer": "5/32",
         "accepted": [
-          "5/32",
-          "0.15625",
-          "0.156250"
+          "5/32"
         ],
         "form": null,
         "whys": {
@@ -8176,9 +8082,7 @@
         "context": "station-13-35",
         "answer": "1/5",
         "accepted": [
-          "1/5",
-          "0.2",
-          "0.20"
+          "1/5"
         ],
         "form": null,
         "whys": {
@@ -8245,9 +8149,7 @@
         "context": "station-13-35",
         "answer": "7/50",
         "accepted": [
-          "7/50",
-          "0.14",
-          "0.140"
+          "7/50"
         ],
         "form": null,
         "whys": {
@@ -8708,9 +8610,7 @@
         "context": "station-12-35",
         "answer": "3/10",
         "accepted": [
-          "3/10",
-          "0.3",
-          "0.30"
+          "3/10"
         ],
         "form": null,
         "whys": {
@@ -8777,9 +8677,7 @@
         "context": "station-12-35",
         "answer": "3/20",
         "accepted": [
-          "3/20",
-          "0.15",
-          "0.150"
+          "3/20"
         ],
         "form": null,
         "whys": {
@@ -9043,9 +8941,7 @@
         "context": "cloth-piece-56-710",
         "answer": "7/16",
         "accepted": [
-          "7/16",
-          "0.4375",
-          "0.43750"
+          "7/16"
         ],
         "form": null,
         "whys": {
@@ -9110,9 +9006,7 @@
         "context": "plot-710-45",
         "answer": "14/25",
         "accepted": [
-          "14/25",
-          "0.56",
-          "0.560"
+          "14/25"
         ],
         "form": null,
         "whys": {
@@ -9165,7 +9059,7 @@
       },
       {
         "id": "FRAC-7.05/f18-01.2",
-        "prompt": "Imagine 7/10 of a family plot is farmland and 4/5 of the farmland is under maize.\n(b) 3/4 of the maize is sold at the market. What fraction of the whole plot is sold?",
+        "prompt": "Imagine 7/10 of a family plot is farmland and 4/5 of the farmland is under maize.\n(b) 3/4 of the maize is sold at the market. The maize that is sold grew on what fraction of the whole plot?",
         "group": "FRAC-7.05/f18-01",
         "part": 2,
         "parts": 2,
@@ -9179,9 +9073,7 @@
         "context": "plot-710-45",
         "answer": "21/50",
         "accepted": [
-          "21/50",
-          "0.42",
-          "0.420"
+          "21/50"
         ],
         "form": null,
         "whys": {
@@ -9378,9 +9270,7 @@
         "context": "cloth-piece-25-710",
         "answer": "7/25",
         "accepted": [
-          "7/25",
-          "0.28",
-          "0.280"
+          "7/25"
         ],
         "form": null,
         "whys": {
@@ -9447,9 +9337,7 @@
         "context": "cloth-piece-25-710",
         "answer": "21/100",
         "accepted": [
-          "21/100",
-          "0.21",
-          "0.210"
+          "21/100"
         ],
         "form": null,
         "whys": {
@@ -9581,9 +9469,7 @@
         "context": "cloth-piece-13-25",
         "answer": "1/10",
         "accepted": [
-          "1/10",
-          "0.1",
-          "0.10"
+          "1/10"
         ],
         "form": null,
         "whys": {
@@ -9648,9 +9534,7 @@
         "context": "plot-34-56",
         "answer": "5/8",
         "accepted": [
-          "5/8",
-          "0.625",
-          "0.6250"
+          "5/8"
         ],
         "form": null,
         "whys": {
@@ -9703,7 +9587,7 @@
       },
       {
         "id": "FRAC-7.05/f22-01.2",
-        "prompt": "Imagine 3/4 of a family plot is farmland and 5/6 of the farmland is under maize.\n(b) 5/8 of the maize is sold at the market. What fraction of the whole plot is sold?",
+        "prompt": "Imagine 3/4 of a family plot is farmland and 5/6 of the farmland is under maize.\n(b) 5/8 of the maize is sold at the market. The maize that is sold grew on what fraction of the whole plot?",
         "group": "FRAC-7.05/f22-01",
         "part": 2,
         "parts": 2,
@@ -9717,16 +9601,14 @@
         "context": "plot-34-56",
         "answer": "25/64",
         "accepted": [
-          "25/64",
-          "0.390625",
-          "0.3906250"
+          "25/64"
         ],
         "form": null,
         "whys": {
           "FRAC-7.05/s1": "You multiplied the tops: 5 × 5 = 25.",
           "FRAC-7.05/s2": "You multiplied the bottoms as well: 8 × 8 = 64, so the new pieces are 64ths of a whole.",
           "FRAC-7.05/s3": "5/8 × 5/8 = 25/64. Nothing cancels, so it is already simplest.",
-          "FRAC-7.05/s4": "The answer 25/64 is smaller than both 5/8 and 5/8, which is what a part of a part must be."
+          "FRAC-7.05/s4": "The answer 25/64 is smaller than 5/8, which is what a part of a part must be."
         },
         "templateId": "FRAC-7.05/t-exam-plot-word",
         "numbers": [
@@ -9784,9 +9666,7 @@
         "context": "farm-35-512",
         "answer": "1/4",
         "accepted": [
-          "1/4",
-          "0.25",
-          "0.250"
+          "1/4"
         ],
         "form": null,
         "whys": {
@@ -9839,7 +9719,7 @@
       },
       {
         "id": "FRAC-7.05/f23-01.2",
-        "prompt": "Imagine 3/5 of a farm is planted with maize and 5/12 of the maize part is harvested.\n(b) Then 2/5 of the harvested maize is sold. What fraction of the whole farm is sold?",
+        "prompt": "Imagine 3/5 of a farm is planted with maize and 5/12 of the maize part is harvested.\n(b) Then 2/5 of the harvested maize is sold. The maize that is sold grew on what fraction of the whole farm?",
         "group": "FRAC-7.05/f23-01",
         "part": 2,
         "parts": 2,
@@ -9853,9 +9733,7 @@
         "context": "farm-35-512",
         "answer": "1/10",
         "accepted": [
-          "1/10",
-          "0.1",
-          "0.10"
+          "1/10"
         ],
         "form": null,
         "whys": {
@@ -9920,9 +9798,7 @@
         "context": "station-34-13",
         "answer": "1/4",
         "accepted": [
-          "1/4",
-          "0.25",
-          "0.250"
+          "1/4"
         ],
         "form": null,
         "whys": {
@@ -9989,9 +9865,7 @@
         "context": "station-34-13",
         "answer": "3/16",
         "accepted": [
-          "3/16",
-          "0.1875",
-          "0.18750"
+          "3/16"
         ],
         "form": null,
         "whys": {
@@ -10056,9 +9930,7 @@
         "context": "station-56-34",
         "answer": "5/8",
         "accepted": [
-          "5/8",
-          "0.625",
-          "0.6250"
+          "5/8"
         ],
         "form": null,
         "whys": {
@@ -10125,16 +9997,14 @@
         "context": "station-56-34",
         "answer": "25/64",
         "accepted": [
-          "25/64",
-          "0.390625",
-          "0.3906250"
+          "25/64"
         ],
         "form": null,
         "whys": {
           "FRAC-7.05/s1": "You multiplied the tops: 5 × 5 = 25.",
           "FRAC-7.05/s2": "You multiplied the bottoms as well: 8 × 8 = 64, so the new pieces are 64ths of a whole.",
           "FRAC-7.05/s3": "5/8 × 5/8 = 25/64. Nothing cancels, so it is already simplest.",
-          "FRAC-7.05/s4": "The answer 25/64 is smaller than both 5/8 and 5/8, which is what a part of a part must be."
+          "FRAC-7.05/s4": "The answer 25/64 is smaller than 5/8, which is what a part of a part must be."
         },
         "templateId": "FRAC-7.05/t-exam-station-word",
         "numbers": [
@@ -10192,9 +10062,7 @@
         "context": "plot-25-58",
         "answer": "1/4",
         "accepted": [
-          "1/4",
-          "0.25",
-          "0.250"
+          "1/4"
         ],
         "form": null,
         "whys": {
@@ -10247,7 +10115,7 @@
       },
       {
         "id": "FRAC-7.05/f26-01.2",
-        "prompt": "Imagine 2/5 of a family plot is farmland and 5/8 of the farmland is under maize.\n(b) 7/10 of the maize is sold at the market. What fraction of the whole plot is sold?",
+        "prompt": "Imagine 2/5 of a family plot is farmland and 5/8 of the farmland is under maize.\n(b) 7/10 of the maize is sold at the market. The maize that is sold grew on what fraction of the whole plot?",
         "group": "FRAC-7.05/f26-01",
         "part": 2,
         "parts": 2,
@@ -10261,9 +10129,7 @@
         "context": "plot-25-58",
         "answer": "7/40",
         "accepted": [
-          "7/40",
-          "0.175",
-          "0.1750"
+          "7/40"
         ],
         "form": null,
         "whys": {
@@ -10328,9 +10194,7 @@
         "context": "farm-58-25",
         "answer": "1/4",
         "accepted": [
-          "1/4",
-          "0.25",
-          "0.250"
+          "1/4"
         ],
         "form": null,
         "whys": {
@@ -10383,7 +10247,7 @@
       },
       {
         "id": "FRAC-7.05/f27-01.2",
-        "prompt": "Imagine 5/8 of a farm is planted with maize and 2/5 of the maize part is harvested.\n(b) Then 5/12 of the harvested maize is sold. What fraction of the whole farm is sold?",
+        "prompt": "Imagine 5/8 of a farm is planted with maize and 2/5 of the maize part is harvested.\n(b) Then 5/12 of the harvested maize is sold. The maize that is sold grew on what fraction of the whole farm?",
         "group": "FRAC-7.05/f27-01",
         "part": 2,
         "parts": 2,
@@ -10462,9 +10326,7 @@
         "context": "plot-512-35",
         "answer": "1/4",
         "accepted": [
-          "1/4",
-          "0.25",
-          "0.250"
+          "1/4"
         ],
         "form": null,
         "whys": {
@@ -10517,7 +10379,7 @@
       },
       {
         "id": "FRAC-7.05/f28-01.2",
-        "prompt": "Imagine 5/12 of a family plot is farmland and 3/5 of the farmland is under maize.\n(b) 5/8 of the maize is sold at the market. What fraction of the whole plot is sold?",
+        "prompt": "Imagine 5/12 of a family plot is farmland and 3/5 of the farmland is under maize.\n(b) 5/8 of the maize is sold at the market. The maize that is sold grew on what fraction of the whole plot?",
         "group": "FRAC-7.05/f28-01",
         "part": 2,
         "parts": 2,
@@ -10531,9 +10393,7 @@
         "context": "plot-512-35",
         "answer": "5/32",
         "accepted": [
-          "5/32",
-          "0.15625",
-          "0.156250"
+          "5/32"
         ],
         "form": null,
         "whys": {
@@ -10604,9 +10464,7 @@
         "context": "cloth-piece-35-12",
         "answer": "3/16",
         "accepted": [
-          "3/16",
-          "0.1875",
-          "0.18750"
+          "3/16"
         ],
         "form": null,
         "whys": {
@@ -10809,9 +10667,7 @@
         "context": "station-34-13",
         "answer": "5/32",
         "accepted": [
-          "5/32",
-          "0.15625",
-          "0.156250"
+          "5/32"
         ],
         "form": null,
         "whys": {
@@ -10882,9 +10738,7 @@
         "context": "cloth-piece-35-12",
         "answer": "3/10",
         "accepted": [
-          "3/10",
-          "0.3",
-          "0.30"
+          "3/10"
         ],
         "form": null,
         "whys": {
@@ -10945,9 +10799,7 @@
         "context": "station-34-13",
         "answer": "1/4",
         "accepted": [
-          "1/4",
-          "0.25",
-          "0.250"
+          "1/4"
         ],
         "form": null,
         "whys": {

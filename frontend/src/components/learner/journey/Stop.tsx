@@ -1,3 +1,4 @@
+import { Fx } from '@/components/learner/lessonplayer/mathFraction'
 import { useId } from 'react'
 import { Link } from 'react-router-dom'
 import { Award, Check, Lock, Play, Star } from 'lucide-react'
@@ -191,7 +192,7 @@ export const LabelPill = ({ box, text, status, interactive }: LabelProps) => {
     color,
     fontWeight: status === 'current' ? 700 : 600,
   }
-  const inner = <span className="line-clamp-3 block max-w-full">{text}</span>
+  const inner = <span className="line-clamp-3 block max-w-full"><Fx text={text} /></span>
   if (interactive) {
     return (
       <Link

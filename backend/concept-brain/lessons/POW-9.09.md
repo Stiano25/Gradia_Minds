@@ -49,8 +49,8 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 |---|---|---|---|---|---|
 | POW-9.09/m1 | 4 | took the cube root and forgot the power 2 | s3 | POW-9.09 | "The index is 2/3, two jobs. You did the bottom job. What about the top number?" |
 | POW-9.09/m2 | 4096 | squared 64 and forgot the root | s2 | POW-9.02 | "64² is a huge number. The bottom of the index says to take a root first." |
-| POW-9.09/m3 | 512 | swapped top and bottom: square root first (8), then cubed | s1 | POW-9.09 | "The bottom is the root. 3 on the bottom means cube root." |
-| POW-9.09/m4 | 128/3 | read 2/3 as "two thirds of" 64 (64 × 2/3) | s1 | POW-9.06 | "An index is not a number to multiply by. Square your answer: do you get 64?" |
+| POW-9.09/m3 | 512 | mixed up the top and the bottom of the index | s1 | POW-9.09 | "The bottom is the root. 3 on the bottom means cube root." |
+| POW-9.09/m4 | 128/3 | read the fraction index as a fraction of the number | s1 | POW-9.06 | "An index is not a number to multiply by. Square your answer: do you get 64?" |
 
 ## Wording variations
 "Evaluate", "Work out", "Find the value of", "Express as a root" (a^(1/2) = √a), "Write ∛a as a power", "Simplify" (for a^(1/2) × a^(1/2)), "Without a calculator, find ...".

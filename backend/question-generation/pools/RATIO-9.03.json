@@ -20,7 +20,7 @@
       "reveals": [
         "RATIO-9.03"
       ],
-      "feedback": "One of them alone already finishes in that time. Two people together cannot take longer than one. Add what they do in one hour, not how long they take."
+      "feedback": "Do not just use the times. Find the share of the job each one does in one hour or one day. Add the shares that help. Subtract any share that is taken away."
     },
     {
       "id": "RATIO-9.03/m2",
@@ -29,16 +29,16 @@
       "reveals": [
         "FRAC-7.02"
       ],
-      "feedback": "You need the same denominator before you add. What is the smallest number both denominators go into?"
+      "feedback": "You need the same denominator before you add or subtract. What is the smallest number both denominators go into?"
     },
     {
       "id": "RATIO-9.03/m3",
-      "did": "stopped at the share of the job done in one hour and did not flip it",
+      "did": "stopped at the share of the job and did not turn it into what was asked",
       "step": "RATIO-9.03/s3",
       "reveals": [
         "RATIO-9.03"
       ],
-      "feedback": "That is the share done in ONE hour. How many hours does the whole job need? Divide 1 by that share."
+      "feedback": "Check what the question asks for. Is it a share of the job or a time? Is it the whole job, a part, or what is left?"
     },
     {
       "id": "RATIO-9.03/m4",
@@ -47,7 +47,7 @@
       "reveals": [
         "FRAC-7.02"
       ],
-      "feedback": "The common denominator is a label on the fractions, not a time. Add the shares first."
+      "feedback": "The common denominator is a label on the fractions, not a time. First add the shares that help and subtract any taken away."
     },
     {
       "id": "RATIO-9.03/m5",
@@ -56,7 +56,7 @@
       "reveals": [
         "RATIO-9.03"
       ],
-      "feedback": "The top number only counts parts out of the whole. A share of the job in one hour is not a number of hours."
+      "feedback": "The top number of a fraction only counts parts. It is not the whole answer. Check what the question asks for."
     }
   ],
   "questions": [

@@ -71,7 +71,17 @@
       "big": [
         [
           {
-            "t": "1"
+            "t": "132"
+          }
+        ],
+        [
+          {
+            "t": "2",
+            "role": "prime",
+            "id": "d2"
+          },
+          {
+            "t": "   "
           },
           {
             "t": "3",
@@ -79,9 +89,12 @@
             "id": "d3"
           },
           {
-            "t": "2",
-            "role": "prime",
-            "id": "d2"
+            "t": "   "
+          },
+          {
+            "t": "11",
+            "role": "digit",
+            "id": "d11"
           }
         ]
       ],
@@ -96,6 +109,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Which prime do you try first on 132?",
       "check": {
         "choices": [
@@ -116,6 +132,10 @@
       }
     },
     {
+      "stepsInExample": [
+        "s2",
+        "s4"
+      ],
       "instruction": "Write 132 as a product of primes. [[Press]] the buttons.",
       "big": [
         [
@@ -168,6 +188,9 @@
       ]
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "Why is 132 = 2 × 66 not the answer?",
       "check": {
         "choices": [
@@ -498,7 +521,7 @@
         "2² × 3 × 5",
         "2^2 x 3 x 5"
       ],
-      "instruction": "Write 60 as a product of prime factors."
+      "instruction": "Write 60 as a product of prime factors, in index form."
     },
     {
       "prompt": "Write 98 as a product of primes",
@@ -509,7 +532,7 @@
         "2 × 7²",
         "2 x 7^2"
       ],
-      "instruction": "Write 98 as a product of prime factors."
+      "instruction": "Write 98 as a product of prime factors, in index form."
     },
     {
       "prompt": "Write 330 as a product of primes",
@@ -528,35 +551,35 @@
       "did": "stopped after one split",
       "stepId": "WHL-7.13/s2",
       "prereqNodeId": null,
-      "feedback": "Is 66 a prime? It is even, so it divides by 2 again."
+      "feedback": "Is every number in your list a prime? Split any number that can still be divided."
     },
     {
       "id": "WHL-7.13/m2",
-      "did": "left the composite 4 unsplit",
+      "did": "left a factor that is not a prime",
       "stepId": "WHL-7.13/s3",
       "prereqNodeId": "WHL-7.07",
-      "feedback": "4 = 2 × 2. Every factor must be a prime."
+      "feedback": "One factor can still be split. Every factor must be a prime."
     },
     {
       "id": "WHL-7.13/m3",
-      "did": "dropped the 11",
+      "did": "dropped one of the primes",
       "stepId": "WHL-7.13/s2",
       "prereqNodeId": null,
-      "feedback": "Multiply back: 12 is not 132. Where did the 11 go?"
+      "feedback": "Multiply your primes back. Do you get the number you started with? A prime is missing."
     },
     {
       "id": "WHL-7.13/m4",
-      "did": "started at 3 and stopped",
+      "did": "started at three and stopped",
       "stepId": "WHL-7.13/s1",
       "prereqNodeId": "WHL-7.08",
-      "feedback": "Try the smallest prime first. 132 is even, so start with 2."
+      "feedback": "Start with the smallest prime that divides the number, and keep going."
     },
     {
       "id": "WHL-7.13/m5",
       "did": "added the primes instead of multiplying",
       "stepId": "WHL-7.13/s4",
       "prereqNodeId": "WHL-7.07",
-      "feedback": "Factors are multiplied: 2 × 2 × 3 × 11. The sum is 18, not 132."
+      "feedback": "Factors are multiplied, not added."
     }
   ],
   "nudges": [],
@@ -650,6 +673,16 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "130",
+          "110",
+          "210",
+          "102"
+        ],
+        "partials": [
+          "4",
+          "8"
         ]
       },
       {
@@ -749,6 +782,13 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "100",
+          "80"
+        ],
+        "partials": [
+          "6"
         ]
       },
       {
@@ -1129,6 +1169,14 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "64",
+          "44",
+          "45"
+        ],
+        "partials": [
+          "6"
         ]
       },
       {
@@ -1400,6 +1448,14 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "66",
+          "46",
+          "65"
+        ],
+        "partials": [
+          "4"
         ]
       },
       {
@@ -1497,6 +1553,10 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "76",
+          "56"
         ]
       },
       {
@@ -2090,6 +2150,12 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "63"
+        ],
+        "partials": [
+          "4"
         ]
       },
       {
@@ -2666,6 +2732,10 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "80",
+          "60"
         ]
       },
       {
@@ -2716,6 +2786,11 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "88",
+          "68",
+          "87"
         ]
       },
       {
@@ -2900,6 +2975,11 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "115",
+          "95",
+          "150"
         ]
       },
       {
@@ -3045,6 +3125,15 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "82",
+          "62",
+          "27"
+        ],
+        "partials": [
+          "4",
+          "8"
         ]
       },
       {
@@ -3269,6 +3358,11 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "108",
+          "88",
+          "89"
         ]
       },
       {
@@ -6369,6 +6463,15 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "610",
+          "590"
+        ],
+        "partials": [
+          "4",
+          "8",
+          "24"
         ]
       },
       {
@@ -6940,6 +7043,17 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "802",
+          "782",
+          "972",
+          "729"
+        ],
+        "partials": [
+          "4",
+          "8",
+          "24"
         ]
       },
       {
@@ -7843,6 +7957,19 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "970",
+          "950",
+          "690",
+          "906"
+        ],
+        "partials": [
+          "4",
+          "8",
+          "16",
+          "32",
+          "64"
         ]
       },
       {
@@ -7954,6 +8081,18 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "682",
+          "662",
+          "762",
+          "627"
+        ],
+        "partials": [
+          "4",
+          "8",
+          "16",
+          "32"
         ]
       },
       {
@@ -8065,6 +8204,16 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "955",
+          "935",
+          "495",
+          "954"
+        ],
+        "partials": [
+          "9",
+          "27"
         ]
       },
       {
@@ -9479,6 +9628,16 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "406",
+          "386",
+          "936",
+          "369"
+        ],
+        "partials": [
+          "4",
+          "12"
         ]
       },
       {
@@ -9590,6 +9749,15 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "388",
+          "368",
+          "738",
+          "387"
+        ],
+        "partials": [
+          "6"
         ]
       },
       {
@@ -9759,6 +9927,18 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "730",
+          "710",
+          "270",
+          "702"
+        ],
+        "partials": [
+          "4",
+          "8",
+          "16",
+          "48"
         ]
       }
     ]

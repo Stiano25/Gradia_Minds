@@ -47,10 +47,10 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 ## Mistake map
 | ID | Wrong answer (for the check question) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| WHL-7.10/m1 | 0 | saw 12 is divisible by 4 and stopped, so called 5 012 divisible by 8 | WHL-7.10/s3 | WHL-7.10 | "5 012 passes the test for 4. Does 8 go into 5 012? Look at the last three digits, 012." |
+| WHL-7.10/m1 | 0 | saw that the end passed the test for four and stopped there | WHL-7.10/s3 | WHL-7.10 | "5 012 passes the test for 4. Does 8 go into 5 012? Look at the last three digits, 012." |
 | WHL-7.10/m2 | 2 | wanted an even number, using the test for 2 | WHL-7.10/s2 | WHL-7.10, WHL-7.08 | "Even is only the start. For 8, test the last three digits: is 212 in the 8 table?" |
-| WHL-7.10/m3 | 4 | put the digit 4 because the number is tested for 4 | WHL-7.10/s3 | WHL-7.10 | "The digit goes in the hundreds place of the last three digits. Is 412 in the 8 table?" |
-| WHL-7.10/m4 | 8 | put the digit 8 because the test is for 8 | WHL-7.10/s3 | WHL-7.10, WHL-7.01 | "812 ÷ 8 leaves a remainder. Try each digit and halve 3 times." |
+| WHL-7.10/m3 | 4 | put in the digit four from the name of a test | WHL-7.10/s3 | WHL-7.10 | "The digit goes in the hundreds place of the last three digits. Is 412 in the 8 table?" |
+| WHL-7.10/m4 | 8 | put in the digit eight from the name of a test | WHL-7.10/s3 | WHL-7.10, WHL-7.01 | "812 ÷ 8 leaves a remainder. Try each digit and halve 3 times." |
 
 ## Wording variations
 "Is ... divisible by 4?", "Use a test to show that ... is a multiple of 8", "Find the digit that makes the number divisible by 4", "Write the smallest number bigger than ... that 8 divides exactly", "wanted vs unwanted": "Which is divisible by 4?" and "Which is not divisible by 8?"

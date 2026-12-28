@@ -204,6 +204,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Breaking into primes is quicker. Press the buttons.",
       "reveal": [
         {
@@ -232,6 +235,9 @@
       ]
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "Think about the 2s.",
       "check": {
         "question": "A number that is a multiple of both 12 and 18 needs at least how many 2s?",
@@ -253,9 +259,12 @@
       }
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "Now the 3s.",
       "check": {
-        "question": "At least how many 3s?",
+        "question": "A multiple of both 12 = 2 × 2 × 3 and 18 = 2 × 3 × 3 needs at least how many 3s?",
         "choices": [
           {
             "t": "Two",
@@ -274,6 +283,9 @@
       }
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "Put the rule together. Press the buttons.",
       "rule": {
         "text": "Write each number as primes.\nKeep the highest power of each prime.\nMultiply them.",
@@ -349,6 +361,9 @@
       }
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "The same idea works with three numbers. Press the buttons.",
       "reveal": [
         {
@@ -504,7 +519,7 @@
         "+50",
         "50.00"
       ],
-      "instruction": "Find the LCM of the three numbers. Type one number."
+      "instruction": "Find the LCM. Type one number."
     },
     {
       "prompt": "LCM of 4, 6 and 10",
@@ -516,7 +531,7 @@
         "+60",
         "60.00"
       ],
-      "instruction": "Find the LCM. Type one number."
+      "instruction": "Find the LCM of the three numbers. Type one number."
     }
   ],
   "mistakes": [
@@ -539,7 +554,7 @@
       "did": "lost a prime",
       "stepId": "WHL-7.15/s2",
       "prereqNodeId": "WHL-7.13",
-      "feedback": "An LCM is never smaller than the bigger number. Check that every prime is still there."
+      "feedback": "A prime is missing. Check that every prime is still there, with its power."
     },
     {
       "id": "WHL-7.15/m4",
@@ -572,7 +587,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 10 and 12 is 60."
+          "WHL-7.15/s1": "10 = 2 × 5 and 12 = 2^2 × 3.",
+          "WHL-7.15/s4": "Highest powers: 2^2 × 3 × 5 = 60, so the LCM of 10 and 12 is 60."
         },
         "templateId": "WHL-7.15/t-easy-divisible-by-both",
         "numbers": [
@@ -604,6 +620,12 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "61",
+          "59",
+          "70",
+          "50"
         ]
       },
       {
@@ -757,7 +779,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 12 and 9 is 36."
+          "WHL-7.15/s1": "12 = 2^2 × 3 and 9 = 3^2.",
+          "WHL-7.15/s4": "Highest powers: 2^2 × 3^2 = 36, so the LCM of 12 and 9 is 36."
         },
         "templateId": "WHL-7.15/t-easy-divisible-by-both",
         "numbers": [
@@ -789,6 +812,11 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "37",
+          "35",
+          "63"
         ]
       },
       {
@@ -804,7 +832,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 4 and 6 is 12."
+          "WHL-7.15/s1": "4 = 2^2 and 6 = 2 × 3.",
+          "WHL-7.15/s4": "Highest powers: 2^2 × 3 = 12, so the LCM of 4 and 6 is 12."
         },
         "templateId": "WHL-7.15/t-easy-divisible-by-both",
         "numbers": [
@@ -851,7 +880,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 12 and 10 is 60."
+          "WHL-7.15/s1": "12 = 2^2 × 3 and 10 = 2 × 5.",
+          "WHL-7.15/s4": "Highest powers: 2^2 × 3 × 5 = 60, so the LCM of 12 and 10 is 60."
         },
         "templateId": "WHL-7.15/t-easy-lcm-two",
         "numbers": [
@@ -883,6 +913,12 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "61",
+          "59",
+          "70",
+          "50"
         ]
       },
       {
@@ -898,7 +934,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 10 and 8 is 40."
+          "WHL-7.15/s1": "10 = 2 × 5 and 8 = 2^3.",
+          "WHL-7.15/s4": "Highest powers: 2^3 × 5 = 40, so the LCM of 10 and 8 is 40."
         },
         "templateId": "WHL-7.15/t-easy-lcm-two",
         "numbers": [
@@ -930,6 +967,10 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "41",
+          "39"
         ]
       },
       {
@@ -945,7 +986,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 6 and 8 is 24."
+          "WHL-7.15/s1": "6 = 2 × 3 and 8 = 2^3.",
+          "WHL-7.15/s4": "Highest powers: 2^3 × 3 = 24, so the LCM of 6 and 8 is 24."
         },
         "templateId": "WHL-7.15/t-easy-divisible-by-both",
         "numbers": [
@@ -977,6 +1019,11 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "25",
+          "23",
+          "42"
         ]
       },
       {
@@ -992,7 +1039,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 8 and 10 is 40."
+          "WHL-7.15/s1": "8 = 2^3 and 10 = 2 × 5.",
+          "WHL-7.15/s4": "Highest powers: 2^3 × 5 = 40, so the LCM of 8 and 10 is 40."
         },
         "templateId": "WHL-7.15/t-easy-divisible-by-both",
         "numbers": [
@@ -1024,6 +1072,10 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "41",
+          "39"
         ]
       },
       {
@@ -1133,7 +1185,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 15 and 12 is 60."
+          "WHL-7.15/s1": "15 = 3 × 5 and 12 = 2^2 × 3.",
+          "WHL-7.15/s4": "Highest powers: 2^2 × 3 × 5 = 60, so the LCM of 15 and 12 is 60."
         },
         "templateId": "WHL-7.15/t-easy-divisible-by-both",
         "numbers": [
@@ -1165,6 +1218,12 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "61",
+          "59",
+          "70",
+          "50"
         ]
       },
       {
@@ -1180,7 +1239,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 15 and 9 is 45."
+          "WHL-7.15/s1": "15 = 3 × 5 and 9 = 3^2.",
+          "WHL-7.15/s4": "Highest powers: 3^2 × 5 = 45, so the LCM of 15 and 9 is 45."
         },
         "templateId": "WHL-7.15/t-easy-divisible-by-both",
         "numbers": [
@@ -1212,6 +1272,11 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "46",
+          "44",
+          "54"
         ]
       },
       {
@@ -1227,7 +1292,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 12 and 8 is 24."
+          "WHL-7.15/s1": "12 = 2^2 × 3 and 8 = 2^3.",
+          "WHL-7.15/s4": "Highest powers: 2^3 × 3 = 24, so the LCM of 12 and 8 is 24."
         },
         "templateId": "WHL-7.15/t-easy-lcm-two",
         "numbers": [
@@ -1259,6 +1325,11 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "25",
+          "23",
+          "42"
         ]
       },
       {
@@ -1502,7 +1573,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 10 and 4 is 20."
+          "WHL-7.15/s1": "10 = 2 × 5 and 4 = 2^2.",
+          "WHL-7.15/s4": "Highest powers: 2^2 × 5 = 20, so the LCM of 10 and 4 is 20."
         },
         "templateId": "WHL-7.15/t-easy-lcm-two",
         "numbers": [
@@ -1534,6 +1606,10 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -1596,7 +1672,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 10 and 4 is 20."
+          "WHL-7.15/s1": "10 = 2 × 5 and 4 = 2^2.",
+          "WHL-7.15/s4": "Highest powers: 2^2 × 5 = 20, so the LCM of 10 and 4 is 20."
         },
         "templateId": "WHL-7.15/t-easy-divisible-by-both",
         "numbers": [
@@ -1628,6 +1705,10 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -1643,7 +1724,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 9 and 6 is 18."
+          "WHL-7.15/s1": "9 = 3^2 and 6 = 2 × 3.",
+          "WHL-7.15/s4": "Highest powers: 2 × 3^2 = 18, so the LCM of 9 and 6 is 18."
         },
         "templateId": "WHL-7.15/t-easy-divisible-by-both",
         "numbers": [
@@ -1776,7 +1858,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 4 and 14 is 28."
+          "WHL-7.15/s1": "4 = 2^2 and 14 = 2 × 7.",
+          "WHL-7.15/s4": "Highest powers: 2^2 × 7 = 28, so the LCM of 4 and 14 is 28."
         },
         "templateId": "WHL-7.15/t-easy-divisible-by-both",
         "numbers": [
@@ -1808,6 +1891,11 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "29",
+          "27",
+          "82"
         ]
       },
       {
@@ -1823,7 +1911,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 14 and 10 is 70."
+          "WHL-7.15/s1": "14 = 2 × 7 and 10 = 2 × 5.",
+          "WHL-7.15/s4": "Highest powers: 2 × 5 × 7 = 70, so the LCM of 14 and 10 is 70."
         },
         "templateId": "WHL-7.15/t-easy-divisible-by-both",
         "numbers": [
@@ -1855,6 +1944,12 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "71",
+          "69",
+          "80",
+          "60"
         ]
       },
       {
@@ -1913,7 +2008,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 6 and 8 is 24."
+          "WHL-7.15/s1": "6 = 2 × 3 and 8 = 2^3.",
+          "WHL-7.15/s4": "Highest powers: 2^3 × 3 = 24, so the LCM of 6 and 8 is 24."
         },
         "templateId": "WHL-7.15/t-easy-lcm-two",
         "numbers": [
@@ -1945,6 +2041,11 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "25",
+          "23",
+          "42"
         ]
       },
       {
@@ -2137,7 +2238,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 6 and 4 is 12."
+          "WHL-7.15/s1": "6 = 2 × 3 and 4 = 2^2.",
+          "WHL-7.15/s4": "Highest powers: 2^2 × 3 = 12, so the LCM of 6 and 4 is 12."
         },
         "templateId": "WHL-7.15/t-easy-lcm-two",
         "numbers": [
@@ -2184,7 +2286,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 14 and 6 is 42."
+          "WHL-7.15/s1": "14 = 2 × 7 and 6 = 2 × 3.",
+          "WHL-7.15/s4": "Highest powers: 2 × 3 × 7 = 42, so the LCM of 14 and 6 is 42."
         },
         "templateId": "WHL-7.15/t-easy-divisible-by-both",
         "numbers": [
@@ -2216,6 +2319,11 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "43",
+          "41",
+          "24"
         ]
       },
       {
@@ -2328,7 +2436,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 15 and 6 is 30."
+          "WHL-7.15/s1": "15 = 3 × 5 and 6 = 2 × 3.",
+          "WHL-7.15/s4": "Highest powers: 2 × 3 × 5 = 30, so the LCM of 15 and 6 is 30."
         },
         "templateId": "WHL-7.15/t-easy-divisible-by-both",
         "numbers": [
@@ -2360,6 +2469,10 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "31",
+          "29"
         ]
       },
       {
@@ -2418,7 +2531,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 9 and 12 is 36."
+          "WHL-7.15/s1": "9 = 3^2 and 12 = 2^2 × 3.",
+          "WHL-7.15/s4": "Highest powers: 2^2 × 3^2 = 36, so the LCM of 9 and 12 is 36."
         },
         "templateId": "WHL-7.15/t-easy-lcm-two",
         "numbers": [
@@ -2450,6 +2564,11 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "37",
+          "35",
+          "63"
         ]
       },
       {
@@ -2465,7 +2584,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 14 and 12 is 84."
+          "WHL-7.15/s1": "14 = 2 × 7 and 12 = 2^2 × 3.",
+          "WHL-7.15/s4": "Highest powers: 2^2 × 3 × 7 = 84, so the LCM of 14 and 12 is 84."
         },
         "templateId": "WHL-7.15/t-easy-divisible-by-both",
         "numbers": [
@@ -2497,6 +2617,13 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "85",
+          "83",
+          "94",
+          "74",
+          "48"
         ]
       },
       {
@@ -2512,7 +2639,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 6 and 9 is 18."
+          "WHL-7.15/s1": "6 = 2 × 3 and 9 = 3^2.",
+          "WHL-7.15/s4": "Highest powers: 2 × 3^2 = 18, so the LCM of 6 and 9 is 18."
         },
         "templateId": "WHL-7.15/t-easy-lcm-two",
         "numbers": [
@@ -2608,7 +2736,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 15 and 10 is 30."
+          "WHL-7.15/s1": "15 = 3 × 5 and 10 = 2 × 5.",
+          "WHL-7.15/s4": "Highest powers: 2 × 3 × 5 = 30, so the LCM of 15 and 10 is 30."
         },
         "templateId": "WHL-7.15/t-easy-divisible-by-both",
         "numbers": [
@@ -2640,6 +2769,10 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "31",
+          "29"
         ]
       },
       {
@@ -2655,7 +2788,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 6 and 10 is 30."
+          "WHL-7.15/s1": "6 = 2 × 3 and 10 = 2 × 5.",
+          "WHL-7.15/s4": "Highest powers: 2 × 3 × 5 = 30, so the LCM of 6 and 10 is 30."
         },
         "templateId": "WHL-7.15/t-easy-divisible-by-both",
         "numbers": [
@@ -2687,6 +2821,10 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "31",
+          "29"
         ]
       },
       {
@@ -2702,7 +2840,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 6 and 10 is 30."
+          "WHL-7.15/s1": "6 = 2 × 3 and 10 = 2 × 5.",
+          "WHL-7.15/s4": "Highest powers: 2 × 3 × 5 = 30, so the LCM of 6 and 10 is 30."
         },
         "templateId": "WHL-7.15/t-easy-lcm-two",
         "numbers": [
@@ -2734,6 +2873,10 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "31",
+          "29"
         ]
       },
       {
@@ -2797,7 +2940,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 8 and 14 is 56."
+          "WHL-7.15/s1": "8 = 2^3 and 14 = 2 × 7.",
+          "WHL-7.15/s4": "Highest powers: 2^3 × 7 = 56, so the LCM of 8 and 14 is 56."
         },
         "templateId": "WHL-7.15/t-easy-divisible-by-both",
         "numbers": [
@@ -2829,6 +2973,13 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "57",
+          "55",
+          "66",
+          "46",
+          "65"
         ]
       },
       {
@@ -2987,7 +3138,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 12 and 8 is 24."
+          "WHL-7.15/s1": "12 = 2^2 × 3 and 8 = 2^3.",
+          "WHL-7.15/s4": "Highest powers: 2^3 × 3 = 24, so the LCM of 12 and 8 is 24."
         },
         "templateId": "WHL-7.15/t-easy-divisible-by-both",
         "numbers": [
@@ -3019,6 +3171,11 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "25",
+          "23",
+          "42"
         ]
       },
       {
@@ -3092,7 +3249,8 @@
           ]
         },
         "whys": {
-          "WHL-7.15/s4": "The LCM of 12 and 8 is 24."
+          "WHL-7.15/s1": "12 = 2^2 × 3 and 8 = 2^3.",
+          "WHL-7.15/s4": "Highest powers: 2^3 × 3 = 24, so the LCM of 12 and 8 is 24."
         },
         "templateId": "WHL-7.15/t-std-matatus",
         "numbers": [
@@ -3126,6 +3284,11 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "25",
+          "23",
+          "42"
         ]
       },
       {
@@ -3141,7 +3304,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 75 and 45 is 225."
+          "WHL-7.15/s1": "75 = 3 × 5^2 and 45 = 3^2 × 5.",
+          "WHL-7.15/s4": "Highest powers: 3^2 × 5^2 = 225, so the LCM of 75 and 45 is 225."
         },
         "templateId": "WHL-7.15/t-std-different-powers",
         "numbers": [
@@ -3173,6 +3337,13 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "226",
+          "224",
+          "235",
+          "215",
+          "252"
         ]
       },
       {
@@ -3197,7 +3368,8 @@
           ]
         },
         "whys": {
-          "WHL-7.15/s4": "The LCM of 9 and 15 is 45."
+          "WHL-7.15/s1": "9 = 3^2 and 15 = 3 × 5.",
+          "WHL-7.15/s4": "Highest powers: 3^2 × 5 = 45, so the LCM of 9 and 15 is 45."
         },
         "templateId": "WHL-7.15/t-std-matatus",
         "numbers": [
@@ -3231,6 +3403,11 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "46",
+          "44",
+          "54"
         ]
       },
       {
@@ -3246,7 +3423,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 6, 16 and 20 is 240."
+          "WHL-7.15/s1": "6 = 2 × 3, 16 = 2^4 and 20 = 2^2 × 5.",
+          "WHL-7.15/s4": "Highest powers: 2^4 × 3 × 5 = 240, so the LCM of 6, 16 and 20 is 240."
         },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
@@ -3279,6 +3457,14 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "241",
+          "239",
+          "250",
+          "230",
+          "420",
+          "204"
         ]
       },
       {
@@ -3294,7 +3480,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 18 and 45 is 90."
+          "WHL-7.15/s1": "18 = 2 × 3^2 and 45 = 3^2 × 5.",
+          "WHL-7.15/s4": "Highest powers: 2 × 3^2 × 5 = 90, so the LCM of 18 and 45 is 90."
         },
         "templateId": "WHL-7.15/t-std-lcm-two",
         "numbers": [
@@ -3326,6 +3513,12 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "91",
+          "89",
+          "100",
+          "80"
         ]
       },
       {
@@ -3350,7 +3543,8 @@
           ]
         },
         "whys": {
-          "WHL-7.15/s4": "The LCM of 20 and 14 is 140."
+          "WHL-7.15/s1": "20 = 2^2 × 5 and 14 = 2 × 7.",
+          "WHL-7.15/s4": "Highest powers: 2^2 × 5 × 7 = 140, so the LCM of 20 and 14 is 140."
         },
         "templateId": "WHL-7.15/t-std-matatus",
         "numbers": [
@@ -3384,6 +3578,14 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "141",
+          "139",
+          "150",
+          "130",
+          "410",
+          "104"
         ]
       },
       {
@@ -3408,7 +3610,8 @@
           ]
         },
         "whys": {
-          "WHL-7.15/s4": "The LCM of 8 and 18 is 72."
+          "WHL-7.15/s1": "8 = 2^3 and 18 = 2 × 3^2.",
+          "WHL-7.15/s4": "Highest powers: 2^3 × 3^2 = 72, so the LCM of 8 and 18 is 72."
         },
         "templateId": "WHL-7.15/t-std-matatus",
         "numbers": [
@@ -3442,6 +3645,13 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "73",
+          "71",
+          "82",
+          "62",
+          "27"
         ]
       },
       {
@@ -3466,7 +3676,8 @@
           ]
         },
         "whys": {
-          "WHL-7.15/s4": "The LCM of 16 and 10 is 80."
+          "WHL-7.15/s1": "16 = 2^4 and 10 = 2 × 5.",
+          "WHL-7.15/s4": "Highest powers: 2^4 × 5 = 80, so the LCM of 16 and 10 is 80."
         },
         "templateId": "WHL-7.15/t-std-matatus",
         "numbers": [
@@ -3500,6 +3711,12 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "81",
+          "79",
+          "90",
+          "70"
         ]
       },
       {
@@ -3515,7 +3732,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 100 and 40 is 200."
+          "WHL-7.15/s1": "100 = 2^2 × 5^2 and 40 = 2^3 × 5.",
+          "WHL-7.15/s4": "Highest powers: 2^3 × 5^2 = 200, so the LCM of 100 and 40 is 200."
         },
         "templateId": "WHL-7.15/t-std-different-powers",
         "numbers": [
@@ -3547,6 +3765,12 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "201",
+          "199",
+          "210",
+          "190"
         ]
       },
       {
@@ -3605,7 +3829,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 4, 6 and 7 is 84."
+          "WHL-7.15/s1": "4 = 2^2, 6 = 2 × 3 and 7 = 7.",
+          "WHL-7.15/s4": "Highest powers: 2^2 × 3 × 7 = 84, so the LCM of 4, 6 and 7 is 84."
         },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
@@ -3638,6 +3863,13 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "85",
+          "83",
+          "94",
+          "74",
+          "48"
         ]
       },
       {
@@ -3696,7 +3928,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 30 and 24 is 120."
+          "WHL-7.15/s1": "30 = 2 × 3 × 5 and 24 = 2^3 × 3.",
+          "WHL-7.15/s4": "Highest powers: 2^3 × 3 × 5 = 120, so the LCM of 30 and 24 is 120."
         },
         "templateId": "WHL-7.15/t-std-lcm-two",
         "numbers": [
@@ -3728,6 +3961,14 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "121",
+          "119",
+          "130",
+          "110",
+          "210",
+          "102"
         ]
       },
       {
@@ -3743,7 +3984,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 5, 8 and 14 is 280."
+          "WHL-7.15/s1": "5 = 5, 8 = 2^3 and 14 = 2 × 7.",
+          "WHL-7.15/s4": "Highest powers: 2^3 × 5 × 7 = 280, so the LCM of 5, 8 and 14 is 280."
         },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
@@ -3776,6 +4018,14 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "281",
+          "279",
+          "290",
+          "270",
+          "820",
+          "208"
         ]
       },
       {
@@ -3791,7 +4041,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 55 and 22 is 110."
+          "WHL-7.15/s1": "55 = 5 × 11 and 22 = 2 × 11.",
+          "WHL-7.15/s4": "Highest powers: 2 × 5 × 11 = 110, so the LCM of 55 and 22 is 110."
         },
         "templateId": "WHL-7.15/t-std-lcm-two",
         "numbers": [
@@ -3823,6 +4074,15 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "111",
+          "109",
+          "100",
+          "101"
+        ],
+        "partials": [
+          "10"
         ]
       },
       {
@@ -3847,7 +4107,8 @@
           ]
         },
         "whys": {
-          "WHL-7.15/s4": "The LCM of 6 and 20 is 60."
+          "WHL-7.15/s1": "6 = 2 × 3 and 20 = 2^2 × 5.",
+          "WHL-7.15/s4": "Highest powers: 2^2 × 3 × 5 = 60, so the LCM of 6 and 20 is 60."
         },
         "templateId": "WHL-7.15/t-std-matatus",
         "numbers": [
@@ -3881,6 +4142,12 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "61",
+          "59",
+          "70",
+          "50"
         ]
       },
       {
@@ -4025,7 +4292,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 45 and 24 is 360."
+          "WHL-7.15/s1": "45 = 3^2 × 5 and 24 = 2^3 × 3.",
+          "WHL-7.15/s4": "Highest powers: 2^3 × 3^2 × 5 = 360, so the LCM of 45 and 24 is 360."
         },
         "templateId": "WHL-7.15/t-std-lcm-two",
         "numbers": [
@@ -4057,6 +4325,14 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "361",
+          "359",
+          "370",
+          "350",
+          "630",
+          "306"
         ]
       },
       {
@@ -4072,7 +4348,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 54 and 36 is 108."
+          "WHL-7.15/s1": "54 = 2 × 3^3 and 36 = 2^2 × 3^2.",
+          "WHL-7.15/s4": "Highest powers: 2^2 × 3^3 = 108, so the LCM of 54 and 36 is 108."
         },
         "templateId": "WHL-7.15/t-std-different-powers",
         "numbers": [
@@ -4104,6 +4381,13 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "109",
+          "107",
+          "118",
+          "98",
+          "180"
         ]
       },
       {
@@ -4119,7 +4403,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 18 and 12 is 36."
+          "WHL-7.15/s1": "18 = 2 × 3^2 and 12 = 2^2 × 3.",
+          "WHL-7.15/s4": "Highest powers: 2^2 × 3^2 = 36, so the LCM of 18 and 12 is 36."
         },
         "templateId": "WHL-7.15/t-std-different-powers",
         "numbers": [
@@ -4151,6 +4436,11 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "37",
+          "35",
+          "63"
         ]
       },
       {
@@ -4166,7 +4456,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 50 and 20 is 100."
+          "WHL-7.15/s1": "50 = 2 × 5^2 and 20 = 2^2 × 5.",
+          "WHL-7.15/s4": "Highest powers: 2^2 × 5^2 = 100, so the LCM of 50 and 20 is 100."
         },
         "templateId": "WHL-7.15/t-std-different-powers",
         "numbers": [
@@ -4198,6 +4489,12 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "101",
+          "99",
+          "110",
+          "90"
         ]
       },
       {
@@ -4213,7 +4510,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 54 and 12 is 108."
+          "WHL-7.15/s1": "54 = 2 × 3^3 and 12 = 2^2 × 3.",
+          "WHL-7.15/s4": "Highest powers: 2^2 × 3^3 = 108, so the LCM of 54 and 12 is 108."
         },
         "templateId": "WHL-7.15/t-std-different-powers",
         "numbers": [
@@ -4245,6 +4543,13 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "109",
+          "107",
+          "118",
+          "98",
+          "180"
         ]
       },
       {
@@ -4260,7 +4565,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 108 and 72 is 216."
+          "WHL-7.15/s1": "108 = 2^2 × 3^3 and 72 = 2^3 × 3^2.",
+          "WHL-7.15/s4": "Highest powers: 2^3 × 3^3 = 216, so the LCM of 108 and 72 is 216."
         },
         "templateId": "WHL-7.15/t-std-different-powers",
         "numbers": [
@@ -4292,6 +4598,14 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "217",
+          "215",
+          "226",
+          "206",
+          "126",
+          "261"
         ]
       },
       {
@@ -4307,7 +4621,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 4, 6 and 14 is 84."
+          "WHL-7.15/s1": "4 = 2^2, 6 = 2 × 3 and 14 = 2 × 7.",
+          "WHL-7.15/s4": "Highest powers: 2^2 × 3 × 7 = 84, so the LCM of 4, 6 and 14 is 84."
         },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
@@ -4340,6 +4655,13 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "85",
+          "83",
+          "94",
+          "74",
+          "48"
         ]
       },
       {
@@ -4364,7 +4686,8 @@
           ]
         },
         "whys": {
-          "WHL-7.15/s4": "The LCM of 15 and 20 is 60."
+          "WHL-7.15/s1": "15 = 3 × 5 and 20 = 2^2 × 5.",
+          "WHL-7.15/s4": "Highest powers: 2^2 × 3 × 5 = 60, so the LCM of 15 and 20 is 60."
         },
         "templateId": "WHL-7.15/t-std-matatus",
         "numbers": [
@@ -4398,6 +4721,12 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "61",
+          "59",
+          "70",
+          "50"
         ]
       },
       {
@@ -4422,7 +4751,8 @@
           ]
         },
         "whys": {
-          "WHL-7.15/s4": "The LCM of 15 and 12 is 60."
+          "WHL-7.15/s1": "15 = 3 × 5 and 12 = 2^2 × 3.",
+          "WHL-7.15/s4": "Highest powers: 2^2 × 3 × 5 = 60, so the LCM of 15 and 12 is 60."
         },
         "templateId": "WHL-7.15/t-std-matatus",
         "numbers": [
@@ -4456,6 +4786,12 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "61",
+          "59",
+          "70",
+          "50"
         ]
       },
       {
@@ -4471,7 +4807,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 4, 10 and 13 is 260."
+          "WHL-7.15/s1": "4 = 2^2, 10 = 2 × 5 and 13 = 13.",
+          "WHL-7.15/s4": "Highest powers: 2^2 × 5 × 13 = 260, so the LCM of 4, 10 and 13 is 260."
         },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
@@ -4504,6 +4841,14 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "261",
+          "259",
+          "270",
+          "250",
+          "620",
+          "206"
         ]
       },
       {
@@ -4519,7 +4864,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 39 and 18 is 234."
+          "WHL-7.15/s1": "39 = 3 × 13 and 18 = 2 × 3^2.",
+          "WHL-7.15/s4": "Highest powers: 2 × 3^2 × 13 = 234, so the LCM of 39 and 18 is 234."
         },
         "templateId": "WHL-7.15/t-std-lcm-two",
         "numbers": [
@@ -4551,6 +4897,14 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "235",
+          "233",
+          "244",
+          "224",
+          "324",
+          "243"
         ]
       },
       {
@@ -4566,7 +4920,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 9, 12 and 14 is 252."
+          "WHL-7.15/s1": "9 = 3^2, 12 = 2^2 × 3 and 14 = 2 × 7.",
+          "WHL-7.15/s4": "Highest powers: 2^2 × 3^2 × 7 = 252, so the LCM of 9, 12 and 14 is 252."
         },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
@@ -4599,6 +4954,14 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "253",
+          "251",
+          "262",
+          "242",
+          "522",
+          "225"
         ]
       },
       {
@@ -4614,7 +4977,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 4, 5 and 6 is 60."
+          "WHL-7.15/s1": "4 = 2^2, 5 = 5 and 6 = 2 × 3.",
+          "WHL-7.15/s4": "Highest powers: 2^2 × 3 × 5 = 60, so the LCM of 4, 5 and 6 is 60."
         },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
@@ -4647,6 +5011,11 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "61",
+          "59",
+          "70"
         ]
       },
       {
@@ -4662,7 +5031,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 16 and 22 is 176."
+          "WHL-7.15/s1": "16 = 2^4 and 22 = 2 × 11.",
+          "WHL-7.15/s4": "Highest powers: 2^4 × 11 = 176, so the LCM of 16 and 22 is 176."
         },
         "templateId": "WHL-7.15/t-std-lcm-two",
         "numbers": [
@@ -4694,6 +5064,14 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "177",
+          "175",
+          "186",
+          "166",
+          "716",
+          "167"
         ]
       },
       {
@@ -4709,7 +5087,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 54 and 72 is 216."
+          "WHL-7.15/s1": "54 = 2 × 3^3 and 72 = 2^3 × 3^2.",
+          "WHL-7.15/s4": "Highest powers: 2^3 × 3^3 = 216, so the LCM of 54 and 72 is 216."
         },
         "templateId": "WHL-7.15/t-std-different-powers",
         "numbers": [
@@ -4741,6 +5120,13 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "217",
+          "215",
+          "226",
+          "206",
+          "261"
         ]
       },
       {
@@ -4799,7 +5185,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 5, 16 and 24 is 240."
+          "WHL-7.15/s1": "5 = 5, 16 = 2^4 and 24 = 2^3 × 3.",
+          "WHL-7.15/s4": "Highest powers: 2^4 × 3 × 5 = 240, so the LCM of 5, 16 and 24 is 240."
         },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
@@ -4832,6 +5219,14 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "241",
+          "239",
+          "250",
+          "230",
+          "420",
+          "204"
         ]
       },
       {
@@ -4847,7 +5242,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 4, 9 and 14 is 252."
+          "WHL-7.15/s1": "4 = 2^2, 9 = 3^2 and 14 = 2 × 7.",
+          "WHL-7.15/s4": "Highest powers: 2^2 × 3^2 × 7 = 252, so the LCM of 4, 9 and 14 is 252."
         },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
@@ -4880,6 +5276,14 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "253",
+          "251",
+          "262",
+          "242",
+          "522",
+          "225"
         ]
       },
       {
@@ -4895,7 +5299,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 45 and 54 is 270."
+          "WHL-7.15/s1": "45 = 3^2 × 5 and 54 = 2 × 3^3.",
+          "WHL-7.15/s4": "Highest powers: 2 × 3^3 × 5 = 270, so the LCM of 45 and 54 is 270."
         },
         "templateId": "WHL-7.15/t-std-lcm-two",
         "numbers": [
@@ -4927,6 +5332,14 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "271",
+          "269",
+          "280",
+          "260",
+          "720",
+          "207"
         ]
       },
       {
@@ -4951,7 +5364,8 @@
           ]
         },
         "whys": {
-          "WHL-7.15/s4": "The LCM of 8 and 6 is 24."
+          "WHL-7.15/s1": "8 = 2^3 and 6 = 2 × 3.",
+          "WHL-7.15/s4": "Highest powers: 2^3 × 3 = 24, so the LCM of 8 and 6 is 24."
         },
         "templateId": "WHL-7.15/t-std-matatus",
         "numbers": [
@@ -4985,6 +5399,11 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "25",
+          "23",
+          "42"
         ]
       },
       {
@@ -5000,7 +5419,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 5, 7 and 8 is 280."
+          "WHL-7.15/s1": "5 = 5, 7 = 7 and 8 = 2^3.",
+          "WHL-7.15/s4": "Highest powers: 2^3 × 5 × 7 = 280, so the LCM of 5, 7 and 8 is 280."
         },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
@@ -5025,6 +5445,14 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "281",
+          "279",
+          "290",
+          "270",
+          "820",
+          "208"
         ]
       },
       {
@@ -5040,7 +5468,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 7, 8 and 12 is 168."
+          "WHL-7.15/s1": "7 = 7, 8 = 2^3 and 12 = 2^2 × 3.",
+          "WHL-7.15/s4": "Highest powers: 2^3 × 3 × 7 = 168, so the LCM of 7, 8 and 12 is 168."
         },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
@@ -5073,6 +5502,14 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "169",
+          "167",
+          "178",
+          "158",
+          "618",
+          "186"
         ]
       },
       {
@@ -5097,7 +5534,8 @@
           ]
         },
         "whys": {
-          "WHL-7.15/s4": "The LCM of 12 and 20 is 60."
+          "WHL-7.15/s1": "12 = 2^2 × 3 and 20 = 2^2 × 5.",
+          "WHL-7.15/s4": "Highest powers: 2^2 × 3 × 5 = 60, so the LCM of 12 and 20 is 60."
         },
         "templateId": "WHL-7.15/t-std-matatus",
         "numbers": [
@@ -5131,6 +5569,12 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "61",
+          "59",
+          "70",
+          "50"
         ]
       },
       {
@@ -5146,7 +5590,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 6, 10 and 14 is 210."
+          "WHL-7.15/s1": "6 = 2 × 3, 10 = 2 × 5 and 14 = 2 × 7.",
+          "WHL-7.15/s4": "Highest powers: 2 × 3 × 5 × 7 = 210, so the LCM of 6, 10 and 14 is 210."
         },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
@@ -5179,6 +5624,16 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "211",
+          "209",
+          "220",
+          "120",
+          "201"
+        ],
+        "partials": [
+          "6"
         ]
       },
       {
@@ -5203,7 +5658,8 @@
           ]
         },
         "whys": {
-          "WHL-7.15/s4": "The LCM of 6 and 9 is 18."
+          "WHL-7.15/s1": "6 = 2 × 3 and 9 = 3^2.",
+          "WHL-7.15/s4": "Highest powers: 2 × 3^2 = 18, so the LCM of 6 and 9 is 18."
         },
         "templateId": "WHL-7.15/t-std-matatus",
         "numbers": [
@@ -5252,7 +5708,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 8, 14 and 20 is 280."
+          "WHL-7.15/s1": "8 = 2^3, 14 = 2 × 7 and 20 = 2^2 × 5.",
+          "WHL-7.15/s4": "Highest powers: 2^3 × 5 × 7 = 280, so the LCM of 8, 14 and 20 is 280."
         },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
@@ -5285,6 +5742,14 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "281",
+          "279",
+          "290",
+          "270",
+          "820",
+          "208"
         ]
       },
       {
@@ -5300,7 +5765,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 5, 6 and 21 is 210."
+          "WHL-7.15/s1": "5 = 5, 6 = 2 × 3 and 21 = 3 × 7.",
+          "WHL-7.15/s4": "Highest powers: 2 × 3 × 5 × 7 = 210, so the LCM of 5, 6 and 21 is 210."
         },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
@@ -5333,6 +5799,17 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "211",
+          "209",
+          "220",
+          "200",
+          "120",
+          "201"
+        ],
+        "partials": [
+          "6"
         ]
       },
       {
@@ -5348,7 +5825,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 36 and 24 is 72."
+          "WHL-7.15/s1": "36 = 2^2 × 3^2 and 24 = 2^3 × 3.",
+          "WHL-7.15/s4": "Highest powers: 2^3 × 3^2 = 72, so the LCM of 36 and 24 is 72."
         },
         "templateId": "WHL-7.15/t-std-different-powers",
         "numbers": [
@@ -5380,6 +5858,13 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "73",
+          "71",
+          "82",
+          "62",
+          "27"
         ]
       },
       {
@@ -5395,7 +5880,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 5, 6 and 7 is 210."
+          "WHL-7.15/s1": "5 = 5, 6 = 2 × 3 and 7 = 7.",
+          "WHL-7.15/s4": "Highest powers: 2 × 3 × 5 × 7 = 210, so the LCM of 5, 6 and 7 is 210."
         },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
@@ -5420,6 +5906,17 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "211",
+          "209",
+          "220",
+          "200",
+          "120",
+          "201"
+        ],
+        "partials": [
+          "6"
         ]
       },
       {
@@ -5435,7 +5932,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 4, 10 and 22 is 220."
+          "WHL-7.15/s1": "4 = 2^2, 10 = 2 × 5 and 22 = 2 × 11.",
+          "WHL-7.15/s4": "Highest powers: 2^2 × 5 × 11 = 220, so the LCM of 4, 10 and 22 is 220."
         },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
@@ -5468,6 +5966,13 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "221",
+          "219",
+          "230",
+          "210",
+          "202"
         ]
       },
       {
@@ -5492,7 +5997,8 @@
           ]
         },
         "whys": {
-          "WHL-7.15/s4": "The LCM of 10 and 12 is 60."
+          "WHL-7.15/s1": "10 = 2 × 5 and 12 = 2^2 × 3.",
+          "WHL-7.15/s4": "Highest powers: 2^2 × 3 × 5 = 60, so the LCM of 10 and 12 is 60."
         },
         "templateId": "WHL-7.15/t-std-matatus",
         "numbers": [
@@ -5526,6 +6032,12 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "61",
+          "59",
+          "70",
+          "50"
         ]
       },
       {
@@ -5541,7 +6053,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 5, 6 and 8 is 120."
+          "WHL-7.15/s1": "5 = 5, 6 = 2 × 3 and 8 = 2^3.",
+          "WHL-7.15/s4": "Highest powers: 2^3 × 3 × 5 = 120, so the LCM of 5, 6 and 8 is 120."
         },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
@@ -5574,6 +6087,14 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "121",
+          "119",
+          "130",
+          "110",
+          "210",
+          "102"
         ]
       },
       {
@@ -5589,7 +6110,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 18 and 33 is 198."
+          "WHL-7.15/s1": "18 = 2 × 3^2 and 33 = 3 × 11.",
+          "WHL-7.15/s4": "Highest powers: 2 × 3^2 × 11 = 198, so the LCM of 18 and 33 is 198."
         },
         "templateId": "WHL-7.15/t-std-lcm-two",
         "numbers": [
@@ -5621,6 +6143,14 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "199",
+          "197",
+          "208",
+          "188",
+          "918",
+          "189"
         ]
       },
       {
@@ -5636,7 +6166,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 6, 15 and 21 is 210."
+          "WHL-7.15/s1": "6 = 2 × 3, 15 = 3 × 5 and 21 = 3 × 7.",
+          "WHL-7.15/s4": "Highest powers: 2 × 3 × 5 × 7 = 210, so the LCM of 6, 15 and 21 is 210."
         },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
@@ -5669,6 +6200,17 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "211",
+          "209",
+          "220",
+          "200",
+          "120",
+          "201"
+        ],
+        "partials": [
+          "6"
         ]
       },
       {
@@ -5693,7 +6235,8 @@
           ]
         },
         "whys": {
-          "WHL-7.15/s4": "The LCM of 16 and 20 is 80."
+          "WHL-7.15/s1": "16 = 2^4 and 20 = 2^2 × 5.",
+          "WHL-7.15/s4": "Highest powers: 2^4 × 5 = 80, so the LCM of 16 and 20 is 80."
         },
         "templateId": "WHL-7.15/t-std-matatus",
         "numbers": [
@@ -5727,6 +6270,12 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "81",
+          "79",
+          "90",
+          "70"
         ]
       },
       {
@@ -5742,7 +6291,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 4, 5 and 7 is 140."
+          "WHL-7.15/s1": "4 = 2^2, 5 = 5 and 7 = 7.",
+          "WHL-7.15/s4": "Highest powers: 2^2 × 5 × 7 = 140, so the LCM of 4, 5 and 7 is 140."
         },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
@@ -5767,6 +6317,14 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "141",
+          "139",
+          "150",
+          "130",
+          "410",
+          "104"
         ]
       },
       {
@@ -5791,7 +6349,8 @@
           ]
         },
         "whys": {
-          "WHL-7.15/s4": "The LCM of 18 and 15 is 90."
+          "WHL-7.15/s1": "18 = 2 × 3^2 and 15 = 3 × 5.",
+          "WHL-7.15/s4": "Highest powers: 2 × 3^2 × 5 = 90, so the LCM of 18 and 15 is 90."
         },
         "templateId": "WHL-7.15/t-std-matatus",
         "numbers": [
@@ -5825,6 +6384,12 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "91",
+          "89",
+          "100",
+          "80"
         ]
       },
       {
@@ -5840,7 +6405,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 56 and 35 is 280."
+          "WHL-7.15/s1": "56 = 2^3 × 7 and 35 = 5 × 7.",
+          "WHL-7.15/s4": "Highest powers: 2^3 × 5 × 7 = 280, so the LCM of 56 and 35 is 280."
         },
         "templateId": "WHL-7.15/t-std-lcm-two",
         "numbers": [
@@ -5872,6 +6438,14 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "281",
+          "279",
+          "290",
+          "270",
+          "820",
+          "208"
         ]
       },
       {
@@ -5887,7 +6461,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 4, 6 and 13 is 156."
+          "WHL-7.15/s1": "4 = 2^2, 6 = 2 × 3 and 13 = 13.",
+          "WHL-7.15/s4": "Highest powers: 2^2 × 3 × 13 = 156, so the LCM of 4, 6 and 13 is 156."
         },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
@@ -5920,6 +6495,14 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "157",
+          "155",
+          "166",
+          "146",
+          "516",
+          "165"
         ]
       },
       {
@@ -5935,7 +6518,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 9, 12 and 30 is 180."
+          "WHL-7.15/s1": "9 = 3^2, 12 = 2^2 × 3 and 30 = 2 × 3 × 5.",
+          "WHL-7.15/s4": "Highest powers: 2^2 × 3^2 × 5 = 180, so the LCM of 9, 12 and 30 is 180."
         },
         "templateId": "WHL-7.15/t-std-lcm-three",
         "numbers": [
@@ -5968,6 +6552,13 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "181",
+          "179",
+          "190",
+          "170",
+          "810"
         ]
       },
       {
@@ -5992,7 +6583,8 @@
           ]
         },
         "whys": {
-          "WHL-7.15/s4": "The LCM of 18 and 20 is 180."
+          "WHL-7.15/s1": "18 = 2 × 3^2 and 20 = 2^2 × 5.",
+          "WHL-7.15/s4": "Highest powers: 2^2 × 3^2 × 5 = 180, so the LCM of 18 and 20 is 180."
         },
         "templateId": "WHL-7.15/t-std-matatus",
         "numbers": [
@@ -6026,6 +6618,14 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "181",
+          "179",
+          "190",
+          "170",
+          "810",
+          "108"
         ]
       }
     ],
@@ -6043,7 +6643,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 18, 24 and 30 is 360."
+          "WHL-7.15/s1": "18 = 2 × 3^2, 24 = 2^3 × 3 and 30 = 2 × 3 × 5.",
+          "WHL-7.15/s4": "Highest powers: 2^3 × 3^2 × 5 = 360, so the LCM of 18, 24 and 30 is 360."
         },
         "templateId": "WHL-7.15/t-exam-lcm-three",
         "numbers": [
@@ -6076,6 +6677,14 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "361",
+          "359",
+          "370",
+          "350",
+          "630",
+          "306"
         ]
       },
       {
@@ -6094,7 +6703,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 9 and 12 is 36."
+          "WHL-7.15/s1": "9 = 3^2 and 12 = 2^2 × 3.",
+          "WHL-7.15/s4": "Highest powers: 2^2 × 3^2 = 36, so the LCM of 9 and 12 is 36."
         },
         "templateId": "WHL-7.15/t-exam-hence-scaled",
         "numbers": [
@@ -6126,6 +6736,11 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "37",
+          "35",
+          "63"
         ]
       },
       {
@@ -6180,6 +6795,13 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "109",
+          "107",
+          "118",
+          "98",
+          "180"
         ]
       },
       {
@@ -6198,7 +6820,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 10 and 8 is 40."
+          "WHL-7.15/s1": "10 = 2 × 5 and 8 = 2^3.",
+          "WHL-7.15/s4": "Highest powers: 2^3 × 5 = 40, so the LCM of 10 and 8 is 40."
         },
         "templateId": "WHL-7.15/t-exam-hence-scaled",
         "numbers": [
@@ -6230,6 +6853,10 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "41",
+          "39"
         ]
       },
       {
@@ -6284,6 +6911,12 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "201",
+          "199",
+          "210",
+          "190"
         ]
       },
       {
@@ -6299,7 +6932,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 15, 20 and 24 is 120."
+          "WHL-7.15/s1": "15 = 3 × 5, 20 = 2^2 × 5 and 24 = 2^3 × 3.",
+          "WHL-7.15/s4": "Highest powers: 2^3 × 3 × 5 = 120, so the LCM of 15, 20 and 24 is 120."
         },
         "templateId": "WHL-7.15/t-exam-lcm-three",
         "numbers": [
@@ -6332,6 +6966,14 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "121",
+          "119",
+          "130",
+          "110",
+          "210",
+          "102"
         ]
       },
       {
@@ -6350,7 +6992,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 8 and 6 is 24."
+          "WHL-7.15/s1": "8 = 2^3 and 6 = 2 × 3.",
+          "WHL-7.15/s4": "Highest powers: 2^3 × 3 = 24, so the LCM of 8 and 6 is 24."
         },
         "templateId": "WHL-7.15/t-exam-hence-scaled",
         "numbers": [
@@ -6382,6 +7025,11 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "25",
+          "23",
+          "42"
         ]
       },
       {
@@ -6436,6 +7084,11 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "49",
+          "47",
+          "84"
         ]
       },
       {
@@ -6451,7 +7104,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 16, 24 and 36 is 144."
+          "WHL-7.15/s1": "16 = 2^4, 24 = 2^3 × 3 and 36 = 2^2 × 3^2.",
+          "WHL-7.15/s4": "Highest powers: 2^4 × 3^2 = 144, so the LCM of 16, 24 and 36 is 144."
         },
         "templateId": "WHL-7.15/t-exam-lcm-three",
         "numbers": [
@@ -6484,6 +7138,13 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "145",
+          "143",
+          "154",
+          "134",
+          "414"
         ]
       },
       {
@@ -6499,7 +7160,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 20, 30 and 45 is 180."
+          "WHL-7.15/s1": "20 = 2^2 × 5, 30 = 2 × 3 × 5 and 45 = 3^2 × 5.",
+          "WHL-7.15/s4": "Highest powers: 2^2 × 3^2 × 5 = 180, so the LCM of 20, 30 and 45 is 180."
         },
         "templateId": "WHL-7.15/t-exam-lcm-three",
         "numbers": [
@@ -6532,6 +7194,14 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "181",
+          "179",
+          "190",
+          "170",
+          "810",
+          "108"
         ]
       },
       {
@@ -6550,7 +7220,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 6 and 10 is 30."
+          "WHL-7.15/s1": "6 = 2 × 3 and 10 = 2 × 5.",
+          "WHL-7.15/s4": "Highest powers: 2 × 3 × 5 = 30, so the LCM of 6 and 10 is 30."
         },
         "templateId": "WHL-7.15/t-exam-hence-scaled",
         "numbers": [
@@ -6582,6 +7253,13 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "31",
+          "29"
+        ],
+        "partials": [
+          "6"
         ]
       },
       {
@@ -6636,6 +7314,14 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "151",
+          "149",
+          "160",
+          "140",
+          "510",
+          "105"
         ]
       },
       {
@@ -6654,7 +7340,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 10 and 12 is 60."
+          "WHL-7.15/s1": "10 = 2 × 5 and 12 = 2^2 × 3.",
+          "WHL-7.15/s4": "Highest powers: 2^2 × 3 × 5 = 60, so the LCM of 10 and 12 is 60."
         },
         "templateId": "WHL-7.15/t-exam-hence-scaled",
         "numbers": [
@@ -6686,6 +7373,12 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "61",
+          "59",
+          "70",
+          "50"
         ]
       },
       {
@@ -6740,6 +7433,14 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "181",
+          "179",
+          "190",
+          "170",
+          "810",
+          "108"
         ]
       },
       {
@@ -6794,6 +7495,14 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "121",
+          "119",
+          "130",
+          "110",
+          "210",
+          "102"
         ]
       },
       {
@@ -6848,6 +7557,12 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "73",
+          "71",
+          "82",
+          "62"
         ]
       },
       {
@@ -6863,7 +7578,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 12, 18 and 30 is 180."
+          "WHL-7.15/s1": "12 = 2^2 × 3, 18 = 2 × 3^2 and 30 = 2 × 3 × 5.",
+          "WHL-7.15/s4": "Highest powers: 2^2 × 3^2 × 5 = 180, so the LCM of 12, 18 and 30 is 180."
         },
         "templateId": "WHL-7.15/t-exam-lcm-three",
         "numbers": [
@@ -6896,6 +7612,14 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "181",
+          "179",
+          "190",
+          "170",
+          "810",
+          "108"
         ]
       },
       {
@@ -6914,7 +7638,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 8 and 12 is 24."
+          "WHL-7.15/s1": "8 = 2^3 and 12 = 2^2 × 3.",
+          "WHL-7.15/s4": "Highest powers: 2^3 × 3 = 24, so the LCM of 8 and 12 is 24."
         },
         "templateId": "WHL-7.15/t-exam-hence-scaled",
         "numbers": [
@@ -6946,6 +7671,11 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "25",
+          "23",
+          "42"
         ]
       },
       {
@@ -7000,6 +7730,14 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "121",
+          "119",
+          "130",
+          "110",
+          "210",
+          "102"
         ]
       },
       {
@@ -7054,6 +7792,11 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "61",
+          "59",
+          "70"
         ]
       },
       {
@@ -7069,7 +7812,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 24, 36 and 40 is 360."
+          "WHL-7.15/s1": "24 = 2^3 × 3, 36 = 2^2 × 3^2 and 40 = 2^3 × 5.",
+          "WHL-7.15/s4": "Highest powers: 2^3 × 3^2 × 5 = 360, so the LCM of 24, 36 and 40 is 360."
         },
         "templateId": "WHL-7.15/t-exam-lcm-three",
         "numbers": [
@@ -7102,6 +7846,14 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "361",
+          "359",
+          "370",
+          "350",
+          "630",
+          "306"
         ]
       },
       {
@@ -7156,6 +7908,13 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "73",
+          "71",
+          "82",
+          "62",
+          "27"
         ]
       },
       {
@@ -7210,6 +7969,13 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "73",
+          "71",
+          "82",
+          "62",
+          "27"
         ]
       },
       {
@@ -7228,7 +7994,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 6 and 9 is 18."
+          "WHL-7.15/s1": "6 = 2 × 3 and 9 = 3^2.",
+          "WHL-7.15/s4": "Highest powers: 2 × 3^2 = 18, so the LCM of 6 and 9 is 18."
         },
         "templateId": "WHL-7.15/t-exam-hence-scaled",
         "numbers": [
@@ -7314,6 +8081,11 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "37",
+          "35",
+          "63"
         ]
       },
       {
@@ -7368,6 +8140,14 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "121",
+          "119",
+          "130",
+          "110",
+          "210",
+          "102"
         ]
       },
       {
@@ -7422,6 +8202,12 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "91",
+          "89",
+          "100",
+          "80"
         ]
       },
       {
@@ -7476,6 +8262,12 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "81",
+          "79",
+          "90",
+          "70"
         ]
       },
       {
@@ -7530,6 +8322,12 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "91",
+          "89",
+          "100",
+          "80"
         ]
       },
       {
@@ -7584,6 +8382,12 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "301",
+          "299",
+          "310",
+          "290"
         ]
       },
       {
@@ -7638,6 +8442,14 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "181",
+          "179",
+          "190",
+          "170",
+          "810",
+          "108"
         ]
       },
       {
@@ -7692,6 +8504,11 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "49",
+          "47",
+          "84"
         ]
       },
       {
@@ -7746,6 +8563,12 @@
               "WHL-7.13"
             ]
           }
+        ],
+        "nearOk": [
+          "55",
+          "53",
+          "64",
+          "44"
         ]
       }
     ]
@@ -7770,7 +8593,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 8 and 6 is 24."
+          "WHL-7.15/s1": "8 = 2^3 and 6 = 2 × 3.",
+          "WHL-7.15/s4": "Highest powers: 2^3 × 3 = 24, so the LCM of 8 and 6 is 24."
         },
         "templateId": "WHL-7.15/t-exam-hence-scaled",
         "numbers": [
@@ -7802,6 +8626,11 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "25",
+          "23",
+          "42"
         ]
       },
       {
@@ -7820,7 +8649,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 9 and 12 is 36."
+          "WHL-7.15/s1": "9 = 3^2 and 12 = 2^2 × 3.",
+          "WHL-7.15/s4": "Highest powers: 2^2 × 3^2 = 36, so the LCM of 9 and 12 is 36."
         },
         "templateId": "WHL-7.15/t-exam-hence-scaled",
         "numbers": [
@@ -7852,6 +8682,11 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "37",
+          "35",
+          "63"
         ]
       },
       {
@@ -7870,7 +8705,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 10 and 6 is 30."
+          "WHL-7.15/s1": "10 = 2 × 5 and 6 = 2 × 3.",
+          "WHL-7.15/s4": "Highest powers: 2 × 3 × 5 = 30, so the LCM of 10 and 6 is 30."
         },
         "templateId": "WHL-7.15/t-exam-hence-scaled",
         "numbers": [
@@ -7902,6 +8738,13 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "31",
+          "29"
+        ],
+        "partials": [
+          "6"
         ]
       },
       {
@@ -7920,7 +8763,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 8 and 12 is 24."
+          "WHL-7.15/s1": "8 = 2^3 and 12 = 2^2 × 3.",
+          "WHL-7.15/s4": "Highest powers: 2^3 × 3 = 24, so the LCM of 8 and 12 is 24."
         },
         "templateId": "WHL-7.15/t-exam-hence-scaled",
         "numbers": [
@@ -7952,6 +8796,11 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "25",
+          "23",
+          "42"
         ]
       },
       {
@@ -7970,7 +8819,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 8 and 6 is 24."
+          "WHL-7.15/s1": "8 = 2^3 and 6 = 2 × 3.",
+          "WHL-7.15/s4": "Highest powers: 2^3 × 3 = 24, so the LCM of 8 and 6 is 24."
         },
         "templateId": "WHL-7.15/t-exam-hence-scaled",
         "numbers": [
@@ -8002,6 +8852,11 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "25",
+          "23",
+          "42"
         ]
       },
       {
@@ -8020,7 +8875,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 12 and 10 is 60."
+          "WHL-7.15/s1": "12 = 2^2 × 3 and 10 = 2 × 5.",
+          "WHL-7.15/s4": "Highest powers: 2^2 × 3 × 5 = 60, so the LCM of 12 and 10 is 60."
         },
         "templateId": "WHL-7.15/t-exam-hence-scaled",
         "numbers": [
@@ -8052,6 +8908,12 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "61",
+          "59",
+          "70",
+          "50"
         ]
       },
       {
@@ -8070,7 +8932,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 6 and 10 is 30."
+          "WHL-7.15/s1": "6 = 2 × 3 and 10 = 2 × 5.",
+          "WHL-7.15/s4": "Highest powers: 2 × 3 × 5 = 30, so the LCM of 6 and 10 is 30."
         },
         "templateId": "WHL-7.15/t-exam-hence-scaled",
         "numbers": [
@@ -8102,6 +8965,13 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "31",
+          "29"
+        ],
+        "partials": [
+          "6"
         ]
       },
       {
@@ -8120,7 +8990,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 8 and 10 is 40."
+          "WHL-7.15/s1": "8 = 2^3 and 10 = 2 × 5.",
+          "WHL-7.15/s4": "Highest powers: 2^3 × 5 = 40, so the LCM of 8 and 10 is 40."
         },
         "templateId": "WHL-7.15/t-exam-hence-scaled",
         "numbers": [
@@ -8152,6 +9023,10 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "41",
+          "39"
         ]
       },
       {
@@ -8170,7 +9045,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 6 and 9 is 18."
+          "WHL-7.15/s1": "6 = 2 × 3 and 9 = 3^2.",
+          "WHL-7.15/s4": "Highest powers: 2 × 3^2 = 18, so the LCM of 6 and 9 is 18."
         },
         "templateId": "WHL-7.15/t-exam-hence-scaled",
         "numbers": [
@@ -8220,7 +9096,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 12 and 10 is 60."
+          "WHL-7.15/s1": "12 = 2^2 × 3 and 10 = 2 × 5.",
+          "WHL-7.15/s4": "Highest powers: 2^2 × 3 × 5 = 60, so the LCM of 12 and 10 is 60."
         },
         "templateId": "WHL-7.15/t-exam-hence-scaled",
         "numbers": [
@@ -8252,6 +9129,12 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "61",
+          "59",
+          "70",
+          "50"
         ]
       },
       {
@@ -8270,7 +9153,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 9 and 12 is 36."
+          "WHL-7.15/s1": "9 = 3^2 and 12 = 2^2 × 3.",
+          "WHL-7.15/s4": "Highest powers: 2^2 × 3^2 = 36, so the LCM of 9 and 12 is 36."
         },
         "templateId": "WHL-7.15/t-exam-hence-scaled",
         "numbers": [
@@ -8302,6 +9186,11 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "37",
+          "35",
+          "63"
         ]
       },
       {
@@ -8320,7 +9209,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 12 and 8 is 24."
+          "WHL-7.15/s1": "12 = 2^2 × 3 and 8 = 2^3.",
+          "WHL-7.15/s4": "Highest powers: 2^3 × 3 = 24, so the LCM of 12 and 8 is 24."
         },
         "templateId": "WHL-7.15/t-exam-hence-scaled",
         "numbers": [
@@ -8352,6 +9242,11 @@
               "WHL-7.15"
             ]
           }
+        ],
+        "nearOk": [
+          "25",
+          "23",
+          "42"
         ]
       },
       {
@@ -8370,7 +9265,8 @@
         ],
         "form": null,
         "whys": {
-          "WHL-7.15/s4": "The LCM of 9 and 6 is 18."
+          "WHL-7.15/s1": "9 = 3^2 and 6 = 2 × 3.",
+          "WHL-7.15/s4": "Highest powers: 2 × 3^2 = 18, so the LCM of 9 and 6 is 18."
         },
         "templateId": "WHL-7.15/t-exam-hence-scaled",
         "numbers": [

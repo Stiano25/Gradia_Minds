@@ -48,11 +48,11 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 ## Mistake map
 | ID | Wrong answer (for the maize question) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| WHL-7.04/m1 | 81000 | stopped after the total and never did the last step (here: dividing into bags) | s3 | ROOT-long-division | "That is only the first step. Read the last sentence again: what does the question ask you to find?" |
-| WHL-7.04/m2 | 50 | left out one of the numbers (here: the 18 days) and divided one day by 90 | s1 | WHL-7.04 | "Underline every number in the question. Did your calculation use all of them?" |
-| WHL-7.04/m3 | 250 | used the wrong operation: divided 4,500 by 18 (or added) instead of multiplying | s1 | WHL-7.04 | "Each day gives the same amount, and we want all the days together. Is the total bigger or smaller than one day?" |
-| WHL-7.04/m4 | 9000 | divided by 9 instead of 90, losing a zero | s3 | ROOT-long-division | "Round to check: is your answer about the size you expect? Count the zeros in the number you divide by." |
-| WHL-7.04/m5 | 7290000 | multiplied by the size of one bag instead of dividing into bags | s1 | WHL-7.04 | "Putting things into bags makes fewer bags than kilograms. Should the answer be bigger or smaller than the total?" |
+| WHL-7.04/m1 | 81000 | stopped early and did not do the last step | s3 | ROOT-long-division | "That is only the first step. Read the last sentence again: what does the question ask you to find?" |
+| WHL-7.04/m2 | 50 | left out one of the numbers or one of the steps | s1 | WHL-7.04 | "Underline every number in the question. Did your calculation use all of them?" |
+| WHL-7.04/m3 | 250 | used the wrong operation | s1 | WHL-7.04 | "Each day gives the same amount, and we want all the days together. Is the total bigger or smaller than one day?" |
+| WHL-7.04/m4 | 9000 | made a mistake with the zeros when dividing | s3 | ROOT-long-division | "Round to check: is your answer about the size you expect? Count the zeros in the number you divide by." |
+| WHL-7.04/m5 | 7290000 | multiplied instead of dividing | s1 | WHL-7.04 | "Putting things into bags makes fewer bags than kilograms. Should the answer be bigger or smaller than the total?" |
 
 ## Wording variations
 "Find the total", "How many ... altogether", "How much is left", "How many ... are needed", "Share equally among", "Work out the number of ... that can be filled".

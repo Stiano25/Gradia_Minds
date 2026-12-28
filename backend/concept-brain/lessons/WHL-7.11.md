@@ -50,10 +50,10 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 | ID | Wrong answer (for 74d) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
 | WHL-7.11/m1 | 7 | used only the digit sum test (7 + 4 + 7 = 18) and skipped the even check | s1 | WHL-7.08 | "747 ends in 7. Is it even? 6 is in the 2 times table, so the number must be even." |
-| WHL-7.11/m2 | 8 | picked the biggest even digit and never added the digits | s3 | WHL-7.09 | "748: add the digits, 7 + 4 + 8 = 19. Is 19 in the 3 times table?" |
-| WHL-7.11/m3 | 6 | thought the last digit must be 6 | s4 | WHL-7.11 | "The 6 times table ends in 6, 2, 8, 4, 0. Test for 2 and for 3 instead." |
-| WHL-7.11/m4 | 1 | found the digit for the 3 test and forgot the even check | s1 | WHL-7.08 | "741 is odd. Is an odd number ever in the 6 times table?" |
-| WHL-7.11/m5 | 0 | took 0 as even and 'divisible by everything' without adding digits | s2 | ROOT-add-several-digits | "740: 7 + 4 + 0 = 11. Is 11 in the 3 times table?" |
+| WHL-7.11/m2 | 8 | checked for an even digit only and did not add the digits | s3 | WHL-7.09 | "748: add the digits, 7 + 4 + 8 = 19. Is 19 in the 3 times table?" |
+| WHL-7.11/m3 | 6 | thought the number must end in six | s4 | WHL-7.11 | "The 6 times table ends in 6, 2, 8, 4, 0. Test for 2 and for 3 instead." |
+| WHL-7.11/m4 | 1 | used only the test for three | s1 | WHL-7.08 | "741 is odd. Is an odd number ever in the 6 times table?" |
+| WHL-7.11/m5 | 0 | answered zero without checking both tests | s2 | ROOT-add-several-digits | "740: 7 + 4 + 0 = 11. Is 11 in the 3 times table?" |
 
 ## Wording variations
 "Is it divisible by 6?", "Is it a multiple of 6?", "Test whether 6 divides the number exactly", "Find the digit that makes it divisible by 6", "Which of these are divisible by 6? ... which are not?", "Without dividing, show that ...".

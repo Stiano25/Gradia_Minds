@@ -192,6 +192,19 @@ export interface FamilyCertificate {
   issuedAt: string
 }
 
+export interface ParentStuckLesson {
+  /** The gap name as the weekly report lists it. */
+  title: string
+  /** The lesson whose saved answers show the problem. */
+  nodeId: string
+  tries: { total: number }
+  mistakes: {
+    mistakeId: string
+    count: number
+    examples: { questionId: string; prompt: string; typedAnswer: string; failingStepId: string | null }[]
+  }[]
+}
+
 export interface ParentWeeklyReport {
   child: Pick<ParentChild, 'id' | 'name' | 'grade'>
   weekStart: string
@@ -731,6 +744,8 @@ class ApiClient {
       this.request<LearnerLessonCatalog>(`/parent/child/${encodeURIComponent(childId)}/lesson-catalog`),
     getChildWeeklyReport: (childId: string) =>
       this.request<ParentWeeklyReport>(`/parent/child/${encodeURIComponent(childId)}/weekly-report`),
+    getChildStuckLessons: (childId: string) =>
+      this.request<{ lessons: ParentStuckLesson[] }>(`/parent/child/${encodeURIComponent(childId)}/stuck-lessons`),
     respondToWeeklyAction: (childId: string, response: 'we_did_it' | 'not_yet') =>
       this.request<{ recorded: boolean; alreadyRecorded: boolean }>(
         `/parent/child/${encodeURIComponent(childId)}/weekly-action`,
@@ -811,6 +826,7 @@ class ApiClient {
       birthYear?: number;
       avatar?: string;
       consent: boolean;
+      notice_version: string;
       gradiaId?: string;
     }, parentProfileToken?: string) =>
       this.request<{ message: string; child: FamilyProfile }>('/profiles/children', {
@@ -821,11 +837,13 @@ class ApiClient {
 
     updateChild: (
       childId: string,
-      data: { name?: string; avatar?: string; grade?: number }
+      data: { name?: string; avatar?: string; grade?: number; gradiaId?: string },
+      parentProfileToken?: string
     ) =>
       this.request<{ message: string; child: FamilyProfile }>(`/profiles/children/${childId}`, {
         method: 'PATCH',
         body: JSON.stringify(data),
+        ...(parentProfileToken ? { headers: { Authorization: `Bearer ${parentProfileToken}` } } : {}),
       }),
 
     resetPin: (targetProfileId: string, data: { password: string; newPin: string }) =>

@@ -99,6 +99,40 @@ export function format(a, opts = {}) {
   }
 }
 
+// ---- forms a question's wording rules out ----
+// The player treats an equal value outside `accepted` as "right value, wrong form" (a nudge, not a wrong).
+const AS_DECIMAL = /\b(?:as|to|into) a (?:terminating )?decimal\b(?! places?)|\bin decimal form\b/i;
+const EITHER_FORM = /fraction or (?:a )?decimal|decimal or (?:a )?fraction/i;
+const AS_IMPROPER = /\b(?:as|to|into) an improper fraction\b/i;
+// "as a mixed number" alone wants a mixed number; "a fraction or a mixed number" takes either, but not a decimal.
+const AS_MIXED = /\b(?:(?:as|to|into) a|type (?:a|the)) mixed number\b/i;
+const AS_FRACTION = /\b(?:as|to|into|type|give) (?:a|the|one) (?:(?:simplest|greater|smaller|single) )?fraction\b|\bwhat fraction\b|\bfraction or (?:a )?mixed number\b/i;
+const OR_MIXED = /\bfraction or (?:a )?mixed number\b/i;
+const ASKS_ROUNDING = /decimal places?\b|\bd\.p\b|significant figures?\b|\bs\.f\b/i;
+
+// Returns { accepted, round }: the accepted forms the wording allows, and the rounding spec with the
+// number of places to insist on when the shown answer ends in a zero (4.70 must not pass as 4.7).
+export function formsAsked(prompt, answer, accepted, round) {
+  const zero = /^-?\d[\d,]*\.(\d*0)$/.exec(answer);
+  const places = zero && (round || ASKS_ROUNDING.test(prompt)) ? zero[1].length : null;
+  let keep = () => true;
+  if (places !== null || (AS_DECIMAL.test(prompt) && !EITHER_FORM.test(prompt) && /^-?\d+\.\d+$/.test(answer))) {
+    keep = (f) => !f.includes('/');
+  } else if (AS_IMPROPER.test(prompt) && /^-?\d+\/\d+$/.test(answer)) {
+    keep = (f) => /^[-−]?\d+\/\d+$/.test(f);
+  } else if (answer.includes('/') && !EITHER_FORM.test(prompt)) {
+    if (AS_MIXED.test(prompt) && !OR_MIXED.test(prompt) && /^[-−]?\d+ \d+\/\d+$/.test(answer)) {
+      keep = (f) => /^[-−]?\d+ \d+\/\d+$/.test(f);
+    } else if (AS_FRACTION.test(prompt) || AS_MIXED.test(prompt)) {
+      keep = (f) => !f.includes('.');
+    }
+  }
+  return {
+    accepted: accepted.filter((f) => f === answer || keep(f)),
+    round: places === null ? round : { ...round, places },
+  };
+}
+
 // ---- parsing what a learner types ----
 export function parseRat(input) {
   const s = norm(input);

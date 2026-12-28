@@ -34,6 +34,7 @@
       ]}
     },
     {
+      "steps": ["s2"],
       "instruction": "What did we do to the indices?",
       "big": [[{"t":"2","role":"base","id":"a-base"},{"t":"^7","role":"index","id":"a-idx"},{"t":" ÷ "},{"t":"2","role":"base","id":"b-base"},{"t":"^3","role":"index","id":"b-idx"}]],
       "check": {"choices": [
@@ -44,6 +45,7 @@
       "rule": {"text":"Same base?\nSubtract the indices.\nTop minus bottom.","say":"Divide: subtract the bottom index from the top."}
     },
     {
+      "stepsInExample": ["s3"],
       "instruction": "Letters and numbers. [[Press]] each button.",
       "big": [[{"t":"12","id":"n1"},{"t":"a","role":"base","id":"a-base"},{"t":"^8","role":"index","id":"a-idx"},{"t":" ÷ "},{"t":"4","id":"n2"},{"t":"a","role":"base","id":"b-base"}]],
       "reveal": [
@@ -72,6 +74,7 @@
       ]}
     },
     {
+      "steps": ["s1"],
       "instruction": "Bases differ. Work out 2^5 ÷ 3^2.",
       "big": [[{"t":"2","role":"base","id":"a-base"},{"t":"^5","role":"index","id":"a-idx"},{"t":" ÷ "},{"t":"3","role":"base","id":"b-base"},{"t":"^2","role":"index","id":"b-idx"}]],
       "check": {"choices": [
@@ -100,6 +103,7 @@
       ]}
     },
     {
+      "steps": ["s2"],
       "instruction": "Evaluate 2^7 ÷ 2^3.",
       "big": [[{"t":"2","role":"base","id":"a-base"},{"t":"^7","role":"index","id":"a-idx"},{"t":" ÷ "},{"t":"2","role":"base","id":"b-base"},{"t":"^3","role":"index","id":"b-idx"}]],
       "check": {"choices": [
@@ -110,6 +114,7 @@
       ]}
     },
     {
+      "steps": ["s2"],
       "instruction": "Which subtraction is right for p^7 ÷ p^3?",
       "big": [[{"t":"p","role":"base","id":"a-base"},{"t":"^7","role":"index","id":"a-idx"},{"t":" ÷ "},{"t":"p","role":"base","id":"b-base"},{"t":"^3","role":"index","id":"b-idx"}]],
       "check": {"choices": [

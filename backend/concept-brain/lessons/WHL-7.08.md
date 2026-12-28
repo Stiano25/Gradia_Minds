@@ -48,9 +48,9 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 ## Mistake map
 | ID | Wrong answer (for the check question) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| WHL-7.08/m1 | 3870 | thought a number divisible by 5 must end in 0, so mixed 5 with 10 | WHL-7.08/s3 | WHL-7.08 | "3 865 ends in 5 and 5 passes the test for 5. Is there a smaller one that works?" |
-| WHL-7.08/m2 | 3864 | took the next even number, using the test for 2 | WHL-7.08/s2 | WHL-7.08, WHL-7.06 | "3 864 ends in 4. Does 5 go into it exactly? Check 3 864 ÷ 5." |
-| WHL-7.08/m3 | 3867 (3 862 + 5) | added 5 to the number | WHL-7.08/s3 | WHL-7.08 | "Adding 5 does not keep you on the 5 table. Look for a 0 or 5 at the end." |
+| WHL-7.08/m1 | 3870 | mixed up the test for five with the test for ten | WHL-7.08/s3 | WHL-7.08 | "3 865 ends in 5 and 5 passes the test for 5. Is there a smaller one that works?" |
+| WHL-7.08/m2 | 3864 | used the test for two when the question asked about five or ten | WHL-7.08/s2 | WHL-7.08, WHL-7.06 | "3 864 ends in 4. Does 5 go into it exactly? Check 3 864 ÷ 5." |
+| WHL-7.08/m3 | 3867 (3 862 + 5) | added to or took from the number instead of finding the next one that passes | WHL-7.08/s3 | WHL-7.08 | "Adding 5 does not keep you on the 5 table. Look for a 0 or 5 at the end." |
 | WHL-7.08/m4 | 3860 | went down to a number ending in 0 | WHL-7.08/s4 | WHL-7.08 | "3 860 is smaller than 3 862. The question asks for bigger." |
 
 ## Wording variations

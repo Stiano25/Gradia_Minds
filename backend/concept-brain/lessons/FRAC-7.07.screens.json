@@ -25,13 +25,14 @@
     {
       "instruction": "Why is 2/3 not its own reciprocal?",
       "check": {"choices": [
-        {"t":"2/3 × 2/3 = 4/9, not 1","ok":true,"why":"Yes. Only 1 has itself as reciprocal."},
-        {"t":"the swap gives 3/2","why":"True. The swap gives 3/2, not 2/3."},
+        {"t":"2/3 × 2/3 = 4/9, not 1","ok":true,"why":"Yes. Only 1 and -1 are their own reciprocals."},
+        {"t":"the swap gives 2/3 again","why":"No. The swap gives 3/2."},
         {"t":"reciprocal means opposite sign","why":"A reciprocal keeps the sign."}
       ]},
       "rule": {"text":"Swap top and bottom.\nWhole numbers: write over 1 first.\nCheck: it times the number gives 1.","say":"Swap the top and the bottom, then check it gives 1."}
     },
     {
+      "steps": ["s1"],
       "instruction": "What is the reciprocal of 4/9?",
       "check": {"choices": [
         {"t":"9/4","ok":true,"why":"Yes. 4/9 × 9/4 = 1."},
@@ -40,6 +41,7 @@
       ]}
     },
     {
+      "steps": ["s2"],
       "instruction": "What is the reciprocal of 6?",
       "check": {"choices": [
         {"t":"1/6","ok":true,"why":"Yes. 6 = 6/1, swap to 1/6."},
@@ -58,6 +60,7 @@
       ]
     },
     {
+      "steps": ["s3"],
       "instruction": "7/10 times 10/7 gives what?",
       "check": {"choices": [
         {"t":"1","ok":true,"why":"Yes. 70/70 = 1, so they are reciprocals."},
@@ -66,6 +69,7 @@
       ]}
     },
     {
+      "steps": ["s4"],
       "instruction": "What is the reciprocal of 1/7?",
       "check": {"choices": [
         {"t":"7","ok":true,"why":"Yes. 1/7 swaps to 7/1 = 7."},
@@ -103,12 +107,12 @@
       "instruction": "Stage done. Here is what you found.",
       "big": [
         [{"t":"2/3 × 3/2 = 1","id":"res"}],
-        [{"t":"3/8 × 8/3 = 1","id":"res2"}]
+        [{"t":"4/1 × 1/4 = 1","id":"res2"}]
       ],
       "recap": [
         {"text":"swap the top and the bottom","targets":["res"],"side":"above","tilt":-3},
-        {"text":"whole numbers: write over 1, then swap","targets":["res","res2"],"tone":"green","side":"below","tilt":2},
-        {"text":"check: the product is exactly 1","targets":["res2"],"tone":"green","side":"below","tilt":-2,"show":1}
+        {"text":"whole numbers: write over 1, then swap","targets":["res2"],"tone":"green","side":"below","tilt":2,"show":1},
+        {"text":"check: the product is exactly 1","targets":["res2"],"tone":"green","side":"below","tilt":-2}
       ]
     }
   ],

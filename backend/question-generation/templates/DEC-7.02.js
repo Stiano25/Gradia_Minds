@@ -35,21 +35,15 @@ const NAMES = ['Chebet', 'Otieno', 'Mwende', 'Wanjiku', 'Kamau', 'Achieng', 'Kip
 
 // The whole part and the part after the point, as integers: 235 with p = 2 is 2 and 35.
 const splitOf = (n, p) => ({ whole: Math.floor(n / pow10(p)), frac: n % pow10(p) });
-// The sense check of the lesson: 3.45 rounds to 3, and 0.35 rounds to 0.4.
-function nearOf(n, p) {
-  const a = Number(dec(n, p));
-  return a >= 1 ? Math.round(a) : Math.round(a * 10) / 10;
-}
-
 // Number-filled why lines for the four steps, worked out from the question's own numbers.
 function productWhy(n, p, f) {
   const prod = n * f;
-  const nr = nearOf(n, p);
+  const lo = splitOf(n, p).whole; // the decimal lies between lo and lo + 1
   return {
     [S(1)]: `Without the point: ${n} × ${f} = ${prod}.`,
     [S(2)]: `You counted ${placesWord(p)} in ${dec(n, p)}.`,
     [S(3)]: `${n} × ${f} = ${prod}. Then give it ${placesWord(p)}: ${numText(prod, p)}.`,
-    [S(4)]: `You rounded ${dec(n, p)} to ${nr}, and ${nr} × ${f} is near ${numText(prod, p)}.`,
+    [S(4)]: `${dec(n, p)} is between ${lo} and ${lo + 1}, so the answer is between ${lo} × ${f} = ${lo * f} and ${lo + 1} × ${f} = ${(lo + 1) * f}.`,
   };
 }
 
@@ -97,10 +91,12 @@ function scalePart(n, p, f, mult, prompt, extra = {}) {
   const scaled = [1, 2, 3, 4].map((id) =>
     wrong[id] ? { value: rat(wrong[id].value.n * mult, wrong[id].value.d), mistake: wrong[id].mistake } : null,
   );
+  const line = `You multiplied your answer to (a) by ${mult}: ${numText(n * f, p)} × ${mult} = ${numText(n * f * mult, p)}.`;
   return {
     ...extra,
     prompt,
     answer,
+    why: Object.fromEntries([1, 2, 3, 4].map((i) => [S(i), line])),
     check: rat(Math.round(Number(dec(n, p)) * f * mult * pow10(p)), pow10(p)),
     distractors: take(answer, scaled),
   };
@@ -272,7 +268,7 @@ export default {
           parts: [
             prodPart(n, p, f, 'Work out the total length of the ribbons, in metres.', [1, 2, 4, 3], { label: '(a)', marks: 2 }),
             scalePart(n, p, f, 10, 'Hence, find the total length of 10 times as many ribbons.', { label: '(b)', marks: 1 }),
-            scalePart(n, p, f, 2, 'Hence, find the total length of twice as many ribbons.', { label: '(c)', marks: 2 }),
+            scalePart(n, p, f, 2, 'Hence, find the total length of twice as many ribbons as in (a).', { label: '(c)', marks: 2 }),
           ],
         };
       },

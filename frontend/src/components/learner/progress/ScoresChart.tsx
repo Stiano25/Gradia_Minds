@@ -1,3 +1,4 @@
+import { Fx } from '@/components/learner/lessonplayer/mathFraction'
 import type { CSSProperties } from 'react'
 import '@/styles/learner-states.css'
 
@@ -29,7 +30,7 @@ export const ScoresChart = ({ points }: { points: ScorePoint[] }) => (
     <ol className="ls-bars">
       {points.map((p, i) => (
         <li key={i} style={{ '--score': p.score, '--bar': colourFor(p.score) } as CSSProperties}>
-          <span className="ls-bar-t">{p.title}</span>
+          <span className="ls-bar-t"><Fx text={p.title} /></span>
           <span className="ls-bar-plot">
             <b>{p.score}%</b>
             <i aria-hidden />

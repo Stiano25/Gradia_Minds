@@ -19,7 +19,7 @@
       "reveals": [
         "INT-9.02"
       ],
-      "feedback": "Look at the pattern: the answers were going up. Two negatives make a positive."
+      "feedback": "Two minus signs multiplied together give a positive answer."
     },
     {
       "id": "INT-9.02/m2",
@@ -29,7 +29,7 @@
         "INT-9.01",
         "ROOT-multiplication-as-repeated-addition"
       ],
-      "feedback": "The question says multiply, not add."
+      "feedback": "You need to multiply here, not add."
     },
     {
       "id": "INT-9.02/m3",
@@ -38,7 +38,7 @@
       "reveals": [
         "INT-9.01"
       ],
-      "feedback": "The question says multiply, not subtract."
+      "feedback": "You need to multiply here, not subtract."
     },
     {
       "id": "INT-9.02/m4",
@@ -68,7 +68,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Work out 2 × (-4).",
+          "prompt": "Work out 2 × (−4).",
           "why": {
             "INT-9.02/s1": "Multiply without the signs first: 2 x 4 = 8.",
             "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -148,7 +148,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Multiply (-3) by (-4).",
+          "prompt": "Multiply (−3) by (−4).",
           "why": {
             "INT-9.02/s1": "Multiply without the signs first: 3 x 4 = 12.",
             "INT-9.02/s2": "The signs were the same, so the answer is positive."
@@ -231,7 +231,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Find the product of 5 and (-4).",
+          "prompt": "Find the product of 5 and (−4).",
           "why": {
             "INT-9.02/s1": "Multiply without the signs first: 5 x 4 = 20.",
             "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -313,7 +313,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Work out (-6)(-8).",
+          "prompt": "Work out (−6)(−8).",
           "why": {
             "INT-9.02/s1": "Multiply without the signs first: 6 x 8 = 48.",
             "INT-9.02/s2": "The signs were the same, so the answer is positive."
@@ -396,7 +396,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "What is (-14) times 6?",
+          "prompt": "What is (−14) times 6?",
           "why": {
             "INT-9.02/s1": "Multiply without the signs first: 14 x 6 = 84.",
             "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -476,7 +476,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Multiply (-8) × (-9).",
+          "prompt": "Multiply (−8) × (−9).",
           "why": {
             "INT-9.02/s1": "Multiply without the signs first: 8 x 9 = 72.",
             "INT-9.02/s2": "The signs were the same, so the answer is positive."
@@ -558,7 +558,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Work out 5 × (-5) × (-4). Do it in two steps.",
+          "prompt": "Work out 5 × (−5) × (−4). Do it in two steps.",
           "why": {
             "INT-9.02/s1": "Multiply without the signs first: 5 x 5 x 4 = 100."
           },
@@ -728,7 +728,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Ruth owes KSh 22 to each of 3 friends. A debt counts as a negative amount, so each debt is (-22). Work out 3 × (-22) to find her total in debts. Leave out the units when you type.",
+          "prompt": "Ruth owes KSh 22 to each of 3 friends. A debt counts as a negative amount, so each debt is (−22). Work out 3 × (−22) to find her total in debts. Leave out the units when you type.",
           "why": {
             "INT-9.02/s1": "Multiply without the signs first: 3 x 22 = 66.",
             "INT-9.02/s2": "The signs were different, so the answer is negative."
@@ -815,11 +815,11 @@
         "r": 4,
         "t": 4
       },
-      "stem": "Sarah is a diver at -5 m, which is 5 m below the surface. She descends 4 m each minute for 4 minutes.",
+      "stem": "Sarah is a diver at −5 m, which is 5 m below the surface. She descends 4 m each minute for 4 minutes.",
       "parts": [
         {
           "label": "(a)",
-          "prompt": "Write down the total change in her depth. Leave out the units when you type.",
+          "prompt": "Write down the total change in her depth. Going down is a negative change. Leave out the units when you type.",
           "marks": 1,
           "why": {
             "INT-9.02/s1": "Multiply without the signs first: 4 x 4 = 16.",
@@ -895,6 +895,11 @@
           "label": "(b)",
           "prompt": "Find her final depth. Use a negative number for below the surface. Leave out the units when you type.",
           "marks": 2,
+          "why": {
+            "INT-9.02/s1": "You added the change to the start depth: (−5) + (−16) = −21.",
+            "INT-9.02/s2": "You added the change to the start depth: (−5) + (−16) = −21.",
+            "INT-9.02/s3": "You added the change to the start depth: (−5) + (−16) = −21."
+          },
           "unit": {
             "want": "m",
             "choices": [
@@ -980,7 +985,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Work out (-16) × (-5).",
+          "prompt": "Work out (−16) × (−5).",
           "marks": 2,
           "why": {
             "INT-9.02/s1": "Multiply without the signs first: 16 x 5 = 80.",
@@ -1063,7 +1068,7 @@
       "parts": [
         {
           "label": "(a)",
-          "prompt": "Work out (-5) × (-4).",
+          "prompt": "Work out (−5) × (−4).",
           "marks": 1,
           "why": {
             "INT-9.02/s1": "Multiply without the signs first: 5 x 4 = 20.",
@@ -1129,7 +1134,7 @@
         },
         {
           "label": "(b)",
-          "prompt": "Use your answer to (a) to work out (-5) × (-4) × (-3).",
+          "prompt": "Use your answer to (a) to work out (−5) × (−4) × (−3).",
           "marks": 2,
           "answer": {
             "value": {
@@ -1285,6 +1290,11 @@
           "label": "(b)",
           "prompt": "Her balance was KSh 106 before the transfers. Find her balance after the fees. Leave out the units when you type.",
           "marks": 2,
+          "why": {
+            "INT-9.02/s1": "You added the change to the start balance: 106 + (−90) = 16.",
+            "INT-9.02/s2": "You added the change to the start balance: 106 + (−90) = 16.",
+            "INT-9.02/s3": "You added the change to the start balance: 106 + (−90) = 16."
+          },
           "unit": {
             "want": "KSh",
             "choices": [

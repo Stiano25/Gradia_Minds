@@ -160,21 +160,21 @@ export default {
       did: 'treated the recurring decimal as if it stopped after the digits shown',
       step: S(2),
       reveals: ['DEC-7.01'],
-      feedback: 'A decimal that stops is over 100 (or over 10). This one goes on for ever, so it is bigger than that. Multiply by 100 and subtract.',
+      feedback: 'This decimal goes on for ever, so it is bigger than one that stops. Give it a letter name, multiply, then subtract.',
     },
     [M(2)]: {
       id: M(2),
       did: 'divided by 9 whatever the length of the repeating block',
       step: S(2),
       reveals: [N],
-      feedback: 'Count the digits in the block. One digit gives 10 − 1 = 9, two digits give 100 − 1 = 99, not 9.',
+      feedback: 'Count the digits that repeat. The number of nines must match.',
     },
     [M(3)]: {
       id: M(3),
       did: 'used one nine too many for the block',
       step: S(3),
       reveals: [N],
-      feedback: 'How many x are left after the subtraction? 100x − x = 99x, whatever the digits in the block.',
+      feedback: 'You used too many nines. Use one nine for each digit that repeats.',
     },
     [M(4)]: {
       id: M(4),
@@ -188,7 +188,7 @@ export default {
       did: 'turned the fraction upside down',
       step: S(4),
       reveals: ['LINEQ-7.02'],
-      feedback: 'That fraction is bigger than 1, but a proper recurring decimal is less than 1. Solve the line properly: x = the number left over ÷ the nines.',
+      feedback: 'You turned the fraction upside down. The number left after you subtract goes on the top.',
     },
     [M(6)]: {
       id: M(6),
@@ -335,11 +335,11 @@ export default {
         const ex = ex0('', p.block);
         const late = ex0(p.block[0], p.block[1]);
         return {
-          stem: `Imagine Baraka runs the same stretch of track again and again, so the fraction of a lap he has run grows 0.${p.block}, 0.${p.block}${p.block}, ...`,
+          stem: `Imagine a timer app shows 0.${p.block}${p.block}${p.block}... of a lap.`,
           context: 'laps',
           parts: [
             fracPart(0, '', p.block, `(a) Write ${ex} as a fraction in its simplest form.`, { why: S(3), marks: 2, rot: 5 }),
-            fracPart(0, p.block[0], p.block[1], `(b) On the next lap Baraka has covered 0.${p.block[0]} of a lap and then the ${p.block[1]} repeats from there, giving ${late}. Write ${late} as a fraction in its simplest form.`, { why: S(1), marks: 2, rot: 0 }),
+            fracPart(0, p.block[0], p.block[1], `(b) Later the app shows ${late} of a lap. Only the ${p.block[1]} repeats. Write ${late} as a fraction in its simplest form.`, { why: S(1), marks: 2, rot: 0 }),
           ],
         };
       },

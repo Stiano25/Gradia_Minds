@@ -140,8 +140,8 @@ function exprPart(nd, prompt, extra = {}) {
       : `There was no add or subtract left outside the brackets.`,
     [S(5)]:
       ans.d === 1
-        ? `Your answer came out as the whole number ${pair(ans)}, in simplest form with the units put back.`
-        : `In simplest form the answer is ${mixedTxt(ans)}, with the units put back.`,
+        ? `Your answer came out as the whole number ${pair(ans)}, in simplest form.`
+        : `In simplest form the answer is ${mixedTxt(ans)}.`,
   };
   const cands = [
     { value: evFlat(nd), mistake: M(1) },
@@ -151,6 +151,23 @@ function exprPart(nd, prompt, extra = {}) {
   ].filter((c) => c && c.value && c.value.d > 0 && c.value.n > 0);
   const seed = (root.op === '÷' ? 3 : 0) + ans.n + ans.d;
   return { ...extra, prompt, answer: ans, check, why, distractors: take(ans, rotate(cands, seed), 4) };
+}
+
+// Only full plots count, so the division is rounded down.
+function fullPlots(nd, prompt, extra = {}) {
+  const exact = exprPart(nd, prompt);
+  const q = exact.answer;
+  const n = Math.floor(q.n / q.d);
+  const check = rat((exact.check.n - (exact.check.n % exact.check.d)) / exact.check.d);
+  const why = {
+    ...exact.why,
+    [S(5)]: q.d === 1 ? `The division gives ${n} exactly, so that is ${n} full plots.` : `The division gives ${mixedTxt(q)}. Only full plots count, so the answer is ${n}.`,
+  };
+  return { ...extra, prompt, answer: rat(n), check, why, distractors: take(rat(n), [
+    q.d !== 1 && { value: q, mistake: M(5) },
+    q.d !== 1 && { value: rat(n + 1), mistake: M(5) },
+    ...exact.distractors,
+  ].filter(Boolean), 4) };
 }
 
 export default {
@@ -185,6 +202,13 @@ export default {
       step: S(1),
       reveals: ['ROOT-mixed-numbers-to-improper-fractions'],
       feedback: 'Multiply the whole number by the bottom, then add the top. How many pieces are in the whole number?',
+    },
+    [M(5)]: {
+      id: M(5),
+      did: 'did not round down to full plots',
+      step: S(5),
+      reveals: ['FRAC-8.03'],
+      feedback: 'Only full plots count. A part of a plot is not a full plot, so round down.',
     },
   },
   templates: [
@@ -274,11 +298,16 @@ export default {
       band: 'standard',
       kind: 'plain',
       wording: 'Calculate',
-      sample: (rng) => ({
-        a: frac(rng, [2, 3], 1),
-        b: frac(rng, [3, 4], rng.int(2, 3)),
-        c: proper(rng, [3, 4]),
-      }),
+      sample: (rng) => {
+        for (let i = 0; i < 100; i++) {
+          const a = frac(rng, [2, 3], 1);
+          const b = frac(rng, [3, 4], rng.int(2, 3));
+          const c = proper(rng, [3, 4]);
+          // a whole number answer cannot be given as a mixed number
+          if (ev(op('×', leaf(a), br(op('-', leaf(b), leaf(c))))).d !== 1) return { a, b, c };
+        }
+        return { a: { w: 1, n: 1, d: 2 }, b: { w: 2, n: 1, d: 4 }, c: { w: 0, n: 1, d: 3 } };
+      },
       build({ a, b, c }) {
         const nd = br(op('×', leaf(a), br(op('-', leaf(b), leaf(c)))));
         return {
@@ -340,12 +369,19 @@ export default {
       band: 'exam',
       kind: 'word',
       wording: 'Farmer with plots',
-      sample: (rng) => ({
-        total: frac(rng, [2], rng.int(7, 9)),
-        u1: frac(rng, [4], rng.int(2, 3)),
-        u2: frac(rng, [4], 1),
-        plot: frac(rng, [2, 4], 1),
-      }),
+      sample: (rng) => {
+        // the land left must hold at least one full plot
+        for (;;) {
+          const x = {
+            total: frac(rng, [2], rng.int(7, 9)),
+            u1: frac(rng, [4], rng.int(2, 3)),
+            u2: frac(rng, [4], 1),
+            plot: frac(rng, [2, 4], 1),
+          };
+          const q = ev(br(op('÷', restTree(x.total, x.u1, x.u2), leaf(x.plot))));
+          if (q.n >= q.d) return x;
+        }
+      },
       build({ total, u1, u2, plot }) {
         const rest = restTree(total, u1, u2);
         return {
@@ -354,7 +390,7 @@ export default {
           stem: `Imagine a farmer has ${mixedTxt(val(total))} hectares. He plants maize on ${mixedTxt(val(u1))} hectares and beans on ${mixedTxt(val(u2))} hectares. The rest is divided into plots of ${mixedTxt(val(plot))} hectares each.`,
           parts: [
             exprPart(rest, `Find the area of land left. Type the answer in hectares.`, { label: 'a', marks: 2 }),
-            exprPart(br(op('÷', rest, leaf(plot))), `Hence find how many plots the farmer makes.`, {
+            fullPlots(br(op('÷', rest, leaf(plot))), `Hence find how many full plots the farmer makes.`, {
               label: 'b',
               marks: 2,
             }),
@@ -367,12 +403,19 @@ export default {
       band: 'exam',
       kind: 'word',
       wording: 'Ribbon for gifts',
-      sample: (rng) => ({
-        total: frac(rng, [2], rng.int(4, 6)),
-        u1: frac(rng, [4], 1),
-        u2: frac(rng, [4, 8], rng.int(0, 1) === 0 ? 1 : 1),
-        piece: unit(rng.pick([2, 4])),
-      }),
+      sample: (rng) => {
+        // pieces are counted in wholes, so the rest must cut up exactly
+        for (let i = 0; i < 200; i++) {
+          const x = {
+            total: frac(rng, [2], rng.int(4, 6)),
+            u1: frac(rng, [4], 1),
+            u2: frac(rng, [4, 8], rng.int(0, 1) === 0 ? 1 : 1),
+            piece: unit(rng.pick([2, 4])),
+          };
+          if (ev(br(op('÷', restTree(x.total, x.u1, x.u2), leaf(x.piece)))).d === 1) return x;
+        }
+        return { total: { w: 5, n: 1, d: 2 }, u1: { w: 1, n: 1, d: 4 }, u2: { w: 1, n: 3, d: 4 }, piece: unit(2) };
+      },
       build({ total, u1, u2, piece }) {
         const rest = restTree(total, u1, u2);
         return {
@@ -432,7 +475,7 @@ export default {
         return {
           wording: 'Rover battery',
           context: `rover-bat-${total.w}-${u1.w}-${piece.d}`,
-          stem: `Imagine a rover battery holds ${mixedTxt(val(total))} hours of charge. One mission uses ${mixedTxt(val(u1))} hours and another uses ${mixedTxt(val(u2))} hours. The rest is shared equally among tools that each need ${mixedTxt(val(piece))} hours.`,
+          stem: `Imagine a rover battery holds ${mixedTxt(val(total))} hours of charge. One mission uses ${mixedTxt(val(u1))} hours and another uses ${mixedTxt(val(u2))} hours. The rest is shared equally among tools that each need ${mixedTxt(val(piece))}${val(piece).n < val(piece).d ? ' of an hour' : ' hours'}.`,
           parts: [
             exprPart(rest, `How many hours of charge are left? Type the answer.`, { label: 'a', marks: 2 }),
             exprPart(br(op('÷', rest, leaf(piece))), `How many tools can share the charge that is left?`, {

@@ -931,6 +931,12 @@
           "label": "(b)",
           "prompt": "Hence, write down the value of 4.5 × 1.2.",
           "marks": 1,
+          "why": {
+            "DEC-7.03/s1": "Same digits as in (a): 45 × 12 = 540. Now use 1 + 1 = 2 decimal places.",
+            "DEC-7.03/s2": "Same digits as in (a): 45 × 12 = 540. Now use 1 + 1 = 2 decimal places.",
+            "DEC-7.03/s3": "Same digits as in (a): 45 × 12 = 540. Now use 1 + 1 = 2 decimal places.",
+            "DEC-7.03/s4": "Same digits as in (a): 45 × 12 = 540. Now use 1 + 1 = 2 decimal places."
+          },
           "answer": {
             "value": {
               "t": "rat",
@@ -1244,6 +1250,12 @@
           "label": "(b)",
           "prompt": "Hence, find how far it flies in 0.02 of a minute.",
           "marks": 1,
+          "why": {
+            "DEC-7.03/s1": "Same digits as in (a): 15 × 2 = 30. Now use 2 + 2 = 4 decimal places.",
+            "DEC-7.03/s2": "Same digits as in (a): 15 × 2 = 30. Now use 2 + 2 = 4 decimal places.",
+            "DEC-7.03/s3": "Same digits as in (a): 15 × 2 = 30. Now use 2 + 2 = 4 decimal places.",
+            "DEC-7.03/s4": "Same digits as in (a): 15 × 2 = 30. Now use 2 + 2 = 4 decimal places."
+          },
           "unit": {
             "want": "km",
             "choices": [
@@ -1408,6 +1420,12 @@
           "label": "(b)",
           "prompt": "Hence, write down the value of 2.2 × 1.6.",
           "marks": 1,
+          "why": {
+            "DEC-7.03/s1": "Same digits as in (a): 22 × 16 = 352. Now use 1 + 1 = 2 decimal places.",
+            "DEC-7.03/s2": "Same digits as in (a): 22 × 16 = 352. Now use 1 + 1 = 2 decimal places.",
+            "DEC-7.03/s3": "Same digits as in (a): 22 × 16 = 352. Now use 1 + 1 = 2 decimal places.",
+            "DEC-7.03/s4": "Same digits as in (a): 22 × 16 = 352. Now use 1 + 1 = 2 decimal places."
+          },
           "answer": {
             "value": {
               "t": "rat",

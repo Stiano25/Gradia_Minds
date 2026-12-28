@@ -6,6 +6,7 @@
       "tap": {"role":"sign","done":"Divide before you add.","notes":["÷ first"],"say":"Multiply and divide come before add and subtract.","wrong":"Tap the ÷ sign. It goes first."}
     },
     {
+      "steps": ["s2"],
       "instruction": "3.6 + 2.4 ÷ 0.4: what comes first?",
       "big": [[{"t":"3.6 + 2.4 ÷ 0.4"}]],
       "check": {"choices": [
@@ -15,6 +16,7 @@
       ]}
     },
     {
+      "stepsInExample": ["s3"],
       "instruction": "Work out 3.6 + 2.4 ÷ 0.4. [[Press]] the buttons.",
       "big": [[{"t":"3.6 + 2.4 ÷ 0.4"}]],
       "reveal": [
@@ -28,8 +30,8 @@
       "instruction": "Why is 8.4 − 0.6 × 2.5 not 19.5?",
       "check": {"choices": [
         {"t":"multiply comes before subtract","ok":true,"why":"Yes. 0.6 × 2.5 goes first."},
-        {"t":"19.5 came from left to right","why":"Left to right gives 7.8 × 2.5, which is wrong here."},
-        {"t":"0.6 × 2.5 is 1.5","why":"True: 8.4 − 1.5 = 6.9, not 19.5."}
+        {"t":"subtract comes before multiply","why":"No. Multiply comes first."},
+        {"t":"0.6 × 2.5 is 15","why":"0.6 × 2.5 is 1.5, not 15."}
       ]},
       "rule": {"text":"Brackets first.\nThen × and ÷, left to right.\nThen + and −, left to right.","say":"Multiply and divide before you add and subtract."}
     },
@@ -52,6 +54,7 @@
       ]}
     },
     {
+      "stepsInExample": ["s1"],
       "instruction": "4 pencils, 2 erasers, pay 100. [[Press]] the buttons.",
       "big": [[{"t":"100 − (4 × 12.5 + 2 × 8.75)"}]],
       "reveal": [
@@ -81,7 +84,7 @@
     {
       "instruction": "Spot the mistake.",
       "check": {"question":"Ama wrote 8.4 − 0.6 × 2.5 = 8.25. What did she do?","choices": [
-        {"t":"used 0.15 for 0.6 × 2.5","ok":true,"why":"Yes. 6 × 25 = 150, so 2 places: 1.50."},
+        {"t":"used 0.15 for 0.6 × 2.5","ok":true,"why":"Yes. 8.4 − 0.15 = 8.25. But 0.6 × 2.5 = 1.50."},
         {"t":"worked left to right","why":"That gives 19.5, not 8.25."},
         {"t":"subtracted the wrong way","why":"That gives -6.9, not 8.25."}
       ]},
@@ -107,7 +110,7 @@
     {
       "instruction": "Stage done. Here is what you found.",
       "big": [
-        [{"t":"3.6 + 2.4 ÷ 0.4 = 9.6","id":"res"}],
+        [{"t":"2.5 × (4.2 − 1.7) = 6.25","id":"res"}],
         [{"t":"8.4 − 0.6 × 2.5 = 6.9","id":"res2"}]
       ],
       "recap": [

@@ -12,26 +12,42 @@ export interface WalkthroughData {
   needFor?: string
   question: string
   tries?: { wrong: number; total: number }
-  /** The child's working, rebuilt from the known mistake pattern (not the child's own writing). */
-  wrongLines: string[]
-  wrongMark: number
-  wrongNote: string
-  rule: string
-  check: { prompt: string; options: { label: string; correct: boolean }[] }
-  fixLines: string[]
-  ask: string
+  /** The child's working, rebuilt from the known mistake pattern (not the child's own writing). Sample only. */
+  wrongLines?: string[]
+  wrongMark?: number
+  wrongNote?: string
+  rule?: string
+  check?: { prompt: string; options: { label: string; correct: boolean }[] }
+  fixLines?: string[]
+  ask?: string
   topic?: string
   fixTitle?: string
   rightWhy?: string
   listenFor?: string
   askLine?: string
   nextLessonTitle?: string
-  practice: { q: string; a: string }[]
+  practice?: { q: string; a: string }[]
+  /** Set for real families only: built from the child's saved answer and the lesson file. */
+  real?: {
+    typedAnswer: string
+    /** The child's mistake, worded for the parent ("added the tops and the bottoms"). */
+    did: string
+    /** Why that gives a wrong answer. */
+    reason: string
+    /** The lesson's steps for this question. */
+    why: string[]
+    answer: string
+    /** The lesson that needs help, when it is an earlier one than the lesson the question came from. */
+    gapTitle: string | null
+  }
 }
 
-export const SAMPLE_WALKTHROUGH: WalkthroughData = {
+export type SampleWalkthrough = WalkthroughData &
+  Required<Pick<WalkthroughData, 'wrongLines' | 'wrongMark' | 'wrongNote' | 'rule' | 'check' | 'fixLines' | 'ask' | 'practice'>>
+
+export const SAMPLE_WALKTHROUGH: SampleWalkthrough = {
   lessonTitle: 'Combined operations on fractions with brackets',
-  needFor: 'Needed for the next lesson, brackets with fractions.',
+  needFor: '{name} needs this for the next lesson, brackets with fractions.',
   question: '2/3 + 1/2 × 3/4',
   tries: { wrong: 6, total: 9 },
   wrongLines: ['2/3 + 1/2 = 7/6', '7/6 × 3/4 = 7/8'],
@@ -97,7 +113,7 @@ export const SAMPLE_REPORTS: Record<string, ParentWeeklyReport> = {
     fam('FRAC', 'Fractions', 'likely_gap', ['Combined operations on fractions with brackets']),
     fam('RATIO', 'Ratio', 'on_track'),
   ], 3),
-  'sample-zuri': report('sample-zuri', 'Zuri', 1, [fam('INT', 'Integers', 'not_enough_data')], 1),
+  'sample-zuri': report('sample-zuri', 'Zuri', 1, [fam('FRAC', 'Fractions', 'likely_gap', ['Order of steps'])], 9),
   'sample-baraka': report('sample-baraka', 'Baraka', 0, []),
 }
 
@@ -110,6 +126,17 @@ export const SAMPLE_SUBJECTS: Record<string, SubjectSummary[]> = withTopics({
     {
       key: 'maths', name: 'Maths', total: 94, started: 26, mastered: 11,
       gaps: ['Order of steps', 'Subtracting integers'],
+      mistakes: {
+        'Order of steps': [
+          { label: 'added first', count: 6 },
+          { label: 'worked left to right', count: 2 },
+          { label: 'skipped the brackets', count: 1 },
+        ],
+        'Subtracting integers': [
+          { label: 'added instead of subtracting', count: 4 },
+          { label: 'lost the minus sign', count: 3 },
+        ],
+      },
       lessons: [
         { title: 'Order of steps', state: 'help' },
         { title: 'Subtracting integers', state: 'help' },
@@ -128,13 +155,13 @@ export const SAMPLE_SUBJECTS: Record<string, SubjectSummary[]> = withTopics({
       lessons: [{ title: 'Past tense of irregular verbs', state: 'help' }, { title: 'Writing a letter', state: 'way' }],
     },
     {
-      key: 'science', name: 'Integrated Science', total: 40, started: 12, mastered: 5, gaps: [],
-      lessons: [{ title: 'The water cycle', state: 'way' }],
+      key: 'science', name: 'Integrated Science', total: 40, started: 12, mastered: 5, gaps: ['Separating mixtures'],
+      lessons: [{ title: 'Separating mixtures', state: 'help' }, { title: 'The water cycle', state: 'way' }],
     },
     { key: 'kiswahili', name: 'Kiswahili', total: 28, started: 9, mastered: 4, gaps: [], lessons: [{ title: 'Msamiati', state: 'way' }] },
   ],
   'sample-zuri': [
-    { key: 'maths', name: 'Maths', total: 134, started: 4, mastered: 0, gaps: [], lessons: [{ title: 'Whole numbers', state: 'way' }] },
+    { key: 'maths', name: 'Maths', total: 134, started: 10, mastered: 0, gaps: ['Order of steps'], lessons: [{ title: 'Order of steps', state: 'help' }, { title: 'Whole numbers', state: 'way' }] },
   ],
   'sample-baraka': [
     {

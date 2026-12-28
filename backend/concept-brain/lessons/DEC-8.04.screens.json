@@ -1,11 +1,13 @@
 {
   "iDoScreens": [
     {
+      "steps": ["s1"],
       "instruction": "Round 3.2468 to 2 d.p. [[Tap]] the last digit you keep.",
       "big": [[{"t":"3."},{"t":"2"},{"t":"4","role":"keep","id":"a-k"},{"t":"68","id":"a-rest"}]],
       "tap": {"role":"keep","done":"Keep the 4. The next digit, 6, decides.","notes":["decider: 6"],"say":"Look only at the next digit.","wrong":"Tap the 2nd digit after the point, the 4."}
     },
     {
+      "steps": ["s2"],
       "instruction": "Round 3.2468 to 2 d.p. Which digit decides?",
       "big": [[{"t":"3.24"},{"t":"6","id":"dec"},{"t":"8"}]],
       "check": {"choices": [
@@ -15,6 +17,7 @@
       ]}
     },
     {
+      "stepsInExample": ["s3"],
       "instruction": "Round 3.2468 to 2 d.p. [[Press]] the buttons.",
       "big": [[{"t":"3.2468"}]],
       "reveal": [
@@ -93,11 +96,12 @@
       "check": {"question":"Ben wrote 4.6973 to 2 d.p. = 4.60. What did he do?","choices": [
         {"t":"wrote 0 for the 9, no carry","ok":true,"why":"Yes. 9 + 1 = 10: carry the 1 to the 6."},
         {"t":"cut off without rounding","why":"That gives 4.69, not 4.60."},
-        {"t":"rounded down","why":"The decider 7 rounds 6|9 up: 4.70."}
+        {"t":"rounded down","why":"The 7 rounds 4.69 up to 4.70."}
       ]},
       "mistake": {"wrong":"4.6973 to 2 d.p. = 4.60","note":"9 + 1 = 10. Write 0 and carry 1 to the 6: 4.70."}
     },
     {
+      "steps": ["s4"],
       "instruction": "Careful. Is 4.7 right for 2 d.p.?",
       "check": {"choices": [
         {"t":"No: write 4.70 for 2 d.p.","ok":true,"why":"Yes. Two decimal places needs two digits."},
@@ -120,7 +124,7 @@
   ],
   "youDoInstruction": "Round 4.6973 to 2 decimal places. Type the answer.",
   "weDoInstructions": [
-    "Round 47.86 to the nearest 10. Type the number.",
+    "Round 47.86 to 1 decimal place. Type the answer.",
     "Round 0.0996 to 2 decimal places. Type the answer.",
     "Round 3.9996 to 3 decimal places. Type the answer."
   ]

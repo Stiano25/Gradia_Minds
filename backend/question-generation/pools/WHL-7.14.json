@@ -15,30 +15,30 @@
   "mistakes": [
     {
       "id": "WHL-7.14/m1",
-      "did": "took the highest powers, which gives the LCM",
+      "did": "took the highest powers, which is for the LCM",
       "step": "WHL-7.14/s3",
       "reveals": [
         "WHL-7.14"
       ],
-      "feedback": "The highest powers make the LCM, and the LCM is never smaller than either number. A common factor cannot be bigger than the numbers themselves."
+      "feedback": "Use the lowest power of each shared prime, not the highest. A common factor cannot be bigger than the numbers."
     },
     {
       "id": "WHL-7.14/m2",
-      "did": "multiplied the two numbers",
+      "did": "multiplied the numbers",
       "step": "WHL-7.14/s3",
       "reveals": [
         "WHL-7.14"
       ],
-      "feedback": "A factor of the smaller number cannot be bigger than it. Which primes do the numbers share?"
+      "feedback": "Do not just multiply the numbers. Find the primes they share."
     },
     {
       "id": "WHL-7.14/m3",
-      "did": "kept each shared prime once (2 × 3) and ignored the powers",
+      "did": "did not use the lowest power of each shared prime",
       "step": "WHL-7.14/s3",
       "reveals": [
         "WHL-7.14"
       ],
-      "feedback": "Both numbers divide by more than the product of the shared primes. Compare the powers and keep the lowest of each."
+      "feedback": "Count how many times each shared prime is in each number. Keep the smallest count."
     },
     {
       "id": "WHL-7.14/m4",
@@ -58,7 +58,7 @@
         "WHL-7.14",
         "WHL-7.13"
       ],
-      "feedback": "List every prime that is in both numbers, then take the lowest power of each."
+      "feedback": "List every prime that is in every number. Then take the lowest power of each."
     }
   ],
   "questions": [
@@ -246,41 +246,42 @@
       "context": null,
       "params": {
         "xs": [
-          63,
-          84
+          24,
+          60
         ]
       },
       "stem": null,
       "parts": [
         {
           "label": null,
-          "prompt": "In the prime factorisations of 63 and 84, write the lowest power of 2 that appears.",
+          "prompt": "In the prime factorisations of 24 and 60, write the lowest power of 2 that appears.",
           "why": {
-            "WHL-7.14/s1": "63 = 3^2 × 7 and 84 = 2^2 × 3 × 7.",
-            "WHL-7.14/s3": "63 = 3^2 × 7 and 84 = 2^2 × 3 × 7. The lowest power of 2 is 0."
+            "WHL-7.14/s1": "24 = 2^3 × 3 and 60 = 2^2 × 3 × 5.",
+            "WHL-7.14/s3": "24 = 2^3 × 3 and 60 = 2^2 × 3 × 5. The lowest power of 2 is 2."
           },
           "answer": {
             "value": {
               "t": "rat",
-              "n": 0,
+              "n": 2,
               "d": 1
             },
-            "display": "0",
-            "display_sup": "0"
+            "display": "2",
+            "display_sup": "2"
           },
           "accepted": [
-            "0",
-            "0.0",
-            "0.00"
+            "2",
+            "2.0",
+            "+2",
+            "2.00"
           ],
           "distractors": [
             {
               "value": {
                 "t": "rat",
-                "n": 2,
+                "n": 3,
                 "d": 1
               },
-              "display": "2",
+              "display": "3",
               "mistakeId": "WHL-7.14/m1",
               "reveals": [
                 "WHL-7.14"
@@ -985,19 +986,19 @@
       "context": null,
       "params": {
         "xs": [
-          72,
-          96
+          40,
+          56
         ]
       },
       "stem": null,
       "parts": [
         {
           "label": "(a)",
-          "prompt": "In the prime factorisations of 72 and 96, write the lowest power of 2 that appears.",
+          "prompt": "In the prime factorisations of 40 and 56, write the lowest power of 2 that appears.",
           "marks": 1,
           "why": {
-            "WHL-7.14/s1": "72 = 2^3 × 3^2 and 96 = 2^5 × 3.",
-            "WHL-7.14/s3": "72 = 2^3 × 3^2 and 96 = 2^5 × 3. The lowest power of 2 is 3."
+            "WHL-7.14/s1": "40 = 2^3 × 5 and 56 = 2^3 × 7.",
+            "WHL-7.14/s3": "40 = 2^3 × 5 and 56 = 2^3 × 7. The lowest power of 2 is 3."
           },
           "answer": {
             "value": {
@@ -1018,19 +1019,6 @@
             {
               "value": {
                 "t": "rat",
-                "n": 5,
-                "d": 1
-              },
-              "display": "5",
-              "mistakeId": "WHL-7.14/m1",
-              "reveals": [
-                "WHL-7.14"
-              ],
-              "failingStep": "WHL-7.14/s3"
-            },
-            {
-              "value": {
-                "t": "rat",
                 "n": 1,
                 "d": 1
               },
@@ -1048,48 +1036,60 @@
                 "d": 1
               },
               "display": "2",
-              "mistakeId": "WHL-7.14/m4",
+              "mistakeId": "WHL-7.14/m3",
               "reveals": [
-                "WHL-7.14",
-                "WHL-7.13"
+                "WHL-7.14"
               ],
-              "failingStep": "WHL-7.14/s2"
+              "failingStep": "WHL-7.14/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "WHL-7.14/m3",
+              "reveals": [
+                "WHL-7.14"
+              ],
+              "failingStep": "WHL-7.14/s3"
             }
           ]
         },
         {
           "label": "(b)",
-          "prompt": "Hence write the highest common factor of 72 and 96.",
+          "prompt": "Hence write the highest common factor of 40 and 56.",
           "marks": 2,
           "why": {
-            "WHL-7.14/s1": "72 = 2^3 × 3^2 and 96 = 2^5 × 3.",
-            "WHL-7.14/s2": "72 = 2^3 × 3^2 and 96 = 2^5 × 3. Every number has 2 and 3.",
-            "WHL-7.14/s3": "72 = 2^3 × 3^2 and 96 = 2^5 × 3. Lowest shared powers: 2^3 × 3.",
-            "WHL-7.14/s4": "2^3 × 3 = 24, so the GCD is 24. ✓"
+            "WHL-7.14/s1": "40 = 2^3 × 5 and 56 = 2^3 × 7.",
+            "WHL-7.14/s2": "40 = 2^3 × 5 and 56 = 2^3 × 7. Every number has 2.",
+            "WHL-7.14/s3": "40 = 2^3 × 5 and 56 = 2^3 × 7. Lowest shared powers: 2^3.",
+            "WHL-7.14/s4": "2^3 = 8, so the GCD is 8. ✓"
           },
           "answer": {
             "value": {
               "t": "rat",
-              "n": 24,
+              "n": 8,
               "d": 1
             },
-            "display": "24",
-            "display_sup": "24"
+            "display": "8",
+            "display_sup": "8"
           },
           "accepted": [
-            "24",
-            "24.0",
-            "+24",
-            "24.00"
+            "8",
+            "8.0",
+            "+8",
+            "8.00"
           ],
           "distractors": [
             {
               "value": {
                 "t": "rat",
-                "n": 288,
+                "n": 280,
                 "d": 1
               },
-              "display": "288",
+              "display": "280",
               "mistakeId": "WHL-7.14/m1",
               "reveals": [
                 "WHL-7.14"
@@ -1099,10 +1099,10 @@
             {
               "value": {
                 "t": "rat",
-                "n": 6912,
+                "n": 2240,
                 "d": 1
               },
-              "display": "6912",
+              "display": "2240",
               "mistakeId": "WHL-7.14/m2",
               "reveals": [
                 "WHL-7.14"
@@ -1262,7 +1262,7 @@
                 "d": 1
               },
               "display": "36",
-              "mistakeId": "WHL-7.14/m1",
+              "mistakeId": "WHL-7.14/m3",
               "reveals": [
                 "WHL-7.14"
               ],
@@ -1271,10 +1271,10 @@
             {
               "value": {
                 "t": "rat",
-                "n": 216,
+                "n": 18,
                 "d": 1
               },
-              "display": "216",
+              "display": "18",
               "mistakeId": "WHL-7.14/m4",
               "reveals": [
                 "WHL-7.14",
@@ -1285,15 +1285,16 @@
             {
               "value": {
                 "t": "rat",
-                "n": 38880,
+                "n": 108,
                 "d": 1
               },
-              "display": "38880",
-              "mistakeId": "WHL-7.14/m2",
+              "display": "108",
+              "mistakeId": "WHL-7.14/m5",
               "reveals": [
-                "WHL-7.14"
+                "WHL-7.14",
+                "WHL-7.13"
               ],
-              "failingStep": "WHL-7.14/s3"
+              "failingStep": "WHL-7.14/s2"
             }
           ]
         }
@@ -1429,11 +1430,11 @@
             {
               "value": {
                 "t": "rat",
-                "n": 12,
+                "n": 280,
                 "d": 1
               },
-              "display": "12",
-              "mistakeId": "WHL-7.14/m1",
+              "display": "280",
+              "mistakeId": "WHL-7.14/m3",
               "reveals": [
                 "WHL-7.14"
               ],
@@ -1442,24 +1443,25 @@
             {
               "value": {
                 "t": "rat",
-                "n": 10080,
+                "n": 630,
                 "d": 1
               },
-              "display": "10080",
-              "mistakeId": "WHL-7.14/m2",
-              "reveals": [
-                "WHL-7.14"
-              ],
-              "failingStep": "WHL-7.14/s3"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 17,
-                "d": 1
-              },
-              "display": "17",
+              "display": "630",
               "mistakeId": "WHL-7.14/m4",
+              "reveals": [
+                "WHL-7.14",
+                "WHL-7.13"
+              ],
+              "failingStep": "WHL-7.14/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2520,
+                "d": 1
+              },
+              "display": "2520",
+              "mistakeId": "WHL-7.14/m5",
               "reveals": [
                 "WHL-7.14",
                 "WHL-7.13"

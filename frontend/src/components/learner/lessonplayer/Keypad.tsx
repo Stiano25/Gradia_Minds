@@ -11,22 +11,25 @@ interface Props {
   prompt?: string
   /** The answer first, then accepted forms and listed wrong answers: only letters found in these get a key. */
   needs?: string[]
+  /** The list is typed in separate boxes: no comma, "and" or space key. */
+  noList?: boolean
 }
 
 const DIGITS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0']
 
-export function Keypad({ keys, value, onChange, disabled, prompt, needs }: Props) {
+export function Keypad({ keys, value, onChange, disabled, prompt, needs, noList }: Props) {
   const letters = keypadLetters(prompt, needs)
   const { words, comma, space, times } = answerKeys(needs, keys)
   const add = (t: string) => onChange(value + t)
-  const back = () => onChange(value.endsWith('×10^') ? value.slice(0, -4) : value.slice(0, -1))
+  const useAnd = comma && /\sand\s/.test(needs?.[0] ?? '')
+  const back = () => onChange(value.endsWith('×10^') ? value.slice(0, -4) : value.endsWith(' and ') ? value.slice(0, -5) : value.slice(0, -1))
   const open = (value.match(/\(/g) ?? []).length > (value.match(/\)/g) ?? []).length
 
   const extras: { id: KeyName; label: string; action: () => void; aria: string }[] = [
     { id: 'minus', label: '-', action: () => add('-'), aria: 'minus' },
     { id: 'plus', label: '+', action: () => add('+'), aria: 'plus' },
     { id: 'dot', label: '.', action: () => add('.'), aria: 'decimal point' },
-    { id: 'fraction', label: '/', action: () => add('/'), aria: 'fraction bar' },
+    { id: 'fraction', label: 'a/b', action: () => add('/'), aria: 'fraction bar' },
     { id: 'caret', label: '^', action: () => add('^'), aria: 'power' },
     { id: 'times10', label: '×10^', action: () => add('×10^'), aria: 'times ten to the power' },
     { id: 'recurring', label: open ? ')' : '(', action: () => add(open ? ')' : '('), aria: 'bracket' },
@@ -74,12 +77,12 @@ export function Keypad({ keys, value, onChange, disabled, prompt, needs }: Props
           ×
         </button>
       )}
-      {comma && (
-        <button type="button" disabled={disabled} aria-label="comma" className={`${btn} op`} onClick={() => add(',')}>
-          ,
+      {comma && !noList && (
+        <button type="button" disabled={disabled} aria-label={useAnd ? 'and' : 'comma'} className={`${btn} op`} onClick={() => add(useAnd ? ' and ' : ',')}>
+          {useAnd ? 'and' : ','}
         </button>
       )}
-      {space && (
+      {space && !noList && (
         <button type="button" disabled={disabled} aria-label="space" className={`${btn} op`} onClick={() => add(' ')}>
           space
         </button>

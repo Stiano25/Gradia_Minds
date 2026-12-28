@@ -15,11 +15,13 @@
       ]}
     },
     {
+      "steps": ["s2"],
       "instruction": "[[Build]] 81 as two 9s. Tap the 9 tile.",
       "big": [[{"t":"√"},{"t":"81","role":"number","id":"a-num"}]],
       "build": {"base":"9","count":2,"slots":true,"counter":false,"color":"green","done":"Two 9s make 81. So √81 = 9.","note":{"text":"9 × 9 = 81","targets":["a-num"],"side":"right","tone":"green","tilt":4,"dist":30}}
     },
     {
+      "steps": ["s2"],
       "instruction": "9 × 9 = 81. So what is √81?",
       "big": [[{"t":"√"},{"t":"81","id":"a-num"}]],
       "check": {"choices": [
@@ -29,6 +31,7 @@
       ]}
     },
     {
+      "steps": ["s1", "s4"],
       "instruction": "Ask, root, then check. [[Press]] the buttons.",
       "big": [[{"t":"√"},{"t":"49","id":"a-num"}]],
       "reveal": [
@@ -56,6 +59,7 @@
       ]}
     },
     {
+      "steps": ["s2"],
       "instruction": "Find √144.",
       "big": [[{"t":"√"},{"t":"144","id":"a-num"}]],
       "check": {"choices": [
@@ -65,6 +69,7 @@
       ]}
     },
     {
+      "steps": ["s2", "s3"],
       "instruction": "What is √144 from these prime factors?",
       "big": [[{"t":"144 = 2 × 2 × 2 × 2 × 3 × 3"}]],
       "check": {"choices": [
@@ -74,6 +79,7 @@
       ]}
     },
     {
+      "steps": ["s2"],
       "instruction": "Find √64.",
       "big": [[{"t":"√"},{"t":"64","id":"a-num"}]],
       "check": {"choices": [
@@ -97,7 +103,7 @@
       "check": {"choices": [
         {"t":"30","ok":true,"why":"Yes. 2 × 3 × 5 = 30 and 30² = 900."},
         {"t":"45","why":"45² = 2025, too big."},
-        {"t":"3","why":"That is one from each pair? 2, 3 and 5: 30."}
+        {"t":"3","why":"900 has pairs of 2s, 3s and 5s. Take one from each: 2 × 3 × 5 = 30."}
       ]}
     },
     {
@@ -113,7 +119,7 @@
       "check": {"question":"Ben wrote √81 = 3. He split 81 into four 3s. What should he do?","choices": [
         {"t":"multiply both 3s: 9","ok":true,"why":"Yes. Two pairs give 3 × 3 = 9."},
         {"t":"keep one 3","why":"One 3 was taken from each pair; there are two pairs."},
-        {"t":"square 3","why":"3² = 9 too, but he should multiply the two 3s."}
+        {"t":"add both 3s: 6","why":"6² = 36, not 81. Multiply: 3 × 3 = 9."}
       ]},
       "mistake": {"wrong":"√81 = 3","note":"81 = 3 × 3 × 3 × 3. Two pairs: 3 × 3 = 9."}
     },

@@ -33,7 +33,8 @@ const FILES: Record<Variant, Record<Tone, string>> = {
   },
 }
 
-export function Logo({ variant = 'horizontal', tone = 'light', className, alt = 'Gradia Minds' }: LogoProps) {
+// App screens use the default icon. The lockup variants are only for documents and the marketing website.
+export function Logo({ variant = 'mark', tone = 'light', className, alt = 'Gradia Minds' }: LogoProps) {
   return <img src={BASE + FILES[variant][tone]} alt={alt} className={className} />
 }
 

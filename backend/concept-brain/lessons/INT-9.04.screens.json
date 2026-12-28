@@ -101,6 +101,7 @@
    }
   },
   {
+   "steps": ["s1"],
    "instruction": "@point You have KSh 3. [[Pick]] what comes first.",
    "lines": [
     "Then 2 bills of KSh 4 arrive."
@@ -153,6 +154,7 @@
    }
   },
   {
+   "steps": ["s2"],
    "instruction": "@point The lump. [[Pick]] its value.",
    "size": "sm",
    "big": [
@@ -208,6 +210,7 @@
    }
   },
   {
+   "steps": ["s3", "s4"],
    "instruction": "@point Write it again. [[Pick]] the answer.",
    "size": "sm",
    "big": [
@@ -260,6 +263,7 @@
    }
   },
   {
+   "steps": ["s1"],
    "instruction": "@point Brackets. [[Pick]] what goes first.",
    "big": [
     [
@@ -338,6 +342,7 @@
    }
   },
   {
+   "steps": ["s2"],
    "instruction": "@point Now the times. [[Pick]] the answer.",
    "big": [
     [
@@ -376,6 +381,7 @@
    }
   },
   {
+   "steps": ["s4"],
    "instruction": "@point Only plus and minus. [[Pick]] the answer.",
    "big": [
     [
@@ -425,6 +431,7 @@
    }
   },
   {
+   "steps": ["s1"],
    "instruction": "@point Two lumps. [[Pick]] how many go first.",
    "size": "sm",
    "big": [
@@ -493,6 +500,7 @@
    }
   },
   {
+   "steps": ["s2"],
    "instruction": "@point [[Pick]] both lump answers.",
    "size": "sm",
    "big": [
@@ -547,6 +555,7 @@
    }
   },
   {
+   "steps": ["s3", "s4"],
    "instruction": "@point Now finish it. [[Pick]] the answer.",
    "size": "sm",
    "big": [

@@ -123,6 +123,9 @@
       }
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "Multiply them. Press the buttons.",
       "reveal": [
         {
@@ -219,6 +222,10 @@
       ]
     },
     {
+      "steps": [
+        "s1",
+        "s2"
+      ],
       "instruction": "Write 7 over 1, then flip it.",
       "check": {
         "question": "What is the reciprocal of 7?",
@@ -266,6 +273,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Think about the two parts.",
       "big": [
         [
@@ -294,6 +304,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Count the halves in 3 1/2.",
       "big": [
         [
@@ -380,6 +393,9 @@
       ]
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "Why do we want reciprocals? Check.",
       "check": {
         "question": "6 ÷ 3 is the same as 6 × what?",
@@ -451,14 +467,11 @@
       "big": [
         [
           {
-            "t": "3/4"
-          },
-          {
-            "t": " ↔ 4/3",
+            "t": "5 = 5/1",
             "id": "r1"
           },
           {
-            "t": " : product 1"
+            "t": " : reciprocal 1/5"
           }
         ],
         [
@@ -483,8 +496,7 @@
         {
           "text": "whole numbers go over 1 first",
           "targets": [
-            "r1",
-            "r2"
+            "r1"
           ],
           "tone": "green",
           "side": "below",
@@ -554,9 +566,7 @@
       "stepId": "FRAC-8.01/s1",
       "answer": "3/5",
       "accepted": [
-        "3/5",
-        "0.6",
-        "0.60"
+        "3/5"
       ],
       "instruction": "Find the reciprocal of the mixed number. Type a fraction."
     },
@@ -573,52 +583,52 @@
   "mistakes": [
     {
       "id": "FRAC-8.01/m1",
-      "did": "flipped only the fraction part 3/5 and dropped the whole",
+      "did": "flipped only the fraction part and dropped the whole number",
       "stepId": "FRAC-8.01/s1",
       "prereqNodeId": "ROOT-mixed-numbers-to-improper-fractions",
-      "feedback": "The reciprocal of a number bigger than 1 is smaller than 1. Is 5/3 smaller than 1? Write 2 3/5 as one fraction first."
+      "feedback": "A number bigger than one has a reciprocal smaller than one. Write the mixed number as one fraction first."
     },
     {
       "id": "FRAC-8.01/m2",
-      "did": "converted to an improper fraction but did not flip",
+      "did": "did not flip the number",
       "stepId": "FRAC-8.01/s2",
       "prereqNodeId": "FRAC-7.07",
-      "feedback": "13/5 is 2 3/5 again. Flip it so the 5 goes on top."
+      "feedback": "That is the same number again. Flip it, so the top and bottom swap places."
     },
     {
       "id": "FRAC-8.01/m3",
-      "did": "built the improper fraction as (2 × 3 + 5)/5",
+      "did": "built the improper fraction wrongly: multiplied the whole number by the top, then added the bottom",
       "stepId": "FRAC-8.01/s1",
       "prereqNodeId": "ROOT-mixed-numbers-to-improper-fractions",
-      "feedback": "Count the fifths: 2 wholes is 10 fifths, not 6. Multiply the whole by the bottom."
+      "feedback": "Count the pieces. Multiply the whole number by the bottom, then add the top."
     },
     {
       "id": "FRAC-8.01/m4",
-      "did": "added the whole to the top, (2 + 3)/5 = 1, then flipped",
+      "did": "added the whole number to the top, then flipped",
       "stepId": "FRAC-8.01/s1",
       "prereqNodeId": "FRAC-7.06",
-      "feedback": "A reciprocal of 1 would be 1. But 2 3/5 is not 1. Multiply the whole by the bottom, then add the top."
+      "feedback": "Each whole is made of many pieces. Multiply the whole number by the bottom, then add the top."
     },
     {
       "id": "FRAC-8.01/m5",
       "did": "wrote the opposite (the negative) instead of the reciprocal",
       "stepId": "FRAC-8.01/s2",
       "prereqNodeId": "FRAC-7.07",
-      "feedback": "The opposite changes the sign. The reciprocal flips the fraction. Which one gives 1 when you multiply it by the number?"
+      "feedback": "The opposite changes the sign. The reciprocal flips the fraction. Which one gives one when you multiply it by the number?"
     },
     {
       "id": "FRAC-8.01/m6",
       "did": "multiplied by the number itself instead of its reciprocal",
       "stepId": "FRAC-8.01/s4",
       "prereqNodeId": "FRAC-7.07",
-      "feedback": "Dividing by 2 3/5 means multiplying by its reciprocal. Flip 13/5 first."
+      "feedback": "To divide, multiply by the reciprocal. Flip the number you divide by first."
     },
     {
       "id": "FRAC-8.01/m7",
-      "did": "flipped the number being divided (6) instead of the number divided by",
+      "did": "flipped the number being divided instead of the number divided by",
       "stepId": "FRAC-8.01/s4",
       "prereqNodeId": "FRAC-7.07",
-      "feedback": "Only the number you divide by is flipped. Leave the 6 as it is."
+      "feedback": "Only the number you divide by is flipped. Leave the first number as it is."
     }
   ],
   "nudges": [],
@@ -630,10 +640,7 @@
         "context": null,
         "answer": "3 1/2",
         "accepted": [
-          "7/2",
-          "3 1/2",
-          "3.5",
-          "3.50"
+          "3 1/2"
         ],
         "form": "mixed",
         "whys": {
@@ -951,7 +958,6 @@
         "context": null,
         "answer": "3 1/3",
         "accepted": [
-          "10/3",
           "3 1/3"
         ],
         "form": "mixed",
@@ -1148,10 +1154,7 @@
         "context": null,
         "answer": "2 1/2",
         "accepted": [
-          "5/2",
-          "2 1/2",
-          "2.5",
-          "2.50"
+          "2 1/2"
         ],
         "form": "mixed",
         "whys": {
@@ -1349,10 +1352,7 @@
         "context": null,
         "answer": "1 1/2",
         "accepted": [
-          "3/2",
-          "1 1/2",
-          "1.5",
-          "1.50"
+          "1 1/2"
         ],
         "form": "mixed",
         "whys": {
@@ -1511,7 +1511,6 @@
         "context": null,
         "answer": "1 1/6",
         "accepted": [
-          "7/6",
           "1 1/6"
         ],
         "form": "mixed",
@@ -1633,7 +1632,6 @@
         "context": null,
         "answer": "1 1/3",
         "accepted": [
-          "4/3",
           "1 1/3"
         ],
         "form": "mixed",
@@ -1911,10 +1909,7 @@
         "context": null,
         "answer": "1 3/5",
         "accepted": [
-          "8/5",
-          "1 3/5",
-          "1.6",
-          "1.60"
+          "1 3/5"
         ],
         "form": "mixed",
         "whys": {
@@ -2341,7 +2336,6 @@
         "context": null,
         "answer": "1 2/7",
         "accepted": [
-          "9/7",
           "1 2/7"
         ],
         "form": "mixed",
@@ -2536,10 +2530,7 @@
         "context": null,
         "answer": "1 1/4",
         "accepted": [
-          "5/4",
-          "1 1/4",
-          "1.25",
-          "1.250"
+          "1 1/4"
         ],
         "form": "mixed",
         "whys": {
@@ -2577,7 +2568,6 @@
         "context": null,
         "answer": "2 2/3",
         "accepted": [
-          "8/3",
           "2 2/3"
         ],
         "form": "mixed",
@@ -2616,7 +2606,6 @@
         "context": null,
         "answer": "1 3/7",
         "accepted": [
-          "10/7",
           "1 3/7"
         ],
         "form": "mixed",
@@ -2655,7 +2644,6 @@
         "context": null,
         "answer": "1 1/7",
         "accepted": [
-          "8/7",
           "1 1/7"
         ],
         "form": "mixed",
@@ -2771,10 +2759,7 @@
         "context": null,
         "answer": "1 2/5",
         "accepted": [
-          "7/5",
-          "1 2/5",
-          "1.4",
-          "1.40"
+          "1 2/5"
         ],
         "form": "mixed",
         "whys": {
@@ -2812,7 +2797,6 @@
         "context": null,
         "answer": "2 1/3",
         "accepted": [
-          "7/3",
           "2 1/3"
         ],
         "form": "mixed",
@@ -2972,10 +2956,7 @@
         "context": null,
         "answer": "2 1/4",
         "accepted": [
-          "9/4",
-          "2 1/4",
-          "2.25",
-          "2.250"
+          "2 1/4"
         ],
         "form": "mixed",
         "whys": {
@@ -6295,10 +6276,7 @@
         "context": null,
         "answer": "12/5",
         "accepted": [
-          "12/5",
-          "2 2/5",
-          "2.4",
-          "2.40"
+          "12/5"
         ],
         "form": "improper",
         "whys": {
@@ -6593,8 +6571,7 @@
         "context": null,
         "answer": "16/3",
         "accepted": [
-          "16/3",
-          "5 1/3"
+          "16/3"
         ],
         "form": "improper",
         "whys": {
@@ -6874,10 +6851,7 @@
         "context": null,
         "answer": "15/4",
         "accepted": [
-          "15/4",
-          "3 3/4",
-          "3.75",
-          "3.750"
+          "15/4"
         ],
         "form": "improper",
         "whys": {
@@ -8348,8 +8322,7 @@
         "context": null,
         "answer": "34/7",
         "accepted": [
-          "34/7",
-          "4 6/7"
+          "34/7"
         ],
         "form": "improper",
         "whys": {
@@ -8514,10 +8487,7 @@
         "context": null,
         "answer": "9/4",
         "accepted": [
-          "9/4",
-          "2 1/4",
-          "2.25",
-          "2.250"
+          "9/4"
         ],
         "form": "improper",
         "whys": {
@@ -8819,8 +8789,7 @@
         "context": null,
         "answer": "37/7",
         "accepted": [
-          "37/7",
-          "5 2/7"
+          "37/7"
         ],
         "form": "improper",
         "whys": {
@@ -8985,10 +8954,7 @@
         "context": null,
         "answer": "26/5",
         "accepted": [
-          "26/5",
-          "5 1/5",
-          "5.2",
-          "5.20"
+          "26/5"
         ],
         "form": "improper",
         "whys": {
@@ -9394,8 +9360,7 @@
         "context": null,
         "answer": "10/3",
         "accepted": [
-          "10/3",
-          "3 1/3"
+          "10/3"
         ],
         "form": "improper",
         "whys": {
@@ -9501,10 +9466,7 @@
         "context": null,
         "answer": "15/4",
         "accepted": [
-          "15/4",
-          "3 3/4",
-          "3.75",
-          "3.750"
+          "15/4"
         ],
         "form": "improper",
         "whys": {

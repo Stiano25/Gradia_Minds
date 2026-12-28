@@ -72,6 +72,8 @@ export interface EqProps {
   className?: string
 }
 
+const PARTS = /^\s*(\[[A-Z]\]\s*)+$/
+
 /** One equation on one line: if it is wider than its box, the font shrinks (never wraps) until it fits. */
 function EqRow({ className, children }: { className: string; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null)
@@ -79,15 +81,32 @@ function EqRow({ className, children }: { className: string; children: ReactNode
     const el = ref.current
     if (!el) return
     const fit = () => {
+      // Reduced motion gives everything a near-zero transition, which would leave the widths one step stale here.
+      el.style.transition = 'none'
+      // Drawn rings reach past their number; they must not count as width, or the whole sum shrinks to a speck.
+      el.classList.add('tl-fitting')
+      el.classList.remove('tl-eqwrap')
       el.style.fontSize = ''
       el.style.justifyContent = 'flex-start'
       const full = parseFloat(getComputedStyle(el).fontSize)
       let size = full
-      while (el.scrollWidth > el.clientWidth + 1 && size > full * 0.3) {
-        size = Math.max(full * 0.3, size * 0.94)
-        el.style.fontSize = `${size}px`
+      const shrink = (floor: number) => {
+        while (el.scrollWidth > el.clientWidth + 1 && size > floor) {
+          size = Math.max(floor, size * 0.94)
+          el.style.fontSize = `${size}px`
+        }
+      }
+      // A row written in words wraps rather than shrink past a readable size; a sum stays on one line.
+      const words = (el.textContent?.match(/[A-Za-z]{2,}/g)?.length ?? 0) >= 4
+      shrink(words ? Math.min(full, 18) : full * 0.3)
+      if (words && el.scrollWidth > el.clientWidth + 1) {
+        el.classList.add('tl-eqwrap')
+        el.style.fontSize = ''
+        size = full
+        shrink(Math.min(full, 18))
       }
       el.style.justifyContent = ''
+      el.classList.remove('tl-fitting')
     }
     fit()
     window.addEventListener('resize', fit)
@@ -119,7 +138,7 @@ export function Eq({ rows, rowOffset = 0, size, values, hl, rings, tapRole, onTa
           const interact = (el: HTMLElement) => (canTap ? onTap?.(pid, el) : wrongTap ? onWrong?.(pid, el) : undefined)
           const props = (extra: string) => ({
             'data-pid': pid,
-            className: `${extra} ${tone} ${hlc} ${canTap || wrongTap ? 'tap' : ''} ${rings?.has(pid) ? 'ring-on' : ''}`.replace(/\s+/g, ' ').trim(),
+            className: `${extra} ${tone} ${hlc} ${canTap || wrongTap ? 'tap' : ''} ${canTap ? 'want' : ''} ${rings?.has(pid) ? 'ring-on' : ''}`.replace(/\s+/g, ' ').trim(),
             ...(canTap || wrongTap
               ? {
                   role: 'button' as const,
@@ -132,9 +151,64 @@ export function Eq({ rows, rowOffset = 0, size, values, hl, rings, tapRole, onTa
                 }
               : {}),
           })
-          if (isIndex(part)) {
+          // A fraction written in pieces ("1" "/" "2", "2/" "3", "10" "/15 ...") is drawn stacked; each number stays its own part.
+          const after = row[i + 1]?.t ?? ''
+          const top = /^(.*?)(\d+)\/$/.exec(part.t) // may carry words before it: "4 × 3/"
+          const split = top && /^\d+$/.test(after) ? 1 : /^\d+$/.test(part.t) && after === '/' && /^\d+$/.test(row[i + 2]?.t ?? '') ? 2 : 0
+          const tail = !split && /^\d+$/.test(part.t) ? /^\/(\d+)/.exec(after) : null
+          if (split || tail) {
+            const half = (j: number, text: string, cls: string) => {
+              const p = row[j]
+              const id = pidOf(gri, j, p)
+              const can = !!tapRole && p.role === tapRole
+              const bad = !!tapRole && !can && !!p.role
+              const act = (el: HTMLElement) => (can ? onTap?.(id, el) : onWrong?.(id, el))
+              const look = `${p.tone ? `tone-${p.tone}` : ''} ${hl?.[id] === 'y' ? 'tl-hl' : hl?.[id] === 'r' ? 'tl-hlr' : ''}`
+              return (
+                <span
+                  data-pid={id}
+                  className={`${cls} ${can || bad ? 'tl-base tap' : ''} ${can ? 'want' : ''} ${look} ${rings?.has(id) ? 'ring-on' : ''}`.replace(/\s+/g, ' ').trim()}
+                  {...(can || bad
+                    ? {
+                        role: 'button' as const,
+                        tabIndex: 0,
+                        'aria-label': `Tap ${text}`,
+                        onClick: (e: React.MouseEvent<HTMLElement>) => act(e.currentTarget),
+                        onKeyDown: (e: React.KeyboardEvent<HTMLElement>) => {
+                          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(e.currentTarget) }
+                        },
+                      }
+                    : {})}
+                >
+                  {text}
+                  {rings?.has(id) ? <Ring /> : null}
+                </span>
+              )
+            }
+            const before = split === 1 ? top![1] : ''
+            if (before.trim()) nodes.push(<span key={`b${i}`} className="tl-txt"><Fx text={pp(before.trim())} /></span>)
             nodes.push(
-              <span key={i} {...props('tl-idx')}>
+              <span key={i} className="tl-eqfr">
+                {half(i, split === 1 ? top![2] : part.t, 'tl-fr-n')}
+                {tail ? <span className="tl-fr-d">{tail[1]}</span> : half(i + split, row[i + split].t, 'tl-fr-d')}
+              </span>
+            )
+            const rest = tail ? after.slice(tail[0].length) : ''
+            if (rest.trim()) nodes.push(<span key={i + 1} data-pid={pidOf(gri, i + 1, row[i + 1])} className="tl-txt"><Fx text={pp(rest)} /></span>)
+            i += split || 1
+          } else if (PARTS.test(part.t)) {
+            // "[A] [A] [B]" in a lesson file means drawn, equal parts: one box for each, never the brackets.
+            const letters = part.t.match(/[A-Z]/g) ?? []
+            nodes.push(
+              <span key={i} className="tl-parts" role="img" aria-label={`${letters.length} equal parts: ${letters.join(', ')}`}>
+                {letters.map((l, k) => <span key={k} className={`tl-part ${l === letters[0] ? 'first' : ''}`}>{l}</span>)}
+              </span>
+            )
+          } else if (isIndex(part)) {
+            // A power of a whole bracket, as in (p^2)^5: raised, so it does not read as "times 5".
+            const afterBracket = !!row[i - 1]?.t.trimEnd().endsWith(')')
+            nodes.push(
+              <span key={i} {...props(afterBracket ? 'tl-idx tl-idx-up' : 'tl-idx')}>
                 <Roll value={values?.[pid] ?? indexText(part)} />
                 {ring}
               </span>
@@ -196,9 +270,17 @@ export function Eq({ rows, rowOffset = 0, size, values, hl, rings, tapRole, onTa
               </span>
             )
           } else {
-            nodes.push(
-              <span key={i} data-pid={pid} className={`tl-txt ${tone} ${hlc} ${/^[,.;:)!?]/.test(part.t) ? 'glue' : ''}`.replace(/\s+/g, ' ').trim()}>
-                <Fx text={pp(part.t)} />
+            const isFr = (t?: string) => /^\d+\/\d+$/.test(t ?? '')
+            const opens = part.t.endsWith('(') && isFr(row[i + 1]?.t) && !!row[i + 2]?.t.startsWith(')')
+            const closes = part.t.startsWith(')') && isFr(row[i - 1]?.t) && !!row[i - 2]?.t.endsWith('(')
+            const plainPart = part.t.slice(closes ? 1 : 0, opens ? -1 : undefined)
+            if (closes) nodes.push(<span key={`c${i}`} className="tl-paren">)</span>)
+            if (opens) {
+              if (plainPart) nodes.push(<span key={i} data-pid={pid} className={`tl-txt ${tone} ${hlc}`.trim()}><Fx text={pp(plainPart)} /></span>)
+              nodes.push(<span key={`o${i}`} className="tl-paren">(</span>)
+            } else if (plainPart) nodes.push(
+              <span key={i} data-pid={pid} className={`tl-txt ${tone} ${hlc} ${/^[,.;:)!?]/.test(part.t) ? 'glue' : ''} ${part.t.startsWith(')') && row[i - 1] && isIndex(row[i - 1]) ? 'tl-br-after' : ''}`.replace(/\s+/g, ' ').trim()}>
+                <Fx text={pp(plainPart)} />
               </span>
             )
           }

@@ -44,10 +44,10 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 ## Mistake map
 | ID | Wrong answer (for log 0.001) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| POW-9.10/m1 | 3 | wrote 0.001 as 10³ (lost the minus) | s1 | POW-9.08 | "10³ is 1000. 0.001 is a thousandth, below 1. Which index flips it to 1/1000?" |
-| POW-9.10/m2 | -2 | counted the zeros after the point (two) | s1 | DEC-7.01 | "0.001 = 1/1000. How many 10s are in 1000?" |
+| POW-9.10/m1 | 3 | got the sign of a log wrong | s1 | POW-9.08 | "10³ is 1000. 0.001 is a thousandth, below 1. Which index flips it to 1/1000?" |
+| POW-9.10/m2 | -2 | counted only the zeros after the decimal point | s1 | DEC-7.01 | "0.001 = 1/1000. How many 10s are in 1000?" |
 | POW-9.10/m3 | -4 | counted all four digits of 0.001 (0, 0, 0, 1) | s1 | DEC-7.01 | "10⁻⁴ is 0.0001, one zero too many. Which power gives 0.001?" |
-| POW-9.10/m4 | 1/3 | took the reciprocal of the log of 1000 instead of a negative index | s2 | POW-9.08 | "The index of 1/10³ is −3, not 1/3. The log is the index." |
+| POW-9.10/m4 | 1/3 | wrote one over the index instead of the index | s2 | POW-9.08 | "The index of 1/10³ is −3, not 1/3. The log is the index." |
 
 ## Wording variations
 "Find log 1000", "Find the common logarithm of ...", "Evaluate log 0.01", "Find x if 10ˣ = 100 000", "Write 1000 in the form 10ⁿ and state its log", "Without a calculator, find ...".

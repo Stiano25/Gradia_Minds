@@ -1,0 +1,40 @@
+/* The one look for buttons that do the same job. Screens add layout only (margins, grid place), never colour, size or shape.
+   Selectors are doubled so page-wide button resets (.lh-root button, .gm-auth ...) do not win. */
+.mb.mb { box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; max-width: 420px; height: auto; min-height: 58px; margin-inline: auto; padding: 7px 8px 7px 24px; border: 0; border-radius: 999px; background: linear-gradient(#14D466, #04AE4D); box-shadow: 0 3px 0 #038A43; color: #14111F; font: 600 17px/1.25 'Encode Sans', Lexend, system-ui, sans-serif; letter-spacing: normal; text-align: left; text-decoration: none; cursor: pointer; }
+.mb.mb:hover { color: #14111F; filter: brightness(1.04); }
+.mb.mb:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #038A43; }
+.mb.mb:focus-visible { outline: 3px solid #FFC81E; outline-offset: 3px; }
+.mb .mb-label { flex: 1; min-width: 0; }
+.mb .mb-chip { flex: none; width: 42px; height: 42px; border-radius: 50%; background: #14111F; color: #05BE55; display: grid; place-items: center; }
+.mb .mb-chip svg { width: 20px; height: 20px; flex: none; }
+.mb.mb.mb-plain { justify-content: center; padding: 7px 24px; text-align: center; }
+.mb.mb-plain .mb-label { flex: 0 1 auto; display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 10px; }
+.mb.mb.mb-yellow { background: #FFC81E; box-shadow: 0 3px 0 #C99700; }
+.mb.mb.mb-yellow .mb-chip { color: #FFC81E; }
+.mb.mb.mb-outline { background: transparent; box-shadow: inset 0 0 0 1.5px rgba(127, 127, 140, .6); color: inherit; }
+.mb.mb.mb-outline:hover { color: inherit; }
+.mb.mb:disabled { background: #282633; box-shadow: none; color: #85819A; cursor: default; filter: none; opacity: 1; }
+/* Inside a slim bar */
+.mb.mb.mb-sm { flex: none; width: auto; min-height: 46px; gap: 10px; margin: 0; padding: 4px 5px 4px 18px; font-size: 16px; }
+.mb.mb.mb-sm.mb-plain { padding: 4px 18px; }
+.mb.mb-sm .mb-chip { width: 34px; height: 34px; }
+
+/* Words only */
+.mb-ghost.mb-ghost { box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; align-self: center; width: auto; height: auto; min-height: 44px; margin-inline: auto; padding: 0 12px; border: 0; border-radius: 12px; background: none; box-shadow: none; color: inherit; font: 500 16px/1.3 Lexend, system-ui, sans-serif; text-align: center; text-decoration: none; cursor: pointer; }
+.mb-ghost.mb-ghost:hover { color: inherit; background: rgba(127, 127, 140, .12); }
+.mb-ghost.mb-ghost:focus-visible { outline: 3px solid #FFC81E; outline-offset: 3px; }
+.mb-ghost.mb-ghost:disabled { opacity: .55; cursor: default; }
+.mb-ghost b { font-weight: 700; }
+
+/* Page-header back */
+.mb-back.mb-back { width: 44px; height: 44px; flex: none; display: inline-grid; place-items: center; padding: 0; border: 0; border-radius: 12px; background: none; color: inherit; cursor: pointer; text-decoration: none; }
+.mb-back.mb-back.has-text { width: auto; display: inline-flex; align-items: center; gap: 2px; padding-right: 8px; font: 500 15px Lexend, system-ui, sans-serif; }
+.mb-back.mb-back:focus-visible { outline: 3px solid #FFC81E; outline-offset: 3px; }
+
+/* Short phones: the lesson keeps a little more room for the work */
+@media (max-height: 700px) {
+  .tl-root .mb.mb { min-height: 52px; padding-block: 4px; }
+  .tl-root .mb.mb .mb-chip { width: 40px; height: 40px; }
+  .tl-root .mb.mb.mb-sm { min-height: 40px; }
+  .tl-root .mb.mb.mb-sm .mb-chip { width: 30px; height: 30px; }
+}

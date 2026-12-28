@@ -13,10 +13,13 @@ export function tokensOf(text: string): string[] {
   return [...nums, ...letters]
 }
 
+/** Ordinals ("1st digit") and the names of tests ("the test for 3 and 9") are not example numbers. */
+const WORDING_NUMBERS = /\b\d+(?:st|nd|rd|th)\b|\b(?:tests?|rules?) for \d+(?:(?:\s*,\s*|\s+and\s+|\s+or\s+)\d+)*/gi
+
 /** True when every number/letter token in `text` also appears in the prompt or the learner's wrong answer. */
 export function usesOnlyKnownTokens(text: string, prompt: string, wrongAnswer: string): boolean {
   const known = new Set([...tokensOf(prompt), ...tokensOf(wrongAnswer)])
-  return tokensOf(text).every((t) => known.has(t))
+  return tokensOf((text ?? '').replace(WORDING_NUMBERS, ' ')).every((t) => known.has(t))
 }
 
 const tidy = (s: string) => s.trim().replace(/[.\s]+$/, '')
@@ -41,22 +44,30 @@ export function buildRoundHint(i: RoundHintInput): { did?: string; text: string 
   return { did, text: parts.join(' ') }
 }
 
-const NUM_RUN = /\d+(?:\.\d+)?(?:\s*(?:[×x*+÷/^−-]|and|by)\s*\d+(?:\.\d+)?)*/g
+/** A sentence ends at . ? or ! followed by a space ("e.g." and "i.e." do not end one). */
+const SENTENCE_END = /(?<=[.?!])(?<!\be\.g\.)(?<!\bi\.e\.)\s+/
+/** Where an aside starts: a bracket that ends its clause, ", like ...", "; ...", a dash. */
+const ASIDE = /\s+\([^()]*(?:\([^()]*\)[^()]*)*\)(?=$|[.,;:?!])|,\s*(?:e\.g\.|for example|like|so)\b|;|\s—|\s-\s/
+/** A clause that stops on one of these is a fragment. */
+const DANGLING = /(?:\b(?:a|an|the|of|by|to|and|or|as|like|is|was|are|be|with|from|for|than|then|not|but|in|on|at)|[-−+×÷=/:,(])$/i
 
 /**
- * A listed mistake note, kept even when it quotes numbers that are not in this question.
- * Whole when every number is known; else the numeric example clause is dropped; else foreign
- * number groups become "the numbers". Undefined when letters from another example remain.
+ * A listed mistake note, only as far as it can be shown without quoting another question's numbers.
+ * Whole when every number and letter in it is on screen; else its leading sentences (or the first
+ * clause before an aside) that are clean. Otherwise undefined: the player shows the step label.
+ * Never rewrites the words.
  */
 export function softenNote(text: string | null | undefined, prompt: string, wrongAnswer: string): string | undefined {
   const raw = tidy(text ?? '')
   if (!raw) return undefined
-  if (usesOnlyKnownTokens(raw, prompt, wrongAnswer)) return raw
-  const known = new Set([...tokensOf(prompt), ...tokensOf(wrongAnswer)])
-  const bad = (t: string) => tokensOf(t).some((k) => !known.has(k))
-  // Drop an example clause ("(...)", ", e.g. ...", ", like ...", "; ...") that holds the foreign numbers.
-  const cut = raw.split(/\s*(?:\(|,\s*(?:e\.g\.|for example|like|so)\b|;|\s—|\s-\s)/)[0]
-  if (cut.split(/\s+/).length >= 3 && !bad(cut)) return cut
-  const swapped = raw.replace(NUM_RUN, (m) => (bad(m) ? 'the numbers' : m)).replace(/(the numbers)(\s+(?:and|,)\s+the numbers)+/g, '$1')
-  return bad(swapped) ? undefined : swapped
+  const clean = (t: string) => usesOnlyKnownTokens(t, prompt, wrongAnswer)
+  if (clean(raw)) return raw
+  const sentences = raw.split(SENTENCE_END)
+  let n = 0
+  while (n < sentences.length && clean(sentences[n])) n++
+  if (n > 0) return tidy(sentences.slice(0, n).join(' '))
+  const aside = ASIDE.exec(sentences[0])
+  if (!aside) return undefined
+  const cut = tidy(sentences[0].slice(0, aside.index))
+  return cut.split(/\s+/).length >= 3 && !DANGLING.test(cut) && clean(cut) ? cut : undefined
 }

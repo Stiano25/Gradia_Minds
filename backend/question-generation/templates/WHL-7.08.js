@@ -112,9 +112,9 @@ export default {
   nodeId: N,
   steps: [S(1), S(2), S(3), S(4)],
   mistakes: {
-    [M(1)]: { id: M(1), did: 'thought a number divisible by 5 must end in 0, mixing 5 with 10', step: S(3), reveals: [N], feedback: 'A 5 at the end passes the test for 5. Only a 0 at the end passes the test for 10.' },
-    [M(2)]: { id: M(2), did: 'used the test for 2 when the question asked about 5 or 10', step: S(2), reveals: [N, 'WHL-7.06'], feedback: 'Even does not help here. Look for a 0 or a 5 at the end of the number.' },
-    [M(3)]: { id: M(3), did: 'added 5 to the number instead of moving to the next multiple', step: S(3), reveals: [N], feedback: 'Adding 5 does not keep you on the 5 times table. Look for a 0 or 5 at the end.' },
+    [M(1)]: { id: M(1), did: 'mixed up the test for five with the test for ten', step: S(3), reveals: [N], feedback: 'A five at the end passes the test for five. Only a zero at the end passes the test for ten.' },
+    [M(2)]: { id: M(2), did: 'used the test for two when the question asked about five or ten', step: S(2), reveals: [N, 'WHL-7.06'], feedback: 'Even does not help here. For ten, look for a zero at the end. For five, look for a zero or a five.' },
+    [M(3)]: { id: M(3), did: 'added to or took from the number instead of finding the next one that passes', step: S(3), reveals: [N], feedback: 'Adding or taking away does not keep you in the times table. For ten, the number ends in zero. For five, zero or five.' },
     [M(4)]: { id: M(4), did: 'moved to the wrong side of the number', step: S(4), reveals: [N], feedback: 'Read the question again: does it ask for a number bigger than this one or smaller?' },
   },
   templates: [

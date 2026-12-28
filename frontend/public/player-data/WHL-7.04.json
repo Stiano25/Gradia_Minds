@@ -100,6 +100,9 @@
       ]
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Decide the operation.",
       "check": {
         "question": "2,350 a day for 30 days. Which operation finds the total?",
@@ -121,6 +124,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Multiply. Press the buttons.",
       "reveal": [
         {
@@ -146,9 +152,12 @@
       ]
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "Check by rounding.",
       "check": {
-        "question": "About how big should the answer be?",
+        "question": "2,350 × 30: about how big should the answer be?",
         "choices": [
           {
             "t": "About 60,000",
@@ -202,6 +211,10 @@
       }
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "Two steps. Press the buttons.",
       "big": [
         [
@@ -246,7 +259,7 @@
     {
       "instruction": "Order the steps.",
       "check": {
-        "question": "Why multiply before you subtract here?",
+        "question": "A school needs 8 books for each of 1,250 learners. It has 3,400. Why multiply before you subtract?",
         "choices": [
           {
             "t": "You need the total before taking away",
@@ -290,6 +303,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Sometimes you subtract. Press the buttons.",
       "big": [
         [
@@ -322,6 +338,9 @@
       ]
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Ready to try alone?",
       "check": {
         "question": "The next question collects 4,500 kg a day for 18 days, then packs into 90 kg bags. What is the first step?",
@@ -512,38 +531,38 @@
   "mistakes": [
     {
       "id": "WHL-7.04/m1",
-      "did": "stopped after the total and never did the last step (here: dividing into bags)",
+      "did": "stopped early and did not do the last step",
       "stepId": "WHL-7.04/s3",
       "prereqNodeId": "ROOT-long-division",
-      "feedback": "That is only the first step. Read the last sentence again: what does the question ask you to find?"
+      "feedback": "That is only part of the work. Read the last sentence again. What does the question ask you to find?"
     },
     {
       "id": "WHL-7.04/m2",
-      "did": "left out one of the numbers (here: the 18 days) and divided one day by 90",
+      "did": "left out one of the numbers or one of the steps",
       "stepId": "WHL-7.04/s1",
       "prereqNodeId": null,
       "feedback": "Underline every number in the question. Did your calculation use all of them?"
     },
     {
       "id": "WHL-7.04/m3",
-      "did": "used the wrong operation: divided 4,500 by 18 (or added) instead of multiplying",
+      "did": "used the wrong operation",
       "stepId": "WHL-7.04/s1",
       "prereqNodeId": null,
-      "feedback": "Each day gives the same amount, and we want all the days together. Is the total bigger or smaller than one day?"
+      "feedback": "Do you need to add, take away, multiply or divide here? Should the answer get bigger or smaller?"
     },
     {
       "id": "WHL-7.04/m4",
-      "did": "divided by 9 instead of 90, losing a zero",
+      "did": "made a mistake with the zeros when dividing",
       "stepId": "WHL-7.04/s3",
       "prereqNodeId": "ROOT-long-division",
       "feedback": "Round to check: is your answer about the size you expect? Count the zeros in the number you divide by."
     },
     {
       "id": "WHL-7.04/m5",
-      "did": "multiplied by the size of one bag instead of dividing into bags",
+      "did": "multiplied instead of dividing",
       "stepId": "WHL-7.04/s1",
       "prereqNodeId": null,
-      "feedback": "Putting things into bags makes fewer bags than kilograms. Should the answer be bigger or smaller than the total?"
+      "feedback": "Sharing or making equal groups means divide. Should your answer be bigger or smaller than the amount you split?"
     }
   ],
   "nudges": [],
@@ -606,6 +625,12 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "40001",
+          "39999",
+          "40010",
+          "39990"
         ]
       },
       {
@@ -665,11 +690,19 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "35001",
+          "34999",
+          "35010",
+          "34990",
+          "53000",
+          "30500"
         ]
       },
       {
         "id": "WHL-7.04/f3-01",
-        "prompt": "A hall has 8,000 seats and every seat is used in each of 19 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 8,000 seats. Every seat is filled at each of 19 matches. How many people attend altogether? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "152000",
         "accepted": [
@@ -680,12 +713,12 @@
         ],
         "form": null,
         "unit": {
-          "want": "seats",
+          "want": "people",
           "choices": [
             "kg",
             "hours",
             "KSh",
-            "seats"
+            "people"
           ]
         },
         "whys": {
@@ -724,11 +757,20 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "152001",
+          "151999",
+          "152010",
+          "151990",
+          "512000",
+          "125000",
+          "150200"
         ]
       },
       {
         "id": "WHL-7.04/f4-01",
-        "prompt": "A hall has 5,000 seats and every seat is used in each of 11 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 5,000 seats. Every seat is filled at each of 11 matches. How many people attend altogether? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "55000",
         "accepted": [
@@ -739,12 +781,12 @@
         ],
         "form": null,
         "unit": {
-          "want": "seats",
+          "want": "people",
           "choices": [
             "kg",
             "hours",
             "KSh",
-            "seats"
+            "people"
           ]
         },
         "whys": {
@@ -783,6 +825,13 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "55001",
+          "54999",
+          "55010",
+          "54990",
+          "50500"
         ]
       },
       {
@@ -833,6 +882,15 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "62501",
+          "62499",
+          "62510",
+          "62490",
+          "26500",
+          "65200",
+          "62050"
         ]
       },
       {
@@ -883,11 +941,19 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "47001",
+          "46999",
+          "47010",
+          "46990",
+          "74000",
+          "40700"
         ]
       },
       {
         "id": "WHL-7.04/f7-01",
-        "prompt": "A hall has 8,000 seats and every seat is used in each of 14 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 8,000 seats. Every seat is filled at each of 14 matches. How many people attend altogether? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "112000",
         "accepted": [
@@ -898,12 +964,12 @@
         ],
         "form": null,
         "unit": {
-          "want": "seats",
+          "want": "people",
           "choices": [
             "kg",
             "hours",
             "KSh",
-            "seats"
+            "people"
           ]
         },
         "whys": {
@@ -942,6 +1008,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "112001",
+          "111999",
+          "112010",
+          "111990",
+          "121000",
+          "110200"
         ]
       },
       {
@@ -1001,6 +1075,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "15001",
+          "14999",
+          "15010",
+          "14990",
+          "51000",
+          "10500"
         ]
       },
       {
@@ -1051,6 +1133,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "201",
+          "199",
+          "210",
+          "190"
         ]
       },
       {
@@ -1068,7 +1156,7 @@
         "whys": {
           "WHL-7.04/s1": "You underlined 9,600 and 20 and multiplied.",
           "WHL-7.04/s2": "You multiplied first to get the total: 9,600 × 20 = 192,000.",
-          "WHL-7.04/s4": "You checked the size: 9,000 × 20 = 180,000, so 192,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 10,000 × 20 = 200,000, so 192,000 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-easy-multiply",
         "numbers": [
@@ -1101,6 +1189,15 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "192001",
+          "191999",
+          "192010",
+          "191990",
+          "912000",
+          "129000",
+          "190200"
         ]
       },
       {
@@ -1151,6 +1248,12 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "201",
+          "199",
+          "210",
+          "190"
         ]
       },
       {
@@ -1201,6 +1304,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "101",
+          "99",
+          "110",
+          "90"
         ]
       },
       {
@@ -1260,6 +1369,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "35001",
+          "34999",
+          "35010",
+          "34990",
+          "53000",
+          "30500"
         ]
       },
       {
@@ -1319,6 +1436,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "24001",
+          "23999",
+          "24010",
+          "23990",
+          "42000",
+          "20400"
         ]
       },
       {
@@ -1369,11 +1494,19 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "251",
+          "249",
+          "260",
+          "240",
+          "520",
+          "205"
         ]
       },
       {
         "id": "WHL-7.04/f17-01",
-        "prompt": "A hall has 2,000 seats and every seat is used in each of 12 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 2,000 seats. Every seat is filled at each of 12 matches. How many people attend altogether? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "24000",
         "accepted": [
@@ -1384,12 +1517,12 @@
         ],
         "form": null,
         "unit": {
-          "want": "seats",
+          "want": "people",
           "choices": [
             "kg",
             "hours",
             "KSh",
-            "seats"
+            "people"
           ]
         },
         "whys": {
@@ -1428,6 +1561,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "24001",
+          "23999",
+          "24010",
+          "23990",
+          "42000",
+          "20400"
         ]
       },
       {
@@ -1487,6 +1628,13 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "55001",
+          "54999",
+          "55010",
+          "54990",
+          "50500"
         ]
       },
       {
@@ -1537,6 +1685,14 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "121",
+          "119",
+          "130",
+          "110",
+          "210",
+          "102"
         ]
       },
       {
@@ -1596,6 +1752,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "15001",
+          "14999",
+          "15010",
+          "14990",
+          "51000",
+          "10500"
         ]
       },
       {
@@ -1655,6 +1819,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "12001",
+          "11999",
+          "12010",
+          "11990",
+          "21000",
+          "10200"
         ]
       },
       {
@@ -1705,11 +1877,19 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "121",
+          "119",
+          "130",
+          "110",
+          "210",
+          "102"
         ]
       },
       {
         "id": "WHL-7.04/f23-01",
-        "prompt": "A hall has 8,000 seats and every seat is used in each of 6 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 8,000 seats. Every seat is filled at each of 6 matches. How many people attend altogether? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "48000",
         "accepted": [
@@ -1720,12 +1900,12 @@
         ],
         "form": null,
         "unit": {
-          "want": "seats",
+          "want": "people",
           "choices": [
             "kg",
             "hours",
             "KSh",
-            "seats"
+            "people"
           ]
         },
         "whys": {
@@ -1764,6 +1944,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "48001",
+          "47999",
+          "48010",
+          "47990",
+          "84000",
+          "40800"
         ]
       },
       {
@@ -1823,11 +2011,19 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "35001",
+          "34999",
+          "35010",
+          "34990",
+          "53000",
+          "30500"
         ]
       },
       {
         "id": "WHL-7.04/f25-01",
-        "prompt": "A hall has 6,000 seats and every seat is used in each of 7 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 6,000 seats. Every seat is filled at each of 7 matches. How many people attend altogether? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "42000",
         "accepted": [
@@ -1838,12 +2034,12 @@
         ],
         "form": null,
         "unit": {
-          "want": "seats",
+          "want": "people",
           "choices": [
             "kg",
             "hours",
             "KSh",
-            "seats"
+            "people"
           ]
         },
         "whys": {
@@ -1882,11 +2078,19 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "42001",
+          "41999",
+          "42010",
+          "41990",
+          "24000",
+          "40200"
         ]
       },
       {
         "id": "WHL-7.04/f26-01",
-        "prompt": "A hall has 4,000 seats and every seat is used in each of 8 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 4,000 seats. Every seat is filled at each of 8 matches. How many people attend altogether? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "32000",
         "accepted": [
@@ -1897,12 +2101,12 @@
         ],
         "form": null,
         "unit": {
-          "want": "seats",
+          "want": "people",
           "choices": [
             "kg",
             "hours",
             "KSh",
-            "seats"
+            "people"
           ]
         },
         "whys": {
@@ -1941,6 +2145,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "32001",
+          "31999",
+          "32010",
+          "31990",
+          "23000",
+          "30200"
         ]
       },
       {
@@ -1991,6 +2203,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "301",
+          "299",
+          "310",
+          "290"
         ]
       },
       {
@@ -2008,7 +2226,7 @@
         "whys": {
           "WHL-7.04/s1": "You underlined 9,600 and 12 and multiplied.",
           "WHL-7.04/s2": "You multiplied first to get the total: 9,600 × 12 = 115,200.",
-          "WHL-7.04/s4": "You checked the size: 9,000 × 12 = 108,000, so 115,200 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 10,000 × 12 = 120,000, so 115,200 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-easy-multiply",
         "numbers": [
@@ -2041,6 +2259,15 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "115201",
+          "115199",
+          "115210",
+          "115190",
+          "151200",
+          "112500",
+          "115020"
         ]
       },
       {
@@ -2091,11 +2318,19 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "121",
+          "119",
+          "130",
+          "110",
+          "210",
+          "102"
         ]
       },
       {
         "id": "WHL-7.04/f34-01",
-        "prompt": "A hall has 2,000 seats and every seat is used in each of 6 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 2,000 seats. Every seat is filled at each of 6 matches. How many people attend altogether? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "12000",
         "accepted": [
@@ -2106,12 +2341,12 @@
         ],
         "form": null,
         "unit": {
-          "want": "seats",
+          "want": "people",
           "choices": [
             "kg",
             "hours",
             "KSh",
-            "seats"
+            "people"
           ]
         },
         "whys": {
@@ -2150,6 +2385,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "12001",
+          "11999",
+          "12010",
+          "11990",
+          "21000",
+          "10200"
         ]
       },
       {
@@ -2209,6 +2452,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "15001",
+          "14999",
+          "15010",
+          "14990",
+          "51000",
+          "10500"
         ]
       },
       {
@@ -2268,6 +2519,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "12001",
+          "11999",
+          "12010",
+          "11990",
+          "21000",
+          "10200"
         ]
       },
       {
@@ -2285,7 +2544,7 @@
         "whys": {
           "WHL-7.04/s1": "You underlined 9,600 and 15 and multiplied.",
           "WHL-7.04/s2": "You multiplied first to get the total: 9,600 × 15 = 144,000.",
-          "WHL-7.04/s4": "You checked the size: 9,000 × 15 = 135,000, so 144,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 10,000 × 15 = 150,000, so 144,000 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-easy-multiply",
         "numbers": [
@@ -2318,6 +2577,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "144001",
+          "143999",
+          "144010",
+          "143990",
+          "414000",
+          "140400"
         ]
       },
       {
@@ -2377,6 +2644,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "15001",
+          "14999",
+          "15010",
+          "14990",
+          "51000",
+          "10500"
         ]
       },
       {
@@ -2427,6 +2702,12 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "301",
+          "299",
+          "310",
+          "290"
         ]
       },
       {
@@ -2444,7 +2725,7 @@
         "whys": {
           "WHL-7.04/s1": "You underlined 9,600 and 30 and multiplied.",
           "WHL-7.04/s2": "You multiplied first to get the total: 9,600 × 30 = 288,000.",
-          "WHL-7.04/s4": "You checked the size: 9,000 × 30 = 270,000, so 288,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 10,000 × 30 = 300,000, so 288,000 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-easy-multiply",
         "numbers": [
@@ -2477,11 +2758,19 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "288001",
+          "287999",
+          "288010",
+          "287990",
+          "828000",
+          "280800"
         ]
       },
       {
         "id": "WHL-7.04/f43-01",
-        "prompt": "A hall has 5,000 seats and every seat is used in each of 20 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 5,000 seats. Every seat is filled at each of 20 matches. How many people attend altogether? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "100000",
         "accepted": [
@@ -2492,12 +2781,12 @@
         ],
         "form": null,
         "unit": {
-          "want": "seats",
+          "want": "people",
           "choices": [
             "kg",
             "hours",
             "KSh",
-            "seats"
+            "people"
           ]
         },
         "whys": {
@@ -2536,6 +2825,12 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "100001",
+          "99999",
+          "100010",
+          "99990"
         ]
       },
       {
@@ -2586,11 +2881,20 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "117501",
+          "117499",
+          "117510",
+          "117490",
+          "171500",
+          "115700",
+          "117050"
         ]
       },
       {
         "id": "WHL-7.04/f45-01",
-        "prompt": "A hall has 2,000 seats and every seat is used in each of 17 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 2,000 seats. Every seat is filled at each of 17 matches. How many people attend altogether? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "34000",
         "accepted": [
@@ -2601,12 +2905,12 @@
         ],
         "form": null,
         "unit": {
-          "want": "seats",
+          "want": "people",
           "choices": [
             "kg",
             "hours",
             "KSh",
-            "seats"
+            "people"
           ]
         },
         "whys": {
@@ -2645,6 +2949,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "34001",
+          "33999",
+          "34010",
+          "33990",
+          "43000",
+          "30400"
         ]
       },
       {
@@ -2704,6 +3016,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "12001",
+          "11999",
+          "12010",
+          "11990",
+          "21000",
+          "10200"
         ]
       },
       {
@@ -2763,11 +3083,19 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "24001",
+          "23999",
+          "24010",
+          "23990",
+          "42000",
+          "20400"
         ]
       },
       {
         "id": "WHL-7.04/f49-01",
-        "prompt": "A hall has 6,000 seats and every seat is used in each of 19 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 6,000 seats. Every seat is filled at each of 19 matches. How many people attend altogether? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "114000",
         "accepted": [
@@ -2778,12 +3106,12 @@
         ],
         "form": null,
         "unit": {
-          "want": "seats",
+          "want": "people",
           "choices": [
             "kg",
             "hours",
             "KSh",
-            "seats"
+            "people"
           ]
         },
         "whys": {
@@ -2822,11 +3150,19 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "114001",
+          "113999",
+          "114010",
+          "113990",
+          "141000",
+          "110400"
         ]
       },
       {
         "id": "WHL-7.04/f50-01",
-        "prompt": "A hall has 6,000 seats and every seat is used in each of 14 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 6,000 seats. Every seat is filled at each of 14 matches. How many people attend altogether? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "84000",
         "accepted": [
@@ -2837,12 +3173,12 @@
         ],
         "form": null,
         "unit": {
-          "want": "seats",
+          "want": "people",
           "choices": [
             "kg",
             "hours",
             "KSh",
-            "seats"
+            "people"
           ]
         },
         "whys": {
@@ -2881,11 +3217,19 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "84001",
+          "83999",
+          "84010",
+          "83990",
+          "48000",
+          "80400"
         ]
       },
       {
         "id": "WHL-7.04/f52-01",
-        "prompt": "A hall has 3,000 seats and every seat is used in each of 7 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 3,000 seats. Every seat is filled at each of 7 matches. How many people attend altogether? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "21000",
         "accepted": [
@@ -2896,12 +3240,12 @@
         ],
         "form": null,
         "unit": {
-          "want": "seats",
+          "want": "people",
           "choices": [
             "kg",
             "hours",
             "KSh",
-            "seats"
+            "people"
           ]
         },
         "whys": {
@@ -2940,11 +3284,19 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "21001",
+          "20999",
+          "21010",
+          "20990",
+          "12000",
+          "20100"
         ]
       },
       {
         "id": "WHL-7.04/f54-01",
-        "prompt": "A hall has 6,000 seats and every seat is used in each of 16 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 6,000 seats. Every seat is filled at each of 16 matches. How many people attend altogether? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "96000",
         "accepted": [
@@ -2955,12 +3307,12 @@
         ],
         "form": null,
         "unit": {
-          "want": "seats",
+          "want": "people",
           "choices": [
             "kg",
             "hours",
             "KSh",
-            "seats"
+            "people"
           ]
         },
         "whys": {
@@ -2999,6 +3351,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "96001",
+          "95999",
+          "96010",
+          "95990",
+          "69000",
+          "90600"
         ]
       },
       {
@@ -3049,6 +3409,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "170001",
+          "169999",
+          "170010",
+          "169990",
+          "710000",
+          "107000"
         ]
       },
       {
@@ -3099,6 +3467,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "102001",
+          "101999",
+          "102010",
+          "101990",
+          "120000",
+          "100200"
         ]
       },
       {
@@ -3116,7 +3492,7 @@
         "whys": {
           "WHL-7.04/s1": "You underlined 4,500 and 30 and multiplied.",
           "WHL-7.04/s2": "You multiplied first to get the total: 4,500 × 30 = 135,000.",
-          "WHL-7.04/s4": "You checked the size: 4,000 × 30 = 120,000, so 135,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 5,000 × 30 = 150,000, so 135,000 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-easy-multiply",
         "numbers": [
@@ -3149,11 +3525,20 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "135001",
+          "134999",
+          "135010",
+          "134990",
+          "315000",
+          "153000",
+          "130500"
         ]
       },
       {
         "id": "WHL-7.04/f59-01",
-        "prompt": "A hall has 4,000 seats and every seat is used in each of 7 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 4,000 seats. Every seat is filled at each of 7 matches. How many people attend altogether? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "28000",
         "accepted": [
@@ -3164,12 +3549,12 @@
         ],
         "form": null,
         "unit": {
-          "want": "seats",
+          "want": "people",
           "choices": [
             "kg",
             "hours",
             "KSh",
-            "seats"
+            "people"
           ]
         },
         "whys": {
@@ -3208,6 +3593,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "28001",
+          "27999",
+          "28010",
+          "27990",
+          "82000",
+          "20800"
         ]
       },
       {
@@ -3267,6 +3660,12 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "40001",
+          "39999",
+          "40010",
+          "39990"
         ]
       },
       {
@@ -3317,6 +3716,15 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "37501",
+          "37499",
+          "37510",
+          "37490",
+          "73500",
+          "35700",
+          "37050"
         ]
       },
       {
@@ -3367,11 +3775,19 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "151",
+          "149",
+          "160",
+          "140",
+          "510",
+          "105"
         ]
       },
       {
         "id": "WHL-7.04/f65-01",
-        "prompt": "A hall has 4,000 seats and every seat is used in each of 11 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 4,000 seats. Every seat is filled at each of 11 matches. How many people attend altogether? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "44000",
         "accepted": [
@@ -3382,12 +3798,12 @@
         ],
         "form": null,
         "unit": {
-          "want": "seats",
+          "want": "people",
           "choices": [
             "kg",
             "hours",
             "KSh",
-            "seats"
+            "people"
           ]
         },
         "whys": {
@@ -3426,6 +3842,13 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "44001",
+          "43999",
+          "44010",
+          "43990",
+          "40400"
         ]
       },
       {
@@ -3476,6 +3899,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "121",
+          "119",
+          "130",
+          "110",
+          "210",
+          "102"
         ]
       },
       {
@@ -3526,11 +3957,19 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "25001",
+          "24999",
+          "25010",
+          "24990",
+          "52000",
+          "20500"
         ]
       },
       {
         "id": "WHL-7.04/f69-01",
-        "prompt": "A hall has 6,000 seats and every seat is used in each of 6 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 6,000 seats. Every seat is filled at each of 6 matches. How many people attend altogether? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "36000",
         "accepted": [
@@ -3541,12 +3980,12 @@
         ],
         "form": null,
         "unit": {
-          "want": "seats",
+          "want": "people",
           "choices": [
             "kg",
             "hours",
             "KSh",
-            "seats"
+            "people"
           ]
         },
         "whys": {
@@ -3585,6 +4024,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "36001",
+          "35999",
+          "36010",
+          "35990",
+          "63000",
+          "30600"
         ]
       },
       {
@@ -3635,6 +4082,12 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "101",
+          "99",
+          "110",
+          "90"
         ]
       },
       {
@@ -3685,11 +4138,19 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "251",
+          "249",
+          "260",
+          "240",
+          "520",
+          "205"
         ]
       },
       {
         "id": "WHL-7.04/f74-01",
-        "prompt": "A hall has 6,000 seats and every seat is used in each of 11 matches. How many seats are used in all? (Leave out the commas and units when you type.)",
+        "prompt": "A hall has 6,000 seats. Every seat is filled at each of 11 matches. How many people attend altogether? (Leave out the commas and units when you type.)",
         "context": "hall",
         "answer": "66000",
         "accepted": [
@@ -3700,12 +4161,12 @@
         ],
         "form": null,
         "unit": {
-          "want": "seats",
+          "want": "people",
           "choices": [
             "kg",
             "hours",
             "KSh",
-            "seats"
+            "people"
           ]
         },
         "whys": {
@@ -3744,6 +4205,13 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "66001",
+          "65999",
+          "66010",
+          "65990",
+          "60600"
         ]
       },
       {
@@ -3794,6 +4262,12 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "201",
+          "199",
+          "210",
+          "190"
         ]
       },
       {
@@ -3853,6 +4327,12 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "40001",
+          "39999",
+          "40010",
+          "39990"
         ]
       }
     ],
@@ -3882,7 +4362,7 @@
           "WHL-7.04/s1": "You multiplied 18,000 by 21, then took away 150,000.",
           "WHL-7.04/s2": "You multiplied first to get the total: 18,000 × 21 = 378,000.",
           "WHL-7.04/s3": "You did not stop at 378,000: the 150,000 for fuel and repairs came off.",
-          "WHL-7.04/s4": "You checked the size: 10,000 × 21 − 150,000 = 60,000, so 228,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked by adding back: 228,000 + 150,000 = 378,000."
         },
         "templateId": "WHL-7.04/t-std-matatu",
         "numbers": [
@@ -3917,6 +4397,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "228001",
+          "227999",
+          "228010",
+          "227990",
+          "282000",
+          "220800"
         ]
       },
       {
@@ -3944,7 +4432,7 @@
           "WHL-7.04/s1": "You multiplied 16,000 by 30, then took away 80,000.",
           "WHL-7.04/s2": "You multiplied first to get the total: 16,000 × 30 = 480,000.",
           "WHL-7.04/s3": "You did not stop at 480,000: the 80,000 for fuel and repairs came off.",
-          "WHL-7.04/s4": "You checked the size: 10,000 × 30 − 80,000 = 220,000, so 400,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked by adding back: 400,000 + 80,000 = 480,000."
         },
         "templateId": "WHL-7.04/t-std-matatu",
         "numbers": [
@@ -3979,6 +4467,12 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "400001",
+          "399999",
+          "400010",
+          "399990"
         ]
       },
       {
@@ -4006,7 +4500,7 @@
           "WHL-7.04/s1": "You multiplied 16,000 by 27, then took away 150,000.",
           "WHL-7.04/s2": "You multiplied first to get the total: 16,000 × 27 = 432,000.",
           "WHL-7.04/s3": "You did not stop at 432,000: the 150,000 for fuel and repairs came off.",
-          "WHL-7.04/s4": "You checked the size: 10,000 × 27 − 150,000 = 120,000, so 282,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked by adding back: 282,000 + 150,000 = 432,000."
         },
         "templateId": "WHL-7.04/t-std-matatu",
         "numbers": [
@@ -4041,6 +4535,15 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "282001",
+          "281999",
+          "282010",
+          "281990",
+          "822000",
+          "228000",
+          "280200"
         ]
       },
       {
@@ -4068,7 +4571,7 @@
           "WHL-7.04/s1": "You multiplied 21,000 by 23, then took away 100,000.",
           "WHL-7.04/s2": "You multiplied first to get the total: 21,000 × 23 = 483,000.",
           "WHL-7.04/s3": "You did not stop at 483,000: the 100,000 for fuel and repairs came off.",
-          "WHL-7.04/s4": "You checked the size: 20,000 × 23 − 100,000 = 360,000, so 383,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked by adding back: 383,000 + 100,000 = 483,000."
         },
         "templateId": "WHL-7.04/t-std-matatu",
         "numbers": [
@@ -4103,6 +4606,15 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "383001",
+          "382999",
+          "383010",
+          "382990",
+          "833000",
+          "338000",
+          "380300"
         ]
       },
       {
@@ -4163,6 +4675,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "461",
+          "459",
+          "470",
+          "450",
+          "640",
+          "406"
         ]
       },
       {
@@ -4215,6 +4735,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "811",
+          "809",
+          "820",
+          "800",
+          "180",
+          "801"
         ]
       },
       {
@@ -4278,6 +4806,10 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "28",
+          "72"
         ]
       },
       {
@@ -4489,7 +5021,7 @@
           "WHL-7.04/s1": "You multiplied 14,500 by 20, then took away 80,000.",
           "WHL-7.04/s2": "You multiplied first to get the total: 14,500 × 20 = 290,000.",
           "WHL-7.04/s3": "You did not stop at 290,000: the 80,000 for fuel and repairs came off.",
-          "WHL-7.04/s4": "You checked the size: 10,000 × 20 − 80,000 = 120,000, so 210,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked by adding back: 210,000 + 80,000 = 290,000."
         },
         "templateId": "WHL-7.04/t-std-matatu",
         "numbers": [
@@ -4524,6 +5056,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "210001",
+          "209999",
+          "210010",
+          "209990",
+          "120000",
+          "201000"
         ]
       },
       {
@@ -4576,6 +5116,13 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "1021",
+          "1019",
+          "1030",
+          "1010",
+          "1002"
         ]
       },
       {
@@ -4628,6 +5175,15 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "1381",
+          "1379",
+          "1390",
+          "1370",
+          "3180",
+          "1830",
+          "1308"
         ]
       },
       {
@@ -4679,6 +5235,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "541",
+          "539",
+          "550",
+          "530",
+          "450",
+          "504"
         ]
       },
       {
@@ -4740,6 +5304,12 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "601",
+          "599",
+          "610",
+          "590"
         ]
       },
       {
@@ -4803,6 +5373,11 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "25",
+          "23",
+          "42"
         ]
       },
       {
@@ -4865,6 +5440,11 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "25",
+          "23",
+          "42"
         ]
       },
       {
@@ -4916,6 +5496,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "376",
+          "374",
+          "385",
+          "365",
+          "735",
+          "357"
         ]
       },
       {
@@ -4967,6 +5555,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "271",
+          "269",
+          "280",
+          "260",
+          "720",
+          "207"
         ]
       },
       {
@@ -4994,7 +5590,7 @@
           "WHL-7.04/s1": "You multiplied 21,000 by 25, then took away 150,000.",
           "WHL-7.04/s2": "You multiplied first to get the total: 21,000 × 25 = 525,000.",
           "WHL-7.04/s3": "You did not stop at 525,000: the 150,000 for fuel and repairs came off.",
-          "WHL-7.04/s4": "You checked the size: 20,000 × 25 − 150,000 = 350,000, so 375,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked by adding back: 375,000 + 150,000 = 525,000."
         },
         "templateId": "WHL-7.04/t-std-matatu",
         "numbers": [
@@ -5029,6 +5625,15 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "375001",
+          "374999",
+          "375010",
+          "374990",
+          "735000",
+          "357000",
+          "370500"
         ]
       },
       {
@@ -5056,7 +5661,7 @@
           "WHL-7.04/s1": "You multiplied 16,000 by 28, then took away 100,000.",
           "WHL-7.04/s2": "You multiplied first to get the total: 16,000 × 28 = 448,000.",
           "WHL-7.04/s3": "You did not stop at 448,000: the 100,000 for fuel and repairs came off.",
-          "WHL-7.04/s4": "You checked the size: 10,000 × 28 − 100,000 = 180,000, so 348,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked by adding back: 348,000 + 100,000 = 448,000."
         },
         "templateId": "WHL-7.04/t-std-matatu",
         "numbers": [
@@ -5091,6 +5696,15 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "348001",
+          "347999",
+          "348010",
+          "347990",
+          "438000",
+          "384000",
+          "340800"
         ]
       },
       {
@@ -5154,6 +5768,10 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "33",
+          "23"
         ]
       },
       {
@@ -5265,6 +5883,13 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "241",
+          "239",
+          "250",
+          "230",
+          "204"
         ]
       },
       {
@@ -5353,7 +5978,7 @@
           "WHL-7.04/s1": "You multiplied 16,000 by 24, then took away 150,000.",
           "WHL-7.04/s2": "You multiplied first to get the total: 16,000 × 24 = 384,000.",
           "WHL-7.04/s3": "You did not stop at 384,000: the 150,000 for fuel and repairs came off.",
-          "WHL-7.04/s4": "You checked the size: 10,000 × 24 − 150,000 = 90,000, so 234,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked by adding back: 234,000 + 150,000 = 384,000."
         },
         "templateId": "WHL-7.04/t-std-matatu",
         "numbers": [
@@ -5388,6 +6013,15 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "234001",
+          "233999",
+          "234010",
+          "233990",
+          "324000",
+          "243000",
+          "230400"
         ]
       },
       {
@@ -5440,6 +6074,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "1351",
+          "1349",
+          "1360",
+          "3150",
+          "1530",
+          "1305"
         ]
       },
       {
@@ -5467,7 +6109,7 @@
           "WHL-7.04/s1": "You multiplied 14,500 by 22, then took away 60,000.",
           "WHL-7.04/s2": "You multiplied first to get the total: 14,500 × 22 = 319,000.",
           "WHL-7.04/s3": "You did not stop at 319,000: the 60,000 for fuel and repairs came off.",
-          "WHL-7.04/s4": "You checked the size: 10,000 × 22 − 60,000 = 160,000, so 259,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked by adding back: 259,000 + 60,000 = 319,000."
         },
         "templateId": "WHL-7.04/t-std-matatu",
         "numbers": [
@@ -5502,6 +6144,15 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "259001",
+          "258999",
+          "259010",
+          "258990",
+          "529000",
+          "295000",
+          "250900"
         ]
       },
       {
@@ -5563,6 +6214,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "421",
+          "419",
+          "430",
+          "410",
+          "240",
+          "402"
         ]
       },
       {
@@ -5626,6 +6285,10 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "32",
+          "13"
         ]
       },
       {
@@ -5686,6 +6349,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "241",
+          "239",
+          "250",
+          "230",
+          "420",
+          "204"
         ]
       },
       {
@@ -5738,6 +6409,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "976",
+          "974",
+          "985",
+          "965",
+          "795",
+          "957"
         ]
       },
       {
@@ -5765,7 +6444,7 @@
           "WHL-7.04/s1": "You multiplied 14,500 by 28, then took away 60,000.",
           "WHL-7.04/s2": "You multiplied first to get the total: 14,500 × 28 = 406,000.",
           "WHL-7.04/s3": "You did not stop at 406,000: the 60,000 for fuel and repairs came off.",
-          "WHL-7.04/s4": "You checked the size: 10,000 × 28 − 60,000 = 220,000, so 346,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked by adding back: 346,000 + 60,000 = 406,000."
         },
         "templateId": "WHL-7.04/t-std-matatu",
         "numbers": [
@@ -5800,6 +6479,15 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "346001",
+          "345999",
+          "346010",
+          "345990",
+          "436000",
+          "364000",
+          "340600"
         ]
       },
       {
@@ -5861,6 +6549,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "641",
+          "639",
+          "650",
+          "630",
+          "460",
+          "604"
         ]
       },
       {
@@ -5924,6 +6620,10 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "45",
+          "43"
         ]
       },
       {
@@ -6038,6 +6738,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "56",
+          "54",
+          "65",
+          "45"
         ]
       },
       {
@@ -6065,7 +6771,7 @@
           "WHL-7.04/s1": "You multiplied 16,000 by 22, then took away 120,000.",
           "WHL-7.04/s2": "You multiplied first to get the total: 16,000 × 22 = 352,000.",
           "WHL-7.04/s3": "You did not stop at 352,000: the 120,000 for fuel and repairs came off.",
-          "WHL-7.04/s4": "You checked the size: 10,000 × 22 − 120,000 = 100,000, so 232,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked by adding back: 232,000 + 120,000 = 352,000."
         },
         "templateId": "WHL-7.04/t-std-matatu",
         "numbers": [
@@ -6100,6 +6806,15 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "232001",
+          "231999",
+          "232010",
+          "231990",
+          "322000",
+          "223000",
+          "230200"
         ]
       },
       {
@@ -6161,6 +6876,12 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "511",
+          "509",
+          "520",
+          "150"
         ]
       },
       {
@@ -6282,6 +7003,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "1081",
+          "1079",
+          "1090",
+          "1070",
+          "1800",
+          "1008"
         ]
       },
       {
@@ -6309,7 +7038,7 @@
           "WHL-7.04/s1": "You multiplied 12,500 by 21, then took away 100,000.",
           "WHL-7.04/s2": "You multiplied first to get the total: 12,500 × 21 = 262,500.",
           "WHL-7.04/s3": "You did not stop at 262,500: the 100,000 for fuel and repairs came off.",
-          "WHL-7.04/s4": "You checked the size: 10,000 × 21 − 100,000 = 110,000, so 162,500 is about the size you expect."
+          "WHL-7.04/s4": "You checked by adding back: 162,500 + 100,000 = 262,500."
         },
         "templateId": "WHL-7.04/t-std-matatu",
         "numbers": [
@@ -6344,6 +7073,16 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "162501",
+          "162499",
+          "162510",
+          "162490",
+          "612500",
+          "126500",
+          "165200",
+          "162050"
         ]
       },
       {
@@ -6407,6 +7146,11 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "35",
+          "33",
+          "43"
         ]
       },
       {
@@ -6459,6 +7203,13 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "1201",
+          "1199",
+          "1210",
+          "1190",
+          "1020"
         ]
       },
       {
@@ -6520,6 +7271,13 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "751",
+          "749",
+          "760",
+          "740",
+          "705"
         ]
       },
       {
@@ -6583,6 +7341,11 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "36",
+          "34",
+          "53"
         ]
       },
       {
@@ -6671,7 +7434,7 @@
           "WHL-7.04/s1": "You multiplied 18,000 by 22, then took away 60,000.",
           "WHL-7.04/s2": "You multiplied first to get the total: 18,000 × 22 = 396,000.",
           "WHL-7.04/s3": "You did not stop at 396,000: the 60,000 for fuel and repairs came off.",
-          "WHL-7.04/s4": "You checked the size: 10,000 × 22 − 60,000 = 160,000, so 336,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked by adding back: 336,000 + 60,000 = 396,000."
         },
         "templateId": "WHL-7.04/t-std-matatu",
         "numbers": [
@@ -6706,6 +7469,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "336001",
+          "335999",
+          "336010",
+          "335990",
+          "363000",
+          "330600"
         ]
       },
       {
@@ -6758,6 +7529,13 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "2401",
+          "2399",
+          "2410",
+          "2390",
+          "2040"
         ]
       },
       {
@@ -6810,6 +7588,13 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "666",
+          "664",
+          "675",
+          "655",
+          "656"
         ]
       },
       {
@@ -6931,6 +7716,12 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "601",
+          "599",
+          "610",
+          "590"
         ]
       },
       {
@@ -6994,6 +7785,13 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "54",
+          "52",
+          "63",
+          "43",
+          "35"
         ]
       },
       {
@@ -7055,6 +7853,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "391",
+          "389",
+          "400",
+          "380",
+          "930",
+          "309"
         ]
       },
       {
@@ -7228,6 +8034,13 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "331",
+          "329",
+          "340",
+          "320",
+          "303"
         ]
       },
       {
@@ -7289,6 +8102,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "1201",
+          "1199",
+          "1210",
+          "1190",
+          "2100",
+          "1020"
         ]
       },
       {
@@ -7340,6 +8161,15 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "1486",
+          "1484",
+          "1495",
+          "1475",
+          "4185",
+          "1845",
+          "1458"
         ]
       },
       {
@@ -7468,6 +8298,15 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "46201",
+          "46199",
+          "46210",
+          "46190",
+          "64200",
+          "42600",
+          "46020"
         ]
       },
       {
@@ -7540,6 +8379,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "232",
+          "230",
+          "241",
+          "221",
+          "321",
+          "213"
         ]
       },
       {
@@ -7570,7 +8417,7 @@
         "whys": {
           "WHL-7.04/s1": "You underlined 1,800 and 26 and multiplied.",
           "WHL-7.04/s2": "You multiplied first to get the total: 1,800 × 26 = 46,800.",
-          "WHL-7.04/s4": "You checked the size: 1,000 × 26 = 26,000, so 46,800 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 2,000 × 26 = 52,000, so 46,800 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-exam-bus",
         "numbers": [
@@ -7604,6 +8451,15 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "46801",
+          "46799",
+          "46810",
+          "46790",
+          "64800",
+          "48600",
+          "46080"
         ]
       },
       {
@@ -7641,7 +8497,7 @@
           "WHL-7.04/s1": "You multiplied 46,800 passengers by KSh 50: KSh 2,340,000.",
           "WHL-7.04/s2": "You multiplied first to get the total: 46,800 × 50 = 2,340,000.",
           "WHL-7.04/s3": "You did not stop at one day's money: you multiplied by all 26 days.",
-          "WHL-7.04/s4": "You checked the size: 40,000 × 50 = 2,000,000, so 2,340,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 50,000 × 50 = 2,500,000, so 2,340,000 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-exam-bus",
         "numbers": [
@@ -7676,6 +8532,13 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "2340010",
+          "2339990",
+          "3240000",
+          "2430000",
+          "2304000"
         ]
       },
       {
@@ -7753,6 +8616,13 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "234010",
+          "233990",
+          "324000",
+          "243000",
+          "230400"
         ]
       },
       {
@@ -7784,7 +8654,7 @@
           "WHL-7.04/s1": "You took 300 from 1,800 and multiplied by 12: 18,000.",
           "WHL-7.04/s2": "You multiplied first to get the total: 1,800 × 12 = 21,600.",
           "WHL-7.04/s3": "You did not stop at 21,600 kWh: you took away the village's 300 each day.",
-          "WHL-7.04/s4": "You checked the size: 1,000 × 12 = 12,000, so 18,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 2,000 × 12 = 24,000, so 18,000 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-exam-solar",
         "numbers": [
@@ -7818,6 +8688,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "18001",
+          "17999",
+          "18010",
+          "17990",
+          "81000",
+          "10800"
         ]
       },
       {
@@ -7890,6 +8768,9 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "80"
         ]
       },
       {
@@ -7954,6 +8835,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "93001",
+          "92999",
+          "93010",
+          "92990",
+          "39000",
+          "90300"
         ]
       },
       {
@@ -8026,6 +8915,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "9300001",
+          "9299999",
+          "9300010",
+          "9299990",
+          "3900000",
+          "9030000"
         ]
       },
       {
@@ -8103,6 +9000,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "1550001",
+          "1549999",
+          "1550010",
+          "1549990",
+          "5150000",
+          "1505000"
         ]
       },
       {
@@ -8168,6 +9073,15 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "25201",
+          "25199",
+          "25210",
+          "25190",
+          "52200",
+          "22500",
+          "25020"
         ]
       },
       {
@@ -8240,6 +9154,12 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "262",
+          "242",
+          "522",
+          "225"
         ]
       },
       {
@@ -8304,6 +9224,16 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "54051",
+          "54049",
+          "54060",
+          "54040",
+          "45050",
+          "50450",
+          "54500",
+          "54005"
         ]
       },
       {
@@ -8376,6 +9306,16 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "4324001",
+          "4323999",
+          "4324010",
+          "4323990",
+          "3424000",
+          "4234000",
+          "4342000",
+          "4320400"
         ]
       },
       {
@@ -8453,6 +9393,16 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "432401",
+          "432399",
+          "432410",
+          "432390",
+          "342400",
+          "423400",
+          "434200",
+          "432040"
         ]
       },
       {
@@ -8483,7 +9433,7 @@
         "whys": {
           "WHL-7.04/s1": "You underlined 1,800 and 26 and multiplied.",
           "WHL-7.04/s2": "You multiplied first to get the total: 1,800 × 26 = 46,800.",
-          "WHL-7.04/s4": "You checked the size: 1,000 × 26 = 26,000, so 46,800 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 2,000 × 26 = 52,000, so 46,800 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-exam-bus",
         "numbers": [
@@ -8517,6 +9467,15 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "46801",
+          "46799",
+          "46810",
+          "46790",
+          "64800",
+          "48600",
+          "46080"
         ]
       },
       {
@@ -8554,7 +9513,7 @@
           "WHL-7.04/s1": "You multiplied 46,800 passengers by KSh 60: KSh 2,808,000.",
           "WHL-7.04/s2": "You multiplied first to get the total: 46,800 × 60 = 2,808,000.",
           "WHL-7.04/s3": "You did not stop at one day's money: you multiplied by all 26 days.",
-          "WHL-7.04/s4": "You checked the size: 40,000 × 60 = 2,400,000, so 2,808,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 50,000 × 60 = 3,000,000, so 2,808,000 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-exam-bus",
         "numbers": [
@@ -8589,6 +9548,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "2808010",
+          "2807990",
+          "8208000",
+          "2088000",
+          "2880000",
+          "2800800"
         ]
       },
       {
@@ -8666,6 +9633,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "561610",
+          "561590",
+          "651600",
+          "516600",
+          "566100",
+          "561060"
         ]
       },
       {
@@ -8728,6 +9703,12 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "20001",
+          "19999",
+          "20010",
+          "19990"
         ]
       },
       {
@@ -8756,7 +9737,7 @@
           "WHL-7.04/s1": "You took 6,000 away from 20,000: 14,000.",
           "WHL-7.04/s2": "You multiplied first to get the total: 800 × 25 = 20,000.",
           "WHL-7.04/s3": "You did not stop at 20,000: you took away the 6,000 that died.",
-          "WHL-7.04/s4": "You checked the size: 20,000 − 6,000 = 14,000, the same as the answer."
+          "WHL-7.04/s4": "You checked by adding back: 14,000 + 6,000 = 20,000."
         },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
@@ -8791,6 +9772,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "14001",
+          "13999",
+          "14010",
+          "13990",
+          "41000",
+          "10400"
         ]
       },
       {
@@ -8867,6 +9856,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "281",
+          "279",
+          "290",
+          "270",
+          "820",
+          "208"
         ]
       },
       {
@@ -8897,7 +9894,7 @@
         "whys": {
           "WHL-7.04/s1": "You underlined 1,500 and 17 and multiplied.",
           "WHL-7.04/s2": "You multiplied first to get the total: 1,500 × 17 = 25,500.",
-          "WHL-7.04/s4": "You checked the size: 1,000 × 17 = 17,000, so 25,500 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 2,000 × 17 = 34,000, so 25,500 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
@@ -8930,6 +9927,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "25501",
+          "25499",
+          "25510",
+          "25490",
+          "52500",
+          "25050"
         ]
       },
       {
@@ -8958,7 +9963,7 @@
           "WHL-7.04/s1": "You took 6,120 away from 25,500: 19,380.",
           "WHL-7.04/s2": "You multiplied first to get the total: 1,500 × 17 = 25,500.",
           "WHL-7.04/s3": "You did not stop at 25,500: you took away the 6,120 that died.",
-          "WHL-7.04/s4": "You checked the size: 20,000 − 6,120 = 13,880, so 19,380 is about the size you expect."
+          "WHL-7.04/s4": "You checked by adding back: 19,380 + 6,120 = 25,500."
         },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
@@ -8994,6 +9999,16 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "19381",
+          "19379",
+          "19390",
+          "19370",
+          "91380",
+          "13980",
+          "19830",
+          "19308"
         ]
       },
       {
@@ -9071,6 +10086,12 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "333",
+          "313",
+          "233",
+          "332"
         ]
       },
       {
@@ -9143,6 +10164,12 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "178",
+          "158",
+          "618",
+          "186"
         ]
       },
       {
@@ -9207,6 +10234,15 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "48401",
+          "48399",
+          "48410",
+          "48390",
+          "84400",
+          "44800",
+          "48040"
         ]
       },
       {
@@ -9244,7 +10280,7 @@
           "WHL-7.04/s1": "You multiplied 48,400 passengers by KSh 60: KSh 2,904,000.",
           "WHL-7.04/s2": "You multiplied first to get the total: 48,400 × 60 = 2,904,000.",
           "WHL-7.04/s3": "You did not stop at one day's money: you multiplied by all 22 days.",
-          "WHL-7.04/s4": "You checked the size: 40,000 × 60 = 2,400,000, so 2,904,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 50,000 × 60 = 3,000,000, so 2,904,000 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-exam-bus",
         "numbers": [
@@ -9279,6 +10315,16 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "2904001",
+          "2903999",
+          "2904010",
+          "2903990",
+          "9204000",
+          "2094000",
+          "2940000",
+          "2900400"
         ]
       },
       {
@@ -9348,6 +10394,15 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "484001",
+          "483999",
+          "484010",
+          "483990",
+          "844000",
+          "448000",
+          "480400"
         ]
       },
       {
@@ -9379,7 +10434,7 @@
           "WHL-7.04/s1": "You took 200 from 3,000 and multiplied by 11: 30,800.",
           "WHL-7.04/s2": "You multiplied first to get the total: 3,000 × 11 = 33,000.",
           "WHL-7.04/s3": "You did not stop at 33,000 kWh: you took away the village's 200 each day.",
-          "WHL-7.04/s4": "You checked the size: 2,000 × 11 = 22,000, so 30,800 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 3,000 × 11 = 33,000, so 30,800 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-exam-solar",
         "numbers": [
@@ -9413,6 +10468,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "30801",
+          "30799",
+          "30810",
+          "30790",
+          "38000",
+          "30080"
         ]
       },
       {
@@ -9485,6 +10548,13 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "309",
+          "307",
+          "318",
+          "298",
+          "380"
         ]
       },
       {
@@ -9515,7 +10585,7 @@
         "whys": {
           "WHL-7.04/s1": "You underlined 1,500 and 13 and multiplied.",
           "WHL-7.04/s2": "You multiplied first to get the total: 1,500 × 13 = 19,500.",
-          "WHL-7.04/s4": "You checked the size: 1,000 × 13 = 13,000, so 19,500 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 2,000 × 13 = 26,000, so 19,500 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
@@ -9548,6 +10618,15 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "19501",
+          "19499",
+          "19510",
+          "19490",
+          "91500",
+          "15900",
+          "19050"
         ]
       },
       {
@@ -9576,7 +10655,7 @@
           "WHL-7.04/s1": "You took 8,650 away from 19,500: 10,850.",
           "WHL-7.04/s2": "You multiplied first to get the total: 1,500 × 13 = 19,500.",
           "WHL-7.04/s3": "You did not stop at 19,500: you took away the 8,650 that died.",
-          "WHL-7.04/s4": "You checked the size: 10,000 − 8,650 = 1,350, so 10,850 is about the size you expect."
+          "WHL-7.04/s4": "You checked by adding back: 10,850 + 8,650 = 19,500."
         },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
@@ -9612,6 +10691,15 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "10851",
+          "10849",
+          "10860",
+          "10840",
+          "18050",
+          "10580",
+          "10805"
         ]
       },
       {
@@ -9689,6 +10777,12 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "227",
+          "207",
+          "127",
+          "271"
         ]
       },
       {
@@ -9720,7 +10814,7 @@
           "WHL-7.04/s1": "You took 400 from 3,000 and multiplied by 24: 62,400.",
           "WHL-7.04/s2": "You multiplied first to get the total: 3,000 × 24 = 72,000.",
           "WHL-7.04/s3": "You did not stop at 72,000 kWh: you took away the village's 400 each day.",
-          "WHL-7.04/s4": "You checked the size: 2,000 × 24 = 48,000, so 62,400 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 3,000 × 24 = 72,000, so 62,400 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-exam-solar",
         "numbers": [
@@ -9754,6 +10848,15 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "62401",
+          "62399",
+          "62410",
+          "62390",
+          "26400",
+          "64200",
+          "62040"
         ]
       },
       {
@@ -9826,6 +10929,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "625",
+          "623",
+          "634",
+          "614",
+          "264",
+          "642"
         ]
       },
       {
@@ -9856,7 +10967,7 @@
         "whys": {
           "WHL-7.04/s1": "You underlined 1,500 and 22 and multiplied.",
           "WHL-7.04/s2": "You multiplied first to get the total: 1,500 × 22 = 33,000.",
-          "WHL-7.04/s4": "You checked the size: 1,000 × 22 = 22,000, so 33,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 2,000 × 22 = 44,000, so 33,000 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
@@ -9889,6 +11000,13 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "33001",
+          "32999",
+          "33010",
+          "32990",
+          "30300"
         ]
       },
       {
@@ -9917,7 +11035,7 @@
           "WHL-7.04/s1": "You took 2,880 away from 33,000: 30,120.",
           "WHL-7.04/s2": "You multiplied first to get the total: 1,500 × 22 = 33,000.",
           "WHL-7.04/s3": "You did not stop at 33,000: you took away the 2,880 that died.",
-          "WHL-7.04/s4": "You checked the size: 30,000 − 2,880 = 27,120, so 30,120 is about the size you expect."
+          "WHL-7.04/s4": "You checked by adding back: 30,120 + 2,880 = 33,000."
         },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
@@ -9953,6 +11071,15 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "30121",
+          "30119",
+          "30130",
+          "30110",
+          "31020",
+          "30210",
+          "30102"
         ]
       },
       {
@@ -10030,6 +11157,11 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "512",
+          "492",
+          "520"
         ]
       },
       {
@@ -10095,6 +11227,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "19001",
+          "18999",
+          "19010",
+          "18990",
+          "91000",
+          "10900"
         ]
       },
       {
@@ -10167,6 +11307,11 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "105",
+          "85",
+          "59"
         ]
       },
       {
@@ -10230,6 +11375,12 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "30001",
+          "29999",
+          "30010",
+          "29990"
         ]
       },
       {
@@ -10258,7 +11409,7 @@
           "WHL-7.04/s1": "You took 4,500 away from 30,000: 25,500.",
           "WHL-7.04/s2": "You multiplied first to get the total: 1,250 × 24 = 30,000.",
           "WHL-7.04/s3": "You did not stop at 30,000: you took away the 4,500 that died.",
-          "WHL-7.04/s4": "You checked the size: 30,000 − 4,500 = 25,500, the same as the answer."
+          "WHL-7.04/s4": "You checked by adding back: 25,500 + 4,500 = 30,000."
         },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
@@ -10294,6 +11445,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "25501",
+          "25499",
+          "25510",
+          "25490",
+          "52500",
+          "25050"
         ]
       },
       {
@@ -10371,6 +11530,12 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "435",
+          "415",
+          "245",
+          "452"
         ]
       },
       {
@@ -10433,6 +11598,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "1801",
+          "1799",
+          "1810",
+          "1790",
+          "8100",
+          "1080"
         ]
       },
       {
@@ -10495,6 +11668,12 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "301",
+          "299",
+          "310",
+          "290"
         ]
       },
       {
@@ -10559,6 +11738,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "62001",
+          "61999",
+          "62010",
+          "61990",
+          "26000",
+          "60200"
         ]
       },
       {
@@ -10631,6 +11818,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "6200001",
+          "6199999",
+          "6200010",
+          "6199990",
+          "2600000",
+          "6020000"
         ]
       },
       {
@@ -10708,6 +11903,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "1550001",
+          "1549999",
+          "1550010",
+          "1549990",
+          "5150000",
+          "1505000"
         ]
       },
       {
@@ -10738,7 +11941,7 @@
         "whys": {
           "WHL-7.04/s1": "You underlined 150 and 14 and multiplied.",
           "WHL-7.04/s2": "You multiplied first to get the total: 150 × 14 = 2,100.",
-          "WHL-7.04/s4": "You checked the size: 100 × 14 = 1,400, so 2,100 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 200 × 14 = 2,800, so 2,100 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-exam-port",
         "numbers": [
@@ -10770,6 +11973,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "2101",
+          "2099",
+          "2110",
+          "2090",
+          "1200",
+          "2010"
         ]
       },
       {
@@ -10832,6 +12043,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "526",
+          "524",
+          "535",
+          "515",
+          "255",
+          "552"
         ]
       },
       {
@@ -10863,7 +12082,7 @@
           "WHL-7.04/s1": "You took 300 from 3,000 and multiplied by 22: 59,400.",
           "WHL-7.04/s2": "You multiplied first to get the total: 3,000 × 22 = 66,000.",
           "WHL-7.04/s3": "You did not stop at 66,000 kWh: you took away the village's 300 each day.",
-          "WHL-7.04/s4": "You checked the size: 2,000 × 22 = 44,000, so 59,400 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 3,000 × 22 = 66,000, so 59,400 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-exam-solar",
         "numbers": [
@@ -10897,6 +12116,15 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "59401",
+          "59399",
+          "59410",
+          "59390",
+          "95400",
+          "54900",
+          "59040"
         ]
       },
       {
@@ -10969,6 +12197,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "496",
+          "494",
+          "505",
+          "485",
+          "945",
+          "459"
         ]
       },
       {
@@ -10999,7 +12235,7 @@
         "whys": {
           "WHL-7.04/s1": "You underlined 1,500 and 20 and multiplied.",
           "WHL-7.04/s2": "You multiplied first to get the total: 1,500 × 20 = 30,000.",
-          "WHL-7.04/s4": "You checked the size: 1,000 × 20 = 20,000, so 30,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 2,000 × 20 = 40,000, so 30,000 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
@@ -11032,6 +12268,12 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "30001",
+          "29999",
+          "30010",
+          "29990"
         ]
       },
       {
@@ -11060,7 +12302,7 @@
           "WHL-7.04/s1": "You took 11,280 away from 30,000: 18,720.",
           "WHL-7.04/s2": "You multiplied first to get the total: 1,500 × 20 = 30,000.",
           "WHL-7.04/s3": "You did not stop at 30,000: you took away the 11,280 that died.",
-          "WHL-7.04/s4": "You checked the size: 30,000 − 11,280 = 18,720, the same as the answer."
+          "WHL-7.04/s4": "You checked by adding back: 18,720 + 11,280 = 30,000."
         },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
@@ -11096,6 +12338,16 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "18721",
+          "18719",
+          "18730",
+          "18710",
+          "81720",
+          "17820",
+          "18270",
+          "18702"
         ]
       },
       {
@@ -11173,6 +12425,12 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "322",
+          "302",
+          "132",
+          "321"
         ]
       },
       {
@@ -11204,7 +12462,7 @@
           "WHL-7.04/s1": "You took 200 from 3,000 and multiplied by 21: 58,800.",
           "WHL-7.04/s2": "You multiplied first to get the total: 3,000 × 21 = 63,000.",
           "WHL-7.04/s3": "You did not stop at 63,000 kWh: you took away the village's 200 each day.",
-          "WHL-7.04/s4": "You checked the size: 2,000 × 21 = 42,000, so 58,800 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 3,000 × 21 = 63,000, so 58,800 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-exam-solar",
         "numbers": [
@@ -11238,6 +12496,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "58801",
+          "58799",
+          "58810",
+          "58790",
+          "85800",
+          "58080"
         ]
       },
       {
@@ -11310,6 +12576,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "981",
+          "979",
+          "990",
+          "970",
+          "890",
+          "908"
         ]
       },
       {
@@ -11340,7 +12614,7 @@
         "whys": {
           "WHL-7.04/s1": "You underlined 1,500 and 34 and multiplied.",
           "WHL-7.04/s2": "You multiplied first to get the total: 1,500 × 34 = 51,000.",
-          "WHL-7.04/s4": "You checked the size: 1,000 × 34 = 34,000, so 51,000 is about the size you expect."
+          "WHL-7.04/s4": "You checked the size: 2,000 × 34 = 68,000, so 51,000 is about the size you expect."
         },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
@@ -11373,6 +12647,14 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "51001",
+          "50999",
+          "51010",
+          "50990",
+          "15000",
+          "50100"
         ]
       },
       {
@@ -11401,7 +12683,7 @@
           "WHL-7.04/s1": "You took 17,050 away from 51,000: 33,950.",
           "WHL-7.04/s2": "You multiplied first to get the total: 1,500 × 34 = 51,000.",
           "WHL-7.04/s3": "You did not stop at 51,000: you took away the 17,050 that died.",
-          "WHL-7.04/s4": "You checked the size: 50,000 − 17,050 = 32,950, so 33,950 is about the size you expect."
+          "WHL-7.04/s4": "You checked by adding back: 33,950 + 17,050 = 51,000."
         },
         "templateId": "WHL-7.04/t-exam-nursery",
         "numbers": [
@@ -11437,6 +12719,15 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "33951",
+          "33949",
+          "33960",
+          "33940",
+          "39350",
+          "33590",
+          "33905"
         ]
       },
       {
@@ -11514,6 +12805,12 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "689",
+          "669",
+          "769",
+          "697"
         ]
       }
     ]
@@ -11585,6 +12882,15 @@
               "WHL-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "25201",
+          "25199",
+          "25210",
+          "25190",
+          "52200",
+          "22500",
+          "25020"
         ]
       }
     ]

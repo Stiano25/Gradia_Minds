@@ -17,6 +17,7 @@ const rateTxt = (v, u) => (u.top === 'KSh' ? `KSh ${v} per ${u.per}` : `${v} ${u
 
 // The rate for ONE unit: `amt` shared by `qty` units, with the four wrong answers of the mistake map.
 // u = { top: 'KSh' | 'km' | 'litres' | 'GB', per: 'kilogram' | 'litre' | ... } names the units for the why lines.
+// u.one is for a question that does not use the word per ("the price of one egg").
 function rateKit(qty, amt, u) {
   const answer = rat(amt, qty);
   const floor = Math.floor(amt / qty);
@@ -31,7 +32,9 @@ function rateKit(qty, amt, u) {
       { value: amt > qty ? rat(amt - qty) : null, mistake: M(4) }, // subtracted instead of dividing
     ], 4),
     why: whys(N, {
-      s1: `You found the word per: the ${plural(u.per)} go on the bottom, so you divided by ${qty}.`,
+      s1: u.one
+        ? `You want the price of ${u.one}, so you divided by ${qty}.`
+        : `You found the word per: the ${plural(u.per)} go on the bottom, so you divided by ${qty}.`,
       s2: `You divided ${amt} by ${qty}: ${amt} ÷ ${qty} = ${dec(answer)}.`,
       s3: `You wrote both units: ${rateTxt(dec(answer), u)}.`,
     }),
@@ -80,7 +83,7 @@ export default {
       did: 'divided and threw the remainder away',
       step: S(2),
       reveals: ['ROOT-long-division'],
-      feedback: 'The division does not come out whole. 8 × 12 = 96 leaves 4 over, and 4 out of 8 is a half.',
+      feedback: 'The division does not come out whole. Share the remainder too, and write it as a decimal.',
     },
     [M(4)]: {
       id: M(4),
@@ -110,7 +113,7 @@ export default {
           wording: 'Price per kg',
           context: 'maize-flour-shelf',
           stem: `Imagine ${qty} kg of maize flour cost ${money(amt)}.`,
-          parts: [{ prompt: `What is the price of 1 kg? ${NUM}`, ...rateKit(qty, amt, { top: 'KSh', per: 'kilogram' }) }],
+          parts: [{ prompt: `What is the price of 1 kg? ${NUM}`, ...rateKit(qty, amt, { top: 'KSh', per: 'kilogram', one: '1 kg' }) }],
         };
       },
     },
@@ -125,7 +128,7 @@ export default {
           wording: 'Price of one item',
           context: 'eggs-in-a-tray',
           stem: `Imagine ${qty} eggs cost ${money(amt)}.`,
-          parts: [{ prompt: `What is the price of one egg? ${NUM}`, ...rateKit(qty, amt, { top: 'KSh', per: 'egg' }) }],
+          parts: [{ prompt: `What is the price of one egg? ${NUM}`, ...rateKit(qty, amt, { top: 'KSh', per: 'egg', one: 'one egg' }) }],
         };
       },
     },

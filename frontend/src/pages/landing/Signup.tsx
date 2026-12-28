@@ -1,23 +1,52 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { useAuthStore } from '@/store/useAuthStore'
-import { AuthFrame, AxError, AxField, AxPassword, AxTick } from '../auth-ui/AuthFrame'
+import { NOTICE_VERSION } from '@/lib/noticeVersion'
+import { BirthdayStep, GradeStep, NameStep } from './onboarding/ChildSteps'
+import { SampleLesson } from './onboarding/SampleLesson'
+import { PasswordStep, TextStep } from './onboarding/AccountSteps'
+import { ConsentStep } from './onboarding/ConsentStep'
+import { markConsented, writeChildPrefill } from './onboarding/prefill'
+import { birthdayProblem, phoneProblem, serverFieldProblem } from './onboarding/checks'
 
 const DRAFT_KEY = 'gradia-signup-draft'
-// Only name, email, phone and the step are kept. Passwords and consent ticks are never stored.
-const readDraft = (): { name: string; email: string; phone: string; step: number } => {
+const STEPS = ['child', 'birthday', 'grade', 'sample', 'name', 'email', 'phone', 'password', 'consent'] as const
+type Step = (typeof STEPS)[number]
+
+interface Draft {
+  name: string
+  email: string
+  phone: string
+  step: Step
+  childName: string
+  grade: number | null
+  birthMonth: number | ''
+  birthYear: number | ''
+  /** The parent finished the sample lesson (rather than skipping it). */
+  played: boolean
+}
+
+/** Step ids from the earlier, longer sign-up, so a stored draft resumes close to where it was. */
+const OLD_STEPS: Record<string, Step> = { subject: 'grade', pick: 'grade', recap: 'name', gid: 'password' }
+
+// Passwords and consent ticks are never stored.
+const readDraft = (): Draft => {
+  let d: Partial<Record<keyof Draft, unknown>> = {}
   try {
-    const d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || '{}')
-    return {
-      name: typeof d.name === 'string' ? d.name : '',
-      email: typeof d.email === 'string' ? d.email : '',
-      phone: typeof d.phone === 'string' ? d.phone : '',
-      // passwords are not stored, so never resume past the password step
-      step: Math.min(Math.max(Number(d.step) || 0, 0), 3),
-    }
+    d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || '{}') || {}
   } catch {
-    return { name: '', email: '', phone: '', step: 0 }
+    /* start empty */
   }
+  const str = (v: unknown) => (typeof v === 'string' ? v : '')
+  const grade = [7, 8, 9].includes(d.grade as number) ? (d.grade as number) : null
+  const childName = str(d.childName)
+  const num = (v: unknown): number | '' => (typeof v === 'number' ? v : '')
+  let step: Step = STEPS.includes(d.step as Step) ? (d.step as Step) : OLD_STEPS[str(d.step)] ?? 'child'
+  // passwords are not stored, so never resume past the password step
+  if (STEPS.indexOf(step) > STEPS.indexOf('password')) step = 'password'
+  if (!childName.trim()) step = 'child'
+  else if (!grade && step !== 'child' && step !== 'birthday') step = 'grade'
+  return { name: str(d.name), email: str(d.email), phone: str(d.phone), step, childName, grade, birthMonth: num(d.birthMonth), birthYear: num(d.birthYear), played: d.played === true }
 }
 
 export const Signup = () => {
@@ -25,6 +54,12 @@ export const Signup = () => {
   const register = useAuthStore((state) => state.register)
 
   const [draft] = useState(readDraft)
+  const [step, setStep] = useState<Step>(draft.step)
+  const [childName, setChildName] = useState(draft.childName)
+  const [grade, setGrade] = useState(draft.grade)
+  const [birthMonth, setBirthMonth] = useState(draft.birthMonth)
+  const [birthYear, setBirthYear] = useState(draft.birthYear)
+  const [played, setPlayed] = useState(draft.played)
   const [name, setName] = useState(draft.name)
   const [email, setEmail] = useState(draft.email)
   const [phone, setPhone] = useState(draft.phone)
@@ -35,63 +70,60 @@ export const Signup = () => {
   const [whatsappOptIn, setWhatsappOptIn] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
-  const [done, setDone] = useState(false)
-  const [showPasswords, setShowPasswords] = useState(false)
-
-  const [step, setStep] = useState(draft.step)
-  const [reached, setReached] = useState(draft.step)
+  /** A field is being put right after the last step: its button finishes the sign-up. */
+  const [fixing, setFixing] = useState(false)
 
   useEffect(() => {
     try {
-      sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ name, email, phone, step: reached }))
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ name, email, phone, step, childName, grade, birthMonth, birthYear, played }))
     } catch {
       /* storage unavailable: skip */
     }
-  }, [name, email, phone, reached])
+  }, [name, email, phone, step, childName, grade, birthMonth, birthYear, played])
 
-  const STEPS = [
-    { key: 'name', label: 'Name', title: 'What should we call you?', lead: '' },
-    { key: 'email', label: 'Email', title: 'And your email?', lead: 'You will log in with it.' },
-    { key: 'phone', label: 'M-Pesa number', title: 'And your M-Pesa number?', lead: 'Only used for M-Pesa payments.' },
-    { key: 'password', label: 'Password', title: 'Choose a password', lead: 'At least 6 characters.' },
-    { key: 'consent', label: '', title: 'Nearly there', lead: 'Two quick confirmations.' },
-  ]
-  const last = STEPS.length - 1
+  const child = childName.trim()
+  const go = (s: Step) => {
+    setError('')
+    setStep(s)
+  }
+  const progress = (STEPS.indexOf(step) + 1) / STEPS.length
 
-  const check = (i: number): string => {
-    if (i === 0 && !name.trim()) return 'Please enter your full name.'
-    if (i === 1 && !email.trim()) return 'Please enter your email address.'
-    if (i === 2 && !phone.trim()) return 'Please enter your M-Pesa phone number.'
-    if (i === 3) {
+  const check = (s: Step): string => {
+    if (s === 'child' && !child) return "Please enter your child's first name."
+    if (s === 'child' && child.length < 2) return 'Please enter at least 2 letters.'
+    if (s === 'birthday') return birthdayProblem(birthMonth, birthYear)
+    if (s === 'name' && !name.trim()) return 'Please enter your full name.'
+    if (s === 'email' && !email.trim()) return 'Please enter your email address.'
+    if (s === 'email' && !/^\S+@\S+\.\S+$/.test(email.trim())) return 'Please check your email address.'
+    if (s === 'phone') return phoneProblem(phone)
+    if (s === 'password') {
       if (!password) return 'Please create a password.'
       if (password.length < 6) return 'Password should be at least 6 characters.'
       if (password !== confirmPassword) return 'Passwords do not match.'
     }
-    if (i === 4) {
-      if (!isAdult) return 'You must confirm you are 18 years of age or older.'
-      if (!acceptedPrivacy) return 'You must accept the Privacy Notice to create an account.'
-    }
     return ''
   }
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setError('')
+  const advance = (to: Step) => () => {
     const problem = check(step)
     if (problem) return setError(problem)
-    if (step < last) {
-      const next = step < reached ? reached : step + 1
-      setReached(next)
-      setStep(next)
-      return
+    if (fixing) return void createAccount()
+    go(to)
+  }
+  /** Back to the one field that is wrong, with everything else kept. */
+  const fix = (s: Step, problem: string) => {
+    setFixing(true)
+    setStep(s)
+    setError(problem)
+    setLoading(false)
+  }
+
+  const createAccount = async () => {
+    setError('')
+    for (const s of ['child', 'birthday', 'name', 'email', 'phone', 'password'] as const) {
+      const problem = check(s)
+      if (problem) return fix(s, problem)
     }
-    for (let i = 0; i < last; i++) {
-      const p = check(i)
-      if (p) {
-        setStep(i)
-        return setError(p)
-      }
-    }
+    if (!isAdult || !acceptedPrivacy || !grade) return
 
     setLoading(true)
     try {
@@ -103,124 +135,182 @@ export const Signup = () => {
         whatsapp_opt_in: whatsappOptIn,
         is_adult: true,
         privacy_accepted: true,
-        privacy_version: '2026-12-18',
+        privacy_version: NOTICE_VERSION,
       })
 
       if (!result.success) {
+        setFixing(false)
+        setStep('consent')
         setError('Registration failed. Please try again.')
         setLoading(false)
         return
       }
 
+      // Adding the child needs the parent PIN, set on the next page: carry the child's details there.
+      if (result.user) {
+        writeChildPrefill({ name: child, grade, parentId: result.user.id, ...(birthMonth && birthYear ? { birthMonth, birthYear } : {}) })
+        markConsented(result.user.id)
+      }
       try {
         sessionStorage.removeItem(DRAFT_KEY)
       } catch {
         /* ignore */
       }
-      setDone(true)
-      await new Promise((resolve) => setTimeout(resolve, 650))
       navigate('/profiles', { replace: true })
     } catch (err: any) {
       console.error('Registration error:', err)
-      setError(err.message || 'Failed to create account. Please check your details.')
+      const problem = serverFieldProblem(err?.message || '')
+      if (problem) return fix(problem.field, problem.text)
+      // Nothing to correct in a field: show it where the account is created.
+      setFixing(false)
+      setStep('consent')
+      setError(err?.message || 'Failed to create account. Please check your details.')
       setLoading(false)
     }
   }
 
-  return (
-    <AuthFrame
-      title="Create your account"
-      heading={<span className="ax-sr">Create your account</span>}
-      className="ax-signup"
-      back={{ label: 'Log in', to: '/login' }}
-      side={{
-        head: 'Set up Gradia for',
-        green: 'your family',
-        text: 'You make the account, then set your PIN and add your learner. You choose the learner’s Gradia ID and PIN.',
-        steps: [
-          { label: 'Create your account', state: 'now' },
-          { label: 'Set your PIN', state: 'next' },
-          { label: 'Add your first learner', state: 'next' },
-        ],
-      }}
-    >
-      <form onSubmit={handleSubmit} className="ax-form ax-steps" noValidate>
-        <div className="ax-line" aria-hidden="true">
-          <i style={{ width: `${((step + 1) / STEPS.length) * 100}%` }} />
-        </div>
-        {STEPS.slice(0, reached + 1).map((st, i) =>
-          i === step || i === last ? null : (
-            <button
-              type="button"
-              key={st.key}
-              className="ax-row"
-              aria-label={`Edit ${st.label}`}
-              onClick={() => {
-                setError('')
-                setStep(i)
-              }}
-            >
-              <span>
-                <small>{st.label}</small>
-                {st.key === 'name' ? name : st.key === 'email' ? email : st.key === 'phone' ? phone : '••••••••'}
-              </span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M4 20h4L19 9l-4-4L4 16z" />
-                <path d="M13.5 6.5l4 4" />
-              </svg>
-            </button>
-          ),
-        )}
-        <div className="ax-q" key={step}>
-          <h1 className="ax-h">{STEPS[step].title}</h1>
-          {STEPS[step].lead && <p className="ax-lead">{STEPS[step].lead}</p>}
-          {step === 0 && (
-            <AxField id="name" label="Full name" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Edwin Mutisya" autoComplete="name" autoFocus />
-          )}
-          {step === 1 && (
-            <AxField id="email" label="Email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="e.g. mutisyaedwin@example.com" autoComplete="email" autoFocus />
-          )}
-          {step === 2 && (
-            <AxField id="phone" label="M-Pesa phone number" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="e.g. 0712 345 678" autoComplete="tel" autoFocus />
-          )}
-          {step === 3 && (
-            <div className="ax-grp">
-              <AxPassword id="password" label="Password" shown={showPasswords} onToggle={() => setShowPasswords(!showPasswords)} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Create a password" autoComplete="new-password" autoFocus />
-              <AxPassword id="confirm" label="Confirm password" shown={showPasswords} onToggle={() => setShowPasswords(!showPasswords)} value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} placeholder="Repeat password" autoComplete="new-password" />
-            </div>
-          )}
-          {step === 4 && (
-            <div className="ax-consent">
-              <AxTick checked={isAdult} onChange={setIsAdult}>
-                I am 18 or older, and I am the parent or guardian of the learners.
-              </AxTick>
-              <AxTick checked={acceptedPrivacy} onChange={setAcceptedPrivacy}>
-                I accept the{' '}
-                <Link to="/privacy" target="_blank" rel="noreferrer">
-                  Privacy &amp; Child Data Notice
-                </Link>
-                .
-              </AxTick>
-              <AxTick checked={whatsappOptIn} onChange={setWhatsappOptIn}>
-                Send me weekly family learning updates and subscription reminders on WhatsApp. I can turn this off in settings or reply STOP.
-              </AxTick>
-            </div>
-          )}
-        </div>
-        <AxError message={error} />
-        <div className="ax-btns">
-          <button type="submit" className="ax-btn" disabled={loading || done}>
-            {step < last ? 'Continue' : done ? 'Account ready' : loading ? 'Creating your account...' : 'Create account'}
-          </button>
-          {step > 0 && (
-            <button type="button" className="ax-textbtn" onClick={() => { setError(''); setStep(step - 1) }}>
-              Back
-            </button>
-          )}
-        </div>
-      </form>
-    </AuthFrame>
-  )
+  const edit = (set: (v: string) => void) => (v: string) => {
+    set(v)
+    setError('')
+  }
+
+  const finish = loading ? 'Creating your account...' : 'Finish sign-up'
+  const back = (to: Step) => () => go(fixing ? 'consent' : to)
+
+  switch (step) {
+    case 'child':
+      return <NameStep progress={progress} onBack={() => navigate('/login')} onNext={advance('birthday')} value={childName} onChange={edit(setChildName)} error={error} />
+    case 'birthday':
+      return (
+        <BirthdayStep
+          progress={progress}
+          onBack={() => go('child')}
+          onNext={advance('grade')}
+          onSkip={() => {
+            setBirthMonth('')
+            setBirthYear('')
+            go('grade')
+          }}
+          name={child}
+          month={birthMonth}
+          year={birthYear}
+          onMonth={(v) => {
+            setBirthMonth(v)
+            setError('')
+          }}
+          onYear={(v) => {
+            setBirthYear(v)
+            setError('')
+          }}
+          error={error}
+        />
+      )
+    case 'grade':
+      return (
+        <GradeStep
+          progress={progress}
+          onBack={() => go('birthday')}
+          onNext={() => go('sample')}
+          onSkip={() => {
+            setPlayed(false)
+            go('name')
+          }}
+          name={child}
+          grade={grade}
+          onChange={(g) => {
+            if (g !== grade) setPlayed(false)
+            setGrade(g)
+          }}
+        />
+      )
+    case 'sample':
+      return (
+        <SampleLesson
+          grade={grade as number}
+          name={child}
+          onExit={() => go('grade')}
+          onFinish={() => {
+            setPlayed(true)
+            go('name')
+          }}
+        />
+      )
+    case 'name':
+      return (
+        <TextStep
+          key="name"
+          progress={progress}
+          onBack={() => go('grade')}
+          onNext={advance('email')}
+          error={error}
+          title="And your name?"
+          lead={played ? `That was the start of ${child}'s lesson. Now your own account.` : 'Now your own account.'}
+          field={{ label: 'Full name', value: name, onChange: (e) => edit(setName)(e.currentTarget.value), autoComplete: 'name' }}
+        />
+      )
+    case 'email':
+      return (
+        <TextStep
+          key="email"
+          progress={progress}
+          onBack={back('name')}
+          onNext={advance('phone')}
+          error={error}
+          title="Your email?"
+          lead="You will log in with it."
+          button={fixing ? finish : undefined}
+          ghost={fixing ? { label: 'Log in instead', onClick: () => navigate('/login') } : undefined}
+          field={{ label: 'Email', type: 'email', value: email, onChange: (e) => edit(setEmail)(e.currentTarget.value), autoComplete: 'email' }}
+        />
+      )
+    case 'phone':
+      return (
+        <TextStep
+          key="phone"
+          progress={progress}
+          onBack={back('email')}
+          onNext={advance('password')}
+          error={error}
+          title="Your M-Pesa number?"
+          lead="For M-Pesa payments."
+          button={fixing ? finish : undefined}
+          field={{ label: 'M-Pesa phone number', inputMode: 'tel', type: 'tel', value: phone, onChange: (e) => edit(setPhone)(e.currentTarget.value), autoComplete: 'tel' }}
+          whatsapp={{ checked: whatsappOptIn, onChange: setWhatsappOptIn }}
+        />
+      )
+    case 'password':
+      return (
+        <PasswordStep
+          progress={progress}
+          onBack={back('phone')}
+          button={fixing ? finish : undefined}
+          onNext={advance('consent')}
+          error={error}
+          password={password}
+          confirm={confirmPassword}
+          onPassword={edit(setPassword)}
+          onConfirm={edit(setConfirmPassword)}
+        />
+      )
+    case 'consent':
+      return (
+        <ConsentStep
+          progress={progress}
+          onBack={() => {
+            setFixing(false)
+            go('password')
+          }}
+          onNext={() => void createAccount()}
+          name={child}
+          isAdult={isAdult}
+          onAdult={setIsAdult}
+          accepted={acceptedPrivacy}
+          onAccepted={setAcceptedPrivacy}
+          loading={loading}
+          error={error}
+        />
+      )
+  }
 }
 
 export default Signup

@@ -1,5 +1,6 @@
 // INT-9.03 Divide integers.
 // answer = sign rule on the sizes; check = multiply back (find the whole number x with x times the divisor equal to the first number).
+import { realMinus } from '../lib/minus.js';
 import { rat } from '../lib/answers.js';
 
 const N = 'INT-9.03';
@@ -70,14 +71,14 @@ const divWhy = (a, d, e) => {
   return out;
 };
 
-export default {
+export default realMinus({
   nodeId: N,
   steps: [`${N}/s1`, `${N}/s2`, `${N}/s3`],
   mistakes: {
-    [M(1)]: { id: M(1), did: 'two negatives stay negative', step: `${N}/s2`, reveals: ['INT-9.02'], feedback: 'Multiply back: (−8) × (−7) = 56, not −56. What sign makes it work?' },
-    [M(2)]: { id: M(2), did: 'took the sizes away, 56 − 7, instead of dividing', step: `${N}/s1`, reveals: ['ROOT-whole-numbers-divide'], feedback: 'Divide asks how many 7s fit into 56. Check: 49 × 7 is far more than 56.' },
-    [M(3)]: { id: M(3), did: 'multiplied instead of dividing', step: `${N}/s1`, reveals: ['INT-9.02'], feedback: 'The question says divide. Check: 392 × (−7) is far bigger than −56.' },
-    [M(4)]: { id: M(4), did: 'worked out (−56) − (−7) by mixing up the signs', step: `${N}/s1`, reveals: ['INT-9.01'], feedback: 'Divide means how many 7s are in 56. Subtracting does not answer that. Multiply back to check.' },
+    [M(1)]: { id: M(1), did: 'got the sign wrong where two signs were the same', step: `${N}/s2`, reveals: ['INT-9.02'], feedback: 'Check the sign one division at a time. Multiply back to test it.' },
+    [M(2)]: { id: M(2), did: 'took the sizes away instead of dividing', step: `${N}/s1`, reveals: ['ROOT-whole-numbers-divide'], feedback: 'Divide asks how many of the second number fit into the first.' },
+    [M(3)]: { id: M(3), did: 'multiplied instead of dividing', step: `${N}/s1`, reveals: ['INT-9.02'], feedback: 'You need to divide here. Multiply back to check your answer.' },
+    [M(4)]: { id: M(4), did: 'subtracted instead of dividing', step: `${N}/s1`, reveals: ['INT-9.01'], feedback: 'Taking away does not answer a divide question. Multiply back to check.' },
   },
   templates: [
     // ---------------- easy (4) ----------------
@@ -342,4 +343,4 @@ export default {
       },
     },
   ],
-};
+});

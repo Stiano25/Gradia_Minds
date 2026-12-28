@@ -10,6 +10,7 @@ import { LoginParent } from '@/pages/landing/LoginParent'
 import { LoginLearnerId } from '@/pages/landing/LoginLearnerId'
 import { LoginLearnerPin } from '@/pages/landing/LoginLearnerPin'
 import { LoginLearnerSetup } from '@/pages/landing/LoginLearnerSetup'
+import { LoginLearnerFirstCard } from '@/pages/landing/LoginLearnerFirstCard'
 import { Landing } from '@/pages/landing/Landing'
 import { About } from '@/pages/landing/gradia/About'
 import { Blog } from '@/pages/landing/gradia/Blog'
@@ -79,17 +80,6 @@ const AdminStepContent = lazy(() =>
 const LearnerDashboard = lazy(() =>
   import('@/pages/learner/Dashboard').then((m) => ({ default: m.LearnerDashboard }))
 )
-const LearnerRecommendations = lazy(() =>
-  import('@/pages/learner/Recommendations').then((m) => ({
-    default: m.LearnerRecommendations,
-  }))
-)
-const LearnerBadges = lazy(() =>
-  import('@/pages/learner/Badges').then((m) => ({ default: m.LearnerBadges }))
-)
-const LearnerProgress = lazy(() =>
-  import('@/pages/learner/LearnerProgress').then((m) => ({ default: m.LearnerProgress }))
-)
 const LearnPathGate = lazy(() =>
   import('@/pages/learner/LearnPathGate').then((m) => ({ default: m.LearnPathGate }))
 )
@@ -104,6 +94,9 @@ const ParentSubject = lazy(() =>
 )
 const ParentSubjects = lazy(() =>
   import('@/pages/parent/ParentSubjects').then((m) => ({ default: m.ParentSubjects }))
+)
+const ParentTogether = lazy(() =>
+  import('@/pages/parent/ParentTogether').then((m) => ({ default: m.ParentTogether }))
 )
 const ParentPace = lazy(() =>
   import('@/pages/parent/ParentPace').then((m) => ({ default: m.ParentPace }))
@@ -138,7 +131,7 @@ const PageFallback = () => {
   const slow = useSlow()
   return (
     <div className="ls-fb" role="status" aria-label="Loading">
-      <Logo variant="mark" tone="dark" alt="" />
+      <Logo variant="mark" tone="dark" />
       {slow ? <p className="ls-fb-slow">Still loading...</p> : null}
     </div>
   )
@@ -192,11 +185,10 @@ const ProtectedRoute = ({
   )
 }
 
-// Learners no longer have a badges page: send them home. Parents keep the badges page as before.
-const BadgesOrHome = () => {
+// Progress, Recommendations and Badges are hidden (the page files are kept): send people to their own home.
+const RoleHome = () => {
   const role = useAuthStore((s) => s.user?.role)
-  if (role === 'learner') return <Navigate to="/learner" replace />
-  return <LearnerBadges />
+  return <Navigate to={role === 'parent' ? '/parent' : '/learner'} replace />
 }
 
 const AccountRoute = ({ children }: { children: ReactNode }) => {
@@ -261,6 +253,7 @@ function App() {
         <Route path="/login/learner" element={<LoginLearnerId />} />
         <Route path="/login/learner/pin" element={<LoginLearnerPin />} />
         <Route path="/login/learner/setup" element={<LoginLearnerSetup />} />
+        <Route path="/login/learner/first-card" element={<LoginLearnerFirstCard />} />
         <Route path="/login/parent" element={<LoginParent />} />
         <Route path="/signup" element={<Signup />} />
         <Route
@@ -451,7 +444,7 @@ function App() {
           path="/learner/recommendations"
           element={
             <ProtectedRoute allowedRoles={['learner', 'parent']}>
-              <LearnerRecommendations />
+              <RoleHome />
             </ProtectedRoute>
           }
         />
@@ -459,7 +452,7 @@ function App() {
           path="/learner/badges"
           element={
             <ProtectedRoute allowedRoles={['learner', 'parent']}>
-              <BadgesOrHome />
+              <RoleHome />
             </ProtectedRoute>
           }
         />
@@ -467,7 +460,7 @@ function App() {
           path="/learner/progress"
           element={
             <ProtectedRoute allowedRoles={['learner', 'parent']}>
-              <LearnerProgress />
+              <RoleHome />
             </ProtectedRoute>
           }
         />
@@ -484,6 +477,14 @@ function App() {
           element={
             <ProtectedRoute requiredRole="parent">
               <ParentPace />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/parent/child/:childId/together"
+          element={
+            <ProtectedRoute requiredRole="parent">
+              <ParentTogether />
             </ProtectedRoute>
           }
         />

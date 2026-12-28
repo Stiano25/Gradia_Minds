@@ -87,6 +87,9 @@
       ]
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Tap every number that repeats.",
       "big": [
         [
@@ -130,6 +133,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Quick check.",
       "big": [
         [
@@ -220,6 +226,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Quick check.",
       "big": [
         [
@@ -268,6 +277,9 @@
       }
     },
     {
+      "stepsInExample": [
+        "s3"
+      ],
       "instruction": "Write it short. Press the buttons.",
       "big": [
         [
@@ -866,38 +878,38 @@
   "mistakes": [
     {
       "id": "POW-9.03/m1",
-      "did": "multiplied the base by how many there are (3 × 5)",
+      "did": "multiplied by how many there are",
       "stepId": "POW-9.03/s3",
       "prereqNodeId": "POW-7.01",
-      "feedback": "3 × 5 adds five 3s. This is five 3s multiplied together. Count them, then raise the index."
+      "feedback": "Do not multiply by the count. The count says how many copies are multiplied together."
     },
     {
       "id": "POW-9.03/m2",
-      "did": "swapped the base and the index",
+      "did": "put the numbers in the wrong places",
       "stepId": "POW-9.03/s3",
       "prereqNodeId": "POW-9.01",
-      "feedback": "The thing repeated is the base. What is written five times, 3 or 5?"
+      "feedback": "Check each base and its index. The base is what repeats. The index counts how many times that one appears."
     },
     {
       "id": "POW-9.03/m3",
-      "did": "counted the × signs instead of the 3s",
+      "did": "counted the × signs instead of the copies",
       "stepId": "POW-9.03/s2",
       "prereqNodeId": "POW-7.01",
-      "feedback": "Count the 3s, not the signs between them. How many 3s?"
+      "feedback": "Count the copies of the base, not the × signs between them. Check that you have them all."
     },
     {
       "id": "POW-9.03/m4",
       "did": "wrote the base and the count side by side",
       "stepId": "POW-9.03/s3",
       "prereqNodeId": "POW-9.01",
-      "feedback": "Write the 5 small and raised above the 3. 35 would mean thirty-five."
+      "feedback": "The index is small and raised above the base. Writing them side by side makes a different number."
     },
     {
       "id": "POW-9.03/m5",
       "did": "joined two different bases into one power",
       "stepId": "POW-9.03/s3",
       "prereqNodeId": null,
-      "feedback": "Different numbers cannot share one base. Write each number as its own power."
+      "feedback": "Different bases cannot share one power. Give each base its own power."
     },
     {
       "id": "POW-9.03/m6",
@@ -911,7 +923,7 @@
       "did": "doubled the index instead of adding one more factor",
       "stepId": "POW-9.03/s2",
       "prereqNodeId": null,
-      "feedback": "One more factor adds 1 to the index. Doubling the index adds far too many factors."
+      "feedback": "One more factor adds one to the index. Doubling the index adds far too many factors."
     }
   ],
   "nudges": [
@@ -1077,7 +1089,7 @@
       },
       {
         "id": "POW-9.03/f4-01",
-        "prompt": "A message is sent to 3 people. Each of them sends it on to 3 new people, and so on. After 4 rounds the number of people reached is 3 × 3 × 3 × 3. Write this using indices.",
+        "prompt": "A message is sent to 3 people. Each of them sends it on to 3 new people, and so on. The number of people who get it in round 4 is 3 × 3 × 3 × 3. Write this using indices.",
         "context": "message",
         "answer": "3^4",
         "accepted": [
@@ -1189,11 +1201,18 @@
               "POW-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "65",
+          "63",
+          "74",
+          "54",
+          "46"
         ]
       },
       {
         "id": "POW-9.03/f6-01",
-        "prompt": "A message is sent to 4 people. Each of them sends it on to 4 new people, and so on. After 5 rounds the number of people reached is 4 × 4 × 4 × 4 × 4. Write this using indices.",
+        "prompt": "A message is sent to 4 people. Each of them sends it on to 4 new people, and so on. The number of people who get it in round 5 is 4 × 4 × 4 × 4 × 4. Write this using indices.",
         "context": "message",
         "answer": "4^5",
         "accepted": [
@@ -1309,7 +1328,7 @@
       },
       {
         "id": "POW-9.03/f8-01",
-        "prompt": "A message is sent to 4 people. Each of them sends it on to 4 new people, and so on. After 4 rounds the number of people reached is 4 × 4 × 4 × 4. Write this using indices.",
+        "prompt": "A message is sent to 4 people. Each of them sends it on to 4 new people, and so on. The number of people who get it in round 4 is 4 × 4 × 4 × 4. Write this using indices.",
         "context": "message",
         "answer": "4^4",
         "accepted": [
@@ -1401,7 +1420,7 @@
       },
       {
         "id": "POW-9.03/f10-01",
-        "prompt": "A message is sent to 4 people. Each of them sends it on to 4 new people, and so on. After 6 rounds the number of people reached is 4 × 4 × 4 × 4 × 4 × 4. Write this using indices.",
+        "prompt": "A message is sent to 4 people. Each of them sends it on to 4 new people, and so on. The number of people who get it in round 6 is 4 × 4 × 4 × 4 × 4 × 4. Write this using indices.",
         "context": "message",
         "answer": "4^6",
         "accepted": [
@@ -1463,7 +1482,7 @@
       },
       {
         "id": "POW-9.03/f12-01",
-        "prompt": "A message is sent to 3 people. Each of them sends it on to 3 new people, and so on. After 5 rounds the number of people reached is 3 × 3 × 3 × 3 × 3. Write this using indices.",
+        "prompt": "A message is sent to 3 people. Each of them sends it on to 3 new people, and so on. The number of people who get it in round 5 is 3 × 3 × 3 × 3 × 3. Write this using indices.",
         "context": "message",
         "answer": "3^5",
         "accepted": [
@@ -1582,7 +1601,7 @@
       },
       {
         "id": "POW-9.03/f14-01",
-        "prompt": "A message is sent to 2 people. Each of them sends it on to 2 new people, and so on. After 6 rounds the number of people reached is 2 × 2 × 2 × 2 × 2 × 2. Write this using indices.",
+        "prompt": "A message is sent to 2 people. Each of them sends it on to 2 new people, and so on. The number of people who get it in round 6 is 2 × 2 × 2 × 2 × 2 × 2. Write this using indices.",
         "context": "message",
         "answer": "2^6",
         "accepted": [
@@ -1808,6 +1827,14 @@
               "POW-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "126",
+          "124",
+          "135",
+          "115",
+          "215",
+          "152"
         ]
       },
       {
@@ -2190,6 +2217,11 @@
               "POW-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "28",
+          "26",
+          "72"
         ]
       },
       {
@@ -2478,7 +2510,7 @@
       },
       {
         "id": "POW-9.03/f39-01",
-        "prompt": "A message is sent to 3 people. Each of them sends it on to 3 new people, and so on. After 3 rounds the number of people reached is 3 × 3 × 3. Write this using indices.",
+        "prompt": "A message is sent to 3 people. Each of them sends it on to 3 new people, and so on. The number of people who get it in round 3 is 3 × 3 × 3. Write this using indices.",
         "context": "message",
         "answer": "3^3",
         "accepted": [
@@ -3207,6 +3239,14 @@
               "POW-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "626",
+          "624",
+          "635",
+          "615",
+          "265",
+          "652"
         ]
       },
       {
@@ -3266,7 +3306,7 @@
       },
       {
         "id": "POW-9.03/f75-01",
-        "prompt": "A message is sent to 2 people. Each of them sends it on to 2 new people, and so on. After 4 rounds the number of people reached is 2 × 2 × 2 × 2. Write this using indices.",
+        "prompt": "A message is sent to 2 people. Each of them sends it on to 2 new people, and so on. The number of people who get it in round 4 is 2 × 2 × 2 × 2. Write this using indices.",
         "context": "message",
         "answer": "2^4",
         "accepted": [
@@ -3544,6 +3584,10 @@
               "POW-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24"
         ]
       },
       {
@@ -3659,7 +3703,7 @@
       },
       {
         "id": "POW-9.03/f92-01",
-        "prompt": "A message is sent to 2 people. Each of them sends it on to 2 new people, and so on. After 5 rounds the number of people reached is 2 × 2 × 2 × 2 × 2. Write this using indices.",
+        "prompt": "A message is sent to 2 people. Each of them sends it on to 2 new people, and so on. The number of people who get it in round 5 is 2 × 2 × 2 × 2 × 2. Write this using indices.",
         "context": "message",
         "answer": "2^5",
         "accepted": [
@@ -3720,7 +3764,7 @@
       },
       {
         "id": "POW-9.03/f95-01",
-        "prompt": "A message is sent to 3 people. Each of them sends it on to 3 new people, and so on. After 6 rounds the number of people reached is 3 × 3 × 3 × 3 × 3 × 3. Write this using indices.",
+        "prompt": "A message is sent to 3 people. Each of them sends it on to 3 new people, and so on. The number of people who get it in round 6 is 3 × 3 × 3 × 3 × 3 × 3. Write this using indices.",
         "context": "message",
         "answer": "3^6",
         "accepted": [
@@ -4349,6 +4393,13 @@
               "POW-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "65",
+          "63",
+          "74",
+          "54",
+          "46"
         ]
       },
       {
@@ -4450,6 +4501,14 @@
               "POW-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "257",
+          "255",
+          "266",
+          "246",
+          "526",
+          "265"
         ]
       },
       {
@@ -4464,7 +4523,7 @@
         "form": null,
         "whys": {
           "POW-9.03/s1": "The letters that repeat are m and n.",
-          "POW-9.03/s2": "You counted 2 of the ms and 5 of the ns.",
+          "POW-9.03/s2": "You counted 2 m's and 5 n's.",
           "POW-9.03/s3": "You wrote each letter as its own power: m^2 × n^5."
         },
         "templateId": "POW-9.03/t-std-letters",
@@ -4668,6 +4727,12 @@
               "POW-9.03"
             ]
           }
+        ],
+        "nearOk": [
+          "501",
+          "499",
+          "510",
+          "490"
         ]
       },
       {
@@ -4763,6 +4828,11 @@
               "POW-9.03"
             ]
           }
+        ],
+        "nearOk": [
+          "37",
+          "35",
+          "63"
         ]
       },
       {
@@ -4833,6 +4903,12 @@
               "POW-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "82",
+          "80",
+          "91",
+          "71"
         ]
       },
       {
@@ -4993,6 +5069,13 @@
               "POW-9.03"
             ]
           }
+        ],
+        "nearOk": [
+          "145",
+          "143",
+          "154",
+          "134",
+          "414"
         ]
       },
       {
@@ -5049,6 +5132,13 @@
               "POW-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "82",
+          "80",
+          "91",
+          "71",
+          "18"
         ]
       },
       {
@@ -5208,6 +5298,14 @@
               "POW-9.03"
             ]
           }
+        ],
+        "nearOk": [
+          "433",
+          "431",
+          "442",
+          "422",
+          "342",
+          "423"
         ]
       },
       {
@@ -5315,6 +5413,12 @@
               "POW-9.03"
             ]
           }
+        ],
+        "nearOk": [
+          "401",
+          "399",
+          "410",
+          "390"
         ]
       },
       {
@@ -5422,6 +5526,11 @@
               "POW-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "33",
+          "31",
+          "23"
         ]
       },
       {
@@ -5494,6 +5603,14 @@
               "POW-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "730",
+          "728",
+          "739",
+          "719",
+          "279",
+          "792"
         ]
       },
       {
@@ -5550,6 +5667,13 @@
               "POW-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "7777",
+          "7775",
+          "7786",
+          "7766",
+          "7767"
         ]
       },
       {
@@ -5606,6 +5730,14 @@
               "POW-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "126",
+          "124",
+          "135",
+          "115",
+          "215",
+          "152"
         ]
       },
       {
@@ -5757,6 +5889,14 @@
               "POW-9.03"
             ]
           }
+        ],
+        "nearOk": [
+          "1126",
+          "1124",
+          "1135",
+          "1115",
+          "1215",
+          "1152"
         ]
       },
       {
@@ -5813,6 +5953,15 @@
               "POW-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "1297",
+          "1295",
+          "1306",
+          "1286",
+          "2196",
+          "1926",
+          "1269"
         ]
       },
       {
@@ -5865,6 +6014,14 @@
               "POW-9.03"
             ]
           }
+        ],
+        "nearOk": [
+          "325",
+          "323",
+          "334",
+          "314",
+          "234",
+          "342"
         ]
       },
       {
@@ -5975,6 +6132,14 @@
               "POW-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "626",
+          "624",
+          "635",
+          "615",
+          "265",
+          "652"
         ]
       },
       {
@@ -6031,6 +6196,12 @@
               "POW-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "1001",
+          "999",
+          "1010",
+          "990"
         ]
       },
       {
@@ -6083,6 +6254,14 @@
               "POW-9.03"
             ]
           }
+        ],
+        "nearOk": [
+          "2501",
+          "2499",
+          "2510",
+          "2490",
+          "5200",
+          "2050"
         ]
       },
       {
@@ -6136,6 +6315,11 @@
               "POW-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "28",
+          "26",
+          "72"
         ]
       },
       {
@@ -6287,6 +6471,12 @@
               "POW-9.03"
             ]
           }
+        ],
+        "nearOk": [
+          "1001",
+          "999",
+          "1010",
+          "990"
         ]
       },
       {
@@ -6335,6 +6525,15 @@
               "POW-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "3126",
+          "3124",
+          "3135",
+          "3115",
+          "1325",
+          "3215",
+          "3152"
         ]
       },
       {
@@ -6386,6 +6585,13 @@
               "POW-9.03"
             ]
           }
+        ],
+        "nearOk": [
+          "73",
+          "71",
+          "82",
+          "62",
+          "27"
         ]
       },
       {
@@ -6458,6 +6664,13 @@
               "POW-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "65",
+          "63",
+          "74",
+          "54",
+          "46"
         ]
       },
       {
@@ -6511,6 +6724,14 @@
               "POW-9.03"
             ]
           }
+        ],
+        "nearOk": [
+          "649",
+          "647",
+          "658",
+          "638",
+          "468",
+          "684"
         ]
       },
       {
@@ -6665,6 +6886,14 @@
               "POW-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "217",
+          "215",
+          "226",
+          "206",
+          "126",
+          "261"
         ]
       },
       {
@@ -6716,6 +6945,13 @@
               "POW-9.03"
             ]
           }
+        ],
+        "nearOk": [
+          "109",
+          "107",
+          "118",
+          "98",
+          "180"
         ]
       },
       {
@@ -7006,6 +7242,14 @@
               "POW-9.03"
             ]
           }
+        ],
+        "nearOk": [
+          "2026",
+          "2024",
+          "2035",
+          "2015",
+          "2205",
+          "2052"
         ]
       },
       {
@@ -7104,6 +7348,14 @@
               "POW-9.03"
             ]
           }
+        ],
+        "nearOk": [
+          "217",
+          "215",
+          "226",
+          "206",
+          "126",
+          "261"
         ]
       },
       {
@@ -7279,6 +7531,14 @@
               "POW-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "244",
+          "242",
+          "253",
+          "233",
+          "423",
+          "234"
         ]
       },
       {
@@ -7429,6 +7689,13 @@
               "POW-9.03"
             ]
           }
+        ],
+        "nearOk": [
+          "226",
+          "224",
+          "235",
+          "215",
+          "252"
         ]
       },
       {
@@ -7482,6 +7749,12 @@
               "POW-9.03"
             ]
           }
+        ],
+        "nearOk": [
+          "2001",
+          "1999",
+          "2010",
+          "1990"
         ]
       }
     ],
@@ -7502,7 +7775,7 @@
         "form": null,
         "whys": {
           "POW-9.03/s1": "The letters that repeat are p and q.",
-          "POW-9.03/s2": "You counted 3 of the ps and 2 of the qs.",
+          "POW-9.03/s2": "You counted 3 p's and 2 q's.",
           "POW-9.03/s3": "You wrote each letter as its own power: p^3 × q^2."
         },
         "templateId": "POW-9.03/t-exam-letters",
@@ -7557,7 +7830,7 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.03/s2": "You kept 3 of the ps and 2 of the qs.",
+          "POW-9.03/s2": "You kept 3 p's and 2 q's.",
           "POW-9.03/s3": "You put the numbers in: 2^3 × 5^2 = 200."
         },
         "templateId": "POW-9.03/t-exam-letters",
@@ -7592,6 +7865,12 @@
               "POW-9.03"
             ]
           }
+        ],
+        "nearOk": [
+          "201",
+          "199",
+          "210",
+          "190"
         ]
       },
       {
@@ -7783,6 +8062,11 @@
               "POW-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "33",
+          "31",
+          "23"
         ]
       },
       {
@@ -7808,7 +8092,7 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.03/s2": "You kept 2 of the as and 4 of the bs.",
+          "POW-9.03/s2": "You kept 2 a's and 4 b's.",
           "POW-9.03/s3": "You put the numbers in: 3^2 × 2^4 = 144."
         },
         "templateId": "POW-9.03/t-exam-letters",
@@ -7843,6 +8127,13 @@
               "POW-9.03"
             ]
           }
+        ],
+        "nearOk": [
+          "145",
+          "143",
+          "154",
+          "134",
+          "414"
         ]
       },
       {
@@ -7868,7 +8159,7 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.03/s2": "You kept 3 of the ms and 2 of the ns.",
+          "POW-9.03/s2": "You kept 3 m's and 2 n's.",
           "POW-9.03/s3": "You put the numbers in: 2^3 × 3^2 = 72."
         },
         "templateId": "POW-9.03/t-exam-letters",
@@ -7903,6 +8194,13 @@
               "POW-9.03"
             ]
           }
+        ],
+        "nearOk": [
+          "73",
+          "71",
+          "82",
+          "62",
+          "27"
         ]
       },
       {
@@ -8020,6 +8318,11 @@
               "POW-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "28",
+          "26",
+          "72"
         ]
       },
       {
@@ -8091,6 +8394,11 @@
               "POW-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "91",
+          "71",
+          "18"
         ]
       },
       {
@@ -8213,6 +8521,13 @@
               "POW-9.03"
             ]
           }
+        ],
+        "nearOk": [
+          "145",
+          "143",
+          "154",
+          "134",
+          "414"
         ]
       },
       {
@@ -8238,7 +8553,7 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.03/s2": "You kept 3 of the ps and 4 of the qs.",
+          "POW-9.03/s2": "You kept 3 p's and 4 q's.",
           "POW-9.03/s3": "You put the numbers in: 3^3 × 2^4 = 432."
         },
         "templateId": "POW-9.03/t-exam-letters",
@@ -8273,6 +8588,14 @@
               "POW-9.03"
             ]
           }
+        ],
+        "nearOk": [
+          "433",
+          "431",
+          "442",
+          "422",
+          "342",
+          "423"
         ]
       },
       {
@@ -8298,7 +8621,7 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.03/s2": "You kept 2 of the ms and 2 of the ns.",
+          "POW-9.03/s2": "You kept 2 m's and 2 n's.",
           "POW-9.03/s3": "You put the numbers in: 2^2 × 5^2 = 100."
         },
         "templateId": "POW-9.03/t-exam-letters",
@@ -8325,6 +8648,12 @@
               "POW-9.03"
             ]
           }
+        ],
+        "nearOk": [
+          "101",
+          "99",
+          "110",
+          "90"
         ]
       },
       {
@@ -8469,6 +8798,14 @@
               "POW-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "626",
+          "624",
+          "635",
+          "615",
+          "265",
+          "652"
         ]
       },
       {
@@ -8541,6 +8878,13 @@
               "POW-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "3135",
+          "3115",
+          "1325",
+          "3215",
+          "3152"
         ]
       },
       {
@@ -8685,6 +9029,13 @@
               "POW-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "82",
+          "80",
+          "91",
+          "71",
+          "18"
         ]
       },
       {
@@ -8757,6 +9108,12 @@
               "POW-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "253",
+          "233",
+          "423",
+          "234"
         ]
       },
       {
@@ -8859,6 +9216,12 @@
               "POW-9.03"
             ]
           }
+        ],
+        "nearOk": [
+          "101",
+          "99",
+          "110",
+          "90"
         ]
       },
       {
@@ -8884,7 +9247,7 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.03/s2": "You kept 3 of the ms and 2 of the ns.",
+          "POW-9.03/s2": "You kept 3 m's and 2 n's.",
           "POW-9.03/s3": "You put the numbers in: 3^3 × 5^2 = 675."
         },
         "templateId": "POW-9.03/t-exam-letters",
@@ -8919,6 +9282,14 @@
               "POW-9.03"
             ]
           }
+        ],
+        "nearOk": [
+          "676",
+          "674",
+          "685",
+          "665",
+          "765",
+          "657"
         ]
       },
       {
@@ -9043,6 +9414,14 @@
               "POW-9.03"
             ]
           }
+        ],
+        "nearOk": [
+          "433",
+          "431",
+          "442",
+          "422",
+          "342",
+          "423"
         ]
       },
       {
@@ -9068,7 +9447,7 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.03/s2": "You kept 2 of the ps and 2 of the qs.",
+          "POW-9.03/s2": "You kept 2 p's and 2 q's.",
           "POW-9.03/s3": "You put the numbers in: 2^2 × 3^2 = 36."
         },
         "templateId": "POW-9.03/t-exam-letters",
@@ -9095,6 +9474,11 @@
               "POW-9.03"
             ]
           }
+        ],
+        "nearOk": [
+          "37",
+          "35",
+          "63"
         ]
       },
       {
@@ -9219,6 +9603,12 @@
               "POW-9.03"
             ]
           }
+        ],
+        "nearOk": [
+          "2001",
+          "1999",
+          "2010",
+          "1990"
         ]
       },
       {
@@ -9360,6 +9750,13 @@
               "POW-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "65",
+          "63",
+          "74",
+          "54",
+          "46"
         ]
       },
       {
@@ -9431,6 +9828,12 @@
               "POW-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "266",
+          "246",
+          "526",
+          "265"
         ]
       },
       {
@@ -9578,6 +9981,14 @@
               "POW-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "129",
+          "127",
+          "138",
+          "118",
+          "218",
+          "182"
         ]
       },
       {
@@ -9650,6 +10061,14 @@
               "POW-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "257",
+          "255",
+          "266",
+          "246",
+          "526",
+          "265"
         ]
       },
       {
@@ -9794,6 +10213,13 @@
               "POW-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "65",
+          "63",
+          "74",
+          "54",
+          "46"
         ]
       },
       {
@@ -9865,6 +10291,14 @@
               "POW-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "129",
+          "127",
+          "138",
+          "118",
+          "218",
+          "182"
         ]
       },
       {
@@ -9971,6 +10405,12 @@
               "POW-9.03"
             ]
           }
+        ],
+        "nearOk": [
+          "1001",
+          "999",
+          "1010",
+          "990"
         ]
       },
       {
@@ -10099,6 +10539,14 @@
               "POW-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "257",
+          "255",
+          "266",
+          "246",
+          "526",
+          "265"
         ]
       },
       {
@@ -10171,6 +10619,12 @@
               "POW-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "1034",
+          "1014",
+          "1204",
+          "1042"
         ]
       },
       {
@@ -10312,6 +10766,14 @@
               "POW-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "126",
+          "124",
+          "135",
+          "115",
+          "215",
+          "152"
         ]
       },
       {
@@ -10383,6 +10845,12 @@
               "POW-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "635",
+          "615",
+          "265",
+          "652"
         ]
       },
       {
@@ -10505,6 +10973,14 @@
               "POW-9.03"
             ]
           }
+        ],
+        "nearOk": [
+          "2026",
+          "2024",
+          "2035",
+          "2015",
+          "2205",
+          "2052"
         ]
       },
       {
@@ -10705,6 +11181,11 @@
               "POW-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "74",
+          "54",
+          "46"
         ]
       },
       {
@@ -10825,6 +11306,14 @@
               "POW-9.03"
             ]
           }
+        ],
+        "nearOk": [
+          "676",
+          "674",
+          "685",
+          "665",
+          "765",
+          "657"
         ]
       },
       {
@@ -10958,6 +11447,11 @@
               "POW-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "33",
+          "31",
+          "23"
         ]
       },
       {
@@ -11028,6 +11522,11 @@
               "POW-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "65",
+          "63",
+          "46"
         ]
       },
       {
@@ -11148,6 +11647,13 @@
               "POW-9.03"
             ]
           }
+        ],
+        "nearOk": [
+          "109",
+          "107",
+          "118",
+          "98",
+          "180"
         ]
       },
       {
@@ -11173,7 +11679,7 @@
         ],
         "form": null,
         "whys": {
-          "POW-9.03/s2": "You kept 3 of the xs and 3 of the ys.",
+          "POW-9.03/s2": "You kept 3 x's and 3 y's.",
           "POW-9.03/s3": "You put the numbers in: 2^3 × 3^3 = 216."
         },
         "templateId": "POW-9.03/t-exam-letters",
@@ -11200,6 +11706,14 @@
               "POW-9.03"
             ]
           }
+        ],
+        "nearOk": [
+          "217",
+          "215",
+          "226",
+          "206",
+          "126",
+          "261"
         ]
       },
       {
@@ -11320,6 +11834,14 @@
               "POW-9.03"
             ]
           }
+        ],
+        "nearOk": [
+          "1126",
+          "1124",
+          "1135",
+          "1115",
+          "1215",
+          "1152"
         ]
       }
     ]
@@ -11344,7 +11866,7 @@
         "form": null,
         "whys": {
           "POW-9.03/s1": "The letters that repeat are a and b.",
-          "POW-9.03/s2": "You counted 2 of the as and 4 of the bs.",
+          "POW-9.03/s2": "You counted 2 a's and 4 b's.",
           "POW-9.03/s3": "You wrote each letter as its own power: a^2 × b^4."
         },
         "templateId": "POW-9.03/t-exam-letters",
@@ -11392,7 +11914,7 @@
         "form": null,
         "whys": {
           "POW-9.03/s1": "The letters that repeat are m and n.",
-          "POW-9.03/s2": "You counted 3 of the ms and 2 of the ns.",
+          "POW-9.03/s2": "You counted 3 m's and 2 n's.",
           "POW-9.03/s3": "You wrote each letter as its own power: m^3 × n^2."
         },
         "templateId": "POW-9.03/t-exam-letters",
@@ -11440,7 +11962,7 @@
         "form": null,
         "whys": {
           "POW-9.03/s1": "The letters that repeat are p and q.",
-          "POW-9.03/s2": "You counted 3 of the ps and 4 of the qs.",
+          "POW-9.03/s2": "You counted 3 p's and 4 q's.",
           "POW-9.03/s3": "You wrote each letter as its own power: p^3 × q^4."
         },
         "templateId": "POW-9.03/t-exam-letters",
@@ -11488,7 +12010,7 @@
         "form": null,
         "whys": {
           "POW-9.03/s1": "The letters that repeat are m and n.",
-          "POW-9.03/s2": "You counted 2 of the ms and 2 of the ns.",
+          "POW-9.03/s2": "You counted 2 m's and 2 n's.",
           "POW-9.03/s3": "You wrote each letter as its own power: m^2 × n^2."
         },
         "templateId": "POW-9.03/t-exam-letters",
@@ -11528,7 +12050,7 @@
         "form": null,
         "whys": {
           "POW-9.03/s1": "The letters that repeat are m and n.",
-          "POW-9.03/s2": "You counted 3 of the ms and 2 of the ns.",
+          "POW-9.03/s2": "You counted 3 m's and 2 n's.",
           "POW-9.03/s3": "You wrote each letter as its own power: m^3 × n^2."
         },
         "templateId": "POW-9.03/t-exam-letters",
@@ -11576,7 +12098,7 @@
         "form": null,
         "whys": {
           "POW-9.03/s1": "The letters that repeat are p and q.",
-          "POW-9.03/s2": "You counted 2 of the ps and 2 of the qs.",
+          "POW-9.03/s2": "You counted 2 p's and 2 q's.",
           "POW-9.03/s3": "You wrote each letter as its own power: p^2 × q^2."
         },
         "templateId": "POW-9.03/t-exam-letters",
@@ -11616,7 +12138,7 @@
         "form": null,
         "whys": {
           "POW-9.03/s1": "The letters that repeat are x and y.",
-          "POW-9.03/s2": "You counted 3 of the xs and 3 of the ys.",
+          "POW-9.03/s2": "You counted 3 x's and 3 y's.",
           "POW-9.03/s3": "You wrote each letter as its own power: x^3 × y^3."
         },
         "templateId": "POW-9.03/t-exam-letters",

@@ -6,8 +6,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadModules } from './build.js';
 import { freshQuestions } from './lib/engine.js';
-import { acceptedForms, parseRat, parseMono, parsePrimes } from './lib/answers.js';
+import { acceptedForms, formsAsked, parseRat, parseMono, parsePrimes } from './lib/answers.js';
 import { unitAnswerOk, unitErrors, unitFor } from './lib/units.js';
+import { addNearAnswers } from './lib/nearAnswers.js';
+import { buildTable } from './lib/tables.js';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const BRAIN = path.join(DIR, '..', 'concept-brain');
@@ -50,7 +52,8 @@ export function unquote(s) {
 export function stripTypingInstructions(s) {
   return s
     .replace(/,\s*then type the answer/gi, '')
-    .replace(/\s*\(?\b(?:Leave out|Type)\b(?:[^.]|\.(?![\s)]|$))*\.\)?/g, '')
+    // A bracket opened before the instruction ("(Area = length × width. Leave out ....)") keeps its closing half.
+    .replace(/\s*\(?\b(?:Leave out|Type)\b(?:[^.]|\.(?![\s)]|$))*\.\)?/g, (cut) => (cut.endsWith(')') && !cut.includes('(') ? ')' : ''))
     .trim();
 }
 
@@ -59,10 +62,33 @@ export function stripTypingInstructions(s) {
 function earlierPart(e) {
   const label = e.label ? e.label + ' ' : '';
   const text = stripTypingInstructions(e.label && e.prompt.startsWith(e.label) ? e.prompt.slice(e.label.length) : e.prompt);
-  return { prompt: onceLabelled(`${label}${text}`), answer: e.answer.display };
+  return { prompt: onceLabelled(`${label}${text}`), answer: shownAnswer(e.prompt, e.answer.display) };
 }
 // "(b) (b) ...": the part's own wording sometimes repeats its label.
 const onceLabelled = (s) => s.replace(/(\([a-h]\))(?: \1)+/g, '$1');
+
+// ---------- how a list answer is shown ----------
+// "5 and 6" reads wrongly where the question asks for commas or a ratio: show it the way it is asked.
+// Display only: every spelling accepted before is still accepted.
+const ASKS_COMMAS = /\bwith (?:a )?commas?(?: between)?\b/i;
+const ASKS_SHARES = /\bshare[ds]?\b|\bdivide\b|\bfor every \d|\bfor each crop\b/i;
+const ASKS_RATIO = /\bratios?\b|\S\s:\s\S|\d:\d|\bwrite the .+ to the .+/i;
+const LIST_BREAK = /\s+and\s+|,\s+/;
+export function shownAnswer(prompt, answer) {
+  const items = String(answer).split(LIST_BREAK);
+  if (items.length < 2) return answer;
+  if (ASKS_COMMAS.test(prompt)) return items.join(', ');
+  if (ASKS_SHARES.test(prompt) || !ASKS_RATIO.test(prompt) || ![2, 3, 4, 6].includes(items.length)) return answer;
+  if (!items.every((x) => /^\d[\d,]*(\.\d+)?$/.test(x))) return answer;
+  // Four or six numbers are two or three ratios of two.
+  const size = items.length > 3 ? 2 : items.length;
+  return Array.from({ length: items.length / size }, (_, i) => items.slice(i * size, (i + 1) * size).join(' : ')).join(', ');
+}
+// The shown answer first, then every form that was accepted before the change of display.
+function shownForms(prompt, answer, accepted) {
+  const shown = shownAnswer(prompt, answer);
+  return { answer: shown, accepted: shown === answer ? accepted : uniq([shown, ...accepted]) };
+}
 
 // ---------- accepted-form helpers ----------
 function cartesian(boxes, sep) {
@@ -195,7 +221,9 @@ function parseCheck(body, nodeId = '') {
   if (nm) nudges.push({ match: nm[1], text: nm[2] });
   const text = unquote(strip(prompt[1]));
   const unit = unitAnswerOk(answer) ? unitFor(`${nodeId}/check`, 0, { prompt: text, nodeId }) : null;
-  return { youDoCheck: { prompt: text, answer, accepted, form, ...(unit ? { unit } : {}) }, nudges };
+  const asked = formsAsked(text, answer, accepted);
+  const shown = shownForms(text, answer, asked.accepted);
+  return { youDoCheck: { prompt: text, answer: shown.answer, accepted: shown.accepted, ...(asked.round ? { round: asked.round } : {}), form, ...(unit ? { unit } : {}) }, nudges };
 }
 
 function parseWeDo(body, nodeId = '') {
@@ -218,7 +246,9 @@ function parseWeDo(body, nodeId = '') {
     if (accepted) { answer = ansRaw.replace(/^KES\s*/i, '').replace(/\s+more$/i, '').replace(/\.$/, '').split(/\s+or\s+/)[0].trim(); if (!accepted.includes(answer)) accepted.unshift(answer); }
     const n = out.length + 1;
     const unit = answer && unitAnswerOk(answer) ? unitFor(`${nodeId}/we${n}`, 0, { prompt, nodeId }) : null;
-    out.push({ prompt, stepId: null, aimed: aimed ? aimed[1] : null, answer, accepted: accepted || [], ...(unit ? { unit } : {}) });
+    const asked = answer ? formsAsked(prompt, answer, accepted) : { accepted: [] };
+    const shown = answer ? shownForms(prompt, answer, asked.accepted) : { answer, accepted: asked.accepted };
+    out.push({ prompt, stepId: null, aimed: aimed ? aimed[1] : null, answer: shown.answer, accepted: shown.accepted, ...(asked.round ? { round: asked.round } : {}), ...(unit ? { unit } : {}) });
   }
   return out;
 }
@@ -253,8 +283,13 @@ function parseCheckDistractors(body, mod, warnings) {
 }
 
 // ---------- fresh questions ----------
-function flatten(q) {
+// `{ kind, A }` in a template part or a screens file becomes the piece of the table the player draws.
+const tableOf = (spec) => (spec ? { table: buildTable(spec.kind, spec.A) } : {});
+
+function flatten(q, mod) {
   const out = [];
+  // The stored question keeps no table spec, so the template is asked again.
+  const built = mod.templates.find((t) => t.id === q.templateId).build(q.params).parts;
   q.parts.forEach((p, i) => {
     // `bits` is the short form (earlier parts as answers only). It is only the source of `numbers` (the why
     // placeholders {n1..n4} count along it) and of the duplicate check. The learner reads `prompt`: the
@@ -269,6 +304,8 @@ function flatten(q) {
     const prompt = [...(stem ? [stem] : []), onceLabelled(bits.at(-1))].join('\n');
     const accepted = withVariants(flattenAccepted(p.accepted));
     if (!accepted.includes(p.answer.display)) accepted.unshift(p.answer.display);
+    const asked = formsAsked(p.prompt, p.answer.display, accepted, p.round);
+    const shown = shownForms(p.prompt, p.answer.display, asked.accepted);
     out.push({
       id: q.parts.length > 1 ? `${q.id}.${i + 1}` : q.id,
       prompt,
@@ -281,15 +318,18 @@ function flatten(q) {
       } : {}),
       dedupeKey: bits.join('\n'),
       context: q.context ?? null,
-      answer: p.answer.display,
-      accepted,
+      answer: shown.answer,
+      accepted: shown.accepted,
       form: p.form ?? null,
       ...(p.unit ? { unit: p.unit } : {}),
-      ...(p.round ? { round: p.round, exact: p.exact } : {}),
+      ...(asked.round ? { round: asked.round } : {}),
+      ...(p.round ? { exact: p.exact } : {}),
       ...(p.why ? { whys: p.why } : {}),
+      ...tableOf(built[i].table),
+      ...(built[i].right ? { whyRight: built[i].right } : {}),
       templateId: q.templateId ?? null,
       numbers: numbersOf(bits.join(' ')),
-      distractors: p.distractors.map((d) => ({ value: d.display, mistakeId: d.mistakeId, failingStep: d.failingStep, reveals: Array.isArray(d.reveals) ? [...d.reveals] : [] })),
+      distractors: p.distractors.map((d) => ({ value: shownAnswer(p.prompt, d.display), mistakeId: d.mistakeId, failingStep: d.failingStep, reveals: Array.isArray(d.reveals) ? [...d.reveals] : [] })),
     });
   });
   return out;
@@ -302,7 +342,7 @@ function makeBands(mod, node) {
     for (let salt = 1; salt <= SALT_CAP && list.length < TARGET; salt++) {
       let batch;
       try { batch = freshQuestions(mod, node, band, 1, salt); } catch { continue; }
-      for (const q of batch) for (const { dedupeKey, ...pq } of flatten(q)) {
+      for (const q of batch) for (const { dedupeKey, ...pq } of flatten(q, mod)) {
         if (pq.group) groups.set(pq.group, [...(groups.get(pq.group) || []), pq]);
         if (seen.has(dedupeKey) || list.length >= TARGET) continue;
         const sig = `${pq.templateId}|${[...pq.numbers].sort().join(',')}`;
@@ -551,7 +591,7 @@ export function validateBundle(b, warnings = []) {
       const rows = [...(sc.big || []), ...(sc.reveal || []).flatMap((r) => r.rows || [])];
       rows.forEach((row) => must(Array.isArray(row) && row.every((p) => typeof p.t === 'string'), `${at}: bad row`));
       if (sc.tap) must(isStr(sc.tap.role) && isStr(sc.tap.done) && (sc.big || []).flat().some((p) => p.role === sc.tap.role), `${at}: tap needs a role, a done line and parts with that role`);
-      if (sc.reveal) sc.reveal.forEach((r) => must(isStr(r.button) && ((r.rows || []).length || (r.lines || []).length), `${at}: reveal step`));
+      if (sc.reveal) sc.reveal.forEach((r) => must(isStr(r.button) && ((r.rows || []).length || (r.lines || []).length || (r.mark && sc.table)), `${at}: reveal step`));
       if (sc.check) {
         const ch = sc.check.choices || [];
         must((sc.check.question === undefined || isStr(sc.check.question)) && ch.length >= 2 && ch.filter((x) => x.ok).length === 1 && ch.every((x) => isStr(x.t) && isStr(x.why)), `${at}: check needs a question, 2+ choices with a reason each, exactly one correct`);
@@ -631,7 +671,8 @@ function buildNode(mod, node, byId, edges, warnings, nodes) {
   const steps = parseSteps(section(md, 'Step boxes') || '', mod.nodeId);
   const iDoParsed = parseIDo(section(md, 'I do') || '');
   const { youDoCheck, nudges } = parseCheck(section(md, 'You do (check)') || '', mod.nodeId);
-  youDoCheck.distractors = parseCheckDistractors(section(md, 'Mistake map'), mod, warnings);
+  youDoCheck.distractors = parseCheckDistractors(section(md, 'Mistake map'), mod, warnings)
+    .map((d) => ({ ...d, value: shownAnswer(youDoCheck.prompt, d.value) }));
   const weDo = parseWeDo(section(md, 'We do') || '', mod.nodeId);
   // gold lessons use the hand-set map; generated lessons mark each line "(aimed at sN)"
   const wsteps = WE_DO_STEPS[mod.nodeId] || (weDo.every((w) => w.aimed) ? weDo.map((w) => w.aimed) : null);
@@ -650,10 +691,17 @@ function buildNode(mod, node, byId, edges, warnings, nodes) {
   if (sc) {
     if (sc.youDoInstruction) youDoCheck.instruction = sc.youDoInstruction;
     (sc.weDoInstructions || []).forEach((t, i) => { if (weDo[i]) weDo[i].instruction = t; });
+    Object.assign(youDoCheck, tableOf(sc.youDoTable));
+    (sc.weDoTables || []).forEach((t, i) => { if (weDo[i]) Object.assign(weDo[i], tableOf(t)); });
+    // The instruction line can name the form too ("Type the mixed number.").
+    for (const q of [youDoCheck, ...weDo]) {
+      if (q.instruction && q.answer) q.accepted = formsAsked(`${q.instruction} ${q.prompt}`, q.answer, q.accepted, q.round).accepted;
+    }
   } else {
     throw new Error(`${mod.nodeId}: no <NODE>.screens.json. Write its understand-first screens.`);
   }
   const { bands, partners } = makeBands(mod, node);
+  addNearAnswers({ bands, partners });
   const bundle = {
     nodeId: mod.nodeId,
     title: title || byId.get(mod.nodeId).name,
@@ -664,7 +712,7 @@ function buildNode(mod, node, byId, edges, warnings, nodes) {
     nextNodeTitle: next ? next.name : null,
     steps,
     iDo: { heading: iDoParsed.heading, lines: iDoParsed.lines, mistake: iDoParsed.mistake },
-    ...(sc && sc.iDoScreens ? { iDoScreens: sc.iDoScreens.map((s) => (s.check?.question ? { ...s, check: { ...s.check, question: unquote(s.check.question) } } : s)) } : {}),
+    ...(sc && sc.iDoScreens ? { iDoScreens: sc.iDoScreens.map((s) => ({ ...s, ...(s.check?.question ? { check: { ...s.check, question: unquote(s.check.question) } } : {}), ...tableOf(s.table) })) } : {}),
     youDoCheck,
     weDo,
     mistakes,
@@ -679,7 +727,9 @@ function buildNode(mod, node, byId, edges, warnings, nodes) {
   return bundle;
 }
 
-export async function exportAll() {
+// With node ids, only those nodes' JSON files are written: index.json and the mistake prerequisites
+// cover every node, so a partial run leaves them alone.
+export async function exportAll(only = []) {
   const nodes = JSON.parse(fs.readFileSync(path.join(BRAIN, 'nodes.json'), 'utf8'));
   const edges = JSON.parse(fs.readFileSync(path.join(BRAIN, 'edges.json'), 'utf8'));
   const byId = new Map(nodes.map((n) => [n.id, n]));
@@ -688,11 +738,14 @@ export async function exportAll() {
   // Build and validate every bundle first: a broken lesson fails the export before any file is written.
   for (const mod of await loadModules()) {
     if (mod.pending) continue;
+    if (only.length && !only.includes(mod.nodeId)) continue;
     if (!fs.existsSync(path.join(DIR, 'pools', `${mod.nodeId}.json`))) continue;
     const node = byId.get(mod.nodeId);
     if (!node) throw new Error(`${mod.nodeId} is not in nodes.json`);
     bundles.push(buildNode(mod, node, byId, edges, warnings, nodes));
   }
+  const missing = only.filter((id) => !bundles.some((b) => b.nodeId === id));
+  if (missing.length) throw new Error(`no exportable node: ${missing.join(', ')}`);
   for (const bundle of bundles) {
     fs.writeFileSync(path.join(OUT, `${bundle.nodeId}.json`), JSON.stringify(bundle, null, 2) + '\n');
     index.push({ nodeId: bundle.nodeId, title: bundle.title, prereqNodeId: bundle.prereqNodeId, prereqTitle: bundle.prereqTitle });
@@ -701,6 +754,10 @@ export async function exportAll() {
     }
     const c = BAND_NAMES.map((b) => `${b} ${bundle.bands[b].length}`).join(', ');
     console.log(`${bundle.nodeId}: ${c}; keys [${bundle.keys.join(', ')}]; nudges ${bundle.nudges.length}`);
+  }
+  if (only.length) {
+    for (const w of warnings) console.warn(`warning: ${w}`);
+    return index;
   }
   fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify(index, null, 2) + '\n');
   const MISTAKE_PREREQS_OUT = path.join(DIR, '..', 'learner', 'data', 'mistake-prereqs.json');
@@ -713,4 +770,4 @@ export async function exportAll() {
   return index;
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) await exportAll();
+if (process.argv[1] === fileURLToPath(import.meta.url)) await exportAll(process.argv.slice(2));

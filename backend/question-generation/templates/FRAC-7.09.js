@@ -43,7 +43,7 @@ export default {
       did: 'did not flip (multiplied by the fraction)',
       step: S(2),
       reveals: [N],
-      feedback: 'Your answer came out smaller than the whole number. Pieces smaller than 1 fit in more times, so flip the fraction.',
+      feedback: 'Your answer came out smaller than the whole number. Pieces smaller than one whole fit in more times, so flip the fraction.',
     },
     [M(2)]: {
       id: M(2),
@@ -136,7 +136,15 @@ export default {
       band: 'standard',
       kind: 'word',
       wording: 'How many cups',
-      sample: (rng) => ({ w: rng.int(3, 12), b: proper(rng, [2, 3, 4, 5]) }),
+      sample: (rng) => {
+        // cups and pieces are counted in wholes, so the division must come out exactly
+        for (let i = 0; i < 200; i++) {
+          const w = rng.int(3, 12);
+          const b = proper(rng, [2, 3, 4, 5]);
+          if (w % b.n === 0) return { w, b };
+        }
+        return { w: 6, b: { w: 0, n: 2, d: 3 } };
+      },
       build({ w, b }) {
         return {
           wording: 'How many cups',
@@ -151,7 +159,15 @@ export default {
       band: 'standard',
       kind: 'word',
       wording: 'How many pieces',
-      sample: (rng) => ({ w: rng.int(2, 9), b: proper(rng, [2, 3, 4, 5]) }),
+      sample: (rng) => {
+        // cups and pieces are counted in wholes, so the division must come out exactly
+        for (let i = 0; i < 200; i++) {
+          const w = rng.int(2, 9);
+          const b = proper(rng, [2, 3, 4, 5]);
+          if (w % b.n === 0) return { w, b };
+        }
+        return { w: 6, b: { w: 0, n: 2, d: 3 } };
+      },
       build({ w, b }) {
         return {
           wording: 'How many pieces',
@@ -202,14 +218,16 @@ export default {
       kind: 'word',
       wording: 'Cloth into pieces',
       sample: (rng) => {
-        const w = rng.int(3, 9);
-        const b = proper(rng, [3, 4]);
-        for (let i = 0; i < 60; i++) {
+        // both parts count whole things, so both divisions must come out exactly
+        for (let i = 0; i < 200; i++) {
+          const w = rng.int(3, 9);
+          const b = proper(rng, [3, 4]);
           const b2 = proper(rng, [3, 4, 5, 6]);
           if (b2.n === b.n && b2.d === b.d) continue;
+          if (w % b.n || w % b2.n) continue;
           return { w, b, b2 };
         }
-        return { w, b, b2: { w: 0, n: 2, d: 5 } };
+        return { w: 6, b: { w: 0, n: 1, d: 3 }, b2: { w: 0, n: 2, d: 5 } };
       },
       build({ w, b, b2 }) {
         return {
@@ -232,14 +250,16 @@ export default {
       kind: 'word',
       wording: 'Water into cups',
       sample: (rng) => {
-        const w = rng.int(4, 12);
-        const b = proper(rng, [2, 3, 4]);
-        for (let i = 0; i < 60; i++) {
+        // both parts count whole things, so both divisions must come out exactly
+        for (let i = 0; i < 200; i++) {
+          const w = rng.int(4, 12);
+          const b = proper(rng, [2, 3, 4]);
           const b2 = proper(rng, [3, 4, 5, 6, 8]);
           if (b2.n === b.n && b2.d === b.d) continue;
+          if (w % b.n || w % b2.n) continue;
           return { w, b, b2 };
         }
-        return { w, b, b2: { w: 0, n: 2, d: 5 } };
+        return { w: 6, b: { w: 0, n: 1, d: 3 }, b2: { w: 0, n: 2, d: 5 } };
       },
       build({ w, b, b2 }) {
         return {
@@ -262,14 +282,16 @@ export default {
       kind: 'word',
       wording: 'Battery packs',
       sample: (rng) => {
-        const w = rng.int(3, 8);
-        const b = proper(rng, [3, 5]);
-        for (let i = 0; i < 60; i++) {
+        // both parts count whole things, so both divisions must come out exactly
+        for (let i = 0; i < 200; i++) {
+          const w = rng.int(3, 8);
+          const b = proper(rng, [3, 5]);
           const b2 = proper(rng, [3, 4, 6]);
           if (b2.n === b.n && b2.d === b.d) continue;
+          if (w % b.n || w % b2.n) continue;
           return { w, b, b2 };
         }
-        return { w, b, b2: { w: 0, n: 3, d: 4 } };
+        return { w: 6, b: { w: 0, n: 1, d: 3 }, b2: { w: 0, n: 3, d: 4 } };
       },
       build({ w, b, b2 }) {
         return {
@@ -292,14 +314,16 @@ export default {
       kind: 'word',
       wording: 'Pizza slices',
       sample: (rng) => {
-        const w = rng.int(2, 6);
-        const b = proper(rng, [3, 4, 5]);
-        for (let i = 0; i < 60; i++) {
+        // both parts count whole things, so both divisions must come out exactly
+        for (let i = 0; i < 200; i++) {
+          const w = rng.int(2, 6);
+          const b = proper(rng, [3, 4, 5]);
           const b2 = proper(rng, [3, 4, 6, 8]);
           if (b2.n === b.n && b2.d === b.d) continue;
+          if (w % b.n || w % b2.n) continue;
           return { w, b, b2 };
         }
-        return { w, b, b2: { w: 0, n: 1, d: 6 } };
+        return { w: 4, b: { w: 0, n: 1, d: 3 }, b2: { w: 0, n: 1, d: 6 } };
       },
       build({ w, b, b2 }) {
         return {

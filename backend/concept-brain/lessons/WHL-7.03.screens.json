@@ -7,16 +7,16 @@
    ]
   },
   {
-   "instruction": "Find the place. Press the buttons.",
+   "steps": ["s1", "s2"], "instruction": "Find the place. Press the buttons.",
    "reveal": [
     { "button": "Underline the hundreds", "rows": [ [ { "t": "4,350 → the 3" } ] ] },
     { "button": "Look to the right", "rows": [ [ { "t": "the 5" } ] ], "lines": [ "The digit to the right decides." ] }
    ]
   },
   {
-   "instruction": "Check. Which digit decides?",
+   "steps": ["s2"], "instruction": "Check. Which digit decides?",
    "check": {
-    "question": "Which digit decides whether to round up or down?",
+    "question": "Round 4,350 to the nearest hundred. Which digit decides whether to round up or down?",
     "choices": [
      { "t": "The 5 to the right of the 3", "ok": true, "why": "The digit just to the right of the rounding place decides." },
      { "t": "The 3 itself", "why": "The 3 is what may change, but it is not the decider." },
@@ -25,9 +25,9 @@
    }
   },
   {
-   "instruction": "5 or more rounds up.",
+   "steps": ["s3"], "instruction": "5 or more rounds up.",
    "check": {
-    "question": "The next digit is 5. What do you do?",
+    "question": "Round 4,350 to the nearest hundred. The next digit is 5. What do you do?",
     "choices": [
      { "t": "Round the 3 up to 4", "ok": true, "why": "5 or more means add 1 to the underlined digit." },
      { "t": "Keep the 3", "why": "The next digit is 5, so the 3 must go up." },
@@ -36,7 +36,7 @@
    }
   },
   {
-   "instruction": "Finish the rounding. Press the buttons.",
+   "steps": ["s3", "s4"], "instruction": "Finish the rounding. Press the buttons.",
    "reveal": [
     { "button": "Add 1 to the 3", "rows": [ [ { "t": "3 goes up to 4" } ] ] },
     { "button": "Zeros after", "rows": [ [ { "t": "4,400" } ] ] }
@@ -61,7 +61,7 @@
    }
   },
   {
-   "instruction": "The rule can also round down.",
+   "steps": ["s3"], "instruction": "The rule can also round down.",
    "check": {
     "question": "Round 7,349 to the nearest hundred. The next digit is 4. What do you do?",
     "choices": [
@@ -72,7 +72,7 @@
    }
   },
   {
-   "instruction": "A carry when a 9 rounds up. Press the buttons.",
+   "steps": ["s3"], "instruction": "A carry when a 9 rounds up. Press the buttons.",
    "big": [
     [ { "t": "Round 36,950 to the nearest hundred." } ]
    ],
@@ -108,11 +108,11 @@
   {
    "instruction": "Ready to try alone?",
    "check": {
-    "question": "Round 6,485,372 to the nearest hundred thousand. The deciding digit is?",
+    "question": "Round 3,762,145 to the nearest hundred thousand. The deciding digit is?",
     "choices": [
-     { "t": "8, so round up", "ok": true, "why": "The hundred thousands digit is 4 and the next digit is 8, so round up to 6,500,000." },
-     { "t": "4, so round down", "why": "4 is the digit to be rounded, not the one to its right." },
-     { "t": "7, so round up", "why": "The 7 is in the ten thousands place, but it is not the decider here." }
+     { "t": "6, so round up", "ok": true, "why": "The hundred thousands digit is 7 and the next digit is 6, so round up to 3,800,000." },
+     { "t": "7, so round up", "why": "7 is the digit to be rounded, not the one to its right." },
+     { "t": "4, so round down", "why": "The 4 is in the tens place. It does not decide here." }
     ]
    }
   }

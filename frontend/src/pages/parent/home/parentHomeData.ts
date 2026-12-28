@@ -1,9 +1,10 @@
 import { api, type ParentWeeklyReport } from '@/lib/api'
 import type { FamilyProfile, ParentChild } from '@/types'
 import { sortChildren } from '@/components/learner/progress/useParentChild'
-import { SAMPLE_CHILDREN, SAMPLE_REPORTS, SAMPLE_SUBJECTS, SAMPLE_WALKTHROUGH, type WalkthroughData } from './parentSample'
+import { SAMPLE_CHILDREN, SAMPLE_REPORTS, SAMPLE_SUBJECTS, SAMPLE_WALKTHROUGH, type SampleWalkthrough, type WalkthroughData } from './parentSample'
+import { buildWalkthrough, mistakeLists } from './parentStuck'
 
-export type { WalkthroughData }
+export type { SampleWalkthrough, WalkthroughData }
 
 export type LessonState = 'help' | 'way' | 'mastered'
 
@@ -19,9 +20,13 @@ export interface SubjectSummary {
   total: number
   started: number
   mastered: number
-  /** Names of lessons the report says need help (stuck or slipping). */
+  /** Names the report says need help: stuck, due a refresh, low scores, or the earlier lesson behind a stuck one. It does not say which. */
   gaps: string[]
   lessons: SubjectLesson[]
+  /** Grouped wrong answers per gap name, from the child's saved answers. */
+  mistakes?: Record<string, { label: string; count: number }[]>
+  /** Per gap name: the later lesson whose answers show those mistakes, when it is not the gap lesson itself. */
+  mistakesFrom?: Record<string, string>
   /** Topics (lesson families) the weekly report mentions for this subject. */
   topics: { name: string; status: 'on_track' | 'likely_gap' | 'not_enough_data'; gaps: string[] }[]
 }
@@ -149,9 +154,10 @@ export const loadChildHome = async (child: HomeChild, sample: boolean, force = f
   }
   const cached = homeCache.get(child.id)
   if (!force && cached && Date.now() - cached.at < TTL) return cached.data
-  const [reportResult, catalogResult] = await Promise.allSettled([
+  const [reportResult, catalogResult, stuckResult] = await Promise.allSettled([
     api.parent.getChildWeeklyReport(child.id),
     api.parent.getChildLessonCatalog(child.id),
+    api.parent.getChildStuckLessons(child.id).then(({ lessons }) => mistakeLists(lessons)),
   ])
   const report = reportResult.status === 'fulfilled' ? reportResult.value : null
   if (reportResult.status === 'rejected') console.error('Failed to load weekly parent report:', reportResult.reason)
@@ -159,21 +165,49 @@ export const loadChildHome = async (child: HomeChild, sample: boolean, force = f
   const lessons = catalogResult.status === 'fulfilled'
     ? (catalogResult.value.lessons as unknown as CatalogLesson[])
     : null
+  const subjects = buildSubjects(report, lessons)
+  // No mistakes to show is fine: the screens leave them out.
+  if (stuckResult.status === 'rejected') console.error('Failed to load stuck lessons:', stuckResult.reason)
+  else {
+    for (const subject of subjects) {
+      const { lists, from } = stuckResult.value
+      const own = subject.gaps.filter((gap) => lists[gap]).map((gap) => [gap, lists[gap]])
+      if (own.length) {
+        subject.mistakes = Object.fromEntries(own)
+        subject.mistakesFrom = from
+      }
+    }
+  }
   const data: ChildHome = {
     child,
     report,
     reportFailed: !report,
     catalogFailed: !lessons,
-    subjects: buildSubjects(report, lessons),
+    subjects,
   }
   if (report) homeCache.set(child.id, { at: Date.now(), data })
   return data
 }
 
-/** STUB: no parent endpoint returns the question, the child's working or the worked fix yet. Returns null outside the dev sample. */
-export const loadWalkthrough = async (childName: string, lessonTitle: string, sample: boolean): Promise<WalkthroughData | null> => {
-  if (!sample) return null
-  return { ...SAMPLE_WALKTHROUGH, lessonTitle, ask: SAMPLE_WALKTHROUGH.ask.replace('{name}', childName) }
+/**
+ * The dev sample, or for a real family the walk-through built from the child's own saved answer.
+ * Null when there is nothing we can back up (and for real families when no `childId` is given).
+ */
+export function loadWalkthrough(childName: string, lessonTitle: string, sample: boolean): Promise<SampleWalkthrough | null>
+export function loadWalkthrough(childName: string, lessonTitle: string, sample: boolean, childId: string | undefined): Promise<WalkthroughData | null>
+export async function loadWalkthrough(childName: string, lessonTitle: string, sample: boolean, childId?: string): Promise<WalkthroughData | null> {
+  if (sample) {
+    return { ...SAMPLE_WALKTHROUGH, lessonTitle, ask: SAMPLE_WALKTHROUGH.ask.replace('{name}', childName), needFor: SAMPLE_WALKTHROUGH.needFor?.replace('{name}', childName) }
+  }
+  if (!childId) return null
+  try {
+    const { lessons } = await api.parent.getChildStuckLessons(childId)
+    const lesson = lessons.find((item) => item.title === lessonTitle)
+    return lesson ? await buildWalkthrough(childName, lesson) : null
+  } catch (error) {
+    console.error('Failed to load the walk-through:', error)
+    return null
+  }
 }
 
 /* ---------- The home message (parent-home-lines-v1.md) ---------- */
@@ -195,6 +229,16 @@ export const paceOf = (report: ParentWeeklyReport | null): Pace | null => {
   return { rounds: report.roundsThisWeek, target: report.targetRounds, dayOfWeek }
 }
 
+/** Rounds are only counted for the Grade 7 to 9 node lessons, which are Maths. The report carries no subject name. */
+export const PACE_SUBJECT = 'Maths'
+
+/** Where the child should be by the end of today, in rounds (the prototype's rule). */
+export const roundsByToday = (pace: Pace) => (pace.target * pace.dayOfWeek) / 7
+export const isBehind = (pace: Pace) => pace.rounds < roundsByToday(pace) - 0.5
+
+/** Planned Maths lessons for a grade, from the content record. Grades without a count show no number. */
+export const PLANNED_MATHS_LESSONS: Record<string, number> = { '7': 134, '8': 94, '9': 105 }
+
 const gradeLabel = (grade?: string | null) => {
   const g = (grade || '').trim()
   if (!g) return null
@@ -213,11 +257,11 @@ export const pipsOf = (subject: SubjectSummary): PipKind[] => {
 
 /** The line under a subject name: what the strip means for the child. */
 export const subjectLine = (subject: SubjectSummary): { lead: string; mark?: string; rest?: string } => {
-  if (!subject.started) return { lead: 'Not started yet' }
   if (subject.gaps.length) {
-    return { lead: 'Stuck on ', mark: subject.gaps[0], rest: subject.gaps.length > 1 ? `, and ${subject.gaps.length - 1} more` : '' }
+    return { lead: 'Needs help with ', mark: subject.gaps[0], rest: subject.gaps.length > 1 ? `, and ${subject.gaps.length - 1} more` : '' }
   }
-  return { lead: 'On track' }
+  if (!subject.started) return { lead: 'Not started yet' }
+  return { lead: 'Nothing needs help this week' }
 }
 
 export interface Moment {
@@ -237,9 +281,6 @@ const weekNumber = (iso?: string) => {
   return Math.floor(time / (7 * 24 * 3600 * 1000))
 }
 
-const joinList = (items: string[]) =>
-  items.length < 2 ? items[0] || '' : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`
-
 /**
  * Picks the most specific moment the data can prove. Moments that need signals the
  * report does not have yet (Back, Unstuck, Mastered this week, the count of tries or
@@ -256,20 +297,18 @@ export const pickMoment = (name: string, home: ChildHome): Moment => {
     // STUB: the report has no "days since last practice", so "away" means no practice this week.
     return {
       kind: 'away',
-      heading: `${name}'s lessons are waiting.`,
+      heading: pick([`${name}\u2019s lessons are waiting.`, `Time to pick up where ${name} left off.`]),
       sub: 'Learned lessons need a check now and then to stay learned. One short lesson starts them.',
-      lesson: stuckLesson,
-      subjectKey: stuckSubject?.key,
     }
   }
   const pace = paceOf(report)
   if (pace) {
     const grade = gradeLabel(home.child.grade)
-    if (pace.rounds < pace.target) {
+    if (isBehind(pace)) {
       return {
         kind: 'slow',
         heading: `${name} is moving slower than ${grade || 'the year'} needs.`,
-        sub: `keeps ${grade ? `${grade} Maths` : 'the year'} on time.`,
+        sub: `keeps ${grade ? `${grade} ${PACE_SUBJECT}` : 'the year'} on time.`,
         bold: `${pace.target} rounds`,
         pace,
         lesson: stuckLesson,
@@ -279,7 +318,8 @@ export const pickMoment = (name: string, home: ChildHome): Moment => {
     return {
       kind: 'pace',
       heading: `${name} is on pace${grade ? ` for ${grade}` : ''}.`,
-      sub: `${pace.rounds} rounds this week. ${pace.target} keeps the year on time.`,
+      sub: `of ${PACE_SUBJECT} this week. About ${pace.target} a week keeps the year on time.`,
+      bold: `${pace.rounds} ${pace.rounds === 1 ? 'round' : 'rounds'}`,
       pace,
       lesson: stuckLesson,
       subjectKey: stuckSubject?.key,
@@ -290,7 +330,7 @@ export const pickMoment = (name: string, home: ChildHome): Moment => {
     const topic = family?.familyName || stuckSubject.name
     return {
       kind: 'stuck',
-      heading: pick([`${name} is working hard on ${topic}.`, `${stuckLesson} is giving ${name} trouble.`]),
+      heading: pick([`${name} needs a hand with ${topic}.`, `${name} needs help with ${stuckLesson}.`]),
       sub: 'A few minutes together helps.',
       lesson: stuckLesson,
       subjectKey: stuckSubject.key,
@@ -303,10 +343,10 @@ export const pickMoment = (name: string, home: ChildHome): Moment => {
       sub: 'A little on most days keeps lessons fresh.',
     }
   }
-  const worked = report.families.filter((family) => family.status === 'on_track').map((family) => family.familyName).slice(0, 3)
+  // The "good week" small line needs a count of new lessons, which the report does not send: heading alone.
   return {
     kind: 'good',
     heading: pick([`${name} had a good week.`, `A steady week for ${name}.`]),
-    sub: worked.length ? `Worked on ${joinList(worked)}.` : `Practised on ${report.practiceDays} days this week.`,
+    sub: '',
   }
 }

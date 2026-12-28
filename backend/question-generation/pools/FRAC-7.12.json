@@ -20,7 +20,7 @@
       "reveals": [
         "FRAC-7.03"
       ],
-      "feedback": "The terms grow by a small amount, so a jump as big as that is too much. Put both terms over the same bottom first."
+      "feedback": "The terms change by a small amount, so a jump as big as that is too much. Put both terms over the same bottom first."
     },
     {
       "id": "FRAC-7.12/m2",
@@ -437,7 +437,7 @@
       "parts": [
         {
           "label": null,
-          "prompt": "The terms of a sequence are 1/3, 13/21, 19/21, ... Find the common difference, then the next term.",
+          "prompt": "The terms of a sequence are 1/3, 13/21, 19/21, ... Work out the common difference, then type only the next term.",
           "why": {
             "FRAC-7.12/s1": "You found the jump by taking 1/3 from 13/21, which gave 2/7.",
             "FRAC-7.12/s2": "You checked that 19/21 minus 13/21 gives the same jump of 2/7.",
@@ -861,11 +861,11 @@
           "d": 1
         }
       },
-      "stem": "Imagine a rover battery drops by the same fraction every hour. After 1 hour 3 1/2 of a charge is left, after 2 hours 2 3/4 and after 3 hours 2.",
+      "stem": "Imagine a rover's battery bank drops by the same amount every hour. After 1 hour it holds 3 1/2 units of charge, after 2 hours 2 3/4 and after 3 hours 2.",
       "parts": [
         {
           "label": null,
-          "prompt": "How much charge is left after 4 hours? Give your answer in simplest form.",
+          "prompt": "How many units of charge are left after 4 hours? Give your answer in simplest form.",
           "why": {
             "FRAC-7.12/s1": "You found the jump by taking 3 1/2 from 2 3/4, which gave -3/4.",
             "FRAC-7.12/s2": "You checked that 2 minus 2 3/4 gives the same jump of -3/4.",

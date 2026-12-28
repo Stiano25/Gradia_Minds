@@ -132,6 +132,7 @@
    }
   },
   {
+   "steps": ["s2"],
    "instruction": "@tap Your turn. [[Build]] −2 − 3.",
    "big": [
     [
@@ -166,6 +167,7 @@
    }
   },
   {
+   "steps": ["s2"],
    "instruction": "@point Look at the sizes. [[Pick]] the rule.",
    "size": "sm",
    "big": [
@@ -360,6 +362,7 @@
    }
   },
   {
+   "steps": ["s1"],
    "instruction": "@point So what is it? [[Pick]] the answer.",
    "size": "sm",
    "big": [
@@ -424,20 +427,20 @@
      {
       "t": "12",
       "ok": true,
-      "why": "Yes. Times has its own sign rule."
+      "why": "Yes. Multiplying two negatives gives a positive answer."
      },
      {
       "t": "−7",
-      "why": "That is adding. This one is times."
+      "why": "That is adding. This one is multiplying."
      },
      {
       "t": "−12",
-      "why": "Two minus signs in a times give plus."
+      "why": "Multiplying two negatives gives a positive answer."
      }
     ]
    },
    "rule": {
-    "text": "add-and-keep rule\nis not for ×",
+    "text": "Adding two negatives:\nthe answer stays negative.\nMultiplying two negatives:\nthe answer is positive.",
     "say": "Times has its own sign rule."
    }
   },

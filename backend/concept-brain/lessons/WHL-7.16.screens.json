@@ -3,9 +3,10 @@
     {
       "instruction": "Don't solve it yet. [[Tap]] the two amounts.",
       "big": [[{"t":"72","role":"amt","id":"a1"},{"t":" red, "},{"t":"108","role":"amt","id":"a2"},{"t":" blue"}]],
-      "tap": {"role":"amt","done":"Equal bracelets, none left: this is a GCD story.","notes":["equal groups: GCD"],"say":"Equal groups and no leftovers means GCD.","wrong":"Tap 72 and 108."}
+      "tap": {"role":"amt","done":"Equal bracelets, none left.","wrong":"Tap 72 and 108."}
     },
     {
+      "steps": ["s2"],
       "instruction": "Identical bracelets, as many as possible. GCD or LCM?",
       "check": {"choices": [
         {"t":"GCD","ok":true,"why":"Yes. Split into equal groups, biggest number."},
@@ -14,6 +15,7 @@
       ]}
     },
     {
+      "steps": ["s3", "s4"],
       "instruction": "72 red and 108 blue beads. [[Press]] the buttons.",
       "big": [[{"t":"72 red, 108 blue"}]],
       "reveal": [
@@ -67,16 +69,16 @@
       ]}
     },
     {
-      "instruction": "72 red, 108 blue beads: how many bracelets?",
-      "check": {"choices": [
+      "instruction": "Most identical bracelets, no beads left over.",
+      "check": {"question":"72 red and 108 blue beads, all used. Greatest number of identical bracelets?","choices": [
         {"t":"36","ok":true,"why":"Yes. GCD of 72 and 108 is 36."},
         {"t":"216","why":"216 bracelets needs 216 red beads. GCD is 36."},
-        {"t":"2","why":"2 is the beads in each bracelet, not the count."}
+        {"t":"2","why":"2 is the red beads in each bracelet, not the count."}
       ]}
     },
     {
       "instruction": "Spot the mistake.",
-      "check": {"question":"Ama wrote 216 bracelets. What did she do?","choices": [
+      "check": {"question":"Greatest number of identical bracelets from all 72 red, 108 blue beads? Ama wrote 216. What did she do?","choices": [
         {"t":"used the LCM","ok":true,"why":"Yes. She found the LCM, not the GCD."},
         {"t":"added the beads","why":"That gives 180, not 216."},
         {"t":"multiplied the beads","why":"That gives 7776, not 216."}
@@ -85,15 +87,16 @@
     },
     {
       "instruction": "Spot the mistake.",
-      "check": {"question":"Ben wrote 12 bracelets. What went wrong?","choices": [
+      "check": {"question":"Greatest number of identical bracelets from all 72 red, 108 blue beads? Ben wrote 12. What went wrong?","choices": [
         {"t":"lost a shared 3","ok":true,"why":"Yes. He kept 2² × 3 only."},
         {"t":"used the LCM","why":"That gives 216, not 12."},
-        {"t":"gave beads per bracelet","why":"That gives 2, not 12."}
+        {"t":"gave red beads per bracelet","why":"That gives 2, not 12."}
       ]},
       "mistake": {"wrong":"72 red and 108 blue: 12 bracelets","note":"Both divide by 3 twice: GCD = 2² × 3² = 36."}
     },
     {
-      "instruction": "Careful. Mary 40 s a lap, Ali 50 s. How many laps?",
+      "instruction": "Next meeting at the start: how many laps has Mary run?",
+      "big": [[{"t":"They start together."}], [{"t":"Mary: 40 s a lap"}], [{"t":"Ali: 50 s a lap"}]],
       "check": {"choices": [
         {"t":"5 laps: 200 seconds","ok":true,"why":"Yes. 200 ÷ 40 = 5 laps."},
         {"t":"9 laps","why":"40 + 50 = 90 seconds is not a meeting time."},
@@ -103,13 +106,13 @@
     {
       "instruction": "Stage done. Here is what you found.",
       "big": [
-        [{"t":"Equal groups: use the GCD. 72, 108: 36","id":"res"}],
+        [{"t":"Equal groups: use the GCD. 72, 108: 36 bracelets","id":"res"}],
         [{"t":"Next together: use the LCM","id":"res2"}]
       ],
       "recap": [
         {"text":"splitting into equal groups: GCD","targets":["res"],"side":"above","tilt":-3},
-        {"text":"together again, next time: LCM","targets":["res","res2"],"tone":"green","side":"below","tilt":2},
-        {"text":"answer in words with the unit","targets":["res"],"tone":"green","side":"below","tilt":-2,"show":1}
+        {"text":"together again, next time: LCM","targets":["res2"],"tone":"green","side":"below","tilt":2,"show":1},
+        {"text":"answer in words with the unit","targets":["res"],"tone":"green","side":"below","tilt":-2}
       ]
     }
   ],
@@ -117,6 +120,6 @@
   "weDoInstructions": [
     "40 boys and 56 girls: biggest team size. Type the number.",
     "Bells every 9 and 12 minutes: minutes until next together?",
-    "Mary 40 s a lap, Ali 50 s: after how many laps of Mary?"
+    "They start together: Mary 40 s a lap, Ali 50 s. Mary's laps when they next meet at the start?"
   ]
 }

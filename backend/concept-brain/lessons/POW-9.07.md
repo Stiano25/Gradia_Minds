@@ -46,10 +46,10 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 ## Mistake map
 | ID | Wrong answer (for 3 × 2⁰ + 4⁰) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| POW-9.07/m1 | 0 | took a number to the power 0 as 0 | s2 | POW-9.05 | "Try 2³ ÷ 2³. What do you get with plain division? The law gives 2⁰." |
-| POW-9.07/m2 | 10 | ignored the 0 index and kept the base (3 × 2 + 4) | s2 | POW-9.05 | "2⁰ is not 2. Divide 2 by 2, then write that as a power." |
-| POW-9.07/m3 | 2 | spread the 0 over 3 × 2, giving (3 × 2)⁰ = 1, and then added 1 | s1 | POW-9.07 | "The 0 touches only the 2. Is there a bracket round 3 × 2?" |
-| POW-9.07/m4 | 3 | found 3 × 2⁰ = 3 and dropped the + 4⁰ | s3 | POW-9.07 | "There are two parts to add. What is 4⁰?" |
+| POW-9.07/m1 | 0 | took something to the power zero as zero | s2 | POW-9.05 | "Try 2³ ÷ 2³. What do you get with plain division? The law gives 2⁰." |
+| POW-9.07/m2 | 10 | ignored the zero index and kept the base | s2 | POW-9.05 | "2⁰ is not 2. Divide 2 by 2, then write that as a power." |
+| POW-9.07/m3 | 2 | let the power zero cover more than it should | s1 | POW-9.07 | "The 0 touches only the 2. Is there a bracket round 3 × 2?" |
+| POW-9.07/m4 | 3 | left out one part of the sum | s3 | POW-9.07 | "There are two parts to add. What is 4⁰?" |
 
 ## Wording variations
 "Evaluate", "Simplify", "Work out", "Write down the value of", "State the value of", "Find the value of x⁰", "Show that a⁰ = 1" (with the divide law).

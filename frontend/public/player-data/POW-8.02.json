@@ -284,6 +284,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Which keys find √(6² + 8²)?",
       "check": {
         "choices": [
@@ -331,6 +334,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Use the x² key: 13.4².",
       "big": [
         [
@@ -365,6 +371,9 @@
       }
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "Round only at the end. [[Press]] the buttons.",
       "big": [
         [
@@ -407,6 +416,9 @@
       ]
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "√50 = 7.0710678. Round to 2 d.p.",
       "big": [
         [
@@ -434,6 +446,9 @@
       }
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "√200 = 14.142.... Round to 1 d.p.",
       "big": [
         [
@@ -476,7 +491,7 @@
           },
           {
             "t": "added 15 only",
-            "why": "She added 15² = 225 outside the root."
+            "why": "8 + 15 = 23, not 233. She added 225, which is 15²."
           }
         ]
       },
@@ -584,7 +599,6 @@
         {
           "text": "round only at the end",
           "targets": [
-            "res",
             "r2"
           ],
           "tone": "green",
@@ -680,11 +694,11 @@
       "did": "worked out the number under the root and never pressed the root key",
       "stepId": "POW-8.02/s1",
       "prereqNodeId": "POW-7.04",
-      "feedback": "That is the square of the answer. Which key takes you back to the side?"
+      "feedback": "That is the number before the root. Press the square root key to finish."
     },
     {
       "id": "POW-8.02/m3",
-      "did": "pressed x² where the root key was wanted",
+      "did": "pressed the square key where the root key was wanted",
       "stepId": "POW-8.02/s1",
       "prereqNodeId": "POW-7.04",
       "feedback": "The answer should be smaller than the number under the root. Which key makes a number smaller here?"
@@ -722,7 +736,7 @@
       "did": "pressed the root key where the square key was wanted",
       "stepId": "POW-8.02/s1",
       "prereqNodeId": "POW-7.04",
-      "feedback": "The little 2 above the number says square it, so the answer must be bigger than the number you started with."
+      "feedback": "This question asks you to square, so press the square key. Do not take a root."
     },
     {
       "id": "POW-8.02/m9",
@@ -757,14 +771,14 @@
       "did": "doubled the number instead of squaring it",
       "stepId": "POW-8.02/s1",
       "prereqNodeId": "POW-7.01",
-      "feedback": "Squaring means the number times itself, not the number times 2."
+      "feedback": "Squaring means the number times itself, not the number times two."
     },
     {
       "id": "POW-8.02/m14",
       "did": "ignored the decimal point when keying the number",
       "stepId": "POW-8.02/s2",
       "prereqNodeId": null,
-      "feedback": "Key the point as well as the digits. 13.4 is not 134."
+      "feedback": "Key the decimal point as well as the digits."
     },
     {
       "id": "POW-8.02/m15",
@@ -838,6 +852,9 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "6.61"
         ]
       },
       {
@@ -901,6 +918,10 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "21.12",
+          "12.21"
         ]
       },
       {
@@ -950,6 +971,14 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "5791.31",
+          "5791.11",
+          "7591.21",
+          "5971.21",
+          "5719.21",
+          "5791.12"
         ]
       },
       {
@@ -1003,6 +1032,9 @@
               "DEC-8.04"
             ]
           }
+        ],
+        "nearOk": [
+          "91.8"
         ]
       },
       {
@@ -1058,6 +1090,9 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "4.96"
         ]
       },
       {
@@ -1121,6 +1156,10 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "41.28",
+          "14.82"
         ]
       },
       {
@@ -1174,6 +1213,9 @@
               "DEC-8.04"
             ]
           }
+        ],
+        "nearOk": [
+          "71.3"
         ]
       },
       {
@@ -1225,6 +1267,9 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "92"
         ]
       },
       {
@@ -1317,6 +1362,15 @@
               "POW-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "170579",
+          "170559",
+          "710569",
+          "107569",
+          "175069",
+          "170659",
+          "170596"
         ]
       },
       {
@@ -1358,6 +1412,14 @@
               "POW-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "191854",
+          "191834",
+          "911844",
+          "119844",
+          "198144",
+          "191484"
         ]
       },
       {
@@ -1409,6 +1471,9 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "52"
         ]
       },
       {
@@ -1472,6 +1537,10 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "71.23",
+          "17.32"
         ]
       },
       {
@@ -1525,6 +1594,9 @@
               "DEC-8.04"
             ]
           }
+        ],
+        "nearOk": [
+          "61.1"
         ]
       },
       {
@@ -1627,6 +1699,9 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "62"
         ]
       },
       {
@@ -1690,6 +1765,10 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "61.43",
+          "16.34"
         ]
       },
       {
@@ -1794,6 +1873,9 @@
               "DEC-8.04"
             ]
           }
+        ],
+        "nearOk": [
+          "51.7"
         ]
       },
       {
@@ -1857,6 +1939,10 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "61.79",
+          "16.97"
         ]
       },
       {
@@ -1906,6 +1992,14 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "6512.59",
+          "6512.39",
+          "5612.49",
+          "6152.49",
+          "6521.49",
+          "6512.94"
         ]
       },
       {
@@ -1959,6 +2053,9 @@
               "DEC-8.04"
             ]
           }
+        ],
+        "nearOk": [
+          "51.6"
         ]
       },
       {
@@ -2010,6 +2107,11 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "75",
+          "55",
+          "56"
         ]
       },
       {
@@ -2112,6 +2214,14 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "6938.99",
+          "6938.79",
+          "9638.89",
+          "6398.89",
+          "6983.89",
+          "6938.98"
         ]
       },
       {
@@ -2153,6 +2263,14 @@
               "POW-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "447571",
+          "447551",
+          "474561",
+          "445761",
+          "447651",
+          "447516"
         ]
       },
       {
@@ -2202,6 +2320,13 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "132.35",
+          "132.15",
+          "312.25",
+          "123.25",
+          "132.52"
         ]
       },
       {
@@ -2265,6 +2390,9 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "11.85"
         ]
       },
       {
@@ -2318,6 +2446,9 @@
               "DEC-8.04"
             ]
           }
+        ],
+        "nearOk": [
+          "71.1"
         ]
       },
       {
@@ -2367,6 +2498,12 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "1122.35",
+          "1122.15",
+          "1212.25",
+          "1122.52"
         ]
       },
       {
@@ -2483,6 +2620,10 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "31.04",
+          "13.40"
         ]
       },
       {
@@ -2546,6 +2687,10 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "51.56",
+          "15.65"
         ]
       },
       {
@@ -2599,6 +2744,9 @@
               "DEC-8.04"
             ]
           }
+        ],
+        "nearOk": [
+          "61.2"
         ]
       },
       {
@@ -2652,6 +2800,9 @@
               "DEC-8.04"
             ]
           }
+        ],
+        "nearOk": [
+          "41.2"
         ]
       },
       {
@@ -2701,6 +2852,14 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "83.3579",
+          "83.3559",
+          "38.3569",
+          "83.5369",
+          "83.3659",
+          "83.3596"
         ]
       },
       {
@@ -2754,6 +2913,9 @@
               "DEC-8.04"
             ]
           }
+        ],
+        "nearOk": [
+          "81.9"
         ]
       },
       {
@@ -2858,6 +3020,9 @@
               "DEC-8.04"
             ]
           }
+        ],
+        "nearOk": [
+          "71.2"
         ]
       },
       {
@@ -2921,6 +3086,9 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "8.94"
         ]
       },
       {
@@ -2962,6 +3130,15 @@
               "POW-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "674051",
+          "674031",
+          "764041",
+          "647041",
+          "670441",
+          "674401",
+          "674014"
         ]
       },
       {
@@ -3068,6 +3245,9 @@
               "DEC-8.04"
             ]
           }
+        ],
+        "nearOk": [
+          "71.9"
         ]
       },
       {
@@ -3174,6 +3354,9 @@
               "DEC-8.04"
             ]
           }
+        ],
+        "nearOk": [
+          "91.8"
         ]
       },
       {
@@ -3237,6 +3420,9 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "9.60"
         ]
       },
       {
@@ -3300,6 +3486,10 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "21.85",
+          "12.58"
         ]
       },
       {
@@ -3363,6 +3553,9 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "4.21"
         ]
       },
       {
@@ -3404,6 +3597,14 @@
               "POW-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "17966",
+          "17946",
+          "71956",
+          "19756",
+          "17596",
+          "17965"
         ]
       },
       {
@@ -3467,6 +3668,9 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "8.21"
         ]
       },
       {
@@ -3516,6 +3720,14 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "5198.51",
+          "5198.31",
+          "1598.41",
+          "5918.41",
+          "5189.41",
+          "5198.14"
         ]
       },
       {
@@ -3565,6 +3777,13 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "30.8035",
+          "30.8015",
+          "30.0825",
+          "30.8205",
+          "30.8052"
         ]
       },
       {
@@ -3620,6 +3839,9 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "11.97"
         ]
       },
       {
@@ -3726,6 +3948,9 @@
               "DEC-8.04"
             ]
           }
+        ],
+        "nearOk": [
+          "51.8"
         ]
       },
       {
@@ -3777,6 +4002,9 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "73"
         ]
       },
       {
@@ -3822,6 +4050,9 @@
               "DEC-8.04"
             ]
           }
+        ],
+        "nearOk": [
+          "81.6"
         ]
       },
       {
@@ -3871,6 +4102,13 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "237.26",
+          "237.06",
+          "327.16",
+          "273.16",
+          "237.61"
         ]
       },
       {
@@ -3934,6 +4172,9 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "9.57"
         ]
       },
       {
@@ -3983,6 +4224,14 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "5715.46",
+          "5715.26",
+          "7515.36",
+          "5175.36",
+          "5751.36",
+          "5715.63"
         ]
       }
     ],
@@ -3993,8 +4242,6 @@
         "context": null,
         "answer": "6.50",
         "accepted": [
-          "13/2",
-          "6 1/2",
           "6.5",
           "6.50"
         ],
@@ -4041,6 +4288,9 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "6.05"
         ]
       },
       {
@@ -4104,6 +4354,10 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "141.24",
+          "114.42"
         ]
       },
       {
@@ -4162,6 +4416,14 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "9139.46",
+          "9139.26",
+          "1939.36",
+          "9319.36",
+          "9193.36",
+          "9139.63"
         ]
       },
       {
@@ -4213,6 +4475,11 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "75",
+          "55",
+          "56"
         ]
       },
       {
@@ -4276,6 +4543,10 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "120.34",
+          "102.43"
         ]
       },
       {
@@ -4327,6 +4598,9 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "14"
         ]
       },
       {
@@ -4390,6 +4664,10 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "39.02",
+          "93.20"
         ]
       },
       {
@@ -4443,6 +4721,9 @@
               "DEC-8.04"
             ]
           }
+        ],
+        "nearOk": [
+          "10.93"
         ]
       },
       {
@@ -4451,8 +4732,6 @@
         "context": null,
         "answer": "8.50",
         "accepted": [
-          "17/2",
-          "8 1/2",
           "8.5",
           "8.50"
         ],
@@ -4499,6 +4778,9 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "8.05"
         ]
       },
       {
@@ -4557,6 +4839,14 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "1317.79",
+          "1317.59",
+          "3117.69",
+          "1137.69",
+          "1371.69",
+          "1317.96"
         ]
       },
       {
@@ -4615,6 +4905,13 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "428.59",
+          "428.39",
+          "248.49",
+          "482.49",
+          "428.94"
         ]
       },
       {
@@ -4666,6 +4963,9 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "58"
         ]
       },
       {
@@ -4724,6 +5024,14 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "3906.35",
+          "3906.15",
+          "9306.25",
+          "3096.25",
+          "3960.25",
+          "3906.52"
         ]
       },
       {
@@ -4777,6 +5085,10 @@
               "DEC-8.04"
             ]
           }
+        ],
+        "nearOk": [
+          "91.03",
+          "19.30"
         ]
       },
       {
@@ -4822,6 +5134,10 @@
               "DEC-8.04"
             ]
           }
+        ],
+        "nearOk": [
+          "12.84",
+          "21.48"
         ]
       },
       {
@@ -4880,6 +5196,12 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "4045.06",
+          "4044.86",
+          "4404.96",
+          "4044.69"
         ]
       },
       {
@@ -4943,6 +5265,11 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "317.93",
+          "173.93",
+          "137.39"
         ]
       },
       {
@@ -5006,6 +5333,10 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "140.79",
+          "104.97"
         ]
       },
       {
@@ -5069,6 +5400,10 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "214.33",
+          "142.33"
         ]
       },
       {
@@ -5127,6 +5462,14 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "4303.46",
+          "4303.26",
+          "3403.36",
+          "4033.36",
+          "4330.36",
+          "4303.63"
         ]
       },
       {
@@ -5180,6 +5523,10 @@
               "DEC-8.04"
             ]
           }
+        ],
+        "nearOk": [
+          "12.24",
+          "21.42"
         ]
       },
       {
@@ -5243,6 +5590,9 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "100.56"
         ]
       },
       {
@@ -5294,6 +5644,10 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "63",
+          "35"
         ]
       },
       {
@@ -5347,6 +5701,9 @@
               "DEC-8.04"
             ]
           }
+        ],
+        "nearOk": [
+          "22.43"
         ]
       },
       {
@@ -5405,6 +5762,14 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "5745.74",
+          "5745.54",
+          "7545.64",
+          "5475.64",
+          "5754.64",
+          "5745.46"
         ]
       },
       {
@@ -5468,6 +5833,11 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "311.23",
+          "113.23",
+          "131.32"
         ]
       },
       {
@@ -5531,6 +5901,10 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "313.84",
+          "133.48"
         ]
       },
       {
@@ -5582,6 +5956,9 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "16"
         ]
       },
       {
@@ -5590,8 +5967,6 @@
         "context": null,
         "answer": "7.40",
         "accepted": [
-          "37/5",
-          "7 2/5",
           "7.4",
           "7.40"
         ],
@@ -5638,6 +6013,9 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "7.04"
         ]
       },
       {
@@ -5696,6 +6074,14 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "1421.39",
+          "1421.19",
+          "4121.29",
+          "1241.29",
+          "1412.29",
+          "1421.92"
         ]
       },
       {
@@ -5749,6 +6135,9 @@
               "DEC-8.04"
             ]
           }
+        ],
+        "nearOk": [
+          "22.20"
         ]
       },
       {
@@ -5812,6 +6201,10 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "110.24",
+          "101.42"
         ]
       },
       {
@@ -5870,6 +6263,14 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "8761.06",
+          "8760.86",
+          "7860.96",
+          "8670.96",
+          "8706.96",
+          "8760.69"
         ]
       },
       {
@@ -5928,6 +6329,14 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "4596.94",
+          "4596.74",
+          "5496.84",
+          "4956.84",
+          "4569.84",
+          "4596.48"
         ]
       },
       {
@@ -5986,6 +6395,13 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "2043.14",
+          "2042.94",
+          "2403.04",
+          "2034.04",
+          "2043.40"
         ]
       },
       {
@@ -5994,8 +6410,6 @@
         "context": null,
         "answer": "12.50",
         "accepted": [
-          "25/2",
-          "12 1/2",
           "12.5",
           "12.50"
         ],
@@ -6042,6 +6456,10 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "21.50",
+          "12.05"
         ]
       },
       {
@@ -6095,6 +6513,10 @@
               "DEC-8.04"
             ]
           }
+        ],
+        "nearOk": [
+          "71.03",
+          "17.30"
         ]
       },
       {
@@ -6103,8 +6525,6 @@
         "context": null,
         "answer": "3.40",
         "accepted": [
-          "17/5",
-          "3 2/5",
           "3.4",
           "3.40"
         ],
@@ -6151,6 +6571,9 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "3.04"
         ]
       },
       {
@@ -6202,6 +6625,10 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "75",
+          "55"
         ]
       },
       {
@@ -6210,8 +6637,6 @@
         "context": null,
         "answer": "3.70",
         "accepted": [
-          "37/10",
-          "3 7/10",
           "3.7",
           "3.70"
         ],
@@ -6258,6 +6683,9 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "3.07"
         ]
       },
       {
@@ -6311,6 +6739,10 @@
               "DEC-8.04"
             ]
           }
+        ],
+        "nearOk": [
+          "41.32",
+          "14.23"
         ]
       },
       {
@@ -6369,6 +6801,14 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "5898.34",
+          "5898.14",
+          "8598.24",
+          "5988.24",
+          "5889.24",
+          "5898.42"
         ]
       },
       {
@@ -6420,6 +6860,9 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "92"
         ]
       },
       {
@@ -6471,6 +6914,9 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "75"
         ]
       },
       {
@@ -6524,6 +6970,10 @@
               "DEC-8.04"
             ]
           }
+        ],
+        "nearOk": [
+          "91.34",
+          "19.43"
         ]
       },
       {
@@ -6582,6 +7032,14 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "1428.94",
+          "1428.74",
+          "4128.84",
+          "1248.84",
+          "1482.84",
+          "1428.48"
         ]
       },
       {
@@ -6633,6 +7091,11 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "83",
+          "63",
+          "37"
         ]
       },
       {
@@ -6686,6 +7149,10 @@
               "DEC-8.04"
             ]
           }
+        ],
+        "nearOk": [
+          "91.36",
+          "19.63"
         ]
       },
       {
@@ -6744,6 +7211,14 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "4872.14",
+          "4871.94",
+          "8472.04",
+          "4782.04",
+          "4827.04",
+          "4872.40"
         ]
       },
       {
@@ -6842,6 +7317,10 @@
               "DEC-8.04"
             ]
           }
+        ],
+        "nearOk": [
+          "61.82",
+          "16.28"
         ]
       },
       {
@@ -6895,6 +7374,9 @@
               "DEC-8.04"
             ]
           }
+        ],
+        "nearOk": [
+          "8.98"
         ]
       },
       {
@@ -6948,6 +7430,10 @@
               "DEC-8.04"
             ]
           }
+        ],
+        "nearOk": [
+          "12.93",
+          "21.39"
         ]
       },
       {
@@ -7006,6 +7492,14 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "7603.94",
+          "7603.74",
+          "6703.84",
+          "7063.84",
+          "7630.84",
+          "7603.48"
         ]
       },
       {
@@ -7064,6 +7558,14 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "7310.35",
+          "7310.15",
+          "3710.25",
+          "7130.25",
+          "7301.25",
+          "7310.52"
         ]
       },
       {
@@ -7122,6 +7624,14 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "2959.46",
+          "2959.26",
+          "9259.36",
+          "2599.36",
+          "2995.36",
+          "2959.63"
         ]
       },
       {
@@ -7180,6 +7690,14 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "5821.79",
+          "5821.59",
+          "8521.69",
+          "5281.69",
+          "5812.69",
+          "5821.96"
         ]
       },
       {
@@ -7238,6 +7756,14 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "3271.94",
+          "3271.74",
+          "2371.84",
+          "3721.84",
+          "3217.84",
+          "3271.48"
         ]
       },
       {
@@ -7296,6 +7822,14 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "8519.39",
+          "8519.19",
+          "5819.29",
+          "8159.29",
+          "8591.29",
+          "8519.92"
         ]
       },
       {
@@ -7354,6 +7888,14 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "7832.35",
+          "7832.15",
+          "8732.25",
+          "7382.25",
+          "7823.25",
+          "7832.52"
         ]
       }
     ],
@@ -7368,8 +7910,6 @@
         "context": "ladder-wall",
         "answer": "9.70",
         "accepted": [
-          "97/10",
-          "9 7/10",
           "9.7",
           "9.70"
         ],
@@ -7423,6 +7963,9 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "9.07"
         ]
       },
       {
@@ -7498,11 +8041,14 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "9.38"
         ]
       },
       {
         "id": "POW-8.02/f1-01.3",
-        "prompt": "A ladder is 10.1 m long. Its foot stands 2.8 m out from the bottom of a wall.\nHow much further up the wall does the ladder reach now than it did before? Give your answer in m, correct to 2 decimal places.",
+        "prompt": "A ladder is 10.1 m long. Its foot stands 2.8 m out from the bottom of a wall.\nThe foot of the ladder was pulled 0.5 m closer to the wall. Find the old and new heights correct to 2 decimal places. How much further up the wall does the ladder reach now? Give your answer in m.",
         "group": "POW-8.02/f1-01",
         "part": 3,
         "parts": 3,
@@ -7545,6 +8091,7 @@
           "2.8",
           "9.70",
           "9.83",
+          "0.5",
           "2"
         ],
         "distractors": [
@@ -8136,11 +8683,18 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "158.86",
+          "158.66",
+          "518.76",
+          "185.76",
+          "158.67"
         ]
       },
       {
         "id": "POW-8.02/f5-01.3",
-        "prompt": "A square field has an area of 118 m^2. A second square field has sides of 12.6 m.\nHow many metres longer is the side of the second field than the side of the first field? (Leave out the units when you type.)",
+        "prompt": "A square field has an area of 118 m^2. A second square field has sides of 12.6 m.\nHow many metres longer is the side of the second field than the side of the first field? Give your answer correct to 1 decimal place. (Leave out the units when you type.)",
         "group": "POW-8.02/f5-01",
         "part": 3,
         "parts": 3,
@@ -8184,7 +8738,8 @@
           "2",
           "12.6",
           "10.9",
-          "158.76"
+          "158.76",
+          "1"
         ],
         "distractors": [
           {
@@ -8264,6 +8819,9 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "52"
         ]
       },
       {
@@ -8396,6 +8954,9 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "4.46"
         ]
       },
       {
@@ -8471,11 +9032,14 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "5.10"
         ]
       },
       {
         "id": "POW-8.02/f7-01.3",
-        "prompt": "A ladder is 6.0 m long. Its foot stands 3.8 m out from the bottom of a wall.\nHow much further up the wall does the ladder reach now than it did before? Give your answer in m, correct to 2 decimal places.",
+        "prompt": "A ladder is 6.0 m long. Its foot stands 3.8 m out from the bottom of a wall.\nThe foot of the ladder was pulled 0.5 m closer to the wall. Find the old and new heights correct to 2 decimal places. How much further up the wall does the ladder reach now? Give your answer in m.",
         "group": "POW-8.02/f7-01",
         "part": 3,
         "parts": 3,
@@ -8518,6 +9082,7 @@
           "3.8",
           "4.64",
           "5.01",
+          "0.5",
           "2"
         ],
         "distractors": [
@@ -8537,6 +9102,9 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "0.73"
         ]
       },
       {
@@ -8731,6 +9299,9 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "10.43"
         ]
       },
       {
@@ -8806,11 +9377,14 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "10.24"
         ]
       },
       {
         "id": "POW-8.02/f9-01.3",
-        "prompt": "A ladder is 10.5 m long. Its foot stands 1.8 m out from the bottom of a wall.\nHow much further up the wall does the ladder reach now than it did before? Give your answer in m, correct to 2 decimal places.",
+        "prompt": "A ladder is 10.5 m long. Its foot stands 1.8 m out from the bottom of a wall.\nThe foot of the ladder was pulled 0.5 m closer to the wall. Find the old and new heights correct to 2 decimal places. How much further up the wall does the ladder reach now? Give your answer in m.",
         "group": "POW-8.02/f9-01",
         "part": 3,
         "parts": 3,
@@ -8853,6 +9427,7 @@
           "1.8",
           "10.34",
           "10.42",
+          "0.5",
           "2"
         ],
         "distractors": [
@@ -9079,6 +9654,9 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "10.52"
         ]
       },
       {
@@ -9146,11 +9724,14 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "10.24"
         ]
       },
       {
         "id": "POW-8.02/f12-01.3",
-        "prompt": "A ladder is 10.9 m long. Its foot stands 3.7 m out from the bottom of a wall.\nHow much further up the wall does the ladder reach now than it did before? Give your answer in m, correct to 2 decimal places.",
+        "prompt": "A ladder is 10.9 m long. Its foot stands 3.7 m out from the bottom of a wall.\nThe foot of the ladder was pulled 0.5 m closer to the wall. Find the old and new heights correct to 2 decimal places. How much further up the wall does the ladder reach now? Give your answer in m.",
         "group": "POW-8.02/f12-01",
         "part": 3,
         "parts": 3,
@@ -9193,6 +9774,7 @@
           "3.7",
           "10.25",
           "10.42",
+          "0.5",
           "2"
         ],
         "distractors": [
@@ -9280,11 +9862,14 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "5.84"
         ]
       },
       {
         "id": "POW-8.02/f13-01.2",
-        "prompt": "A square plot has an area of 30 m^2. A fence costs KSh 500 for each metre.\nFind the distance right round the plot in m. (Leave out the units when you type.)",
+        "prompt": "A square plot has an area of 30 m^2. A fence costs KSh 500 for each metre.\nUse the side of the plot correct to 2 decimal places. Find the distance right round the plot in m. (Leave out the units when you type.)",
         "group": "POW-8.02/f13-01",
         "part": 2,
         "parts": 3,
@@ -9323,7 +9908,8 @@
           "30",
           "2",
           "500",
-          "5.48"
+          "5.48",
+          "2"
         ],
         "distractors": [
           {
@@ -9350,11 +9936,17 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "22.02",
+          "21.82",
+          "12.92",
+          "21.29"
         ]
       },
       {
         "id": "POW-8.02/f13-01.3",
-        "prompt": "A square plot has an area of 30 m^2. A fence costs KSh 500 for each metre.\nFind the cost of the fence, in KSh.",
+        "prompt": "A square plot has an area of 30 m^2. A fence costs KSh 500 for each metre.\nUse the side of the plot correct to 2 decimal places. Find the cost of the fence right round the plot, in KSh.",
         "group": "POW-8.02/f13-01",
         "part": 3,
         "parts": 3,
@@ -9365,7 +9957,7 @@
             "answer": "5.48"
           },
           {
-            "prompt": "Find the distance right round the plot in m.",
+            "prompt": "Use the side of the plot correct to 2 decimal places. Find the distance right round the plot in m.",
             "answer": "21.92"
           }
         ],
@@ -9398,7 +9990,8 @@
           "2",
           "500",
           "5.48",
-          "21.92"
+          "21.92",
+          "2"
         ],
         "distractors": [
           {
@@ -9425,6 +10018,13 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "10970",
+          "10950",
+          "19060",
+          "10690",
+          "10906"
         ]
       },
       {
@@ -9564,11 +10164,18 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "179.66",
+          "179.46",
+          "719.56",
+          "197.56",
+          "179.65"
         ]
       },
       {
         "id": "POW-8.02/f14-01.3",
-        "prompt": "A square field has an area of 58 m^2. A second square field has sides of 13.4 m.\nHow many metres longer is the side of the second field than the side of the first field? (Leave out the units when you type.)",
+        "prompt": "A square field has an area of 58 m^2. A second square field has sides of 13.4 m.\nHow many metres longer is the side of the second field than the side of the first field? Give your answer correct to 1 decimal place. (Leave out the units when you type.)",
         "group": "POW-8.02/f14-01",
         "part": 3,
         "parts": 3,
@@ -9612,7 +10219,8 @@
           "2",
           "13.4",
           "7.6",
-          "179.56"
+          "179.56",
+          "1"
         ],
         "distractors": [
           {
@@ -9698,6 +10306,10 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "21.27",
+          "12.72"
         ]
       },
       {
@@ -9773,11 +10385,14 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "21.33"
         ]
       },
       {
         "id": "POW-8.02/f16-01.3",
-        "prompt": "A ladder is 12.4 m long. Its foot stands 1.8 m out from the bottom of a wall.\nHow much further up the wall does the ladder reach now than it did before? Give your answer in m, correct to 2 decimal places.",
+        "prompt": "A ladder is 12.4 m long. Its foot stands 1.8 m out from the bottom of a wall.\nThe foot of the ladder was pulled 0.5 m closer to the wall. Find the old and new heights correct to 2 decimal places. How much further up the wall does the ladder reach now? Give your answer in m.",
         "group": "POW-8.02/f16-01",
         "part": 3,
         "parts": 3,
@@ -9820,6 +10435,7 @@
           "1.8",
           "12.27",
           "12.33",
+          "0.5",
           "2"
         ],
         "distractors": [
@@ -9851,8 +10467,6 @@
         "context": "ladder-wall",
         "answer": "6.50",
         "accepted": [
-          "13/2",
-          "6 1/2",
           "6.5",
           "6.50"
         ],
@@ -9906,6 +10520,9 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "6.05"
         ]
       },
       {
@@ -9981,11 +10598,14 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "6.36"
         ]
       },
       {
         "id": "POW-8.02/f18-01.3",
-        "prompt": "A ladder is 6.8 m long. Its foot stands 2.0 m out from the bottom of a wall.\nHow much further up the wall does the ladder reach now than it did before? Give your answer in m, correct to 2 decimal places.",
+        "prompt": "A ladder is 6.8 m long. Its foot stands 2.0 m out from the bottom of a wall.\nThe foot of the ladder was pulled 0.5 m closer to the wall. Find the old and new heights correct to 2 decimal places. How much further up the wall does the ladder reach now? Give your answer in m.",
         "group": "POW-8.02/f18-01",
         "part": 3,
         "parts": 3,
@@ -10028,6 +10648,7 @@
           "2.0",
           "6.50",
           "6.63",
+          "0.5",
           "2"
         ],
         "distractors": [
@@ -10119,7 +10740,7 @@
       },
       {
         "id": "POW-8.02/f20-01.2",
-        "prompt": "A square plot has an area of 136 m^2. A fence costs KSh 400 for each metre.\nFind the distance right round the plot in m. (Leave out the units when you type.)",
+        "prompt": "A square plot has an area of 136 m^2. A fence costs KSh 400 for each metre.\nUse the side of the plot correct to 2 decimal places. Find the distance right round the plot in m. (Leave out the units when you type.)",
         "group": "POW-8.02/f20-01",
         "part": 2,
         "parts": 3,
@@ -10158,7 +10779,8 @@
           "136",
           "2",
           "400",
-          "11.66"
+          "11.66",
+          "2"
         ],
         "distractors": [
           {
@@ -10185,11 +10807,17 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "46.74",
+          "46.54",
+          "64.64",
+          "46.46"
         ]
       },
       {
         "id": "POW-8.02/f20-01.3",
-        "prompt": "A square plot has an area of 136 m^2. A fence costs KSh 400 for each metre.\nFind the cost of the fence, in KSh.",
+        "prompt": "A square plot has an area of 136 m^2. A fence costs KSh 400 for each metre.\nUse the side of the plot correct to 2 decimal places. Find the cost of the fence right round the plot, in KSh.",
         "group": "POW-8.02/f20-01",
         "part": 3,
         "parts": 3,
@@ -10200,7 +10828,7 @@
             "answer": "11.66"
           },
           {
-            "prompt": "Find the distance right round the plot in m.",
+            "prompt": "Use the side of the plot correct to 2 decimal places. Find the distance right round the plot in m.",
             "answer": "46.64"
           }
         ],
@@ -10233,7 +10861,8 @@
           "2",
           "400",
           "11.66",
-          "46.64"
+          "46.64",
+          "2"
         ],
         "distractors": [
           {
@@ -10260,6 +10889,14 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "18666",
+          "18646",
+          "81656",
+          "16856",
+          "18566",
+          "18665"
         ]
       },
       {
@@ -10272,8 +10909,6 @@
         "context": "plot-fence",
         "answer": "17.20",
         "accepted": [
-          "86/5",
-          "17 1/5",
           "17.2",
           "17.20"
         ],
@@ -10320,11 +10955,15 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "71.20",
+          "17.02"
         ]
       },
       {
         "id": "POW-8.02/f21-01.2",
-        "prompt": "A square plot has an area of 296 m^2. A fence costs KSh 350 for each metre.\nFind the distance right round the plot in m. (Leave out the units when you type.)",
+        "prompt": "A square plot has an area of 296 m^2. A fence costs KSh 350 for each metre.\nUse the side of the plot correct to 2 decimal places. Find the distance right round the plot in m. (Leave out the units when you type.)",
         "group": "POW-8.02/f21-01",
         "part": 2,
         "parts": 3,
@@ -10363,7 +11002,8 @@
           "296",
           "2",
           "350",
-          "17.20"
+          "17.20",
+          "2"
         ],
         "distractors": [
           {
@@ -10390,11 +11030,16 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "69.8",
+          "67.8",
+          "86.8"
         ]
       },
       {
         "id": "POW-8.02/f21-01.3",
-        "prompt": "A square plot has an area of 296 m^2. A fence costs KSh 350 for each metre.\nFind the cost of the fence, in KSh.",
+        "prompt": "A square plot has an area of 296 m^2. A fence costs KSh 350 for each metre.\nUse the side of the plot correct to 2 decimal places. Find the cost of the fence right round the plot, in KSh.",
         "group": "POW-8.02/f21-01",
         "part": 3,
         "parts": 3,
@@ -10405,7 +11050,7 @@
             "answer": "17.20"
           },
           {
-            "prompt": "Find the distance right round the plot in m.",
+            "prompt": "Use the side of the plot correct to 2 decimal places. Find the distance right round the plot in m.",
             "answer": "68.8"
           }
         ],
@@ -10438,7 +11083,8 @@
           "2",
           "350",
           "17.20",
-          "68.8"
+          "68.8",
+          "2"
         ],
         "distractors": [
           {
@@ -10465,6 +11111,14 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "24090",
+          "24070",
+          "42080",
+          "20480",
+          "24800",
+          "24008"
         ]
       },
       {
@@ -10604,11 +11258,18 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "372.59",
+          "372.39",
+          "732.49",
+          "327.49",
+          "372.94"
         ]
       },
       {
         "id": "POW-8.02/f22-01.3",
-        "prompt": "A square field has an area of 35 m^2. A second square field has sides of 19.3 m.\nHow many metres longer is the side of the second field than the side of the first field? (Leave out the units when you type.)",
+        "prompt": "A square field has an area of 35 m^2. A second square field has sides of 19.3 m.\nHow many metres longer is the side of the second field than the side of the first field? Give your answer correct to 1 decimal place. (Leave out the units when you type.)",
         "group": "POW-8.02/f22-01",
         "part": 3,
         "parts": 3,
@@ -10652,7 +11313,8 @@
           "2",
           "19.3",
           "5.9",
-          "372.49"
+          "372.49",
+          "1"
         ],
         "distractors": [
           {
@@ -10810,11 +11472,18 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "275.66",
+          "275.46",
+          "725.56",
+          "257.56",
+          "275.65"
         ]
       },
       {
         "id": "POW-8.02/f24-01.3",
-        "prompt": "A square field has an area of 51 m^2. A second square field has sides of 16.6 m.\nHow many metres longer is the side of the second field than the side of the first field? (Leave out the units when you type.)",
+        "prompt": "A square field has an area of 51 m^2. A second square field has sides of 16.6 m.\nHow many metres longer is the side of the second field than the side of the first field? Give your answer correct to 1 decimal place. (Leave out the units when you type.)",
         "group": "POW-8.02/f24-01",
         "part": 3,
         "parts": 3,
@@ -10858,7 +11527,8 @@
           "2",
           "16.6",
           "7.1",
-          "275.56"
+          "275.56",
+          "1"
         ],
         "distractors": [
           {
@@ -10945,11 +11615,15 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "31.78",
+          "13.87"
         ]
       },
       {
         "id": "POW-8.02/f25-01.2",
-        "prompt": "A square plot has an area of 190 m^2. A fence costs KSh 500 for each metre.\nFind the distance right round the plot in m. (Leave out the units when you type.)",
+        "prompt": "A square plot has an area of 190 m^2. A fence costs KSh 500 for each metre.\nUse the side of the plot correct to 2 decimal places. Find the distance right round the plot in m. (Leave out the units when you type.)",
         "group": "POW-8.02/f25-01",
         "part": 2,
         "parts": 3,
@@ -10988,7 +11662,8 @@
           "190",
           "2",
           "500",
-          "13.78"
+          "13.78",
+          "2"
         ],
         "distractors": [
           {
@@ -11015,11 +11690,16 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "55.22",
+          "55.02",
+          "55.21"
         ]
       },
       {
         "id": "POW-8.02/f25-01.3",
-        "prompt": "A square plot has an area of 190 m^2. A fence costs KSh 500 for each metre.\nFind the cost of the fence, in KSh.",
+        "prompt": "A square plot has an area of 190 m^2. A fence costs KSh 500 for each metre.\nUse the side of the plot correct to 2 decimal places. Find the cost of the fence right round the plot, in KSh.",
         "group": "POW-8.02/f25-01",
         "part": 3,
         "parts": 3,
@@ -11030,7 +11710,7 @@
             "answer": "13.78"
           },
           {
-            "prompt": "Find the distance right round the plot in m.",
+            "prompt": "Use the side of the plot correct to 2 decimal places. Find the distance right round the plot in m.",
             "answer": "55.12"
           }
         ],
@@ -11063,7 +11743,8 @@
           "2",
           "500",
           "13.78",
-          "55.12"
+          "55.12",
+          "2"
         ],
         "distractors": [
           {
@@ -11090,6 +11771,14 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "27570",
+          "27550",
+          "72560",
+          "25760",
+          "27650",
+          "27506"
         ]
       },
       {
@@ -11229,11 +11918,18 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "349.79",
+          "349.59",
+          "439.69",
+          "394.69",
+          "349.96"
         ]
       },
       {
         "id": "POW-8.02/f27-01.3",
-        "prompt": "A square field has an area of 76 m^2. A second square field has sides of 18.7 m.\nHow many metres longer is the side of the second field than the side of the first field? (Leave out the units when you type.)",
+        "prompt": "A square field has an area of 76 m^2. A second square field has sides of 18.7 m.\nHow many metres longer is the side of the second field than the side of the first field? Give your answer correct to 1 decimal place. (Leave out the units when you type.)",
         "group": "POW-8.02/f27-01",
         "part": 3,
         "parts": 3,
@@ -11277,7 +11973,8 @@
           "2",
           "18.7",
           "8.7",
-          "349.69"
+          "349.69",
+          "1"
         ],
         "distractors": [
           {
@@ -11364,11 +12061,15 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "61.94",
+          "16.49"
         ]
       },
       {
         "id": "POW-8.02/f28-01.2",
-        "prompt": "A square plot has an area of 287 m^2. A fence costs KSh 350 for each metre.\nFind the distance right round the plot in m. (Leave out the units when you type.)",
+        "prompt": "A square plot has an area of 287 m^2. A fence costs KSh 350 for each metre.\nUse the side of the plot correct to 2 decimal places. Find the distance right round the plot in m. (Leave out the units when you type.)",
         "group": "POW-8.02/f28-01",
         "part": 2,
         "parts": 3,
@@ -11407,7 +12108,8 @@
           "287",
           "2",
           "350",
-          "16.94"
+          "16.94",
+          "2"
         ],
         "distractors": [
           {
@@ -11426,6 +12128,12 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "67.86",
+          "67.66",
+          "76.76",
+          "67.67"
         ]
       }
     ]
@@ -11763,6 +12471,9 @@
               "POW-7.04"
             ]
           }
+        ],
+        "nearOk": [
+          "52"
         ]
       },
       {
@@ -11882,7 +12593,7 @@
       },
       {
         "id": "POW-8.02/f28-01.3",
-        "prompt": "A square plot has an area of 287 m^2. A fence costs KSh 350 for each metre.\nFind the cost of the fence, in KSh.",
+        "prompt": "A square plot has an area of 287 m^2. A fence costs KSh 350 for each metre.\nUse the side of the plot correct to 2 decimal places. Find the cost of the fence right round the plot, in KSh.",
         "group": "POW-8.02/f28-01",
         "part": 3,
         "parts": 3,
@@ -11893,7 +12604,7 @@
             "answer": "16.94"
           },
           {
-            "prompt": "Find the distance right round the plot in m.",
+            "prompt": "Use the side of the plot correct to 2 decimal places. Find the distance right round the plot in m.",
             "answer": "67.76"
           }
         ],
@@ -11926,7 +12637,8 @@
           "2",
           "350",
           "16.94",
-          "67.76"
+          "67.76",
+          "2"
         ],
         "distractors": [
           {
@@ -11953,6 +12665,14 @@
               "POW-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "23726",
+          "23706",
+          "32716",
+          "27316",
+          "23176",
+          "23761"
         ]
       }
     ]

@@ -429,7 +429,7 @@
             "FRAC-7.08/s1": "You wrote the whole number 4 as 4/1, so both numbers were fractions.",
             "FRAC-7.08/s2": "You kept 2/7 as it was and flipped 4/1 to 1/4, and ÷ became ×.",
             "FRAC-7.08/s3": "2/7 ÷ 4 = 2/7 × 1/4 = 2/28.",
-            "FRAC-7.08/s4": "2/7 ÷ 4 = 1/14. Nothing cancels, so it is already simplest."
+            "FRAC-7.08/s4": "2/7 ÷ 4 = 2/28. 2/28 simplifies to 1/14."
           },
           "answer": {
             "value": {
@@ -623,7 +623,7 @@
             "FRAC-7.08/s1": "You wrote the whole number 5 as 5/1, so both numbers were fractions.",
             "FRAC-7.08/s2": "You kept 5/8 as it was and flipped 5/1 to 1/5, and ÷ became ×.",
             "FRAC-7.08/s3": "5/8 ÷ 5 = 5/8 × 1/5 = 5/40.",
-            "FRAC-7.08/s4": "5/8 ÷ 5 = 1/8. Nothing cancels, so it is already simplest."
+            "FRAC-7.08/s4": "5/8 ÷ 5 = 5/40. 5/40 simplifies to 1/8."
           },
           "answer": {
             "value": {
@@ -716,12 +716,12 @@
       "parts": [
         {
           "label": null,
-          "prompt": "Quick method: multiply the bottom of 2/5 by 6. Work out 2/5 ÷ 6 that way and type the answer.",
+          "prompt": "Quick method: multiply the bottom of 2/5 by 6. Work out 2/5 ÷ 6 that way. Type the answer.",
           "why": {
             "FRAC-7.08/s1": "You wrote the whole number 6 as 6/1, so both numbers were fractions.",
             "FRAC-7.08/s2": "You kept 2/5 as it was and flipped 6/1 to 1/6, and ÷ became ×.",
             "FRAC-7.08/s3": "2/5 ÷ 6 = 2/5 × 1/6 = 2/30.",
-            "FRAC-7.08/s4": "2/5 ÷ 6 = 1/15. Nothing cancels, so it is already simplest."
+            "FRAC-7.08/s4": "2/5 ÷ 6 = 2/30. 2/30 simplifies to 1/15."
           },
           "answer": {
             "value": {

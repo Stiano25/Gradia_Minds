@@ -26,8 +26,9 @@ function take(answer, cands, n = 3) {
 }
 const d = (id, v) => (Number.isInteger(v) && v > 0 ? { value: rat(v), mistake: M(id) } : null);
 
-// ---- s4 why lines: the size check. Round down to one figure and say what that proves ----
+// ---- s4 why lines: the size check. Round to one figure (down, for a division) and say what that proves ----
 const floor1 = (n) => { const k = 10 ** Math.floor(Math.log10(n)); return Math.floor(n / k) * k; };
+const round1 = (n) => { const k = 10 ** Math.floor(Math.log10(n)); return Math.round(n / k) * k; };
 // a total: round the first number down, work it out (passed in as the worked line), and compare
 const sizeWhy = (est, A, worked) => (est === A
   ? `You checked the size: ${worked}, the same as the answer.`
@@ -48,7 +49,7 @@ function multPart(p, c, prompt, extra = {}) {
     why: {
       [S(1)]: `You underlined ${num(p)} and ${c} and multiplied.`,
       [S(2)]: `You multiplied first to get the total: ${num(p)} × ${c} = ${num(A)}.`,
-      [S(4)]: sizeWhy(floor1(p) * c, A, `${num(floor1(p))} × ${c} = ${num(floor1(p) * c)}`),
+      [S(4)]: sizeWhy(round1(p) * c, A, `${num(round1(p))} × ${c} = ${num(round1(p) * c)}`),
     },
     distractors: take(rat(A), [d(2, p), exact, d(3, p + c), d(3, Math.abs(p - c))]),
   };
@@ -93,11 +94,11 @@ export default {
   nodeId: N,
   steps: [S(1), S(2), S(3), S(4)],
   mistakes: {
-    [M(1)]: { id: M(1), did: 'stopped after the total and never did the last step (here: dividing into bags)', step: S(3), reveals: ['ROOT-long-division'], feedback: 'That is only the first step. Read the last sentence again: what does the question ask you to find?' },
-    [M(2)]: { id: M(2), did: 'left out one of the numbers (here: the 18 days) and divided one day by 90', step: S(1), reveals: ['WHL-7.04'], feedback: 'Underline every number in the question. Did your calculation use all of them?' },
-    [M(3)]: { id: M(3), did: 'used the wrong operation: divided 4,500 by 18 (or added) instead of multiplying', step: S(1), reveals: ['WHL-7.04'], feedback: 'Each day gives the same amount, and we want all the days together. Is the total bigger or smaller than one day?' },
-    [M(4)]: { id: M(4), did: 'divided by 9 instead of 90, losing a zero', step: S(3), reveals: ['ROOT-long-division'], feedback: 'Round to check: is your answer about the size you expect? Count the zeros in the number you divide by.' },
-    [M(5)]: { id: M(5), did: 'multiplied by the size of one bag instead of dividing into bags', step: S(1), reveals: ['WHL-7.04'], feedback: 'Putting things into bags makes fewer bags than kilograms. Should the answer be bigger or smaller than the total?' },
+    [M(1)]: { id: M(1), did: 'stopped early and did not do the last step', step: S(3), reveals: ['ROOT-long-division'], feedback: 'That is only part of the work. Read the last sentence again. What does the question ask you to find?' },
+    [M(2)]: { id: M(2), did: 'left out one of the numbers or one of the steps', step: S(1), reveals: ['WHL-7.04'], feedback: 'Underline every number in the question. Did your calculation use all of them?' },
+    [M(3)]: { id: M(3), did: 'used the wrong operation', step: S(1), reveals: ['WHL-7.04'], feedback: 'Do you need to add, take away, multiply or divide here? Should the answer get bigger or smaller?' },
+    [M(4)]: { id: M(4), did: 'made a mistake with the zeros when dividing', step: S(3), reveals: ['ROOT-long-division'], feedback: 'Round to check: is your answer about the size you expect? Count the zeros in the number you divide by.' },
+    [M(5)]: { id: M(5), did: 'multiplied instead of dividing', step: S(1), reveals: ['WHL-7.04'], feedback: 'Sharing or making equal groups means divide. Should your answer be bigger or smaller than the amount you split?' },
   },
   templates: [
     // ---------------- easy (4) ----------------
@@ -107,7 +108,7 @@ export default {
       build({ p, c }) {
         return {
           wording: 'Find the total', context: 'hall',
-          parts: [multPart(p, c, `A hall has ${num(p)} seats and every seat is used in each of ${c} matches. How many seats are used in all? ${NOTE}`)],
+          parts: [multPart(p, c, `A hall has ${num(p)} seats. Every seat is filled at each of ${c} matches. How many people attend altogether? ${NOTE}`)],
         };
       },
     },
@@ -166,7 +167,7 @@ export default {
               [S(1)]: `You multiplied ${num(e)} by ${c}, then took away ${num(x)}.`,
               [S(2)]: `You multiplied first to get the total: ${num(e)} × ${c} = ${num(e * c)}.`,
               [S(3)]: `You did not stop at ${num(e * c)}: the ${num(x)} for fuel and repairs came off.`,
-              [S(4)]: sizeWhy(floor1(e) * c - x, A, `${num(floor1(e))} × ${c} − ${num(x)} = ${num(floor1(e) * c - x)}`),
+              [S(4)]: `You checked by adding back: ${num(A)} + ${num(x)} = ${num(e * c)}.`,
             },
             distractors: take(rat(A), [d(1, e * c), d(3, e * c + x), d(2, e - x), d(3, e * c - x + e)]),
           }],
@@ -263,7 +264,7 @@ export default {
                 [S(1)]: `You took ${num(D)} away from ${num(total)}: ${num(left)}.`,
                 [S(2)]: `You multiplied first to get the total: ${num(P)} × ${T} = ${num(total)}.`,
                 [S(3)]: `You did not stop at ${num(total)}: you took away the ${num(D)} that died.`,
-                [S(4)]: sizeWhy(floor1(total) - D, left, `${num(floor1(total))} − ${num(D)} = ${num(floor1(total) - D)}`),
+                [S(4)]: `You checked by adding back: ${num(left)} + ${num(D)} = ${num(total)}.`,
               },
               distractors: take(rat(left), [d(1, total), d(3, total + D), d(2, D)]),
             },
@@ -301,7 +302,7 @@ export default {
                 [S(1)]: `You multiplied ${num(total)} passengers by KSh ${f}: KSh ${num(money)}.`,
                 [S(2)]: `You multiplied first to get the total: ${num(total)} × ${f} = ${num(money)}.`,
                 [S(3)]: `You did not stop at one day's money: you multiplied by all ${c} days.`,
-                [S(4)]: sizeWhy(floor1(total) * f, money, `${num(floor1(total))} × ${f} = ${num(floor1(total) * f)}`),
+                [S(4)]: sizeWhy(round1(total) * f, money, `${num(round1(total))} × ${f} = ${num(round1(total) * f)}`),
               },
               distractors: take(rat(money), [d(1, total), d(3, total + f), d(2, q * f)]),
             },
@@ -345,7 +346,7 @@ export default {
                 [S(1)]: `You took ${num(w)} from ${num(e)} and multiplied by ${c}: ${num(stored)}.`,
                 [S(2)]: `You multiplied first to get the total: ${num(e)} × ${c} = ${num(total)}.`,
                 [S(3)]: `You did not stop at ${num(total)} kWh: you took away the village's ${num(w)} each day.`,
-                [S(4)]: sizeWhy(floor1(e - w) * c, stored, `${num(floor1(e - w))} × ${c} = ${num(floor1(e - w) * c)}`),
+                [S(4)]: sizeWhy(round1(e - w) * c, stored, `${num(round1(e - w))} × ${c} = ${num(round1(e - w) * c)}`),
               },
               distractors: take(rat(stored), [d(1, total), d(3, (e + w) * c), d(2, e - w), d(3, total - w)]),
             },

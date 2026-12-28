@@ -6,6 +6,7 @@
       "tap": {"role":"divisor","done":"2/3 is the fraction. Flip it to 3/2.","notes":["flip 2/3"],"say":"Ask: how many 2/3 fit into 6?","wrong":"Tap the 2/3 after the ÷ sign."}
     },
     {
+      "steps": ["s1"],
       "instruction": "6 ÷ 2/3 asks what?",
       "check": {"choices": [
         {"t":"how many 2/3 fit in 6","ok":true,"why":"Yes. Small pieces fit many times."},
@@ -24,13 +25,14 @@
       ]
     },
     {
+      "steps": ["s4"],
       "instruction": "3 ÷ 1/2 = 6. Why is it bigger than 3?",
       "check": {"choices": [
         {"t":"halves are small, many fit","ok":true,"why":"Yes. Six halves fit into 3 wholes."},
         {"t":"dividing always makes it bigger","why":"6 ÷ 2 = 3 is smaller. Small pieces make it bigger."},
         {"t":"the 3 was flipped","why":"Flip the fraction, not the 3."}
       ]},
-      "rule": {"text":"Ask: how many pieces fit?\nFlip the fraction. Change ÷ to ×.\nThe answer gets bigger.","say":"Flip the fraction, then multiply. Many small pieces fit."}
+      "rule": {"text":"Ask: how many pieces fit?\nFlip the fraction. Change ÷ to ×.\nDivide by less than 1: the answer gets bigger.","say":"Flip the fraction, then multiply. Many small pieces fit."}
     },
     {
       "instruction": "Work out 2 ÷ 1/4.",
@@ -51,6 +53,7 @@
       ]}
     },
     {
+      "stepsInExample": ["s2", "s3"],
       "instruction": "4 L into 2/3 L cups. [[Press]] the buttons.",
       "big": [[{"t":"4 ÷ 2/3"}]],
       "reveal": [
@@ -96,7 +99,8 @@
       "mistake": {"wrong":"6 ÷ 2/3 = 3","note":"6 ÷ 2 ignores the 3. Each whole holds 3 thirds."}
     },
     {
-      "instruction": "Careful. Should the answer be bigger than 6?",
+      "steps": ["s4"],
+      "instruction": "Careful. Is 6 ÷ 2/3 bigger than 6?",
       "check": {"choices": [
         {"t":"yes: 2/3 is less than 1","ok":true,"why":"Yes. Small pieces fit more than 6 times."},
         {"t":"no: dividing makes it smaller","why":"Dividing by a small piece fits many, so bigger."},

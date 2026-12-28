@@ -372,13 +372,41 @@ const RATIO_WHY = {
   [`${N}/t-exam-maize-more`]: ['s1', 's2', 's3'],
   [`${N}/t-exam-livestock`]: ['s1', 's2'],
 };
+
+// The last line, for questions that ask for one number: it goes on from one part to the answer.
+const times = (r, one) => `${r} x ${one} = ${r * one}`;
+const moreLine = (rs, one) => {
+  const hi = Math.max(...rs), lo = Math.min(...rs);
+  return `${times(hi, one)} and ${times(lo, one)}. Then ${hi * one} − ${lo * one} = ${(hi - lo) * one}.`;
+};
+const LAST_WHY = {
+  [`${N}/t-std-larger-share`]: [({ rs }, one) => `The larger share is ${times(Math.max(...rs), one)}.`],
+  [`${N}/t-std-how-much-more`]: [({ rs }, one) => moreLine(rs, one)],
+  [`${N}/t-std-paint`]: [({ rs }, one) => `White paint is ${times(rs[1], one)} litres.`],
+  [`${N}/t-exam-school`]: [
+    ({ rs }, one) => `The number of girls is ${times(rs[1], one)}.`,
+    ({ rs, pct }, one) => `There are ${rs[1] * one} girls, so ${pct}% of them is ${rs[1] * one} × ${pct} ÷ 100 = ${(rs[1] * one * pct) / 100}.`,
+  ],
+  [`${N}/t-exam-maize-more`]: [null, ({ rs }, one) => moreLine(rs, one)],
+  [`${N}/t-exam-livestock`]: [
+    ({ rs }, one) => `The number of sheep is ${times(rs[1], one)}.`,
+    ({ rs }, one) => moreLine(rs, one),
+  ],
+};
 for (const tpl of node.templates) {
   const steps = RATIO_WHY[tpl.id];
   if (!steps) continue;
   const build = tpl.build;
   tpl.build = (params) => {
     const out = build(params);
-    out.parts[0].why = ratioWhy(params.rs, params.T, steps);
+    const one = params.T / sum(params.rs);
+    out.parts.forEach((part, i) => {
+      // later parts work from the same ratio, so they start with the same "parts" lines
+      const why = ratioWhy(params.rs, params.T, i === 0 ? steps : ['s1', 's2']);
+      const last = LAST_WHY[tpl.id]?.[i];
+      if (last) why[`${N}/s3`] = last(params, one);
+      part.why = why;
+    });
     return out;
   };
 }

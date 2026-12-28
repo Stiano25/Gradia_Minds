@@ -29,16 +29,16 @@
       "reveals": [
         "ROOT-place-value-of-4-6-digit-numbers"
       ],
-      "feedback": "Count the zeros again. 100 has 2, and 1000 has 3. How many does this one have?"
+      "feedback": "Count the zeros again in the number you multiply or divide by. Move one place for each zero."
     },
     {
       "id": "DEC-R.01/m3",
-      "did": "wrote zeros after the point and kept the same number",
+      "did": "kept the same number, so the point did not move",
       "step": "DEC-R.01/s2",
       "reveals": [
         "DEC-R.01"
       ],
-      "feedback": "Adding a zero after the point does not change the value. Multiplying must make it bigger."
+      "feedback": "That is the same value. Multiplying must make a number bigger, and dividing must make it smaller."
     },
     {
       "id": "DEC-R.01/m4",
@@ -69,7 +69,8 @@
           "prompt": "Work out 79.6 x 10.",
           "why": {
             "DEC-R.01/s1": "You counted 1 zero in 10.",
-            "DEC-R.01/s2": "You moved the point 1 place to the right, filling the gaps with zeros.",
+            "DEC-R.01/s2": "You moved the point 1 place to the right.",
+            "DEC-R.01/s3": "You moved the point 1 place to the right.",
             "DEC-R.01/s4": "You checked it grew: 79.6 x 10 is 796, which is bigger."
           },
           "answer": {
@@ -95,11 +96,11 @@
                 "d": 5
               },
               "display": "79.6",
-              "mistakeId": "DEC-R.01/m1",
+              "mistakeId": "DEC-R.01/m3",
               "reveals": [
-                "ROOT-place-value-of-4-6-digit-numbers"
+                "DEC-R.01"
               ],
-              "failingStep": "DEC-R.01/s1"
+              "failingStep": "DEC-R.01/s2"
             },
             {
               "value": {
@@ -150,6 +151,7 @@
           "why": {
             "DEC-R.01/s1": "You counted 2 zeros in 100.",
             "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+            "DEC-R.01/s3": "You moved the point 2 places to the right, filling the gaps with zeros.",
             "DEC-R.01/s4": "You checked it grew: 8.3 x 100 is 830, which is bigger."
           },
           "answer": {
@@ -229,6 +231,7 @@
           "prompt": "Work out 51 ÷ 10.",
           "why": {
             "DEC-R.01/s1": "You counted 1 zero in 10.",
+            "DEC-R.01/s2": "You moved the point 1 place to the left, so the number shrank.",
             "DEC-R.01/s3": "You moved the point 1 place to the left, so the number shrank.",
             "DEC-R.01/s4": "You checked it shrank: 51 ÷ 10 is 5.1, which is smaller."
           },
@@ -309,6 +312,7 @@
           "prompt": "Write the mass in kilograms. (1 kg = 1000 g)",
           "why": {
             "DEC-R.01/s1": "You counted 3 zeros in 1000.",
+            "DEC-R.01/s2": "You moved the point 3 places to the left, so the number shrank.",
             "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
             "DEC-R.01/s4": "You checked it shrank: 95 ÷ 1000 is 0.095, which is smaller."
           },
@@ -398,6 +402,7 @@
           "why": {
             "DEC-R.01/s1": "You counted 3 zeros in 1000.",
             "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
+            "DEC-R.01/s3": "You moved the point 3 places to the right, filling the gaps with zeros.",
             "DEC-R.01/s4": "You checked it grew: 1.44 x 1000 is 1440, which is bigger."
           },
           "answer": {
@@ -477,6 +482,7 @@
           "prompt": "Divide 20 by 100.",
           "why": {
             "DEC-R.01/s1": "You counted 2 zeros in 100.",
+            "DEC-R.01/s2": "You moved the point 2 places to the left, so the number shrank.",
             "DEC-R.01/s3": "You moved the point 2 places to the left, so the number shrank.",
             "DEC-R.01/s4": "You checked it shrank: 20 ÷ 100 is 0.2, which is smaller."
           },
@@ -556,6 +562,7 @@
           "prompt": "Work out 86 ÷ 1000.",
           "why": {
             "DEC-R.01/s1": "You counted 3 zeros in 1000.",
+            "DEC-R.01/s2": "You moved the point 3 places to the left, so the number shrank.",
             "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
             "DEC-R.01/s4": "You checked it shrank: 86 ÷ 1000 is 0.086, which is smaller."
           },
@@ -636,6 +643,7 @@
           "why": {
             "DEC-R.01/s1": "You counted 2 zeros in 100.",
             "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+            "DEC-R.01/s3": "You moved the point 2 places to the right, filling the gaps with zeros.",
             "DEC-R.01/s4": "You checked it grew: 9.4 x 100 is 940, which is bigger."
           },
           "unit": {
@@ -725,6 +733,7 @@
           "why": {
             "DEC-R.01/s1": "You counted 3 zeros in 1000.",
             "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
+            "DEC-R.01/s3": "You moved the point 3 places to the right, filling the gaps with zeros.",
             "DEC-R.01/s4": "You checked it grew: 7.5 x 1000 is 7500, which is bigger."
           },
           "unit": {
@@ -814,7 +823,8 @@
           "marks": 1,
           "why": {
             "DEC-R.01/s1": "You counted 2 zeros in 100.",
-            "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+            "DEC-R.01/s2": "You moved the point 2 places to the right.",
+            "DEC-R.01/s3": "You moved the point 2 places to the right.",
             "DEC-R.01/s4": "You checked it grew: 0.58 x 100 is 58, which is bigger."
           },
           "unit": {
@@ -890,6 +900,7 @@
           "why": {
             "DEC-R.01/s1": "You counted 2 zeros in 100.",
             "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+            "DEC-R.01/s3": "You moved the point 2 places to the right, filling the gaps with zeros.",
             "DEC-R.01/s4": "You checked it grew: 58 x 100 is 5800, which is bigger."
           },
           "unit": {
@@ -964,6 +975,7 @@
           "marks": 1,
           "why": {
             "DEC-R.01/s1": "You counted 2 zeros in 100.",
+            "DEC-R.01/s2": "You moved the point 2 places to the left, so the number shrank.",
             "DEC-R.01/s3": "You moved the point 2 places to the left, so the number shrank.",
             "DEC-R.01/s4": "You checked it shrank: 5800 ÷ 100 is 58, which is smaller."
           },
@@ -1056,6 +1068,7 @@
           "why": {
             "DEC-R.01/s1": "You counted 3 zeros in 1000.",
             "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
+            "DEC-R.01/s3": "You moved the point 3 places to the right, filling the gaps with zeros.",
             "DEC-R.01/s4": "You checked it grew: 9.4 x 1000 is 9400, which is bigger."
           },
           "unit": {
@@ -1131,6 +1144,7 @@
           "why": {
             "DEC-R.01/s1": "You counted 2 zeros in 100.",
             "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+            "DEC-R.01/s3": "You moved the point 2 places to the right, filling the gaps with zeros.",
             "DEC-R.01/s4": "You checked it grew: 9.4 x 100 is 940, which is bigger."
           },
           "unit": {
@@ -1221,7 +1235,8 @@
           "marks": 1,
           "why": {
             "DEC-R.01/s1": "You counted 2 zeros in 100.",
-            "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+            "DEC-R.01/s2": "You moved the point 2 places to the right.",
+            "DEC-R.01/s3": "You moved the point 2 places to the right.",
             "DEC-R.01/s4": "You checked it grew: 0.03 x 100 is 3, which is bigger."
           },
           "unit": {
@@ -1296,7 +1311,8 @@
           "marks": 2,
           "why": {
             "DEC-R.01/s1": "You counted 2 zeros in 100.",
-            "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+            "DEC-R.01/s2": "You moved the point 2 places to the right.",
+            "DEC-R.01/s3": "You moved the point 2 places to the right.",
             "DEC-R.01/s4": "You checked it grew: 0.03 x 100 is 3, which is bigger."
           },
           "unit": {

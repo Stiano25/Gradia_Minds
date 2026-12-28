@@ -24,6 +24,40 @@ export const isDrawnAvatar = (id?: string | null) => id === DEFAULT_AVATAR_ID ||
 export const isPickerAvatar = (id?: string | null) => AVATARS.some((a) => a.id === resolveAvatarId(id))
 export const hasLegacyArt = (id?: string | null) => !!id && LEGACY_ART.has(id)
 
+export interface AvatarLayers {
+  defs: string
+  /** Fills well past the 200x200 tile, so a scene can stretch it edge to edge. */
+  background: string
+  character: string
+  /** Face colour for eyelids; null for the animal art. */
+  skin: string | null
+}
+
+/**
+ * The same drawing as the tile, split into background and character for full-screen scenes
+ * (no rounded clip, no glass shine). Returns null for ids with no drawn art.
+ */
+export function avatarLayers(id: string | null | undefined, prefix: string): AvatarLayers | null {
+  const rid = resolveAvatarId(id)
+  const found = ALL.get(rid)
+  if (!found) return null
+  const svg = found.draw(prefix)
+  const defs = svg.slice(svg.indexOf('<defs>'), svg.indexOf('</defs>') + '</defs>'.length)
+  const art = svg
+    .slice(svg.indexOf('>', svg.indexOf('<g clip-path')) + 1, svg.indexOf(`<rect width="200" height="200" fill="url(#${prefix}gl)"`))
+    .replace(`<rect width="200" height="200" fill="url(#${prefix}bg)"/>`, '')
+  // Careers: the character is the shifted group (an astronaut's halo comes with it). Animals: all after the leading rings and dots.
+  const cut = LEGACY_ART.has(rid)
+    ? (art.match(/^(?:\s*<circle[^>]*\/>)*/)?.[0].length ?? 0)
+    : art.indexOf('<g transform="translate(14 6)">')
+  return {
+    defs,
+    background: `<rect x="-200" y="-200" width="600" height="600" fill="url(#${prefix}bg)"/>${art.slice(0, cut)}`,
+    character: art.slice(cut),
+    skin: new RegExp(`${prefix}sk"[^>]*><stop offset="0" stop-color="(#\\w+)"`).exec(defs)?.[1] ?? null,
+  }
+}
+
 interface AvatarProps {
   id?: string | null
   size?: number

@@ -15,39 +15,39 @@
   "mistakes": [
     {
       "id": "INT-8.04/m1",
-      "did": "treated it as 4 − 3, or moved right from −3",
+      "did": "moved the wrong way for the number you take away",
       "step": "INT-8.04/s2",
       "reveals": [
         "INT-8.03"
       ],
-      "feedback": "You take away 4, a positive. Which way does that move you?"
+      "feedback": "Taking away a positive goes left. Taking away a negative goes right."
     },
     {
       "id": "INT-8.04/m2",
-      "did": "ignored the minus on 3 and worked out 3 − 4",
+      "did": "ignored the minus sign on the first number",
       "step": "INT-8.04/s1",
       "reveals": [
         "INT-8.02"
       ],
-      "feedback": "Where does the dot start? Is −3 left or right of 0?"
+      "feedback": "Where does the dot start? Is the first number left or right of zero?"
     },
     {
       "id": "INT-8.04/m3",
-      "did": "added the sizes 3 + 4 and lost the sign",
+      "did": "added the two sizes and lost the sign",
       "step": "INT-8.04/s4",
       "reveals": [
         "INT-8.02"
       ],
-      "feedback": "Which side of 0 did you finish? Is your answer less than −3?"
+      "feedback": "Which side of zero did you finish? Check which way you moved."
     },
     {
       "id": "INT-8.04/m4",
-      "did": "counted the starting dot as step 1, so moved only 3 steps",
+      "did": "counted the starting dot as a step, so moved one step too few",
       "step": "INT-8.04/s3",
       "reveals": [
         "ROOT-whole-number-line"
       ],
-      "feedback": "Count jumps, not dots. 4 jumps left from −3 lands where?"
+      "feedback": "Count the jumps, not the dots. Do not count where you start."
     }
   ],
   "questions": [
@@ -1190,22 +1190,22 @@
       "wording": "Take away a debt, then take away another",
       "context": "cancelled-debt",
       "params": {
-        "name": "Grace",
+        "name": "Faith",
         "a": 40,
-        "b": 50,
-        "c": 30
+        "b": 20,
+        "c": 10
       },
-      "stem": "Grace's money position is −40 (she owes KSh 40). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
+      "stem": "Faith's money position is −40 (she owes KSh 40). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
       "parts": [
         {
           "label": "(a)",
-          "prompt": "The shop takes away a debt of KSh 50 from her. Work out (−40) − (−50) to find her new money position. Type it as an integer, without the units.",
+          "prompt": "The shop takes away a debt of KSh 20 from her. Work out (−40) − (−20) to find her new money position. Type it as an integer, without the units.",
           "marks": 2,
           "why": {
             "INT-8.04/s1": "You put the dot at −40, on the left side of zero.",
-            "INT-8.04/s2": "You took away a negative, −50, so you moved right.",
-            "INT-8.04/s3": "You counted 50 jumps along the line.",
-            "INT-8.04/s4": "You landed on 10 and read its sign there."
+            "INT-8.04/s2": "You took away a negative, −20, so you moved right.",
+            "INT-8.04/s3": "You counted 20 jumps along the line.",
+            "INT-8.04/s4": "You landed on −20 and read its sign there."
           },
           "unit": {
             "want": "KSh",
@@ -1219,26 +1219,25 @@
           "answer": {
             "value": {
               "t": "rat",
-              "n": 10,
+              "n": -20,
               "d": 1
             },
-            "display": "10",
-            "display_sup": "10"
+            "display": "-20",
+            "display_sup": "-20"
           },
           "accepted": [
-            "10",
-            "10.0",
-            "+10",
-            "10.00"
+            "-20",
+            "-20.0",
+            "-20.00"
           ],
           "distractors": [
             {
               "value": {
                 "t": "rat",
-                "n": -90,
+                "n": -60,
                 "d": 1
               },
-              "display": "-90",
+              "display": "-60",
               "mistakeId": "INT-8.04/m1",
               "reveals": [
                 "INT-8.03"
@@ -1248,10 +1247,10 @@
             {
               "value": {
                 "t": "rat",
-                "n": 90,
+                "n": 60,
                 "d": 1
               },
-              "display": "90",
+              "display": "60",
               "mistakeId": "INT-8.04/m2",
               "reveals": [
                 "INT-8.02"
@@ -1261,10 +1260,10 @@
             {
               "value": {
                 "t": "rat",
-                "n": 9,
+                "n": -21,
                 "d": 1
               },
-              "display": "9",
+              "display": "-21",
               "mistakeId": "INT-8.04/m4",
               "reveals": [
                 "ROOT-whole-number-line"
@@ -1275,13 +1274,13 @@
         },
         {
           "label": "(b)",
-          "prompt": "Then a friend takes away another debt of KSh 30. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+          "prompt": "Then a friend takes away another debt of KSh 10. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
           "marks": 2,
           "why": {
-            "INT-8.04/s1": "You put the dot at 10, on the right side of zero.",
-            "INT-8.04/s2": "You took away a negative, −30, so you moved right.",
-            "INT-8.04/s3": "You counted 30 jumps along the line.",
-            "INT-8.04/s4": "You landed on 40 and read its sign there."
+            "INT-8.04/s1": "You put the dot at −20, on the left side of zero.",
+            "INT-8.04/s2": "You took away a negative, −10, so you moved right.",
+            "INT-8.04/s3": "You counted 10 jumps along the line.",
+            "INT-8.04/s4": "You landed on −10 and read its sign there."
           },
           "unit": {
             "want": "KSh",
@@ -1295,26 +1294,25 @@
           "answer": {
             "value": {
               "t": "rat",
-              "n": 40,
+              "n": -10,
               "d": 1
             },
-            "display": "40",
-            "display_sup": "40"
+            "display": "-10",
+            "display_sup": "-10"
           },
           "accepted": [
-            "40",
-            "40.0",
-            "+40",
-            "40.00"
+            "-10",
+            "-10.0",
+            "-10.00"
           ],
           "distractors": [
             {
               "value": {
                 "t": "rat",
-                "n": -20,
+                "n": -30,
                 "d": 1
               },
-              "display": "-20",
+              "display": "-30",
               "mistakeId": "INT-8.04/m1",
               "reveals": [
                 "INT-8.03"
@@ -1324,15 +1322,28 @@
             {
               "value": {
                 "t": "rat",
-                "n": 39,
+                "n": -11,
                 "d": 1
               },
-              "display": "39",
+              "display": "-11",
               "mistakeId": "INT-8.04/m4",
               "reveals": [
                 "ROOT-whole-number-line"
               ],
               "failingStep": "INT-8.04/s3"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 30,
+                "d": 1
+              },
+              "display": "30",
+              "mistakeId": "INT-8.04/m3",
+              "reveals": [
+                "INT-8.02"
+              ],
+              "failingStep": "INT-8.04/s4"
             }
           ]
         }

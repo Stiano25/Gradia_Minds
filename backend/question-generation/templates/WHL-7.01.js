@@ -53,7 +53,7 @@ const groupsOf = (n) => String(n)
   .map((g) => `${g.v} ${g.v === 1 && g.name !== 'ones' ? g.name.slice(0, -1) : g.name}`)
   .join(', ');
 const groupWhy = (n) => ({ [S(1)]: `You split the digits into groups of three: ${groupsOf(n)}.` });
-const placeWhy = (n, p) => ({ [S(2)]: `You counted ${p} place${p === 1 ? '' : 's'} from the right: the ${digitAt(n, p)} is in the ${PLACE_NAMES[p]} place.` });
+const placeWhy = (n, p) => ({ [S(2)]: `Counting from the right, the ${digitAt(n, p)} is digit number ${p + 1}, so it is in the ${PLACE_NAMES[p]} place.` });
 const totalWhy = (n, p) => ({ [S(3)]: `You multiplied the digit by its place value: ${digitAt(n, p)} × ${fmt(10 ** p)} = ${fmt(totalValue(n, p))}.` });
 // For a place-value question: the right answer names the place and does not multiply the digit by it.
 const placeOnlyWhy = (n, p) => ({ [S(3)]: `You named the place itself, the ${PLACE_NAMES[p]} place, not ${digitAt(n, p)} × ${fmt(10 ** p)}.` });

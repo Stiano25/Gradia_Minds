@@ -58,7 +58,7 @@ function numeralsPart(Mg, Th, R, prompt, extra = {}, order = [1, 2, 3, 4]) {
   const cands = order.map((k) => wrong(Mg, Th, R)[k]);
   const why = {
     [S(1)]: `You kept the thousand separate: ${words(Th)} thousand is ${fmt(Th * 1e3)}.`,
-    [S(2)]: `You wrote every group with three digits: ${Mg} | ${pad3(Th)} | ${pad3(R)}.`,
+    [S(2)]: `You wrote every group after the first with three digits: ${Mg} | ${pad3(Th)} | ${pad3(R)}.`,
     [S(3)]: `You joined the three groups in order: ${fmt(A)}.`,
   };
   return { ...extra, prompt, answer: rat(A), check: rat(Number(pad3(Mg) + pad3(Th) + pad3(R))), why, distractors: take(rat(A), cands) };
@@ -101,10 +101,10 @@ export default {
   nodeId: N,
   steps: [S(1), S(2), S(3), S(4)],
   mistakes: {
-    [M(1)]: { id: M(1), did: 'left out the zero that holds the hundred thousands place', step: S(2), reveals: ['WHL-7.01'], feedback: 'Count the digits. A number with millions has seven digits. Is there a hundreds-of-thousands digit?' },
-    [M(2)]: { id: M(2), did: 'wrote 26 thousand as 260 thousand', step: S(2), reveals: ['WHL-7.01'], feedback: 'Twenty-six thousand is 26 in the thousands group, which is 026. Not 260.' },
-    [M(3)]: { id: M(3), did: 'added 26 and 8 as plain numbers, ignoring thousand', step: S(1), reveals: ['WHL-7.02'], feedback: 'Thousand means times 1,000. Is 26 as big as twenty-six thousand?' },
-    [M(4)]: { id: M(4), did: 'put the 8 in the tens place instead of the ones', step: S(3), reveals: ['WHL-7.02'], feedback: 'The last group is 008 (eight ones), not 080. Read your number back.' },
+    [M(1)]: { id: M(1), did: 'missed a zero or a part of the number', step: S(2), reveals: ['WHL-7.01'], feedback: 'Check each group of the number. Is a zero or a part missing?' },
+    [M(2)]: { id: M(2), did: 'put an extra zero in the number', step: S(2), reveals: ['WHL-7.01'], feedback: 'Check your zeros. Is each digit in its correct place?' },
+    [M(3)]: { id: M(3), did: 'lost the value of a group, or used the wrong group', step: S(1), reveals: ['WHL-7.02'], feedback: 'Check which group the question needs. Thousand and million change what a group is worth.' },
+    [M(4)]: { id: M(4), did: 'put digits in the wrong places in the last group', step: S(3), reveals: ['WHL-7.02'], feedback: 'Check the last group of three digits. Is each digit in its correct place?' },
   },
   templates: [
     {

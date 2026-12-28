@@ -1,6 +1,6 @@
 {
   "nodeId": "RATIO-R.01",
-  "title": "basic percentages (e.g. 10% of 350, 25% as a fraction)",
+  "title": "Basic percentages (e.g. 10% of 350, 25% as a fraction)",
   "why": "this is a Grade 6 refresher. \"Per cent\" means \"out of 100\", so a percentage is just a fraction with 100 on the bottom. The famous wrong answers are multiplying by the percentage number (350 × 30) and writing 30% as 0.03. It feeds percentage change (8.7), interest, trade and probability.",
   "prereqNodeId": null,
   "prereqTitle": null,
@@ -155,6 +155,10 @@
       }
     },
     {
+      "stepsInExample": [
+        "s2",
+        "s3"
+      ],
       "instruction": "@tap [[Press]] the buttons to find 10% of 350.",
       "reveal": [
         {
@@ -316,6 +320,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "@point [[Think]]: which fraction is 30%?",
       "check": {
         "question": "30% of 350. Which fraction should you use?",
@@ -331,7 +338,7 @@
           },
           {
             "t": "3/100",
-            "why": "30 ÷ 100 is 0.3, not 3. 30% = 30/100 = 3/10."
+            "why": "3/100 is only 3%. 30% = 30/100 = 3/10."
           }
         ]
       }
@@ -440,6 +447,9 @@
       }
     },
     {
+      "stepsInExample": [
+        "s4"
+      ],
       "instruction": "@tap [[Press]] the buttons for the full working.",
       "reveal": [
         {
@@ -605,13 +615,11 @@
       "instruction": "Find 20% of 150. Type the number only."
     },
     {
-      "prompt": "Write 60% as a fraction in simplest form",
+      "prompt": "Write 25% as a fraction in simplest form",
       "stepId": "RATIO-R.01/s1",
       "answer": "1/4",
       "accepted": [
-        "1/4",
-        "0.25",
-        "0.250"
+        "1/4"
       ],
       "instruction": "Write 25% as a fraction in simplest form."
     },
@@ -631,31 +639,31 @@
   "mistakes": [
     {
       "id": "RATIO-R.01/m1",
-      "did": "multiplied the amount by the percentage number and never divided by 100",
+      "did": "multiplied the amount by the percentage number and never divided by a hundred",
       "stepId": "RATIO-R.01/s1",
       "prereqNodeId": null,
-      "feedback": "A part cannot be bigger than the whole. 30% means 30 out of every 100, so divide by 100 as well."
+      "feedback": "A part cannot be bigger than the whole. Per cent means out of every hundred, so divide by a hundred as well."
     },
     {
       "id": "RATIO-R.01/m2",
-      "did": "wrote the percentage as 0.0p instead of p/100, so the answer came out ten times too small",
+      "did": "wrote the percentage with the decimal point in the wrong place",
       "stepId": "RATIO-R.01/s1",
       "prereqNodeId": "ROOT-decimals-to-hundredths",
-      "feedback": "30% is 30/100 = 0.30, not 0.03. One tenth of the amount is already bigger than your answer."
+      "feedback": "Per cent means hundredths. Write the percentage over a hundred, then check where the decimal point goes."
     },
     {
       "id": "RATIO-R.01/m3",
       "did": "divided by the bottom number and stopped, forgetting to multiply by the top number",
       "stepId": "RATIO-R.01/s3",
       "prereqNodeId": "ROOT-fraction-of-a-quantity",
-      "feedback": "Dividing by the bottom number gives one part out of a hundred. You need the top number of those parts."
+      "feedback": "Check the share you found. Write the percentage over a hundred and simplify it. Divide by the bottom number, then multiply by the top number. Then check what the question asks for."
     },
     {
       "id": "RATIO-R.01/m4",
       "did": "took the percentage number away from the amount instead of taking a share of it",
       "stepId": "RATIO-R.01/s1",
       "prereqNodeId": "ROOT-fraction-of-a-quantity",
-      "feedback": "A percentage of an amount is a share of it, not the amount minus the percentage number. 30% means 30 out of every 100."
+      "feedback": "A percentage of an amount is a share of it. Do not just take the percentage number away from the amount."
     }
   ],
   "nudges": [],
@@ -718,6 +726,11 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "44",
+          "42",
+          "34"
         ]
       },
       {
@@ -777,6 +790,12 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "56",
+          "54",
+          "65",
+          "45"
         ]
       },
       {
@@ -836,6 +855,11 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "36",
+          "34",
+          "53"
         ]
       },
       {
@@ -1005,6 +1029,11 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "30",
+          "28",
+          "92"
         ]
       },
       {
@@ -1064,6 +1093,11 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "30",
+          "28",
+          "92"
         ]
       },
       {
@@ -1123,6 +1157,13 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "53",
+          "51",
+          "62",
+          "42",
+          "25"
         ]
       },
       {
@@ -1184,6 +1225,11 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "54",
+          "52",
+          "35"
         ]
       },
       {
@@ -1302,6 +1348,13 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "59",
+          "57",
+          "68",
+          "48",
+          "85"
         ]
       },
       {
@@ -1361,6 +1414,13 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "118",
+          "116",
+          "127",
+          "107",
+          "171"
         ]
       },
       {
@@ -1473,6 +1533,11 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "37",
+          "35",
+          "63"
         ]
       },
       {
@@ -1591,6 +1656,9 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "94"
         ]
       },
       {
@@ -1650,6 +1718,13 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "119",
+          "117",
+          "128",
+          "108",
+          "181"
         ]
       },
       {
@@ -1709,6 +1784,13 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "83",
+          "81",
+          "92",
+          "72",
+          "28"
         ]
       },
       {
@@ -1768,6 +1850,14 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "35",
+          "33",
+          "43"
+        ],
+        "partials": [
+          "3400"
         ]
       },
       {
@@ -1880,6 +1970,10 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "23",
+          "21"
         ]
       },
       {
@@ -1939,6 +2033,14 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "22",
+          "20",
+          "12"
+        ],
+        "partials": [
+          "2100"
         ]
       },
       {
@@ -1998,6 +2100,13 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "31",
+          "29"
+        ],
+        "partials": [
+          "3000"
         ]
       },
       {
@@ -2057,6 +2166,13 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "118",
+          "116",
+          "127",
+          "107",
+          "171"
         ]
       },
       {
@@ -2116,6 +2232,13 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
+        ],
+        "partials": [
+          "2000"
         ]
       },
       {
@@ -2177,6 +2300,11 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "38",
+          "36",
+          "73"
         ]
       },
       {
@@ -2236,6 +2364,16 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "79",
+          "77",
+          "88",
+          "68",
+          "87"
+        ],
+        "partials": [
+          "7800"
         ]
       },
       {
@@ -2295,6 +2433,11 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "25",
+          "23",
+          "42"
         ]
       },
       {
@@ -2354,6 +2497,13 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "82",
+          "80",
+          "91",
+          "71",
+          "18"
         ]
       },
       {
@@ -2415,6 +2565,10 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "31",
+          "29"
         ]
       },
       {
@@ -2533,6 +2687,9 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "partials": [
+          "1000"
         ]
       },
       {
@@ -2592,6 +2749,13 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "86",
+          "84",
+          "95",
+          "75",
+          "58"
         ]
       },
       {
@@ -2651,6 +2815,13 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "55",
+          "53",
+          "64",
+          "44",
+          "45"
         ]
       },
       {
@@ -2711,6 +2882,12 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "101",
+          "99",
+          "110",
+          "90"
         ]
       },
       {
@@ -2770,6 +2947,13 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "58",
+          "56",
+          "67",
+          "47",
+          "75"
         ]
       },
       {
@@ -2829,6 +3013,11 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
         ]
       },
       {
@@ -2888,6 +3077,13 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "59",
+          "57",
+          "68",
+          "48",
+          "85"
         ]
       },
       {
@@ -2949,6 +3145,13 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "57",
+          "55",
+          "66",
+          "46",
+          "65"
         ]
       },
       {
@@ -3008,6 +3211,11 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "47",
+          "45",
+          "64"
         ]
       },
       {
@@ -3067,6 +3275,14 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "27",
+          "25",
+          "62"
+        ],
+        "partials": [
+          "2600"
         ]
       },
       {
@@ -3126,6 +3342,13 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "41",
+          "39"
+        ],
+        "partials": [
+          "4000"
         ]
       },
       {
@@ -3185,6 +3408,11 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "46",
+          "44",
+          "54"
         ]
       },
       {
@@ -3244,6 +3472,9 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "partials": [
+          "600"
         ]
       },
       {
@@ -3303,6 +3534,11 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "28",
+          "26",
+          "72"
         ]
       },
       {
@@ -3364,6 +3600,10 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "72"
         ]
       },
       {
@@ -3482,6 +3722,13 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "58",
+          "56",
+          "67",
+          "47",
+          "75"
         ]
       },
       {
@@ -3600,6 +3847,11 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "38",
+          "36",
+          "73"
         ]
       },
       {
@@ -3659,6 +3911,13 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "119",
+          "117",
+          "128",
+          "108",
+          "181"
         ]
       },
       {
@@ -3718,6 +3977,11 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
         ]
       },
       {
@@ -3769,6 +4033,11 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "22",
+          "20",
+          "12"
         ]
       },
       {
@@ -3889,6 +4158,11 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "44",
+          "42",
+          "34"
         ]
       },
       {
@@ -3950,6 +4224,11 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "39",
+          "37",
+          "83"
         ]
       },
       {
@@ -4009,6 +4288,10 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "23",
+          "21"
         ]
       },
       {
@@ -4070,6 +4353,13 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "22",
+          "12"
+        ],
+        "partials": [
+          "2100"
         ]
       },
       {
@@ -4129,6 +4419,14 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "29",
+          "27",
+          "82"
+        ],
+        "partials": [
+          "2800"
         ]
       },
       {
@@ -4188,6 +4486,13 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "70",
+          "68",
+          "79",
+          "59",
+          "96"
         ]
       }
     ],
@@ -4249,6 +4554,18 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "127",
+          "125",
+          "136",
+          "116",
+          "216",
+          "162"
+        ],
+        "partials": [
+          "14",
+          "12600"
         ]
       },
       {
@@ -4312,6 +4629,17 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "131",
+          "129",
+          "140",
+          "120",
+          "310",
+          "103"
+        ],
+        "partials": [
+          "13000"
         ]
       },
       {
@@ -4382,6 +4710,16 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "141",
+          "139",
+          "150",
+          "410",
+          "104"
+        ],
+        "partials": [
+          "14000"
         ]
       },
       {
@@ -4441,6 +4779,14 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "124",
+          "122",
+          "133",
+          "113",
+          "213",
+          "132"
         ]
       },
       {
@@ -4504,6 +4850,16 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "107",
+          "105",
+          "116",
+          "96",
+          "160"
+        ],
+        "partials": [
+          "10600"
         ]
       },
       {
@@ -4574,6 +4930,14 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "41",
+          "39"
+        ],
+        "partials": [
+          "20",
+          "4000"
         ]
       },
       {
@@ -4637,6 +5001,17 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "154",
+          "152",
+          "163",
+          "143",
+          "513",
+          "135"
+        ],
+        "partials": [
+          "15300"
         ]
       },
       {
@@ -4707,6 +5082,17 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "181",
+          "179",
+          "190",
+          "170",
+          "810",
+          "108"
+        ],
+        "partials": [
+          "60"
         ]
       },
       {
@@ -4766,6 +5152,16 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "78",
+          "76",
+          "87",
+          "67"
+        ],
+        "partials": [
+          "11",
+          "7700"
         ]
       },
       {
@@ -4829,6 +5225,15 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "81",
+          "79",
+          "90",
+          "70"
+        ],
+        "partials": [
+          "8000"
         ]
       },
       {
@@ -4899,6 +5304,13 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "41",
+          "39"
+        ],
+        "partials": [
+          "4000"
         ]
       },
       {
@@ -5013,6 +5425,15 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "67",
+          "65",
+          "76",
+          "56"
+        ],
+        "partials": [
+          "6600"
         ]
       },
       {
@@ -5083,6 +5504,13 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "52",
+          "50",
+          "61",
+          "41",
+          "15"
         ]
       },
       {
@@ -5142,6 +5570,11 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "37",
+          "35",
+          "63"
         ]
       },
       {
@@ -5201,6 +5634,16 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "85",
+          "83",
+          "94",
+          "74",
+          "48"
+        ],
+        "partials": [
+          "12"
         ]
       },
       {
@@ -5260,6 +5703,15 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "49",
+          "47",
+          "84"
+        ],
+        "partials": [
+          "16",
+          "4800"
         ]
       },
       {
@@ -5319,6 +5771,14 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "43",
+          "41",
+          "24"
+        ],
+        "partials": [
+          "14"
         ]
       },
       {
@@ -5382,6 +5842,16 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "87",
+          "85",
+          "96",
+          "76",
+          "68"
+        ],
+        "partials": [
+          "43"
         ]
       },
       {
@@ -5452,6 +5922,16 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "113",
+          "111",
+          "122",
+          "102",
+          "121"
+        ],
+        "partials": [
+          "56"
         ]
       },
       {
@@ -5515,6 +5995,15 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "100",
+          "98",
+          "109",
+          "89"
+        ],
+        "partials": [
+          "9900"
         ]
       },
       {
@@ -5585,6 +6074,14 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "25",
+          "23",
+          "42"
+        ],
+        "partials": [
+          "2400"
         ]
       },
       {
@@ -5648,6 +6145,16 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "97",
+          "95",
+          "106",
+          "86",
+          "69"
+        ],
+        "partials": [
+          "32"
         ]
       },
       {
@@ -5718,6 +6225,16 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "118",
+          "116",
+          "127",
+          "107",
+          "171"
+        ],
+        "partials": [
+          "11700"
         ]
       },
       {
@@ -5777,6 +6294,11 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "46",
+          "44",
+          "54"
         ]
       },
       {
@@ -5836,6 +6358,16 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "118",
+          "116",
+          "127",
+          "107",
+          "171"
+        ],
+        "partials": [
+          "11700"
         ]
       },
       {
@@ -5895,6 +6427,11 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "28",
+          "26",
+          "72"
         ]
       },
       {
@@ -5958,6 +6495,16 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "119",
+          "117",
+          "128",
+          "108",
+          "181"
+        ],
+        "partials": [
+          "59"
         ]
       },
       {
@@ -6028,6 +6575,17 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "277",
+          "275",
+          "286",
+          "266",
+          "726",
+          "267"
+        ],
+        "partials": [
+          "138"
         ]
       },
       {
@@ -6146,6 +6704,11 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "22",
+          "20",
+          "12"
         ]
       },
       {
@@ -6209,6 +6772,16 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "94",
+          "92",
+          "103",
+          "83",
+          "39"
+        ],
+        "partials": [
+          "9300"
         ]
       },
       {
@@ -6279,6 +6852,13 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "31",
+          "29"
+        ],
+        "partials": [
+          "10"
         ]
       },
       {
@@ -6397,6 +6977,15 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "91",
+          "89",
+          "100",
+          "80"
+        ],
+        "partials": [
+          "10"
         ]
       },
       {
@@ -6456,6 +7045,14 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "40",
+          "38",
+          "93"
+        ],
+        "partials": [
+          "3900"
         ]
       },
       {
@@ -6515,6 +7112,16 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "85",
+          "83",
+          "94",
+          "74",
+          "48"
+        ],
+        "partials": [
+          "12"
         ]
       },
       {
@@ -6574,6 +7181,17 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "136",
+          "134",
+          "145",
+          "125",
+          "315",
+          "153"
+        ],
+        "partials": [
+          "13500"
         ]
       },
       {
@@ -6637,6 +7255,14 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "25",
+          "23",
+          "42"
+        ],
+        "partials": [
+          "2400"
         ]
       },
       {
@@ -6707,6 +7333,15 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "67",
+          "65",
+          "76",
+          "56"
+        ],
+        "partials": [
+          "6600"
         ]
       },
       {
@@ -6766,6 +7401,16 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "109",
+          "107",
+          "118",
+          "98",
+          "180"
+        ],
+        "partials": [
+          "10800"
         ]
       },
       {
@@ -6825,6 +7470,18 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "136",
+          "134",
+          "145",
+          "125",
+          "315",
+          "153"
+        ],
+        "partials": [
+          "15",
+          "13500"
         ]
       },
       {
@@ -6884,6 +7541,13 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "52",
+          "50",
+          "61",
+          "41",
+          "15"
         ]
       },
       {
@@ -6947,6 +7611,13 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
+        ],
+        "partials": [
+          "2000"
         ]
       },
       {
@@ -7017,6 +7688,18 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "137",
+          "135",
+          "146",
+          "126",
+          "316",
+          "163"
+        ],
+        "partials": [
+          "68",
+          "13600"
         ]
       },
       {
@@ -7076,6 +7759,11 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "36",
+          "34",
+          "53"
         ]
       },
       {
@@ -7135,6 +7823,16 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "57",
+          "55",
+          "66",
+          "46",
+          "65"
+        ],
+        "partials": [
+          "5600"
         ]
       },
       {
@@ -7194,6 +7892,9 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "partials": [
+          "4"
         ]
       },
       {
@@ -7253,6 +7954,17 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "170",
+          "168",
+          "179",
+          "159",
+          "619",
+          "196"
+        ],
+        "partials": [
+          "16900"
         ]
       },
       {
@@ -7312,6 +8024,16 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "106",
+          "104",
+          "115",
+          "95",
+          "150"
+        ],
+        "partials": [
+          "35"
         ]
       },
       {
@@ -7375,6 +8097,16 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "59",
+          "57",
+          "68",
+          "48",
+          "85"
+        ],
+        "partials": [
+          "5800"
         ]
       },
       {
@@ -7445,6 +8177,13 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
+        ],
+        "partials": [
+          "2000"
         ]
       },
       {
@@ -7508,6 +8247,13 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "75",
+          "73",
+          "84",
+          "64",
+          "47"
         ]
       },
       {
@@ -7578,6 +8324,13 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "63",
+          "61",
+          "72",
+          "52",
+          "26"
         ]
       },
       {
@@ -7711,6 +8464,13 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "52",
+          "50",
+          "61",
+          "41",
+          "15"
         ]
       },
       {
@@ -7770,6 +8530,15 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "91",
+          "89",
+          "100",
+          "80"
+        ],
+        "partials": [
+          "10"
         ]
       },
       {
@@ -7829,6 +8598,17 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "370",
+          "368",
+          "379",
+          "359",
+          "639",
+          "396"
+        ],
+        "partials": [
+          "36900"
         ]
       },
       {
@@ -7888,6 +8668,15 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "100",
+          "98",
+          "109",
+          "89"
+        ],
+        "partials": [
+          "9900"
         ]
       },
       {
@@ -7951,6 +8740,11 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "48",
+          "46",
+          "74"
         ]
       }
     ],
@@ -8016,6 +8810,13 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "77",
+          "75",
+          "86",
+          "66",
+          "67"
         ]
       },
       {
@@ -8086,6 +8887,13 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "305",
+          "303",
+          "314",
+          "294",
+          "340"
         ]
       },
       {
@@ -8163,6 +8971,14 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "329",
+          "327",
+          "338",
+          "318",
+          "238",
+          "382"
         ]
       },
       {
@@ -8226,6 +9042,17 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "281",
+          "279",
+          "290",
+          "270",
+          "820",
+          "208"
+        ],
+        "partials": [
+          "40"
         ]
       },
       {
@@ -8296,11 +9123,18 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "121",
+          "119",
+          "130",
+          "110",
+          "102"
         ]
       },
       {
         "id": "RATIO-R.01/f2-01.3",
-        "prompt": "A duka has 400 tins of cooking fat. On Monday 70% of the tins were sold.\n(c) Next week the duka gets a new stock of 110 tins. 70% of that stock is sold. How many tins are left? Type the number only.",
+        "prompt": "A duka has 400 tins of cooking fat. On Monday 70% of the tins were sold.\n(c) Next week the duka gets a new stock of 110 tins. 70% of that stock is sold. How many tins of the new stock are left? Type the number only.",
         "group": "RATIO-R.01/f2-01",
         "part": 3,
         "parts": 3,
@@ -8373,6 +9207,10 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "34",
+          "32"
         ]
       },
       {
@@ -8436,6 +9274,11 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "29",
+          "27",
+          "82"
         ]
       },
       {
@@ -8506,11 +9349,18 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "85",
+          "83",
+          "94",
+          "74",
+          "48"
         ]
       },
       {
         "id": "RATIO-R.01/f3-01.3",
-        "prompt": "A duka has 112 tins of cooking fat. On Monday 25% of the tins were sold.\n(c) Next week the duka gets a new stock of 260 tins. 25% of that stock is sold. How many tins are left? Type the number only.",
+        "prompt": "A duka has 112 tins of cooking fat. On Monday 25% of the tins were sold.\n(c) Next week the duka gets a new stock of 260 tins. 25% of that stock is sold. How many tins of the new stock are left? Type the number only.",
         "group": "RATIO-R.01/f3-01",
         "part": 3,
         "parts": 3,
@@ -8583,6 +9433,13 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "194",
+          "205",
+          "185",
+          "915",
+          "159"
         ]
       },
       {
@@ -8648,6 +9505,13 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "226",
+          "224",
+          "235",
+          "215",
+          "252"
         ]
       },
       {
@@ -8722,6 +9586,11 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "46",
+          "44",
+          "54"
         ]
       },
       {
@@ -8803,6 +9672,18 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "514",
+          "512",
+          "523",
+          "503",
+          "153",
+          "531"
+        ],
+        "partials": [
+          "57",
+          "51300"
         ]
       },
       {
@@ -8866,6 +9747,13 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "31",
+          "29"
+        ],
+        "partials": [
+          "10"
         ]
       },
       {
@@ -8936,11 +9824,17 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "71",
+          "69",
+          "80",
+          "60"
         ]
       },
       {
         "id": "RATIO-R.01/f5-01.3",
-        "prompt": "A duka has 100 tins of cooking fat. On Monday 30% of the tins were sold.\n(c) Next week the duka gets a new stock of 270 tins. 30% of that stock is sold. How many tins are left? Type the number only.",
+        "prompt": "A duka has 100 tins of cooking fat. On Monday 30% of the tins were sold.\n(c) Next week the duka gets a new stock of 270 tins. 30% of that stock is sold. How many tins of the new stock are left? Type the number only.",
         "group": "RATIO-R.01/f5-01",
         "part": 3,
         "parts": 3,
@@ -9013,6 +9907,14 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "190",
+          "188",
+          "199",
+          "179",
+          "819",
+          "198"
         ]
       },
       {
@@ -9078,6 +9980,12 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "91",
+          "89",
+          "100",
+          "80"
         ]
       },
       {
@@ -9152,6 +10060,11 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "46",
+          "44",
+          "54"
         ]
       },
       {
@@ -9232,6 +10145,14 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "76",
+          "74",
+          "57"
+        ],
+        "partials": [
+          "7500"
         ]
       },
       {
@@ -9295,6 +10216,15 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "91",
+          "89",
+          "100",
+          "80"
+        ],
+        "partials": [
+          "9000"
         ]
       },
       {
@@ -9365,6 +10295,13 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "136",
+          "134",
+          "145",
+          "125",
+          "153"
         ]
       },
       {
@@ -9442,6 +10379,14 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "379",
+          "377",
+          "388",
+          "368",
+          "738",
+          "387"
         ]
       },
       {
@@ -9575,11 +10520,14 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "98"
         ]
       },
       {
         "id": "RATIO-R.01/f8-01.3",
-        "prompt": "A duka has 110 tins of cooking fat. On Monday 10% of the tins were sold.\n(c) Next week the duka gets a new stock of 170 tins. 10% of that stock is sold. How many tins are left? Type the number only.",
+        "prompt": "A duka has 110 tins of cooking fat. On Monday 10% of the tins were sold.\n(c) Next week the duka gets a new stock of 170 tins. 10% of that stock is sold. How many tins of the new stock are left? Type the number only.",
         "group": "RATIO-R.01/f8-01",
         "part": 3,
         "parts": 3,
@@ -9652,6 +10600,14 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "154",
+          "152",
+          "163",
+          "143",
+          "513",
+          "135"
         ]
       },
       {
@@ -9715,6 +10671,14 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "25",
+          "23",
+          "42"
+        ],
+        "partials": [
+          "2400"
         ]
       },
       {
@@ -9785,11 +10749,18 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "57",
+          "55",
+          "66",
+          "46",
+          "65"
         ]
       },
       {
         "id": "RATIO-R.01/f9-01.3",
-        "prompt": "A duka has 80 tins of cooking fat. On Monday 30% of the tins were sold.\n(c) Next week the duka gets a new stock of 390 tins. 30% of that stock is sold. How many tins are left? Type the number only.",
+        "prompt": "A duka has 80 tins of cooking fat. On Monday 30% of the tins were sold.\n(c) Next week the duka gets a new stock of 390 tins. 30% of that stock is sold. How many tins of the new stock are left? Type the number only.",
         "group": "RATIO-R.01/f9-01",
         "part": 3,
         "parts": 3,
@@ -9862,6 +10833,14 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "274",
+          "272",
+          "283",
+          "263",
+          "723",
+          "237"
         ]
       },
       {
@@ -9925,6 +10904,11 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "46",
+          "44",
+          "54"
         ]
       },
       {
@@ -9995,11 +10979,15 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "31",
+          "29"
         ]
       },
       {
         "id": "RATIO-R.01/f10-01.3",
-        "prompt": "A duka has 75 tins of cooking fat. On Monday 60% of the tins were sold.\n(c) Next week the duka gets a new stock of 120 tins. 60% of that stock is sold. How many tins are left? Type the number only.",
+        "prompt": "A duka has 75 tins of cooking fat. On Monday 60% of the tins were sold.\n(c) Next week the duka gets a new stock of 120 tins. 60% of that stock is sold. How many tins of the new stock are left? Type the number only.",
         "group": "RATIO-R.01/f10-01",
         "part": 3,
         "parts": 3,
@@ -10072,6 +11060,9 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "84"
         ]
       },
       {
@@ -10135,6 +11126,13 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
+        ],
+        "partials": [
+          "2000"
         ]
       },
       {
@@ -10205,6 +11203,12 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "181",
+          "179",
+          "810",
+          "108"
         ]
       },
       {
@@ -10282,6 +11286,14 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "316",
+          "314",
+          "325",
+          "305",
+          "135",
+          "351"
         ]
       },
       {
@@ -10345,6 +11357,15 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "109",
+          "107",
+          "118",
+          "98"
+        ],
+        "partials": [
+          "10800"
         ]
       },
       {
@@ -10415,6 +11436,14 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "253",
+          "251",
+          "262",
+          "242",
+          "522",
+          "225"
         ]
       },
       {
@@ -10492,6 +11521,14 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "414",
+          "412",
+          "423",
+          "403",
+          "143",
+          "431"
         ]
       },
       {
@@ -10557,6 +11594,17 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "151",
+          "149",
+          "160",
+          "140",
+          "510",
+          "105"
+        ],
+        "partials": [
+          "15000"
         ]
       },
       {
@@ -10711,6 +11759,15 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "115",
+          "124",
+          "104",
+          "141"
+        ],
+        "partials": [
+          "38"
         ]
       },
       {
@@ -10776,6 +11833,17 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "181",
+          "179",
+          "190",
+          "170",
+          "810",
+          "108"
+        ],
+        "partials": [
+          "18000"
         ]
       },
       {
@@ -10850,6 +11918,11 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "46",
+          "44",
+          "54"
         ]
       },
       {
@@ -10930,6 +12003,18 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "388",
+          "386",
+          "397",
+          "377",
+          "837",
+          "378"
+        ],
+        "partials": [
+          "43",
+          "38700"
         ]
       },
       {
@@ -10995,6 +12080,16 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "85",
+          "83",
+          "94",
+          "74",
+          "48"
+        ],
+        "partials": [
+          "8400"
         ]
       },
       {
@@ -11069,6 +12164,9 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "24"
         ]
       },
       {
@@ -11149,6 +12247,14 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "163",
+          "172",
+          "612"
+        ],
+        "partials": [
+          "16200"
         ]
       },
       {
@@ -11212,6 +12318,13 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "45",
+          "43"
+        ],
+        "partials": [
+          "4400"
         ]
       },
       {
@@ -11282,6 +12395,12 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "67",
+          "65",
+          "76",
+          "56"
         ]
       },
       {
@@ -11359,6 +12478,12 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "109",
+          "107",
+          "118",
+          "98"
         ]
       },
       {
@@ -11422,6 +12547,11 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "35",
+          "33",
+          "43"
         ]
       },
       {
@@ -11492,6 +12622,11 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "35",
+          "33",
+          "43"
         ]
       },
       {
@@ -11561,6 +12696,10 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "24",
+          "32"
         ]
       },
       {
@@ -11624,6 +12763,13 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "76",
+          "74",
+          "85",
+          "65",
+          "57"
         ]
       },
       {
@@ -11694,6 +12840,12 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "301",
+          "299",
+          "310",
+          "290"
         ]
       },
       {
@@ -11771,6 +12923,12 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "345",
+          "343",
+          "354",
+          "334"
         ]
       },
       {
@@ -11826,6 +12984,11 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "22",
+          "20",
+          "12"
         ]
       },
       {
@@ -11888,11 +13051,16 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "22",
+          "20",
+          "12"
         ]
       },
       {
         "id": "RATIO-R.01/f19-01.3",
-        "prompt": "A duka has 42 tins of cooking fat. On Monday 50% of the tins were sold.\n(c) Next week the duka gets a new stock of 136 tins. 50% of that stock is sold. How many tins are left? Type the number only.",
+        "prompt": "A duka has 42 tins of cooking fat. On Monday 50% of the tins were sold.\n(c) Next week the duka gets a new stock of 136 tins. 50% of that stock is sold. How many tins of the new stock are left? Type the number only.",
         "group": "RATIO-R.01/f19-01",
         "part": 3,
         "parts": 3,
@@ -11965,6 +13133,12 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "69",
+          "67",
+          "78",
+          "58"
         ]
       },
       {
@@ -12028,6 +13202,14 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "39",
+          "37",
+          "83"
+        ],
+        "partials": [
+          "19"
         ]
       },
       {
@@ -12098,11 +13280,18 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "58",
+          "56",
+          "67",
+          "47",
+          "75"
         ]
       },
       {
         "id": "RATIO-R.01/f20-01.3",
-        "prompt": "A duka has 95 tins of cooking fat. On Monday 40% of the tins were sold.\n(c) Next week the duka gets a new stock of 20 tins. 40% of that stock is sold. How many tins are left? Type the number only.",
+        "prompt": "A duka has 95 tins of cooking fat. On Monday 40% of the tins were sold.\n(c) Next week the duka gets a new stock of 20 tins. 40% of that stock is sold. How many tins of the new stock are left? Type the number only.",
         "group": "RATIO-R.01/f20-01",
         "part": 3,
         "parts": 3,
@@ -12250,6 +13439,13 @@
               "ROOT-fraction-of-a-quantity"
             ]
           }
+        ],
+        "nearOk": [
+          "45",
+          "43"
+        ],
+        "partials": [
+          "4400"
         ]
       }
     ],

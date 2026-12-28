@@ -163,6 +163,7 @@
    }
   },
   {
+   "steps": ["s2"],
    "instruction": "@point [[Pick]] the sign you got.",
    "big": [
     [
@@ -351,6 +352,7 @@
    }
   },
   {
+   "steps": ["s2"],
    "instruction": "@point When did you get plus? [[Pick]].",
    "size": "sm",
    "big": [
@@ -646,6 +648,7 @@
    }
   },
   {
+   "steps": ["s2"],
    "id": "plus-twin",
    "twinOf": "not-plus-lure",
    "instruction": "@point [[Pick]] the one with a plus answer.",
@@ -668,6 +671,7 @@
    }
   },
   {
+   "steps": ["s2"],
    "id": "not-plus-lure",
    "lure": true,
    "instruction": "@point [[Pick]] the one that is NOT plus.",

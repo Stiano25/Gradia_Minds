@@ -20,7 +20,7 @@
       "reveals": [
         "ROOT-mixed-numbers-to-improper-fractions"
       ],
-      "feedback": "Turn both mixed numbers into improper fractions first, then divide those."
+      "feedback": "Turn every mixed number into an improper fraction first, then divide."
     },
     {
       "id": "FRAC-7.11/m2",
@@ -48,6 +48,15 @@
         "FRAC-7.10"
       ],
       "feedback": "Flip only the second fraction. Flipping both makes the answer far too small."
+    },
+    {
+      "id": "FRAC-7.11/m5",
+      "did": "did not turn the division into the whole number the story needs",
+      "step": "FRAC-7.11/s4",
+      "reveals": [
+        "FRAC-7.11"
+      ],
+      "feedback": "The question needs a whole number. Think about what happens to the part left over."
     }
   ],
   "questions": [
@@ -182,7 +191,7 @@
           "why": {
             "FRAC-7.11/s1": "As improper fractions: 1 1/2 = 3/2 and 2 = 2/1.",
             "FRAC-7.11/s2": "1 1/2 = 3/2. Keep 3/2, flip 2 to 1/2, and multiply.",
-            "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+            "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
             "FRAC-7.11/s4": "Your answer 3/4 is less than 1, so it stays a fraction."
           },
           "answer": {
@@ -284,7 +293,7 @@
           "why": {
             "FRAC-7.11/s1": "As improper fractions: 2 1/2 = 5/2 and 3 = 3/1.",
             "FRAC-7.11/s2": "2 1/2 = 5/2. Keep 5/2, flip 3 to 1/3, and multiply.",
-            "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+            "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
             "FRAC-7.11/s4": "Your answer 5/6 is less than 1, so it stays a fraction."
           },
           "answer": {
@@ -599,7 +608,7 @@
           "why": {
             "FRAC-7.11/s1": "As improper fractions: 1 1/2 = 3/2 and 1 2/3 = 5/3.",
             "FRAC-7.11/s2": "1 1/2 = 3/2. Keep 3/2, flip 1 2/3 to 3/5, and multiply.",
-            "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+            "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
             "FRAC-7.11/s4": "Your answer 9/10 is less than 1, so it stays a fraction."
           },
           "answer": {
@@ -804,7 +813,7 @@
           "why": {
             "FRAC-7.11/s1": "As improper fractions: 1 1/2 = 3/2 and 2/3.",
             "FRAC-7.11/s2": "1 1/2 = 3/2. Keep 3/2, flip 2/3 to 3/2, and multiply.",
-            "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+            "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
             "FRAC-7.11/s4": "1 1/2 ÷ 2/3 = 9/4, which is the mixed number 2 1/4."
           },
           "answer": {
@@ -873,29 +882,29 @@
       "templateId": "FRAC-7.11/t-std-wire-word",
       "kind": "word",
       "wording": "How many pieces",
-      "context": "wire-5-3-5-3",
+      "context": "wire-19-4-3-2",
       "params": {
         "a": {
-          "w": 1,
-          "n": 2,
-          "d": 3
+          "w": 4,
+          "n": 3,
+          "d": 4
         },
         "b": {
           "w": 1,
-          "n": 2,
-          "d": 3
+          "n": 1,
+          "d": 2
         }
       },
-      "stem": "Imagine a roll of fencing wire is 1 2/3 metres long. It is cut into pieces 1 2/3 metres long.",
+      "stem": "Imagine a roll of fencing wire is 4 3/4 metres long. It is cut into pieces 1 1/2 metres long.",
       "parts": [
         {
           "label": null,
-          "prompt": "How many pieces can be cut from the roll? Type the answer.",
+          "prompt": "How many full pieces can be cut from the roll? Type the answer.",
           "why": {
-            "FRAC-7.11/s1": "As improper fractions: 1 2/3 = 5/3 and 1 2/3 = 5/3.",
-            "FRAC-7.11/s2": "1 2/3 = 5/3. Keep 5/3, flip 1 2/3 to 3/5, and multiply.",
+            "FRAC-7.11/s1": "As improper fractions: 4 3/4 = 19/4 and 1 1/2 = 3/2.",
+            "FRAC-7.11/s2": "4 3/4 = 19/4. Keep 19/4, flip 1 1/2 to 2/3, and multiply.",
             "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-            "FRAC-7.11/s4": "Your answer came out as the whole number 1, so no mixed number was needed."
+            "FRAC-7.11/s4": "4 3/4 ÷ 1 1/2 = 3 1/6. Only full ones count, so the answer is 3."
           },
           "unit": {
             "want": "pieces",
@@ -904,6 +913,124 @@
               "KSh",
               "kg",
               "pieces"
+            ]
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 1
+            },
+            "display": "3",
+            "display_sup": "3"
+          },
+          "accepted": [
+            "3",
+            "3.0",
+            "+3",
+            "3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 19,
+                "d": 6
+              },
+              "display": "3 1/6",
+              "mistakeId": "FRAC-7.11/m5",
+              "reveals": [
+                "FRAC-7.11"
+              ],
+              "failingStep": "FRAC-7.11/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 4,
+                "d": 1
+              },
+              "display": "4",
+              "mistakeId": "FRAC-7.11/m5",
+              "reveals": [
+                "FRAC-7.11"
+              ],
+              "failingStep": "FRAC-7.11/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 11,
+                "d": 2
+              },
+              "display": "5 1/2",
+              "mistakeId": "FRAC-7.11/m1",
+              "reveals": [
+                "ROOT-mixed-numbers-to-improper-fractions"
+              ],
+              "failingStep": "FRAC-7.11/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 2
+              },
+              "display": "1/2",
+              "mistakeId": "FRAC-7.11/m1",
+              "reveals": [
+                "ROOT-mixed-numbers-to-improper-fractions"
+              ],
+              "failingStep": "FRAC-7.11/s1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FRAC-7.11/q10",
+      "nodeId": "FRAC-7.11",
+      "band": "exam",
+      "templateId": "FRAC-7.11/t-exam-juice",
+      "kind": "word",
+      "wording": "Cups from a jug",
+      "context": "juice-5-4-2-3",
+      "params": {
+        "a": {
+          "w": 1,
+          "n": 1,
+          "d": 4
+        },
+        "b": {
+          "w": 0,
+          "n": 2,
+          "d": 3
+        },
+        "b2": {
+          "w": 0,
+          "n": 1,
+          "d": 4
+        }
+      },
+      "stem": "Imagine a jug holds 1 1/4 litres of juice. Each cup holds 2/3 of a litre.",
+      "parts": [
+        {
+          "label": "a",
+          "prompt": "How many full cups can be filled from the jug? Type the answer.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.11/s1": "As improper fractions: 1 1/4 = 5/4 and 2/3.",
+            "FRAC-7.11/s2": "1 1/4 = 5/4. Keep 5/4, flip 2/3 to 3/2, and multiply.",
+            "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
+            "FRAC-7.11/s4": "1 1/4 ÷ 2/3 = 1 7/8. Only full ones count, so the answer is 1."
+          },
+          "unit": {
+            "want": "cups",
+            "choices": [
+              "kg",
+              "KSh",
+              "litres",
+              "cups"
             ]
           },
           "answer": {
@@ -925,358 +1052,36 @@
             {
               "value": {
                 "t": "rat",
+                "n": 15,
+                "d": 8
+              },
+              "display": "1 7/8",
+              "mistakeId": "FRAC-7.11/m5",
+              "reveals": [
+                "FRAC-7.11"
+              ],
+              "failingStep": "FRAC-7.11/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
                 "n": 2,
                 "d": 1
               },
               "display": "2",
-              "mistakeId": "FRAC-7.11/m1",
+              "mistakeId": "FRAC-7.11/m5",
               "reveals": [
-                "ROOT-mixed-numbers-to-improper-fractions"
+                "FRAC-7.11"
               ],
-              "failingStep": "FRAC-7.11/s1"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 2,
-                "d": 5
-              },
-              "display": "2/5",
-              "mistakeId": "FRAC-7.11/m1",
-              "reveals": [
-                "ROOT-mixed-numbers-to-improper-fractions"
-              ],
-              "failingStep": "FRAC-7.11/s1"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 25,
-                "d": 9
-              },
-              "display": "2 7/9",
-              "mistakeId": "FRAC-7.11/m2",
-              "reveals": [
-                "FRAC-7.10"
-              ],
-              "failingStep": "FRAC-7.11/s2"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 9,
-                "d": 25
-              },
-              "display": "9/25",
-              "mistakeId": "FRAC-7.11/m4",
-              "reveals": [
-                "FRAC-7.10"
-              ],
-              "failingStep": "FRAC-7.11/s2"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "FRAC-7.11/q10",
-      "nodeId": "FRAC-7.11",
-      "band": "exam",
-      "templateId": "FRAC-7.11/t-exam-juice",
-      "kind": "word",
-      "wording": "Cups from a jug",
-      "context": "juice-4-3-1-3",
-      "params": {
-        "a": {
-          "w": 1,
-          "n": 1,
-          "d": 3
-        },
-        "b": {
-          "w": 0,
-          "n": 1,
-          "d": 3
-        },
-        "b2": {
-          "w": 0,
-          "n": 1,
-          "d": 4
-        }
-      },
-      "stem": "Imagine a jug holds 1 1/3 litres of juice. Each cup holds 1/3 of a litre.",
-      "parts": [
-        {
-          "label": "a",
-          "prompt": "How many cups can be filled from the jug? Type the answer.",
-          "marks": 2,
-          "why": {
-            "FRAC-7.11/s1": "As improper fractions: 1 1/3 = 4/3 and 1/3.",
-            "FRAC-7.11/s2": "1 1/3 = 4/3. Keep 4/3, flip 1/3 to 3/1, and multiply.",
-            "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-            "FRAC-7.11/s4": "Your answer came out as the whole number 4, so no mixed number was needed."
-          },
-          "unit": {
-            "want": "cups",
-            "choices": [
-              "kg",
-              "KSh",
-              "litres",
-              "cups"
-            ]
-          },
-          "answer": {
-            "value": {
-              "t": "rat",
-              "n": 4,
-              "d": 1
-            },
-            "display": "4",
-            "display_sup": "4"
-          },
-          "accepted": [
-            "4",
-            "4.0",
-            "+4",
-            "4.00"
-          ],
-          "distractors": [
-            {
-              "value": {
-                "t": "rat",
-                "n": 1,
-                "d": 1
-              },
-              "display": "1",
-              "mistakeId": "FRAC-7.11/m1",
-              "reveals": [
-                "ROOT-mixed-numbers-to-improper-fractions"
-              ],
-              "failingStep": "FRAC-7.11/s1"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 4,
-                "d": 9
-              },
-              "display": "4/9",
-              "mistakeId": "FRAC-7.11/m2",
-              "reveals": [
-                "FRAC-7.10"
-              ],
-              "failingStep": "FRAC-7.11/s2"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 1,
-                "d": 4
-              },
-              "display": "1/4",
-              "mistakeId": "FRAC-7.11/m3",
-              "reveals": [
-                "FRAC-7.10"
-              ],
-              "failingStep": "FRAC-7.11/s2"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 9,
-                "d": 4
-              },
-              "display": "2 1/4",
-              "mistakeId": "FRAC-7.11/m4",
-              "reveals": [
-                "FRAC-7.10"
-              ],
-              "failingStep": "FRAC-7.11/s2"
-            }
-          ]
-        },
-        {
-          "label": "b",
-          "prompt": "How many cups could be filled if each cup held 1/4 of a litre?",
-          "marks": 2,
-          "why": {
-            "FRAC-7.11/s1": "As improper fractions: 1 1/3 = 4/3 and 1/4.",
-            "FRAC-7.11/s2": "1 1/3 = 4/3. Keep 4/3, flip 1/4 to 4/1, and multiply.",
-            "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-            "FRAC-7.11/s4": "1 1/3 ÷ 1/4 = 16/3, which is the mixed number 5 1/3."
-          },
-          "unit": {
-            "want": "cups",
-            "choices": [
-              "kg",
-              "KSh",
-              "cups",
-              "litres"
-            ]
-          },
-          "answer": {
-            "value": {
-              "t": "rat",
-              "n": 16,
-              "d": 3
-            },
-            "display": "5 1/3",
-            "display_sup": "5 1/3"
-          },
-          "accepted": [
-            "16/3",
-            "5 1/3"
-          ],
-          "distractors": [
-            {
-              "value": {
-                "t": "rat",
-                "n": 4,
-                "d": 3
-              },
-              "display": "1 1/3",
-              "mistakeId": "FRAC-7.11/m1",
-              "reveals": [
-                "ROOT-mixed-numbers-to-improper-fractions"
-              ],
-              "failingStep": "FRAC-7.11/s1"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 1,
-                "d": 3
-              },
-              "display": "1/3",
-              "mistakeId": "FRAC-7.11/m2",
-              "reveals": [
-                "FRAC-7.10"
-              ],
-              "failingStep": "FRAC-7.11/s2"
+              "failingStep": "FRAC-7.11/s4"
             },
             {
               "value": {
                 "t": "rat",
                 "n": 3,
-                "d": 16
+                "d": 8
               },
-              "display": "3/16",
-              "mistakeId": "FRAC-7.11/m3",
-              "reveals": [
-                "FRAC-7.10"
-              ],
-              "failingStep": "FRAC-7.11/s2"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 3,
-                "d": 1
-              },
-              "display": "3",
-              "mistakeId": "FRAC-7.11/m4",
-              "reveals": [
-                "FRAC-7.10"
-              ],
-              "failingStep": "FRAC-7.11/s2"
-            }
-          ]
-        }
-      ],
-      "marksTotal": 4
-    },
-    {
-      "id": "FRAC-7.11/q11",
-      "nodeId": "FRAC-7.11",
-      "band": "exam",
-      "templateId": "FRAC-7.11/t-exam-wire",
-      "kind": "word",
-      "wording": "Pieces of wire",
-      "context": "wire2-5-3-3-2",
-      "params": {
-        "a": {
-          "w": 1,
-          "n": 2,
-          "d": 3
-        },
-        "b": {
-          "w": 1,
-          "n": 1,
-          "d": 2
-        },
-        "b2": {
-          "w": 1,
-          "n": 1,
-          "d": 3
-        }
-      },
-      "stem": "Imagine a roll of fencing wire is 1 2/3 metres long. Pieces of 1 1/2 metres are cut from it.",
-      "parts": [
-        {
-          "label": "a",
-          "prompt": "How many pieces are cut from the roll? Type the answer.",
-          "marks": 2,
-          "why": {
-            "FRAC-7.11/s1": "As improper fractions: 1 2/3 = 5/3 and 1 1/2 = 3/2.",
-            "FRAC-7.11/s2": "1 2/3 = 5/3. Keep 5/3, flip 1 1/2 to 2/3, and multiply.",
-            "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-            "FRAC-7.11/s4": "1 2/3 ÷ 1 1/2 = 10/9, which is the mixed number 1 1/9."
-          },
-          "unit": {
-            "want": "pieces",
-            "choices": [
-              "kg",
-              "KSh",
-              "pieces",
-              "m"
-            ]
-          },
-          "answer": {
-            "value": {
-              "t": "rat",
-              "n": 10,
-              "d": 9
-            },
-            "display": "1 1/9",
-            "display_sup": "1 1/9"
-          },
-          "accepted": [
-            "10/9",
-            "1 1/9"
-          ],
-          "distractors": [
-            {
-              "value": {
-                "t": "rat",
-                "n": 7,
-                "d": 3
-              },
-              "display": "2 1/3",
-              "mistakeId": "FRAC-7.11/m1",
-              "reveals": [
-                "ROOT-mixed-numbers-to-improper-fractions"
-              ],
-              "failingStep": "FRAC-7.11/s1"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 1,
-                "d": 1
-              },
-              "display": "1",
-              "mistakeId": "FRAC-7.11/m1",
-              "reveals": [
-                "ROOT-mixed-numbers-to-improper-fractions"
-              ],
-              "failingStep": "FRAC-7.11/s1"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 4,
-                "d": 9
-              },
-              "display": "4/9",
+              "display": "3/8",
               "mistakeId": "FRAC-7.11/m1",
               "reveals": [
                 "ROOT-mixed-numbers-to-improper-fractions"
@@ -1287,9 +1092,9 @@
               "value": {
                 "t": "rat",
                 "n": 5,
-                "d": 2
+                "d": 6
               },
-              "display": "2 1/2",
+              "display": "5/6",
               "mistakeId": "FRAC-7.11/m2",
               "reveals": [
                 "FRAC-7.10"
@@ -1300,140 +1105,21 @@
         },
         {
           "label": "b",
-          "prompt": "How many pieces would be cut if each piece were 1 1/3 metres long?",
+          "prompt": "How many full cups could be filled if each cup held 1/4 of a litre?",
           "marks": 2,
           "why": {
-            "FRAC-7.11/s1": "As improper fractions: 1 2/3 = 5/3 and 1 1/3 = 4/3.",
-            "FRAC-7.11/s2": "1 2/3 = 5/3. Keep 5/3, flip 1 1/3 to 3/4, and multiply.",
+            "FRAC-7.11/s1": "As improper fractions: 1 1/4 = 5/4 and 1/4.",
+            "FRAC-7.11/s2": "1 1/4 = 5/4. Keep 5/4, flip 1/4 to 4/1, and multiply.",
             "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-            "FRAC-7.11/s4": "1 2/3 ÷ 1 1/3 = 5/4, which is the mixed number 1 1/4."
+            "FRAC-7.11/s4": "1 1/4 ÷ 1/4 = 5 exactly, so the answer is 5."
           },
           "unit": {
-            "want": "pieces",
+            "want": "cups",
             "choices": [
               "kg",
               "KSh",
-              "m",
-              "pieces"
-            ]
-          },
-          "answer": {
-            "value": {
-              "t": "rat",
-              "n": 5,
-              "d": 4
-            },
-            "display": "1 1/4",
-            "display_sup": "1 1/4"
-          },
-          "accepted": [
-            "5/4",
-            "1 1/4",
-            "1.25",
-            "1.250"
-          ],
-          "distractors": [
-            {
-              "value": {
-                "t": "rat",
-                "n": 3,
-                "d": 1
-              },
-              "display": "3",
-              "mistakeId": "FRAC-7.11/m1",
-              "reveals": [
-                "ROOT-mixed-numbers-to-improper-fractions"
-              ],
-              "failingStep": "FRAC-7.11/s1"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 1,
-                "d": 1
-              },
-              "display": "1",
-              "mistakeId": "FRAC-7.11/m1",
-              "reveals": [
-                "ROOT-mixed-numbers-to-improper-fractions"
-              ],
-              "failingStep": "FRAC-7.11/s1"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 1,
-                "d": 2
-              },
-              "display": "1/2",
-              "mistakeId": "FRAC-7.11/m1",
-              "reveals": [
-                "ROOT-mixed-numbers-to-improper-fractions"
-              ],
-              "failingStep": "FRAC-7.11/s1"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 20,
-                "d": 9
-              },
-              "display": "2 2/9",
-              "mistakeId": "FRAC-7.11/m2",
-              "reveals": [
-                "FRAC-7.10"
-              ],
-              "failingStep": "FRAC-7.11/s2"
-            }
-          ]
-        }
-      ],
-      "marksTotal": 4
-    },
-    {
-      "id": "FRAC-7.11/q12",
-      "nodeId": "FRAC-7.11",
-      "band": "exam",
-      "templateId": "FRAC-7.11/t-exam-shifts",
-      "kind": "word",
-      "wording": "Equal work shifts",
-      "context": "shifts-5-3-1-3",
-      "params": {
-        "a": {
-          "w": 1,
-          "n": 2,
-          "d": 3
-        },
-        "b": {
-          "w": 0,
-          "n": 1,
-          "d": 3
-        },
-        "b2": {
-          "w": 0,
-          "n": 5,
-          "d": 6
-        }
-      },
-      "stem": "Imagine a rover has 1 2/3 hours of power left. Each work shift uses 1/3 of an hour of power.",
-      "parts": [
-        {
-          "label": "a",
-          "prompt": "How many full shifts can the rover work? Type the answer.",
-          "marks": 2,
-          "why": {
-            "FRAC-7.11/s1": "As improper fractions: 1 2/3 = 5/3 and 1/3.",
-            "FRAC-7.11/s2": "1 2/3 = 5/3. Keep 5/3, flip 1/3 to 3/1, and multiply.",
-            "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-            "FRAC-7.11/s4": "Your answer came out as the whole number 5, so no mixed number was needed."
-          },
-          "unit": {
-            "want": "shifts",
-            "choices": [
-              "shifts",
-              "KSh",
-              "kg",
-              "hours"
+              "cups",
+              "litres"
             ]
           },
           "answer": {
@@ -1455,10 +1141,10 @@
             {
               "value": {
                 "t": "rat",
-                "n": 2,
+                "n": 1,
                 "d": 1
               },
-              "display": "2",
+              "display": "1",
               "mistakeId": "FRAC-7.11/m1",
               "reveals": [
                 "ROOT-mixed-numbers-to-improper-fractions"
@@ -1469,9 +1155,9 @@
               "value": {
                 "t": "rat",
                 "n": 5,
-                "d": 9
+                "d": 16
               },
-              "display": "5/9",
+              "display": "5/16",
               "mistakeId": "FRAC-7.11/m2",
               "reveals": [
                 "FRAC-7.10"
@@ -1494,11 +1180,338 @@
             {
               "value": {
                 "t": "rat",
-                "n": 9,
+                "n": 16,
                 "d": 5
               },
-              "display": "1 4/5",
+              "display": "3 1/5",
               "mistakeId": "FRAC-7.11/m4",
+              "reveals": [
+                "FRAC-7.10"
+              ],
+              "failingStep": "FRAC-7.11/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "FRAC-7.11/q11",
+      "nodeId": "FRAC-7.11",
+      "band": "exam",
+      "templateId": "FRAC-7.11/t-exam-wire",
+      "kind": "word",
+      "wording": "Pieces of wire",
+      "context": "wire2-32-5-4-3",
+      "params": {
+        "a": {
+          "w": 6,
+          "n": 2,
+          "d": 5
+        },
+        "b": {
+          "w": 1,
+          "n": 1,
+          "d": 3
+        },
+        "b2": {
+          "w": 1,
+          "n": 1,
+          "d": 2
+        }
+      },
+      "stem": "Imagine a roll of fencing wire is 6 2/5 metres long. Pieces of 1 1/3 metres are cut from it.",
+      "parts": [
+        {
+          "label": "a",
+          "prompt": "How many full pieces are cut from the roll? Type the answer.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.11/s1": "As improper fractions: 6 2/5 = 32/5 and 1 1/3 = 4/3.",
+            "FRAC-7.11/s2": "6 2/5 = 32/5. Keep 32/5, flip 1 1/3 to 3/4, and multiply.",
+            "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+            "FRAC-7.11/s4": "6 2/5 ÷ 1 1/3 = 4 4/5. Only full ones count, so the answer is 4."
+          },
+          "unit": {
+            "want": "pieces",
+            "choices": [
+              "kg",
+              "KSh",
+              "pieces",
+              "m"
+            ]
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 4,
+              "d": 1
+            },
+            "display": "4",
+            "display_sup": "4"
+          },
+          "accepted": [
+            "4",
+            "4.0",
+            "+4",
+            "4.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 24,
+                "d": 5
+              },
+              "display": "4 4/5",
+              "mistakeId": "FRAC-7.11/m5",
+              "reveals": [
+                "FRAC-7.11"
+              ],
+              "failingStep": "FRAC-7.11/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "FRAC-7.11/m5",
+              "reveals": [
+                "FRAC-7.11"
+              ],
+              "failingStep": "FRAC-7.11/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 36,
+                "d": 5
+              },
+              "display": "7 1/5",
+              "mistakeId": "FRAC-7.11/m1",
+              "reveals": [
+                "ROOT-mixed-numbers-to-improper-fractions"
+              ],
+              "failingStep": "FRAC-7.11/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "FRAC-7.11/m1",
+              "reveals": [
+                "ROOT-mixed-numbers-to-improper-fractions"
+              ],
+              "failingStep": "FRAC-7.11/s1"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "prompt": "How many full pieces would be cut if each piece were 1 1/2 metres long?",
+          "marks": 2,
+          "why": {
+            "FRAC-7.11/s1": "As improper fractions: 6 2/5 = 32/5 and 1 1/2 = 3/2.",
+            "FRAC-7.11/s2": "6 2/5 = 32/5. Keep 32/5, flip 1 1/2 to 2/3, and multiply.",
+            "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
+            "FRAC-7.11/s4": "6 2/5 ÷ 1 1/2 = 4 4/15. Only full ones count, so the answer is 4."
+          },
+          "unit": {
+            "want": "pieces",
+            "choices": [
+              "kg",
+              "KSh",
+              "m",
+              "pieces"
+            ]
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 4,
+              "d": 1
+            },
+            "display": "4",
+            "display_sup": "4"
+          },
+          "accepted": [
+            "4",
+            "4.0",
+            "+4",
+            "4.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 64,
+                "d": 15
+              },
+              "display": "4 4/15",
+              "mistakeId": "FRAC-7.11/m5",
+              "reveals": [
+                "FRAC-7.11"
+              ],
+              "failingStep": "FRAC-7.11/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 1
+              },
+              "display": "5",
+              "mistakeId": "FRAC-7.11/m5",
+              "reveals": [
+                "FRAC-7.11"
+              ],
+              "failingStep": "FRAC-7.11/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 34,
+                "d": 5
+              },
+              "display": "6 4/5",
+              "mistakeId": "FRAC-7.11/m1",
+              "reveals": [
+                "ROOT-mixed-numbers-to-improper-fractions"
+              ],
+              "failingStep": "FRAC-7.11/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 6,
+                "d": 1
+              },
+              "display": "6",
+              "mistakeId": "FRAC-7.11/m1",
+              "reveals": [
+                "ROOT-mixed-numbers-to-improper-fractions"
+              ],
+              "failingStep": "FRAC-7.11/s1"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "FRAC-7.11/q12",
+      "nodeId": "FRAC-7.11",
+      "band": "exam",
+      "templateId": "FRAC-7.11/t-exam-shifts",
+      "kind": "word",
+      "wording": "Equal work shifts",
+      "context": "shifts-5-4-2-3",
+      "params": {
+        "a": {
+          "w": 1,
+          "n": 1,
+          "d": 4
+        },
+        "b": {
+          "w": 0,
+          "n": 2,
+          "d": 3
+        },
+        "b2": {
+          "w": 0,
+          "n": 1,
+          "d": 8
+        }
+      },
+      "stem": "Imagine a rover has 1 1/4 hours of power left. Each work shift uses 2/3 of an hour of power.",
+      "parts": [
+        {
+          "label": "a",
+          "prompt": "How many full shifts can the rover work? Type the answer.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.11/s1": "As improper fractions: 1 1/4 = 5/4 and 2/3.",
+            "FRAC-7.11/s2": "1 1/4 = 5/4. Keep 5/4, flip 2/3 to 3/2, and multiply.",
+            "FRAC-7.11/s3": "Nothing cancels, so you multiplied the tops and the bottoms.",
+            "FRAC-7.11/s4": "1 1/4 ÷ 2/3 = 1 7/8. Only full ones count, so the answer is 1."
+          },
+          "unit": {
+            "want": "shifts",
+            "choices": [
+              "shifts",
+              "KSh",
+              "kg",
+              "hours"
+            ]
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 1,
+              "d": 1
+            },
+            "display": "1",
+            "display_sup": "1"
+          },
+          "accepted": [
+            "1",
+            "1.0",
+            "+1",
+            "1.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 15,
+                "d": 8
+              },
+              "display": "1 7/8",
+              "mistakeId": "FRAC-7.11/m5",
+              "reveals": [
+                "FRAC-7.11"
+              ],
+              "failingStep": "FRAC-7.11/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "FRAC-7.11/m5",
+              "reveals": [
+                "FRAC-7.11"
+              ],
+              "failingStep": "FRAC-7.11/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 8
+              },
+              "display": "3/8",
+              "mistakeId": "FRAC-7.11/m1",
+              "reveals": [
+                "ROOT-mixed-numbers-to-improper-fractions"
+              ],
+              "failingStep": "FRAC-7.11/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 6
+              },
+              "display": "5/6",
+              "mistakeId": "FRAC-7.11/m2",
               "reveals": [
                 "FRAC-7.10"
               ],
@@ -1508,13 +1521,13 @@
         },
         {
           "label": "b",
-          "prompt": "How many shifts could it work if each shift used 5/6 of an hour?",
+          "prompt": "How many full shifts could it work if each shift used 1/8 of an hour?",
           "marks": 2,
           "why": {
-            "FRAC-7.11/s1": "As improper fractions: 1 2/3 = 5/3 and 5/6.",
-            "FRAC-7.11/s2": "1 2/3 = 5/3. Keep 5/3, flip 5/6 to 6/5, and multiply.",
+            "FRAC-7.11/s1": "As improper fractions: 1 1/4 = 5/4 and 1/8.",
+            "FRAC-7.11/s2": "1 1/4 = 5/4. Keep 5/4, flip 1/8 to 8/1, and multiply.",
             "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-            "FRAC-7.11/s4": "Your answer came out as the whole number 2, so no mixed number was needed."
+            "FRAC-7.11/s4": "1 1/4 ÷ 1/8 = 10 exactly, so the answer is 10."
           },
           "unit": {
             "want": "shifts",
@@ -1523,6 +1536,125 @@
               "kg",
               "KSh",
               "shifts"
+            ]
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 10,
+              "d": 1
+            },
+            "display": "10",
+            "display_sup": "10"
+          },
+          "accepted": [
+            "10",
+            "10.0",
+            "+10",
+            "10.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "FRAC-7.11/m1",
+              "reveals": [
+                "ROOT-mixed-numbers-to-improper-fractions"
+              ],
+              "failingStep": "FRAC-7.11/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 5,
+                "d": 32
+              },
+              "display": "5/32",
+              "mistakeId": "FRAC-7.11/m2",
+              "reveals": [
+                "FRAC-7.10"
+              ],
+              "failingStep": "FRAC-7.11/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 1,
+                "d": 10
+              },
+              "display": "1/10",
+              "mistakeId": "FRAC-7.11/m3",
+              "reveals": [
+                "FRAC-7.10"
+              ],
+              "failingStep": "FRAC-7.11/s2"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 32,
+                "d": 5
+              },
+              "display": "6 2/5",
+              "mistakeId": "FRAC-7.11/m4",
+              "reveals": [
+                "FRAC-7.10"
+              ],
+              "failingStep": "FRAC-7.11/s2"
+            }
+          ]
+        }
+      ],
+      "marksTotal": 4
+    },
+    {
+      "id": "FRAC-7.11/q13",
+      "nodeId": "FRAC-7.11",
+      "band": "exam",
+      "templateId": "FRAC-7.11/t-exam-bus",
+      "kind": "word",
+      "wording": "Trips to cover a distance",
+      "context": "bus-7-4-5-4",
+      "params": {
+        "a": {
+          "w": 1,
+          "n": 3,
+          "d": 4
+        },
+        "b": {
+          "w": 1,
+          "n": 1,
+          "d": 4
+        },
+        "b2": {
+          "w": 0,
+          "n": 3,
+          "d": 4
+        }
+      },
+      "stem": "Imagine a bus route is 1 3/4 kilometres long. On each trip the bus covers 1 1/4 kilometres.",
+      "parts": [
+        {
+          "label": "a",
+          "prompt": "How many trips are needed to cover the route? Type the answer.",
+          "marks": 2,
+          "why": {
+            "FRAC-7.11/s1": "As improper fractions: 1 3/4 = 7/4 and 1 1/4 = 5/4.",
+            "FRAC-7.11/s2": "1 3/4 = 7/4. Keep 7/4, flip 1 1/4 to 4/5, and multiply.",
+            "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+            "FRAC-7.11/s4": "1 3/4 ÷ 1 1/4 = 1 2/5. The part left over needs one more, so the answer is 2."
+          },
+          "unit": {
+            "want": "trips",
+            "choices": [
+              "km",
+              "KSh",
+              "trips",
+              "kg"
             ]
           },
           "answer": {
@@ -1544,132 +1676,117 @@
             {
               "value": {
                 "t": "rat",
-                "n": 4,
+                "n": 7,
                 "d": 5
               },
-              "display": "4/5",
-              "mistakeId": "FRAC-7.11/m1",
+              "display": "1 2/5",
+              "mistakeId": "FRAC-7.11/m5",
               "reveals": [
-                "ROOT-mixed-numbers-to-improper-fractions"
+                "FRAC-7.11"
               ],
-              "failingStep": "FRAC-7.11/s1"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 25,
-                "d": 18
-              },
-              "display": "1 7/18",
-              "mistakeId": "FRAC-7.11/m2",
-              "reveals": [
-                "FRAC-7.10"
-              ],
-              "failingStep": "FRAC-7.11/s2"
+              "failingStep": "FRAC-7.11/s4"
             },
             {
               "value": {
                 "t": "rat",
                 "n": 1,
-                "d": 2
+                "d": 1
               },
-              "display": "1/2",
-              "mistakeId": "FRAC-7.11/m3",
+              "display": "1",
+              "mistakeId": "FRAC-7.11/m5",
               "reveals": [
-                "FRAC-7.10"
+                "FRAC-7.11"
               ],
-              "failingStep": "FRAC-7.11/s2"
+              "failingStep": "FRAC-7.11/s4"
             },
             {
               "value": {
                 "t": "rat",
-                "n": 18,
-                "d": 25
+                "n": 4,
+                "d": 1
               },
-              "display": "18/25",
-              "mistakeId": "FRAC-7.11/m4",
-              "reveals": [
-                "FRAC-7.10"
-              ],
-              "failingStep": "FRAC-7.11/s2"
-            }
-          ]
-        }
-      ],
-      "marksTotal": 4
-    },
-    {
-      "id": "FRAC-7.11/q13",
-      "nodeId": "FRAC-7.11",
-      "band": "exam",
-      "templateId": "FRAC-7.11/t-exam-bus",
-      "kind": "word",
-      "wording": "Trips to cover a distance",
-      "context": "bus-5-3-5-4",
-      "params": {
-        "a": {
-          "w": 1,
-          "n": 2,
-          "d": 3
-        },
-        "b": {
-          "w": 1,
-          "n": 1,
-          "d": 4
-        },
-        "b2": {
-          "w": 0,
-          "n": 4,
-          "d": 5
-        }
-      },
-      "stem": "Imagine a bus route is 1 2/3 kilometres long. On each trip the bus covers 1 1/4 kilometres.",
-      "parts": [
-        {
-          "label": "a",
-          "prompt": "How many trips are needed to cover the route? Type the answer.",
-          "marks": 2,
-          "why": {
-            "FRAC-7.11/s1": "As improper fractions: 1 2/3 = 5/3 and 1 1/4 = 5/4.",
-            "FRAC-7.11/s2": "1 2/3 = 5/3. Keep 5/3, flip 1 1/4 to 4/5, and multiply.",
-            "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-            "FRAC-7.11/s4": "1 2/3 ÷ 1 1/4 = 4/3, which is the mixed number 1 1/3."
-          },
-          "unit": {
-            "want": "trips",
-            "choices": [
-              "km",
-              "KSh",
-              "trips",
-              "kg"
-            ]
-          },
-          "answer": {
-            "value": {
-              "t": "rat",
-              "n": 4,
-              "d": 3
-            },
-            "display": "1 1/3",
-            "display_sup": "1 1/3"
-          },
-          "accepted": [
-            "4/3",
-            "1 1/3"
-          ],
-          "distractors": [
-            {
-              "value": {
-                "t": "rat",
-                "n": 11,
-                "d": 3
-              },
-              "display": "3 2/3",
+              "display": "4",
               "mistakeId": "FRAC-7.11/m1",
               "reveals": [
                 "ROOT-mixed-numbers-to-improper-fractions"
               ],
               "failingStep": "FRAC-7.11/s1"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 3,
+                "d": 5
+              },
+              "display": "3/5",
+              "mistakeId": "FRAC-7.11/m1",
+              "reveals": [
+                "ROOT-mixed-numbers-to-improper-fractions"
+              ],
+              "failingStep": "FRAC-7.11/s1"
+            }
+          ]
+        },
+        {
+          "label": "b",
+          "prompt": "How many trips would be needed if each trip covered 3/4 km?",
+          "marks": 2,
+          "why": {
+            "FRAC-7.11/s1": "As improper fractions: 1 3/4 = 7/4 and 3/4.",
+            "FRAC-7.11/s2": "1 3/4 = 7/4. Keep 7/4, flip 3/4 to 4/3, and multiply.",
+            "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
+            "FRAC-7.11/s4": "1 3/4 ÷ 3/4 = 2 1/3. The part left over needs one more, so the answer is 3."
+          },
+          "unit": {
+            "want": "trips",
+            "choices": [
+              "trips",
+              "km",
+              "kg",
+              "KSh"
+            ]
+          },
+          "answer": {
+            "value": {
+              "t": "rat",
+              "n": 3,
+              "d": 1
+            },
+            "display": "3",
+            "display_sup": "3"
+          },
+          "accepted": [
+            "3",
+            "3.0",
+            "+3",
+            "3.00"
+          ],
+          "distractors": [
+            {
+              "value": {
+                "t": "rat",
+                "n": 7,
+                "d": 3
+              },
+              "display": "2 1/3",
+              "mistakeId": "FRAC-7.11/m5",
+              "reveals": [
+                "FRAC-7.11"
+              ],
+              "failingStep": "FRAC-7.11/s4"
+            },
+            {
+              "value": {
+                "t": "rat",
+                "n": 2,
+                "d": 1
+              },
+              "display": "2",
+              "mistakeId": "FRAC-7.11/m5",
+              "reveals": [
+                "FRAC-7.11"
+              ],
+              "failingStep": "FRAC-7.11/s4"
             },
             {
               "value": {
@@ -1687,111 +1804,11 @@
             {
               "value": {
                 "t": "rat",
-                "n": 8,
-                "d": 15
+                "n": 21,
+                "d": 16
               },
-              "display": "8/15",
-              "mistakeId": "FRAC-7.11/m1",
-              "reveals": [
-                "ROOT-mixed-numbers-to-improper-fractions"
-              ],
-              "failingStep": "FRAC-7.11/s1"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 25,
-                "d": 12
-              },
-              "display": "2 1/12",
+              "display": "1 5/16",
               "mistakeId": "FRAC-7.11/m2",
-              "reveals": [
-                "FRAC-7.10"
-              ],
-              "failingStep": "FRAC-7.11/s2"
-            }
-          ]
-        },
-        {
-          "label": "b",
-          "prompt": "How many trips would be needed if each trip covered 4/5 km?",
-          "marks": 2,
-          "why": {
-            "FRAC-7.11/s1": "As improper fractions: 1 2/3 = 5/3 and 4/5.",
-            "FRAC-7.11/s2": "1 2/3 = 5/3. Keep 5/3, flip 4/5 to 5/4, and multiply.",
-            "FRAC-7.11/s3": "You cancelled, then multiplied the tops and the bottoms.",
-            "FRAC-7.11/s4": "1 2/3 ÷ 4/5 = 25/12, which is the mixed number 2 1/12."
-          },
-          "unit": {
-            "want": "trips",
-            "choices": [
-              "trips",
-              "km",
-              "kg",
-              "KSh"
-            ]
-          },
-          "answer": {
-            "value": {
-              "t": "rat",
-              "n": 25,
-              "d": 12
-            },
-            "display": "2 1/12",
-            "display_sup": "2 1/12"
-          },
-          "accepted": [
-            "25/12",
-            "2 1/12"
-          ],
-          "distractors": [
-            {
-              "value": {
-                "t": "rat",
-                "n": 5,
-                "d": 6
-              },
-              "display": "5/6",
-              "mistakeId": "FRAC-7.11/m1",
-              "reveals": [
-                "ROOT-mixed-numbers-to-improper-fractions"
-              ],
-              "failingStep": "FRAC-7.11/s1"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 4,
-                "d": 3
-              },
-              "display": "1 1/3",
-              "mistakeId": "FRAC-7.11/m2",
-              "reveals": [
-                "FRAC-7.10"
-              ],
-              "failingStep": "FRAC-7.11/s2"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 12,
-                "d": 25
-              },
-              "display": "12/25",
-              "mistakeId": "FRAC-7.11/m3",
-              "reveals": [
-                "FRAC-7.10"
-              ],
-              "failingStep": "FRAC-7.11/s2"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 3,
-                "d": 4
-              },
-              "display": "3/4",
-              "mistakeId": "FRAC-7.11/m4",
               "reveals": [
                 "FRAC-7.10"
               ],

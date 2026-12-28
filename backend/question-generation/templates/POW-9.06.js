@@ -42,10 +42,10 @@ const node = {
   ],
   // Mistake map (node level). Every wrong answer below is produced by code from the numbers.
   mistakes: {
-    [M(1)]: { id: M(1), did: 'added the indices (2 + 5)', step: S(2), reveals: ['POW-9.04'], feedback: '(p²)⁵ is p² written five times. How many p\'s is that in total?' },
-    [M(2)]: { id: M(2), did: 'worked out 2⁵ instead of 2 × 5', step: S(2), reveals: ['POW-9.03'], feedback: 'The indices are multiplied: 2 × 5. They are not a power of each other.' },
-    [M(3)]: { id: M(3), did: 'worked out 5² instead of 2 × 5', step: S(2), reveals: ['POW-9.03'], feedback: 'Do not raise one index to the other. Two groups of five is 2 × 5.' },
-    [M(4)]: { id: M(4), did: 'multiplied the indices but wrote the answer as a coefficient', step: S(2), reveals: ['POW-9.03'], feedback: 'The 10 counts how many p\'s, so it is a small number above p.' },
+    [M(1)]: { id: M(1), did: 'added the indices', step: S(2), reveals: ['POW-9.04'], feedback: 'For a power of a power, the indices are multiplied, not added.' },
+    [M(2)]: { id: M(2), did: 'raised the inside index to the outside index', step: S(2), reveals: ['POW-9.03'], feedback: 'The indices are multiplied. They are not a power of each other.' },
+    [M(3)]: { id: M(3), did: 'raised the outside index to the inside index', step: S(2), reveals: ['POW-9.03'], feedback: 'Do not raise one index to the other. The indices are multiplied.' },
+    [M(4)]: { id: M(4), did: 'multiplied the indices but did not finish the answer', step: S(2), reveals: ['POW-9.03'], feedback: 'Check that every part is still in your answer. An index is a small number above its base.' },
   },
   templates: [
     // ---------------- easy (4) ----------------
@@ -112,7 +112,7 @@ const node = {
             prompt: `Express (${v}^${inside})^${outside} with one index.`,
             answer: ans, check: mono(1, { [v]: boxesOf(inside, outside) }),
             why: {
-              [S(1)]: `The ${outside} outside means the bracket is written twice.`,
+              [S(1)]: `The ${outside} outside means the bracket is written ${outside} times.`,
               [S(2)]: `Multiply the indices: ${inside} × ${outside} = ${k}.`,
               [S(3)]: `The base stays ${v}, so the answer is ${v}^${k}.`,
             },
@@ -453,7 +453,7 @@ const node = {
         return {
           wording: 'Two square tiles',
           context: 'two-tiles',
-          stem: `A square tile has sides of ${base}^${inside} cm. A second square tile has sides as long as the area of the first tile.`,
+          stem: `A square tile has sides of ${base}^${inside} cm. For a second square tile, the side in cm is the same number as the first area in cm^2.`,
           parts: [
             {
               label: '(a)', marks: 1,

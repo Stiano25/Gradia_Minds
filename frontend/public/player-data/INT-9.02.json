@@ -243,6 +243,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "@point [[Pick]] the sign you got.",
       "big": [
         [
@@ -431,6 +434,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "@point When did you get plus? [[Pick]].",
       "size": "sm",
       "big": [
@@ -726,6 +732,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "id": "plus-twin",
       "twinOf": "not-plus-lure",
       "instruction": "@point [[Pick]] the one with a plus answer.",
@@ -748,6 +757,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "id": "not-plus-lure",
       "lure": true,
       "instruction": "@point [[Pick]] the one that is NOT plus.",
@@ -1099,21 +1111,21 @@
       "did": "two negatives stay negative",
       "stepId": "INT-9.02/s2",
       "prereqNodeId": null,
-      "feedback": "Look at the pattern: the answers were going up. Two negatives make a positive."
+      "feedback": "Two minus signs multiplied together give a positive answer."
     },
     {
       "id": "INT-9.02/m2",
       "did": "added instead of multiplied",
       "stepId": "INT-9.02/s1",
       "prereqNodeId": "INT-9.01",
-      "feedback": "The question says multiply, not add."
+      "feedback": "You need to multiply here, not add."
     },
     {
       "id": "INT-9.02/m3",
       "did": "subtracted instead of multiplied",
       "stepId": "INT-9.02/s1",
       "prereqNodeId": "INT-9.01",
-      "feedback": "The question says multiply, not subtract."
+      "feedback": "You need to multiply here, not subtract."
     },
     {
       "id": "INT-9.02/m4",
@@ -1128,7 +1140,7 @@
     "easy": [
       {
         "id": "INT-9.02/f1-01",
-        "prompt": "Multiply (-5) by (-5).",
+        "prompt": "Multiply (−5) by (−5).",
         "context": null,
         "answer": "25",
         "accepted": [
@@ -1173,11 +1185,16 @@
               "ROOT-multiplication-as-repeated-addition"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
         ]
       },
       {
         "id": "INT-9.02/f2-01",
-        "prompt": "Find the product of (-3) and (-8).",
+        "prompt": "Find the product of (−3) and (−8).",
         "context": null,
         "answer": "24",
         "accepted": [
@@ -1222,11 +1239,16 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "25",
+          "23",
+          "42"
         ]
       },
       {
         "id": "INT-9.02/f3-01",
-        "prompt": "Work out (-7)(4).",
+        "prompt": "Work out (−7)(4).",
         "context": null,
         "answer": "-28",
         "accepted": [
@@ -1273,11 +1295,16 @@
               "ROOT-multiplication-as-repeated-addition"
             ]
           }
+        ],
+        "nearOk": [
+          "-27",
+          "-29",
+          "-82"
         ]
       },
       {
         "id": "INT-9.02/f4-01",
-        "prompt": "Multiply (-5) by (-2).",
+        "prompt": "Multiply (−5) by (−2).",
         "context": null,
         "answer": "10",
         "accepted": [
@@ -1326,7 +1353,7 @@
       },
       {
         "id": "INT-9.02/f5-01",
-        "prompt": "Find the product of (-4) and (-8).",
+        "prompt": "Find the product of (−4) and (−8).",
         "context": null,
         "answer": "32",
         "accepted": [
@@ -1371,11 +1398,16 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "33",
+          "31",
+          "23"
         ]
       },
       {
         "id": "INT-9.02/f6-01",
-        "prompt": "Work out (-7)(-7).",
+        "prompt": "Work out (−7)(−7).",
         "context": null,
         "answer": "49",
         "accepted": [
@@ -1419,11 +1451,16 @@
               "INT-9.02"
             ]
           }
+        ],
+        "nearOk": [
+          "50",
+          "48",
+          "94"
         ]
       },
       {
         "id": "INT-9.02/f7-01",
-        "prompt": "Work out 3(-8).",
+        "prompt": "Work out 3(−8).",
         "context": null,
         "answer": "-24",
         "accepted": [
@@ -1470,11 +1507,16 @@
               "ROOT-multiplication-as-repeated-addition"
             ]
           }
+        ],
+        "nearOk": [
+          "-23",
+          "-25",
+          "-42"
         ]
       },
       {
         "id": "INT-9.02/f8-01",
-        "prompt": "Work out (-7) × 4.",
+        "prompt": "Work out (−7) × 4.",
         "context": null,
         "answer": "-28",
         "accepted": [
@@ -1521,11 +1563,16 @@
               "ROOT-multiplication-facts"
             ]
           }
+        ],
+        "nearOk": [
+          "-27",
+          "-29",
+          "-82"
         ]
       },
       {
         "id": "INT-9.02/f9-01",
-        "prompt": "Work out (-4) × 5.",
+        "prompt": "Work out (−4) × 5.",
         "context": null,
         "answer": "-20",
         "accepted": [
@@ -1572,11 +1619,15 @@
               "ROOT-multiplication-facts"
             ]
           }
+        ],
+        "nearOk": [
+          "-19",
+          "-21"
         ]
       },
       {
         "id": "INT-9.02/f11-01",
-        "prompt": "Work out 4 × (-2).",
+        "prompt": "Work out 4 × (−2).",
         "context": null,
         "answer": "-8",
         "accepted": [
@@ -1627,7 +1678,7 @@
       },
       {
         "id": "INT-9.02/f12-01",
-        "prompt": "Multiply (-5) by (-3).",
+        "prompt": "Multiply (−5) by (−3).",
         "context": null,
         "answer": "15",
         "accepted": [
@@ -1676,7 +1727,7 @@
       },
       {
         "id": "INT-9.02/f14-01",
-        "prompt": "Work out 9 × (-9).",
+        "prompt": "Work out 9 × (−9).",
         "context": null,
         "answer": "-81",
         "accepted": [
@@ -1723,11 +1774,18 @@
               "ROOT-multiplication-facts"
             ]
           }
+        ],
+        "nearOk": [
+          "-80",
+          "-82",
+          "-71",
+          "-91",
+          "-18"
         ]
       },
       {
         "id": "INT-9.02/f16-01",
-        "prompt": "Work out 5 × (-8).",
+        "prompt": "Work out 5 × (−8).",
         "context": null,
         "answer": "-40",
         "accepted": [
@@ -1774,11 +1832,15 @@
               "ROOT-multiplication-facts"
             ]
           }
+        ],
+        "nearOk": [
+          "-39",
+          "-41"
         ]
       },
       {
         "id": "INT-9.02/f17-01",
-        "prompt": "Work out (-8)(-2).",
+        "prompt": "Work out (−8)(−2).",
         "context": null,
         "answer": "16",
         "accepted": [
@@ -1826,7 +1888,7 @@
       },
       {
         "id": "INT-9.02/f19-01",
-        "prompt": "Find the product of (-9) and 4.",
+        "prompt": "Find the product of (−9) and 4.",
         "context": null,
         "answer": "-36",
         "accepted": [
@@ -1873,11 +1935,16 @@
               "ROOT-multiplication-facts"
             ]
           }
+        ],
+        "nearOk": [
+          "-35",
+          "-37",
+          "-63"
         ]
       },
       {
         "id": "INT-9.02/f20-01",
-        "prompt": "Work out (-7)(5).",
+        "prompt": "Work out (−7)(5).",
         "context": null,
         "answer": "-35",
         "accepted": [
@@ -1924,11 +1991,16 @@
               "ROOT-multiplication-as-repeated-addition"
             ]
           }
+        ],
+        "nearOk": [
+          "-34",
+          "-36",
+          "-53"
         ]
       },
       {
         "id": "INT-9.02/f25-01",
-        "prompt": "Work out 6 × (-4).",
+        "prompt": "Work out 6 × (−4).",
         "context": null,
         "answer": "-24",
         "accepted": [
@@ -1975,11 +2047,16 @@
               "ROOT-multiplication-facts"
             ]
           }
+        ],
+        "nearOk": [
+          "-23",
+          "-25",
+          "-42"
         ]
       },
       {
         "id": "INT-9.02/f26-01",
-        "prompt": "Work out (-6) × 8.",
+        "prompt": "Work out (−6) × 8.",
         "context": null,
         "answer": "-48",
         "accepted": [
@@ -2026,11 +2103,16 @@
               "ROOT-multiplication-facts"
             ]
           }
+        ],
+        "nearOk": [
+          "-47",
+          "-49",
+          "-84"
         ]
       },
       {
         "id": "INT-9.02/f27-01",
-        "prompt": "Work out (-2) × 3.",
+        "prompt": "Work out (−2) × 3.",
         "context": null,
         "answer": "-6",
         "accepted": [
@@ -2081,7 +2163,7 @@
       },
       {
         "id": "INT-9.02/f28-01",
-        "prompt": "Find the product of 5 and (-7).",
+        "prompt": "Find the product of 5 and (−7).",
         "context": null,
         "answer": "-35",
         "accepted": [
@@ -2128,11 +2210,16 @@
               "ROOT-multiplication-facts"
             ]
           }
+        ],
+        "nearOk": [
+          "-34",
+          "-36",
+          "-53"
         ]
       },
       {
         "id": "INT-9.02/f29-01",
-        "prompt": "Multiply (-2) by (-4).",
+        "prompt": "Multiply (−2) by (−4).",
         "context": null,
         "answer": "8",
         "accepted": [
@@ -2181,7 +2268,7 @@
       },
       {
         "id": "INT-9.02/f30-01",
-        "prompt": "Work out (-8) × 7.",
+        "prompt": "Work out (−8) × 7.",
         "context": null,
         "answer": "-56",
         "accepted": [
@@ -2228,11 +2315,18 @@
               "ROOT-multiplication-facts"
             ]
           }
+        ],
+        "nearOk": [
+          "-55",
+          "-57",
+          "-46",
+          "-66",
+          "-65"
         ]
       },
       {
         "id": "INT-9.02/f31-01",
-        "prompt": "Find the product of (-8) and (-8).",
+        "prompt": "Find the product of (−8) and (−8).",
         "context": null,
         "answer": "64",
         "accepted": [
@@ -2277,11 +2371,18 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "65",
+          "63",
+          "74",
+          "54",
+          "46"
         ]
       },
       {
         "id": "INT-9.02/f32-01",
-        "prompt": "Find the product of (-4) and (-4).",
+        "prompt": "Find the product of (−4) and (−4).",
         "context": null,
         "answer": "16",
         "accepted": [
@@ -2330,7 +2431,7 @@
       },
       {
         "id": "INT-9.02/f33-01",
-        "prompt": "Work out (-4) × 4.",
+        "prompt": "Work out (−4) × 4.",
         "context": null,
         "answer": "-16",
         "accepted": [
@@ -2381,7 +2482,7 @@
       },
       {
         "id": "INT-9.02/f34-01",
-        "prompt": "Find the product of 9 and (-3).",
+        "prompt": "Find the product of 9 and (−3).",
         "context": null,
         "answer": "-27",
         "accepted": [
@@ -2428,11 +2529,16 @@
               "ROOT-multiplication-facts"
             ]
           }
+        ],
+        "nearOk": [
+          "-26",
+          "-28",
+          "-72"
         ]
       },
       {
         "id": "INT-9.02/f36-01",
-        "prompt": "Find the product of (-9) and 8.",
+        "prompt": "Find the product of (−9) and 8.",
         "context": null,
         "answer": "-72",
         "accepted": [
@@ -2479,11 +2585,18 @@
               "ROOT-multiplication-facts"
             ]
           }
+        ],
+        "nearOk": [
+          "-71",
+          "-73",
+          "-62",
+          "-82",
+          "-27"
         ]
       },
       {
         "id": "INT-9.02/f37-01",
-        "prompt": "Work out 6 × (-3).",
+        "prompt": "Work out 6 × (−3).",
         "context": null,
         "answer": "-18",
         "accepted": [
@@ -2534,7 +2647,7 @@
       },
       {
         "id": "INT-9.02/f38-01",
-        "prompt": "Work out (-3) × 7.",
+        "prompt": "Work out (−3) × 7.",
         "context": null,
         "answer": "-21",
         "accepted": [
@@ -2581,11 +2694,16 @@
               "ROOT-multiplication-facts"
             ]
           }
+        ],
+        "nearOk": [
+          "-20",
+          "-22",
+          "-12"
         ]
       },
       {
         "id": "INT-9.02/f40-01",
-        "prompt": "Find the product of (-3) and 6.",
+        "prompt": "Find the product of (−3) and 6.",
         "context": null,
         "answer": "-18",
         "accepted": [
@@ -2636,7 +2754,7 @@
       },
       {
         "id": "INT-9.02/f43-01",
-        "prompt": "Work out (-8)(4).",
+        "prompt": "Work out (−8)(4).",
         "context": null,
         "answer": "-32",
         "accepted": [
@@ -2683,11 +2801,16 @@
               "ROOT-multiplication-as-repeated-addition"
             ]
           }
+        ],
+        "nearOk": [
+          "-31",
+          "-33",
+          "-23"
         ]
       },
       {
         "id": "INT-9.02/f45-01",
-        "prompt": "Find the product of (-8) and 5.",
+        "prompt": "Find the product of (−8) and 5.",
         "context": null,
         "answer": "-40",
         "accepted": [
@@ -2734,11 +2857,15 @@
               "ROOT-multiplication-facts"
             ]
           }
+        ],
+        "nearOk": [
+          "-39",
+          "-41"
         ]
       },
       {
         "id": "INT-9.02/f46-01",
-        "prompt": "Find the product of 3 and (-4).",
+        "prompt": "Find the product of 3 and (−4).",
         "context": null,
         "answer": "-12",
         "accepted": [
@@ -2789,7 +2916,7 @@
       },
       {
         "id": "INT-9.02/f48-01",
-        "prompt": "Work out 5 × (-3).",
+        "prompt": "Work out 5 × (−3).",
         "context": null,
         "answer": "-15",
         "accepted": [
@@ -2840,7 +2967,7 @@
       },
       {
         "id": "INT-9.02/f49-01",
-        "prompt": "Multiply (-6) by (-6).",
+        "prompt": "Multiply (−6) by (−6).",
         "context": null,
         "answer": "36",
         "accepted": [
@@ -2885,11 +3012,16 @@
               "ROOT-multiplication-as-repeated-addition"
             ]
           }
+        ],
+        "nearOk": [
+          "37",
+          "35",
+          "63"
         ]
       },
       {
         "id": "INT-9.02/f50-01",
-        "prompt": "Multiply (-2) by (-6).",
+        "prompt": "Multiply (−2) by (−6).",
         "context": null,
         "answer": "12",
         "accepted": [
@@ -2938,7 +3070,7 @@
       },
       {
         "id": "INT-9.02/f51-01",
-        "prompt": "Multiply (-3) by (-4).",
+        "prompt": "Multiply (−3) by (−4).",
         "context": null,
         "answer": "12",
         "accepted": [
@@ -2987,7 +3119,7 @@
       },
       {
         "id": "INT-9.02/f52-01",
-        "prompt": "Multiply (-4) by (-5).",
+        "prompt": "Multiply (−4) by (−5).",
         "context": null,
         "answer": "20",
         "accepted": [
@@ -3032,11 +3164,15 @@
               "ROOT-multiplication-as-repeated-addition"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
         "id": "INT-9.02/f58-01",
-        "prompt": "Work out (-8) × 9.",
+        "prompt": "Work out (−8) × 9.",
         "context": null,
         "answer": "-72",
         "accepted": [
@@ -3083,11 +3219,18 @@
               "ROOT-multiplication-facts"
             ]
           }
+        ],
+        "nearOk": [
+          "-71",
+          "-73",
+          "-62",
+          "-82",
+          "-27"
         ]
       },
       {
         "id": "INT-9.02/f59-01",
-        "prompt": "Find the product of (-3) and 3.",
+        "prompt": "Find the product of (−3) and 3.",
         "context": null,
         "answer": "-9",
         "accepted": [
@@ -3138,7 +3281,7 @@
       },
       {
         "id": "INT-9.02/f60-01",
-        "prompt": "Find the product of 7 and (-4).",
+        "prompt": "Find the product of 7 and (−4).",
         "context": null,
         "answer": "-28",
         "accepted": [
@@ -3185,11 +3328,16 @@
               "ROOT-multiplication-facts"
             ]
           }
+        ],
+        "nearOk": [
+          "-27",
+          "-29",
+          "-82"
         ]
       },
       {
         "id": "INT-9.02/f61-01",
-        "prompt": "Work out (-8)(-5).",
+        "prompt": "Work out (−8)(−5).",
         "context": null,
         "answer": "40",
         "accepted": [
@@ -3233,11 +3381,15 @@
               "INT-9.02"
             ]
           }
+        ],
+        "nearOk": [
+          "41",
+          "39"
         ]
       },
       {
         "id": "INT-9.02/f67-01",
-        "prompt": "Find the product of (-5) and (-5).",
+        "prompt": "Find the product of (−5) and (−5).",
         "context": null,
         "answer": "25",
         "accepted": [
@@ -3282,11 +3434,16 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
         ]
       },
       {
         "id": "INT-9.02/f68-01",
-        "prompt": "Work out 2 × (-9).",
+        "prompt": "Work out 2 × (−9).",
         "context": null,
         "answer": "-18",
         "accepted": [
@@ -3337,7 +3494,7 @@
       },
       {
         "id": "INT-9.02/f69-01",
-        "prompt": "Work out (-2)(-3).",
+        "prompt": "Work out (−2)(−3).",
         "context": null,
         "answer": "6",
         "accepted": [
@@ -3385,7 +3542,7 @@
       },
       {
         "id": "INT-9.02/f70-01",
-        "prompt": "Work out 5 × (-2).",
+        "prompt": "Work out 5 × (−2).",
         "context": null,
         "answer": "-10",
         "accepted": [
@@ -3436,7 +3593,7 @@
       },
       {
         "id": "INT-9.02/f72-01",
-        "prompt": "Work out (-6)(5).",
+        "prompt": "Work out (−6)(5).",
         "context": null,
         "answer": "-30",
         "accepted": [
@@ -3483,11 +3640,15 @@
               "ROOT-multiplication-as-repeated-addition"
             ]
           }
+        ],
+        "nearOk": [
+          "-29",
+          "-31"
         ]
       },
       {
         "id": "INT-9.02/f76-01",
-        "prompt": "Multiply (-2) by (-2).",
+        "prompt": "Multiply (−2) by (−2).",
         "context": null,
         "answer": "4",
         "accepted": [
@@ -3535,7 +3696,7 @@
       },
       {
         "id": "INT-9.02/f77-01",
-        "prompt": "Multiply (-3) by (-2).",
+        "prompt": "Multiply (−3) by (−2).",
         "context": null,
         "answer": "6",
         "accepted": [
@@ -3584,7 +3745,7 @@
       },
       {
         "id": "INT-9.02/f80-01",
-        "prompt": "Multiply (-5) by (-6).",
+        "prompt": "Multiply (−5) by (−6).",
         "context": null,
         "answer": "30",
         "accepted": [
@@ -3629,11 +3790,15 @@
               "ROOT-multiplication-as-repeated-addition"
             ]
           }
+        ],
+        "nearOk": [
+          "31",
+          "29"
         ]
       },
       {
         "id": "INT-9.02/f81-01",
-        "prompt": "Work out (-6) × 9.",
+        "prompt": "Work out (−6) × 9.",
         "context": null,
         "answer": "-54",
         "accepted": [
@@ -3680,11 +3845,18 @@
               "ROOT-multiplication-facts"
             ]
           }
+        ],
+        "nearOk": [
+          "-53",
+          "-55",
+          "-44",
+          "-64",
+          "-45"
         ]
       },
       {
         "id": "INT-9.02/f82-01",
-        "prompt": "Find the product of 7 and (-8).",
+        "prompt": "Find the product of 7 and (−8).",
         "context": null,
         "answer": "-56",
         "accepted": [
@@ -3731,11 +3903,18 @@
               "ROOT-multiplication-facts"
             ]
           }
+        ],
+        "nearOk": [
+          "-55",
+          "-57",
+          "-46",
+          "-66",
+          "-65"
         ]
       },
       {
         "id": "INT-9.02/f84-01",
-        "prompt": "Work out 9 × (-4).",
+        "prompt": "Work out 9 × (−4).",
         "context": null,
         "answer": "-36",
         "accepted": [
@@ -3782,11 +3961,16 @@
               "ROOT-multiplication-facts"
             ]
           }
+        ],
+        "nearOk": [
+          "-35",
+          "-37",
+          "-63"
         ]
       },
       {
         "id": "INT-9.02/f85-01",
-        "prompt": "Multiply (-4) by (-4).",
+        "prompt": "Multiply (−4) by (−4).",
         "context": null,
         "answer": "16",
         "accepted": [
@@ -3835,7 +4019,7 @@
       },
       {
         "id": "INT-9.02/f86-01",
-        "prompt": "Work out 2 × (-8).",
+        "prompt": "Work out 2 × (−8).",
         "context": null,
         "answer": "-16",
         "accepted": [
@@ -3886,7 +4070,7 @@
       },
       {
         "id": "INT-9.02/f89-01",
-        "prompt": "Find the product of (-5) and (-6).",
+        "prompt": "Find the product of (−5) and (−6).",
         "context": null,
         "answer": "30",
         "accepted": [
@@ -3931,11 +4115,15 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "31",
+          "29"
         ]
       },
       {
         "id": "INT-9.02/f96-01",
-        "prompt": "Work out 4 × (-8).",
+        "prompt": "Work out 4 × (−8).",
         "context": null,
         "answer": "-32",
         "accepted": [
@@ -3982,11 +4170,16 @@
               "ROOT-multiplication-facts"
             ]
           }
+        ],
+        "nearOk": [
+          "-31",
+          "-33",
+          "-23"
         ]
       },
       {
         "id": "INT-9.02/f97-01",
-        "prompt": "Work out (-8)(7).",
+        "prompt": "Work out (−8)(7).",
         "context": null,
         "answer": "-56",
         "accepted": [
@@ -4033,11 +4226,18 @@
               "ROOT-multiplication-as-repeated-addition"
             ]
           }
+        ],
+        "nearOk": [
+          "-55",
+          "-57",
+          "-46",
+          "-66",
+          "-65"
         ]
       },
       {
         "id": "INT-9.02/f99-01",
-        "prompt": "Work out (-7)(3).",
+        "prompt": "Work out (−7)(3).",
         "context": null,
         "answer": "-21",
         "accepted": [
@@ -4084,11 +4284,16 @@
               "ROOT-multiplication-as-repeated-addition"
             ]
           }
+        ],
+        "nearOk": [
+          "-20",
+          "-22",
+          "-12"
         ]
       },
       {
         "id": "INT-9.02/f100-01",
-        "prompt": "Find the product of (-5) and 9.",
+        "prompt": "Find the product of (−5) and 9.",
         "context": null,
         "answer": "-45",
         "accepted": [
@@ -4135,6 +4340,11 @@
               "ROOT-multiplication-facts"
             ]
           }
+        ],
+        "nearOk": [
+          "-44",
+          "-46",
+          "-54"
         ]
       }
     ],
@@ -4197,6 +4407,11 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-34",
+          "-36",
+          "-53"
         ]
       },
       {
@@ -4257,11 +4472,16 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-20",
+          "-22",
+          "-12"
         ]
       },
       {
         "id": "INT-9.02/f3-01",
-        "prompt": "Ruth owes KSh 14 to each of 3 friends. A debt counts as a negative amount, so each debt is (-14). Work out 3 × (-14) to find her total in debts. Leave out the units when you type.",
+        "prompt": "Ruth owes KSh 14 to each of 3 friends. A debt counts as a negative amount, so each debt is (−14). Work out 3 × (−14) to find her total in debts. Leave out the units when you type.",
         "context": "debts",
         "answer": "-42",
         "accepted": [
@@ -4320,11 +4540,16 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-41",
+          "-43",
+          "-24"
         ]
       },
       {
         "id": "INT-9.02/f4-01",
-        "prompt": "Work out (-4) × 4 × (-3). Do it in two steps.",
+        "prompt": "Work out (−4) × 4 × (−3). Do it in two steps.",
         "context": null,
         "answer": "48",
         "accepted": [
@@ -4369,11 +4594,16 @@
               "ROOT-multiplication-as-repeated-addition"
             ]
           }
+        ],
+        "nearOk": [
+          "49",
+          "47",
+          "84"
         ]
       },
       {
         "id": "INT-9.02/f5-01",
-        "prompt": "Sarah owes KSh 15 to each of 5 friends. A debt counts as a negative amount, so each debt is (-15). Work out 5 × (-15) to find her total in debts. Leave out the units when you type.",
+        "prompt": "Sarah owes KSh 15 to each of 5 friends. A debt counts as a negative amount, so each debt is (−15). Work out 5 × (−15) to find her total in debts. Leave out the units when you type.",
         "context": "debts",
         "answer": "-75",
         "accepted": [
@@ -4432,11 +4662,18 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-74",
+          "-76",
+          "-65",
+          "-85",
+          "-57"
         ]
       },
       {
         "id": "INT-9.02/f6-01",
-        "prompt": "What is (-15) times (-8)?",
+        "prompt": "What is (−15) times (−8)?",
         "context": null,
         "answer": "120",
         "accepted": [
@@ -4481,11 +4718,19 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "121",
+          "119",
+          "130",
+          "110",
+          "210",
+          "102"
         ]
       },
       {
         "id": "INT-9.02/f7-01",
-        "prompt": "Work out (-3) × 5 × (-4). Do it in two steps.",
+        "prompt": "Work out (−3) × 5 × (−4). Do it in two steps.",
         "context": null,
         "answer": "60",
         "accepted": [
@@ -4530,11 +4775,17 @@
               "ROOT-multiplication-as-repeated-addition"
             ]
           }
+        ],
+        "nearOk": [
+          "61",
+          "59",
+          "70",
+          "50"
         ]
       },
       {
         "id": "INT-9.02/f9-01",
-        "prompt": "Multiply (-6) × (-8).",
+        "prompt": "Multiply (−6) × (−8).",
         "context": null,
         "answer": "48",
         "accepted": [
@@ -4578,11 +4829,16 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "49",
+          "47",
+          "84"
         ]
       },
       {
         "id": "INT-9.02/f10-01",
-        "prompt": "What is (-6) times (-15)?",
+        "prompt": "What is (−6) times (−15)?",
         "context": null,
         "answer": "90",
         "accepted": [
@@ -4627,11 +4883,17 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "91",
+          "89",
+          "100",
+          "80"
         ]
       },
       {
         "id": "INT-9.02/f11-01",
-        "prompt": "Work out 5 × (-4) × (-4). Do it in two steps.",
+        "prompt": "Work out 5 × (−4) × (−4). Do it in two steps.",
         "context": null,
         "answer": "80",
         "accepted": [
@@ -4676,11 +4938,17 @@
               "ROOT-multiplication-as-repeated-addition"
             ]
           }
+        ],
+        "nearOk": [
+          "81",
+          "79",
+          "90",
+          "70"
         ]
       },
       {
         "id": "INT-9.02/f12-01",
-        "prompt": "What is (-6) times 13?",
+        "prompt": "What is (−6) times 13?",
         "context": null,
         "answer": "-78",
         "accepted": [
@@ -4727,11 +4995,18 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-77",
+          "-79",
+          "-68",
+          "-88",
+          "-87"
         ]
       },
       {
         "id": "INT-9.02/f14-01",
-        "prompt": "Grace owes KSh 19 to each of 4 friends. A debt counts as a negative amount, so each debt is (-19). Work out 4 × (-19) to find her total in debts. Leave out the units when you type.",
+        "prompt": "Grace owes KSh 19 to each of 4 friends. A debt counts as a negative amount, so each debt is (−19). Work out 4 × (−19) to find her total in debts. Leave out the units when you type.",
         "context": "debts",
         "answer": "-76",
         "accepted": [
@@ -4790,11 +5065,18 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-75",
+          "-77",
+          "-66",
+          "-86",
+          "-67"
         ]
       },
       {
         "id": "INT-9.02/f15-01",
-        "prompt": "Mary owes KSh 14 to each of 5 friends. A debt counts as a negative amount, so each debt is (-14). Work out 5 × (-14) to find her total in debts. Leave out the units when you type.",
+        "prompt": "Mary owes KSh 14 to each of 5 friends. A debt counts as a negative amount, so each debt is (−14). Work out 5 × (−14) to find her total in debts. Leave out the units when you type.",
         "context": "debts",
         "answer": "-70",
         "accepted": [
@@ -4853,11 +5135,17 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-69",
+          "-71",
+          "-60",
+          "-80"
         ]
       },
       {
         "id": "INT-9.02/f17-01",
-        "prompt": "Sarah owes KSh 18 to each of 3 friends. A debt counts as a negative amount, so each debt is (-18). Work out 3 × (-18) to find her total in debts. Leave out the units when you type.",
+        "prompt": "Sarah owes KSh 18 to each of 3 friends. A debt counts as a negative amount, so each debt is (−18). Work out 3 × (−18) to find her total in debts. Leave out the units when you type.",
         "context": "debts",
         "answer": "-54",
         "accepted": [
@@ -4916,11 +5204,18 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-53",
+          "-55",
+          "-44",
+          "-64",
+          "-45"
         ]
       },
       {
         "id": "INT-9.02/f18-01",
-        "prompt": "What is (-16) times 9?",
+        "prompt": "What is (−16) times 9?",
         "context": null,
         "answer": "-144",
         "accepted": [
@@ -4967,11 +5262,18 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-143",
+          "-145",
+          "-134",
+          "-154",
+          "-414"
         ]
       },
       {
         "id": "INT-9.02/f20-01",
-        "prompt": "Mary owes KSh 17 to each of 4 friends. A debt counts as a negative amount, so each debt is (-17). Work out 4 × (-17) to find her total in debts. Leave out the units when you type.",
+        "prompt": "Mary owes KSh 17 to each of 4 friends. A debt counts as a negative amount, so each debt is (−17). Work out 4 × (−17) to find her total in debts. Leave out the units when you type.",
         "context": "debts",
         "answer": "-68",
         "accepted": [
@@ -5030,11 +5332,18 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-67",
+          "-69",
+          "-58",
+          "-78",
+          "-86"
         ]
       },
       {
         "id": "INT-9.02/f21-01",
-        "prompt": "Work out (-5) × 2 × (-3). Do it in two steps.",
+        "prompt": "Work out (−5) × 2 × (−3). Do it in two steps.",
         "context": null,
         "answer": "30",
         "accepted": [
@@ -5079,11 +5388,15 @@
               "ROOT-multiplication-as-repeated-addition"
             ]
           }
+        ],
+        "nearOk": [
+          "31",
+          "29"
         ]
       },
       {
         "id": "INT-9.02/f22-01",
-        "prompt": "Multiply (-7) × (-7).",
+        "prompt": "Multiply (−7) × (−7).",
         "context": null,
         "answer": "49",
         "accepted": [
@@ -5127,6 +5440,11 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "50",
+          "48",
+          "94"
         ]
       },
       {
@@ -5187,11 +5505,16 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-47",
+          "-49",
+          "-84"
         ]
       },
       {
         "id": "INT-9.02/f24-01",
-        "prompt": "Mary owes KSh 22 to each of 5 friends. A debt counts as a negative amount, so each debt is (-22). Work out 5 × (-22) to find her total in debts. Leave out the units when you type.",
+        "prompt": "Mary owes KSh 22 to each of 5 friends. A debt counts as a negative amount, so each debt is (−22). Work out 5 × (−22) to find her total in debts. Leave out the units when you type.",
         "context": "debts",
         "answer": "-110",
         "accepted": [
@@ -5250,6 +5573,13 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-109",
+          "-111",
+          "-100",
+          "-120",
+          "-101"
         ]
       },
       {
@@ -5310,6 +5640,11 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-31",
+          "-33",
+          "-23"
         ]
       },
       {
@@ -5374,7 +5709,7 @@
       },
       {
         "id": "INT-9.02/f28-01",
-        "prompt": "Multiply (-6) × (-7).",
+        "prompt": "Multiply (−6) × (−7).",
         "context": null,
         "answer": "42",
         "accepted": [
@@ -5418,11 +5753,16 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "43",
+          "41",
+          "24"
         ]
       },
       {
         "id": "INT-9.02/f29-01",
-        "prompt": "Multiply (-9) × (-9).",
+        "prompt": "Multiply (−9) × (−9).",
         "context": null,
         "answer": "81",
         "accepted": [
@@ -5466,11 +5806,18 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "82",
+          "80",
+          "91",
+          "71",
+          "18"
         ]
       },
       {
         "id": "INT-9.02/f30-01",
-        "prompt": "Work out (-3) × 3 × (-4). Do it in two steps.",
+        "prompt": "Work out (−3) × 3 × (−4). Do it in two steps.",
         "context": null,
         "answer": "36",
         "accepted": [
@@ -5515,11 +5862,16 @@
               "ROOT-multiplication-as-repeated-addition"
             ]
           }
+        ],
+        "nearOk": [
+          "37",
+          "35",
+          "63"
         ]
       },
       {
         "id": "INT-9.02/f31-01",
-        "prompt": "What is (-12) times 7?",
+        "prompt": "What is (−12) times 7?",
         "context": null,
         "answer": "-84",
         "accepted": [
@@ -5566,11 +5918,18 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-83",
+          "-85",
+          "-74",
+          "-94",
+          "-48"
         ]
       },
       {
         "id": "INT-9.02/f34-01",
-        "prompt": "Work out (-3) × 4 × (-2). Do it in two steps.",
+        "prompt": "Work out (−3) × 4 × (−2). Do it in two steps.",
         "context": null,
         "answer": "24",
         "accepted": [
@@ -5615,11 +5974,16 @@
               "ROOT-multiplication-as-repeated-addition"
             ]
           }
+        ],
+        "nearOk": [
+          "25",
+          "23",
+          "42"
         ]
       },
       {
         "id": "INT-9.02/f35-01",
-        "prompt": "Multiply (-9) × (-6).",
+        "prompt": "Multiply (−9) × (−6).",
         "context": null,
         "answer": "54",
         "accepted": [
@@ -5663,11 +6027,18 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "55",
+          "53",
+          "64",
+          "44",
+          "45"
         ]
       },
       {
         "id": "INT-9.02/f37-01",
-        "prompt": "Ruth owes KSh 12 to each of 4 friends. A debt counts as a negative amount, so each debt is (-12). Work out 4 × (-12) to find her total in debts. Leave out the units when you type.",
+        "prompt": "Ruth owes KSh 12 to each of 4 friends. A debt counts as a negative amount, so each debt is (−12). Work out 4 × (−12) to find her total in debts. Leave out the units when you type.",
         "context": "debts",
         "answer": "-48",
         "accepted": [
@@ -5726,11 +6097,16 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-47",
+          "-49",
+          "-84"
         ]
       },
       {
         "id": "INT-9.02/f39-01",
-        "prompt": "Mary owes KSh 17 to each of 3 friends. A debt counts as a negative amount, so each debt is (-17). Work out 3 × (-17) to find her total in debts. Leave out the units when you type.",
+        "prompt": "Mary owes KSh 17 to each of 3 friends. A debt counts as a negative amount, so each debt is (−17). Work out 3 × (−17) to find her total in debts. Leave out the units when you type.",
         "context": "debts",
         "answer": "-51",
         "accepted": [
@@ -5789,6 +6165,13 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-50",
+          "-52",
+          "-41",
+          "-61",
+          "-15"
         ]
       },
       {
@@ -5853,7 +6236,7 @@
       },
       {
         "id": "INT-9.02/f43-01",
-        "prompt": "Multiply (-7) × (-9).",
+        "prompt": "Multiply (−7) × (−9).",
         "context": null,
         "answer": "63",
         "accepted": [
@@ -5897,6 +6280,13 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "64",
+          "62",
+          "73",
+          "53",
+          "36"
         ]
       },
       {
@@ -5961,7 +6351,7 @@
       },
       {
         "id": "INT-9.02/f45-01",
-        "prompt": "Work out (-2) × 4 × (-2). Do it in two steps.",
+        "prompt": "Work out (−2) × 4 × (−2). Do it in two steps.",
         "context": null,
         "answer": "16",
         "accepted": [
@@ -6010,7 +6400,7 @@
       },
       {
         "id": "INT-9.02/f46-01",
-        "prompt": "Mary owes KSh 18 to each of 5 friends. A debt counts as a negative amount, so each debt is (-18). Work out 5 × (-18) to find her total in debts. Leave out the units when you type.",
+        "prompt": "Mary owes KSh 18 to each of 5 friends. A debt counts as a negative amount, so each debt is (−18). Work out 5 × (−18) to find her total in debts. Leave out the units when you type.",
         "context": "debts",
         "answer": "-90",
         "accepted": [
@@ -6069,6 +6459,12 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-89",
+          "-91",
+          "-80",
+          "-100"
         ]
       },
       {
@@ -6129,6 +6525,10 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-19",
+          "-21"
         ]
       },
       {
@@ -6189,11 +6589,15 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-29",
+          "-31"
         ]
       },
       {
         "id": "INT-9.02/f51-01",
-        "prompt": "Work out 5 × (-4) × (-5). Do it in two steps.",
+        "prompt": "Work out 5 × (−4) × (−5). Do it in two steps.",
         "context": null,
         "answer": "100",
         "accepted": [
@@ -6238,11 +6642,17 @@
               "ROOT-multiplication-as-repeated-addition"
             ]
           }
+        ],
+        "nearOk": [
+          "101",
+          "99",
+          "110",
+          "90"
         ]
       },
       {
         "id": "INT-9.02/f52-01",
-        "prompt": "Mary owes KSh 14 to each of 6 friends. A debt counts as a negative amount, so each debt is (-14). Work out 6 × (-14) to find her total in debts. Leave out the units when you type.",
+        "prompt": "Mary owes KSh 14 to each of 6 friends. A debt counts as a negative amount, so each debt is (−14). Work out 6 × (−14) to find her total in debts. Leave out the units when you type.",
         "context": "debts",
         "answer": "-84",
         "accepted": [
@@ -6301,11 +6711,18 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-83",
+          "-85",
+          "-74",
+          "-94",
+          "-48"
         ]
       },
       {
         "id": "INT-9.02/f53-01",
-        "prompt": "What is (-14) times (-8)?",
+        "prompt": "What is (−14) times (−8)?",
         "context": null,
         "answer": "112",
         "accepted": [
@@ -6350,11 +6767,18 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "113",
+          "111",
+          "122",
+          "102",
+          "121"
         ]
       },
       {
         "id": "INT-9.02/f55-01",
-        "prompt": "Multiply (-9) × (-8).",
+        "prompt": "Multiply (−9) × (−8).",
         "context": null,
         "answer": "72",
         "accepted": [
@@ -6398,11 +6822,18 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "73",
+          "71",
+          "82",
+          "62",
+          "27"
         ]
       },
       {
         "id": "INT-9.02/f56-01",
-        "prompt": "Grace owes KSh 23 to each of 5 friends. A debt counts as a negative amount, so each debt is (-23). Work out 5 × (-23) to find her total in debts. Leave out the units when you type.",
+        "prompt": "Grace owes KSh 23 to each of 5 friends. A debt counts as a negative amount, so each debt is (−23). Work out 5 × (−23) to find her total in debts. Leave out the units when you type.",
         "context": "debts",
         "answer": "-115",
         "accepted": [
@@ -6461,11 +6892,18 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-114",
+          "-116",
+          "-105",
+          "-125",
+          "-151"
         ]
       },
       {
         "id": "INT-9.02/f57-01",
-        "prompt": "What is 4 times (-11)?",
+        "prompt": "What is 4 times (−11)?",
         "context": null,
         "answer": "-44",
         "accepted": [
@@ -6512,11 +6950,15 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-43",
+          "-45"
         ]
       },
       {
         "id": "INT-9.02/f59-01",
-        "prompt": "Mary owes KSh 20 to each of 5 friends. A debt counts as a negative amount, so each debt is (-20). Work out 5 × (-20) to find her total in debts. Leave out the units when you type.",
+        "prompt": "Mary owes KSh 20 to each of 5 friends. A debt counts as a negative amount, so each debt is (−20). Work out 5 × (−20) to find her total in debts. Leave out the units when you type.",
         "context": "debts",
         "answer": "-100",
         "accepted": [
@@ -6575,11 +7017,17 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-99",
+          "-101",
+          "-90",
+          "-110"
         ]
       },
       {
         "id": "INT-9.02/f60-01",
-        "prompt": "Grace owes KSh 19 to each of 3 friends. A debt counts as a negative amount, so each debt is (-19). Work out 3 × (-19) to find her total in debts. Leave out the units when you type.",
+        "prompt": "Grace owes KSh 19 to each of 3 friends. A debt counts as a negative amount, so each debt is (−19). Work out 3 × (−19) to find her total in debts. Leave out the units when you type.",
         "context": "debts",
         "answer": "-57",
         "accepted": [
@@ -6638,11 +7086,18 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-56",
+          "-58",
+          "-47",
+          "-67",
+          "-75"
         ]
       },
       {
         "id": "INT-9.02/f61-01",
-        "prompt": "Multiply (-7) × (-8).",
+        "prompt": "Multiply (−7) × (−8).",
         "context": null,
         "answer": "56",
         "accepted": [
@@ -6686,11 +7141,18 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "57",
+          "55",
+          "66",
+          "46",
+          "65"
         ]
       },
       {
         "id": "INT-9.02/f62-01",
-        "prompt": "Work out 2 × (-4) × (-4). Do it in two steps.",
+        "prompt": "Work out 2 × (−4) × (−4). Do it in two steps.",
         "context": null,
         "answer": "32",
         "accepted": [
@@ -6735,6 +7197,11 @@
               "ROOT-multiplication-as-repeated-addition"
             ]
           }
+        ],
+        "nearOk": [
+          "33",
+          "31",
+          "23"
         ]
       },
       {
@@ -6795,11 +7262,18 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-53",
+          "-55",
+          "-44",
+          "-64",
+          "-45"
         ]
       },
       {
         "id": "INT-9.02/f64-01",
-        "prompt": "What is (-3) times 12?",
+        "prompt": "What is (−3) times 12?",
         "context": null,
         "answer": "-36",
         "accepted": [
@@ -6846,11 +7320,16 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-35",
+          "-37",
+          "-63"
         ]
       },
       {
         "id": "INT-9.02/f65-01",
-        "prompt": "What is (-14) times 7?",
+        "prompt": "What is (−14) times 7?",
         "context": null,
         "answer": "-98",
         "accepted": [
@@ -6897,11 +7376,18 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-97",
+          "-99",
+          "-88",
+          "-108",
+          "-89"
         ]
       },
       {
         "id": "INT-9.02/f66-01",
-        "prompt": "What is (-12) times (-6)?",
+        "prompt": "What is (−12) times (−6)?",
         "context": null,
         "answer": "72",
         "accepted": [
@@ -6946,11 +7432,18 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "73",
+          "71",
+          "82",
+          "62",
+          "27"
         ]
       },
       {
         "id": "INT-9.02/f70-01",
-        "prompt": "Sarah owes KSh 16 to each of 4 friends. A debt counts as a negative amount, so each debt is (-16). Work out 4 × (-16) to find her total in debts. Leave out the units when you type.",
+        "prompt": "Sarah owes KSh 16 to each of 4 friends. A debt counts as a negative amount, so each debt is (−16). Work out 4 × (−16) to find her total in debts. Leave out the units when you type.",
         "context": "debts",
         "answer": "-64",
         "accepted": [
@@ -7009,11 +7502,18 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-63",
+          "-65",
+          "-54",
+          "-74",
+          "-46"
         ]
       },
       {
         "id": "INT-9.02/f73-01",
-        "prompt": "What is (-15) times 9?",
+        "prompt": "What is (−15) times 9?",
         "context": null,
         "answer": "-135",
         "accepted": [
@@ -7060,11 +7560,19 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-134",
+          "-136",
+          "-125",
+          "-145",
+          "-315",
+          "-153"
         ]
       },
       {
         "id": "INT-9.02/f74-01",
-        "prompt": "Work out 3 × (-3) × (-2). Do it in two steps.",
+        "prompt": "Work out 3 × (−3) × (−2). Do it in two steps.",
         "context": null,
         "answer": "18",
         "accepted": [
@@ -7113,7 +7621,7 @@
       },
       {
         "id": "INT-9.02/f75-01",
-        "prompt": "Grace owes KSh 23 to each of 3 friends. A debt counts as a negative amount, so each debt is (-23). Work out 3 × (-23) to find her total in debts. Leave out the units when you type.",
+        "prompt": "Grace owes KSh 23 to each of 3 friends. A debt counts as a negative amount, so each debt is (−23). Work out 3 × (−23) to find her total in debts. Leave out the units when you type.",
         "context": "debts",
         "answer": "-69",
         "accepted": [
@@ -7172,11 +7680,18 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-68",
+          "-70",
+          "-59",
+          "-79",
+          "-96"
         ]
       },
       {
         "id": "INT-9.02/f76-01",
-        "prompt": "Work out (-2) × 2 × (-3). Do it in two steps.",
+        "prompt": "Work out (−2) × 2 × (−3). Do it in two steps.",
         "context": null,
         "answer": "12",
         "accepted": [
@@ -7225,7 +7740,7 @@
       },
       {
         "id": "INT-9.02/f78-01",
-        "prompt": "What is (-11) times (-3)?",
+        "prompt": "What is (−11) times (−3)?",
         "context": null,
         "answer": "33",
         "accepted": [
@@ -7270,11 +7785,15 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "34",
+          "32"
         ]
       },
       {
         "id": "INT-9.02/f80-01",
-        "prompt": "Work out (-2) × (-2) × 2. Do it in two steps.",
+        "prompt": "Work out (−2) × (−2) × 2. Do it in two steps.",
         "context": null,
         "answer": "8",
         "accepted": [
@@ -7323,7 +7842,7 @@
       },
       {
         "id": "INT-9.02/f87-01",
-        "prompt": "What is (-16) times 4?",
+        "prompt": "What is (−16) times 4?",
         "context": null,
         "answer": "-64",
         "accepted": [
@@ -7370,6 +7889,13 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-63",
+          "-65",
+          "-54",
+          "-74",
+          "-46"
         ]
       },
       {
@@ -7430,6 +7956,11 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-35",
+          "-37",
+          "-63"
         ]
       }
     ],
@@ -7496,6 +8027,12 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-69",
+          "-71",
+          "-60",
+          "-80"
         ]
       },
       {
@@ -7528,6 +8065,11 @@
             "kg",
             "litres"
           ]
+        },
+        "whys": {
+          "INT-9.02/s1": "You added the change to the start balance: 146 + (−70) = 76.",
+          "INT-9.02/s2": "You added the change to the start balance: 146 + (−70) = 76.",
+          "INT-9.02/s3": "You added the change to the start balance: 146 + (−70) = 76."
         },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
@@ -7562,15 +8104,21 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "77",
+          "86",
+          "66",
+          "67"
         ]
       },
       {
         "id": "INT-9.02/f2-01.1",
-        "prompt": "Grace is a diver at -4 m, which is 4 m below the surface. She descends 6 m each minute for 5 minutes.\n(a) Write down the total change in her depth. Leave out the units when you type.",
+        "prompt": "Grace is a diver at −4 m, which is 4 m below the surface. She descends 6 m each minute for 5 minutes.\n(a) Write down the total change in her depth. Going down is a negative change. Leave out the units when you type.",
         "group": "INT-9.02/f2-01",
         "part": 1,
         "parts": 2,
-        "stem": "Grace is a diver at -4 m, which is 4 m below the surface. She descends 6 m each minute for 5 minutes.",
+        "stem": "Grace is a diver at −4 m, which is 4 m below the surface. She descends 6 m each minute for 5 minutes.",
         "context": "diver",
         "answer": "-30",
         "accepted": [
@@ -7628,18 +8176,21 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-31"
         ]
       },
       {
         "id": "INT-9.02/f2-01.2",
-        "prompt": "Grace is a diver at -4 m, which is 4 m below the surface. She descends 6 m each minute for 5 minutes.\n(b) Find her final depth. Use a negative number for below the surface. Leave out the units when you type.",
+        "prompt": "Grace is a diver at −4 m, which is 4 m below the surface. She descends 6 m each minute for 5 minutes.\n(b) Find her final depth. Use a negative number for below the surface. Leave out the units when you type.",
         "group": "INT-9.02/f2-01",
         "part": 2,
         "parts": 2,
-        "stem": "Grace is a diver at -4 m, which is 4 m below the surface. She descends 6 m each minute for 5 minutes.",
+        "stem": "Grace is a diver at −4 m, which is 4 m below the surface. She descends 6 m each minute for 5 minutes.",
         "earlier": [
           {
-            "prompt": "(a) Write down the total change in her depth.",
+            "prompt": "(a) Write down the total change in her depth. Going down is a negative change.",
             "answer": "-30"
           }
         ],
@@ -7662,6 +8213,11 @@
             "m",
             "km"
           ]
+        },
+        "whys": {
+          "INT-9.02/s1": "You added the change to the start depth: (−4) + (−30) = −34.",
+          "INT-9.02/s2": "You added the change to the start depth: (−4) + (−30) = −34.",
+          "INT-9.02/s3": "You added the change to the start depth: (−4) + (−30) = −34."
         },
         "templateId": "INT-9.02/t-exam-diver",
         "numbers": [
@@ -7697,6 +8253,10 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-33",
+          "-43"
         ]
       },
       {
@@ -7761,6 +8321,13 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-53",
+          "-55",
+          "-44",
+          "-64",
+          "-45"
         ]
       },
       {
@@ -7793,6 +8360,11 @@
             "kg",
             "litres"
           ]
+        },
+        "whys": {
+          "INT-9.02/s1": "You added the change to the start balance: 87 + (−54) = 33.",
+          "INT-9.02/s2": "You added the change to the start balance: 87 + (−54) = 33.",
+          "INT-9.02/s3": "You added the change to the start balance: 87 + (−54) = 33."
         },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
@@ -7827,11 +8399,15 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "34",
+          "32"
         ]
       },
       {
         "id": "INT-9.02/f4-01",
-        "prompt": "Work out (-19) × (-5).",
+        "prompt": "Work out (−19) × (−5).",
         "context": null,
         "answer": "95",
         "accepted": [
@@ -7875,11 +8451,18 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "96",
+          "94",
+          "105",
+          "85",
+          "59"
         ]
       },
       {
         "id": "INT-9.02/f5-01",
-        "prompt": "Work out (-12) × (-6).",
+        "prompt": "Work out (−12) × (−6).",
         "context": null,
         "answer": "72",
         "accepted": [
@@ -7923,15 +8506,22 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "73",
+          "71",
+          "82",
+          "62",
+          "27"
         ]
       },
       {
         "id": "INT-9.02/f6-01.1",
-        "prompt": "Ruth is a diver at -5 m, which is 5 m below the surface. She descends 6 m each minute for 4 minutes.\n(a) Write down the total change in her depth. Leave out the units when you type.",
+        "prompt": "Ruth is a diver at −5 m, which is 5 m below the surface. She descends 6 m each minute for 4 minutes.\n(a) Write down the total change in her depth. Going down is a negative change. Leave out the units when you type.",
         "group": "INT-9.02/f6-01",
         "part": 1,
         "parts": 2,
-        "stem": "Ruth is a diver at -5 m, which is 5 m below the surface. She descends 6 m each minute for 4 minutes.",
+        "stem": "Ruth is a diver at −5 m, which is 5 m below the surface. She descends 6 m each minute for 4 minutes.",
         "context": "diver",
         "answer": "-24",
         "accepted": [
@@ -7989,18 +8579,23 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-23",
+          "-25",
+          "-42"
         ]
       },
       {
         "id": "INT-9.02/f6-01.2",
-        "prompt": "Ruth is a diver at -5 m, which is 5 m below the surface. She descends 6 m each minute for 4 minutes.\n(b) Find her final depth. Use a negative number for below the surface. Leave out the units when you type.",
+        "prompt": "Ruth is a diver at −5 m, which is 5 m below the surface. She descends 6 m each minute for 4 minutes.\n(b) Find her final depth. Use a negative number for below the surface. Leave out the units when you type.",
         "group": "INT-9.02/f6-01",
         "part": 2,
         "parts": 2,
-        "stem": "Ruth is a diver at -5 m, which is 5 m below the surface. She descends 6 m each minute for 4 minutes.",
+        "stem": "Ruth is a diver at −5 m, which is 5 m below the surface. She descends 6 m each minute for 4 minutes.",
         "earlier": [
           {
-            "prompt": "(a) Write down the total change in her depth.",
+            "prompt": "(a) Write down the total change in her depth. Going down is a negative change.",
             "answer": "-24"
           }
         ],
@@ -8023,6 +8618,11 @@
             "m",
             "km"
           ]
+        },
+        "whys": {
+          "INT-9.02/s1": "You added the change to the start depth: (−5) + (−24) = −29.",
+          "INT-9.02/s2": "You added the change to the start depth: (−5) + (−24) = −29.",
+          "INT-9.02/s3": "You added the change to the start depth: (−5) + (−24) = −29."
         },
         "templateId": "INT-9.02/t-exam-diver",
         "numbers": [
@@ -8058,11 +8658,14 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-92"
         ]
       },
       {
         "id": "INT-9.02/f7-01",
-        "prompt": "Work out (-15) × (-7).",
+        "prompt": "Work out (−15) × (−7).",
         "context": null,
         "answer": "105",
         "accepted": [
@@ -8106,11 +8709,18 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "106",
+          "104",
+          "115",
+          "95",
+          "150"
         ]
       },
       {
         "id": "INT-9.02/f8-01.1",
-        "prompt": "(a) Work out (-8) × (-4).",
+        "prompt": "(a) Work out (−8) × (−4).",
         "group": "INT-9.02/f8-01",
         "part": 1,
         "parts": 2,
@@ -8158,17 +8768,22 @@
               "ROOT-multiplication-as-repeated-addition"
             ]
           }
+        ],
+        "nearOk": [
+          "33",
+          "31",
+          "23"
         ]
       },
       {
         "id": "INT-9.02/f8-01.2",
-        "prompt": "(b) Use your answer to (a) to work out (-8) × (-4) × (-2).",
+        "prompt": "(b) Use your answer to (a) to work out (−8) × (−4) × (−2).",
         "group": "INT-9.02/f8-01",
         "part": 2,
         "parts": 2,
         "earlier": [
           {
-            "prompt": "(a) Work out (-8) × (-4).",
+            "prompt": "(a) Work out (−8) × (−4).",
             "answer": "32"
           }
         ],
@@ -8216,6 +8831,13 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-63",
+          "-65",
+          "-54",
+          "-74",
+          "-46"
         ]
       },
       {
@@ -8280,6 +8902,10 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-19",
+          "-21"
         ]
       },
       {
@@ -8312,6 +8938,11 @@
             "kg",
             "litres"
           ]
+        },
+        "whys": {
+          "INT-9.02/s1": "You added the change to the start balance: 38 + (−20) = 18.",
+          "INT-9.02/s2": "You added the change to the start balance: 38 + (−20) = 18.",
+          "INT-9.02/s3": "You added the change to the start balance: 38 + (−20) = 18."
         },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
@@ -8410,6 +9041,13 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-71",
+          "-73",
+          "-62",
+          "-82",
+          "-27"
         ]
       },
       {
@@ -8442,6 +9080,11 @@
             "kg",
             "litres"
           ]
+        },
+        "whys": {
+          "INT-9.02/s1": "You added the change to the start balance: 95 + (−72) = 23.",
+          "INT-9.02/s2": "You added the change to the start balance: 95 + (−72) = 23.",
+          "INT-9.02/s3": "You added the change to the start balance: 95 + (−72) = 23."
         },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
@@ -8476,6 +9119,10 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "24",
+          "22"
         ]
       },
       {
@@ -8540,6 +9187,13 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-83",
+          "-85",
+          "-74",
+          "-94",
+          "-48"
         ]
       },
       {
@@ -8572,6 +9226,11 @@
             "kg",
             "litres"
           ]
+        },
+        "whys": {
+          "INT-9.02/s1": "You added the change to the start balance: 119 + (−84) = 35.",
+          "INT-9.02/s2": "You added the change to the start balance: 119 + (−84) = 35.",
+          "INT-9.02/s3": "You added the change to the start balance: 119 + (−84) = 35."
         },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
@@ -8606,11 +9265,16 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "36",
+          "34",
+          "53"
         ]
       },
       {
         "id": "INT-9.02/f12-01.1",
-        "prompt": "(a) Work out (-8) × (-5).",
+        "prompt": "(a) Work out (−8) × (−5).",
         "group": "INT-9.02/f12-01",
         "part": 1,
         "parts": 2,
@@ -8658,17 +9322,21 @@
               "ROOT-multiplication-as-repeated-addition"
             ]
           }
+        ],
+        "nearOk": [
+          "41",
+          "39"
         ]
       },
       {
         "id": "INT-9.02/f12-01.2",
-        "prompt": "(b) Use your answer to (a) to work out (-8) × (-5) × (-3).",
+        "prompt": "(b) Use your answer to (a) to work out (−8) × (−5) × (−3).",
         "group": "INT-9.02/f12-01",
         "part": 2,
         "parts": 2,
         "earlier": [
           {
-            "prompt": "(a) Work out (-8) × (-5).",
+            "prompt": "(a) Work out (−8) × (−5).",
             "answer": "40"
           }
         ],
@@ -8716,11 +9384,19 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-119",
+          "-121",
+          "-110",
+          "-130",
+          "-210",
+          "-102"
         ]
       },
       {
         "id": "INT-9.02/f14-01.1",
-        "prompt": "(a) Work out (-4) × (-5).",
+        "prompt": "(a) Work out (−4) × (−5).",
         "group": "INT-9.02/f14-01",
         "part": 1,
         "parts": 2,
@@ -8768,17 +9444,21 @@
               "ROOT-multiplication-as-repeated-addition"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
         "id": "INT-9.02/f14-01.2",
-        "prompt": "(b) Use your answer to (a) to work out (-4) × (-5) × (-3).",
+        "prompt": "(b) Use your answer to (a) to work out (−4) × (−5) × (−3).",
         "group": "INT-9.02/f14-01",
         "part": 2,
         "parts": 2,
         "earlier": [
           {
-            "prompt": "(a) Work out (-4) × (-5).",
+            "prompt": "(a) Work out (−4) × (−5).",
             "answer": "20"
           }
         ],
@@ -8826,6 +9506,12 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-59",
+          "-61",
+          "-50",
+          "-70"
         ]
       },
       {
@@ -8890,6 +9576,10 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-29",
+          "-31"
         ]
       },
       {
@@ -8922,6 +9612,11 @@
             "kg",
             "litres"
           ]
+        },
+        "whys": {
+          "INT-9.02/s1": "You added the change to the start balance: 103 + (−30) = 73.",
+          "INT-9.02/s2": "You added the change to the start balance: 103 + (−30) = 73.",
+          "INT-9.02/s3": "You added the change to the start balance: 103 + (−30) = 73."
         },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
@@ -8956,6 +9651,13 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "74",
+          "72",
+          "83",
+          "63",
+          "37"
         ]
       },
       {
@@ -9020,6 +9722,11 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-23",
+          "-25",
+          "-42"
         ]
       },
       {
@@ -9052,6 +9759,11 @@
             "kg",
             "litres"
           ]
+        },
+        "whys": {
+          "INT-9.02/s1": "You added the change to the start balance: 98 + (−24) = 74.",
+          "INT-9.02/s2": "You added the change to the start balance: 98 + (−24) = 74.",
+          "INT-9.02/s3": "You added the change to the start balance: 98 + (−24) = 74."
         },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
@@ -9086,15 +9798,22 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "75",
+          "73",
+          "84",
+          "64",
+          "47"
         ]
       },
       {
         "id": "INT-9.02/f17-01.1",
-        "prompt": "Grace is a diver at -5 m, which is 5 m below the surface. She descends 5 m each minute for 5 minutes.\n(a) Write down the total change in her depth. Leave out the units when you type.",
+        "prompt": "Grace is a diver at −5 m, which is 5 m below the surface. She descends 5 m each minute for 5 minutes.\n(a) Write down the total change in her depth. Going down is a negative change. Leave out the units when you type.",
         "group": "INT-9.02/f17-01",
         "part": 1,
         "parts": 2,
-        "stem": "Grace is a diver at -5 m, which is 5 m below the surface. She descends 5 m each minute for 5 minutes.",
+        "stem": "Grace is a diver at −5 m, which is 5 m below the surface. She descends 5 m each minute for 5 minutes.",
         "context": "diver",
         "answer": "-25",
         "accepted": [
@@ -9152,18 +9871,23 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-24",
+          "-26",
+          "-52"
         ]
       },
       {
         "id": "INT-9.02/f17-01.2",
-        "prompt": "Grace is a diver at -5 m, which is 5 m below the surface. She descends 5 m each minute for 5 minutes.\n(b) Find her final depth. Use a negative number for below the surface. Leave out the units when you type.",
+        "prompt": "Grace is a diver at −5 m, which is 5 m below the surface. She descends 5 m each minute for 5 minutes.\n(b) Find her final depth. Use a negative number for below the surface. Leave out the units when you type.",
         "group": "INT-9.02/f17-01",
         "part": 2,
         "parts": 2,
-        "stem": "Grace is a diver at -5 m, which is 5 m below the surface. She descends 5 m each minute for 5 minutes.",
+        "stem": "Grace is a diver at −5 m, which is 5 m below the surface. She descends 5 m each minute for 5 minutes.",
         "earlier": [
           {
-            "prompt": "(a) Write down the total change in her depth.",
+            "prompt": "(a) Write down the total change in her depth. Going down is a negative change.",
             "answer": "-25"
           }
         ],
@@ -9186,6 +9910,11 @@
             "m",
             "km"
           ]
+        },
+        "whys": {
+          "INT-9.02/s1": "You added the change to the start depth: (−5) + (−25) = −30.",
+          "INT-9.02/s2": "You added the change to the start depth: (−5) + (−25) = −30.",
+          "INT-9.02/s3": "You added the change to the start depth: (−5) + (−25) = −30."
         },
         "templateId": "INT-9.02/t-exam-diver",
         "numbers": [
@@ -9221,17 +9950,21 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-29",
+          "-31"
         ]
       },
       {
         "id": "INT-9.02/f18-01.2",
-        "prompt": "(b) Use your answer to (a) to work out (-4) × (-5) × (-2).",
+        "prompt": "(b) Use your answer to (a) to work out (−4) × (−5) × (−2).",
         "group": "INT-9.02/f18-01",
         "part": 2,
         "parts": 2,
         "earlier": [
           {
-            "prompt": "(a) Work out (-4) × (-5).",
+            "prompt": "(a) Work out (−4) × (−5).",
             "answer": "20"
           }
         ],
@@ -9279,11 +10012,15 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-39",
+          "-41"
         ]
       },
       {
         "id": "INT-9.02/f20-01.1",
-        "prompt": "(a) Work out (-8) × (-6).",
+        "prompt": "(a) Work out (−8) × (−6).",
         "group": "INT-9.02/f20-01",
         "part": 1,
         "parts": 2,
@@ -9331,17 +10068,22 @@
               "ROOT-multiplication-as-repeated-addition"
             ]
           }
+        ],
+        "nearOk": [
+          "49",
+          "47",
+          "84"
         ]
       },
       {
         "id": "INT-9.02/f20-01.2",
-        "prompt": "(b) Use your answer to (a) to work out (-8) × (-6) × (-3).",
+        "prompt": "(b) Use your answer to (a) to work out (−8) × (−6) × (−3).",
         "group": "INT-9.02/f20-01",
         "part": 2,
         "parts": 2,
         "earlier": [
           {
-            "prompt": "(a) Work out (-8) × (-6).",
+            "prompt": "(a) Work out (−8) × (−6).",
             "answer": "48"
           }
         ],
@@ -9389,6 +10131,13 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-143",
+          "-145",
+          "-134",
+          "-154",
+          "-414"
         ]
       },
       {
@@ -9453,6 +10202,11 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-59",
+          "-61",
+          "-50"
         ]
       },
       {
@@ -9485,6 +10239,11 @@
             "kg",
             "litres"
           ]
+        },
+        "whys": {
+          "INT-9.02/s1": "You added the change to the start balance: 109 + (−60) = 49.",
+          "INT-9.02/s2": "You added the change to the start balance: 109 + (−60) = 49.",
+          "INT-9.02/s3": "You added the change to the start balance: 109 + (−60) = 49."
         },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
@@ -9519,11 +10278,15 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "48",
+          "94"
         ]
       },
       {
         "id": "INT-9.02/f23-01.1",
-        "prompt": "(a) Work out (-6) × (-6).",
+        "prompt": "(a) Work out (−6) × (−6).",
         "group": "INT-9.02/f23-01",
         "part": 1,
         "parts": 2,
@@ -9571,17 +10334,22 @@
               "ROOT-multiplication-as-repeated-addition"
             ]
           }
+        ],
+        "nearOk": [
+          "37",
+          "35",
+          "63"
         ]
       },
       {
         "id": "INT-9.02/f23-01.2",
-        "prompt": "(b) Use your answer to (a) to work out (-6) × (-6) × (-3).",
+        "prompt": "(b) Use your answer to (a) to work out (−6) × (−6) × (−3).",
         "group": "INT-9.02/f23-01",
         "part": 2,
         "parts": 2,
         "earlier": [
           {
-            "prompt": "(a) Work out (-6) × (-6).",
+            "prompt": "(a) Work out (−6) × (−6).",
             "answer": "36"
           }
         ],
@@ -9629,11 +10397,18 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-107",
+          "-109",
+          "-98",
+          "-118",
+          "-180"
         ]
       },
       {
         "id": "INT-9.02/f24-01",
-        "prompt": "Work out (-17) × (-6).",
+        "prompt": "Work out (−17) × (−6).",
         "context": null,
         "answer": "102",
         "accepted": [
@@ -9677,6 +10452,13 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "103",
+          "101",
+          "112",
+          "92",
+          "120"
         ]
       },
       {
@@ -9741,6 +10523,13 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-55",
+          "-57",
+          "-46",
+          "-66",
+          "-65"
         ]
       },
       {
@@ -9773,6 +10562,11 @@
             "kg",
             "litres"
           ]
+        },
+        "whys": {
+          "INT-9.02/s1": "You added the change to the start balance: 73 + (−56) = 17.",
+          "INT-9.02/s2": "You added the change to the start balance: 73 + (−56) = 17.",
+          "INT-9.02/s3": "You added the change to the start balance: 73 + (−56) = 17."
         },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
@@ -9811,7 +10605,7 @@
       },
       {
         "id": "INT-9.02/f26-01.1",
-        "prompt": "(a) Work out (-9) × (-4).",
+        "prompt": "(a) Work out (−9) × (−4).",
         "group": "INT-9.02/f26-01",
         "part": 1,
         "parts": 2,
@@ -9859,17 +10653,22 @@
               "ROOT-multiplication-as-repeated-addition"
             ]
           }
+        ],
+        "nearOk": [
+          "37",
+          "35",
+          "63"
         ]
       },
       {
         "id": "INT-9.02/f26-01.2",
-        "prompt": "(b) Use your answer to (a) to work out (-9) × (-4) × (-2).",
+        "prompt": "(b) Use your answer to (a) to work out (−9) × (−4) × (−2).",
         "group": "INT-9.02/f26-01",
         "part": 2,
         "parts": 2,
         "earlier": [
           {
-            "prompt": "(a) Work out (-9) × (-4).",
+            "prompt": "(a) Work out (−9) × (−4).",
             "answer": "36"
           }
         ],
@@ -9917,11 +10716,17 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-71",
+          "-73",
+          "-62",
+          "-82"
         ]
       },
       {
         "id": "INT-9.02/f27-01.1",
-        "prompt": "(a) Work out (-9) × (-3).",
+        "prompt": "(a) Work out (−9) × (−3).",
         "group": "INT-9.02/f27-01",
         "part": 1,
         "parts": 2,
@@ -9969,17 +10774,22 @@
               "ROOT-multiplication-as-repeated-addition"
             ]
           }
+        ],
+        "nearOk": [
+          "28",
+          "26",
+          "72"
         ]
       },
       {
         "id": "INT-9.02/f27-01.2",
-        "prompt": "(b) Use your answer to (a) to work out (-9) × (-3) × (-3).",
+        "prompt": "(b) Use your answer to (a) to work out (−9) × (−3) × (−3).",
         "group": "INT-9.02/f27-01",
         "part": 2,
         "parts": 2,
         "earlier": [
           {
-            "prompt": "(a) Work out (-9) × (-3).",
+            "prompt": "(a) Work out (−9) × (−3).",
             "answer": "27"
           }
         ],
@@ -10027,11 +10837,17 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-80",
+          "-82",
+          "-71",
+          "-91"
         ]
       },
       {
         "id": "INT-9.02/f28-01.1",
-        "prompt": "(a) Work out (-9) × (-5).",
+        "prompt": "(a) Work out (−9) × (−5).",
         "group": "INT-9.02/f28-01",
         "part": 1,
         "parts": 2,
@@ -10079,17 +10895,21 @@
               "ROOT-multiplication-as-repeated-addition"
             ]
           }
+        ],
+        "nearOk": [
+          "46",
+          "44"
         ]
       },
       {
         "id": "INT-9.02/f28-01.2",
-        "prompt": "(b) Use your answer to (a) to work out (-9) × (-5) × (-2).",
+        "prompt": "(b) Use your answer to (a) to work out (−9) × (−5) × (−2).",
         "group": "INT-9.02/f28-01",
         "part": 2,
         "parts": 2,
         "earlier": [
           {
-            "prompt": "(a) Work out (-9) × (-5).",
+            "prompt": "(a) Work out (−9) × (−5).",
             "answer": "45"
           }
         ],
@@ -10137,6 +10957,10 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-89",
+          "-91"
         ]
       },
       {
@@ -10201,6 +11025,13 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-95",
+          "-97",
+          "-86",
+          "-106",
+          "-69"
         ]
       },
       {
@@ -10233,6 +11064,11 @@
             "kg",
             "litres"
           ]
+        },
+        "whys": {
+          "INT-9.02/s1": "You added the change to the start balance: 136 + (−96) = 40.",
+          "INT-9.02/s2": "You added the change to the start balance: 136 + (−96) = 40.",
+          "INT-9.02/s3": "You added the change to the start balance: 136 + (−96) = 40."
         },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
@@ -10267,11 +11103,15 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "41",
+          "39"
         ]
       },
       {
         "id": "INT-9.02/f30-01.1",
-        "prompt": "(a) Work out (-4) × (-3).",
+        "prompt": "(a) Work out (−4) × (−3).",
         "group": "INT-9.02/f30-01",
         "part": 1,
         "parts": 2,
@@ -10323,13 +11163,13 @@
       },
       {
         "id": "INT-9.02/f30-01.2",
-        "prompt": "(b) Use your answer to (a) to work out (-4) × (-3) × (-2).",
+        "prompt": "(b) Use your answer to (a) to work out (−4) × (−3) × (−2).",
         "group": "INT-9.02/f30-01",
         "part": 2,
         "parts": 2,
         "earlier": [
           {
-            "prompt": "(a) Work out (-4) × (-3).",
+            "prompt": "(a) Work out (−4) × (−3).",
             "answer": "12"
           }
         ],
@@ -10377,6 +11217,10 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-23",
+          "-25"
         ]
       },
       {
@@ -10441,6 +11285,13 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-51",
+          "-53",
+          "-42",
+          "-62",
+          "-25"
         ]
       },
       {
@@ -10473,6 +11324,11 @@
             "kg",
             "litres"
           ]
+        },
+        "whys": {
+          "INT-9.02/s1": "You added the change to the start balance: 115 + (−52) = 63.",
+          "INT-9.02/s2": "You added the change to the start balance: 115 + (−52) = 63.",
+          "INT-9.02/s3": "You added the change to the start balance: 115 + (−52) = 63."
         },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
@@ -10507,11 +11363,18 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "64",
+          "62",
+          "73",
+          "53",
+          "36"
         ]
       },
       {
         "id": "INT-9.02/f32-01.1",
-        "prompt": "(a) Work out (-5) × (-6).",
+        "prompt": "(a) Work out (−5) × (−6).",
         "group": "INT-9.02/f32-01",
         "part": 1,
         "parts": 2,
@@ -10559,17 +11422,21 @@
               "ROOT-multiplication-as-repeated-addition"
             ]
           }
+        ],
+        "nearOk": [
+          "31",
+          "29"
         ]
       },
       {
         "id": "INT-9.02/f32-01.2",
-        "prompt": "(b) Use your answer to (a) to work out (-5) × (-6) × (-3).",
+        "prompt": "(b) Use your answer to (a) to work out (−5) × (−6) × (−3).",
         "group": "INT-9.02/f32-01",
         "part": 2,
         "parts": 2,
         "earlier": [
           {
-            "prompt": "(a) Work out (-5) × (-6).",
+            "prompt": "(a) Work out (−5) × (−6).",
             "answer": "30"
           }
         ],
@@ -10617,15 +11484,21 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-89",
+          "-91",
+          "-80",
+          "-100"
         ]
       },
       {
         "id": "INT-9.02/f33-01.1",
-        "prompt": "Grace is a diver at -5 m, which is 5 m below the surface. She descends 5 m each minute for 3 minutes.\n(a) Write down the total change in her depth. Leave out the units when you type.",
+        "prompt": "Grace is a diver at −5 m, which is 5 m below the surface. She descends 5 m each minute for 3 minutes.\n(a) Write down the total change in her depth. Going down is a negative change. Leave out the units when you type.",
         "group": "INT-9.02/f33-01",
         "part": 1,
         "parts": 2,
-        "stem": "Grace is a diver at -5 m, which is 5 m below the surface. She descends 5 m each minute for 3 minutes.",
+        "stem": "Grace is a diver at −5 m, which is 5 m below the surface. She descends 5 m each minute for 3 minutes.",
         "context": "diver",
         "answer": "-15",
         "accepted": [
@@ -10687,14 +11560,14 @@
       },
       {
         "id": "INT-9.02/f33-01.2",
-        "prompt": "Grace is a diver at -5 m, which is 5 m below the surface. She descends 5 m each minute for 3 minutes.\n(b) Find her final depth. Use a negative number for below the surface. Leave out the units when you type.",
+        "prompt": "Grace is a diver at −5 m, which is 5 m below the surface. She descends 5 m each minute for 3 minutes.\n(b) Find her final depth. Use a negative number for below the surface. Leave out the units when you type.",
         "group": "INT-9.02/f33-01",
         "part": 2,
         "parts": 2,
-        "stem": "Grace is a diver at -5 m, which is 5 m below the surface. She descends 5 m each minute for 3 minutes.",
+        "stem": "Grace is a diver at −5 m, which is 5 m below the surface. She descends 5 m each minute for 3 minutes.",
         "earlier": [
           {
-            "prompt": "(a) Write down the total change in her depth.",
+            "prompt": "(a) Write down the total change in her depth. Going down is a negative change.",
             "answer": "-15"
           }
         ],
@@ -10717,6 +11590,11 @@
             "m",
             "km"
           ]
+        },
+        "whys": {
+          "INT-9.02/s1": "You added the change to the start depth: (−5) + (−15) = −20.",
+          "INT-9.02/s2": "You added the change to the start depth: (−5) + (−15) = −20.",
+          "INT-9.02/s3": "You added the change to the start depth: (−5) + (−15) = −20."
         },
         "templateId": "INT-9.02/t-exam-diver",
         "numbers": [
@@ -10752,11 +11630,15 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-19",
+          "-21"
         ]
       },
       {
         "id": "INT-9.02/f34-01",
-        "prompt": "Work out (-19) × (-3).",
+        "prompt": "Work out (−19) × (−3).",
         "context": null,
         "answer": "57",
         "accepted": [
@@ -10800,6 +11682,13 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "58",
+          "56",
+          "67",
+          "47",
+          "75"
         ]
       },
       {
@@ -10864,6 +11753,10 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-29",
+          "-31"
         ]
       },
       {
@@ -10896,6 +11789,11 @@
             "kg",
             "litres"
           ]
+        },
+        "whys": {
+          "INT-9.02/s1": "You added the change to the start balance: 66 + (−30) = 36.",
+          "INT-9.02/s2": "You added the change to the start balance: 66 + (−30) = 36.",
+          "INT-9.02/s3": "You added the change to the start balance: 66 + (−30) = 36."
         },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
@@ -10930,6 +11828,9 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "35"
         ]
       },
       {
@@ -10994,6 +11895,12 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "-54",
+          "-56",
+          "-45",
+          "-65"
         ]
       },
       {
@@ -11026,6 +11933,11 @@
             "kg",
             "litres"
           ]
+        },
+        "whys": {
+          "INT-9.02/s1": "You added the change to the start balance: 127 + (−55) = 72.",
+          "INT-9.02/s2": "You added the change to the start balance: 127 + (−55) = 72.",
+          "INT-9.02/s3": "You added the change to the start balance: 127 + (−55) = 72."
         },
         "templateId": "INT-9.02/t-exam-fees",
         "numbers": [
@@ -11060,6 +11972,12 @@
               "INT-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "73",
+          "82",
+          "62",
+          "27"
         ]
       }
     ]
@@ -11070,7 +11988,7 @@
     "exam": [
       {
         "id": "INT-9.02/f18-01.1",
-        "prompt": "(a) Work out (-4) × (-5).",
+        "prompt": "(a) Work out (−4) × (−5).",
         "group": "INT-9.02/f18-01",
         "part": 1,
         "parts": 2,
@@ -11118,6 +12036,10 @@
               "ROOT-multiplication-as-repeated-addition"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       }
     ]

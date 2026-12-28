@@ -6,6 +6,7 @@
       "tap": {"role":"flip","done":"Flip only 2/5 to 5/2. Keep 3/4.","notes":["flip 2/5"],"say":"Keep the first, flip the second, change to times.","wrong":"Tap 2/5, the one after the ÷ sign."}
     },
     {
+      "steps": ["s1", "s2"],
       "instruction": "3/4 ÷ 2/5 becomes which times sum?",
       "check": {"choices": [
         {"t":"3/4 × 5/2","ok":true,"why":"Yes. Flip only the second fraction."},
@@ -14,6 +15,7 @@
       ]}
     },
     {
+      "stepsInExample": ["s3", "s4"],
       "instruction": "Work 2/3 ÷ 1/4. [[Press]] the buttons.",
       "big": [[{"t":"2/3 ÷ 1/4"}]],
       "reveal": [
@@ -99,7 +101,7 @@
       "instruction": "Careful. Is 1/2 ÷ 3/4 bigger or smaller than 1?",
       "check": {"choices": [
         {"t":"smaller: 2/3","ok":true,"why":"Yes. 1/2 × 4/3 = 2/3, which is less than 1."},
-        {"t":"bigger: 1 1/2","why":"1 1/2 is 3/4 ÷ 1/2. The second number was bigger."},
+        {"t":"bigger: 1 1/2","why":"1 1/2 is 3/4 ÷ 1/2, the other way round. Here 3/4 is bigger than 1/2, so the answer is below 1."},
         {"t":"same: 1","why":"3/4 fits into 1/2 only part of a time."}
       ],"say":"A big second fraction gives an answer below 1."}
     },

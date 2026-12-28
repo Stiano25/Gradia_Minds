@@ -6,6 +6,7 @@
       "tap": {"role":"zero","done":"Two zeros: move the point 2 places.","notes":["2 places"],"say":"The zeros tell you how many places to move.","wrong":"Tap the two zeros in 100."}
     },
     {
+      "steps": ["s1"],
       "instruction": "How many places does × 100 move the point?",
       "check": {"choices": [
         {"t":"2 places","ok":true,"why":"Yes. 100 has two zeros."},
@@ -14,6 +15,7 @@
       ]}
     },
     {
+      "stepsInExample": ["s2"],
       "instruction": "Work 3.4 × 10. [[Press]] the buttons.",
       "big": [[{"t":"3.4 × 10"}]],
       "reveal": [
@@ -51,6 +53,7 @@
       ]}
     },
     {
+      "stepsInExample": ["s3"],
       "instruction": "25 g in kg. [[Press]] the buttons.",
       "big": [[{"t":"25 g = ? kg"}]],
       "reveal": [

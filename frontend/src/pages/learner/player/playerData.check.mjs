@@ -5,6 +5,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { firstMissLead, leadText, sentence } from './firstMissLead.ts'
 import { answerKeys, keypadLetters, promptLetters } from './keypadLetters.ts'
 import { verifiedWorkedSteps } from './workedSteps.ts'
+import { answerBoxes, joinValue } from './answerBoxes.ts'
 import { closeSlip, markAnswer, sameValue } from './marking.ts'
 import { composePrompt } from './parts.ts'
 
@@ -118,6 +119,14 @@ for (const n of nodes) {
       const ok = [true]
       for (let i = 1; i <= s.length; i++) ok[i] = keys.some((k) => ok[i - k.length] && s.slice(i - k.length, i) === k)
       return ok[s.length]
+    }
+    // One box per number: each number is typed into its own box and the boxes make the answer.
+    const boxes = answerBoxes(q.prompt, q.answer)
+    if (boxes) {
+      const numbers = q.answer.split(/\s+and\s+|,\s+|\s+:\s+/)
+      if (numbers.every(canType) && markAnswer(joinValue(numbers, boxes), q, n.nudges).status === 'correct') typed++
+      else stuck.push(`${n.nodeId}: ${q.answer}`)
+      continue
     }
     // Spaces are only typed inside a mixed number; "x 10^" is typed with the ×10^ key.
     let forms = [q.answer, ...(q.accepted ?? [])].map((f) =>

@@ -47,13 +47,13 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 ## Mistake map
 | ID | Wrong answer (for 2 3/5) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| FRAC-8.01/m1 | 5/3 | flipped only the fraction part 3/5 and dropped the whole | s1 | ROOT-mixed-numbers-to-improper-fractions | "The reciprocal of a number bigger than 1 is smaller than 1. Is 5/3 smaller than 1? Write 2 3/5 as one fraction first." |
-| FRAC-8.01/m2 | 13/5 | converted to an improper fraction but did not flip | s2 | FRAC-7.07 | "13/5 is 2 3/5 again. Flip it so the 5 goes on top." |
-| FRAC-8.01/m3 | 5/11 | built the improper fraction as (2 × 3 + 5)/5 | s1 | ROOT-mixed-numbers-to-improper-fractions | "Count the fifths: 2 wholes is 10 fifths, not 6. Multiply the whole by the bottom." |
-| FRAC-8.01/m4 | 1 | added the whole to the top, (2 + 3)/5 = 1, then flipped | s1 | FRAC-7.06 | "A reciprocal of 1 would be 1. But 2 3/5 is not 1. Multiply the whole by the bottom, then add the top." |
+| FRAC-8.01/m1 | 5/3 | flipped only the fraction part and dropped the whole number | s1 | ROOT-mixed-numbers-to-improper-fractions | "The reciprocal of a number bigger than 1 is smaller than 1. Is 5/3 smaller than 1? Write 2 3/5 as one fraction first." |
+| FRAC-8.01/m2 | 13/5 | did not flip the number | s2 | FRAC-7.07 | "13/5 is 2 3/5 again. Flip it so the 5 goes on top." |
+| FRAC-8.01/m3 | 5/11 | built the improper fraction wrongly: multiplied the whole number by the top, then added the bottom | s1 | ROOT-mixed-numbers-to-improper-fractions | "Count the fifths: 2 wholes is 10 fifths, not 6. Multiply the whole by the bottom." |
+| FRAC-8.01/m4 | 1 | added the whole number to the top, then flipped | s1 | FRAC-7.06 | "A reciprocal of 1 would be 1. But 2 3/5 is not 1. Multiply the whole by the bottom, then add the top." |
 | FRAC-8.01/m5 | -13/5 | wrote the opposite (the negative) instead of the reciprocal | s2 | FRAC-7.07 | "The opposite changes the sign. The reciprocal flips the fraction. Which one gives 1 when you multiply it by the number?" |
 | FRAC-8.01/m6 | 78/5 (for 6 ÷ 2 3/5) | multiplied by the number itself instead of its reciprocal | s4 | FRAC-7.07 | "Dividing by 2 3/5 means multiplying by its reciprocal. Flip 13/5 first." |
-| FRAC-8.01/m7 | 13/30 (for 6 ÷ 2 3/5) | flipped the number being divided (6) instead of the number divided by | s4 | FRAC-7.07 | "Only the number you divide by is flipped. Leave the 6 as it is." |
+| FRAC-8.01/m7 | 13/30 (for 6 ÷ 2 3/5) | flipped the number being divided instead of the number divided by | s4 | FRAC-7.07 | "Only the number you divide by is flipped. Leave the 6 as it is." |
 
 ## Wording variations
 "Write down the reciprocal of", "Find the multiplicative inverse of", "What number multiplied by 2 3/5 gives 1?", "Invert", "Find 1 divided by", "Show that 3 1/2 and 2/7 are reciprocals".

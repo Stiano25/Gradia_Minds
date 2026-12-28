@@ -6,6 +6,7 @@
       "tap": {"role":"top","done":"3/4 means 3 ÷ 4.","notes":["3 ÷ 4"],"say":"A fraction is a division: top ÷ bottom.","wrong":"That is the bottom. Tap the 3 on top."}
     },
     {
+      "steps": ["s1"],
       "instruction": "3/4 means which division?",
       "check": {"choices": [
         {"t":"3 ÷ 4","ok":true,"why":"Yes. Top divided by bottom."},
@@ -14,6 +15,7 @@
       ]}
     },
     {
+      "stepsInExample": ["s2", "s3"],
       "instruction": "Change 3/4 to a decimal. [[Press]] the buttons.",
       "big": [[{"t":"3/4"}]],
       "reveal": [
@@ -24,6 +26,7 @@
       ]
     },
     {
+      "steps": ["s4"],
       "instruction": "0.34 is less than half. Is 3/4 less than half?",
       "check": {"choices": [
         {"t":"No: 3/4 = 0.75","ok":true,"why":"Yes. 0.75 is more than 0.5."},
@@ -80,12 +83,12 @@
     },
     {
       "instruction": "Spot the mistake.",
-      "check": {"question":"Ama wrote 3/8 = 0.38. What did she do?","choices": [
+      "check": {"question":"Ama wrote 3/8 = 3.8. What did she do?","choices": [
         {"t":"put top and bottom beside a point","ok":true,"why":"Yes. She wrote 3 and 8 with a point between."},
-        {"t":"divided bottom by top","why":"That gives 2.67, not 0.38."},
-        {"t":"rounded early","why":"Rounding 0.375 gives 0.38, but she wrote 0.38 as exact."}
+        {"t":"divided bottom by top","why":"That gives 2.67, not 3.8."},
+        {"t":"rounded early","why":"Rounding 0.375 gives 0.38, not 3.8."}
       ]},
-      "mistake": {"wrong":"3/8 = 0.38","note":"3/8 is less than half. Do 3 ÷ 8 = 0.375."}
+      "mistake": {"wrong":"3/8 = 3.8","note":"3/8 is less than 1. Do 3 ÷ 8 = 0.375."}
     },
     {
       "instruction": "Spot the mistake.",

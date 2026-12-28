@@ -6,6 +6,7 @@
       "tap": {"role":"divisor","done":"4 is the number you divide by. Write it as 4/1.","notes":["flip the 4"],"say":"Flip the number you divide by, not the first fraction.","wrong":"Tap the 4 after the ÷ sign."}
     },
     {
+      "steps": ["s2"],
       "instruction": "5/6 ÷ 4: which one do you flip?",
       "check": {"choices": [
         {"t":"the 4","ok":true,"why":"Yes. Write it as 4/1 and flip to 1/4."},
@@ -14,6 +15,7 @@
       ]}
     },
     {
+      "stepsInExample": ["s1", "s3"],
       "instruction": "Work 3/4 ÷ 2. [[Press]] the buttons.",
       "big": [[{"t":"3/4 ÷ 2"}]],
       "reveal": [
@@ -51,6 +53,7 @@
       ]}
     },
     {
+      "stepsInExample": ["s4"],
       "instruction": "Work 2 1/4 ÷ 3. [[Press]] the buttons.",
       "big": [[{"t":"2 1/4 ÷ 3"}]],
       "reveal": [
@@ -102,7 +105,7 @@
         {"t":"yes: 5/24 is smaller","ok":true,"why":"Yes. Sharing into 4 parts gives less."},
         {"t":"no: dividing makes it bigger","why":"Dividing by 4 shares it into 4 parts, so smaller."},
         {"t":"same: 5/6","why":"Sharing by 4 gives less than 5/6."}
-      ],"say":"Dividing by a whole number makes it smaller."}
+      ],"say":"Dividing by a whole number above 1 makes it smaller."}
     },
     {
       "instruction": "Stage done. Here is what you found.",

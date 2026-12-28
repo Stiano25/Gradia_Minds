@@ -115,6 +115,9 @@
       }
     },
     {
+      "stepsInExample": [
+        "s1"
+      ],
       "instruction": "Test 2358 for 3 and 9. [[Press]] the buttons.",
       "big": [
         [
@@ -297,6 +300,10 @@
       ]
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "4155: divisible by 3, by 9, or neither?",
       "check": {
         "choices": [
@@ -317,6 +324,9 @@
       }
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "The number 4 7 ■ is divisible by 9. Find ■.",
       "check": {
         "choices": [
@@ -339,7 +349,7 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "Ama said ■ = 1. What did she use?",
+        "question": "4 7 ■ is divisible by 9. Ama said ■ = 1. What did she use?",
         "choices": [
           {
             "t": "the 3 test for a 9 question",
@@ -364,7 +374,7 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "Ben said ■ = 18. What did he do?",
+        "question": "4 7 ■ is divisible by 9. Ben said ■ = 18. What did he do?",
         "choices": [
           {
             "t": "typed the sum target, not the digit",
@@ -525,10 +535,10 @@
   "mistakes": [
     {
       "id": "WHL-7.09/m1",
-      "did": "used the test for 3 when the question asked about 9",
+      "did": "used the test for three when the question was about nine",
       "stepId": "WHL-7.09/s3",
       "prereqNodeId": null,
-      "feedback": "12 is in the 3 times table but not the 9 table. For 9 the digit sum must be 9, 18, 27 ..."
+      "feedback": "Use the nine times table, not the three times table. Check the digit sum again."
     },
     {
       "id": "WHL-7.09/m2",
@@ -546,17 +556,17 @@
     },
     {
       "id": "WHL-7.09/m4",
-      "did": "subtracted the test number from the digit sum instead of building up to the next multiple",
+      "did": "took the test number away from the digit sum instead of using the right multiple",
       "stepId": "WHL-7.09/s4",
       "prereqNodeId": "ROOT-add-several-digits",
-      "feedback": "You need the next multiple of the test number, not the digit sum minus the test number."
+      "feedback": "Taking the test number away once is not enough. For a missing digit, go up to the next multiple. For a remainder, take away the biggest multiple that fits."
     },
     {
       "id": "WHL-7.09/m5",
-      "did": "looked only at the last digit, using the test for 2 or 5",
+      "did": "looked only at the last digit",
       "stepId": "WHL-7.09/s3",
       "prereqNodeId": "WHL-7.08",
-      "feedback": "The tests for 3 and 9 use all the digits, not just the last one."
+      "feedback": "This test uses all the digits, not just the last one."
     },
     {
       "id": "WHL-7.09/m6",
@@ -709,6 +719,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "8"
         ]
       },
       {
@@ -761,6 +774,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "16"
         ]
       },
       {
@@ -813,6 +829,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "15"
         ]
       },
       {
@@ -895,6 +914,9 @@
               "WHL-7.09"
             ]
           }
+        ],
+        "partials": [
+          "2"
         ]
       },
       {
@@ -985,6 +1007,9 @@
               "WHL-7.09"
             ]
           }
+        ],
+        "partials": [
+          "3"
         ]
       },
       {
@@ -1077,6 +1102,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "7"
         ]
       },
       {
@@ -1128,6 +1156,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "8"
         ]
       },
       {
@@ -1357,6 +1388,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "14"
         ]
       },
       {
@@ -1409,6 +1443,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "11"
         ]
       },
       {
@@ -1460,6 +1497,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "13"
         ]
       },
       {
@@ -1553,6 +1593,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "10"
         ]
       },
       {
@@ -1604,6 +1647,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "4"
         ]
       },
       {
@@ -1655,6 +1701,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "16"
         ]
       },
       {
@@ -1756,6 +1805,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "14"
         ]
       },
       {
@@ -1848,6 +1900,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "5"
         ]
       },
       {
@@ -1900,6 +1955,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "12"
         ]
       },
       {
@@ -1951,6 +2009,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "14"
         ]
       },
       {
@@ -2003,6 +2064,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "7"
         ]
       },
       {
@@ -2055,6 +2119,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "7"
         ]
       },
       {
@@ -2097,6 +2164,9 @@
               "WHL-7.09"
             ]
           }
+        ],
+        "partials": [
+          "4"
         ]
       },
       {
@@ -2231,6 +2301,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "10"
         ]
       },
       {
@@ -2323,6 +2396,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "13"
         ]
       },
       {
@@ -2406,6 +2482,9 @@
               "WHL-7.09"
             ]
           }
+        ],
+        "partials": [
+          "4"
         ]
       },
       {
@@ -2457,6 +2536,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "14"
         ]
       },
       {
@@ -2550,6 +2632,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "16"
         ]
       },
       {
@@ -2592,6 +2677,9 @@
               "WHL-7.09"
             ]
           }
+        ],
+        "partials": [
+          "6"
         ]
       },
       {
@@ -2643,6 +2731,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "17"
         ]
       },
       {
@@ -2817,6 +2908,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "11"
         ]
       },
       {
@@ -2910,6 +3004,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "11"
         ]
       },
       {
@@ -2993,6 +3090,9 @@
               "WHL-7.09"
             ]
           }
+        ],
+        "partials": [
+          "5"
         ]
       },
       {
@@ -3086,6 +3186,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "10"
         ]
       },
       {
@@ -3210,6 +3313,9 @@
               "WHL-7.09"
             ]
           }
+        ],
+        "partials": [
+          "6"
         ]
       },
       {
@@ -3302,6 +3408,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "11"
         ]
       },
       {
@@ -3396,6 +3505,10 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "11",
+          "13"
         ]
       },
       {
@@ -3523,6 +3636,13 @@
               "WHL-7.08"
             ]
           }
+        ],
+        "nearOk": [
+          "6463",
+          "6443",
+          "4653",
+          "6543",
+          "6435"
         ]
       },
       {
@@ -3566,6 +3686,12 @@
               "WHL-7.08"
             ]
           }
+        ],
+        "nearOk": [
+          "4447",
+          "4427",
+          "4347",
+          "4473"
         ]
       },
       {
@@ -3616,6 +3742,12 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "nearOk": [
+          "42"
+        ],
+        "partials": [
+          "13"
         ]
       },
       {
@@ -3658,6 +3790,9 @@
               "WHL-7.09"
             ]
           }
+        ],
+        "partials": [
+          "6"
         ]
       },
       {
@@ -3701,6 +3836,12 @@
               "WHL-7.08"
             ]
           }
+        ],
+        "nearOk": [
+          "4483",
+          "4463",
+          "4743",
+          "4437"
         ]
       },
       {
@@ -3915,6 +4056,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "5"
         ]
       },
       {
@@ -3958,6 +4102,13 @@
               "WHL-7.08"
             ]
           }
+        ],
+        "nearOk": [
+          "6274",
+          "6254",
+          "2664",
+          "6624",
+          "6246"
         ]
       },
       {
@@ -4043,6 +4194,13 @@
               "WHL-7.09"
             ]
           }
+        ],
+        "nearOk": [
+          "1585",
+          "1565",
+          "5175",
+          "1755",
+          "1557"
         ]
       },
       {
@@ -4135,6 +4293,13 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "nearOk": [
+          "52"
+        ],
+        "partials": [
+          "13",
+          "16"
         ]
       },
       {
@@ -4362,6 +4527,10 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "13",
+          "14"
         ]
       },
       {
@@ -4413,6 +4582,10 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "16",
+          "19"
         ]
       },
       {
@@ -4456,6 +4629,13 @@
               "WHL-7.08"
             ]
           }
+        ],
+        "nearOk": [
+          "9541",
+          "9521",
+          "5931",
+          "9351",
+          "9513"
         ]
       },
       {
@@ -4508,6 +4688,10 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "13",
+          "20"
         ]
       },
       {
@@ -4559,6 +4743,10 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "13",
+          "19"
         ]
       },
       {
@@ -4651,6 +4839,12 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "nearOk": [
+          "62"
+        ],
+        "partials": [
+          "10"
         ]
       },
       {
@@ -4743,6 +4937,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "7"
         ]
       },
       {
@@ -4827,6 +5024,9 @@
               "WHL-7.09"
             ]
           }
+        ],
+        "partials": [
+          "6"
         ]
       },
       {
@@ -4870,6 +5070,12 @@
               "WHL-7.08"
             ]
           }
+        ],
+        "nearOk": [
+          "5660",
+          "6570",
+          "5760",
+          "5607"
         ]
       },
       {
@@ -4962,6 +5168,10 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "17",
+          "23"
         ]
       },
       {
@@ -5047,6 +5257,12 @@
               "WHL-7.09"
             ]
           }
+        ],
+        "nearOk": [
+          "8047",
+          "8027",
+          "8307",
+          "8073"
         ]
       },
       {
@@ -5097,6 +5313,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "8"
         ]
       },
       {
@@ -5396,6 +5615,10 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "14",
+          "20"
         ]
       },
       {
@@ -5448,6 +5671,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "20"
         ]
       },
       {
@@ -5594,6 +5820,10 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "16",
+          "20"
         ]
       },
       {
@@ -5646,6 +5876,10 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "5",
+          "10"
         ]
       },
       {
@@ -5689,6 +5923,13 @@
               "WHL-7.08"
             ]
           }
+        ],
+        "nearOk": [
+          "5635",
+          "5615",
+          "6525",
+          "5265",
+          "5652"
         ]
       },
       {
@@ -5740,6 +5981,10 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "5",
+          "11"
         ]
       },
       {
@@ -5844,6 +6089,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "10"
         ]
       },
       {
@@ -5936,6 +6184,10 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "8",
+          "10"
         ]
       },
       {
@@ -5986,6 +6238,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "1"
         ]
       },
       {
@@ -6037,6 +6292,10 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "17",
+          "23"
         ]
       },
       {
@@ -6139,6 +6398,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "1"
         ]
       },
       {
@@ -6191,6 +6453,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "13"
         ]
       }
     ],
@@ -6248,6 +6513,10 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "7",
+          "12"
         ]
       },
       {
@@ -6349,6 +6618,13 @@
               "WHL-7.09"
             ]
           }
+        ],
+        "nearOk": [
+          "6805",
+          "6785",
+          "7695",
+          "6975",
+          "6759"
         ]
       },
       {
@@ -6455,6 +6731,10 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "12",
+          "20"
         ]
       },
       {
@@ -6517,6 +6797,10 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "6",
+          "14"
         ]
       },
       {
@@ -6572,6 +6856,10 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "2",
+          "8"
         ]
       },
       {
@@ -6634,6 +6922,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "12"
         ]
       },
       {
@@ -6689,6 +6980,10 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "18",
+          "23"
         ]
       },
       {
@@ -6751,6 +7046,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "16"
         ]
       },
       {
@@ -6805,6 +7103,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "10"
         ]
       },
       {
@@ -6867,6 +7168,10 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "13",
+          "16"
         ]
       },
       {
@@ -6920,6 +7225,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "5"
         ]
       },
       {
@@ -7036,6 +7344,10 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "8",
+          "11"
         ]
       },
       {
@@ -7082,6 +7394,13 @@
               "WHL-7.08"
             ]
           }
+        ],
+        "nearOk": [
+          "9883",
+          "9863",
+          "8973",
+          "9783",
+          "9837"
         ]
       },
       {
@@ -7189,6 +7508,10 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "10",
+          "19"
         ]
       },
       {
@@ -7307,6 +7630,10 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "14",
+          "20"
         ]
       },
       {
@@ -7369,6 +7696,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "16"
         ]
       },
       {
@@ -7529,6 +7859,10 @@
               "WHL-7.09"
             ]
           }
+        ],
+        "partials": [
+          "5",
+          "6"
         ]
       },
       {
@@ -7582,6 +7916,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "8"
         ]
       },
       {
@@ -7700,6 +8037,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "22"
         ]
       },
       {
@@ -7746,6 +8086,13 @@
               "WHL-7.08"
             ]
           }
+        ],
+        "nearOk": [
+          "7903",
+          "7883",
+          "8793",
+          "7983",
+          "7839"
         ]
       },
       {
@@ -7853,6 +8200,10 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "7",
+          "9"
         ]
       },
       {
@@ -7953,6 +8304,13 @@
               "WHL-7.08"
             ]
           }
+        ],
+        "nearOk": [
+          "6157",
+          "6137",
+          "1647",
+          "6417",
+          "6174"
         ]
       },
       {
@@ -8051,6 +8409,12 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "nearOk": [
+          "32"
+        ],
+        "partials": [
+          "11"
         ]
       },
       {
@@ -8169,6 +8533,10 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "8",
+          "9"
         ]
       },
       {
@@ -8278,6 +8646,12 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "nearOk": [
+          "72"
+        ],
+        "partials": [
+          "17"
         ]
       },
       {
@@ -8385,6 +8759,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "5"
         ]
       },
       {
@@ -8502,6 +8879,10 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "10",
+          "14"
         ]
       },
       {
@@ -8555,6 +8936,10 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "3",
+          "10"
         ]
       },
       {
@@ -8622,6 +9007,10 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "10",
+          "15"
         ]
       },
       {
@@ -8677,6 +9066,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "13"
         ]
       },
       {
@@ -8785,6 +9177,10 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "7",
+          "14"
         ]
       },
       {
@@ -8851,6 +9247,10 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "15",
+          "22"
         ]
       },
       {
@@ -8897,6 +9297,13 @@
               "WHL-7.09"
             ]
           }
+        ],
+        "nearOk": [
+          "9523",
+          "9503",
+          "5913",
+          "9153",
+          "9531"
         ]
       },
       {
@@ -9004,6 +9411,10 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "7",
+          "8"
         ]
       },
       {
@@ -9157,6 +9568,10 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "11",
+          "13"
         ]
       },
       {
@@ -9223,6 +9638,10 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "8",
+          "15"
         ]
       },
       {
@@ -9276,6 +9695,10 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "17",
+          "18"
         ]
       },
       {
@@ -9402,6 +9825,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "16"
         ]
       },
       {
@@ -9455,6 +9881,10 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "4",
+          "8"
         ]
       },
       {
@@ -9521,6 +9951,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "17"
         ]
       }
     ]
@@ -9691,6 +10124,9 @@
               "ROOT-add-several-digits"
             ]
           }
+        ],
+        "partials": [
+          "12"
         ]
       },
       {

@@ -344,3 +344,31 @@ These are already in the project instructions as rules 38 to 51:
 - Checks fixed: paper-card marks below 3:1 (darker green/yellow on paper only), arrows missing their targets, long names and 6 children at 320px, Month/Term strips overflowing, the button label wrapping ("Pick a time together").
 - Files: app-concepts/parent-directions/ (SCORECARDS.md, shots/, src/, direction-A/B/C.png). Review page updated in place: https://claude.ai/artifact/Rdfn9TvGZ451YfgFJxXZQP (version 1797723055-db1f).
 - Lesson: a fixed bottom button plus calm content leaves a dead band; each direction needs its own reason to fill it, and the "same skeleton" check has to look at the whole screen, not only the focus component.
+
+## Lesson player, decks, Learned (built 21 Dec, checked 22 Dec)
+- Lessons list is deck cards (C); a lesson with unmet prerequisites opens the A2 sheet (Stiano, 21 Dec).
+- Learned (2A) and Deck complete (3A) fire in the Grade 7 to 9 node player; the sunburst win, level-up and badge screens are removed.
+- "Try again" repeats the same question, then the worked fix. A miss is yellow, never red.
+- No Cards tab; earned cards live on their decks.
+- The concept's per-lesson drawings and one-line card descriptions are not in the app; the family art is used instead.
+- Still differs from the approved frames: after "Add to my deck" the deck's top card drops into place; the full card does not fly in and the deck sheet does not open.
+
+## Round done: voice note only (Dec 22)
+
+- Stiano: the avatar's text messages are too long and tiring and they flicker. Only the voice note shows after a round for now; others may be added later.
+- The text thread and the story are kept in `RoundMoments.tsx`; add `'thread'` or `'story'` to `SHOWN` to bring one back.
+- The step-back choices ("Open that lesson" / "Keep practising here") now show on the voice note.
+- Flicker cause, measured on the old thread: as each message arrived the big avatar was removed, the chat jumped up, then the avatar popped back and pushed it down, three times.
+- Voice note: buttons stay up during "Play again", and space is held for them and the rating so nothing shifts.
+- The voice note has no audio. It is a waveform with the words lighting up.
+## Dec 22, shorter parent onboarding (built)
+- Branch feat/shorter-parent-onboarding. Details: handoff-shorter-onboarding-2026-12-22.md.
+- Lesson try is a few screens per grade (squares, sharing KSh 500, cubes). Gradia ID is made automatically and can be changed on the hand-over screen.
+- Checked at 360, 390, 768, 1280 with a mocked server. Not yet run against the real backend. Waiting for Stiano's review.
+
+## End of a round: "Show me" first (Dec 23)
+
+- Stiano: "Show me" is the main, biggest button; it is not offered again once the correction has been seen; "How was this round?" and "Tap the step that was hardest to follow" are removed.
+- Card rule kept as it was: after the correction, a lesson that has just become Learned goes to the card (the last button reads "See your card"); otherwise the next round.
+- Database, routes and saved answers are unchanged. `tapped_line` is now always sent empty. Ratings already waiting in a browser are still sent.
+- A place saved on the removed step question reopens on the check.

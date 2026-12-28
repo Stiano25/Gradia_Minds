@@ -87,6 +87,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "What is the LCM of 6 and 4?",
       "check": {
         "choices": [
@@ -107,6 +110,10 @@
       }
     },
     {
+      "stepsInExample": [
+        "s2",
+        "s3"
+      ],
       "instruction": "Work out 3/4 − 1/3. [[Press]] the buttons.",
       "big": [
         [
@@ -383,6 +390,9 @@
       }
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "Careful. What if the fraction part is too small?",
       "check": {
         "choices": [
@@ -488,9 +498,7 @@
       "stepId": "FRAC-7.03/s2",
       "answer": "3/10",
       "accepted": [
-        "3/10",
-        "0.3",
-        "0.30"
+        "3/10"
       ],
       "instruction": "Work out 7/10 − 2/5. Type the fraction."
     },
@@ -508,7 +516,6 @@
       "stepId": "FRAC-7.03/s4",
       "answer": "2 5/12",
       "accepted": [
-        "29/12",
         "2 5/12"
       ],
       "instruction": "Work out 5 1/4 − 2 5/6. Type the mixed number."
@@ -520,28 +527,28 @@
       "did": "subtracted the tops and subtracted the bottoms",
       "stepId": "FRAC-7.03/s1",
       "prereqNodeId": "FRAC-7.02",
-      "feedback": "4/2 is 2. Is 2 smaller than 5/6? Taking away cannot make it bigger."
+      "feedback": "Do not take away the bottoms. The bottom names the size of the pieces. Make the bottoms the same, then take away the tops."
     },
     {
       "id": "FRAC-7.03/m2",
-      "did": "found 12 but did not rescale the tops (5 − 1 = 4)",
+      "did": "did not change the tops to match the common bottom",
       "stepId": "FRAC-7.03/s2",
       "prereqNodeId": "FRAC-7.01",
-      "feedback": "5/6 is not 5/12. What do you multiply top and bottom of 5/6 by to get twelfths?"
+      "feedback": "Write both fractions with the same bottom. Change each top to match. Keep that bottom in your answer."
     },
     {
       "id": "FRAC-7.03/m3",
-      "did": "rescaled 5/6 to 10/12 but left 1/4 as 1/12",
+      "did": "changed the top of one fraction but not the other",
       "stepId": "FRAC-7.03/s2",
       "prereqNodeId": "FRAC-7.01",
-      "feedback": "Both fractions need the same bottom. What is 1/4 in twelfths?"
+      "feedback": "Both fractions need the same bottom. Change the top of each fraction to match it."
     },
     {
       "id": "FRAC-7.03/m4",
-      "did": "added the tops instead of subtracting",
+      "did": "added instead of subtracting",
       "stepId": "FRAC-7.03/s3",
       "prereqNodeId": null,
-      "feedback": "The sign is a minus. 13/12 is more than 5/6. Should taking away give more?"
+      "feedback": "This question asks you to take away. The answer must be smaller than the amount you started with."
     }
   ],
   "nudges": [],
@@ -651,7 +658,7 @@
       },
       {
         "id": "FRAC-7.03/f3-01",
-        "prompt": "Imagine a tailor has 5/6 metres of cloth and uses 1/6 metres to sew a shirt.\nHow much cloth is left? Type the answer in metres.",
+        "prompt": "Imagine a tailor has 5/6 of a metre of cloth and uses 1/6 of a metre to sew a shirt.\nHow much cloth is left? Type the answer in metres.",
         "context": "cloth-5-6-1",
         "answer": "2/3",
         "accepted": [
@@ -1169,7 +1176,7 @@
       },
       {
         "id": "FRAC-7.03/f17-01",
-        "prompt": "Imagine a tailor has 7/8 metres of cloth and uses 3/8 metres to sew a shirt.\nHow much cloth is left? Type the answer in metres.",
+        "prompt": "Imagine a tailor has 7/8 of a metre of cloth and uses 3/8 of a metre to sew a shirt.\nHow much cloth is left? Type the answer in metres.",
         "context": "cloth-7-8-3",
         "answer": "1/2",
         "accepted": [
@@ -1636,7 +1643,7 @@
       },
       {
         "id": "FRAC-7.03/f29-01",
-        "prompt": "Imagine a tailor has 7/8 metres of cloth and uses 5/8 metres to sew a shirt.\nHow much cloth is left? Type the answer in metres.",
+        "prompt": "Imagine a tailor has 7/8 of a metre of cloth and uses 5/8 of a metre to sew a shirt.\nHow much cloth is left? Type the answer in metres.",
         "context": "cloth-7-8-5",
         "answer": "1/4",
         "accepted": [
@@ -2021,7 +2028,7 @@
       },
       {
         "id": "FRAC-7.03/f46-01",
-        "prompt": "Imagine a tailor has 3/4 metres of cloth and uses 1/4 metres to sew a shirt.\nHow much cloth is left? Type the answer in metres.",
+        "prompt": "Imagine a tailor has 3/4 of a metre of cloth and uses 1/4 of a metre to sew a shirt.\nHow much cloth is left? Type the answer in metres.",
         "context": "cloth-3-4-1",
         "answer": "1/2",
         "accepted": [
@@ -2294,7 +2301,7 @@
       },
       {
         "id": "FRAC-7.03/f62-01",
-        "prompt": "Imagine a tailor has 5/8 metres of cloth and uses 3/8 metres to sew a shirt.\nHow much cloth is left? Type the answer in metres.",
+        "prompt": "Imagine a tailor has 5/8 of a metre of cloth and uses 3/8 of a metre to sew a shirt.\nHow much cloth is left? Type the answer in metres.",
         "context": "cloth-5-8-3",
         "answer": "1/4",
         "accepted": [
@@ -2444,7 +2451,7 @@
       },
       {
         "id": "FRAC-7.03/f71-01",
-        "prompt": "Imagine a tailor has 4/5 metres of cloth and uses 2/5 metres to sew a shirt.\nHow much cloth is left? Type the answer in metres.",
+        "prompt": "Imagine a tailor has 4/5 of a metre of cloth and uses 2/5 of a metre to sew a shirt.\nHow much cloth is left? Type the answer in metres.",
         "context": "cloth-4-5-2",
         "answer": "2/5",
         "accepted": [
@@ -2496,7 +2503,7 @@
       },
       {
         "id": "FRAC-7.03/f72-01",
-        "prompt": "Imagine a tailor has 5/8 metres of cloth and uses 1/8 metres to sew a shirt.\nHow much cloth is left? Type the answer in metres.",
+        "prompt": "Imagine a tailor has 5/8 of a metre of cloth and uses 1/8 of a metre to sew a shirt.\nHow much cloth is left? Type the answer in metres.",
         "context": "cloth-5-8-1",
         "answer": "1/2",
         "accepted": [
@@ -2740,7 +2747,7 @@
       },
       {
         "id": "FRAC-7.03/f87-01",
-        "prompt": "Imagine a tailor has 7/8 metres of cloth and uses 1/8 metres to sew a shirt.\nHow much cloth is left? Type the answer in metres.",
+        "prompt": "Imagine a tailor has 7/8 of a metre of cloth and uses 1/8 of a metre to sew a shirt.\nHow much cloth is left? Type the answer in metres.",
         "context": "cloth-7-8-1",
         "answer": "3/4",
         "accepted": [
@@ -3282,7 +3289,7 @@
       },
       {
         "id": "FRAC-7.03/f128-01",
-        "prompt": "Imagine a tailor has 3/8 metres of cloth and uses 1/8 metres to sew a shirt.\nHow much cloth is left? Type the answer in metres.",
+        "prompt": "Imagine a tailor has 3/8 of a metre of cloth and uses 1/8 of a metre to sew a shirt.\nHow much cloth is left? Type the answer in metres.",
         "context": "cloth-3-8-1",
         "answer": "1/4",
         "accepted": [
@@ -3334,7 +3341,7 @@
       },
       {
         "id": "FRAC-7.03/f131-01",
-        "prompt": "Imagine a tailor has 4/5 metres of cloth and uses 3/5 metres to sew a shirt.\nHow much cloth is left? Type the answer in metres.",
+        "prompt": "Imagine a tailor has 4/5 of a metre of cloth and uses 3/5 of a metre to sew a shirt.\nHow much cloth is left? Type the answer in metres.",
         "context": "cloth-4-5-3",
         "answer": "1/5",
         "accepted": [
@@ -3443,10 +3450,7 @@
         "context": null,
         "answer": "3 3/4",
         "accepted": [
-          "15/4",
-          "3 3/4",
-          "3.75",
-          "3.750"
+          "3 3/4"
         ],
         "form": "mixed",
         "whys": {
@@ -3646,10 +3650,7 @@
         "context": null,
         "answer": "2 3/4",
         "accepted": [
-          "11/4",
-          "2 3/4",
-          "2.75",
-          "2.750"
+          "2 3/4"
         ],
         "form": "mixed",
         "whys": {
@@ -3700,7 +3701,6 @@
         "context": null,
         "answer": "2 13/15",
         "accepted": [
-          "43/15",
           "2 13/15"
         ],
         "form": "mixed",
@@ -4050,10 +4050,7 @@
         "context": null,
         "answer": "3 9/20",
         "accepted": [
-          "69/20",
-          "3 9/20",
-          "3.45",
-          "3.450"
+          "3 9/20"
         ],
         "form": "mixed",
         "whys": {
@@ -4302,7 +4299,6 @@
         "context": null,
         "answer": "1 5/6",
         "accepted": [
-          "11/6",
           "1 5/6"
         ],
         "form": "mixed",
@@ -4599,10 +4595,7 @@
         "context": null,
         "answer": "2 9/10",
         "accepted": [
-          "29/10",
-          "2 9/10",
-          "2.9",
-          "2.90"
+          "2 9/10"
         ],
         "form": "mixed",
         "whys": {
@@ -4706,10 +4699,7 @@
         "context": null,
         "answer": "1 7/10",
         "accepted": [
-          "17/10",
-          "1 7/10",
-          "1.7",
-          "1.70"
+          "1 7/10"
         ],
         "form": "mixed",
         "whys": {
@@ -4813,9 +4803,7 @@
         "context": "fuel-23-16",
         "answer": "1/2",
         "accepted": [
-          "1/2",
-          "0.5",
-          "0.50"
+          "1/2"
         ],
         "form": null,
         "whys": {
@@ -5264,7 +5252,6 @@
         "context": null,
         "answer": "3 13/15",
         "accepted": [
-          "58/15",
           "3 13/15"
         ],
         "form": "mixed",
@@ -5414,10 +5401,7 @@
         "context": null,
         "answer": "1 3/4",
         "accepted": [
-          "7/4",
-          "1 3/4",
-          "1.75",
-          "1.750"
+          "1 3/4"
         ],
         "form": "mixed",
         "whys": {
@@ -5960,9 +5944,7 @@
         "context": "fuel-56-13",
         "answer": "1/2",
         "accepted": [
-          "1/2",
-          "0.5",
-          "0.50"
+          "1/2"
         ],
         "form": null,
         "whys": {
@@ -6109,7 +6091,6 @@
         "context": null,
         "answer": "1 5/6",
         "accepted": [
-          "11/6",
           "1 5/6"
         ],
         "form": "mixed",
@@ -6259,7 +6240,6 @@
         "context": null,
         "answer": "1 11/12",
         "accepted": [
-          "23/12",
           "1 11/12"
         ],
         "form": "mixed",
@@ -6959,9 +6939,7 @@
         "context": "rover-drive-3/4-1/5",
         "answer": "11/20",
         "accepted": [
-          "11/20",
-          "0.55",
-          "0.550"
+          "11/20"
         ],
         "form": null,
         "whys": {
@@ -7414,9 +7392,7 @@
         "context": "rover-drive-4/5-1/4",
         "answer": "11/20",
         "accepted": [
-          "11/20",
-          "0.55",
-          "0.550"
+          "11/20"
         ],
         "form": null,
         "whys": {
@@ -8665,9 +8641,7 @@
         "context": "rover-drive-3/5-1/5",
         "answer": "2/5",
         "accepted": [
-          "2/5",
-          "0.4",
-          "0.40"
+          "2/5"
         ],
         "form": null,
         "whys": {
@@ -9992,9 +9966,7 @@
         "context": "rover-drive-3/5-1/4",
         "answer": "7/20",
         "accepted": [
-          "7/20",
-          "0.35",
-          "0.350"
+          "7/20"
         ],
         "form": null,
         "whys": {

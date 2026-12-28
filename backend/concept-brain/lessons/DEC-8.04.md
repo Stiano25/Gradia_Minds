@@ -31,7 +31,7 @@ Family: Decimals (DEC) · Level 8.04 · Hard prerequisites: DEC-7.01 (place valu
 - Wrong → show the step table, highlight the failing step from the mistake map, go to We do.
 
 ## We do
-1. Round 47.86 (a) to the nearest 10, (b) to 1 d.p. (s1) → (a) the tens place is 4, the decider is 7, round up: **50**. (b) the tenths place is 8, the decider is 6, round up: **47.9**.
+1. Round 47.86 to 1 decimal place (s1) → the tenths place is 8, the decider is 6, round up: **47.9**.
 2. Round 0.0996 to 2 d.p. (s3) → keep 0.09, decider 9, so 9 becomes 10, carry: **0.10**.
 3. Round 3.9996 to 3 d.p. (s4) → keep 3.999, decider 6, round up: 3.999 becomes 4.000. Write **4.000** to show 3 places.
 
@@ -51,7 +51,7 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 |---|---|---|---|---|---|
 | DEC-8.04/m1 | 4.69 | cut off after 2 places without rounding | DEC-8.04/s3 | DEC-8.04 | "Look at the next digit, 7. Is it 5 or more? Then the 9 goes up." |
 | DEC-8.04/m2 | 4.7 | rounded to 1 d.p. or dropped the final zero | DEC-8.04/s4 | DEC-8.04 | "4.7 has 1 place. Two decimal places needs two digits after the point." |
-| DEC-8.04/m3 | 4.60 | wrote 0 for the 9 that became 10 but forgot to carry the 1 | DEC-8.04/s3 | DEC-7.01 | "9 + 1 = 10. Write 0 and add the 1 to the 6 next to it." |
+| DEC-8.04/m3 | 4.60 | rounded a nine up but did not carry to the next digit | DEC-8.04/s3 | DEC-7.01 | "9 + 1 = 10. Write 0 and add the 1 to the 6 next to it." |
 | DEC-8.04/m4 | 4.697 | kept 3 places (counted one place too many) | DEC-8.04/s1 | DEC-7.01 | "Count the places you want: 2. Which digit is second after the point?" |
 | DEC-8.04/m5 | 5 | rounded to the nearest whole number | DEC-8.04/s1 | WHL-7.03 | "The question asks for 2 decimal places, not whole numbers. How many digits after the point?" |
 

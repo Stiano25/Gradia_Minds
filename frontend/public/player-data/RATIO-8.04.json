@@ -129,6 +129,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "Find the price per kg. Which amount goes on the bottom?",
@@ -150,6 +153,9 @@
       }
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "@tap [[Press]] the buttons to find the rate.",
       "reveal": [
         {
@@ -281,7 +287,14 @@
       ]
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "@tap [[Press]] the buttons for shop A and shop B.",
+      "lines": [
+        "Shop A: 2 kg for KSh 300. Shop B: 5 kg for KSh 700.",
+        "Which is cheaper? What do 8 kg cost there?"
+      ],
       "reveal": [
         {
           "button": "Shop A",
@@ -322,6 +335,9 @@
       ]
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "Shop A is KSh 150 per kg and shop B is KSh 140 per kg. Which is cheaper?",
@@ -389,7 +405,7 @@
       }
     },
     {
-      "instruction": "@tap [[Tap]] the litres after the word per.",
+      "instruction": "@tap [[Tap]] the amount of litres.",
       "big": [
         [
           {
@@ -425,9 +441,13 @@
       }
     },
     {
+      "steps": [
+        "s1",
+        "s2"
+      ],
       "instruction": "Quick check.",
       "check": {
-        "question": "How many km per litre? Which division gives the rate?",
+        "question": "A car travels 100 km on 8 litres. Which division gives km per litre?",
         "choices": [
           {
             "t": "100 ÷ 8",
@@ -446,6 +466,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "100 km on 8 litres. How many km per litre?",
@@ -688,7 +711,7 @@
       "did": "divided and threw the remainder away",
       "stepId": "RATIO-8.04/s2",
       "prereqNodeId": "ROOT-long-division",
-      "feedback": "The division does not come out whole. 8 × 12 = 96 leaves 4 over, and 4 out of 8 is a half."
+      "feedback": "The division does not come out whole. Share the remainder too, and write it as a decimal."
     },
     {
       "id": "RATIO-8.04/m4",
@@ -730,7 +753,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 11.",
+          "RATIO-8.04/s1": "You want the price of one egg, so you divided by 11.",
           "RATIO-8.04/s2": "You divided 385 by 11: 385 ÷ 11 = 35.",
           "RATIO-8.04/s3": "You wrote both units: KSh 35 per egg."
         },
@@ -764,6 +787,11 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "36",
+          "34",
+          "53"
         ]
       },
       {
@@ -954,7 +982,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the kilograms go on the bottom, so you divided by 4.",
+          "RATIO-8.04/s1": "You want the price of 1 kg, so you divided by 4.",
           "RATIO-8.04/s2": "You divided 160 by 4: 160 ÷ 4 = 40.",
           "RATIO-8.04/s3": "You wrote both units: KSh 40 per kilogram."
         },
@@ -1013,7 +1041,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 4.",
+          "RATIO-8.04/s1": "You want the price of one egg, so you divided by 4.",
           "RATIO-8.04/s2": "You divided 60 by 4: 60 ÷ 4 = 15.",
           "RATIO-8.04/s3": "You wrote both units: KSh 15 per egg."
         },
@@ -1071,7 +1099,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 8.",
+          "RATIO-8.04/s1": "You want the price of one egg, so you divided by 8.",
           "RATIO-8.04/s2": "You divided 320 by 8: 320 ÷ 8 = 40.",
           "RATIO-8.04/s3": "You wrote both units: KSh 40 per egg."
         },
@@ -1105,6 +1133,10 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "41",
+          "39"
         ]
       },
       {
@@ -1129,7 +1161,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the kilograms go on the bottom, so you divided by 2.",
+          "RATIO-8.04/s1": "You want the price of 1 kg, so you divided by 2.",
           "RATIO-8.04/s2": "You divided 80 by 2: 80 ÷ 2 = 40.",
           "RATIO-8.04/s3": "You wrote both units: KSh 40 per kilogram."
         },
@@ -1188,7 +1220,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 4.",
+          "RATIO-8.04/s1": "You want the price of one egg, so you divided by 4.",
           "RATIO-8.04/s2": "You divided 80 by 4: 80 ÷ 4 = 20.",
           "RATIO-8.04/s3": "You wrote both units: KSh 20 per egg."
         },
@@ -1222,6 +1254,10 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -1246,7 +1282,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 8.",
+          "RATIO-8.04/s1": "You want the price of one egg, so you divided by 8.",
           "RATIO-8.04/s2": "You divided 240 by 8: 240 ÷ 8 = 30.",
           "RATIO-8.04/s3": "You wrote both units: KSh 30 per egg."
         },
@@ -1280,6 +1316,10 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "31",
+          "29"
         ]
       },
       {
@@ -1304,7 +1344,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the kilograms go on the bottom, so you divided by 3.",
+          "RATIO-8.04/s1": "You want the price of 1 kg, so you divided by 3.",
           "RATIO-8.04/s2": "You divided 270 by 3: 270 ÷ 3 = 90.",
           "RATIO-8.04/s3": "You wrote both units: KSh 90 per kilogram."
         },
@@ -1339,6 +1379,10 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "100",
+          "80"
         ]
       },
       {
@@ -1363,7 +1407,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 7.",
+          "RATIO-8.04/s1": "You want the price of one egg, so you divided by 7.",
           "RATIO-8.04/s2": "You divided 140 by 7: 140 ÷ 7 = 20.",
           "RATIO-8.04/s3": "You wrote both units: KSh 20 per egg."
         },
@@ -1397,6 +1441,10 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -1421,7 +1469,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 5.",
+          "RATIO-8.04/s1": "You want the price of one egg, so you divided by 5.",
           "RATIO-8.04/s2": "You divided 100 by 5: 100 ÷ 5 = 20.",
           "RATIO-8.04/s3": "You wrote both units: KSh 20 per egg."
         },
@@ -1455,6 +1503,10 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -1537,7 +1589,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 10.",
+          "RATIO-8.04/s1": "You want the price of one egg, so you divided by 10.",
           "RATIO-8.04/s2": "You divided 300 by 10: 300 ÷ 10 = 30.",
           "RATIO-8.04/s3": "You wrote both units: KSh 30 per egg."
         },
@@ -1571,6 +1623,10 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "31",
+          "29"
         ]
       },
       {
@@ -1595,7 +1651,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 5.",
+          "RATIO-8.04/s1": "You want the price of one egg, so you divided by 5.",
           "RATIO-8.04/s2": "You divided 150 by 5: 150 ÷ 5 = 30.",
           "RATIO-8.04/s3": "You wrote both units: KSh 30 per egg."
         },
@@ -1629,6 +1685,10 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "31",
+          "29"
         ]
       },
       {
@@ -1653,7 +1713,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the kilograms go on the bottom, so you divided by 5.",
+          "RATIO-8.04/s1": "You want the price of 1 kg, so you divided by 5.",
           "RATIO-8.04/s2": "You divided 350 by 5: 350 ÷ 5 = 70.",
           "RATIO-8.04/s3": "You wrote both units: KSh 70 per kilogram."
         },
@@ -1688,6 +1748,10 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "80",
+          "60"
         ]
       },
       {
@@ -1712,7 +1776,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the kilograms go on the bottom, so you divided by 3.",
+          "RATIO-8.04/s1": "You want the price of 1 kg, so you divided by 3.",
           "RATIO-8.04/s2": "You divided 180 by 3: 180 ÷ 3 = 60.",
           "RATIO-8.04/s3": "You wrote both units: KSh 60 per kilogram."
         },
@@ -1747,6 +1811,10 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "70",
+          "50"
         ]
       },
       {
@@ -1887,7 +1955,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 5.",
+          "RATIO-8.04/s1": "You want the price of one egg, so you divided by 5.",
           "RATIO-8.04/s2": "You divided 75 by 5: 75 ÷ 5 = 15.",
           "RATIO-8.04/s3": "You wrote both units: KSh 15 per egg."
         },
@@ -2061,7 +2129,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the kilograms go on the bottom, so you divided by 6.",
+          "RATIO-8.04/s1": "You want the price of 1 kg, so you divided by 6.",
           "RATIO-8.04/s2": "You divided 360 by 6: 360 ÷ 6 = 60.",
           "RATIO-8.04/s3": "You wrote both units: KSh 60 per kilogram."
         },
@@ -2096,6 +2164,10 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "70",
+          "50"
         ]
       },
       {
@@ -2120,7 +2192,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 12.",
+          "RATIO-8.04/s1": "You want the price of one egg, so you divided by 12.",
           "RATIO-8.04/s2": "You divided 480 by 12: 480 ÷ 12 = 40.",
           "RATIO-8.04/s3": "You wrote both units: KSh 40 per egg."
         },
@@ -2154,6 +2226,10 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "41",
+          "39"
         ]
       },
       {
@@ -2352,7 +2428,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the kilograms go on the bottom, so you divided by 3.",
+          "RATIO-8.04/s1": "You want the price of 1 kg, so you divided by 3.",
           "RATIO-8.04/s2": "You divided 150 by 3: 150 ÷ 3 = 50.",
           "RATIO-8.04/s3": "You wrote both units: KSh 50 per kilogram."
         },
@@ -2387,6 +2463,10 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "60",
+          "40"
         ]
       },
       {
@@ -2527,7 +2607,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 9.",
+          "RATIO-8.04/s1": "You want the price of one egg, so you divided by 9.",
           "RATIO-8.04/s2": "You divided 270 by 9: 270 ÷ 9 = 30.",
           "RATIO-8.04/s3": "You wrote both units: KSh 30 per egg."
         },
@@ -2561,6 +2641,10 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "31",
+          "29"
         ]
       },
       {
@@ -2701,7 +2785,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the kilograms go on the bottom, so you divided by 2.",
+          "RATIO-8.04/s1": "You want the price of 1 kg, so you divided by 2.",
           "RATIO-8.04/s2": "You divided 160 by 2: 160 ÷ 2 = 80.",
           "RATIO-8.04/s3": "You wrote both units: KSh 80 per kilogram."
         },
@@ -2736,6 +2820,10 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "90",
+          "70"
         ]
       },
       {
@@ -2876,7 +2964,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 4.",
+          "RATIO-8.04/s1": "You want the price of one egg, so you divided by 4.",
           "RATIO-8.04/s2": "You divided 40 by 4: 40 ÷ 4 = 10.",
           "RATIO-8.04/s3": "You wrote both units: KSh 10 per egg."
         },
@@ -2992,7 +3080,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 11.",
+          "RATIO-8.04/s1": "You want the price of one egg, so you divided by 11.",
           "RATIO-8.04/s2": "You divided 220 by 11: 220 ÷ 11 = 20.",
           "RATIO-8.04/s3": "You wrote both units: KSh 20 per egg."
         },
@@ -3026,6 +3114,10 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -3108,7 +3200,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the kilograms go on the bottom, so you divided by 5.",
+          "RATIO-8.04/s1": "You want the price of 1 kg, so you divided by 5.",
           "RATIO-8.04/s2": "You divided 100 by 5: 100 ÷ 5 = 20.",
           "RATIO-8.04/s3": "You wrote both units: KSh 20 per kilogram."
         },
@@ -3167,7 +3259,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 10.",
+          "RATIO-8.04/s1": "You want the price of one egg, so you divided by 10.",
           "RATIO-8.04/s2": "You divided 200 by 10: 200 ÷ 10 = 20.",
           "RATIO-8.04/s3": "You wrote both units: KSh 20 per egg."
         },
@@ -3201,6 +3293,10 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -3225,7 +3321,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 9.",
+          "RATIO-8.04/s1": "You want the price of one egg, so you divided by 9.",
           "RATIO-8.04/s2": "You divided 90 by 9: 90 ÷ 9 = 10.",
           "RATIO-8.04/s3": "You wrote both units: KSh 10 per egg."
         },
@@ -3283,7 +3379,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the kilograms go on the bottom, so you divided by 4.",
+          "RATIO-8.04/s1": "You want the price of 1 kg, so you divided by 4.",
           "RATIO-8.04/s2": "You divided 280 by 4: 280 ÷ 4 = 70.",
           "RATIO-8.04/s3": "You wrote both units: KSh 70 per kilogram."
         },
@@ -3318,6 +3414,10 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "80",
+          "60"
         ]
       },
       {
@@ -3342,7 +3442,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the kilograms go on the bottom, so you divided by 5.",
+          "RATIO-8.04/s1": "You want the price of 1 kg, so you divided by 5.",
           "RATIO-8.04/s2": "You divided 450 by 5: 450 ÷ 5 = 90.",
           "RATIO-8.04/s3": "You wrote both units: KSh 90 per kilogram."
         },
@@ -3377,6 +3477,10 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "100",
+          "80"
         ]
       },
       {
@@ -3401,7 +3505,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 6.",
+          "RATIO-8.04/s1": "You want the price of one egg, so you divided by 6.",
           "RATIO-8.04/s2": "You divided 210 by 6: 210 ÷ 6 = 35.",
           "RATIO-8.04/s3": "You wrote both units: KSh 35 per egg."
         },
@@ -3435,6 +3539,11 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "36",
+          "34",
+          "53"
         ]
       },
       {
@@ -3691,7 +3800,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 4.",
+          "RATIO-8.04/s1": "You want the price of one egg, so you divided by 4.",
           "RATIO-8.04/s2": "You divided 140 by 4: 140 ÷ 4 = 35.",
           "RATIO-8.04/s3": "You wrote both units: KSh 35 per egg."
         },
@@ -3725,6 +3834,11 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "36",
+          "34",
+          "53"
         ]
       },
       {
@@ -3749,7 +3863,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the kilograms go on the bottom, so you divided by 6.",
+          "RATIO-8.04/s1": "You want the price of 1 kg, so you divided by 6.",
           "RATIO-8.04/s2": "You divided 300 by 6: 300 ÷ 6 = 50.",
           "RATIO-8.04/s3": "You wrote both units: KSh 50 per kilogram."
         },
@@ -3784,6 +3898,10 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "60",
+          "40"
         ]
       },
       {
@@ -3808,7 +3926,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 11.",
+          "RATIO-8.04/s1": "You want the price of one egg, so you divided by 11.",
           "RATIO-8.04/s2": "You divided 495 by 11: 495 ÷ 11 = 45.",
           "RATIO-8.04/s3": "You wrote both units: KSh 45 per egg."
         },
@@ -3842,6 +3960,11 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "46",
+          "44",
+          "54"
         ]
       },
       {
@@ -4156,7 +4279,7 @@
           ]
         },
         "whys": {
-          "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 8.",
+          "RATIO-8.04/s1": "You want the price of one egg, so you divided by 8.",
           "RATIO-8.04/s2": "You divided 80 by 8: 80 ÷ 8 = 10.",
           "RATIO-8.04/s3": "You wrote both units: KSh 10 per egg."
         },
@@ -4250,6 +4373,13 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "76",
+          "74",
+          "85",
+          "65",
+          "57"
         ]
       },
       {
@@ -4316,6 +4446,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "6.6",
+          "6.4",
+          "7.5",
+          "5.5"
         ]
       },
       {
@@ -4382,6 +4518,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "9.6",
+          "9.4",
+          "10.5",
+          "8.5"
         ]
       },
       {
@@ -4448,6 +4590,14 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "110.26",
+          "110.24",
+          "110.35",
+          "110.15",
+          "101.25",
+          "110.52"
         ]
       },
       {
@@ -4507,6 +4657,12 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "401",
+          "399",
+          "410",
+          "390"
         ]
       },
       {
@@ -4565,6 +4721,14 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "281",
+          "279",
+          "290",
+          "270",
+          "820",
+          "208"
         ]
       },
       {
@@ -4631,6 +4795,15 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "180.26",
+          "180.24",
+          "180.35",
+          "180.15",
+          "810.25",
+          "108.25",
+          "180.52"
         ]
       },
       {
@@ -4697,6 +4870,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "15.6",
+          "15.4",
+          "16.5",
+          "14.5",
+          "51.5"
         ]
       },
       {
@@ -4756,6 +4936,12 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "301",
+          "299",
+          "310",
+          "290"
         ]
       },
       {
@@ -4822,6 +5008,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "14.6",
+          "14.4",
+          "15.5",
+          "13.5",
+          "41.5"
         ]
       },
       {
@@ -4880,6 +5073,10 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "23",
+          "21"
         ]
       },
       {
@@ -4946,6 +5143,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "10.6",
+          "10.4",
+          "11.5",
+          "9.5"
         ]
       },
       {
@@ -5004,6 +5207,12 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "101",
+          "99",
+          "110",
+          "90"
         ]
       },
       {
@@ -5062,6 +5271,13 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "96",
+          "94",
+          "105",
+          "85",
+          "59"
         ]
       },
       {
@@ -5128,6 +5344,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "18.6",
+          "18.4",
+          "19.5",
+          "17.5",
+          "81.5"
         ]
       },
       {
@@ -5186,6 +5409,14 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "276",
+          "274",
+          "285",
+          "265",
+          "725",
+          "257"
         ]
       },
       {
@@ -5252,6 +5483,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "16.6",
+          "16.4",
+          "17.5",
+          "15.5",
+          "61.5"
         ]
       },
       {
@@ -5311,6 +5549,14 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "451",
+          "449",
+          "460",
+          "440",
+          "540",
+          "405"
         ]
       },
       {
@@ -5369,6 +5615,10 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "23",
+          "21"
         ]
       },
       {
@@ -5493,6 +5743,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "200.26",
+          "200.24",
+          "200.35",
+          "200.15",
+          "200.52"
         ]
       },
       {
@@ -5559,6 +5816,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "11.6",
+          "11.4",
+          "12.5",
+          "10.5"
         ]
       },
       {
@@ -5675,6 +5938,12 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "101",
+          "99",
+          "110",
+          "90"
         ]
       },
       {
@@ -5741,6 +6010,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "9.6",
+          "9.4",
+          "10.5",
+          "8.5"
         ]
       },
       {
@@ -5807,6 +6082,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "13.6",
+          "13.4",
+          "14.5",
+          "12.5",
+          "31.5"
         ]
       },
       {
@@ -5865,6 +6147,14 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "296",
+          "294",
+          "305",
+          "285",
+          "925",
+          "259"
         ]
       },
       {
@@ -5923,6 +6213,10 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24"
         ]
       },
       {
@@ -5981,6 +6275,14 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "191",
+          "189",
+          "200",
+          "180",
+          "910",
+          "109"
         ]
       },
       {
@@ -6047,6 +6349,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "17.6",
+          "17.4",
+          "18.5",
+          "16.5",
+          "71.5"
         ]
       },
       {
@@ -6105,6 +6414,12 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "301",
+          "299",
+          "310",
+          "290"
         ]
       },
       {
@@ -6171,6 +6486,14 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "115.26",
+          "115.24",
+          "115.35",
+          "115.15",
+          "151.25",
+          "115.52"
         ]
       },
       {
@@ -6237,6 +6560,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "12.6",
+          "12.4",
+          "13.5",
+          "11.5",
+          "21.5"
         ]
       },
       {
@@ -6304,6 +6634,15 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "165.26",
+          "165.24",
+          "165.35",
+          "165.15",
+          "615.25",
+          "156.25",
+          "165.52"
         ]
       },
       {
@@ -6363,6 +6702,14 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "251",
+          "249",
+          "260",
+          "240",
+          "520",
+          "205"
         ]
       },
       {
@@ -6421,6 +6768,11 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "27",
+          "25",
+          "62"
         ]
       },
       {
@@ -6537,6 +6889,11 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
         ]
       },
       {
@@ -6604,6 +6961,15 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "195.26",
+          "195.24",
+          "195.35",
+          "195.15",
+          "915.25",
+          "159.25",
+          "195.52"
         ]
       },
       {
@@ -6670,6 +7036,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "13.6",
+          "13.4",
+          "14.5",
+          "12.5",
+          "31.5"
         ]
       },
       {
@@ -6737,6 +7110,14 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "155.26",
+          "155.24",
+          "155.35",
+          "155.15",
+          "515.25",
+          "155.52"
         ]
       },
       {
@@ -6861,6 +7242,14 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "105.26",
+          "105.24",
+          "105.35",
+          "105.15",
+          "150.25",
+          "105.52"
         ]
       },
       {
@@ -6919,6 +7308,11 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
         ]
       },
       {
@@ -6985,6 +7379,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "15.6",
+          "15.4",
+          "16.5",
+          "14.5",
+          "51.5"
         ]
       },
       {
@@ -7052,6 +7453,15 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "130.26",
+          "130.24",
+          "130.35",
+          "130.15",
+          "310.25",
+          "103.25",
+          "130.52"
         ]
       },
       {
@@ -7110,6 +7520,11 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "28",
+          "26",
+          "72"
         ]
       },
       {
@@ -7169,6 +7584,12 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "401",
+          "399",
+          "410",
+          "390"
         ]
       },
       {
@@ -7227,6 +7648,11 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "30",
+          "28",
+          "92"
         ]
       },
       {
@@ -7285,6 +7711,11 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "27",
+          "25",
+          "62"
         ]
       },
       {
@@ -7351,6 +7782,15 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "175.26",
+          "175.24",
+          "175.35",
+          "175.15",
+          "715.25",
+          "157.25",
+          "175.52"
         ]
       },
       {
@@ -7409,6 +7849,14 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "151",
+          "149",
+          "160",
+          "140",
+          "510",
+          "105"
         ]
       },
       {
@@ -7467,6 +7915,14 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "131",
+          "129",
+          "140",
+          "120",
+          "310",
+          "103"
         ]
       },
       {
@@ -7534,6 +7990,15 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "140.26",
+          "140.24",
+          "140.35",
+          "140.15",
+          "410.25",
+          "104.25",
+          "140.52"
         ]
       },
       {
@@ -7600,6 +8065,15 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "185.26",
+          "185.24",
+          "185.35",
+          "185.15",
+          "815.25",
+          "158.25",
+          "185.52"
         ]
       },
       {
@@ -7666,6 +8140,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "11.6",
+          "11.4",
+          "12.5",
+          "10.5"
         ]
       },
       {
@@ -7724,6 +8204,14 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "276",
+          "274",
+          "285",
+          "265",
+          "725",
+          "257"
         ]
       },
       {
@@ -7782,6 +8270,11 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "28",
+          "26",
+          "72"
         ]
       },
       {
@@ -7899,6 +8392,14 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "351",
+          "349",
+          "360",
+          "340",
+          "530",
+          "305"
         ]
       }
     ],
@@ -7967,6 +8468,12 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "301",
+          "299",
+          "310",
+          "290"
         ]
       },
       {
@@ -8112,6 +8619,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "6.6",
+          "6.4",
+          "7.5",
+          "5.5"
         ]
       },
       {
@@ -8248,6 +8761,10 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "210",
+          "190"
         ]
       },
       {
@@ -8320,6 +8837,12 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "401",
+          "399",
+          "410",
+          "390"
         ]
       },
       {
@@ -8392,6 +8915,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "13.6",
+          "13.4",
+          "14.5",
+          "12.5",
+          "31.5"
         ]
       },
       {
@@ -8606,6 +9136,11 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "11.6",
+          "11.4",
+          "12.5"
         ]
       },
       {
@@ -8678,6 +9213,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "11.6",
+          "11.4",
+          "12.5",
+          "10.5"
         ]
       },
       {
@@ -8815,6 +9356,14 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "251",
+          "249",
+          "260",
+          "240",
+          "520",
+          "205"
         ]
       },
       {
@@ -8888,6 +9437,12 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "401",
+          "399",
+          "410",
+          "390"
         ]
       },
       {
@@ -8952,6 +9507,9 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "19"
         ]
       },
       {
@@ -9031,6 +9589,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "12.6",
+          "12.4",
+          "13.5",
+          "11.5",
+          "21.5"
         ]
       },
       {
@@ -9174,6 +9739,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "20.6",
+          "20.4",
+          "21.5",
+          "19.5"
         ]
       },
       {
@@ -9239,6 +9810,14 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "451",
+          "449",
+          "460",
+          "440",
+          "540",
+          "405"
         ]
       },
       {
@@ -9311,6 +9890,14 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "251",
+          "249",
+          "260",
+          "240",
+          "520",
+          "205"
         ]
       },
       {
@@ -9377,6 +9964,12 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "301",
+          "299",
+          "310",
+          "290"
         ]
       },
       {
@@ -9450,6 +10043,13 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "451",
+          "449",
+          "460",
+          "440",
+          "540"
         ]
       },
       {
@@ -9516,6 +10116,12 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "301",
+          "299",
+          "310",
+          "290"
         ]
       },
       {
@@ -9589,6 +10195,12 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "351",
+          "349",
+          "360",
+          "530"
         ]
       },
       {
@@ -9653,6 +10265,12 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "91",
+          "89",
+          "100",
+          "80"
         ]
       },
       {
@@ -9790,6 +10408,12 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "460",
+          "440",
+          "540",
+          "405"
         ]
       },
       {
@@ -9863,6 +10487,14 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "351",
+          "349",
+          "360",
+          "340",
+          "530",
+          "305"
         ]
       },
       {
@@ -9935,6 +10567,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "11.6",
+          "11.4",
+          "12.5",
+          "10.5"
         ]
       },
       {
@@ -10078,6 +10716,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "10.6",
+          "10.4",
+          "11.5",
+          "9.5"
         ]
       },
       {
@@ -10215,6 +10859,13 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "451",
+          "449",
+          "460",
+          "440",
+          "540"
         ]
       },
       {
@@ -10288,6 +10939,12 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "301",
+          "299",
+          "310",
+          "290"
         ]
       },
       {
@@ -10431,6 +11088,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "17.6",
+          "17.4",
+          "18.5",
+          "16.5",
+          "71.5"
         ]
       },
       {
@@ -10495,6 +11159,10 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "41",
+          "39"
         ]
       },
       {
@@ -10566,6 +11234,11 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
         ]
       },
       {
@@ -10638,6 +11311,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "13.6",
+          "13.4",
+          "14.5",
+          "12.5",
+          "31.5"
         ]
       },
       {
@@ -10781,6 +11461,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "12.6",
+          "12.4",
+          "13.5",
+          "11.5",
+          "21.5"
         ]
       },
       {
@@ -10924,6 +11611,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "16.6",
+          "16.4",
+          "17.5",
+          "15.5",
+          "61.5"
         ]
       },
       {
@@ -11061,6 +11755,12 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "360",
+          "340",
+          "530",
+          "305"
         ]
       },
       {
@@ -11134,6 +11834,10 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "310",
+          "290"
         ]
       },
       {
@@ -11198,6 +11902,11 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "91",
+          "89",
+          "100"
         ]
       },
       {
@@ -11269,6 +11978,10 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -11341,6 +12054,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "11.6",
+          "11.4",
+          "12.5",
+          "10.5"
         ]
       },
       {
@@ -11555,6 +12274,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "16.6",
+          "16.4",
+          "17.5",
+          "15.5",
+          "61.5"
         ]
       },
       {
@@ -11619,6 +12345,12 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "61",
+          "59",
+          "70",
+          "50"
         ]
       },
       {
@@ -11690,6 +12422,9 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "46"
         ]
       },
       {
@@ -11754,6 +12489,12 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "91",
+          "89",
+          "100",
+          "80"
         ]
       },
       {
@@ -11825,6 +12566,11 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "46",
+          "44",
+          "54"
         ]
       },
       {
@@ -11891,6 +12637,12 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "301",
+          "299",
+          "310",
+          "290"
         ]
       },
       {
@@ -11964,6 +12716,13 @@
               "ROOT-whole-numbers-subtract"
             ]
           }
+        ],
+        "nearOk": [
+          "351",
+          "349",
+          "360",
+          "340",
+          "530"
         ]
       },
       {
@@ -12107,6 +12866,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "12.6",
+          "12.4",
+          "13.5",
+          "11.5",
+          "21.5"
         ]
       }
     ]

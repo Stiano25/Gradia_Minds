@@ -15,8 +15,8 @@ Family: Decimals (DEC) · Level 8.07 · Hard prerequisites: DEC-7.03 (multiply d
 1. No brackets. Division comes before adding, so do 2.4 ÷ 0.4 first.
 2. Multiply both by 10: 24 ÷ 4 = 6
 3. Now add: 3.6 + 6 = **9.6**
-4. Sense check: 2.4 ÷ 0.4 is about 2 ÷ 0.5 = 4, or a bit more, so 3.6 + 6 is about 9 or 10. 9.6 fits.
-5. ~~(3.6 + 2.4) ÷ 0.4 = 6 ÷ 0.4 = 15~~ (margin note: "That adds first. 15 is much too big: the sum is about 4 + 4 = 8, not 15. Divide before you add.")
+4. Sense check: 2.4 ÷ 0.4 = 6, and 3.6 is about 4, so the total is about 4 + 6 = 10. 9.6 fits.
+5. ~~(3.6 + 2.4) ÷ 0.4 = 6 ÷ 0.4 = 15~~ (margin note: "That adds first. 2.4 ÷ 0.4 = 6, so the total is about 4 + 6 = 10, not 15. Divide before you add.")
 
 **Example B (word, colour marks): "Imagine a pencil costs KSh 12.50 and an eraser costs KSh 8.75. Grace buys 4 pencils and 2 erasers and pays with KSh 100. Find her change."**
 - Marks, one at a time: "change" circled (Asked), "KSh 12.50" and "KSh 8.75" double underline (Rate, price for one), "4 pencils", "2 erasers" and "KSh 100" solid underline (Given amount), "pays with" wavy underline (Connecting words), "Grace" greyed (Not useful).
@@ -49,9 +49,9 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 ## Mistake map
 | ID | Wrong answer (for 8.4 − 0.6 × 2.5) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| DEC-8.07/m1 | 19.5 | worked left to right: (8.4 − 0.6) × 2.5 | s2 | DEC-8.07 | "Multiply comes before subtract. Is 0.6 x 2.5 bigger or smaller than 8.4?" |
-| DEC-8.07/m2 | -6.6 | forgot the point in the product: 0.6 × 2.5 = 15 | s2 | DEC-7.03 | "0.6 of 2.5 is less than 2.5. Is 15 reasonable?" |
-| DEC-8.07/m3 | 8.25 | counted only 2 places in the product: 0.6 × 2.5 = 0.15 | s2 | DEC-7.03 | "Count the places in both numbers: 1 + 1 = 2. 6 × 25 = 150, so 1.50." |
+| DEC-8.07/m1 | 19.5 | did the steps in the wrong order | s2 | DEC-8.07 | "Multiply comes before subtract. Is 0.6 x 2.5 bigger or smaller than 8.4?" |
+| DEC-8.07/m2 | -6.6 | got a place value wrong, often by losing the point | s2 | DEC-7.03 | "0.6 of 2.5 is less than 2.5. Is 15 reasonable?" |
+| DEC-8.07/m3 | 8.25 | put the point or the rounding in the wrong place | s2 | DEC-7.03 | "Count the places in both numbers: 1 + 1 = 2. 6 × 25 = 150, so 1.50." |
 | DEC-8.07/m4 | -6.9 | subtracted the wrong way round: 1.5 − 8.4 | s3 | DEC-8.07 | "You start with 8.4 and take 1.5 away. Is the answer bigger or smaller than 8.4?" |
 | DEC-8.07/m5 | 9.9 | added the product instead of subtracting it | s3 | DEC-8.07 | "Read the sign between 8.4 and 0.6 x 2.5. Is it + or −?" |
 

@@ -89,11 +89,11 @@ const node = {
   steps: [S(1), S(2), S(3), S(4)],
   mistakes: {
     [M(1)]: { id: M(1), did: 'halved the number instead of taking its root', step: S(1), reveals: ['POW-7.01'], feedback: 'Square your answer. Do you get the number back? The root is the number that multiplies by itself.' },
-    [M(2)]: { id: M(2), did: 'squared the number instead of taking its root', step: S(1), reveals: ['POW-7.01'], feedback: '√ goes the other way from squaring. The root of a number above 1 is smaller than the number.' },
+    [M(2)]: { id: M(2), did: 'squared the number instead of taking its root', step: S(1), reveals: ['POW-7.01'], feedback: 'A square root goes the other way from squaring. The root of a big number is smaller than the number.' },
     [M(3)]: { id: M(3), did: 'took one number from the pairs and stopped', step: S(3), reveals: ['WHL-7.13'], feedback: 'There is more than one pair. Take one number from every pair, then multiply them.' },
     [M(4)]: { id: M(4), did: 'picked a square next door and did not check', step: S(4), reveals: ['POW-7.01'], feedback: 'Square your answer. Is that the number under the root?' },
     [M(5)]: { id: M(5), did: 'found the distance round the square instead of its side', step: S(1), reveals: [N], feedback: 'The area gives the side. Adding the four sides is the distance round the square.' },
-    [M(6)]: { id: M(6), did: 'used the area where a length was asked for', step: S(4), reveals: [N], feedback: 'An area is a side squared. Find the root to get the side, and add four sides for the distance round.' },
+    [M(6)]: { id: M(6), did: 'used the area where a length was asked for', step: S(1), reveals: [N], feedback: 'An area is a side squared. Find the root to get the side, and add four sides for the distance round.' },
     [M(7)]: { id: M(7), did: 'added the two sides instead of subtracting them', step: S(4), reveals: [N], feedback: 'How much longer asks for a difference, so subtract the shorter side from the longer one.' },
     [M(8)]: { id: M(8), did: 'multiplied the two side lengths instead of dividing them', step: S(3), reveals: ['ROOT-multiplication-facts'], feedback: 'How many fit along one side is a division: the long side shared into the short ones.' },
     [M(9)]: { id: M(9), did: 'divided the two areas instead of the two sides', step: S(2), reveals: [N], feedback: 'The areas are squared lengths. Compare the sides with each other, then square that.' },
