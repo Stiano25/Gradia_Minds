@@ -15,6 +15,7 @@
       ]}
     },
     {
+      "steps": ["s2"],
       "instruction": "[[Build]] 49 as two 7s. Tap the 7 tile.",
       "big": [[{"t":"√"},{"t":"49","role":"number","id":"a-num"}]],
       "build": {"base":"7","count":2,"slots":true,"counter":false,"color":"green","done":"Two 7s make 49. √49 = 7.","note":{"text":"√49 = 7","targets":["a-num"],"side":"right","tone":"green","tilt":4,"dist":30}}
@@ -30,6 +31,7 @@
       ]}
     },
     {
+      "steps": ["s4"],
       "instruction": "Root the top, root the bottom. [[Press]] the buttons.",
       "big": [[{"t":"√("},{"t":"25/36","id":"a-num"},{"t":")"}]],
       "reveal": [
@@ -58,6 +60,7 @@
       ]}
     },
     {
+      "steps": ["s2", "s3"],
       "instruction": "A square mat has area 1.44 m². [[Press]] to find the side.",
       "big": [[{"t":"√1.44"}]],
       "reveal": [

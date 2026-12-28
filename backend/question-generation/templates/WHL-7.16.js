@@ -23,7 +23,12 @@ const highAll = (xs) => Object.fromEntries(primesOf(xs).map((p) => [p, Math.max(
 const lcmPlain = (xs) => xs.reduce((a, b) => (a * b) / gcdByList([a, b]), 1);
 
 // ---- equal groups, nothing left over, as many as possible: the GCD ----
-function gcdStory(xs, extra = {}) {
+const GCD_ENDS = {
+  groups: (g, a, b) => `so there are ${g} groups: ${a.total} ÷ ${g} = ${a.n} and ${b.total} ÷ ${g} = ${b.n}.`,
+  pieces: (g, a, b) => `so each piece is ${g} m: ${a.total} ÷ ${g} = ${a.n} pieces and ${b.total} ÷ ${g} = ${b.n} pieces.`,
+  teams: (g, a, b) => `so each team has ${g}: ${a.total} ÷ ${g} = ${a.n} boy teams and ${b.total} ÷ ${g} = ${b.n} girl teams.`,
+};
+function gcdStory(xs, extra = {}, ends = 'groups') {
   const g = gcdByPrimes(xs), shared = sharedPrimes(xs), last = shared[shared.length - 1];
   const lost = shared.length > 1 ? g / last : null;
   return {
@@ -34,7 +39,7 @@ function gcdStory(xs, extra = {}) {
       [S(1)]: `You circled the quantity the story asks for and underlined the two amounts, ${fmt(xs[0])} and ${fmt(xs[1])}.`,
       [S(2)]: 'Equal groups with nothing left over means the GCD, not the LCM.',
       [S(3)]: `${factorTxt(xs)}. Shared primes ${timesTxt(shared)}, lowest powers ${indexTxt(lowPowers(xs))}.`,
-      [S(4)]: `${indexTxt(lowPowers(xs))} = ${fmt(g)}, so there are ${fmt(g)} groups: ${fmt(xs[0])} ÷ ${fmt(g)} = ${fmt(xs[0] / g)} and ${fmt(xs[1])} ÷ ${fmt(g)} = ${fmt(xs[1] / g)}. ✓`,
+      [S(4)]: `${indexTxt(lowPowers(xs))} = ${fmt(g)}, ${GCD_ENDS[ends](fmt(g), ...xs.map((x) => ({ total: fmt(x), n: fmt(x / g) })))} ✓`,
     },
     distractors: take(rat(g), [
       dm(1, lcmByPrimes(xs)),   // found the LCM instead of the GCD
@@ -85,14 +90,14 @@ function eachPart(xs, extra = {}) {
 }
 
 // ---- how many laps or trips fit into the LCM ----
-function sharePart(xs, extra = {}) {
+function sharePart(xs, extra = {}, [each, unit] = ['second lap', 'seconds']) {
   const l = lcmByPrimes(xs), A = l / xs[0];
   return {
     ...extra,
     prompt: extra.prompt || `Write how many times ${fmt(xs[0])} fits into the LCM.`,
     answer: rat(A), check: rat(lcmPlain(xs) / xs[0]),
     why: {
-      [S(1)]: `You circled what is asked: how many of the ${fmt(xs[0])} fit into the time, not the time itself.`,
+      [S(1)]: `Find how many ${fmt(xs[0])}-${each}s fit into ${fmt(l)} ${unit}.`,
       [S(2)]: `"Together again" needs a time both gaps fit into: the LCM, ${fmt(l)}.`,
       [S(3)]: `The LCM of ${pickList(xs)} is ${fmt(l)}.`,
       [S(4)]: `The LCM of ${pickList(xs)} is ${fmt(l)}, and ${fmt(l)} ÷ ${fmt(xs[0])} = ${fmt(A)}. ✓`,
@@ -133,7 +138,7 @@ function primeFormPart(n, extra = {}) {
       [S(3)]: `Try the primes in turn: ${fmt(n)} divides by ${ps.join(', ')}.`,
       [S(4)]: `${indexTxt(f)} = ${fmt(n)}, so ${indexTxt(f)} is the factorisation. ✓`,
     },
-    distractors: take(primes(f), [pp(3, lost), pp(2, { [n]: 1 }), pp(1, Object.fromEntries(ps.filter((p) => p !== last).map((p) => [p, 1])))]),
+    distractors: take(primes(f), [pp(3, lost), pp(3, Object.fromEntries(ps.filter((p) => p !== last).map((p) => [p, 1])))]),
   };
 }
 
@@ -162,11 +167,11 @@ export default {
     { id: S(4), text: 'Answer in words with the unit, and check it fits the story', stepDown: `stay (${N})` },
   ],
   mistakes: {
-    [M(1)]: { id: M(1), did: 'found the LCM instead of the GCD', step: S(2), reveals: ['WHL-7.15', 'WHL-7.14'], feedback: 'The LCM would need more beads than there are. Equal groups, nothing left over, as many as possible: that is the GCD.' },
-    [M(2)]: { id: M(2), did: 'multiplied the two amounts together', step: S(3), reveals: ['WHL-7.15'], feedback: 'Far more groups than items is impossible. Use the primes the two amounts share.' },
-    [M(3)]: { id: M(3), did: 'kept one shared prime and lost another', step: S(3), reveals: ['WHL-7.14'], feedback: 'Take the lowest power of EVERY shared prime, then multiply them all.' },
-    [M(4)]: { id: M(4), did: 'gave the amount in each group, not the number of groups', step: S(4), reveals: [N], feedback: 'Re-read what is asked. "How many groups?" and "how many in each group?" are different numbers, and the question word tells you which one is wanted.' },
-    [M(5)]: { id: M(5), did: 'added the two amounts', step: S(2), reveals: [N, 'WHL-7.04'], feedback: 'Adding gives the total, and the total is not a number of equal groups.' },
+    [M(1)]: { id: M(1), did: 'mixed up the GCD and the LCM', step: S(2), reveals: ['WHL-7.15', 'WHL-7.14'], feedback: 'Check what the story needs. Cutting or sharing into equal parts needs the GCD. Happening together again needs the LCM.' },
+    [M(2)]: { id: M(2), did: 'multiplied the two numbers together', step: S(3), reveals: ['WHL-7.15'], feedback: 'Do not just multiply the two numbers. Work with their prime factors.' },
+    [M(3)]: { id: M(3), did: 'lost a prime or a power', step: S(3), reveals: ['WHL-7.14'], feedback: 'A prime is missing. Check every prime again, and how many times it appears.' },
+    [M(4)]: { id: M(4), did: 'answered a different question from the one asked', step: S(4), reveals: [N], feedback: 'Read what is asked again. Then check what your number counts.' },
+    [M(5)]: { id: M(5), did: 'added the two numbers', step: S(2), reveals: [N, 'WHL-7.04'], feedback: 'Adding the two numbers does not answer this. Work with their prime factors.' },
   },
   templates: [
     // ---------------- easy (4) ----------------
@@ -177,7 +182,7 @@ export default {
         return {
           wording: 'Bracelets of red and blue beads',
           context: 'bracelets',
-          stem: `Imagine ${name} has ${fmt(xs[0])} red beads and ${fmt(xs[1])} blue beads. He makes identical bracelets with no beads left over, and he wants as many bracelets as possible.`,
+          stem: `Imagine ${name} has ${fmt(xs[0])} red beads and ${fmt(xs[1])} blue beads. ${name} makes identical bracelets with no beads left over, and wants as many bracelets as possible.`,
           parts: [gcdStory(xs, { prompt: `How many bracelets can ${name} make? Write the highest common factor of ${pickList(xs)}.` })],
         };
       },
@@ -211,8 +216,8 @@ export default {
         return {
           wording: 'Cutting two ribbons into equal pieces',
           context: 'ribbon',
-          stem: `Imagine ${name} has ${aAn(xs[0])} ${fmt(xs[0])} m ribbon and ${aAn(xs[1])} ${fmt(xs[1])} m ribbon. She cuts both into equal pieces, as long as possible, with none left over.`,
-          parts: [gcdStory(xs, { prompt: `How long is each piece, in m? Write the highest common factor of ${pickList(xs)}.` })],
+          stem: `Imagine ${name} has ${aAn(xs[0])} ${fmt(xs[0])} m ribbon and ${aAn(xs[1])} ${fmt(xs[1])} m ribbon. ${name} cuts both into equal pieces, as long as possible, with none left over.`,
+          parts: [gcdStory(xs, { prompt: `How long is each piece, in m? Write the highest common factor of ${pickList(xs)}.` }, 'pieces')],
         };
       },
     },
@@ -225,7 +230,7 @@ export default {
           wording: 'Teams of boys and teams of girls',
           context: 'teams',
           stem: `Imagine a school where ${name} is the sports captain. There are ${fmt(xs[0])} boys and ${fmt(xs[1])} girls, and they form teams of the same size, boys only or girls only, with nobody left out.`,
-          parts: [gcdStory(xs, { prompt: 'What is the biggest team size? Write the highest common factor of the two numbers.' })],
+          parts: [gcdStory(xs, { prompt: 'What is the biggest team size? Write the highest common factor of the two numbers.' }, 'teams')],
         };
       },
     },
@@ -260,7 +265,7 @@ export default {
         return {
           wording: 'Identical packs: how much fruit in each',
           context: 'packs',
-          stem: `Imagine ${name} has ${fmt(xs[0])} bananas and ${fmt(xs[1])} oranges. She packs them into identical packs with no fruit left over, using as many packs as possible.`,
+          stem: `Imagine ${name} has ${fmt(xs[0])} bananas and ${fmt(xs[1])} oranges. ${name} packs them into identical packs with no fruit left over, using as many packs as possible.`,
           parts: [eachPart(xs, { prompt: 'How many bananas are in each pack? Work out the packs first, then share the bananas between them.' })],
         };
       },
@@ -283,11 +288,11 @@ export default {
         return {
           wording: 'Prime factors, packs, then fruit per pack',
           context: 'market',
-          stem: `Imagine a trader in a market has ${fmt(xs[0])} bananas and ${fmt(xs[1])} oranges. She packs them into identical packs with no fruit left over, using as many packs as possible.`,
+          stem: `Imagine a trader in a market has ${fmt(xs[0])} bananas and ${fmt(xs[1])} oranges. ${name} packs them into identical packs with no fruit left over, using as many packs as possible.`,
           parts: [
             primeFormPart(xs[0], { label: '(a)', marks: 1, prompt: `Write ${fmt(xs[0])} as a product of prime factors, in index form.` }),
             primeFormPart(xs[1], { label: '(b)', marks: 1, prompt: `Write ${fmt(xs[1])} as a product of prime factors, in index form.` }),
-            gcdStory(xs, { label: '(c)', marks: 2, prompt: 'Hence find the greatest number of packs she can make, with no fruit left over.' }),
+            gcdStory(xs, { label: '(c)', marks: 2, prompt: `Hence find the greatest number of packs ${name} can make, with no fruit left over.` }),
             eachPart(xs, { label: '(d)', marks: 2, prompt: 'How many bananas are in each pack?' }),
           ],
         };
@@ -303,7 +308,7 @@ export default {
           stem: `Imagine matatu A leaves the stage every ${fmt(xs[0])} minutes and matatu B every ${fmt(xs[1])} minutes. Both leave together at 6:00 am.`,
           parts: [
             lcmStory(xs, { label: '(a)', marks: 2, prompt: 'After how many minutes do they next leave together? Write the least common multiple of the two gaps.' }),
-            sharePart(xs, { label: '(b)', marks: 1, prompt: 'In that time, how many times has matatu A left the stage?' }),
+            sharePart(xs, { label: '(b)', marks: 1, prompt: 'After 6:00 am, up to and including that time, how many times has matatu A left the stage?' }, ['minute gap', 'minutes']),
           ],
         };
       },
@@ -317,8 +322,8 @@ export default {
           context: 'wire',
           stem: `Imagine ${name} has two rolls of fencing wire, one ${fmt(xs[0])} m and one ${fmt(xs[1])} m, and cuts both into equal pieces, as long as possible, with none left over.`,
           parts: [
-            gcdStory(xs, { label: '(a)', marks: 2, prompt: 'What is the length of each piece, in m? Write the highest common factor of the two lengths.' }),
-            piecesPart(xs, { label: '(b)', marks: 1, prompt: 'How many pieces does she get altogether?' }),
+            gcdStory(xs, { label: '(a)', marks: 2, prompt: 'What is the length of each piece, in m? Write the highest common factor of the two lengths.' }, 'pieces'),
+            piecesPart(xs, { label: '(b)', marks: 1, prompt: `How many pieces does ${name} get altogether?` }),
           ],
         };
       },

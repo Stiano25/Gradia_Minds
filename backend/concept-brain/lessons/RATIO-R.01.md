@@ -1,4 +1,4 @@
-# RATIO-R.01 · basic percentages (e.g. 10% of 350, 25% as a fraction)
+# RATIO-R.01 · Basic percentages (e.g. 10% of 350, 25% as a fraction)
 Family: Ratio, rates, proportion, percentages (RATIO) · Level R.1 · Hard prerequisites: none (refresher) · Bands 4/5/3 · KICD-checked · Status: generated draft from RATIO-8.05-GOLD
 **Why this node:** this is a Grade 6 refresher. "Per cent" means "out of 100", so a percentage is just a fraction with 100 on the bottom. The famous wrong answers are multiplying by the percentage number (350 × 30) and writing 30% as 0.03. It feeds percentage change (8.7), interest, trade and probability.
 
@@ -31,7 +31,7 @@ Family: Ratio, rates, proportion, percentages (RATIO) · Level R.1 · Hard prere
 
 ## We do
 1. Find 20% of 150 (s1, s2) → 20/100 = 1/5; 150 ÷ 5 = 30 → **30**.
-2. Write 60% as a fraction in simplest form (s1) → 60/100 = 3/5 → **3/5**. (Also 25% = 25/100 = **1/4**.)
+2. Write 25% as a fraction in simplest form (s1) → 25/100 = 1/4 → **1/4**.
 3. Find 75% of 80 (s2, s3, s4) → 75/100 = 3/4; 80 ÷ 4 = 20; 20 × 3 = **60**. Sense check: 50% of 80 is 40 and 75% must be more.
 
 ## You do — rounds of 5 (illustration)
@@ -48,8 +48,8 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 ## Mistake map
 | ID | Wrong answer (for 30% of 350) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| RATIO-R.01/m1 | 10500 | multiplied 350 by 30 and forgot "out of 100" | s1 | RATIO-R.01 | "A part of 350 cannot be bigger than 350. 30% means 30 out of 100. Divide by 100 too." |
-| RATIO-R.01/m2 | 10.5 | wrote 30% as 0.03 instead of 0.30 | s1 | ROOT-decimals-to-hundredths | "30% is 30/100. 10% of 350 is already 35, so 30% is more than 35." |
+| RATIO-R.01/m1 | 10500 | multiplied the amount by the percentage number and never divided by a hundred | s1 | RATIO-R.01 | "A part of 350 cannot be bigger than 350. 30% means 30 out of 100. Divide by 100 too." |
+| RATIO-R.01/m2 | 10.5 | wrote the percentage with the decimal point in the wrong place | s1 | ROOT-decimals-to-hundredths | "30% is 30/100. 10% of 350 is already 35, so 30% is more than 35." |
 | RATIO-R.01/m3 | 35 | divided by 10 and stopped, forgot to multiply by the top number 3 | s3 | ROOT-fraction-of-a-quantity | "35 is 10% (one tenth). You need 3 tenths." |
 | RATIO-R.01/m4 | 320 | took 30 away from 350 | s1 | ROOT-fraction-of-a-quantity | "30% of 350 is a part of 350, not 350 minus 30. 30% means 30 out of every 100." |
 

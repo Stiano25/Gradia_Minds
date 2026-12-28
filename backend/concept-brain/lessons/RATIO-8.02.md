@@ -47,10 +47,10 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 ## Mistake map
 | ID | Wrong answer (for girls in 3 : 5) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| RATIO-8.02/m1 | 5/3 | wrote girls over boys instead of over the whole class | s2 | ROOT-fractions-write-one-number-as-a-fraction-of-another | "5/3 is more than 1 whole. Girls cannot be more than the whole class. How many parts is the whole class?" |
+| RATIO-8.02/m1 | 5/3 | mixed up one part out of the whole group with one part compared to the other part | s2 | ROOT-fractions-write-one-number-as-a-fraction-of-another | "5/3 is more than 1 whole. Girls cannot be more than the whole class. How many parts is the whole class?" |
 | RATIO-8.02/m2 | 3/8 | picked the boys' part instead of the girls' part | s2 | RATIO-8.02 | "3 is the boys' part. Which number belongs to girls?" |
 | RATIO-8.02/m3 | 3/5 | forgot to add the parts, used the other part as the bottom | s1 | ROOT-add-whole-numbers | "The class is boys and girls together. Add 3 + 5 first." |
-| RATIO-8.02/m4 | 8/5 | put the whole on top | s2 | ROOT-fractions-write-one-number-as-a-fraction-of-another | "The part goes on top and the whole on the bottom. Girls are less than the whole class." |
+| RATIO-8.02/m4 | 8/5 | put the whole group where one part belongs | s2 | ROOT-fractions-write-one-number-as-a-fraction-of-another | "The part goes on top and the whole on the bottom. Girls are less than the whole class." |
 
 ## Wording variations
 "What fraction of the class are girls?", "Express the ratio as a fraction of the total", "What fraction is ...?", "Write 3/8 as a ratio of white to blue", "Girls form what fraction of the learners?", "Write the fraction as a ratio in its simplest form".

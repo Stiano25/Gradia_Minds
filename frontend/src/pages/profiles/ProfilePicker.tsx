@@ -12,6 +12,7 @@ import { Logo } from '@/components/brand/Logo'
 import { LearnerWizard, type NewLearner } from '@/pages/auth-ui/LearnerWizard'
 import '@/styles/login-flow.css'
 import '@/styles/stage.css'
+import { GhostButton, MainButton } from '@/components/ui/MainButton'
 
 // Admin accounts have no children: their own card unlocks the admin area
 const isAdminProfile = (profile?: FamilyProfile | null) => (profile?.role as string) === 'admin'
@@ -19,7 +20,7 @@ const isAdminProfile = (profile?: FamilyProfile | null) => (profile?.role as str
 export const ProfilePicker = () => {
   const navigate = useNavigate()
   const location = useLocation()
-  const { enterProfile, logout, initializeAuth } = useAuthStore()
+  const { enterProfile, logout, initializeAuth, notMe } = useAuthStore()
 
   const [profiles, setProfiles] = useState<FamilyProfile[]>([])
   const [parentProfile, setParentProfile] = useState<FamilyProfile | null>(null)
@@ -50,6 +51,23 @@ export const ProfilePicker = () => {
     initializeAuth()
     loadProfiles()
   }, [])
+
+  // Esc closes the PIN step or the add-child panel, the same as its Back or Cancel.
+  useEffect(() => {
+    if (!selectedProfile && !showSetupParentPinModal && !showParentPinForChild && !showAddChildModal) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || e.defaultPrevented) return
+      setSelectedProfile(null)
+      setShowSetupParentPinModal(false)
+      setShowParentPinForChild(false)
+      if (showAddChildModal) {
+        setShowAddChildModal(false)
+        loadProfiles()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [selectedProfile, showSetupParentPinModal, showParentPinForChild, showAddChildModal])
 
   const loadProfiles = async () => {
     setLoading(true)
@@ -85,6 +103,11 @@ export const ProfilePicker = () => {
       setLoading(false)
     }
   }
+
+  // The phone is changing hands (from the parent area, or a brother or sister in "Not me"): end that turn.
+  useEffect(() => {
+    if ((location.state as { handPhone?: boolean } | null)?.handPhone) notMe()
+  }, [location.state, notMe])
 
   // A child with no PIN yet chooses their own picture and PIN (first login), not the parent
   const startChildSetup = async (profile: FamilyProfile) => {
@@ -311,11 +334,16 @@ export const ProfilePicker = () => {
     if (!parentUnlockToken) throw Object.assign(new Error('PIN needed'), { status: 401 })
     try {
       const res = await api.profiles.createChild(data, parentUnlockToken)
-      return { gradiaId: res.child?.gradiaId ?? null }
+      return { id: res.child?.id, gradiaId: res.child?.gradiaId ?? null }
     } catch (err: any) {
       if (err.status === 401 || err.status === 403) setParentUnlockToken(null)
       throw err
     }
+  }
+
+  const wizardRename = async (childId: string, gradiaId: string) => {
+    if (!parentUnlockToken) throw Object.assign(new Error('PIN needed'), { status: 401 })
+    await api.profiles.updateChild(childId, { gradiaId }, parentUnlockToken)
   }
 
   const learners = profiles.filter((p) => p.role !== 'parent' && !isAdminProfile(p))
@@ -354,9 +382,9 @@ export const ProfilePicker = () => {
               {profile.name.trim().charAt(0).toUpperCase()}
             </span>
           ) : (
-            <Avatar id={profile.avatar} name={profile.name} size={96} />
+            <Avatar id={profile.avatar} name={profile.name} size={112} />
           )}
-          {(profile.isLocked || showPlanLock) && (
+          {profile.isLocked && (
             <span className="gs-lock" aria-label="Locked">
               <Lock />
             </span>
@@ -378,6 +406,7 @@ export const ProfilePicker = () => {
         onSetPin={wizardSetPin}
         onUnlock={wizardUnlock}
         onCreate={wizardCreate}
+        onRename={wizardRename}
         onFinish={() => {
           setOnboard(false)
           loadProfiles()
@@ -397,69 +426,75 @@ export const ProfilePicker = () => {
     const isParentSel = selectedProfile.role === 'parent'
     const firstName = selectedProfile.name.trim().split(/\s+/)[0]
     return (
-      <PinScreen
-        title={isAdminSel ? 'Admin PIN' : isParentSel ? 'Parent PIN' : `${firstName}'s PIN`}
-        lead={isParentSel || isAdminSel ? undefined : 'Type your 4-digit PIN'}
-        avatarId={selectedProfile.avatar}
-        name={selectedProfile.name}
-        showInitial={isAdminSel}
-        backLabel={isParentSel || isAdminSel ? 'Back' : `Not ${firstName}?`}
-        onBack={() => {
-          parentNextRef.current = '/parent'
-          setSelectedProfile(null)
-        }}
-      >
-        <LoginPinPad
-          key={selectedProfile.id}
-          onSubmit={handleLearnerPin}
-          onSuccess={handlePinSuccess}
-          showForgot={!isParentSel && !isAdminSel}
-          lockedUntil={selectedProfile.isLocked ? selectedProfile.lockedUntil : null}
-        />
-      </PinScreen>
+      <div className="gs-pinwrap">
+        <PinScreen
+          title={isAdminSel ? 'Admin PIN' : isParentSel ? 'Parent PIN' : `${firstName}'s PIN`}
+          lead={isParentSel || isAdminSel ? undefined : 'Type your 4-digit PIN'}
+          avatarId={selectedProfile.avatar}
+          name={selectedProfile.name}
+          showInitial={isAdminSel}
+          backLabel={isParentSel || isAdminSel ? 'Back' : `Not ${firstName}?`}
+          onBack={() => {
+            parentNextRef.current = '/parent'
+            setSelectedProfile(null)
+          }}
+        >
+          <LoginPinPad
+            key={selectedProfile.id}
+            onSubmit={handleLearnerPin}
+            onSuccess={handlePinSuccess}
+            showForgot={!isParentSel && !isAdminSel}
+            lockedUntil={selectedProfile.isLocked ? selectedProfile.lockedUntil : null}
+          />
+        </PinScreen>
+      </div>
     )
   }
 
   if (showSetupParentPinModal) {
     const admin = isAdminProfile(parentProfile)
     return (
-      <PinCreate
-        title={admin ? 'Create your admin PIN' : 'Create your parent PIN'}
-        lead={admin ? 'You will type it each time you open the admin area.' : 'It keeps payments and child settings for you.'}
-        avatarId={parentProfile?.avatar}
-        name={parentProfile?.name}
-        showInitial={admin}
-        backLabel="Back"
-        onBack={() => setShowSetupParentPinModal(false)}
-        onSave={handleSetupParentPin}
-      />
+      <div className="gs-pinwrap">
+        <PinCreate
+          title={admin ? 'Create your admin PIN' : 'Create your parent PIN'}
+          lead={admin ? 'You will type it each time you open the admin area.' : 'It keeps payments and child settings for you.'}
+          avatarId={parentProfile?.avatar}
+          name={parentProfile?.name}
+          showInitial={admin}
+          backLabel="Back"
+          onBack={() => setShowSetupParentPinModal(false)}
+          onSave={handleSetupParentPin}
+        />
+      </div>
     )
   }
 
   if (showParentPinForChild && parentProfile) {
     return (
-      <PinScreen
-        title="Parent PIN"
-        lead="Only a parent can add a child."
-        avatarId={parentProfile.avatar}
-        name={parentProfile.name}
-        backLabel="Cancel"
-        onBack={() => setShowParentPinForChild(false)}
-      >
-        <LoginPinPad
-          onSubmit={handleParentPinPad}
-          lockedUntil={parentProfile.isLocked ? parentProfile.lockedUntil : null}
-        />
-      </PinScreen>
+      <div className="gs-pinwrap">
+        <PinScreen
+          title="Parent PIN"
+          lead="Only a parent can add a child."
+          avatarId={parentProfile.avatar}
+          name={parentProfile.name}
+          backLabel="Cancel"
+          onBack={() => setShowParentPinForChild(false)}
+        >
+          <LoginPinPad
+            onSubmit={handleParentPinPad}
+            lockedUntil={parentProfile.isLocked ? parentProfile.lockedUntil : null}
+          />
+        </PinScreen>
+      </div>
     )
   }
 
   return (
     <div className="gs">
-      <main className="gs-main wide">
+      <main className="gs-main wide gs-picker">
         <>
-          <div className="gs-bar">
-            <Logo variant="mark" tone="dark" alt="Gradia Minds" />
+          <div className="gs-bar mid">
+            <Logo tone="dark" alt="Gradia Minds" />
             {parentProfile && !adminProfile && (
               <button
                 type="button"
@@ -475,7 +510,7 @@ export const ProfilePicker = () => {
 
           <div className="gs-body top">
             <h1 className="gs-h">{noLearners ? 'Welcome! Add your first learner.' : "Who's learning?"}</h1>
-            <p className="gs-p">{noLearners ? 'Add a child to get started.' : 'Choose your face.'}</p>
+            {noLearners && <p className="gs-p">Add a child to get started.</p>}
 
             {learnersLocked && (
               <p className="gs-yline" role="status">
@@ -532,17 +567,17 @@ export const ProfilePicker = () => {
 
           <div className="gs-foot">
             {error ? (
-              <button type="button" className="gs-btn" onClick={() => loadProfiles()}>
+              <MainButton className="gs-btn" arrow={false} onClick={() => loadProfiles()}>
                 Try again
-              </button>
+              </MainButton>
             ) : learnersLocked && parentProfile ? (
-              <button type="button" className="gs-btn" onClick={() => handleProfileClick(parentProfile, '/parent/plans')}>
+              <MainButton className="gs-btn" onClick={() => handleProfileClick(parentProfile, '/parent/plans')}>
                 Renew plan
-              </button>
+              </MainButton>
             ) : null}
             <div className="gs-note">Gradia remembers you on this device</div>
-            <button
-              type="button"
+            <GhostButton
+             
               className="gs-ghost"
               onClick={() => {
                 logout()
@@ -550,7 +585,7 @@ export const ProfilePicker = () => {
               }}
             >
               Not your device? Sign out
-            </button>
+            </GhostButton>
           </div>
         </>
 
@@ -563,6 +598,7 @@ export const ProfilePicker = () => {
           onSetPin={wizardSetPin}
           onUnlock={wizardUnlock}
           onCreate={wizardCreate}
+          onRename={wizardRename}
           onFinish={() => {
             setShowAddChildModal(false)
             loadProfiles()

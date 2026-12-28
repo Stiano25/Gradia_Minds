@@ -58,7 +58,8 @@ function digitPart(mask, k, extra = {}) {
   const chk = ints(0, 9).find((d) => lastN(fill(d), k) % k === 0);
   const even = ints(0, 9).find((d) => d !== A && fill(d) % 2 === 0);
   const fourOnly = ints(0, 9).find((d) => fill(d) % 4 === 0 && fill(d) % 8 !== 0);
-  const wrong = [dm(3, 4), dm(4, 8), dB(2, even), dB(1, fourOnly)];
+  // m1 ("passes 4, so stopped") only makes sense when the question is about 8.
+  const wrong = [dm(3, 4), dm(4, 8), dB(2, even), k === 8 ? dB(1, fourOnly) : null];
   return {
     prompt: extra.prompt || `The number ${shown} is divisible by ${k}. Write the smallest digit ■ can be.`,
     answer: rat(A), check: rat(chk),
@@ -143,13 +144,13 @@ export default {
   nodeId: N,
   steps: [S(1), S(2), S(3), S(4)],
   mistakes: {
-    [M(1)]: { id: M(1), did: 'saw the last two digits pass the test for 4 and stopped, so called the number divisible by 8', step: S(3), reveals: [N], feedback: 'Passing the test for 4 is not enough for 8. Test the last three digits against the 8 times table.' },
-    [M(2)]: { id: M(2), did: 'only checked that the number was even, using the test for 2', step: S(2), reveals: [N, 'WHL-7.08'], feedback: 'Even numbers only divide by 2. For 4 the last two digits must divide by 4.' },
-    [M(3)]: { id: M(3), did: 'put the digit 4 because the question was about the test for 4', step: S(3), reveals: [N], feedback: 'The missing digit comes from the times table you are testing, not from the name of the test.' },
-    [M(4)]: { id: M(4), did: 'put the digit 8 because the question was about the test for 8', step: S(3), reveals: [N], feedback: 'The missing digit is whatever makes the last digits divide by 8, not 8 itself.' },
-    [M(5)]: { id: M(5), did: 'looked only at the last digit', step: S(1), reveals: [N, 'WHL-7.08'], feedback: `For 4 look at the last two digits; for 8 look at the last three. One digit is not enough.` },
-    [M(6)]: { id: M(6), did: 'cut off the wrong number of digits, taking two for 8 or three for 4', step: S(1), reveals: [N], feedback: 'Two digits for the test for 4, three digits for the test for 8.' },
-    [M(7)]: { id: M(7), did: 'used the test for 4 when the question was about 8, or the test for 8 when it was about 4', step: S(4), reveals: [N], feedback: 'Check which times table the question asks about before you cut any digits off.' },
+    [M(1)]: { id: M(1), did: 'saw that the end passed the test for four and stopped there', step: S(3), reveals: [N], feedback: 'Passing the test for four is not enough for eight. Test the last three digits.' },
+    [M(2)]: { id: M(2), did: 'only checked that the number was even, using the test for 2', step: S(2), reveals: [N, 'WHL-7.08'], feedback: 'An even number is not enough. Test the end of the number with the times table in the question.' },
+    [M(3)]: { id: M(3), did: 'put in the digit four from the name of a test', step: S(3), reveals: [N], feedback: 'Do not take the digit from the name of a test. Try digits from zero up and keep the first one that works.' },
+    [M(4)]: { id: M(4), did: 'put in the digit eight from the name of a test', step: S(3), reveals: [N], feedback: 'Do not take the digit from the name of a test. Try digits from zero up and keep the first one that works.' },
+    [M(5)]: { id: M(5), did: 'looked only at the last digit', step: S(1), reveals: [N, 'WHL-7.08'], feedback: 'One digit is not enough. For four, look at the last two digits. For eight, look at the last three.' },
+    [M(6)]: { id: M(6), did: 'cut off the wrong number of digits', step: S(1), reveals: [N], feedback: 'Use two digits for the test for four. Use three digits for the test for eight.' },
+    [M(7)]: { id: M(7), did: 'used the test for four instead of eight, or eight instead of four', step: S(4), reveals: [N], feedback: 'Check which times table the question asks about before you cut any digits off.' },
   },
   templates: [
     // ---------------- easy (4) ----------------

@@ -1,9 +1,9 @@
 {
   "nodeId": "RATIO-8.07",
   "title": "Percentage change (increase and decrease)",
-  "why": "here the percentage is the answer, not the input. You compare the change with where you started. The famous wrong answer is dividing the change by the new value (50 → 60 called a 20% increase because 10 ÷ 60). It feeds trade and profit and loss (TRADE-9.02).",
+  "why": "here the percentage is the answer, not the input. You compare the change with where you started. The famous wrong answer is dividing the change by the new value (50 → 60 is a 20% increase, 10 ÷ 50; dividing by 60 wrongly gives about 17%). It feeds trade and profit and loss (TRADE-9.02).",
   "prereqNodeId": "RATIO-R.01",
-  "prereqTitle": "basic percentages (e.g. 10% of 350, 25% as a fraction)",
+  "prereqTitle": "Basic percentages (e.g. 10% of 350, 25% as a fraction)",
   "nextNodeId": "RATIO-8.08",
   "nextNodeTitle": "Direct proportion",
   "steps": [
@@ -127,6 +127,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "The price goes from KSh 200 to KSh 250. What is the change?",
@@ -148,6 +151,10 @@
       }
     },
     {
+      "steps": [
+        "s1",
+        "s2"
+      ],
       "instruction": "@tap [[Press]] the buttons to find the change.",
       "reveal": [
         {
@@ -276,6 +283,10 @@
     },
     {
       "instruction": "@tap [[Press]] the buttons for the school roll.",
+      "lines": [
+        "A school roll falls from 480 to 408 learners.",
+        "Find the percentage decrease."
+      ],
       "reveal": [
         {
           "button": "Change",
@@ -332,6 +343,9 @@
       ]
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "A mass goes from 60 kg to 75 kg. What is the change?",
@@ -355,7 +369,7 @@
     {
       "instruction": "@point [[Think]]: which number goes on the bottom?",
       "check": {
-        "question": "Which number always goes on the bottom?",
+        "question": "In percentage change, which number always goes on the bottom?",
         "choices": [
           {
             "t": "The original amount",
@@ -430,6 +444,9 @@
       }
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "The price goes up from 40 to 50. Is the change an increase or decrease?",
@@ -719,21 +736,21 @@
       "did": "divided the new value by the old one and never took the change",
       "stepId": "RATIO-8.07/s1",
       "prereqNodeId": null,
-      "feedback": "That is the whole new amount as a percentage of the old one. The percentage change is only the extra part, so take away the 100% you already had."
+      "feedback": "That is the whole new amount as a percentage of the old one. The percentage change is only how far this is from one hundred per cent."
     },
     {
       "id": "RATIO-8.07/m3",
       "did": "forgot to multiply by 100",
       "stepId": "RATIO-8.07/s3",
       "prereqNodeId": "RATIO-R.01",
-      "feedback": "A percentage is out of 100. Write that fraction with 100 underneath."
+      "feedback": "A percentage is out of a hundred. Multiply your fraction by one hundred."
     },
     {
       "id": "RATIO-8.07/m4",
       "did": "wrote the change itself as the percentage",
       "stepId": "RATIO-8.07/s2",
       "prereqNodeId": "RATIO-R.01",
-      "feedback": "That is the size of the change, not a percentage. Compare the change with the original first, then multiply by 100."
+      "feedback": "That is the size of the change, not a percentage. Compare the change with the original first, then multiply by one hundred."
     },
     {
       "id": "RATIO-8.07/m5",
@@ -802,6 +819,10 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -860,6 +881,10 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -976,6 +1001,14 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
+        ],
+        "partials": [
+          "55"
         ]
       },
       {
@@ -1092,6 +1125,11 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
         ]
       },
       {
@@ -1150,6 +1188,10 @@
               "RATIO-8.07"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -1200,6 +1242,11 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
         ]
       },
       {
@@ -1258,6 +1305,10 @@
               "RATIO-8.07"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -1374,6 +1425,10 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -1490,6 +1545,14 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
+        ],
+        "partials": [
+          "90"
         ]
       },
       {
@@ -1606,6 +1669,10 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -1664,6 +1731,10 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -1722,6 +1793,11 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
         ]
       },
       {
@@ -1780,6 +1856,14 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
+        ],
+        "partials": [
+          "105"
         ]
       },
       {
@@ -1838,6 +1922,14 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
+        ],
+        "partials": [
+          "75"
         ]
       },
       {
@@ -1896,6 +1988,12 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "51",
+          "49",
+          "60",
+          "40"
         ]
       },
       {
@@ -1954,6 +2052,12 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "51",
+          "49",
+          "60",
+          "40"
         ]
       },
       {
@@ -2012,6 +2116,14 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
+        ],
+        "partials": [
+          "65"
         ]
       },
       {
@@ -2070,6 +2182,10 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -2186,6 +2302,10 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -2244,6 +2364,14 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
+        ],
+        "partials": [
+          "185"
         ]
       },
       {
@@ -2302,6 +2430,14 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
+        ],
+        "partials": [
+          "170"
         ]
       },
       {
@@ -2360,6 +2496,11 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
         ]
       },
       {
@@ -2418,6 +2559,12 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "51",
+          "49",
+          "60",
+          "40"
         ]
       },
       {
@@ -2476,6 +2623,14 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
+        ],
+        "partials": [
+          "155"
         ]
       },
       {
@@ -2534,6 +2689,12 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "51",
+          "49",
+          "60",
+          "40"
         ]
       },
       {
@@ -2592,6 +2753,14 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
+        ],
+        "partials": [
+          "165"
         ]
       },
       {
@@ -2650,6 +2819,10 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -2708,6 +2881,10 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -2766,6 +2943,14 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
+        ],
+        "partials": [
+          "115"
         ]
       },
       {
@@ -2824,6 +3009,11 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
         ]
       },
       {
@@ -2882,6 +3072,14 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
+        ],
+        "partials": [
+          "85"
         ]
       },
       {
@@ -2940,6 +3138,12 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "51",
+          "49",
+          "60",
+          "40"
         ]
       },
       {
@@ -2998,6 +3202,12 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "51",
+          "49",
+          "60",
+          "40"
         ]
       },
       {
@@ -3056,6 +3266,14 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
+        ],
+        "partials": [
+          "135"
         ]
       },
       {
@@ -3114,6 +3332,12 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "51",
+          "49",
+          "60",
+          "40"
         ]
       },
       {
@@ -3172,6 +3396,14 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
+        ],
+        "partials": [
+          "70"
         ]
       },
       {
@@ -3231,6 +3463,12 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "51",
+          "49",
+          "60",
+          "40"
         ]
       },
       {
@@ -3289,6 +3527,12 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "51",
+          "49",
+          "60",
+          "40"
         ]
       },
       {
@@ -3347,6 +3591,10 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -3405,6 +3653,10 @@
               "RATIO-8.07"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -3463,6 +3715,10 @@
               "RATIO-8.07"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -3521,6 +3777,10 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -3579,6 +3839,12 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "51",
+          "49",
+          "60",
+          "40"
         ]
       },
       {
@@ -3637,6 +3903,10 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -3695,6 +3965,14 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
+        ],
+        "partials": [
+          "60"
         ]
       },
       {
@@ -3753,6 +4031,14 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
+        ],
+        "partials": [
+          "160"
         ]
       },
       {
@@ -3811,6 +4097,12 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "51",
+          "49",
+          "60",
+          "40"
         ]
       },
       {
@@ -3869,6 +4161,10 @@
               "RATIO-8.07"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -3927,6 +4223,10 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -3985,6 +4285,10 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -4035,6 +4339,12 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "51",
+          "49",
+          "60",
+          "40"
         ]
       },
       {
@@ -4093,6 +4403,14 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
+        ],
+        "partials": [
+          "95"
         ]
       },
       {
@@ -4151,6 +4469,10 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -4209,6 +4531,10 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       }
     ],
@@ -4270,6 +4596,11 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
         ]
       },
       {
@@ -4330,18 +4661,23 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
         ]
       },
       {
         "id": "RATIO-8.07/f3-01",
-        "prompt": "Imagine a new tablet lasts 920 minutes on one charge, where the old tablet lasted 1104 minutes.\nFind the percentage decrease in the battery life. Type the number only, without the % sign.",
+        "prompt": "Imagine a new tablet lasts 920 minutes on one charge, where the old tablet lasted 1104 minutes.\nFind the percentage decrease in the battery life. Give your answer to 1 decimal place. Type the number only, without the % sign.",
         "context": "tablet-battery-life",
-        "answer": "20",
+        "answer": "16.7",
         "accepted": [
-          "20",
-          "20.0",
-          "+20",
-          "20.00"
+          "167/10",
+          "16 7/10",
+          "16.7",
+          "16.70"
         ],
         "form": null,
         "unit": {
@@ -4353,19 +4689,32 @@
             "kg"
           ]
         },
+        "round": {
+          "places": 1
+        },
+        "exact": "16.666666666666668",
         "whys": {
           "RATIO-8.07/s1": "You found the change: 1104 − 920 = 184.",
-          "RATIO-8.07/s2": "You divided the change by the original 920: 184 ÷ 920 = 0.2.",
-          "RATIO-8.07/s3": "You multiplied by 100: 0.2 × 100 = 20. The amount went up, so it is a percentage increase."
+          "RATIO-8.07/s2": "You divided the change by the original 1104: 184 ÷ 1104 = 0.1667...",
+          "RATIO-8.07/s3": "You multiplied by 100 and got 16.67..., which is 16.7 to 1 decimal place. It is a decrease."
         },
         "templateId": "RATIO-8.07/t-std-battery",
         "numbers": [
           "920",
-          "1104"
+          "1104",
+          "1"
         ],
         "distractors": [
           {
-            "value": "120",
+            "value": "20",
+            "mistakeId": "RATIO-8.07/m1",
+            "failingStep": "RATIO-8.07/s2",
+            "reveals": [
+              "RATIO-8.07"
+            ]
+          },
+          {
+            "value": "83.3",
             "mistakeId": "RATIO-8.07/m2",
             "failingStep": "RATIO-8.07/s1",
             "reveals": [
@@ -4379,15 +4728,10 @@
             "reveals": [
               "RATIO-R.01"
             ]
-          },
-          {
-            "value": "184",
-            "mistakeId": "RATIO-8.07/m4",
-            "failingStep": "RATIO-8.07/s2",
-            "reveals": [
-              "RATIO-R.01"
-            ]
           }
+        ],
+        "nearOk": [
+          "61.7"
         ]
       },
       {
@@ -4568,6 +4912,10 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -4628,6 +4976,11 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
         ]
       },
       {
@@ -4688,6 +5041,11 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
         ]
       },
       {
@@ -4808,6 +5166,9 @@
               "RATIO-8.07"
             ]
           }
+        ],
+        "nearOk": [
+          "21"
         ]
       },
       {
@@ -4868,6 +5229,10 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -4928,6 +5293,11 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
         ]
       },
       {
@@ -5048,6 +5418,13 @@
               "RATIO-8.07"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
+        ],
+        "partials": [
+          "0.2"
         ]
       },
       {
@@ -5112,7 +5489,73 @@
       },
       {
         "id": "RATIO-8.07/f16-01",
-        "prompt": "Imagine a new tablet lasts 940 minutes on one charge, where the old tablet lasted 1128 minutes.\nFind the percentage decrease in the battery life. Type the number only, without the % sign.",
+        "prompt": "Imagine a new tablet lasts 940 minutes on one charge, where the old tablet lasted 1128 minutes.\nFind the percentage decrease in the battery life. Give your answer to 1 decimal place. Type the number only, without the % sign.",
+        "context": "tablet-battery-life",
+        "answer": "16.7",
+        "accepted": [
+          "167/10",
+          "16 7/10",
+          "16.7",
+          "16.70"
+        ],
+        "form": null,
+        "unit": {
+          "want": "%",
+          "choices": [
+            "%",
+            "cm",
+            "KSh",
+            "kg"
+          ]
+        },
+        "round": {
+          "places": 1
+        },
+        "exact": "16.666666666666668",
+        "whys": {
+          "RATIO-8.07/s1": "You found the change: 1128 − 940 = 188.",
+          "RATIO-8.07/s2": "You divided the change by the original 1128: 188 ÷ 1128 = 0.1667...",
+          "RATIO-8.07/s3": "You multiplied by 100 and got 16.67..., which is 16.7 to 1 decimal place. It is a decrease."
+        },
+        "templateId": "RATIO-8.07/t-std-battery",
+        "numbers": [
+          "940",
+          "1128",
+          "1"
+        ],
+        "distractors": [
+          {
+            "value": "20",
+            "mistakeId": "RATIO-8.07/m1",
+            "failingStep": "RATIO-8.07/s2",
+            "reveals": [
+              "RATIO-8.07"
+            ]
+          },
+          {
+            "value": "83.3",
+            "mistakeId": "RATIO-8.07/m2",
+            "failingStep": "RATIO-8.07/s1",
+            "reveals": [
+              "RATIO-8.07"
+            ]
+          },
+          {
+            "value": "0.2",
+            "mistakeId": "RATIO-8.07/m3",
+            "failingStep": "RATIO-8.07/s3",
+            "reveals": [
+              "RATIO-R.01"
+            ]
+          }
+        ],
+        "nearOk": [
+          "61.7"
+        ]
+      },
+      {
+        "id": "RATIO-8.07/f17-01",
+        "prompt": "Imagine a new tablet lasts 1120 minutes on one charge, where the old tablet lasted 1400 minutes.\nFind the percentage decrease in the battery life. Type the number only, without the % sign.",
         "context": "tablet-battery-life",
         "answer": "20",
         "accepted": [
@@ -5132,26 +5575,26 @@
           ]
         },
         "whys": {
-          "RATIO-8.07/s1": "You found the change: 1128 − 940 = 188.",
-          "RATIO-8.07/s2": "You divided the change by the original 940: 188 ÷ 940 = 0.2.",
-          "RATIO-8.07/s3": "You multiplied by 100: 0.2 × 100 = 20. The amount went up, so it is a percentage increase."
+          "RATIO-8.07/s1": "You found the change: 1400 − 1120 = 280.",
+          "RATIO-8.07/s2": "You divided the change by the original 1400: 280 ÷ 1400 = 0.2.",
+          "RATIO-8.07/s3": "You multiplied by 100: 0.2 × 100 = 20. The amount went down, so it is a percentage decrease."
         },
         "templateId": "RATIO-8.07/t-std-battery",
         "numbers": [
-          "940",
-          "1128"
+          "1120",
+          "1400"
         ],
         "distractors": [
           {
-            "value": "188",
-            "mistakeId": "RATIO-8.07/m4",
+            "value": "25",
+            "mistakeId": "RATIO-8.07/m1",
             "failingStep": "RATIO-8.07/s2",
             "reveals": [
-              "RATIO-R.01"
+              "RATIO-8.07"
             ]
           },
           {
-            "value": "120",
+            "value": "80",
             "mistakeId": "RATIO-8.07/m2",
             "failingStep": "RATIO-8.07/s1",
             "reveals": [
@@ -5166,64 +5609,13 @@
               "RATIO-R.01"
             ]
           }
-        ]
-      },
-      {
-        "id": "RATIO-8.07/f17-01",
-        "prompt": "Imagine a new tablet lasts 1120 minutes on one charge, where the old tablet lasted 1400 minutes.\nFind the percentage decrease in the battery life. Type the number only, without the % sign.",
-        "context": "tablet-battery-life",
-        "answer": "25",
-        "accepted": [
-          "25",
-          "25.0",
-          "+25",
-          "25.00"
         ],
-        "form": null,
-        "unit": {
-          "want": "%",
-          "choices": [
-            "%",
-            "cm",
-            "KSh",
-            "kg"
-          ]
-        },
-        "whys": {
-          "RATIO-8.07/s1": "You found the change: 1400 − 1120 = 280.",
-          "RATIO-8.07/s2": "You divided the change by the original 1120: 280 ÷ 1120 = 0.25.",
-          "RATIO-8.07/s3": "You multiplied by 100: 0.25 × 100 = 25. The amount went up, so it is a percentage increase."
-        },
-        "templateId": "RATIO-8.07/t-std-battery",
-        "numbers": [
-          "1120",
-          "1400"
+        "nearOk": [
+          "21",
+          "19"
         ],
-        "distractors": [
-          {
-            "value": "20",
-            "mistakeId": "RATIO-8.07/m1",
-            "failingStep": "RATIO-8.07/s2",
-            "reveals": [
-              "RATIO-8.07"
-            ]
-          },
-          {
-            "value": "125",
-            "mistakeId": "RATIO-8.07/m2",
-            "failingStep": "RATIO-8.07/s1",
-            "reveals": [
-              "RATIO-8.07"
-            ]
-          },
-          {
-            "value": "0.25",
-            "mistakeId": "RATIO-8.07/m3",
-            "failingStep": "RATIO-8.07/s3",
-            "reveals": [
-              "RATIO-R.01"
-            ]
-          }
+        "partials": [
+          "280"
         ]
       },
       {
@@ -5464,6 +5856,11 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
         ]
       },
       {
@@ -5643,6 +6040,11 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
         ]
       },
       {
@@ -5763,6 +6165,10 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -5883,6 +6289,13 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
+        ],
+        "partials": [
+          "320"
         ]
       },
       {
@@ -5943,6 +6356,13 @@
               "RATIO-8.07"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
+        ],
+        "partials": [
+          "0.2"
         ]
       },
       {
@@ -6183,6 +6603,11 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
         ]
       },
       {
@@ -6247,14 +6672,14 @@
       },
       {
         "id": "RATIO-8.07/f36-01",
-        "prompt": "Imagine a new tablet lasts 780 minutes on one charge, where the old tablet lasted 858 minutes.\nFind the percentage decrease in the battery life. Type the number only, without the % sign.",
+        "prompt": "Imagine a new tablet lasts 780 minutes on one charge, where the old tablet lasted 858 minutes.\nFind the percentage decrease in the battery life. Give your answer to 1 decimal place. Type the number only, without the % sign.",
         "context": "tablet-battery-life",
-        "answer": "10",
+        "answer": "9.1",
         "accepted": [
-          "10",
-          "10.0",
-          "+10",
-          "10.00"
+          "91/10",
+          "9 1/10",
+          "9.1",
+          "9.10"
         ],
         "form": null,
         "unit": {
@@ -6266,27 +6691,32 @@
             "kg"
           ]
         },
+        "round": {
+          "places": 1
+        },
+        "exact": "9.090909090909092",
         "whys": {
           "RATIO-8.07/s1": "You found the change: 858 − 780 = 78.",
-          "RATIO-8.07/s2": "You divided the change by the original 780: 78 ÷ 780 = 0.1.",
-          "RATIO-8.07/s3": "You multiplied by 100: 0.1 × 100 = 10. The amount went up, so it is a percentage increase."
+          "RATIO-8.07/s2": "You divided the change by the original 858: 78 ÷ 858 = 0.0909...",
+          "RATIO-8.07/s3": "You multiplied by 100 and got 9.09..., which is 9.1 to 1 decimal place. It is a decrease."
         },
         "templateId": "RATIO-8.07/t-std-battery",
         "numbers": [
           "780",
-          "858"
+          "858",
+          "1"
         ],
         "distractors": [
           {
-            "value": "78",
-            "mistakeId": "RATIO-8.07/m4",
+            "value": "10",
+            "mistakeId": "RATIO-8.07/m1",
             "failingStep": "RATIO-8.07/s2",
             "reveals": [
-              "RATIO-R.01"
+              "RATIO-8.07"
             ]
           },
           {
-            "value": "110",
+            "value": "90.9",
             "mistakeId": "RATIO-8.07/m2",
             "failingStep": "RATIO-8.07/s1",
             "reveals": [
@@ -6360,6 +6790,13 @@
               "RATIO-8.07"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
+        ],
+        "partials": [
+          "0.2"
         ]
       },
       {
@@ -6420,6 +6857,12 @@
               "RATIO-8.07"
             ]
           }
+        ],
+        "nearOk": [
+          "21"
+        ],
+        "partials": [
+          "0.2"
         ]
       },
       {
@@ -6600,6 +7043,10 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -6660,6 +7107,11 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
         ]
       },
       {
@@ -6720,6 +7172,13 @@
               "RATIO-8.07"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
+        ],
+        "partials": [
+          "0.2"
         ]
       },
       {
@@ -6840,18 +7299,23 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
         ]
       },
       {
         "id": "RATIO-8.07/f46-01",
-        "prompt": "Imagine a new tablet lasts 840 minutes on one charge, where the old tablet lasted 1008 minutes.\nFind the percentage decrease in the battery life. Type the number only, without the % sign.",
+        "prompt": "Imagine a new tablet lasts 840 minutes on one charge, where the old tablet lasted 1008 minutes.\nFind the percentage decrease in the battery life. Give your answer to 1 decimal place. Type the number only, without the % sign.",
         "context": "tablet-battery-life",
-        "answer": "20",
+        "answer": "16.7",
         "accepted": [
-          "20",
-          "20.0",
-          "+20",
-          "20.00"
+          "167/10",
+          "16 7/10",
+          "16.7",
+          "16.70"
         ],
         "form": null,
         "unit": {
@@ -6863,27 +7327,32 @@
             "kg"
           ]
         },
+        "round": {
+          "places": 1
+        },
+        "exact": "16.666666666666668",
         "whys": {
           "RATIO-8.07/s1": "You found the change: 1008 − 840 = 168.",
-          "RATIO-8.07/s2": "You divided the change by the original 840: 168 ÷ 840 = 0.2.",
-          "RATIO-8.07/s3": "You multiplied by 100: 0.2 × 100 = 20. The amount went up, so it is a percentage increase."
+          "RATIO-8.07/s2": "You divided the change by the original 1008: 168 ÷ 1008 = 0.1667...",
+          "RATIO-8.07/s3": "You multiplied by 100 and got 16.67..., which is 16.7 to 1 decimal place. It is a decrease."
         },
         "templateId": "RATIO-8.07/t-std-battery",
         "numbers": [
           "840",
-          "1008"
+          "1008",
+          "1"
         ],
         "distractors": [
           {
-            "value": "168",
-            "mistakeId": "RATIO-8.07/m4",
+            "value": "20",
+            "mistakeId": "RATIO-8.07/m1",
             "failingStep": "RATIO-8.07/s2",
             "reveals": [
-              "RATIO-R.01"
+              "RATIO-8.07"
             ]
           },
           {
-            "value": "120",
+            "value": "83.3",
             "mistakeId": "RATIO-8.07/m2",
             "failingStep": "RATIO-8.07/s1",
             "reveals": [
@@ -6898,18 +7367,21 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "61.7"
         ]
       },
       {
         "id": "RATIO-8.07/f47-01",
-        "prompt": "Imagine a new tablet lasts 800 minutes on one charge, where the old tablet lasted 880 minutes.\nFind the percentage decrease in the battery life. Type the number only, without the % sign.",
+        "prompt": "Imagine a new tablet lasts 800 minutes on one charge, where the old tablet lasted 880 minutes.\nFind the percentage decrease in the battery life. Give your answer to 1 decimal place. Type the number only, without the % sign.",
         "context": "tablet-battery-life",
-        "answer": "10",
+        "answer": "9.1",
         "accepted": [
-          "10",
-          "10.0",
-          "+10",
-          "10.00"
+          "91/10",
+          "9 1/10",
+          "9.1",
+          "9.10"
         ],
         "form": null,
         "unit": {
@@ -6921,19 +7393,32 @@
             "kg"
           ]
         },
+        "round": {
+          "places": 1
+        },
+        "exact": "9.090909090909092",
         "whys": {
           "RATIO-8.07/s1": "You found the change: 880 − 800 = 80.",
-          "RATIO-8.07/s2": "You divided the change by the original 800: 80 ÷ 800 = 0.1.",
-          "RATIO-8.07/s3": "You multiplied by 100: 0.1 × 100 = 10. The amount went up, so it is a percentage increase."
+          "RATIO-8.07/s2": "You divided the change by the original 880: 80 ÷ 880 = 0.0909...",
+          "RATIO-8.07/s3": "You multiplied by 100 and got 9.09..., which is 9.1 to 1 decimal place. It is a decrease."
         },
         "templateId": "RATIO-8.07/t-std-battery",
         "numbers": [
           "800",
-          "880"
+          "880",
+          "1"
         ],
         "distractors": [
           {
-            "value": "110",
+            "value": "10",
+            "mistakeId": "RATIO-8.07/m1",
+            "failingStep": "RATIO-8.07/s2",
+            "reveals": [
+              "RATIO-8.07"
+            ]
+          },
+          {
+            "value": "90.9",
             "mistakeId": "RATIO-8.07/m2",
             "failingStep": "RATIO-8.07/s1",
             "reveals": [
@@ -6947,27 +7432,19 @@
             "reveals": [
               "RATIO-R.01"
             ]
-          },
-          {
-            "value": "80",
-            "mistakeId": "RATIO-8.07/m4",
-            "failingStep": "RATIO-8.07/s2",
-            "reveals": [
-              "RATIO-R.01"
-            ]
           }
         ]
       },
       {
         "id": "RATIO-8.07/f48-01",
-        "prompt": "Imagine a new tablet lasts 680 minutes on one charge, where the old tablet lasted 748 minutes.\nFind the percentage decrease in the battery life. Type the number only, without the % sign.",
+        "prompt": "Imagine a new tablet lasts 680 minutes on one charge, where the old tablet lasted 748 minutes.\nFind the percentage decrease in the battery life. Give your answer to 1 decimal place. Type the number only, without the % sign.",
         "context": "tablet-battery-life",
-        "answer": "10",
+        "answer": "9.1",
         "accepted": [
-          "10",
-          "10.0",
-          "+10",
-          "10.00"
+          "91/10",
+          "9 1/10",
+          "9.1",
+          "9.10"
         ],
         "form": null,
         "unit": {
@@ -6979,27 +7456,32 @@
             "kg"
           ]
         },
+        "round": {
+          "places": 1
+        },
+        "exact": "9.090909090909092",
         "whys": {
           "RATIO-8.07/s1": "You found the change: 748 − 680 = 68.",
-          "RATIO-8.07/s2": "You divided the change by the original 680: 68 ÷ 680 = 0.1.",
-          "RATIO-8.07/s3": "You multiplied by 100: 0.1 × 100 = 10. The amount went up, so it is a percentage increase."
+          "RATIO-8.07/s2": "You divided the change by the original 748: 68 ÷ 748 = 0.0909...",
+          "RATIO-8.07/s3": "You multiplied by 100 and got 9.09..., which is 9.1 to 1 decimal place. It is a decrease."
         },
         "templateId": "RATIO-8.07/t-std-battery",
         "numbers": [
           "680",
-          "748"
+          "748",
+          "1"
         ],
         "distractors": [
           {
-            "value": "68",
-            "mistakeId": "RATIO-8.07/m4",
+            "value": "10",
+            "mistakeId": "RATIO-8.07/m1",
             "failingStep": "RATIO-8.07/s2",
             "reveals": [
-              "RATIO-R.01"
+              "RATIO-8.07"
             ]
           },
           {
-            "value": "110",
+            "value": "90.9",
             "mistakeId": "RATIO-8.07/m2",
             "failingStep": "RATIO-8.07/s1",
             "reveals": [
@@ -7074,6 +7556,13 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
+        ],
+        "partials": [
+          "480"
         ]
       },
       {
@@ -7128,14 +7617,14 @@
       },
       {
         "id": "RATIO-8.07/f51-01",
-        "prompt": "Imagine a new tablet lasts 1040 minutes on one charge, where the old tablet lasted 1144 minutes.\nFind the percentage decrease in the battery life. Type the number only, without the % sign.",
+        "prompt": "Imagine a new tablet lasts 1040 minutes on one charge, where the old tablet lasted 1144 minutes.\nFind the percentage decrease in the battery life. Give your answer to 1 decimal place. Type the number only, without the % sign.",
         "context": "tablet-battery-life",
-        "answer": "10",
+        "answer": "9.1",
         "accepted": [
-          "10",
-          "10.0",
-          "+10",
-          "10.00"
+          "91/10",
+          "9 1/10",
+          "9.1",
+          "9.10"
         ],
         "form": null,
         "unit": {
@@ -7147,19 +7636,32 @@
             "kg"
           ]
         },
+        "round": {
+          "places": 1
+        },
+        "exact": "9.090909090909092",
         "whys": {
           "RATIO-8.07/s1": "You found the change: 1144 − 1040 = 104.",
-          "RATIO-8.07/s2": "You divided the change by the original 1040: 104 ÷ 1040 = 0.1.",
-          "RATIO-8.07/s3": "You multiplied by 100: 0.1 × 100 = 10. The amount went up, so it is a percentage increase."
+          "RATIO-8.07/s2": "You divided the change by the original 1144: 104 ÷ 1144 = 0.0909...",
+          "RATIO-8.07/s3": "You multiplied by 100 and got 9.09..., which is 9.1 to 1 decimal place. It is a decrease."
         },
         "templateId": "RATIO-8.07/t-std-battery",
         "numbers": [
           "1040",
-          "1144"
+          "1144",
+          "1"
         ],
         "distractors": [
           {
-            "value": "110",
+            "value": "10",
+            "mistakeId": "RATIO-8.07/m1",
+            "failingStep": "RATIO-8.07/s2",
+            "reveals": [
+              "RATIO-8.07"
+            ]
+          },
+          {
+            "value": "90.9",
             "mistakeId": "RATIO-8.07/m2",
             "failingStep": "RATIO-8.07/s1",
             "reveals": [
@@ -7170,14 +7672,6 @@
             "value": "0.1",
             "mistakeId": "RATIO-8.07/m3",
             "failingStep": "RATIO-8.07/s3",
-            "reveals": [
-              "RATIO-R.01"
-            ]
-          },
-          {
-            "value": "104",
-            "mistakeId": "RATIO-8.07/m4",
-            "failingStep": "RATIO-8.07/s2",
             "reveals": [
               "RATIO-R.01"
             ]
@@ -7242,18 +7736,23 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
         ]
       },
       {
         "id": "RATIO-8.07/f53-01",
-        "prompt": "Imagine a new tablet lasts 1100 minutes on one charge, where the old tablet lasted 1210 minutes.\nFind the percentage decrease in the battery life. Type the number only, without the % sign.",
+        "prompt": "Imagine a new tablet lasts 1100 minutes on one charge, where the old tablet lasted 1210 minutes.\nFind the percentage decrease in the battery life. Give your answer to 1 decimal place. Type the number only, without the % sign.",
         "context": "tablet-battery-life",
-        "answer": "10",
+        "answer": "9.1",
         "accepted": [
-          "10",
-          "10.0",
-          "+10",
-          "10.00"
+          "91/10",
+          "9 1/10",
+          "9.1",
+          "9.10"
         ],
         "form": null,
         "unit": {
@@ -7265,19 +7764,32 @@
             "kg"
           ]
         },
+        "round": {
+          "places": 1
+        },
+        "exact": "9.090909090909092",
         "whys": {
           "RATIO-8.07/s1": "You found the change: 1210 − 1100 = 110.",
-          "RATIO-8.07/s2": "You divided the change by the original 1100: 110 ÷ 1100 = 0.1.",
-          "RATIO-8.07/s3": "You multiplied by 100: 0.1 × 100 = 10. The amount went up, so it is a percentage increase."
+          "RATIO-8.07/s2": "You divided the change by the original 1210: 110 ÷ 1210 = 0.0909...",
+          "RATIO-8.07/s3": "You multiplied by 100 and got 9.09..., which is 9.1 to 1 decimal place. It is a decrease."
         },
         "templateId": "RATIO-8.07/t-std-battery",
         "numbers": [
           "1100",
-          "1210"
+          "1210",
+          "1"
         ],
         "distractors": [
           {
-            "value": "110",
+            "value": "10",
+            "mistakeId": "RATIO-8.07/m1",
+            "failingStep": "RATIO-8.07/s2",
+            "reveals": [
+              "RATIO-8.07"
+            ]
+          },
+          {
+            "value": "90.9",
             "mistakeId": "RATIO-8.07/m2",
             "failingStep": "RATIO-8.07/s1",
             "reveals": [
@@ -7350,6 +7862,11 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
         ]
       },
       {
@@ -7410,6 +7927,10 @@
               "RATIO-8.07"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -7474,14 +7995,14 @@
       },
       {
         "id": "RATIO-8.07/f57-01",
-        "prompt": "Imagine a new tablet lasts 600 minutes on one charge, where the old tablet lasted 720 minutes.\nFind the percentage decrease in the battery life. Type the number only, without the % sign.",
+        "prompt": "Imagine a new tablet lasts 600 minutes on one charge, where the old tablet lasted 720 minutes.\nFind the percentage decrease in the battery life. Give your answer to 1 decimal place. Type the number only, without the % sign.",
         "context": "tablet-battery-life",
-        "answer": "20",
+        "answer": "16.7",
         "accepted": [
-          "20",
-          "20.0",
-          "+20",
-          "20.00"
+          "167/10",
+          "16 7/10",
+          "16.7",
+          "16.70"
         ],
         "form": null,
         "unit": {
@@ -7493,19 +8014,32 @@
             "kg"
           ]
         },
+        "round": {
+          "places": 1
+        },
+        "exact": "16.666666666666668",
         "whys": {
           "RATIO-8.07/s1": "You found the change: 720 − 600 = 120.",
-          "RATIO-8.07/s2": "You divided the change by the original 600: 120 ÷ 600 = 0.2.",
-          "RATIO-8.07/s3": "You multiplied by 100: 0.2 × 100 = 20. The amount went up, so it is a percentage increase."
+          "RATIO-8.07/s2": "You divided the change by the original 720: 120 ÷ 720 = 0.1667...",
+          "RATIO-8.07/s3": "You multiplied by 100 and got 16.67..., which is 16.7 to 1 decimal place. It is a decrease."
         },
         "templateId": "RATIO-8.07/t-std-battery",
         "numbers": [
           "600",
-          "720"
+          "720",
+          "1"
         ],
         "distractors": [
           {
-            "value": "120",
+            "value": "20",
+            "mistakeId": "RATIO-8.07/m1",
+            "failingStep": "RATIO-8.07/s2",
+            "reveals": [
+              "RATIO-8.07"
+            ]
+          },
+          {
+            "value": "83.3",
             "mistakeId": "RATIO-8.07/m2",
             "failingStep": "RATIO-8.07/s1",
             "reveals": [
@@ -7520,6 +8054,9 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "61.7"
         ]
       },
       {
@@ -7584,14 +8121,14 @@
       },
       {
         "id": "RATIO-8.07/f59-01",
-        "prompt": "Imagine a new tablet lasts 1200 minutes on one charge, where the old tablet lasted 1320 minutes.\nFind the percentage decrease in the battery life. Type the number only, without the % sign.",
+        "prompt": "Imagine a new tablet lasts 1200 minutes on one charge, where the old tablet lasted 1320 minutes.\nFind the percentage decrease in the battery life. Give your answer to 1 decimal place. Type the number only, without the % sign.",
         "context": "tablet-battery-life",
-        "answer": "10",
+        "answer": "9.1",
         "accepted": [
-          "10",
-          "10.0",
-          "+10",
-          "10.00"
+          "91/10",
+          "9 1/10",
+          "9.1",
+          "9.10"
         ],
         "form": null,
         "unit": {
@@ -7603,19 +8140,32 @@
             "kg"
           ]
         },
+        "round": {
+          "places": 1
+        },
+        "exact": "9.090909090909092",
         "whys": {
           "RATIO-8.07/s1": "You found the change: 1320 − 1200 = 120.",
-          "RATIO-8.07/s2": "You divided the change by the original 1200: 120 ÷ 1200 = 0.1.",
-          "RATIO-8.07/s3": "You multiplied by 100: 0.1 × 100 = 10. The amount went up, so it is a percentage increase."
+          "RATIO-8.07/s2": "You divided the change by the original 1320: 120 ÷ 1320 = 0.0909...",
+          "RATIO-8.07/s3": "You multiplied by 100 and got 9.09..., which is 9.1 to 1 decimal place. It is a decrease."
         },
         "templateId": "RATIO-8.07/t-std-battery",
         "numbers": [
           "1200",
-          "1320"
+          "1320",
+          "1"
         ],
         "distractors": [
           {
-            "value": "110",
+            "value": "10",
+            "mistakeId": "RATIO-8.07/m1",
+            "failingStep": "RATIO-8.07/s2",
+            "reveals": [
+              "RATIO-8.07"
+            ]
+          },
+          {
+            "value": "90.9",
             "mistakeId": "RATIO-8.07/m2",
             "failingStep": "RATIO-8.07/s1",
             "reveals": [
@@ -7626,14 +8176,6 @@
             "value": "0.1",
             "mistakeId": "RATIO-8.07/m3",
             "failingStep": "RATIO-8.07/s3",
-            "reveals": [
-              "RATIO-R.01"
-            ]
-          },
-          {
-            "value": "120",
-            "mistakeId": "RATIO-8.07/m4",
-            "failingStep": "RATIO-8.07/s2",
             "reveals": [
               "RATIO-R.01"
             ]
@@ -7698,6 +8240,12 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "19"
+        ],
+        "partials": [
+          "2420"
         ]
       },
       {
@@ -7764,11 +8312,11 @@
     "exam": [
       {
         "id": "RATIO-8.07/f1-01.1",
-        "prompt": "Imagine a trader buys a radio for KSh 3,180. He sells it for KSh 3,498. Later he sells an identical radio for KSh 2,862.\n(a) Find the percentage profit on the first radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 3,180. He sells it for KSh 3,498. He buys an identical radio at the same price and sells it for KSh 2,862.\n(a) Find the percentage profit on the first radio. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f1-01",
         "part": 1,
         "parts": 2,
-        "stem": "Imagine a trader buys a radio for KSh 3,180. He sells it for KSh 3,498. Later he sells an identical radio for KSh 2,862.",
+        "stem": "Imagine a trader buys a radio for KSh 3,180. He sells it for KSh 3,498. He buys an identical radio at the same price and sells it for KSh 2,862.",
         "context": "radio-bought-and-sold",
         "answer": "10",
         "accepted": [
@@ -7830,11 +8378,11 @@
       },
       {
         "id": "RATIO-8.07/f1-01.2",
-        "prompt": "Imagine a trader buys a radio for KSh 3,180. He sells it for KSh 3,498. Later he sells an identical radio for KSh 2,862.\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 3,180. He sells it for KSh 3,498. He buys an identical radio at the same price and sells it for KSh 2,862.\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f1-01",
         "part": 2,
         "parts": 2,
-        "stem": "Imagine a trader buys a radio for KSh 3,180. He sells it for KSh 3,498. Later he sells an identical radio for KSh 2,862.",
+        "stem": "Imagine a trader buys a radio for KSh 3,180. He sells it for KSh 3,498. He buys an identical radio at the same price and sells it for KSh 2,862.",
         "earlier": [
           {
             "prompt": "(a) Find the percentage profit on the first radio.",
@@ -7963,6 +8511,10 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -8042,7 +8594,7 @@
       },
       {
         "id": "RATIO-8.07/f2-01.3",
-        "prompt": "Imagine the price of a sack of maize rises from KSh 2,700 to KSh 3,240.\n(c) Find the overall percentage change from KSh 2,700 to KSh 2,592. Type the number only, without the % sign.",
+        "prompt": "Imagine the price of a sack of maize rises from KSh 2,700 to KSh 3,240.\n(c) Find the overall percentage decrease from KSh 2,700 to KSh 2,592. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f2-01",
         "part": 3,
         "parts": 3,
@@ -8396,6 +8948,11 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
         ]
       },
       {
@@ -8462,6 +9019,13 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
+        ],
+        "partials": [
+          "2320"
         ]
       },
       {
@@ -8539,6 +9103,14 @@
               "RATIO-8.07"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
+        ],
+        "partials": [
+          "1856",
+          "0.2"
         ]
       },
       {
@@ -8621,15 +9193,19 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "37",
+          "35"
         ]
       },
       {
         "id": "RATIO-8.07/f6-01.1",
-        "prompt": "Imagine a trader buys a radio for KSh 3,440. He sells it for KSh 4,300. Later he sells an identical radio for KSh 2,924.\n(a) Find the percentage profit on the first radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 3,440. He sells it for KSh 4,300. He buys an identical radio at the same price and sells it for KSh 2,924.\n(a) Find the percentage profit on the first radio. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f6-01",
         "part": 1,
         "parts": 2,
-        "stem": "Imagine a trader buys a radio for KSh 3,440. He sells it for KSh 4,300. Later he sells an identical radio for KSh 2,924.",
+        "stem": "Imagine a trader buys a radio for KSh 3,440. He sells it for KSh 4,300. He buys an identical radio at the same price and sells it for KSh 2,924.",
         "context": "radio-bought-and-sold",
         "answer": "25",
         "accepted": [
@@ -8687,15 +9263,22 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "52"
+        ],
+        "partials": [
+          "860"
         ]
       },
       {
         "id": "RATIO-8.07/f6-01.2",
-        "prompt": "Imagine a trader buys a radio for KSh 3,440. He sells it for KSh 4,300. Later he sells an identical radio for KSh 2,924.\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 3,440. He sells it for KSh 4,300. He buys an identical radio at the same price and sells it for KSh 2,924.\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f6-01",
         "part": 2,
         "parts": 2,
-        "stem": "Imagine a trader buys a radio for KSh 3,440. He sells it for KSh 4,300. Later he sells an identical radio for KSh 2,924.",
+        "stem": "Imagine a trader buys a radio for KSh 3,440. He sells it for KSh 4,300. He buys an identical radio at the same price and sells it for KSh 2,924.",
         "earlier": [
           {
             "prompt": "(a) Find the percentage profit on the first radio.",
@@ -8826,6 +9409,13 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
+        ],
+        "partials": [
+          "2340"
         ]
       },
       {
@@ -8903,6 +9493,13 @@
               "RATIO-8.07"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
+        ],
+        "partials": [
+          "0.2"
         ]
       },
       {
@@ -8985,6 +9582,10 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "37",
+          "35"
         ]
       },
       {
@@ -9051,6 +9652,13 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
+        ],
+        "partials": [
+          "2260"
         ]
       },
       {
@@ -9128,6 +9736,10 @@
               "RATIO-8.07"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -9210,6 +9822,9 @@
               "RATIO-8.07"
             ]
           }
+        ],
+        "nearOk": [
+          "35"
         ]
       },
       {
@@ -9274,6 +9889,10 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -9349,11 +9968,15 @@
               "RATIO-8.07"
             ]
           }
+        ],
+        "partials": [
+          "696",
+          "0.2"
         ]
       },
       {
         "id": "RATIO-8.07/f9-01.3",
-        "prompt": "Imagine the price of a sack of maize rises from KSh 2,900 to KSh 3,480.\n(c) Find the overall percentage change from KSh 2,900 to KSh 2,784. Type the number only, without the % sign.",
+        "prompt": "Imagine the price of a sack of maize rises from KSh 2,900 to KSh 3,480.\n(c) Find the overall percentage decrease from KSh 2,900 to KSh 2,784. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f9-01",
         "part": 3,
         "parts": 3,
@@ -9495,6 +10118,12 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "21"
+        ],
+        "partials": [
+          "1700"
         ]
       },
       {
@@ -9572,6 +10201,12 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "21"
+        ],
+        "partials": [
+          "1360"
         ]
       },
       {
@@ -9654,15 +10289,20 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "37",
+          "35",
+          "63"
         ]
       },
       {
         "id": "RATIO-8.07/f11-01.1",
-        "prompt": "Imagine a trader buys a radio for KSh 2,420. He sells it for KSh 2,904. Later he sells an identical radio for KSh 2,178.\n(a) Find the percentage profit on the first radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 2,420. He sells it for KSh 2,904. He buys an identical radio at the same price and sells it for KSh 2,178.\n(a) Find the percentage profit on the first radio. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f11-01",
         "part": 1,
         "parts": 2,
-        "stem": "Imagine a trader buys a radio for KSh 2,420. He sells it for KSh 2,904. Later he sells an identical radio for KSh 2,178.",
+        "stem": "Imagine a trader buys a radio for KSh 2,420. He sells it for KSh 2,904. He buys an identical radio at the same price and sells it for KSh 2,178.",
         "context": "radio-bought-and-sold",
         "answer": "20",
         "accepted": [
@@ -9720,15 +10360,19 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
         "id": "RATIO-8.07/f11-01.2",
-        "prompt": "Imagine a trader buys a radio for KSh 2,420. He sells it for KSh 2,904. Later he sells an identical radio for KSh 2,178.\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 2,420. He sells it for KSh 2,904. He buys an identical radio at the same price and sells it for KSh 2,178.\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f11-01",
         "part": 2,
         "parts": 2,
-        "stem": "Imagine a trader buys a radio for KSh 2,420. He sells it for KSh 2,904. Later he sells an identical radio for KSh 2,178.",
+        "stem": "Imagine a trader buys a radio for KSh 2,420. He sells it for KSh 2,904. He buys an identical radio at the same price and sells it for KSh 2,178.",
         "earlier": [
           {
             "prompt": "(a) Find the percentage profit on the first radio.",
@@ -9936,11 +10580,11 @@
       },
       {
         "id": "RATIO-8.07/f13-01.1",
-        "prompt": "Imagine a trader buys a radio for KSh 3,300. He sells it for KSh 3,960. Later he sells an identical radio for KSh 2,970.\n(a) Find the percentage profit on the first radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 3,300. He sells it for KSh 3,960. He buys an identical radio at the same price and sells it for KSh 2,970.\n(a) Find the percentage profit on the first radio. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f13-01",
         "part": 1,
         "parts": 2,
-        "stem": "Imagine a trader buys a radio for KSh 3,300. He sells it for KSh 3,960. Later he sells an identical radio for KSh 2,970.",
+        "stem": "Imagine a trader buys a radio for KSh 3,300. He sells it for KSh 3,960. He buys an identical radio at the same price and sells it for KSh 2,970.",
         "context": "radio-bought-and-sold",
         "answer": "20",
         "accepted": [
@@ -9998,15 +10642,19 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
         "id": "RATIO-8.07/f13-01.2",
-        "prompt": "Imagine a trader buys a radio for KSh 3,300. He sells it for KSh 3,960. Later he sells an identical radio for KSh 2,970.\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 3,300. He sells it for KSh 3,960. He buys an identical radio at the same price and sells it for KSh 2,970.\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f13-01",
         "part": 2,
         "parts": 2,
-        "stem": "Imagine a trader buys a radio for KSh 3,300. He sells it for KSh 3,960. Later he sells an identical radio for KSh 2,970.",
+        "stem": "Imagine a trader buys a radio for KSh 3,300. He sells it for KSh 3,960. He buys an identical radio at the same price and sells it for KSh 2,970.",
         "earlier": [
           {
             "prompt": "(a) Find the percentage profit on the first radio.",
@@ -10135,6 +10783,10 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -10214,7 +10866,7 @@
       },
       {
         "id": "RATIO-8.07/f14-01.3",
-        "prompt": "Imagine the price of a sack of maize rises from KSh 2,600 to KSh 3,120.\n(c) Find the overall percentage change from KSh 2,600 to KSh 2,496. Type the number only, without the % sign.",
+        "prompt": "Imagine the price of a sack of maize rises from KSh 2,600 to KSh 3,120.\n(c) Find the overall percentage decrease from KSh 2,600 to KSh 2,496. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f14-01",
         "part": 3,
         "parts": 3,
@@ -10429,6 +11081,11 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
         ]
       },
       {
@@ -10493,6 +11150,10 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -10568,11 +11229,14 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "19"
         ]
       },
       {
         "id": "RATIO-8.07/f16-01.3",
-        "prompt": "Imagine the price of a sack of maize rises from KSh 2,100 to KSh 2,520.\n(c) Find the overall percentage change from KSh 2,100 to KSh 2,016. Type the number only, without the % sign.",
+        "prompt": "Imagine the price of a sack of maize rises from KSh 2,100 to KSh 2,520.\n(c) Find the overall percentage decrease from KSh 2,100 to KSh 2,016. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f16-01",
         "part": 3,
         "parts": 3,
@@ -10652,11 +11316,11 @@
       },
       {
         "id": "RATIO-8.07/f17-01.1",
-        "prompt": "Imagine a trader buys a radio for KSh 2,580. He sells it for KSh 2,838. Later he sells an identical radio for KSh 2,064.\n(a) Find the percentage profit on the first radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 2,580. He sells it for KSh 2,838. He buys an identical radio at the same price and sells it for KSh 2,064.\n(a) Find the percentage profit on the first radio. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f17-01",
         "part": 1,
         "parts": 2,
-        "stem": "Imagine a trader buys a radio for KSh 2,580. He sells it for KSh 2,838. Later he sells an identical radio for KSh 2,064.",
+        "stem": "Imagine a trader buys a radio for KSh 2,580. He sells it for KSh 2,838. He buys an identical radio at the same price and sells it for KSh 2,064.",
         "context": "radio-bought-and-sold",
         "answer": "10",
         "accepted": [
@@ -10718,11 +11382,11 @@
       },
       {
         "id": "RATIO-8.07/f17-01.2",
-        "prompt": "Imagine a trader buys a radio for KSh 2,580. He sells it for KSh 2,838. Later he sells an identical radio for KSh 2,064.\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 2,580. He sells it for KSh 2,838. He buys an identical radio at the same price and sells it for KSh 2,064.\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f17-01",
         "part": 2,
         "parts": 2,
-        "stem": "Imagine a trader buys a radio for KSh 2,580. He sells it for KSh 2,838. Later he sells an identical radio for KSh 2,064.",
+        "stem": "Imagine a trader buys a radio for KSh 2,580. He sells it for KSh 2,838. He buys an identical radio at the same price and sells it for KSh 2,064.",
         "earlier": [
           {
             "prompt": "(a) Find the percentage profit on the first radio.",
@@ -10787,6 +11451,14 @@
               "RATIO-8.07"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
+        ],
+        "partials": [
+          "516",
+          "0.2"
         ]
       },
       {
@@ -11016,11 +11688,11 @@
       },
       {
         "id": "RATIO-8.07/f19-01.1",
-        "prompt": "Imagine a trader buys a radio for KSh 2,940. He sells it for KSh 3,528. Later he sells an identical radio for KSh 2,499.\n(a) Find the percentage profit on the first radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 2,940. He sells it for KSh 3,528. He buys an identical radio at the same price and sells it for KSh 2,499.\n(a) Find the percentage profit on the first radio. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f19-01",
         "part": 1,
         "parts": 2,
-        "stem": "Imagine a trader buys a radio for KSh 2,940. He sells it for KSh 3,528. Later he sells an identical radio for KSh 2,499.",
+        "stem": "Imagine a trader buys a radio for KSh 2,940. He sells it for KSh 3,528. He buys an identical radio at the same price and sells it for KSh 2,499.",
         "context": "radio-bought-and-sold",
         "answer": "20",
         "accepted": [
@@ -11078,15 +11750,19 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
         "id": "RATIO-8.07/f19-01.2",
-        "prompt": "Imagine a trader buys a radio for KSh 2,940. He sells it for KSh 3,528. Later he sells an identical radio for KSh 2,499.\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 2,940. He sells it for KSh 3,528. He buys an identical radio at the same price and sells it for KSh 2,499.\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f19-01",
         "part": 2,
         "parts": 2,
-        "stem": "Imagine a trader buys a radio for KSh 2,940. He sells it for KSh 3,528. Later he sells an identical radio for KSh 2,499.",
+        "stem": "Imagine a trader buys a radio for KSh 2,940. He sells it for KSh 3,528. He buys an identical radio at the same price and sells it for KSh 2,499.",
         "earlier": [
           {
             "prompt": "(a) Find the percentage profit on the first radio.",
@@ -11290,6 +11966,13 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
+        ],
+        "partials": [
+          "120"
         ]
       },
       {
@@ -11354,6 +12037,10 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -11429,11 +12116,19 @@
               "RATIO-8.07"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
+        ],
+        "partials": [
+          "576",
+          "0.2"
         ]
       },
       {
         "id": "RATIO-8.07/f21-01.3",
-        "prompt": "Imagine the price of a sack of maize rises from KSh 2,400 to KSh 2,880.\n(c) Find the overall percentage change from KSh 2,400 to KSh 2,304. Type the number only, without the % sign.",
+        "prompt": "Imagine the price of a sack of maize rises from KSh 2,400 to KSh 2,880.\n(c) Find the overall percentage decrease from KSh 2,400 to KSh 2,304. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f21-01",
         "part": 3,
         "parts": 3,
@@ -11505,11 +12200,11 @@
       },
       {
         "id": "RATIO-8.07/f22-01.1",
-        "prompt": "Imagine a trader buys a radio for KSh 3,840. He sells it for KSh 4,608. Later he sells an identical radio for KSh 3,264.\n(a) Find the percentage profit on the first radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 3,840. He sells it for KSh 4,608. He buys an identical radio at the same price and sells it for KSh 3,264.\n(a) Find the percentage profit on the first radio. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f22-01",
         "part": 1,
         "parts": 2,
-        "stem": "Imagine a trader buys a radio for KSh 3,840. He sells it for KSh 4,608. Later he sells an identical radio for KSh 3,264.",
+        "stem": "Imagine a trader buys a radio for KSh 3,840. He sells it for KSh 4,608. He buys an identical radio at the same price and sells it for KSh 3,264.",
         "context": "radio-bought-and-sold",
         "answer": "20",
         "accepted": [
@@ -11567,15 +12262,19 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
         "id": "RATIO-8.07/f22-01.2",
-        "prompt": "Imagine a trader buys a radio for KSh 3,840. He sells it for KSh 4,608. Later he sells an identical radio for KSh 3,264.\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 3,840. He sells it for KSh 4,608. He buys an identical radio at the same price and sells it for KSh 3,264.\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f22-01",
         "part": 2,
         "parts": 2,
-        "stem": "Imagine a trader buys a radio for KSh 3,840. He sells it for KSh 4,608. Later he sells an identical radio for KSh 3,264.",
+        "stem": "Imagine a trader buys a radio for KSh 3,840. He sells it for KSh 4,608. He buys an identical radio at the same price and sells it for KSh 3,264.",
         "earlier": [
           {
             "prompt": "(a) Find the percentage profit on the first radio.",
@@ -11644,11 +12343,11 @@
       },
       {
         "id": "RATIO-8.07/f23-01.1",
-        "prompt": "Imagine a trader buys a radio for KSh 1,700. He sells it for KSh 2,040. Later he sells an identical radio for KSh 1,530.\n(a) Find the percentage profit on the first radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 1,700. He sells it for KSh 2,040. He buys an identical radio at the same price and sells it for KSh 1,530.\n(a) Find the percentage profit on the first radio. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f23-01",
         "part": 1,
         "parts": 2,
-        "stem": "Imagine a trader buys a radio for KSh 1,700. He sells it for KSh 2,040. Later he sells an identical radio for KSh 1,530.",
+        "stem": "Imagine a trader buys a radio for KSh 1,700. He sells it for KSh 2,040. He buys an identical radio at the same price and sells it for KSh 1,530.",
         "context": "radio-bought-and-sold",
         "answer": "20",
         "accepted": [
@@ -11710,11 +12409,11 @@
       },
       {
         "id": "RATIO-8.07/f23-01.2",
-        "prompt": "Imagine a trader buys a radio for KSh 1,700. He sells it for KSh 2,040. Later he sells an identical radio for KSh 1,530.\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 1,700. He sells it for KSh 2,040. He buys an identical radio at the same price and sells it for KSh 1,530.\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f23-01",
         "part": 2,
         "parts": 2,
-        "stem": "Imagine a trader buys a radio for KSh 1,700. He sells it for KSh 2,040. Later he sells an identical radio for KSh 1,530.",
+        "stem": "Imagine a trader buys a radio for KSh 1,700. He sells it for KSh 2,040. He buys an identical radio at the same price and sells it for KSh 1,530.",
         "earlier": [
           {
             "prompt": "(a) Find the percentage profit on the first radio.",
@@ -11843,6 +12542,10 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -11918,11 +12621,14 @@
               "RATIO-R.01"
             ]
           }
+        ],
+        "partials": [
+          "480"
         ]
       },
       {
         "id": "RATIO-8.07/f24-01.3",
-        "prompt": "Imagine the price of a sack of maize rises from KSh 2,000 to KSh 2,400.\n(c) Find the overall percentage change from KSh 2,000 to KSh 1,920. Type the number only, without the % sign.",
+        "prompt": "Imagine the price of a sack of maize rises from KSh 2,000 to KSh 2,400.\n(c) Find the overall percentage decrease from KSh 2,000 to KSh 1,920. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f24-01",
         "part": 3,
         "parts": 3,
@@ -12002,11 +12708,11 @@
       },
       {
         "id": "RATIO-8.07/f25-01.1",
-        "prompt": "Imagine a trader buys a radio for KSh 1,760. He sells it for KSh 2,112. Later he sells an identical radio for KSh 1,408.\n(a) Find the percentage profit on the first radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 1,760. He sells it for KSh 2,112. He buys an identical radio at the same price and sells it for KSh 1,408.\n(a) Find the percentage profit on the first radio. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f25-01",
         "part": 1,
         "parts": 2,
-        "stem": "Imagine a trader buys a radio for KSh 1,760. He sells it for KSh 2,112. Later he sells an identical radio for KSh 1,408.",
+        "stem": "Imagine a trader buys a radio for KSh 1,760. He sells it for KSh 2,112. He buys an identical radio at the same price and sells it for KSh 1,408.",
         "context": "radio-bought-and-sold",
         "answer": "20",
         "accepted": [
@@ -12064,6 +12770,10 @@
               "RATIO-8.07"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       }
     ]
@@ -12074,11 +12784,11 @@
     "exam": [
       {
         "id": "RATIO-8.07/f25-01.2",
-        "prompt": "Imagine a trader buys a radio for KSh 1,760. He sells it for KSh 2,112. Later he sells an identical radio for KSh 1,408.\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
+        "prompt": "Imagine a trader buys a radio for KSh 1,760. He sells it for KSh 2,112. He buys an identical radio at the same price and sells it for KSh 1,408.\n(b) Find the percentage loss on the second radio. Type the number only, without the % sign.",
         "group": "RATIO-8.07/f25-01",
         "part": 2,
         "parts": 2,
-        "stem": "Imagine a trader buys a radio for KSh 1,760. He sells it for KSh 2,112. Later he sells an identical radio for KSh 1,408.",
+        "stem": "Imagine a trader buys a radio for KSh 1,760. He sells it for KSh 2,112. He buys an identical radio at the same price and sells it for KSh 1,408.",
         "earlier": [
           {
             "prompt": "(a) Find the percentage profit on the first radio.",
@@ -12143,9 +12853,14 @@
               "RATIO-8.07"
             ]
           }
+        ],
+        "partials": [
+          "0.2"
         ]
       }
     ]
   },
-  "keys": []
+  "keys": [
+    "dot"
+  ]
 }

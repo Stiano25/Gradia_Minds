@@ -159,6 +159,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "6 workers become 9 workers. Do the days go up or down?",
@@ -180,6 +183,10 @@
       }
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "@tap [[Press]] the button. More workers, fewer days.",
       "reveal": [
         {
@@ -203,6 +210,10 @@
       ]
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "@tap [[Press]] the button. More boxes, more days.",
       "reveal": [
         {
@@ -276,6 +287,10 @@
       }
     },
     {
+      "steps": [
+        "s3",
+        "s4"
+      ],
       "instruction": "@tap [[Press]] the buttons. Cancel before you multiply.",
       "reveal": [
         {
@@ -340,19 +355,19 @@
     {
       "instruction": "@point [[Think]]: when is every quantity direct?",
       "check": {
-        "question": "Which job has MORE of both quantities and gets more of the answer?",
+        "question": "Which answer goes up when each of its numbers goes up?",
         "choices": [
           {
-            "t": "80 chairs: 4 workers in 5 days to 6 workers in 10 days",
+            "t": "Chairs made: workers 4 to 6, days 5 to 10",
             "ok": true,
             "why": "More workers and more days both push the chairs up. Both direct."
           },
           {
-            "t": "120 boxes: 6 workers in 4 days to 9 workers packing 360 boxes",
+            "t": "Days needed: workers 6 to 9, boxes 120 to 360",
             "why": "More workers shorten the days. That quantity is indirect."
           },
           {
-            "t": "A tank: 8 taps to 12 taps",
+            "t": "Hours to fill a tank: taps 8 to 12",
             "why": "More taps shorten the time. That quantity is indirect."
           }
         ]
@@ -361,7 +376,7 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "A learner wrote days = 4 × 9/6 × 3 = 18. What went wrong?",
+        "question": "6 workers pack 120 boxes in 4 days. How many days for 9 workers to pack 360? A learner wrote 4 × 9/6 × 3 = 18. What went wrong?",
         "choices": [
           {
             "t": "The workers factor is upside down",
@@ -436,6 +451,10 @@
       }
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "More tractors than 5 plough the same field. Which way do the days go?",
@@ -457,6 +476,10 @@
       }
     },
     {
+      "steps": [
+        "s2",
+        "s3"
+      ],
       "instruction": "@point [[Pick]] the factor for the hours.",
       "check": {
         "question": "Hours go from 8 to 10 every day. What does that do to the days?",
@@ -478,6 +501,9 @@
       }
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "Days = 12 × 5/6 × 8/10. What is the answer?",
@@ -648,8 +674,7 @@
         {
           "text": "direct turns them up: new ÷ old",
           "targets": [
-            "f2",
-            "f4"
+            "f2"
           ],
           "side": "above",
           "tilt": -2
@@ -757,7 +782,7 @@
       "did": "treated every changing quantity as direct, so each factor was new ÷ old",
       "stepId": "RATIO-9.01/s2",
       "prereqNodeId": "RATIO-8.09",
-      "feedback": "Not every quantity pulls the same way. More hands on the same job finish it sooner, so that factor must turn the answer down."
+      "feedback": "Not every quantity pulls the same way. Check each one: when it goes up, does the answer go up or down?"
     },
     {
       "id": "RATIO-9.01/m2",
@@ -785,7 +810,7 @@
       "did": "got the first quantity right but treated the second one as direct",
       "stepId": "RATIO-9.01/s2",
       "prereqNodeId": "RATIO-8.09",
-      "feedback": "Longer hours each day finish the job in fewer days. That quantity is indirect, so its factor is old ÷ new."
+      "feedback": "Check the second quantity on its own. If it goes up and the answer goes down, its factor is old ÷ new."
     },
     {
       "id": "RATIO-9.01/m6",
@@ -858,6 +883,11 @@
               "RATIO-8.09"
             ]
           }
+        ],
+        "nearOk": [
+          "49",
+          "47",
+          "84"
         ]
       },
       {
@@ -920,6 +950,12 @@
               "RATIO-8.09"
             ]
           }
+        ],
+        "nearOk": [
+          "301",
+          "299",
+          "310",
+          "290"
         ]
       },
       {
@@ -1106,6 +1142,14 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "391",
+          "389",
+          "400",
+          "380",
+          "930",
+          "309"
         ]
       },
       {
@@ -1230,6 +1274,9 @@
               "RATIO-8.09"
             ]
           }
+        ],
+        "nearOk": [
+          "34"
         ]
       },
       {
@@ -1292,6 +1339,9 @@
               "RATIO-8.09"
             ]
           }
+        ],
+        "nearOk": [
+          "19"
         ]
       },
       {
@@ -1354,6 +1404,13 @@
               "RATIO-8.09"
             ]
           }
+        ],
+        "nearOk": [
+          "337",
+          "335",
+          "346",
+          "326",
+          "363"
         ]
       },
       {
@@ -1478,6 +1535,12 @@
               "RATIO-8.09"
             ]
           }
+        ],
+        "nearOk": [
+          "109",
+          "107",
+          "118",
+          "98"
         ]
       },
       {
@@ -1540,6 +1603,13 @@
               "RATIO-8.09"
             ]
           }
+        ],
+        "nearOk": [
+          "97",
+          "95",
+          "106",
+          "86",
+          "69"
         ]
       },
       {
@@ -1664,6 +1734,13 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "221",
+          "219",
+          "230",
+          "210",
+          "202"
         ]
       },
       {
@@ -1788,6 +1865,9 @@
               "RATIO-8.09"
             ]
           }
+        ],
+        "nearOk": [
+          "19"
         ]
       },
       {
@@ -1974,6 +2054,14 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "325",
+          "323",
+          "334",
+          "314",
+          "234",
+          "342"
         ]
       },
       {
@@ -2036,6 +2124,11 @@
               "RATIO-8.09"
             ]
           }
+        ],
+        "nearOk": [
+          "91",
+          "89",
+          "100"
         ]
       },
       {
@@ -2098,6 +2191,13 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "241",
+          "239",
+          "230",
+          "420",
+          "204"
         ]
       },
       {
@@ -2160,6 +2260,11 @@
               "RATIO-8.09"
             ]
           }
+        ],
+        "nearOk": [
+          "55",
+          "53",
+          "64"
         ]
       },
       {
@@ -2284,6 +2389,13 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "151",
+          "149",
+          "140",
+          "510",
+          "105"
         ]
       },
       {
@@ -2470,6 +2582,9 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "37"
         ]
       },
       {
@@ -2594,6 +2709,10 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "89",
+          "78"
         ]
       },
       {
@@ -2656,6 +2775,9 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "23"
         ]
       },
       {
@@ -2718,6 +2840,12 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "73",
+          "71",
+          "82",
+          "62"
         ]
       },
       {
@@ -2904,6 +3032,14 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "261",
+          "259",
+          "270",
+          "250",
+          "620",
+          "206"
         ]
       },
       {
@@ -3028,6 +3164,10 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "31",
+          "29"
         ]
       },
       {
@@ -3214,6 +3354,11 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "151",
+          "149",
+          "510"
         ]
       },
       {
@@ -3276,6 +3421,14 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "576",
+          "574",
+          "585",
+          "565",
+          "755",
+          "557"
         ]
       },
       {
@@ -3338,6 +3491,10 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "37",
+          "63"
         ]
       },
       {
@@ -3400,6 +3557,11 @@
               "RATIO-8.09"
             ]
           }
+        ],
+        "nearOk": [
+          "81",
+          "79",
+          "70"
         ]
       },
       {
@@ -3524,6 +3686,10 @@
               "RATIO-8.09"
             ]
           }
+        ],
+        "nearOk": [
+          "23",
+          "42"
         ]
       },
       {
@@ -3586,6 +3752,9 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "39"
         ]
       },
       {
@@ -3648,6 +3817,13 @@
               "RATIO-8.09"
             ]
           }
+        ],
+        "nearOk": [
+          "151",
+          "149",
+          "140",
+          "510",
+          "105"
         ]
       },
       {
@@ -3834,6 +4010,10 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "101",
+          "99"
         ]
       },
       {
@@ -3896,6 +4076,14 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "739",
+          "737",
+          "748",
+          "728",
+          "378",
+          "783"
         ]
       },
       {
@@ -3958,6 +4146,10 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "41",
+          "39"
         ]
       },
       {
@@ -4020,6 +4212,12 @@
               "RATIO-8.09"
             ]
           }
+        ],
+        "nearOk": [
+          "256",
+          "254",
+          "245",
+          "525"
         ]
       },
       {
@@ -4144,6 +4342,14 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "121",
+          "119",
+          "130",
+          "110",
+          "210",
+          "102"
         ]
       },
       {
@@ -4206,6 +4412,13 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "181",
+          "179",
+          "190",
+          "170",
+          "810"
         ]
       },
       {
@@ -4392,6 +4605,9 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "37"
         ]
       },
       {
@@ -4516,6 +4732,14 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "361",
+          "359",
+          "370",
+          "350",
+          "630",
+          "306"
         ]
       }
     ],
@@ -4890,6 +5114,11 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "46",
+          "44",
+          "54"
         ]
       },
       {
@@ -4952,6 +5181,10 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "37",
+          "63"
         ]
       },
       {
@@ -5138,6 +5371,14 @@
               "RATIO-8.09"
             ]
           }
+        ],
+        "nearOk": [
+          "241",
+          "239",
+          "250",
+          "230",
+          "420",
+          "204"
         ]
       },
       {
@@ -5386,6 +5627,14 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "581",
+          "579",
+          "590",
+          "570",
+          "850",
+          "508"
         ]
       },
       {
@@ -5448,6 +5697,14 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "586",
+          "584",
+          "595",
+          "575",
+          "855",
+          "558"
         ]
       },
       {
@@ -5572,6 +5829,14 @@
               "RATIO-8.09"
             ]
           }
+        ],
+        "nearOk": [
+          "426",
+          "424",
+          "435",
+          "415",
+          "245",
+          "452"
         ]
       },
       {
@@ -5634,6 +5899,14 @@
               "RATIO-8.09"
             ]
           }
+        ],
+        "nearOk": [
+          "436",
+          "434",
+          "445",
+          "425",
+          "345",
+          "453"
         ]
       },
       {
@@ -5696,6 +5969,14 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "197",
+          "195",
+          "206",
+          "186",
+          "916",
+          "169"
         ]
       },
       {
@@ -5758,6 +6039,14 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "511",
+          "509",
+          "520",
+          "500",
+          "150",
+          "501"
         ]
       },
       {
@@ -5944,6 +6233,13 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "441",
+          "439",
+          "450",
+          "430",
+          "404"
         ]
       },
       {
@@ -6068,6 +6364,13 @@
               "RATIO-8.09"
             ]
           }
+        ],
+        "nearOk": [
+          "76",
+          "74",
+          "85",
+          "65",
+          "57"
         ]
       },
       {
@@ -6130,6 +6433,14 @@
               "RATIO-8.09"
             ]
           }
+        ],
+        "nearOk": [
+          "391",
+          "389",
+          "400",
+          "380",
+          "930",
+          "309"
         ]
       },
       {
@@ -6192,6 +6503,13 @@
               "RATIO-8.09"
             ]
           }
+        ],
+        "nearOk": [
+          "226",
+          "224",
+          "235",
+          "215",
+          "252"
         ]
       },
       {
@@ -6316,6 +6634,14 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "736",
+          "734",
+          "745",
+          "725",
+          "375",
+          "753"
         ]
       },
       {
@@ -6378,6 +6704,12 @@
               "RATIO-8.09"
             ]
           }
+        ],
+        "nearOk": [
+          "301",
+          "299",
+          "310",
+          "290"
         ]
       },
       {
@@ -6502,6 +6834,11 @@
               "RATIO-8.09"
             ]
           }
+        ],
+        "nearOk": [
+          "51",
+          "49",
+          "60"
         ]
       },
       {
@@ -6626,6 +6963,10 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "23",
+          "42"
         ]
       },
       {
@@ -6688,6 +7029,15 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "1876",
+          "1874",
+          "1885",
+          "1865",
+          "8175",
+          "1785",
+          "1857"
         ]
       },
       {
@@ -6750,6 +7100,10 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "21",
+          "19"
         ]
       },
       {
@@ -7060,6 +7414,12 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "601",
+          "599",
+          "610",
+          "590"
         ]
       },
       {
@@ -7122,6 +7482,14 @@
               "RATIO-8.09"
             ]
           }
+        ],
+        "nearOk": [
+          "326",
+          "324",
+          "335",
+          "315",
+          "235",
+          "352"
         ]
       },
       {
@@ -7308,6 +7676,10 @@
               "RATIO-8.09"
             ]
           }
+        ],
+        "nearOk": [
+          "45",
+          "43"
         ]
       },
       {
@@ -7370,6 +7742,11 @@
               "RATIO-8.09"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
         ]
       },
       {
@@ -7432,6 +7809,10 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "24",
+          "52"
         ]
       },
       {
@@ -7556,6 +7937,9 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "19"
         ]
       },
       {
@@ -7804,6 +8188,12 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "151",
+          "160",
+          "510",
+          "105"
         ]
       },
       {
@@ -7866,6 +8256,13 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "121",
+          "119",
+          "110",
+          "210",
+          "102"
         ]
       },
       {
@@ -7928,6 +8325,11 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "25",
+          "23",
+          "42"
         ]
       },
       {
@@ -8114,6 +8516,14 @@
               "RATIO-8.09"
             ]
           }
+        ],
+        "nearOk": [
+          "280",
+          "278",
+          "289",
+          "269",
+          "729",
+          "297"
         ]
       },
       {
@@ -8176,6 +8586,14 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "541",
+          "539",
+          "550",
+          "530",
+          "450",
+          "504"
         ]
       },
       {
@@ -8238,6 +8656,10 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "61",
+          "59"
         ]
       }
     ],
@@ -8523,6 +8945,10 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "25",
+          "23"
         ]
       },
       {
@@ -8740,6 +9166,9 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "42"
         ]
       },
       {
@@ -10042,6 +10471,11 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "25",
+          "23",
+          "42"
         ]
       },
       {
@@ -10193,6 +10627,11 @@
               "RATIO-8.09"
             ]
           }
+        ],
+        "nearOk": [
+          "33",
+          "31",
+          "23"
         ]
       },
       {
@@ -10476,6 +10915,12 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "73",
+          "71",
+          "82",
+          "27"
         ]
       },
       {
@@ -10549,6 +10994,11 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "109",
+          "107",
+          "118"
         ]
       },
       {
@@ -11278,6 +11728,10 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "25",
+          "23"
         ]
       },
       {
@@ -11639,6 +12093,10 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "91",
+          "89"
         ]
       },
       {
@@ -11712,6 +12170,14 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "136",
+          "134",
+          "145",
+          "125",
+          "315",
+          "153"
         ]
       },
       {
@@ -11934,6 +12400,12 @@
               "RATIO-8.09"
             ]
           }
+        ],
+        "nearOk": [
+          "97",
+          "95",
+          "86",
+          "69"
         ]
       },
       {
@@ -12007,6 +12479,11 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "143",
+          "154",
+          "134"
         ]
       },
       {
@@ -12302,6 +12779,10 @@
               "RATIO-8.09"
             ]
           }
+        ],
+        "nearOk": [
+          "25",
+          "23"
         ]
       },
       {
@@ -12519,6 +13000,10 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "25",
+          "23"
         ]
       },
       {
@@ -12585,6 +13070,11 @@
               "RATIO-8.09"
             ]
           }
+        ],
+        "nearOk": [
+          "91",
+          "89",
+          "100"
         ]
       }
     ]
@@ -12657,6 +13147,12 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "73",
+          "71",
+          "82",
+          "27"
         ]
       },
       {
@@ -12730,6 +13226,11 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "109",
+          "107",
+          "118"
         ]
       },
       {
@@ -12796,6 +13297,10 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "91",
+          "89"
         ]
       },
       {
@@ -12869,6 +13374,14 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "136",
+          "134",
+          "145",
+          "125",
+          "315",
+          "153"
         ]
       },
       {
@@ -12942,6 +13455,12 @@
               "RATIO-9.01"
             ]
           }
+        ],
+        "nearOk": [
+          "134",
+          "145",
+          "315",
+          "153"
         ]
       },
       {

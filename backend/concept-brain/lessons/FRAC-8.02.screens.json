@@ -90,6 +90,7 @@
    }
   },
   {
+   "steps": ["s1"],
    "instruction": "Find the rule. Which part comes first?",
    "big": [
     [
@@ -112,7 +113,7 @@
      },
      {
       "t": "Always left to right",
-      "why": "Left to right works only when the signs are alike. Here × beats +."
+      "why": "Left to right is only for signs of the same level. × comes before +."
      }
     ]
    }
@@ -126,7 +127,7 @@
      "rows": [
       [
        {
-        "t": "× and ÷ first. Then + and - from the left."
+        "t": "× and ÷ first. Then + and − from the left."
        }
       ]
      ]
@@ -167,6 +168,7 @@
    ]
   },
   {
+   "steps": ["s1"],
    "instruction": "Tap the part you do first.",
    "big": [
     [
@@ -196,6 +198,7 @@
    }
   },
   {
+   "steps": ["s2"],
    "instruction": "Now work out the ÷ part.",
    "check": {
     "question": "What is 1/2 ÷ 1/4?",
@@ -217,14 +220,15 @@
    }
   },
   {
-   "instruction": "Now + and - from the left. Press the buttons.",
+   "steps": ["s3"],
+   "instruction": "Now + and − from the left. Press the buttons.",
    "reveal": [
     {
      "button": "Replace the ÷ part",
      "rows": [
       [
        {
-        "t": "2 1/2 - 2 + 1/2"
+        "t": "2 1/2 − 2 + 1/2"
        }
       ]
      ]
@@ -234,7 +238,7 @@
      "rows": [
       [
        {
-        "t": "2 1/2 - 2 = 1/2"
+        "t": "2 1/2 − 2 = 1/2"
        }
       ],
       [
@@ -250,25 +254,26 @@
    ]
   },
   {
+   "steps": ["s3"],
    "instruction": "When there is no × or ÷, go left to right.",
    "big": [
     [
      {
-      "t": "3/4 - 1/4 + 1/2"
+      "t": "3/4 − 1/4 + 1/2"
      }
     ]
    ],
    "check": {
-    "question": "In 3/4 - 1/4 + 1/2, what do you do first?",
+    "question": "In 3/4 − 1/4 + 1/2, what do you do first?",
     "choices": [
      {
-      "t": "3/4 - 1/4, which is 1/2",
+      "t": "3/4 − 1/4, which is 1/2",
       "ok": true,
       "why": "Yes. No × or ÷ here, so go left to right: 1/2 + 1/2 = 1."
      },
      {
       "t": "1/4 + 1/2, which is 3/4",
-      "why": "Then 3/4 - 3/4 = 0. But - and + share a rank, so go left to right: 3/4 - 1/4 first."
+      "why": "Then 3/4 − 3/4 = 0. But − and + share a rank, so go left to right: 3/4 − 1/4 first."
      }
     ]
    }
@@ -299,6 +304,7 @@
    }
   },
   {
+   "steps": ["s3"],
    "instruction": "Now add pieces of different sizes. Press the buttons.",
    "reveal": [
     {

@@ -46,10 +46,10 @@ Family: Fractions (FRAC) · Level 7.01 · Hard prerequisites: ROOT-equivalent-fr
 ## Mistake map
 | ID | Wrong answer (for 2/3 and 3/5) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| FRAC-7.01/m1 | 3/5 | compared the tops and the bottoms (3 is more than 2, 5 is more than 3) without a common bottom | FRAC-7.01/s1 | ROOT-equivalent-fractions | "Fifths and thirds are different-sized pieces. Cut both into the same size first. What do 3 and 5 both go into?" |
-| FRAC-7.01/m2 | 9/15 | rewrote both correctly but picked the smaller top | FRAC-7.01/s3 | FRAC-7.01 | "10/15 and 9/15: which has more pieces of the same size?" |
-| FRAC-7.01/m3 | 1/15 | worked out how much bigger instead of which is bigger | FRAC-7.01/s4 | FRAC-7.01 | "1/15 is the gap between them. The question asks for the bigger fraction itself." |
-| FRAC-7.01/m4 | 10 | cross-multiplied (2 × 5) and typed the product | FRAC-7.01/s4 | FRAC-7.01 | "10 is a whole number. Which fraction does the 10 belong to? Type that fraction." |
+| FRAC-7.01/m1 | 3/5 | used the tops and bottoms as written, without making the pieces the same size | FRAC-7.01/s1 | ROOT-equivalent-fractions | "Fifths and thirds are different-sized pieces. Cut both into the same size first. What do 3 and 5 both go into?" |
+| FRAC-7.01/m2 | 9/15 | picked the wrong fraction, or put the fractions in the wrong order | FRAC-7.01/s3 | FRAC-7.01 | "10/15 and 9/15: which has more pieces of the same size?" |
+| FRAC-7.01/m3 | 1/15 | mixed up which is bigger with how much bigger | FRAC-7.01/s4 | FRAC-7.01 | "1/15 is the gap between them. The question asks for the bigger fraction itself." |
+| FRAC-7.01/m4 | 10 | typed a whole number from the working instead of a fraction | FRAC-7.01/s4 | FRAC-7.01 | "10 is a whole number. Which fraction does the 10 belong to? Type that fraction." |
 
 ## Wording variations
 "Which is bigger", "Which is smaller", "Arrange in ascending order", "Arrange in descending order", "Put in order, smallest first", "Compare using <, > or =", "Who has more", "Which is greater, 2/3 or 3/5?" (wanted: the bigger one, unwanted: the gap or the rewritten form).

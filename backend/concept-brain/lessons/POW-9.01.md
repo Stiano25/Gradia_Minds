@@ -14,7 +14,7 @@ Family: Powers and roots (POW) · Level 9.01 · Hard prerequisites: POW-7.01 (sq
 1. 4³ = 4 × 4 × 4
 2. 4 × 4 = 16
 3. 16 × 4 = **64**
-4. Check: 4² = 16 and 5² = 25 are squares. A cube of 4 must be bigger than 4², so bigger than 16. 64 is. ✓
+4. Check: one layer is 4² = 16. A cube must be bigger. 64 is. ✓
 5. ~~4³ = 4 × 3 = 12~~ (margin note: "4³ is a box 4 by 4 by 4. One layer alone is 16 blocks, so 12 is too small.")
 
 **Example B (a decimal): Work out 1.5³.**
@@ -47,10 +47,10 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 ## Mistake map
 | ID | Wrong answer (for 7³) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| POW-9.01/m1 | 21 | multiplied the base by the index (7 × 3) | s1 | POW-7.01 | "7³ means three 7s multiplied together, not 7 times 3. Write 7 × 7 × 7." |
+| POW-9.01/m1 | 21 | multiplied the base by the index | s1 | POW-7.01 | "7³ means three 7s multiplied together, not 7 times 3. Write 7 × 7 × 7." |
 | POW-9.01/m2 | 49 | stopped after the square | s3 | POW-7.01 | "49 is 7². A cube needs one more 7. Multiply 49 by 7." |
-| POW-9.01/m3 | 2401 | multiplied the square by itself (49 × 49) | s3 | POW-7.01 | "7³ has three 7s. 49 × 49 uses four. Multiply 49 by just one more 7." |
-| POW-9.01/m4 | 10 | added the base and the index (7 + 3) | s1 | POW-7.01 | "The small 3 counts how many 7s to multiply. Write them out." |
+| POW-9.01/m3 | 2401 | multiplied the square by itself | s3 | POW-7.01 | "7³ has three 7s. 49 × 49 uses four. Multiply 49 by just one more 7." |
+| POW-9.01/m4 | 10 | added the base and the index | s1 | POW-7.01 | "The small 3 counts how many 7s to multiply. Write them out." |
 
 ## Wording variations
 "Work out", "Find the cube of", "Evaluate", "Calculate", "What is the volume of a cube with edge ...", "Write 7 × 7 × 7 as a number".

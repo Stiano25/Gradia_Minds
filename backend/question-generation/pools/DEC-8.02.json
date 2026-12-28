@@ -42,12 +42,12 @@
     },
     {
       "id": "DEC-8.02/m4",
-      "did": "put the bracket round a digit that does not repeat",
+      "did": "put the bracket round the wrong digits",
       "step": "DEC-8.02/s2",
       "reveals": [
         "DEC-8.02"
       ],
-      "feedback": "That digit appears once and is gone. Find the remainder that comes back, and bracket the digits after it."
+      "feedback": "Find the remainder that comes back. Bracket the whole block of digits that repeats, and nothing else."
     },
     {
       "id": "DEC-8.02/m5",
@@ -56,7 +56,7 @@
       "reveals": [
         "DEC-8.01"
       ],
-      "feedback": "A proper fraction is less than 1. Divide the top by the bottom, not the bottom by the top."
+      "feedback": "Divide the top by the bottom, not the bottom by the top."
     },
     {
       "id": "DEC-8.02/m6",
@@ -750,12 +750,21 @@
         },
         {
           "label": null,
-          "prompt": "(b) Write the fraction of a lap Mwende covers in 5 minutes as a recurring decimal.",
+          "prompt": "(b) How many laps does Mwende cover in 5 minutes? Write it as a recurring decimal.",
           "why": {
             "DEC-8.02/s1": "You divided 5 by 11 and wrote down each remainder.",
             "DEC-8.02/s2": "You stopped when a remainder came back, so 45 repeats.",
             "DEC-8.02/s3": "You bracketed the whole block 45, since every digit after the point repeats.",
             "DEC-8.02/s4": "You checked 11 for a prime factor other than 2 or 5."
+          },
+          "unit": {
+            "want": "laps",
+            "choices": [
+              "laps",
+              "minutes",
+              "kg",
+              "KSh"
+            ]
           },
           "answer": {
             "value": {

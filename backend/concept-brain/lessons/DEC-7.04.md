@@ -5,7 +5,7 @@ Family: Decimals (DEC) · Level 7.4 · Hard prerequisites: DEC-7.01 (place value
 ## Step boxes
 | ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |
 |---|---|---|---|
-| DEC-7.04/s1 | Put the point in the answer straight above the point in the number | DEC-7.01 | You put the point in the answer straight above the point. |
+| DEC-7.04/s1 | Put the point in the answer straight above the point in the number (a whole number has its point at the end) | DEC-7.01 | You put the point in the answer straight above the point. |
 | DEC-7.04/s2 | Divide digit by digit as in long division, bringing down every digit (a zero holds a place) | ROOT-long-division | You divided digit by digit and brought down every digit. |
 | DEC-7.04/s3 | If a remainder is left, write zeros after the last digit and keep dividing | WHL-7.04 | You wrote zeros after the last digit and carried on dividing. |
 | DEC-7.04/s4 | Sense check: multiply your answer by the divisor | stay (DEC-7.04) | You multiplied your answer by the divisor to check it. |
@@ -51,7 +51,7 @@ Family: Decimals (DEC) · Level 7.4 · Hard prerequisites: DEC-7.01 (place value
 | DEC-7.04/m1 | 189 | divided 756 ÷ 4 and forgot the point | s1 | DEC-7.01 | "7.56 is about 8, and 8 ÷ 4 = 2. Is 189 near 2? Put the point above the point." |
 | DEC-7.04/m2 | 18.9 | put the point one place too far right | s1 | DEC-7.01 | "Check: 4 × 18.9 is far bigger than 7.56. The point goes straight above the point in 7.56." |
 | DEC-7.04/m3 | 0.189 | put the point one place too far left | s1 | DEC-7.01 | "Check: 4 × 0.189 is less than 1. 7.56 ÷ 4 is about 2. Place the point above the point." |
-| DEC-7.04/m4 | 1.14 | divided 7 ÷ 4 = 1 and 56 ÷ 4 = 14 separately | s2 | ROOT-long-division | "Bring down the remainder. 7 ÷ 4 leaves 3, so the next digit is 35 ÷ 4." |
+| DEC-7.04/m4 | 1.14 | did not carry the remainder on to the next digit | s2 | ROOT-long-division | "Bring down the remainder. 7 ÷ 4 leaves 3, so the next digit is 35 ÷ 4." |
 
 ## Wording variations
 "Divide", "Work out", "Share 7.56 equally among 4", "Find one quarter of 7.56", "Find the length of each piece", "Calculate the average of 4 equal parts".

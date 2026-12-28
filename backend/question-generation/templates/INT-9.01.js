@@ -1,5 +1,6 @@
 // INT-9.01 Add and subtract integers without a number line.
 // answer = signs cleared, then same signs add / different signs take away; check = the printed sum evaluated by JavaScript.
+import { realMinus } from '../lib/minus.js';
 import { rat } from '../lib/answers.js';
 
 const N = 'INT-9.01';
@@ -70,7 +71,14 @@ const pileWhy = (e) => {
   }
   const out = { [`${N}/s2`]: line, [`${N}/s3`]: line, [`${N}/s4`]: line };
   const cleared = e.ops.filter(([op, n]) => op === '-' && n < 0).map(([, n]) => `- (${n}) is + ${abs(n)}`);
-  if (cleared.length) out[`${N}/s1`] = `Taking away a negative adds: ${cleared.join(' and ')}.`;
+  if (cleared.length) {
+    // show the rewritten sum, so no number is called "above zero" when the question shows it below
+    const [, n] = e.ops.find(([op, m]) => op === '-' && m < 0);
+    const added = e.ops.reduce((s, [op, m]) => (op === '-' && m < 0 ? `${s} + ${abs(m)}` : `${s} ${op} ${br(m)}`), `${e.n0}`);
+    const flip = `Taking away (${n}) is adding ${abs(n)}: ${added} = ${P - Mi}.`;
+    for (const s of ['s2', 's3', 's4']) out[`${N}/${s}`] = flip;
+    out[`${N}/s1`] = `Taking away a negative adds: ${cleared.join(' and ')}.`;
+  }
   return out;
 };
 // the whole part: answer (both routes), text and distractors for one sum
@@ -80,14 +88,14 @@ const part = (e, extra = [], order = [1, 2, 3, 4]) => {
   return { ans, check: ev(text(e)), why: pileWhy(e), distractors: pick([...order.map((k) => own.find(([id]) => id === k)), ...extra], ans), text: text(e) };
 };
 
-export default {
+export default realMinus({
   nodeId: N,
   steps: [`${N}/s1`, `${N}/s2`, `${N}/s3`, `${N}/s4`],
   mistakes: {
-    [M(1)]: { id: M(1), did: 'read − (−3) as −3, so 4 − 9 − 3', step: `${N}/s1`, reveals: ['INT-8.04'], feedback: 'Taking away a negative makes the answer go up. Is −8 lower than where 4 − 9 already is?' },
-    [M(2)]: { id: M(2), did: 'added all the sizes, 4 + 9 + 3', step: `${N}/s3`, reveals: ['INT-8.03'], feedback: '4 and 9 have different signs. Add only when the signs match.' },
-    [M(3)]: { id: M(3), did: 'swapped 4 − 9 to 9 − 4 = 5, then took away 3', step: `${N}/s4`, reveals: ['INT-8.04'], feedback: '4 − 9: you owe more than you have. Is the result above zero?' },
-    [M(4)]: { id: M(4), did: 'swapped 4 − 9 to 9 − 4 = 5, then added 3', step: `${N}/s4`, reveals: ['INT-8.04'], feedback: 'The bigger size in 4 − 9 is 9, and it is the minus one. What sign does the answer get?' },
+    [M(1)]: { id: M(1), did: 'read taking away a negative as plain take away', step: `${N}/s1`, reveals: ['INT-8.04'], feedback: 'Taking away a negative makes the answer go up. Check that sign.' },
+    [M(2)]: { id: M(2), did: 'added all the sizes and ignored the signs', step: `${N}/s3`, reveals: ['INT-8.03'], feedback: 'Do not just add all the sizes. Look at each sign first.' },
+    [M(3)]: { id: M(3), did: 'found the gap between the first two sizes and ignored their signs', step: `${N}/s4`, reveals: ['INT-8.04'], feedback: 'Check the first two numbers. Do you add them or take one away? What sign do you get?' },
+    [M(4)]: { id: M(4), did: 'found the gap between the first two sizes, ignored their signs, then carried on', step: `${N}/s4`, reveals: ['INT-8.04'], feedback: 'Look at the first two numbers again. Which has the bigger size, and what is its sign?' },
   },
   templates: [
     // ---------------- easy (4) ----------------
@@ -158,7 +166,7 @@ export default {
         return {
           wording: 'Find the floor',
           context: 'lift',
-          stem: `A lift is on floor ${f} of a building with basement floors below the ground. It goes down ${down} floors, then up ${up} floors.`,
+          stem: `A lift is on floor ${f} of a building with basement floors below the ground. It goes down ${down} floors, then up ${up} ${up === 1 ? 'floor' : 'floors'}.`,
           parts: [{
             prompt: 'Find the floor it ends on. Use a negative number for a basement floor. Leave out the units when you type.',
             answer: rat(p.ans), check: rat(p.check), distractors: p.distractors, why: p.why,
@@ -255,4 +263,4 @@ export default {
       },
     },
   ],
-};
+});

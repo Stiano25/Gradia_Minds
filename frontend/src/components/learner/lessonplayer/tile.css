@@ -39,15 +39,11 @@
 }
 
 /* Next: the big green button with the darker bottom edge, like Start. Hidden (and keeping its room) until the screen is done. */
-.tl-next { font: 700 1.3rem/1 var(--head); border: 0; border-radius: 14px; min-height: 66px; padding: 0 20px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 12px; background: var(--green); color: var(--ink); box-shadow: 0 5px 0 var(--greenEdge), 0 16px 26px -10px rgba(5, 190, 85, .55); cursor: pointer; transform: translateY(160%); opacity: 0; pointer-events: none; transition: transform .45s cubic-bezier(.2, 1.5, .4, 1), opacity .2s, box-shadow .12s; }
-.tl-next.show { transform: none; opacity: 1; pointer-events: auto; }
-.tl-next.show:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--greenEdge), 0 20px 30px -10px rgba(5, 190, 85, .6); }
-.tl-next:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--greenEdge); }
 /* Back: a small outline pill. */
 .tl-back { font: 600 .9rem/1 var(--head); display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 2px solid var(--lineEdge); border-radius: 999px; color: var(--ink); min-height: 44px; margin: 0 0 6px; padding: 0 16px 0 12px; cursor: pointer; transition: border-color .15s, color .15s; }
 .tl-back:hover { color: var(--greenEdge); border-color: var(--green); }
 .tl-top { display: flex; justify-content: flex-start; align-items: center; margin-top: 4px; }
-.tl-next:focus-visible, .tl-chip:focus-visible, .tl-tile:focus-visible, .tl-base:focus-visible, .tl-idx:focus-visible, .tl-grp:focus-visible, .tl-back:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
+.tl-chip:focus-visible, .tl-tile:focus-visible, .tl-base:focus-visible, .tl-idx:focus-visible, .tl-grp:focus-visible, .tl-back:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
 
 /* Big numbers: Lexend, 72px on a phone and 96px on a laptop, with room round them. */
 .tl-eq { font: 800 4.5rem/1.1 var(--fun); letter-spacing: 0; display: flex; flex-wrap: nowrap; white-space: nowrap; justify-content: center; align-items: flex-start; --g: .2em; gap: var(--g); padding: .12em 0; user-select: none; color: var(--ink); }
@@ -79,6 +75,9 @@
 .tl-op { color: var(--muted); font-weight: 600; margin-top: .1em; }
 .tl-txt { white-space: pre-wrap; }
 .tl-eq .tl-txt { white-space: pre; }
+.tl-eq .tl-parts { display: inline-flex; gap: .2em; }
+.tl-eq .tl-part { display: inline-grid; place-items: center; width: 1.5em; height: 1.5em; border: 2px solid currentColor; border-radius: .25em; font-size: .9em; }
+.tl-eq .tl-part.first { background: var(--yellow); border-color: var(--yellow); color: #1d1a2e; }
 /* A comma or full stop that starts a part stays against the number before it. */
 .tl-eq .tl-txt.glue { margin-left: calc(-1 * var(--g)); }
 /* Circle round a number: behind the digits (z-index -1 inside the number's own stacking context), reaching 14px past the
@@ -109,6 +108,8 @@
 .tl-hl, .tl-hlr { position: relative; isolation: isolate; }
 .tl-hl::before, .tl-hlr::before { content: ''; position: absolute; z-index: -1; left: -8px; right: -8px; top: calc(27% - 8px); bottom: calc(12% - 8px); border-radius: 12px; background: var(--yellow); transform-origin: left center; animation: tl-hlin .55s ease-out both; pointer-events: none; }
 .tl-hlr::before { background: #F6B3BA; }
+/* Text in a flex row is a block: a percentage would grow with every wrapped line and leave the first one bare. Measure from one line. */
+.tl-root :is(.tl-recap, .tl-card, .tl-eqwrap) .tl-txt:is(.tl-hl, .tl-hlr)::before { top: calc(.27lh - 8px); bottom: calc(.12lh - 8px); }
 .tl-idx.tl-hl, .tl-idx.tl-hlr { overflow: visible; }
 .tl-idx.tl-hl::before, .tl-idx.tl-hlr::before { top: calc(12% - 8px); bottom: calc(14% - 8px); left: -6px; right: -6px; }
 @keyframes tl-hlin { from { transform: scaleX(0); } }
@@ -249,7 +250,16 @@
 /* Stacked fractions and recurring decimals (display only, see mathFraction). Same size as the words round them. */
 .tl-fr { display: inline; white-space: nowrap; margin: 0 .08em; }
 .tl-fr-w { margin-right: .18em; }
-.tl-fr-s { display: inline-flex; flex-direction: column; align-items: stretch; text-align: center; vertical-align: middle; line-height: 1; margin: -.46em 0; }
+.tl-eqfr { display: inline-flex; flex-direction: column; align-items: stretch; text-align: center; line-height: 1.05; align-self: center; vertical-align: middle; }
+.tl-eqfr > .tl-fr-n { padding: 0 .14em .04em; border-bottom: .07em solid currentColor; border-radius: 0; }
+/* A fraction as the raised number: let both halves show. */
+.tl-idx:has(.tl-fr-s) { height: auto; overflow: visible; }
+.tl-idx .tl-fr-s { font-size: .85em; }
+/* Room under a stacked fraction for the handwritten note that points at its bottom number. */
+.tl-stage:has(.tl-eqfr) > .tl-note, .tl-root .tl-stage:has(.tl-base > .tl-fr) > .tl-note { margin-top: 80px; }
+.tl-eqfr > .tl-fr-d { padding: .06em .14em 0; }
+.tl-root sup.tl-sup, .tl-root.tl-dark .tl-prompt sup.tl-sup { font-size: .65em; line-height: 0; vertical-align: .46em; }
+.tl-fr-s { display: inline-flex; flex-direction: column; align-items: stretch; text-align: center; vertical-align: middle; line-height: 1; margin: .08em 0; }
 .tl-fr-n { display: block; padding: 0 .14em .02em; border-bottom: .08em solid currentColor; line-height: .92; }
 .tl-fr-d { display: block; padding: .04em .14em 0; line-height: .92; }
 .tl-rec { white-space: nowrap; }
@@ -258,3 +268,33 @@
 .tl-pretty .tl-fr-s { font-size: .75em; }
 .tl-root .tl-prompt:has(.tl-fr-s) { line-height: 1.5; }
 .tl-root .tl-prompt:has(.tl-fr-s):has(.tl-rd) { line-height: 1.85; }
+
+/* Brackets round one stacked fraction are as tall as the fraction. */
+.tl-paren { display: inline-block; font-weight: 400; transform: scaleY(2.1); align-self: center; }
+/* A raised fraction index (64^(2/3)) on a practice question needs room under the line above it. */
+.tl-root.tl-dark .tl-prompt:has(sup.tl-sup) { line-height: 1.5; padding-top: .3em; }
+/* A tappable or highlighted stacked fraction is as tall as it looks, so its handwritten note sits below it. */
+.tl-root.tl-dark .tl-stage .tl-eq .tl-base:has(> .tl-fr) { display: inline-block; }
+
+/* A power after a bracketed fraction sits at the top of the bracket, so it does not read as "times 2". */
+.tl-root .tl-paren + .tl-idx, .tl-root .tl-idx.tl-idx-up { align-self: flex-start; margin-top: -.15em; }
+
+/* A stacked fraction in a sum: the bar sits on the line of "=" and the whole numbers, and a highlight covers all of it. */
+.tl-root .tl-eq .tl-fr-s { position: relative; top: -.1em; }
+/* A fraction built from pieces is its own box in the row: the signs and numbers beside it are centred on it. */
+.tl-root .tl-eq:has(> .tl-eqfr), .tl-root.tl-dark .tl-stage .tl-eq.tl-eq:has(> .tl-eqfr) { align-items: center; }
+.tl-root .tl-eq:not(.md):not(.xs) > .tl-eqfr { position: relative; top: .08em; }
+.tl-root .tl-eq:is(.md, .xs) > .tl-eqfr { position: relative; top: -.1em; }
+.tl-root.tl-dark .tl-stage .tl-eq .tl-eqfr > .tl-base { border-radius: 0; }
+.tl-root .tl-eq :is(.tl-txt, .tl-base):is(.tl-hl, .tl-hlr):has(.tl-fr-s) { display: inline-block; }
+.tl-root .tl-eq :is(.tl-txt, .tl-base):is(.tl-hl, .tl-hlr):has(.tl-fr-s)::before { top: calc(-.1em - 4px); bottom: 0; }
+/* Top and bottom both highlighted: one box round the whole fraction, bar and all. */
+.tl-root .tl-eqfr:has(> .tl-fr-n.tl-hl):has(> .tl-fr-d.tl-hl), .tl-root .tl-eqfr:has(> .tl-fr-n.tl-hlr):has(> .tl-fr-d.tl-hlr) { isolation: isolate; }
+.tl-root .tl-eqfr:has(> .tl-fr-n.tl-hl):has(> .tl-fr-d.tl-hl)::before, .tl-root .tl-eqfr:has(> .tl-fr-n.tl-hlr):has(> .tl-fr-d.tl-hlr)::before { content: ''; position: absolute; z-index: -1; inset: -4px -6px; border-radius: 12px; background: var(--yellow); animation: tl-hlin .55s ease-out both; transform-origin: left center; pointer-events: none; }
+.tl-root .tl-eqfr:has(> .tl-fr-n.tl-hlr):has(> .tl-fr-d.tl-hlr)::before { background: #F6B3BA; }
+.tl-root .tl-eqfr:has(> .tl-fr-n:is(.tl-hl, .tl-hlr)):has(> .tl-fr-d:is(.tl-hl, .tl-hlr)) > :is(.tl-fr-n, .tl-fr-d) { isolation: auto; }
+.tl-root .tl-eqfr:has(> .tl-fr-n.tl-hl):has(> .tl-fr-d.tl-hl) > :is(.tl-fr-n, .tl-fr-d)::before, .tl-root .tl-eqfr:has(> .tl-fr-n.tl-hlr):has(> .tl-fr-d.tl-hlr) > :is(.tl-fr-n, .tl-fr-d)::before { display: none; }
+
+/* A tapped top or bottom number keeps rounded outer corners. */
+.tl-root.tl-dark .tl-stage .tl-eq .tl-eqfr > .tl-fr-n.tl-base { border-radius: 10px 10px 2px 2px; }
+.tl-root.tl-dark .tl-stage .tl-eq .tl-eqfr > .tl-fr-d.tl-base { border-radius: 2px 2px 10px 10px; }

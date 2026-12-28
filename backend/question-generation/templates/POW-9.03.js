@@ -39,11 +39,11 @@ const whyTwoValue = (b1, i, b2, j) => ({
 });
 const whyLetters = (u, i, w, j) => ({
   [`${N}/s1`]: `The letters that repeat are ${u} and ${w}.`,
-  [`${N}/s2`]: `You counted ${i} of the ${u}s and ${j} of the ${w}s.`,
+  [`${N}/s2`]: `You counted ${i} ${u}'s and ${j} ${w}'s.`,
   [`${N}/s3`]: `You wrote each letter as its own power: ${u}^${i} × ${w}^${j}.`,
 });
 const whyLettersValue = (u, i, w, j, vu, vw) => ({
-  [`${N}/s2`]: `You kept ${i} of the ${u}s and ${j} of the ${w}s.`,
+  [`${N}/s2`]: `You kept ${i} ${u}'s and ${j} ${w}'s.`,
   [`${N}/s3`]: `You put the numbers in: ${vu}^${i} × ${vw}^${j} = ${vu ** i * vw ** j}.`,
 });
 const whyNext = (b, k) => ({
@@ -117,13 +117,13 @@ export default {
   nodeId: N,
   steps: [`${N}/s1`, `${N}/s2`, `${N}/s3`],
   mistakes: {
-    [M(1)]: { id: M(1), did: 'multiplied the base by how many there are (3 × 5)', step: `${N}/s3`, reveals: ['POW-7.01'], feedback: '3 × 5 adds five 3s. This is five 3s multiplied together. Count them, then raise the index.' },
-    [M(2)]: { id: M(2), did: 'swapped the base and the index', step: `${N}/s3`, reveals: ['POW-9.01'], feedback: 'The thing repeated is the base. What is written five times, 3 or 5?' },
-    [M(3)]: { id: M(3), did: 'counted the × signs instead of the 3s', step: `${N}/s2`, reveals: ['POW-7.01'], feedback: 'Count the 3s, not the signs between them. How many 3s?' },
-    [M(4)]: { id: M(4), did: 'wrote the base and the count side by side', step: `${N}/s3`, reveals: ['POW-9.01'], feedback: 'Write the 5 small and raised above the 3. 35 would mean thirty-five.' },
-    [M(5)]: { id: M(5), did: 'joined two different bases into one power', step: `${N}/s3`, reveals: [N], feedback: 'Different numbers cannot share one base. Write each number as its own power.' },
+    [M(1)]: { id: M(1), did: 'multiplied by how many there are', step: `${N}/s3`, reveals: ['POW-7.01'], feedback: 'Do not multiply by the count. The count says how many copies are multiplied together.' },
+    [M(2)]: { id: M(2), did: 'put the numbers in the wrong places', step: `${N}/s3`, reveals: ['POW-9.01'], feedback: 'Check each base and its index. The base is what repeats. The index counts how many times that one appears.' },
+    [M(3)]: { id: M(3), did: 'counted the × signs instead of the copies', step: `${N}/s2`, reveals: ['POW-7.01'], feedback: 'Count the copies of the base, not the × signs between them. Check that you have them all.' },
+    [M(4)]: { id: M(4), did: 'wrote the base and the count side by side', step: `${N}/s3`, reveals: ['POW-9.01'], feedback: 'The index is small and raised above the base. Writing them side by side makes a different number.' },
+    [M(5)]: { id: M(5), did: 'joined two different bases into one power', step: `${N}/s3`, reveals: [N], feedback: 'Different bases cannot share one power. Give each base its own power.' },
     [M(6)]: { id: M(6), did: 'added the base instead of multiplying one more time', step: `${N}/s3`, reveals: ['ROOT-multiplication-as-repeated-addition'], feedback: 'One more time means one more factor: multiply by the base, do not add it.' },
-    [M(7)]: { id: M(7), did: 'doubled the index instead of adding one more factor', step: `${N}/s2`, reveals: [N], feedback: 'One more factor adds 1 to the index. Doubling the index adds far too many factors.' },
+    [M(7)]: { id: M(7), did: 'doubled the index instead of adding one more factor', step: `${N}/s2`, reveals: [N], feedback: 'One more factor adds one to the index. Doubling the index adds far too many factors.' },
   },
   templates: [
     // ---------------- easy (4) ----------------
@@ -177,7 +177,7 @@ export default {
           wording: 'Write using indices',
           context: 'message',
           parts: [{
-            prompt: `A message is sent to ${b} people. Each of them sends it on to ${b} new people, and so on. After ${k} rounds the number of people reached is ${chain(b, k)}. Write this using indices.`,
+            prompt: `A message is sent to ${b} people. Each of them sends it on to ${b} new people, and so on. The number of people who get it in round ${k} is ${chain(b, k)}. Write this using indices.`,
             answer: primes({ [b]: k }), check: primes({ [b]: countOf(repeat(b, k), b) }), why: whyOne(b, k),
             distractors: powerWrongs(b, k),
           }],

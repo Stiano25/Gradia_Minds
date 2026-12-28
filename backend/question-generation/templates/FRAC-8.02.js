@@ -67,7 +67,9 @@ const val = (o) => rat(o.w * o.d + o.n, o.d);
 const asText = (o) => (o.n === 0 ? `${o.w}` : `(${o.w}+${o.n}/${o.d})`);
 const OPTXT = { '+': '+', '-': '-', '×': '*', '÷': '/' };
 const exprText = (terms, ops) => terms.map((t, i) => (i ? OPTXT[ops[i - 1]] : '') + asText(t)).join('');
-const exprShow = (terms, ops) => terms.map((t, i) => (i ? ` ${ops[i - 1]} ` : '') + show(t)).join('');
+// The learner reads a real minus sign; '-' stays the operator inside this file.
+const sign = (op) => (op === '-' ? '−' : op);
+const exprShow = (terms, ops) => terms.map((t, i) => (i ? ` ${sign(ops[i - 1])} ` : '') + show(t)).join('');
 function fracOp(rng, ds, w = 0, minTop = 1) {
   for (let i = 0; i < 300; i++) {
     const d = rng.pick(ds);
@@ -135,9 +137,9 @@ function exprWhy(terms, ops, ans) {
   if (terms.length === 4) { // a - b (x|/) c + d
     const P = apply(v[1], ops[1], v[2]);
     return {
-      [S(1)]: `You did the ${ops[1]} in the middle before the - and the +.`,
+      [S(1)]: `You did the ${ops[1]} in the middle before the − and the +.`,
       [S(2)]: `You worked ${show(terms[1])} ${ops[1]} ${show(terms[2])} = ${pair(P)}.`,
-      [S(3)]: `${show(terms[1])} ${ops[1]} ${show(terms[2])} = ${pair(P)}, then ${show(terms[0])} - ${pair(P)} + ${show(terms[3])} = ${pair(ans)}.`,
+      [S(3)]: `${show(terms[1])} ${ops[1]} ${show(terms[2])} = ${pair(P)}, then ${show(terms[0])} − ${pair(P)} + ${show(terms[3])} = ${pair(ans)}.`,
       [S(4)]: simplifyWhy(ans),
     };
   }
@@ -145,22 +147,22 @@ function exprWhy(terms, ops, ans) {
   if (o1 === '+' || o1 === '-') { // a (+|-) b (x|/) c
     const P = apply(v[1], o2, v[2]);
     return {
-      [S(1)]: `You did the ${o2} before the ${o1}: × and ÷ go before + and -.`,
+      [S(1)]: `You did the ${o2} before the ${sign(o1)}: × and ÷ go before + and −.`,
       [S(2)]: `You worked the ${o2} part first: ${show(terms[1])} ${o2} ${show(terms[2])} = ${pair(P)}.`,
       [S(3)]: o1 === '+'
         ? `${show(terms[1])} ${o2} ${show(terms[2])} = ${pair(P)}, then ${show(terms[0])} + ${pair(P)} = ${pair(ans)}.`
-        : `${show(terms[1])} ${o2} ${show(terms[2])} = ${pair(P)}, then ${show(terms[0])} - ${pair(P)} = ${pair(ans)}.`,
+        : `${show(terms[1])} ${o2} ${show(terms[2])} = ${pair(P)}, then ${show(terms[0])} − ${pair(P)} = ${pair(ans)}.`,
       [S(4)]: simplifyWhy(ans),
     };
   }
   // a (x|/) b (+|-) c
   const P = apply(v[0], o1, v[1]);
   return {
-    [S(1)]: `You did the ${o1} before the ${o2}: × and ÷ go before + and -.`,
+    [S(1)]: `You did the ${o1} before the ${sign(o2)}: × and ÷ go before + and −.`,
     [S(2)]: `You worked the ${o1} part first: ${show(terms[0])} ${o1} ${show(terms[1])} = ${pair(P)}.`,
     [S(3)]: o2 === '+'
       ? `${show(terms[0])} ${o1} ${show(terms[1])} = ${pair(P)}, then ${pair(P)} + ${show(terms[2])} = ${pair(ans)}.`
-      : `${show(terms[0])} ${o1} ${show(terms[1])} = ${pair(P)}, then ${pair(P)} - ${show(terms[2])} = ${pair(ans)}.`,
+      : `${show(terms[0])} ${o1} ${show(terms[1])} = ${pair(P)}, then ${pair(P)} − ${show(terms[2])} = ${pair(ans)}.`,
     [S(4)]: simplifyWhy(ans),
   };
 }
@@ -209,6 +211,8 @@ function good(spec, { maxAns = 8, maxDen = 60, minAns = 0, whole: needWhole = fa
   if (terms.some((t) => val(t).n / val(t).d > 12)) return false;
   const inter = terms.length === 3 && (ops[0] === '+' || ops[0] === '-') ? apply(val(terms[1]), ops[1], val(terms[2])) : null;
   if (inter && inter.d > maxDen) return false;
+  // a - b (x|/) c + d is read left to right: never below 0 on the way
+  if (terms.length === 4 && sub(val(terms[0]), apply(val(terms[1]), ops[1], val(terms[2]))).n < 0) return false;
   // a wrong-route candidate can divide by zero (e.g. B - C = 0): reject that spec
   try { return take(ans, wrongAnswers(terms, ops)).length >= 3; } catch { return false; }
 }
@@ -223,13 +227,13 @@ export default {
   nodeId: N,
   steps: [S(1), S(2), S(3), S(4)],
   mistakes: {
-    [M(1)]: { id: M(1), did: 'did the + before the ×: worked left to right, (2/3 + 1/2) × 3/4', step: S(1), reveals: ['FRAC-8.02'], feedback: 'Multiply goes before add. Which part of the sum is the multiplication?' },
-    [M(2)]: { id: M(2), did: 'worked 1/2 × 3/4 correctly, then added 2/3 + 3/8 by adding tops and adding bottoms', step: S(3), reveals: ['FRAC-7.02'], feedback: "Is 5/11 more than 2/3? Adding can't make a number smaller. Use a common bottom." },
-    [M(3)]: { id: M(3), did: 'turned the × into a ÷, or divided the wrong way round: did 3/4 ÷ 1/2 instead of 1/2 × 3/4', step: S(2), reveals: ['FRAC-7.05'], feedback: 'Check the sign. For × there is nothing to flip: multiply the tops and the bottoms. For ÷, flip only the second fraction.' },
-    [M(4)]: { id: M(4), did: 'multiplied 1/2 × 3/4 and stopped, forgetting to add 2/3', step: S(3), reveals: ['FRAC-8.02'], feedback: 'You did the first step. What is still left in the sum?' },
-    [M(5)]: { id: M(5), did: 'grouped a - b + c as a - (b + c): took away 2 and 1/4 together', step: S(3), reveals: ['FRAC-8.02'], feedback: 'Subtract and add go left to right. Take away the 2 first, then add the 1/4.' },
-    [M(6)]: { id: M(6), did: 'did the ÷ as a ×: forgot to flip the second fraction', step: S(2), reveals: ['FRAC-7.10'], feedback: 'The sign is ÷, so flip the second fraction and multiply. 3/4 ÷ 3/8 is 2, not 9/32.' },
-    [M(7)]: { id: M(7), did: 'found the common bottom 24 but did not rescale the tops: (2 + 3)/24', step: S(3), reveals: ['FRAC-7.02'], feedback: '2/3 is not 2/24. Rewrite both fractions in 24ths before you add the tops.' },
+    [M(1)]: { id: M(1), did: 'did an add or take away before the times or divide', step: S(1), reveals: ['FRAC-8.02'], feedback: 'Times and divide go before add and take away. Which part must be done first?' },
+    [M(2)]: { id: M(2), did: 'added two fractions by adding the tops and adding the bottoms', step: S(3), reveals: ['FRAC-7.02'], feedback: 'Adding cannot make a number smaller. Use a common bottom, then add only the tops.' },
+    [M(3)]: { id: M(3), did: 'turned a times into a divide, or divided the wrong way round', step: S(2), reveals: ['FRAC-7.05'], feedback: 'Check the sign. For times, flip nothing: multiply the tops and the bottoms. For divide, flip only the second fraction.' },
+    [M(4)]: { id: M(4), did: 'did the times or divide part and stopped', step: S(3), reveals: ['FRAC-8.02'], feedback: 'You did the first step. What is still left in the sum?' },
+    [M(5)]: { id: M(5), did: 'took away the last two amounts together', step: S(3), reveals: ['FRAC-8.02'], feedback: 'Add and take away go from left to right. Take away first, then add the last number.' },
+    [M(6)]: { id: M(6), did: 'did the divide as a times: did not flip the second fraction', step: S(2), reveals: ['FRAC-7.10'], feedback: 'The sign is ÷, so flip the second fraction and multiply.' },
+    [M(7)]: { id: M(7), did: 'found the common bottom but did not change the tops', step: S(3), reveals: ['FRAC-7.02'], feedback: 'When you change the bottom, change the top too. Do this to both fractions before you add or take away.' },
   },
   templates: [
     // ---------------- easy (4) ----------------
@@ -278,7 +282,7 @@ export default {
     },
     {
       id: `${N}/t-std-times-add-mixed`, band: 'standard', kind: 'plain', wording: 'Calculate, giving your answer as a mixed number',
-      sample: (rng) => search(rng, () => ({ terms: [fracOp(rng, [2, 3, 4], rng.int(1, 2)), fracOp(rng, [2, 3, 4, 5, 6]), fracOp(rng, [2, 3, 4, 5, 6, 8])], ops: ['×', '+'] }), (s) => good(s, { maxAns: 6, maxDen: 40, minAns: 1 }), { terms: [{ w: 1, n: 1, d: 2 }, { w: 0, n: 2, d: 3 }, { w: 0, n: 3, d: 4 }], ops: ['×', '+'] }),
+      sample: (rng) => search(rng, () => ({ terms: [fracOp(rng, [2, 3, 4], rng.int(1, 2)), fracOp(rng, [2, 3, 4, 5, 6]), fracOp(rng, [2, 3, 4, 5, 6, 8])], ops: ['×', '+'] }), (s) => good(s, { maxAns: 6, maxDen: 40, minAns: 1 }) && answerOf(s.terms, s.ops).d > 1, { terms: [{ w: 1, n: 1, d: 2 }, { w: 0, n: 2, d: 3 }, { w: 0, n: 3, d: 4 }], ops: ['×', '+'] }),
       build({ terms, ops }) {
         return { wording: 'Calculate, giving your answer as a mixed number', parts: [exprPart(terms, ops, `Calculate ${exprShow(terms, ops)}, giving your answer as a mixed number.`)] };
       },

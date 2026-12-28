@@ -104,6 +104,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "[[Build]] 1000 as three 10s. Tap the 10 tile.",
       "big": [
         [
@@ -140,6 +143,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Since 1000 = 10^3, what is log 1000?",
       "big": [
         [
@@ -300,7 +306,7 @@
           },
           {
             "t": "4",
-            "why": "Four zeros? 10^4 = 10 000, not 100 000."
+            "why": "10^4 = 10 000 has only four zeros. 100 000 has five."
           },
           {
             "t": "6",
@@ -501,6 +507,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Write 0.0001 as a power of 10.",
       "big": [
         [
@@ -683,31 +692,31 @@
   "mistakes": [
     {
       "id": "POW-9.10/m1",
-      "did": "wrote 0.001 as 10³ (lost the minus)",
+      "did": "got the sign of a log wrong",
       "stepId": "POW-9.10/s1",
       "prereqNodeId": "POW-9.08",
-      "feedback": "10³ is 1000. 0.001 is a thousandth, below 1. Which index flips it to 1/1000?"
+      "feedback": "Check the sign of each log. A number below one has a negative log. A number above one has a positive log."
     },
     {
       "id": "POW-9.10/m2",
-      "did": "counted the zeros after the point (two)",
+      "did": "counted only the zeros after the decimal point",
       "stepId": "POW-9.10/s1",
       "prereqNodeId": "DEC-7.01",
-      "feedback": "0.001 = 1/1000. How many 10s are in 1000?"
+      "feedback": "Write the small number as one over a power of ten. Count the tens on the bottom."
     },
     {
       "id": "POW-9.10/m3",
       "did": "counted every digit instead of the number of tens",
       "stepId": "POW-9.10/s1",
       "prereqNodeId": "DEC-7.01",
-      "feedback": "10⁻⁴ is 0.0001, one place too small. Which power gives this number?"
+      "feedback": "Do not count the digits. Count how many times ten is multiplied, or divided, to make the number."
     },
     {
       "id": "POW-9.10/m4",
-      "did": "took the reciprocal of the log instead of a negative index",
+      "did": "wrote one over the index instead of the index",
       "stepId": "POW-9.10/s2",
       "prereqNodeId": "POW-9.08",
-      "feedback": "The index of 1/10³ is −3, not 1/3. The log is the index."
+      "feedback": "The log is the index itself. Do not write one over it."
     }
   ],
   "nudges": [],

@@ -1,3 +1,4 @@
+import { Fx } from '@/components/learner/lessonplayer/mathFraction'
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { Award, Check, Lock, Play } from 'lucide-react'
@@ -105,7 +106,7 @@ export const StopHint = ({
           <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded" style={{ background: `${color}26` }}>
             <Icon size={12} color={color} strokeWidth={2.6} aria-hidden />
           </span>
-          <span className="text-[14px] font-semibold leading-tight text-[#14111F]">{info.title}</span>
+          <span className="text-[14px] font-semibold leading-tight text-[#14111F]"><Fx text={info.title} /></span>
         </div>
         <p className="px-3 py-2 text-[13px] text-[#6C727F]">{bodyText(info)}</p>
         <span

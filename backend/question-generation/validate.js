@@ -8,7 +8,7 @@ import { loadModules } from './build.js';
 import { generateModule, lessonPath, TEMPLATES_DIR } from '../concept-brain/lessons/build-modules.js';
 import { splitLesson, stepRows } from '../concept-brain/lessons/lib/parse.js';
 import { rebuild, sameQuestion, BANDS } from './lib/engine.js';
-import { markAnswer } from '../../frontend/src/pages/learner/player/marking.ts';
+import { markAnswer, isListed, LISTED_MISTAKE_NEVER_CLOSE } from '../../frontend/src/pages/learner/player/marking.ts';
 import { equal, mark, parseTyped, format, acceptedForms, padDp } from './lib/answers.js';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -45,18 +45,29 @@ function shiftPoint(str, k) {
   return out === '0' || out === '' ? null : sign + out;
 }
 
+/** The listed wrong answers the player's marker would call "So close!". There must be none. */
+export function listedCalledClose(part) {
+  if (!LISTED_MISTAKE_NEVER_CLOSE) return [];
+  const distractors = part.distractors.filter((d) => typeof d.display === 'string').map((d) => ({ value: d.display }));
+  const target = { answer: part.answer.display, accepted: [], form: part.form || undefined, round: part.round, exact: part.exact, distractors };
+  if (typeof target.answer !== 'string') return [];
+  return distractors.map((d) => d.value).filter((v) => markAnswer(v, target).close);
+}
+
 // Predictable-slip safeguard: for a typed decimal answer, the same digits with the point one, two or
 // three places out must be caught by the player's shared marker ("Check where the decimal point goes"),
-// and so must the opposite sign. Runs the real marker, so a change there that breaks this fails the validator.
-export function slipCoverage(display, form) {
+// and so must the opposite sign. A listed wrong answer comes first: it must not be called close.
+// Runs the real marker, so a change there that breaks this fails the validator.
+export function slipCoverage(display, form, distractors = []) {
   const missed = [];
   if (!/^-?\d+\.\d+$/.test(display)) return missed; // plain decimals only (not recurring 0.(3))
-  const target = { answer: display, accepted: [], form: form || undefined };
+  const target = { answer: display, accepted: [], form: form || undefined, distractors };
   const tries = [];
   for (const k of [-3, -2, -1, 1, 2, 3]) { const v = shiftPoint(display, k); if (v && v !== display) tries.push(['point', v]); }
   if (!display.startsWith('-')) tries.push(['sign', '-' + display]);
   for (const [kind, typed] of tries) {
     const r = markAnswer(typed, target);
+    if (LISTED_MISTAKE_NEVER_CLOSE && isListed(typed, target)) continue;
     if (r.status !== 'wrong' || !r.close || r.close.slip !== kind) missed.push(`${typed} (${kind})`);
   }
   return missed;
@@ -139,8 +150,10 @@ export function validatePool(pool, mod, brain, goldText) {
       const m0 = mark(p.answer.value, p.answer.value.t === 'list' ? p.answer.value.items.map((x) => format(x, { style: mod.displayStyle })) : p.answer.display, p.distractors, { form: p.form });
       if (m0.verdict !== 'correct') err('mark-correct', `${at} the answer "${p.answer.display}" does not mark correct (${m0.verdict})`);
       if (typeof p.answer.display === 'string') {
-        const missed = slipCoverage(p.answer.display, p.form);
+        const missed = slipCoverage(p.answer.display, p.form, p.distractors.map((d) => ({ value: String(d.display) })));
         if (missed.length) err('slip-uncovered', `${at} answer ${p.answer.display}: the marker does not catch ${missed.join(', ')}`);
+        const called = listedCalledClose(p);
+        if (called.length) err('listed-close', `${at} listed mistakes ${called.join(', ')} are called close`);
         if (/\./.test(p.answer.display)) decimalParts += 1;
       }
       if (p.distractors.length < 2) err('distractors', `${at} has fewer than 2 distractors`);

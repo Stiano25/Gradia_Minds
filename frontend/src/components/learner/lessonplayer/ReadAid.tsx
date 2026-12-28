@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Grab, MousePointerClick, Pointer } from 'lucide-react'
 import { prettyPowers as pp } from '@/pages/learner/player/prettyPowers'
+import { Fx } from './mathFraction'
 
 /** Plain-word notes for the words that trip up second-language readers. Matched on whole words, any case. */
 const GLOSSARY: Record<string, { word: string; note: string }> = {
@@ -113,7 +114,8 @@ type Tok = { kind: 'plain' | 'pill' | 'num'; text: string; trail: string }
 
 function tokenize(body: string): Tok[] {
   const out: Tok[] = []
-  const re = /\[\[([^\]]+)\]\](\S*)|\{([^}]+)\}(\S*)|\S+/g
+  // A mixed number (2 1/2) and a bracketed power with spaces (a^(m × n)) stay one word, so they can be drawn whole.
+  const re = /\[\[([^\]]+)\]\](\S*)|\{([^}]+)\}(\S*)|\d{1,4}\/\d{1,3}(?:[ \u00a0]\d{3})+(?!\d)\S*|\d{1,3} \d{1,4}\/\d{1,4}(?![\w/])\S*|[^\s[{]*\^\((?:[^()]|\([^()]*\))*\)\S*|\S+/g
   let m: RegExpExecArray | null
   while ((m = re.exec(body))) {
     if (m[1] !== undefined) out.push({ kind: 'pill', text: m[1], trail: m[2] })
@@ -214,11 +216,11 @@ export function GlossLine({
                     setOpen((o) => (o === k ? null : k))
                   }}
                 >
-                  {label}
+                  <Fx text={label} />
                 </button>
               ) : (
                 <span className={cls || undefined} style={style}>
-                  {t.kind === 'plain' ? shown : label}
+                  <Fx text={t.kind === 'plain' ? shown : label} />
                 </span>
               )}
               {tail}{' '}

@@ -23,10 +23,14 @@
 
 .gs-main { flex: 1; width: 100%; max-width: 520px; margin: 0 auto; padding: 16px 20px 0; display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
 .gs.fix .gs-main { min-height: 100%; }
+/* the same stage inside the learner frame: the frame draws the background, top bar and bottom bar */
+.gs.framed { background: none; min-height: calc(100dvh - 160px); }
+.gs.framed .gs-main { min-height: 0; }
+.gs.framed .gs-foot { position: static; background: none; }
 .gs-main.wide { max-width: 980px; }
 .gs-bar { display: flex; align-items: center; justify-content: space-between; min-height: 48px; }
 .gs-bar img { height: 34px; width: auto; display: block; }
-.gs-back { font: 400 15px 'Lexend', sans-serif; color: var(--gs-mut); min-height: 48px; padding: 0 8px 0 0; background: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; }
+.gs-back.gs-back { margin-left: -8px; }
 .gs-body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; padding: 16px 0 24px; }
 .gs-body.top { justify-content: flex-start; padding-top: 28px; }
 
@@ -41,24 +45,9 @@
 .gs-foot {
   position: sticky; bottom: 0; margin-top: auto; padding: 14px 0 calc(16px + env(safe-area-inset-bottom));
   background: linear-gradient(to bottom, rgba(16, 14, 22, 0), #100E16 36%);
-  display: flex; flex-direction: column; align-items: center; gap: 4px; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 2;
 }
-.gs-btn {
-  width: 100%; max-width: 440px; min-height: 58px; border: 0; border-radius: 999px; padding: 0 22px;
-  background: linear-gradient(to bottom, var(--gs-g1), var(--gs-g2)); color: var(--gs-ink);
-  font: 600 18px 'Encode Sans', 'Lexend', sans-serif; display: flex; align-items: center; justify-content: center; gap: 10px;
-  cursor: pointer; text-decoration: none; transition: transform .08s;
-}
-.gs-btn:active:not(:disabled) { transform: translateY(2px); }
-.gs-btn:disabled { opacity: .55; cursor: default; }
-.gs-chip { width: 28px; height: 28px; border-radius: 50%; background: var(--gs-ink); color: var(--gs-g1); display: inline-flex; align-items: center; justify-content: center; }
-.gs-chip svg { width: 16px; height: 16px; }
-.gs-ghost {
-  width: 100%; max-width: 440px; min-height: 48px; background: none; border: 0; cursor: pointer; text-decoration: none;
-  display: flex; align-items: center; justify-content: center; text-align: center;
-  font: 400 16px 'Lexend', sans-serif; color: var(--gs-mut);
-}
-.gs-ghost b { color: var(--gs-text); font-weight: 600; margin-left: 4px; }
+/* gs-btn and gs-ghost take their look from components/ui/main-button.css */
 .gs-outline {
   width: 100%; max-width: 440px; min-height: 52px; border-radius: 999px; background: none; border: 1.5px solid var(--gs-line); color: var(--gs-text);
   display: flex; align-items: center; justify-content: center; font: 600 16px 'Lexend', sans-serif; cursor: pointer;
@@ -99,6 +88,22 @@
   .gs-row { gap: 36px 32px; }
 }
 
+/* logo in the middle, the other control stays at its edge (Who's learning, parent login) */
+.gs-bar.mid { position: relative; justify-content: center; }
+.gs-bar.mid img { height: 34px; width: auto; }
+.gs-bar.mid .gs-parent { position: absolute; right: 0; top: 0; }
+.gs-bar.mid .gs-back { position: absolute; left: 0; top: 0; }
+
+/* Who's learning: big rounded-square avatars, as in app-concepts/i/v2-16-who.jpg */
+.gs-picker .gs-row { margin-top: 24px; }
+.gs-picker .gs-who { width: 128px; }
+.gs-picker .gs-av { width: 112px; height: 112px; border-radius: 30px; }
+.gs-picker .gs-who:not(.gs-add) .gs-av > :first-child, .gs-picker .gs-init { width: 100% !important; height: 100% !important; border-radius: 30px; }
+@media (min-width: 900px) {
+  .gs-picker .gs-who { width: 160px; }
+  .gs-picker .gs-av { width: 140px; height: 140px; }
+}
+
 /* plan ended learner screen, shared phone */
 .gs-big { width: 120px; height: 120px; border-radius: 50%; overflow: hidden; }
 .gs-ring { position: relative; width: 148px; height: 148px; display: flex; align-items: center; justify-content: center; }
@@ -118,4 +123,27 @@
 .gs-sheet .t { width: 40px; height: 5px; border-radius: 3px; background: var(--gs-line); margin-bottom: 8px; }
 .gs-sheet .gs-foot { position: static; background: none; width: 100%; padding: 8px 0 0; }
 
-@media (prefers-reduced-motion: reduce) { .gs-btn, .gs-ring .v { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .gs-ring .v { transition: none; } }
+
+@media (hover: hover) and (min-width: 768px) {
+  .gs-who:not(.gs-sk):hover, .gs-parent:hover { transform: translateY(-2px); }
+  
+}
+
+/* Tablet and laptop: the children sit in one row, larger. Forms stay one narrow column. */
+@media (min-width: 768px) {
+  .gs-outline { max-width: 420px; }
+  .gs-picker .gs-body.top { justify-content: center; padding-top: 16px; }
+  .gs-picker .gs-row { flex-wrap: nowrap; align-items: flex-start; gap: 20px; margin-top: 32px; }
+  .gs-picker .gs-who { flex: 0 1 172px; min-width: 0; width: auto; font-size: 19px; }
+  .gs-picker .gs-av { width: 100%; max-width: 156px; height: auto; aspect-ratio: 1; }
+}
+
+/* PIN steps on a tall tablet or monitor: one narrow group in the middle, keypad next to the dots. */
+@media (min-width: 768px) {
+  .gs-pinwrap .lg-ph { justify-content: center; }
+  .gs-pinwrap .lg-ph > .lg-back { position: absolute; top: 12px; left: 22px; }
+  .gs-pinwrap .lg-ph > .lg-who { margin-top: 32px; }
+  .gs-pinwrap .lg-pin { flex: none; }
+  .gs-pinwrap .lg-pin .lg-pad { margin-top: 0; }
+}

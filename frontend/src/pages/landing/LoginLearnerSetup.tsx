@@ -5,6 +5,7 @@ import { Avatar, getAvatarLabel, isPickerAvatar } from '@/components/avatars'
 import { PinCreate } from '@/components/auth/PinCreate'
 import { LgBack } from './LoginParts'
 import '@/styles/login-flow.css'
+import { MainButton } from '@/components/ui/MainButton'
 
 /** One avatar per career, the 12 shown on the approved "pick your picture" screen. */
 const PICKS = [
@@ -61,7 +62,7 @@ export const LoginLearnerSetup = () => {
         backLabel="Change picture"
         onBack={() => setStep('avatar')}
         onSave={save}
-        onDone={() => navigate('/learner', { replace: true })}
+        onDone={() => navigate('/login/learner/first-card', { replace: true })}
         progress={[0.66, 1]}
         dark
       />
@@ -91,9 +92,9 @@ export const LoginLearnerSetup = () => {
               </button>
             ))}
           </div>
-          <button type="button" className="lg-btn" onClick={() => setStep('pin')}>
+          <MainButton className="lg-btn" onClick={() => setStep('pin')}>
             Next
-          </button>
+          </MainButton>
         </div>
       </main>
     </div>

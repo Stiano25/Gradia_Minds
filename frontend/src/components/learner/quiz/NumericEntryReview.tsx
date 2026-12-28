@@ -1,3 +1,4 @@
+import { shownWrote } from '@/pages/learner/player/answerBoxes'
 import { CheckCircle, XCircle } from 'lucide-react'
 import { MathText } from '@/components/ui/MathText'
 import { LiveDiagram, isLiveDiagramType } from '../diagrams/LiveDiagram'
@@ -67,7 +68,7 @@ export const NumericEntryReview = ({
       <MathText as="p" text={item.question} className="font-bold text-ev-ink mb-3" />
       <p className="text-sm text-slate-700 flex flex-wrap items-center gap-2">
         <span>You wrote</span>
-        <span className={EV_NUMERAL_ENTRY}>{submitted == null ? '—' : submitted}</span>
+        <span className={EV_NUMERAL_ENTRY}>{submitted == null ? '—' : shownWrote(String(submitted))}</span>
         {expected != null ? (
           <>
             <span>Answer</span>

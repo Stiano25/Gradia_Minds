@@ -18,7 +18,13 @@ const toSup = (s: string): string | null => {
 }
 
 export function prettyPowers(text: string): string {
-  return prettyOps(raisePowers(text))
+  return prettyOps(raisePowers(commas(text)))
+}
+
+// 13824 reads as 13,824. A bare 1900 to 2099 is left alone: it may be a year.
+function commas(text: string): string {
+  if (!text) return text
+  return text.replace(/(?<![\d.,^])\d{4,}(?![\d]|,\d)/g, (n) => (/^(19|20)\d\d$/.test(n) ? n : n.replace(/\B(?=(\d{3})+$)/g, ',')))
 }
 
 function raisePowers(text: string): string {

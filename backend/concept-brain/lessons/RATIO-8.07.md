@@ -1,6 +1,6 @@
 # RATIO-8.07 · Percentage change (increase and decrease)
 Family: Ratio, rates, proportion, percentages (RATIO) · Level 8.7 · Hard prerequisites: RATIO-R.01 (basic percentages) · Bands 4/5/4 · KICD-checked · Status: generated draft from RATIO-8.05-GOLD
-**Why this node:** here the percentage is the answer, not the input. You compare the change with where you started. The famous wrong answer is dividing the change by the new value (50 → 60 called a 20% increase because 10 ÷ 60). It feeds trade and profit and loss (TRADE-9.02).
+**Why this node:** here the percentage is the answer, not the input. You compare the change with where you started. The famous wrong answer is dividing the change by the new value (50 → 60 is a 20% increase, 10 ÷ 50; dividing by 60 wrongly gives about 17%). It feeds trade and profit and loss (TRADE-9.02).
 
 ## Step boxes
 | ID | Step the learner types | If this step fails, step down to | Why line (shown when right) |

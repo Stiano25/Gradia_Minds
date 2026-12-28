@@ -15,12 +15,12 @@
   "mistakes": [
     {
       "id": "WHL-7.10/m1",
-      "did": "saw the last two digits pass the test for 4 and stopped, so called the number divisible by 8",
+      "did": "saw that the end passed the test for four and stopped there",
       "step": "WHL-7.10/s3",
       "reveals": [
         "WHL-7.10"
       ],
-      "feedback": "Passing the test for 4 is not enough for 8. Test the last three digits against the 8 times table."
+      "feedback": "Passing the test for four is not enough for eight. Test the last three digits."
     },
     {
       "id": "WHL-7.10/m2",
@@ -30,25 +30,25 @@
         "WHL-7.10",
         "WHL-7.08"
       ],
-      "feedback": "Even numbers only divide by 2. For 4 the last two digits must divide by 4."
+      "feedback": "An even number is not enough. Test the end of the number with the times table in the question."
     },
     {
       "id": "WHL-7.10/m3",
-      "did": "put the digit 4 because the question was about the test for 4",
+      "did": "put in the digit four from the name of a test",
       "step": "WHL-7.10/s3",
       "reveals": [
         "WHL-7.10"
       ],
-      "feedback": "The missing digit comes from the times table you are testing, not from the name of the test."
+      "feedback": "Do not take the digit from the name of a test. Try digits from zero up and keep the first one that works."
     },
     {
       "id": "WHL-7.10/m4",
-      "did": "put the digit 8 because the question was about the test for 8",
+      "did": "put in the digit eight from the name of a test",
       "step": "WHL-7.10/s3",
       "reveals": [
         "WHL-7.10"
       ],
-      "feedback": "The missing digit is whatever makes the last digits divide by 8, not 8 itself."
+      "feedback": "Do not take the digit from the name of a test. Try digits from zero up and keep the first one that works."
     },
     {
       "id": "WHL-7.10/m5",
@@ -58,20 +58,20 @@
         "WHL-7.10",
         "WHL-7.08"
       ],
-      "feedback": "For 4 look at the last two digits; for 8 look at the last three. One digit is not enough."
+      "feedback": "One digit is not enough. For four, look at the last two digits. For eight, look at the last three."
     },
     {
       "id": "WHL-7.10/m6",
-      "did": "cut off the wrong number of digits, taking two for 8 or three for 4",
+      "did": "cut off the wrong number of digits",
       "step": "WHL-7.10/s1",
       "reveals": [
         "WHL-7.10"
       ],
-      "feedback": "Two digits for the test for 4, three digits for the test for 8."
+      "feedback": "Use two digits for the test for four. Use three digits for the test for eight."
     },
     {
       "id": "WHL-7.10/m7",
-      "did": "used the test for 4 when the question was about 8, or the test for 8 when it was about 4",
+      "did": "used the test for four instead of eight, or eight instead of four",
       "step": "WHL-7.10/s4",
       "reveals": [
         "WHL-7.10"
@@ -280,19 +280,6 @@
               },
               "display": "8",
               "mistakeId": "WHL-7.10/m4",
-              "reveals": [
-                "WHL-7.10"
-              ],
-              "failingStep": "WHL-7.10/s3"
-            },
-            {
-              "value": {
-                "t": "rat",
-                "n": 6,
-                "d": 1
-              },
-              "display": "6",
-              "mistakeId": "WHL-7.10/m1",
               "reveals": [
                 "WHL-7.10"
               ],

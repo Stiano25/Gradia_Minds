@@ -1,11 +1,12 @@
-import { Fragment, type CSSProperties } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Fragment, useEffect, type CSSProperties } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { LearnerCard } from '@/components/learner/cards/LearnerCard'
 import type { CardInfo } from '@/components/learner/cards/cardData'
-import type { HomeLesson, HomeView } from '@/components/learner/home/homeData'
+import type { HomeLesson, HomeView, RouteStop } from '@/components/learner/home/homeData'
 import { useAuthStore } from '@/store/useAuthStore'
 import { isGrade7to9 } from '@/lib/complexityBands'
 import { clearResume } from '@/pages/learner/player/resumeStore'
+import { GhostButton, MainButton } from '@/components/ui/MainButton'
 
 export type { NextTaskPayload, NextTaskResponse, NextNodeTask } from '@/components/learner/home/homeData'
 
@@ -23,19 +24,17 @@ const Curl = () => (
   </svg>
 )
 
-const ArrowChip = () => (
-  <span className="lh-chip" aria-hidden>
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-      <path d="M4 10h11M10.5 5l5 5-5 5" stroke="#05BE55" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  </span>
-)
-
 const Note = ({ tone, children }: { tone: 'yellow' | 'green'; children: string }) => (
   <p className="lh-note" data-tone={tone}>
     <Curl />
     {children}
   </p>
+)
+
+const RouteArrow = () => (
+  <svg width="18" height="10" viewBox="0 0 18 10">
+    <path d="M1 5h14M11 1l4 4-4 4" stroke="#5a5669" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
 )
 
 const RouteStrip = ({ lesson }: { lesson: HomeLesson }) => (
@@ -44,14 +43,29 @@ const RouteStrip = ({ lesson }: { lesson: HomeLesson }) => (
       <Fragment key={stop.key}>
         {i > 0 ? (
           <li className="lh-rarrow" aria-hidden>
-            <svg width="18" height="10" viewBox="0 0 18 10">
-              <path d="M1 5h14M11 1l4 4-4 4" stroke="#5a5669" strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            <RouteArrow />
           </li>
         ) : null}
         <li className="lh-rstop" style={{ opacity: stop.opacity }} aria-current={stop.current ? 'step' : undefined}>
           <LearnerCard familyId={stop.familyId} state={stop.state} size="mini" />
           <span className="lh-rlabel">{stop.title}</span>
+        </li>
+      </Fragment>
+    ))}
+  </ol>
+)
+
+/** Wide screens: the path carries on to the right of today's card. Hidden on phones and portrait tablets. */
+const AheadLine = ({ stops }: { stops: RouteStop[] }) => (
+  <ol className="lh-ahead" aria-label="What comes after">
+    {stops.map((stop) => (
+      <Fragment key={stop.key}>
+        <li className="lh-aarrow" aria-hidden>
+          <RouteArrow />
+        </li>
+        <li className="lh-astop">
+          <LearnerCard familyId={stop.familyId} state={stop.state} size="mini" />
+          <span className="lh-alabel">{stop.title}</span>
         </li>
       </Fragment>
     ))}
@@ -67,22 +81,28 @@ const LessonBody = ({ lesson }: { lesson: HomeLesson }) => {
   return (
     <>
       <h1 className="lh-h">Up next for you</h1>
-      <div className="lh-cardwrap">
-        <LearnerCard familyId={lesson.familyId} state={lesson.state} size="large" title={lesson.title} meta={lesson.meta} bar={lesson.bar} />
+      <div className="lh-split">
+        <div className="lh-today">
+          <div className="lh-cardwrap">
+            <LearnerCard familyId={lesson.familyId} state={lesson.state} size="large" title={lesson.title} meta={lesson.meta} bar={lesson.bar} />
+          </div>
+          <Note tone={lesson.noteTone}>{lesson.note}</Note>
+        </div>
+        <div className="lh-side">
+          <div className="lh-act">
+            <MainButton to={lesson.href} className="lh-go" data-main>
+              {lesson.button}
+            </MainButton>
+            {lesson.restartId ? (
+              <GhostButton className="lh-ghostbtn" onClick={startAgain}>
+                Start again
+              </GhostButton>
+            ) : null}
+          </div>
+          {lesson.route.length > 1 ? <RouteStrip lesson={lesson} /> : null}
+          {lesson.ahead?.length ? <AheadLine stops={lesson.ahead} /> : null}
+        </div>
       </div>
-      <Note tone={lesson.noteTone}>{lesson.note}</Note>
-      <div className="lh-act">
-        <Link to={lesson.href} className="lh-go lh-go-fw">
-          <span>{lesson.button}</span>
-          <ArrowChip />
-        </Link>
-        {lesson.restartId ? (
-          <button type="button" className="lh-ghostbtn" onClick={startAgain}>
-            Start again
-          </button>
-        ) : null}
-      </div>
-      {lesson.route.length > 1 ? <RouteStrip lesson={lesson} /> : null}
     </>
   )
 }
@@ -100,21 +120,26 @@ const NoneBody = ({ cards, count }: { cards: CardInfo[]; count: number | null })
   return (
     <>
       <h1 className="lh-h">You've done every lesson for now</h1>
-      {fan.length > 0 ? (
-        <div className="lh-fan" aria-hidden>
-          {fan.map((c, i) => (
-            <div key={c.key} className="lh-fan-card" style={fanStyle(i, fan.length)}>
-              <LearnerCard familyId={c.familyId} state={c.state} size="grid" />
+      <div className="lh-split" data-none>
+        <div className="lh-today">
+          {fan.length > 0 ? (
+            <div className="lh-fan" aria-hidden>
+              {fan.map((c, i) => (
+                <div key={c.key} className="lh-fan-card" style={fanStyle(i, fan.length)}>
+                  <LearnerCard familyId={c.familyId} state={c.state} size="grid" />
+                </div>
+              ))}
             </div>
-          ))}
+          ) : null}
+          <Note tone="yellow">{count !== null && count > 0 ? `${count} ${count === 1 ? 'card' : 'cards'} so far. New lessons are on the way.` : 'New lessons are on the way.'}</Note>
         </div>
-      ) : null}
-      <Note tone="yellow">{count !== null && count > 0 ? `${count} ${count === 1 ? 'card' : 'cards'} so far. New lessons are on the way.` : 'New lessons are on the way.'}</Note>
-      <div className="lh-act">
-        <Link to={isGrade7to9(grade) ? '/learner/lessons' : '/learner/learn'} className="lh-go lh-go-fw">
-          <span>See your lessons</span>
-          <ArrowChip />
-        </Link>
+        <div className="lh-side">
+          <div className="lh-act">
+            <MainButton to={isGrade7to9(grade) ? '/learner/lessons' : '/learner/learn'} className="lh-go" data-main>
+              See your lessons
+            </MainButton>
+          </div>
+        </div>
       </div>
     </>
   )
@@ -131,12 +156,9 @@ const LoadingBody = () => (
       </div>
     </div>
     <div className="lh-act lh-act-low">
-      <button type="button" className="lh-go lh-go-off" disabled>
+      <MainButton className="lh-go" disabled>
         Start lesson
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>
-          <path d="M4 10h11M10.5 5l5 5-5 5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </button>
+      </MainButton>
     </div>
   </>
 )
@@ -153,14 +175,32 @@ const ErrorBody = ({ onRetry }: { onRetry: () => void }) => (
       </div>
     </div>
     <div className="lh-act lh-act-low">
-      <button type="button" className="lh-go" onClick={onRetry}>
+      <MainButton className="lh-go" arrow={false} onClick={onRetry} data-main>
         Try again
-      </button>
+      </MainButton>
     </div>
   </>
 )
 
+/** Enter anywhere on the page presses the green button, unless something else has the keyboard or a sheet is open. */
+const useEnterIsMain = () => {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Enter' || e.repeat || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return
+      if ((e.target as HTMLElement | null)?.closest?.('a, button, input, select, textarea, [role="button"]')) return
+      if (document.querySelector('[role="dialog"], [role="alertdialog"], [aria-modal="true"]')) return
+      const main = document.querySelector<HTMLElement>('.lh-home [data-main]')
+      if (!main) return
+      e.preventDefault()
+      main.click()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+}
+
 export const QuestNextCard = ({ view, onRetry }: { view: HomeView; onRetry: () => void }) => {
+  useEnterIsMain()
   if (view.kind === 'load') return <LoadingBody />
   if (view.kind === 'err') return <ErrorBody onRetry={onRetry} />
   if (view.kind === 'none') return <NoneBody cards={view.cards} count={view.count} />

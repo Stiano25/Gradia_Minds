@@ -39,10 +39,10 @@ const node = {
   ],
   // Mistake map (node level). Every wrong answer below is produced by code from the numbers.
   mistakes: {
-    [M(1)]: { id: M(1), did: 'wrote 0.001 as 10³ (lost the minus)', step: S(1), reveals: ['POW-9.08'], feedback: '10³ is 1000. 0.001 is a thousandth, below 1. Which index flips it to 1/1000?' },
-    [M(2)]: { id: M(2), did: 'counted the zeros after the point (two)', step: S(1), reveals: ['DEC-7.01'], feedback: '0.001 = 1/1000. How many 10s are in 1000?' },
-    [M(3)]: { id: M(3), did: 'counted every digit instead of the number of tens', step: S(1), reveals: ['DEC-7.01'], feedback: '10⁻⁴ is 0.0001, one place too small. Which power gives this number?' },
-    [M(4)]: { id: M(4), did: 'took the reciprocal of the log instead of a negative index', step: S(2), reveals: ['POW-9.08'], feedback: 'The index of 1/10³ is −3, not 1/3. The log is the index.' },
+    [M(1)]: { id: M(1), did: 'got the sign of a log wrong', step: S(1), reveals: ['POW-9.08'], feedback: 'Check the sign of each log. A number below one has a negative log. A number above one has a positive log.' },
+    [M(2)]: { id: M(2), did: 'counted only the zeros after the decimal point', step: S(1), reveals: ['DEC-7.01'], feedback: 'Write the small number as one over a power of ten. Count the tens on the bottom.' },
+    [M(3)]: { id: M(3), did: 'counted every digit instead of the number of tens', step: S(1), reveals: ['DEC-7.01'], feedback: 'Do not count the digits. Count how many times ten is multiplied, or divided, to make the number.' },
+    [M(4)]: { id: M(4), did: 'wrote one over the index instead of the index', step: S(2), reveals: ['POW-9.08'], feedback: 'The log is the index itself. Do not write one over it.' },
   },
   templates: [
     // ---------------- easy (4) ----------------

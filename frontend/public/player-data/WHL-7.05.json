@@ -69,6 +69,10 @@
       ]
     },
     {
+      "steps": [
+        "s1",
+        "s2"
+      ],
       "instruction": "Find the gaps. Press the buttons.",
       "reveal": [
         {
@@ -107,9 +111,12 @@
       ]
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Check. The gap stays the same.",
       "check": {
-        "question": "What is the gap between neighbours?",
+        "question": "In 5, 9, 13, 17, ... what is the gap between neighbours?",
         "choices": [
           {
             "t": "4",
@@ -128,9 +135,12 @@
       }
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "Find the rule.",
       "check": {
-        "question": "What is the rule of this sequence?",
+        "question": "What is the rule of 5, 9, 13, 17, ...?",
         "choices": [
           {
             "t": "Add 4",
@@ -149,6 +159,9 @@
       }
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "Use the rule. Press the buttons.",
       "reveal": [
         {
@@ -193,7 +206,7 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "Grace wrote 17 + 5 = 22. What is wrong?",
+        "question": "For 5, 9, 13, 17, Grace wrote 17 + 5 = 22. What is wrong?",
         "choices": [
           {
             "t": "The gap is 4, not 5",
@@ -253,6 +266,9 @@
       ]
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "Count the steps to a far term.",
       "check": {
         "question": "From term 1 to term 10, how many steps are there?",
@@ -274,7 +290,17 @@
       }
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "Jump to the 10th term. Press the buttons.",
+      "big": [
+        [
+          {
+            "t": "100, 94, 88, 82, ..."
+          }
+        ]
+      ],
       "reveal": [
         {
           "button": "9 steps of 6",
@@ -327,6 +353,9 @@
       }
     },
     {
+      "steps": [
+        "s4"
+      ],
       "instruction": "Ready to try alone?",
       "check": {
         "question": "In 4, 11, 18, 25, the rule is add 7. What comes next?",
@@ -533,31 +562,31 @@
   "mistakes": [
     {
       "id": "WHL-7.05/m1",
-      "did": "kept adding the first term, 4",
+      "did": "used the first term instead of the gap",
       "stepId": "WHL-7.05/s1",
       "prereqNodeId": "ROOT-number-patterns",
-      "feedback": "Adding the first term again is a guess. Work out the gap between neighbours and check it is the same each time."
+      "feedback": "The first term is not the gap. Work out the gap between neighbours and check it is the same each time."
     },
     {
       "id": "WHL-7.05/m2",
-      "did": "guessed doubling without testing it",
+      "did": "used a rule without testing it, such as doubling",
       "stepId": "WHL-7.05/s2",
       "prereqNodeId": null,
       "feedback": "Test your rule on the first pair of terms. Does it turn the first term into the second?"
     },
     {
       "id": "WHL-7.05/m3",
-      "did": "let the gap grow each time (8, then 9)",
+      "did": "let the gap grow each time",
       "stepId": "WHL-7.05/s3",
       "prereqNodeId": "ROOT-number-patterns",
       "feedback": "Look at the gaps so far. If they are all the same, why would the next one change?"
     },
     {
       "id": "WHL-7.05/m4",
-      "did": "jumped a whole gap twice, skipping a term",
+      "did": "counted one step too many or too few",
       "stepId": "WHL-7.05/s4",
       "prereqNodeId": null,
-      "feedback": "The next term is one step after the last term shown. How many steps did you take?"
+      "feedback": "Count your steps again. Each term is one step after the one before. Did you take one too many or too few?"
     }
   ],
   "nudges": [],
@@ -956,6 +985,12 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "43"
+        ],
+        "partials": [
+          "7"
         ]
       },
       {
@@ -1008,6 +1043,9 @@
               "WHL-7.05"
             ]
           }
+        ],
+        "partials": [
+          "6"
         ]
       },
       {
@@ -1072,6 +1110,12 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "201"
+        ],
+        "partials": [
+          "50"
         ]
       },
       {
@@ -1379,6 +1423,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "40"
         ]
       },
       {
@@ -1431,6 +1478,9 @@
               "WHL-7.05"
             ]
           }
+        ],
+        "partials": [
+          "2"
         ]
       },
       {
@@ -1534,6 +1584,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "9"
         ]
       },
       {
@@ -1586,6 +1639,12 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "63"
+        ],
+        "partials": [
+          "8"
         ]
       },
       {
@@ -1893,6 +1952,14 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "250",
+          "230",
+          "420"
+        ],
+        "partials": [
+          "40"
         ]
       },
       {
@@ -1996,6 +2063,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "9"
         ]
       },
       {
@@ -2060,6 +2130,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "30"
         ]
       },
       {
@@ -2175,6 +2248,14 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "260",
+          "240",
+          "520"
+        ],
+        "partials": [
+          "50"
         ]
       },
       {
@@ -2323,6 +2404,12 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "62"
+        ],
+        "partials": [
+          "6"
         ]
       },
       {
@@ -2483,6 +2570,12 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "207"
+        ],
+        "partials": [
+          "50"
         ]
       },
       {
@@ -2535,6 +2628,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "6"
         ]
       },
       {
@@ -2785,6 +2881,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "2"
         ]
       },
       {
@@ -3174,6 +3273,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "4"
         ]
       },
       {
@@ -3238,6 +3340,12 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "210"
+        ],
+        "partials": [
+          "20"
         ]
       },
       {
@@ -3290,6 +3398,12 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "73"
+        ],
+        "partials": [
+          "8"
         ]
       },
       {
@@ -3405,6 +3519,12 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "610"
+        ],
+        "partials": [
+          "20"
         ]
       },
       {
@@ -3667,6 +3787,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "20"
         ]
       },
       {
@@ -3815,6 +3938,9 @@
               "WHL-7.05"
             ]
           }
+        ],
+        "partials": [
+          "3"
         ]
       },
       {
@@ -3975,6 +4101,13 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "910",
+          "109"
+        ],
+        "partials": [
+          "30"
         ]
       },
       {
@@ -4135,6 +4268,13 @@
               "WHL-7.05"
             ]
           }
+        ],
+        "nearOk": [
+          "210",
+          "190"
+        ],
+        "partials": [
+          "50"
         ]
       },
       {
@@ -4187,6 +4327,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "7"
         ]
       },
       {
@@ -4335,6 +4478,9 @@
               "WHL-7.05"
             ]
           }
+        ],
+        "partials": [
+          "4"
         ]
       },
       {
@@ -4536,6 +4682,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "9"
         ]
       },
       {
@@ -4588,6 +4737,14 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "172",
+          "152",
+          "612"
+        ],
+        "partials": [
+          "3"
         ]
       },
       {
@@ -4640,6 +4797,13 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "415",
+          "395"
+        ],
+        "partials": [
+          "3"
         ]
       },
       {
@@ -4704,6 +4868,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "4"
         ]
       },
       {
@@ -4756,6 +4923,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "6"
         ]
       },
       {
@@ -4820,6 +4990,12 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "95"
+        ],
+        "partials": [
+          "6"
         ]
       },
       {
@@ -4873,6 +5049,12 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "67"
+        ],
+        "partials": [
+          "8"
         ]
       },
       {
@@ -4925,6 +5107,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "6"
         ]
       },
       {
@@ -4977,6 +5162,13 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "60",
+          "40"
+        ],
+        "partials": [
+          "3"
         ]
       },
       {
@@ -5029,6 +5221,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "4"
         ]
       },
       {
@@ -5081,6 +5276,12 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "72"
+        ],
+        "partials": [
+          "5"
         ]
       },
       {
@@ -5145,6 +5346,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "6"
         ]
       },
       {
@@ -5197,6 +5401,15 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "334",
+          "314",
+          "234",
+          "342"
+        ],
+        "partials": [
+          "3"
         ]
       },
       {
@@ -5249,6 +5462,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "6"
         ]
       },
       {
@@ -5301,6 +5517,14 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "253",
+          "233",
+          "423"
+        ],
+        "partials": [
+          "3"
         ]
       },
       {
@@ -5353,6 +5577,14 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "102",
+          "82",
+          "29"
+        ],
+        "partials": [
+          "7"
         ]
       },
       {
@@ -5405,6 +5637,14 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "103",
+          "83",
+          "39"
+        ],
+        "partials": [
+          "3"
         ]
       },
       {
@@ -5469,6 +5709,13 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "102",
+          "82"
+        ],
+        "partials": [
+          "9"
         ]
       },
       {
@@ -5522,6 +5769,12 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "64"
+        ],
+        "partials": [
+          "5"
         ]
       },
       {
@@ -5586,6 +5839,13 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "106",
+          "86"
+        ],
+        "partials": [
+          "9"
         ]
       },
       {
@@ -5639,6 +5899,14 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "127",
+          "107",
+          "171"
+        ],
+        "partials": [
+          "9"
         ]
       },
       {
@@ -5691,6 +5959,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "5"
         ]
       },
       {
@@ -5743,6 +6014,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "4"
         ]
       },
       {
@@ -5796,6 +6070,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "4"
         ]
       },
       {
@@ -5848,6 +6125,9 @@
               "WHL-7.05"
             ]
           }
+        ],
+        "partials": [
+          "2"
         ]
       },
       {
@@ -5900,6 +6180,9 @@
               "WHL-7.05"
             ]
           }
+        ],
+        "partials": [
+          "2"
         ]
       },
       {
@@ -5952,6 +6235,14 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "114",
+          "94",
+          "140"
+        ],
+        "partials": [
+          "3"
         ]
       },
       {
@@ -6016,6 +6307,12 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "100"
+        ],
+        "partials": [
+          "8"
         ]
       },
       {
@@ -6069,6 +6366,13 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "57",
+          "76"
+        ],
+        "partials": [
+          "7"
         ]
       },
       {
@@ -6121,6 +6425,13 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "76",
+          "68"
+        ],
+        "partials": [
+          "5"
         ]
       },
       {
@@ -6173,6 +6484,13 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "86",
+          "69"
+        ],
+        "partials": [
+          "5"
         ]
       },
       {
@@ -6225,6 +6543,14 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "91",
+          "71",
+          "18"
+        ],
+        "partials": [
+          "8"
         ]
       },
       {
@@ -6277,6 +6603,14 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "78",
+          "58",
+          "86"
+        ],
+        "partials": [
+          "7"
         ]
       },
       {
@@ -6329,6 +6663,14 @@
               "WHL-7.05"
             ]
           }
+        ],
+        "nearOk": [
+          "74",
+          "54",
+          "46"
+        ],
+        "partials": [
+          "2"
         ]
       },
       {
@@ -6382,6 +6724,14 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "108",
+          "88",
+          "89"
+        ],
+        "partials": [
+          "7"
         ]
       },
       {
@@ -6434,6 +6784,14 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "64",
+          "44",
+          "45"
+        ],
+        "partials": [
+          "6"
         ]
       },
       {
@@ -6498,6 +6856,12 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "88"
+        ],
+        "partials": [
+          "9"
         ]
       },
       {
@@ -6550,6 +6914,14 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "77",
+          "57",
+          "76"
+        ],
+        "partials": [
+          "6"
         ]
       },
       {
@@ -6603,6 +6975,13 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "86",
+          "67"
+        ],
+        "partials": [
+          "5"
         ]
       },
       {
@@ -6656,6 +7035,14 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "122",
+          "102",
+          "121"
+        ],
+        "partials": [
+          "7"
         ]
       },
       {
@@ -6708,6 +7095,12 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "94"
+        ],
+        "partials": [
+          "7"
         ]
       },
       {
@@ -6772,6 +7165,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "5"
         ]
       },
       {
@@ -6825,6 +7221,12 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "71"
+        ],
+        "partials": [
+          "4"
         ]
       },
       {
@@ -6877,6 +7279,12 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "12"
+        ],
+        "partials": [
+          "5"
         ]
       },
       {
@@ -6930,6 +7338,13 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "124",
+          "141"
+        ],
+        "partials": [
+          "8"
         ]
       },
       {
@@ -6982,6 +7397,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "8"
         ]
       },
       {
@@ -7035,6 +7453,12 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "100"
+        ],
+        "partials": [
+          "8"
         ]
       },
       {
@@ -7087,6 +7511,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "7"
         ]
       },
       {
@@ -7151,6 +7578,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "6"
         ]
       },
       {
@@ -7204,6 +7634,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "4"
         ]
       },
       {
@@ -7256,6 +7689,13 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "80",
+          "60"
+        ],
+        "partials": [
+          "3"
         ]
       },
       {
@@ -7309,6 +7749,12 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "53"
+        ],
+        "partials": [
+          "4"
         ]
       },
       {
@@ -7373,6 +7819,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "4"
         ]
       },
       {
@@ -7437,6 +7886,13 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "79",
+          "98"
+        ],
+        "partials": [
+          "8"
         ]
       },
       {
@@ -7490,6 +7946,12 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "46"
+        ],
+        "partials": [
+          "6"
         ]
       },
       {
@@ -7542,6 +8004,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "5"
         ]
       },
       {
@@ -7606,6 +8071,13 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "111",
+          "91"
+        ],
+        "partials": [
+          "9"
         ]
       },
       {
@@ -7650,6 +8122,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "6"
         ]
       },
       {
@@ -7714,6 +8189,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "8"
         ]
       },
       {
@@ -7766,6 +8244,12 @@
               "WHL-7.05"
             ]
           }
+        ],
+        "nearOk": [
+          "23"
+        ],
+        "partials": [
+          "2"
         ]
       }
     ],
@@ -7836,6 +8320,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "5"
         ]
       },
       {
@@ -7911,6 +8398,12 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "62"
+        ],
+        "partials": [
+          "5"
         ]
       },
       {
@@ -8156,6 +8649,12 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "72"
+        ],
+        "partials": [
+          "7"
         ]
       },
       {
@@ -8330,6 +8829,12 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "34"
+        ],
+        "partials": [
+          "7"
         ]
       },
       {
@@ -8387,6 +8892,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "2"
         ]
       },
       {
@@ -8451,6 +8959,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "2"
         ]
       },
       {
@@ -8519,6 +9030,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "3"
         ]
       },
       {
@@ -8594,6 +9108,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "3"
         ]
       },
       {
@@ -8722,6 +9239,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "2"
         ]
       },
       {
@@ -8786,6 +9306,13 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "61",
+          "41"
+        ],
+        "partials": [
+          "2"
         ]
       },
       {
@@ -8843,6 +9370,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "4"
         ]
       },
       {
@@ -8907,6 +9437,12 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "75"
+        ],
+        "partials": [
+          "4"
         ]
       },
       {
@@ -8975,6 +9511,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "3"
         ]
       },
       {
@@ -9050,6 +9589,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "3"
         ]
       },
       {
@@ -9286,6 +9828,12 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "93"
+        ],
+        "partials": [
+          "4"
         ]
       },
       {
@@ -9424,6 +9972,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "2"
         ]
       },
       {
@@ -9499,6 +10050,12 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "73"
+        ],
+        "partials": [
+          "2"
         ]
       },
       {
@@ -9638,6 +10195,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "2"
         ]
       },
       {
@@ -9713,6 +10273,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "2"
         ]
       },
       {
@@ -9841,6 +10404,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "2"
         ]
       },
       {
@@ -9905,6 +10471,14 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "67",
+          "47",
+          "75"
+        ],
+        "partials": [
+          "2"
         ]
       },
       {
@@ -10079,6 +10653,12 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "64"
+        ],
+        "partials": [
+          "7"
         ]
       },
       {
@@ -10244,6 +10824,13 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "55",
+          "56"
+        ],
+        "partials": [
+          "6"
         ]
       },
       {
@@ -10488,6 +11075,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "7"
         ]
       },
       {
@@ -10653,6 +11243,12 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "65"
+        ],
+        "partials": [
+          "7"
         ]
       },
       {
@@ -10888,6 +11484,12 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "64"
+        ],
+        "partials": [
+          "4"
         ]
       },
       {
@@ -11015,6 +11617,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "4"
         ]
       },
       {
@@ -11079,6 +11684,13 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "111",
+          "91"
+        ],
+        "partials": [
+          "4"
         ]
       },
       {
@@ -11143,6 +11755,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "2"
         ]
       },
       {
@@ -11317,6 +11932,12 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "nearOk": [
+          "63"
+        ],
+        "partials": [
+          "8"
         ]
       },
       {
@@ -11385,6 +12006,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "5"
         ]
       },
       {
@@ -11460,6 +12084,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "5"
         ]
       },
       {
@@ -11599,6 +12226,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "2"
         ]
       },
       {
@@ -11674,6 +12304,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "2"
         ]
       },
       {
@@ -11910,6 +12543,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "4"
         ]
       },
       {
@@ -12048,6 +12684,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "3"
         ]
       },
       {
@@ -12123,6 +12762,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "3"
         ]
       },
       {
@@ -12257,6 +12899,9 @@
               "ROOT-number-patterns"
             ]
           }
+        ],
+        "partials": [
+          "2"
         ]
       }
     ]

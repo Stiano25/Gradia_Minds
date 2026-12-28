@@ -16,24 +16,40 @@ export function useAutoFit(rootRef: RefObject<HTMLDivElement | null>, topRef: Re
       if (f >= 1) {
         top.style.removeProperty('zoom')
         top.style.removeProperty('min-height')
+        top.style.removeProperty('--fit')
       } else {
+        top.style.setProperty('--fit', String(f))
         top.style.setProperty('zoom', String(f))
         top.style.setProperty('min-height', `calc(100dvh / ${f})`)
       }
     }
+    // Question text stays full size unless the screen would not fit. 20px at the smallest zoom is still 16px on screen.
+    const PROMPT_MIN = 20
+    const overflows = () => root.scrollHeight > root.clientHeight
     const fit = () => {
+      // A recap already fitted above the sheet was laid out at this zoom: leave it (a resize clears the mark first).
+      if (top.querySelector('.tl-stage[data-tight]')) return
+      const prompts = [...top.querySelectorAll<HTMLElement>('.tl-prompt')]
+      prompts.forEach((el) => el.style.removeProperty('font-size'))
       if (!mq.matches) {
         apply(1)
         root.removeAttribute('data-fit')
         return
       }
+      // Reduced motion gives every property a tiny transition, which leaves the old size to be measured.
+      top.style.setProperty('transition', 'none', 'important')
       let f = 1
       apply(f)
-      while (root.scrollHeight > root.clientHeight + 1 && f > MIN + 0.001) {
+      for (const el of prompts) {
+        let px = Math.floor(parseFloat(getComputedStyle(el).fontSize))
+        while (overflows() && px > PROMPT_MIN) el.style.fontSize = `${--px}px`
+      }
+      while (overflows() && f > MIN + 0.001) {
         f = Math.round((f - STEP) * 100) / 100
         apply(f)
       }
-      root.setAttribute('data-fit', root.scrollHeight > root.clientHeight + 1 ? 'scroll' : String(f))
+      root.setAttribute('data-fit', overflows() ? 'scroll' : String(f))
+      top.style.removeProperty('transition')
     }
     const schedule = () => {
       cancelAnimationFrame(raf)

@@ -111,6 +111,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Quick check.",
       "check": {
         "question": "Adding a positive moves right. Taking away a positive moves which way?",
@@ -149,6 +152,10 @@
       }
     },
     {
+      "steps": [
+        "s3",
+        "s4"
+      ],
       "instruction": "Press the buttons to jump along the line.",
       "reveal": [
         {
@@ -197,6 +204,9 @@
       ]
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "Count jumps, not dots.",
       "check": {
         "question": "How many jumps did we make from 2 to −4?",
@@ -258,6 +268,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "Find the rule yourself.",
       "check": {
         "question": "Taking away a positive goes left. Taking away a negative goes which way?",
@@ -273,12 +286,15 @@
           },
           {
             "t": "Nowhere",
-            "why": "You still move 4 steps."
+            "why": "You still move. Only the direction changes."
           }
         ]
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Work out 3 − (−4). Press the buttons.",
       "reveal": [
         {
@@ -341,7 +357,7 @@
       }
     },
     {
-      "instruction": "[[Make]] 2 plus and 6 minus counters. Then Done.",
+      "instruction": "[[Make]] the answer to 2 − 6 with counters. Then Done.",
       "counters": {
         "mode": "check",
         "groups": 4,
@@ -598,31 +614,31 @@
   "mistakes": [
     {
       "id": "INT-8.04/m1",
-      "did": "treated it as 4 − 3, or moved right from −3",
+      "did": "moved the wrong way for the number you take away",
       "stepId": "INT-8.04/s2",
       "prereqNodeId": "INT-8.03",
-      "feedback": "You take away 4, a positive. Which way does that move you?"
+      "feedback": "Taking away a positive goes left. Taking away a negative goes right."
     },
     {
       "id": "INT-8.04/m2",
-      "did": "ignored the minus on 3 and worked out 3 − 4",
+      "did": "ignored the minus sign on the first number",
       "stepId": "INT-8.04/s1",
       "prereqNodeId": "INT-8.02",
-      "feedback": "Where does the dot start? Is −3 left or right of 0?"
+      "feedback": "Where does the dot start? Is the first number left or right of zero?"
     },
     {
       "id": "INT-8.04/m3",
-      "did": "added the sizes 3 + 4 and lost the sign",
+      "did": "added the two sizes and lost the sign",
       "stepId": "INT-8.04/s4",
       "prereqNodeId": "INT-8.02",
-      "feedback": "Which side of 0 did you finish? Is your answer less than −3?"
+      "feedback": "Which side of zero did you finish? Check which way you moved."
     },
     {
       "id": "INT-8.04/m4",
-      "did": "counted the starting dot as step 1, so moved only 3 steps",
+      "did": "counted the starting dot as a step, so moved one step too few",
       "stepId": "INT-8.04/s3",
       "prereqNodeId": "ROOT-whole-number-line",
-      "feedback": "Count jumps, not dots. 4 jumps left from −3 lands where?"
+      "feedback": "Count the jumps, not the dots. Do not count where you start."
     }
   ],
   "nudges": [],
@@ -3922,6 +3938,9 @@
               "ROOT-whole-number-line"
             ]
           }
+        ],
+        "nearOk": [
+          "12"
         ]
       },
       {
@@ -4392,6 +4411,9 @@
               "ROOT-whole-number-line"
             ]
           }
+        ],
+        "nearOk": [
+          "32"
         ]
       },
       {
@@ -6531,6 +6553,9 @@
               "ROOT-whole-number-line"
             ]
           }
+        ],
+        "nearOk": [
+          "82"
         ]
       },
       {
@@ -6603,6 +6628,9 @@
               "INT-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "-73"
         ]
       },
       {
@@ -6851,20 +6879,20 @@
       },
       {
         "id": "INT-8.04/f4-01.1",
-        "prompt": "Ruth's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 10 from her. Work out (−50) − (−10) to find her new money position. Type it as an integer, without the units.",
+        "prompt": "Mary's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 20 from her. Work out (−50) − (−20) to find her new money position. Type it as an integer, without the units.",
         "group": "INT-8.04/f4-01",
         "part": 1,
         "parts": 2,
-        "stem": "Ruth's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
+        "stem": "Mary's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
         "context": "cancelled-debt",
-        "answer": "-40",
+        "answer": "-30",
         "accepted": [
-          "-40",
-          "−40",
-          "-40.0",
-          "−40.0",
-          "-40.00",
-          "−40.00"
+          "-30",
+          "−30",
+          "-30.0",
+          "−30.0",
+          "-30.00",
+          "−30.00"
         ],
         "form": null,
         "unit": {
@@ -6878,21 +6906,21 @@
         },
         "whys": {
           "INT-8.04/s1": "You put the dot at −50, on the left side of zero.",
-          "INT-8.04/s2": "You took away a negative, −10, so you moved right.",
-          "INT-8.04/s3": "You counted 10 jumps along the line.",
-          "INT-8.04/s4": "You landed on −40 and read its sign there."
+          "INT-8.04/s2": "You took away a negative, −20, so you moved right.",
+          "INT-8.04/s3": "You counted 20 jumps along the line.",
+          "INT-8.04/s4": "You landed on −30 and read its sign there."
         },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
           "50",
           "50",
-          "10",
+          "20",
           "50",
-          "10"
+          "20"
         ],
         "distractors": [
           {
-            "value": "-60",
+            "value": "-70",
             "mistakeId": "INT-8.04/m1",
             "failingStep": "INT-8.04/s2",
             "reveals": [
@@ -6900,7 +6928,7 @@
             ]
           },
           {
-            "value": "60",
+            "value": "70",
             "mistakeId": "INT-8.04/m2",
             "failingStep": "INT-8.04/s1",
             "reveals": [
@@ -6908,7 +6936,7 @@
             ]
           },
           {
-            "value": "-41",
+            "value": "-31",
             "mistakeId": "INT-8.04/m4",
             "failingStep": "INT-8.04/s3",
             "reveals": [
@@ -6919,24 +6947,26 @@
       },
       {
         "id": "INT-8.04/f4-01.2",
-        "prompt": "Ruth's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(b) Then a friend takes away another debt of KSh 50. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Mary's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(b) Then a friend takes away another debt of KSh 20. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
         "group": "INT-8.04/f4-01",
         "part": 2,
         "parts": 2,
-        "stem": "Ruth's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
+        "stem": "Mary's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
         "earlier": [
           {
-            "prompt": "(a) The shop takes away a debt of KSh 10 from her. Work out (−50) − (−10) to find her new money position.",
-            "answer": "-40"
+            "prompt": "(a) The shop takes away a debt of KSh 20 from her. Work out (−50) − (−20) to find her new money position.",
+            "answer": "-30"
           }
         ],
         "context": "cancelled-debt",
-        "answer": "10",
+        "answer": "-10",
         "accepted": [
-          "10",
-          "10.0",
-          "+10",
-          "10.00"
+          "-10",
+          "−10",
+          "-10.0",
+          "−10.0",
+          "-10.00",
+          "−10.00"
         ],
         "form": null,
         "unit": {
@@ -6949,21 +6979,21 @@
           ]
         },
         "whys": {
-          "INT-8.04/s1": "You put the dot at −40, on the left side of zero.",
-          "INT-8.04/s2": "You took away a negative, −50, so you moved right.",
-          "INT-8.04/s3": "You counted 50 jumps along the line.",
-          "INT-8.04/s4": "You landed on 10 and read its sign there."
+          "INT-8.04/s1": "You put the dot at −30, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −20, so you moved right.",
+          "INT-8.04/s3": "You counted 20 jumps along the line.",
+          "INT-8.04/s4": "You landed on −10 and read its sign there."
         },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
           "50",
           "50",
-          "40",
-          "50"
+          "30",
+          "20"
         ],
         "distractors": [
           {
-            "value": "-90",
+            "value": "-50",
             "mistakeId": "INT-8.04/m1",
             "failingStep": "INT-8.04/s2",
             "reveals": [
@@ -6971,7 +7001,7 @@
             ]
           },
           {
-            "value": "9",
+            "value": "-11",
             "mistakeId": "INT-8.04/m4",
             "failingStep": "INT-8.04/s3",
             "reveals": [
@@ -6979,7 +7009,7 @@
             ]
           },
           {
-            "value": "90",
+            "value": "50",
             "mistakeId": "INT-8.04/m3",
             "failingStep": "INT-8.04/s4",
             "reveals": [
@@ -6990,20 +7020,20 @@
       },
       {
         "id": "INT-8.04/f5-01.1",
-        "prompt": "Sarah's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 40 from her. Work out (−80) − (−40) to find her new money position. Type it as an integer, without the units.",
+        "prompt": "Ruth's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 20 from her. Work out (−80) − (−20) to find her new money position. Type it as an integer, without the units.",
         "group": "INT-8.04/f5-01",
         "part": 1,
         "parts": 2,
-        "stem": "Sarah's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
+        "stem": "Ruth's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
         "context": "cancelled-debt",
-        "answer": "-40",
+        "answer": "-60",
         "accepted": [
-          "-40",
-          "−40",
-          "-40.0",
-          "−40.0",
-          "-40.00",
-          "−40.00"
+          "-60",
+          "−60",
+          "-60.0",
+          "−60.0",
+          "-60.00",
+          "−60.00"
         ],
         "form": null,
         "unit": {
@@ -7017,21 +7047,21 @@
         },
         "whys": {
           "INT-8.04/s1": "You put the dot at −80, on the left side of zero.",
-          "INT-8.04/s2": "You took away a negative, −40, so you moved right.",
-          "INT-8.04/s3": "You counted 40 jumps along the line.",
-          "INT-8.04/s4": "You landed on −40 and read its sign there."
+          "INT-8.04/s2": "You took away a negative, −20, so you moved right.",
+          "INT-8.04/s3": "You counted 20 jumps along the line.",
+          "INT-8.04/s4": "You landed on −60 and read its sign there."
         },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
           "80",
           "80",
-          "40",
+          "20",
           "80",
-          "40"
+          "20"
         ],
         "distractors": [
           {
-            "value": "-120",
+            "value": "-100",
             "mistakeId": "INT-8.04/m1",
             "failingStep": "INT-8.04/s2",
             "reveals": [
@@ -7039,7 +7069,7 @@
             ]
           },
           {
-            "value": "120",
+            "value": "100",
             "mistakeId": "INT-8.04/m2",
             "failingStep": "INT-8.04/s1",
             "reveals": [
@@ -7047,7 +7077,7 @@
             ]
           },
           {
-            "value": "-41",
+            "value": "-61",
             "mistakeId": "INT-8.04/m4",
             "failingStep": "INT-8.04/s3",
             "reveals": [
@@ -7058,23 +7088,26 @@
       },
       {
         "id": "INT-8.04/f5-01.2",
-        "prompt": "Sarah's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(b) Then a friend takes away another debt of KSh 40. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Ruth's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(b) Then a friend takes away another debt of KSh 40. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
         "group": "INT-8.04/f5-01",
         "part": 2,
         "parts": 2,
-        "stem": "Sarah's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
+        "stem": "Ruth's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
         "earlier": [
           {
-            "prompt": "(a) The shop takes away a debt of KSh 40 from her. Work out (−80) − (−40) to find her new money position.",
-            "answer": "-40"
+            "prompt": "(a) The shop takes away a debt of KSh 20 from her. Work out (−80) − (−20) to find her new money position.",
+            "answer": "-60"
           }
         ],
         "context": "cancelled-debt",
-        "answer": "0",
+        "answer": "-20",
         "accepted": [
-          "0",
-          "0.0",
-          "0.00"
+          "-20",
+          "−20",
+          "-20.0",
+          "−20.0",
+          "-20.00",
+          "−20.00"
         ],
         "form": null,
         "unit": {
@@ -7087,21 +7120,21 @@
           ]
         },
         "whys": {
-          "INT-8.04/s1": "You put the dot at −40, on the left side of zero.",
+          "INT-8.04/s1": "You put the dot at −60, on the left side of zero.",
           "INT-8.04/s2": "You took away a negative, −40, so you moved right.",
           "INT-8.04/s3": "You counted 40 jumps along the line.",
-          "INT-8.04/s4": "You landed on 0 and read its sign there."
+          "INT-8.04/s4": "You landed on −20 and read its sign there."
         },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
           "80",
           "80",
-          "40",
+          "60",
           "40"
         ],
         "distractors": [
           {
-            "value": "-80",
+            "value": "-100",
             "mistakeId": "INT-8.04/m1",
             "failingStep": "INT-8.04/s2",
             "reveals": [
@@ -7109,7 +7142,7 @@
             ]
           },
           {
-            "value": "-1",
+            "value": "-21",
             "mistakeId": "INT-8.04/m4",
             "failingStep": "INT-8.04/s3",
             "reveals": [
@@ -7117,7 +7150,7 @@
             ]
           },
           {
-            "value": "80",
+            "value": "100",
             "mistakeId": "INT-8.04/m3",
             "failingStep": "INT-8.04/s4",
             "reveals": [
@@ -7259,20 +7292,20 @@
       },
       {
         "id": "INT-8.04/f7-01.1",
-        "prompt": "Faith's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 40 from her. Work out (−60) − (−40) to find her new money position. Type it as an integer, without the units.",
+        "prompt": "Ruth's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 30 from her. Work out (−60) − (−30) to find her new money position. Type it as an integer, without the units.",
         "group": "INT-8.04/f7-01",
         "part": 1,
         "parts": 2,
-        "stem": "Faith's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
+        "stem": "Ruth's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
         "context": "cancelled-debt",
-        "answer": "-20",
+        "answer": "-30",
         "accepted": [
-          "-20",
-          "−20",
-          "-20.0",
-          "−20.0",
-          "-20.00",
-          "−20.00"
+          "-30",
+          "−30",
+          "-30.0",
+          "−30.0",
+          "-30.00",
+          "−30.00"
         ],
         "form": null,
         "unit": {
@@ -7286,21 +7319,21 @@
         },
         "whys": {
           "INT-8.04/s1": "You put the dot at −60, on the left side of zero.",
-          "INT-8.04/s2": "You took away a negative, −40, so you moved right.",
-          "INT-8.04/s3": "You counted 40 jumps along the line.",
-          "INT-8.04/s4": "You landed on −20 and read its sign there."
+          "INT-8.04/s2": "You took away a negative, −30, so you moved right.",
+          "INT-8.04/s3": "You counted 30 jumps along the line.",
+          "INT-8.04/s4": "You landed on −30 and read its sign there."
         },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
           "60",
           "60",
-          "40",
+          "30",
           "60",
-          "40"
+          "30"
         ],
         "distractors": [
           {
-            "value": "-100",
+            "value": "-90",
             "mistakeId": "INT-8.04/m1",
             "failingStep": "INT-8.04/s2",
             "reveals": [
@@ -7308,7 +7341,7 @@
             ]
           },
           {
-            "value": "100",
+            "value": "90",
             "mistakeId": "INT-8.04/m2",
             "failingStep": "INT-8.04/s1",
             "reveals": [
@@ -7316,7 +7349,7 @@
             ]
           },
           {
-            "value": "-21",
+            "value": "-31",
             "mistakeId": "INT-8.04/m4",
             "failingStep": "INT-8.04/s3",
             "reveals": [
@@ -7327,24 +7360,26 @@
       },
       {
         "id": "INT-8.04/f7-01.2",
-        "prompt": "Faith's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(b) Then a friend takes away another debt of KSh 60. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Ruth's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(b) Then a friend takes away another debt of KSh 20. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
         "group": "INT-8.04/f7-01",
         "part": 2,
         "parts": 2,
-        "stem": "Faith's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
+        "stem": "Ruth's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
         "earlier": [
           {
-            "prompt": "(a) The shop takes away a debt of KSh 40 from her. Work out (−60) − (−40) to find her new money position.",
-            "answer": "-20"
+            "prompt": "(a) The shop takes away a debt of KSh 30 from her. Work out (−60) − (−30) to find her new money position.",
+            "answer": "-30"
           }
         ],
         "context": "cancelled-debt",
-        "answer": "40",
+        "answer": "-10",
         "accepted": [
-          "40",
-          "40.0",
-          "+40",
-          "40.00"
+          "-10",
+          "−10",
+          "-10.0",
+          "−10.0",
+          "-10.00",
+          "−10.00"
         ],
         "form": null,
         "unit": {
@@ -7357,21 +7392,21 @@
           ]
         },
         "whys": {
-          "INT-8.04/s1": "You put the dot at −20, on the left side of zero.",
-          "INT-8.04/s2": "You took away a negative, −60, so you moved right.",
-          "INT-8.04/s3": "You counted 60 jumps along the line.",
-          "INT-8.04/s4": "You landed on 40 and read its sign there."
+          "INT-8.04/s1": "You put the dot at −30, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −20, so you moved right.",
+          "INT-8.04/s3": "You counted 20 jumps along the line.",
+          "INT-8.04/s4": "You landed on −10 and read its sign there."
         },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
           "60",
           "60",
-          "20",
-          "60"
+          "30",
+          "20"
         ],
         "distractors": [
           {
-            "value": "-80",
+            "value": "-50",
             "mistakeId": "INT-8.04/m1",
             "failingStep": "INT-8.04/s2",
             "reveals": [
@@ -7379,7 +7414,7 @@
             ]
           },
           {
-            "value": "39",
+            "value": "-11",
             "mistakeId": "INT-8.04/m4",
             "failingStep": "INT-8.04/s3",
             "reveals": [
@@ -7387,7 +7422,7 @@
             ]
           },
           {
-            "value": "80",
+            "value": "50",
             "mistakeId": "INT-8.04/m3",
             "failingStep": "INT-8.04/s4",
             "reveals": [
@@ -7398,20 +7433,20 @@
       },
       {
         "id": "INT-8.04/f8-01.1",
-        "prompt": "Sarah's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 30 from her. Work out (−50) − (−30) to find her new money position. Type it as an integer, without the units.",
+        "prompt": "Sarah's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 10 from her. Work out (−50) − (−10) to find her new money position. Type it as an integer, without the units.",
         "group": "INT-8.04/f8-01",
         "part": 1,
         "parts": 2,
         "stem": "Sarah's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
         "context": "cancelled-debt",
-        "answer": "-20",
+        "answer": "-40",
         "accepted": [
-          "-20",
-          "−20",
-          "-20.0",
-          "−20.0",
-          "-20.00",
-          "−20.00"
+          "-40",
+          "−40",
+          "-40.0",
+          "−40.0",
+          "-40.00",
+          "−40.00"
         ],
         "form": null,
         "unit": {
@@ -7425,21 +7460,21 @@
         },
         "whys": {
           "INT-8.04/s1": "You put the dot at −50, on the left side of zero.",
-          "INT-8.04/s2": "You took away a negative, −30, so you moved right.",
-          "INT-8.04/s3": "You counted 30 jumps along the line.",
-          "INT-8.04/s4": "You landed on −20 and read its sign there."
+          "INT-8.04/s2": "You took away a negative, −10, so you moved right.",
+          "INT-8.04/s3": "You counted 10 jumps along the line.",
+          "INT-8.04/s4": "You landed on −40 and read its sign there."
         },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
           "50",
           "50",
-          "30",
+          "10",
           "50",
-          "30"
+          "10"
         ],
         "distractors": [
           {
-            "value": "-80",
+            "value": "-60",
             "mistakeId": "INT-8.04/m1",
             "failingStep": "INT-8.04/s2",
             "reveals": [
@@ -7447,7 +7482,7 @@
             ]
           },
           {
-            "value": "80",
+            "value": "60",
             "mistakeId": "INT-8.04/m2",
             "failingStep": "INT-8.04/s1",
             "reveals": [
@@ -7455,7 +7490,7 @@
             ]
           },
           {
-            "value": "-21",
+            "value": "-41",
             "mistakeId": "INT-8.04/m4",
             "failingStep": "INT-8.04/s3",
             "reveals": [
@@ -7466,23 +7501,26 @@
       },
       {
         "id": "INT-8.04/f8-01.2",
-        "prompt": "Sarah's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(b) Then a friend takes away another debt of KSh 20. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Sarah's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(b) Then a friend takes away another debt of KSh 10. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
         "group": "INT-8.04/f8-01",
         "part": 2,
         "parts": 2,
         "stem": "Sarah's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
         "earlier": [
           {
-            "prompt": "(a) The shop takes away a debt of KSh 30 from her. Work out (−50) − (−30) to find her new money position.",
-            "answer": "-20"
+            "prompt": "(a) The shop takes away a debt of KSh 10 from her. Work out (−50) − (−10) to find her new money position.",
+            "answer": "-40"
           }
         ],
         "context": "cancelled-debt",
-        "answer": "0",
+        "answer": "-30",
         "accepted": [
-          "0",
-          "0.0",
-          "0.00"
+          "-30",
+          "−30",
+          "-30.0",
+          "−30.0",
+          "-30.00",
+          "−30.00"
         ],
         "form": null,
         "unit": {
@@ -7495,21 +7533,21 @@
           ]
         },
         "whys": {
-          "INT-8.04/s1": "You put the dot at −20, on the left side of zero.",
-          "INT-8.04/s2": "You took away a negative, −20, so you moved right.",
-          "INT-8.04/s3": "You counted 20 jumps along the line.",
-          "INT-8.04/s4": "You landed on 0 and read its sign there."
+          "INT-8.04/s1": "You put the dot at −40, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −10, so you moved right.",
+          "INT-8.04/s3": "You counted 10 jumps along the line.",
+          "INT-8.04/s4": "You landed on −30 and read its sign there."
         },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
           "50",
           "50",
-          "20",
-          "20"
+          "40",
+          "10"
         ],
         "distractors": [
           {
-            "value": "-40",
+            "value": "-50",
             "mistakeId": "INT-8.04/m1",
             "failingStep": "INT-8.04/s2",
             "reveals": [
@@ -7517,7 +7555,7 @@
             ]
           },
           {
-            "value": "-1",
+            "value": "-31",
             "mistakeId": "INT-8.04/m4",
             "failingStep": "INT-8.04/s3",
             "reveals": [
@@ -7525,7 +7563,7 @@
             ]
           },
           {
-            "value": "40",
+            "value": "50",
             "mistakeId": "INT-8.04/m3",
             "failingStep": "INT-8.04/s4",
             "reveals": [
@@ -7720,6 +7758,9 @@
               "ROOT-whole-number-line"
             ]
           }
+        ],
+        "nearOk": [
+          "12"
         ]
       },
       {
@@ -7792,6 +7833,9 @@
               "INT-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "-52"
         ]
       },
       {
@@ -7849,6 +7893,9 @@
               "ROOT-whole-number-line"
             ]
           }
+        ],
+        "nearOk": [
+          "52"
         ]
       },
       {
@@ -7921,6 +7968,9 @@
               "INT-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "-43"
         ]
       },
       {
@@ -8167,6 +8217,9 @@
               "INT-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "-53"
         ]
       },
       {
@@ -8235,279 +8288,11 @@
       },
       {
         "id": "INT-8.04/f15-01.1",
-        "prompt": "Faith's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 20 from her. Work out (−70) − (−20) to find her new money position. Type it as an integer, without the units.",
+        "prompt": "Sarah's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 40 from her. Work out (−70) − (−40) to find her new money position. Type it as an integer, without the units.",
         "group": "INT-8.04/f15-01",
         "part": 1,
         "parts": 2,
-        "stem": "Faith's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
-        "context": "cancelled-debt",
-        "answer": "-50",
-        "accepted": [
-          "-50",
-          "−50",
-          "-50.0",
-          "−50.0",
-          "-50.00",
-          "−50.00"
-        ],
-        "form": null,
-        "unit": {
-          "want": "KSh",
-          "choices": [
-            "KSh",
-            "litres",
-            "kg",
-            "hours"
-          ]
-        },
-        "whys": {
-          "INT-8.04/s1": "You put the dot at −70, on the left side of zero.",
-          "INT-8.04/s2": "You took away a negative, −20, so you moved right.",
-          "INT-8.04/s3": "You counted 20 jumps along the line.",
-          "INT-8.04/s4": "You landed on −50 and read its sign there."
-        },
-        "templateId": "INT-8.04/t-exam-cancelled-debt",
-        "numbers": [
-          "70",
-          "70",
-          "20",
-          "70",
-          "20"
-        ],
-        "distractors": [
-          {
-            "value": "-90",
-            "mistakeId": "INT-8.04/m1",
-            "failingStep": "INT-8.04/s2",
-            "reveals": [
-              "INT-8.03"
-            ]
-          },
-          {
-            "value": "90",
-            "mistakeId": "INT-8.04/m2",
-            "failingStep": "INT-8.04/s1",
-            "reveals": [
-              "INT-8.02"
-            ]
-          },
-          {
-            "value": "-51",
-            "mistakeId": "INT-8.04/m4",
-            "failingStep": "INT-8.04/s3",
-            "reveals": [
-              "ROOT-whole-number-line"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "INT-8.04/f15-01.2",
-        "prompt": "Faith's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(b) Then a friend takes away another debt of KSh 60. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
-        "group": "INT-8.04/f15-01",
-        "part": 2,
-        "parts": 2,
-        "stem": "Faith's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
-        "earlier": [
-          {
-            "prompt": "(a) The shop takes away a debt of KSh 20 from her. Work out (−70) − (−20) to find her new money position.",
-            "answer": "-50"
-          }
-        ],
-        "context": "cancelled-debt",
-        "answer": "10",
-        "accepted": [
-          "10",
-          "10.0",
-          "+10",
-          "10.00"
-        ],
-        "form": null,
-        "unit": {
-          "want": "KSh",
-          "choices": [
-            "kg",
-            "KSh",
-            "hours",
-            "litres"
-          ]
-        },
-        "whys": {
-          "INT-8.04/s1": "You put the dot at −50, on the left side of zero.",
-          "INT-8.04/s2": "You took away a negative, −60, so you moved right.",
-          "INT-8.04/s3": "You counted 60 jumps along the line.",
-          "INT-8.04/s4": "You landed on 10 and read its sign there."
-        },
-        "templateId": "INT-8.04/t-exam-cancelled-debt",
-        "numbers": [
-          "70",
-          "70",
-          "50",
-          "60"
-        ],
-        "distractors": [
-          {
-            "value": "-110",
-            "mistakeId": "INT-8.04/m1",
-            "failingStep": "INT-8.04/s2",
-            "reveals": [
-              "INT-8.03"
-            ]
-          },
-          {
-            "value": "9",
-            "mistakeId": "INT-8.04/m4",
-            "failingStep": "INT-8.04/s3",
-            "reveals": [
-              "ROOT-whole-number-line"
-            ]
-          },
-          {
-            "value": "110",
-            "mistakeId": "INT-8.04/m3",
-            "failingStep": "INT-8.04/s4",
-            "reveals": [
-              "INT-8.02"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "INT-8.04/f16-01.1",
-        "prompt": "Sarah's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 80 from her. Work out (−50) − (−80) to find her new money position. Type it as an integer, without the units.",
-        "group": "INT-8.04/f16-01",
-        "part": 1,
-        "parts": 2,
-        "stem": "Sarah's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
-        "context": "cancelled-debt",
-        "answer": "30",
-        "accepted": [
-          "30",
-          "30.0",
-          "+30",
-          "30.00"
-        ],
-        "form": null,
-        "unit": {
-          "want": "KSh",
-          "choices": [
-            "KSh",
-            "litres",
-            "kg",
-            "hours"
-          ]
-        },
-        "whys": {
-          "INT-8.04/s1": "You put the dot at −50, on the left side of zero.",
-          "INT-8.04/s2": "You took away a negative, −80, so you moved right.",
-          "INT-8.04/s3": "You counted 80 jumps along the line.",
-          "INT-8.04/s4": "You landed on 30 and read its sign there."
-        },
-        "templateId": "INT-8.04/t-exam-cancelled-debt",
-        "numbers": [
-          "50",
-          "50",
-          "80",
-          "50",
-          "80"
-        ],
-        "distractors": [
-          {
-            "value": "-130",
-            "mistakeId": "INT-8.04/m1",
-            "failingStep": "INT-8.04/s2",
-            "reveals": [
-              "INT-8.03"
-            ]
-          },
-          {
-            "value": "130",
-            "mistakeId": "INT-8.04/m2",
-            "failingStep": "INT-8.04/s1",
-            "reveals": [
-              "INT-8.02"
-            ]
-          },
-          {
-            "value": "29",
-            "mistakeId": "INT-8.04/m4",
-            "failingStep": "INT-8.04/s3",
-            "reveals": [
-              "ROOT-whole-number-line"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "INT-8.04/f16-01.2",
-        "prompt": "Sarah's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(b) Then a friend takes away another debt of KSh 60. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
-        "group": "INT-8.04/f16-01",
-        "part": 2,
-        "parts": 2,
-        "stem": "Sarah's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
-        "earlier": [
-          {
-            "prompt": "(a) The shop takes away a debt of KSh 80 from her. Work out (−50) − (−80) to find her new money position.",
-            "answer": "30"
-          }
-        ],
-        "context": "cancelled-debt",
-        "answer": "90",
-        "accepted": [
-          "90",
-          "90.0",
-          "+90",
-          "90.00"
-        ],
-        "form": null,
-        "unit": {
-          "want": "KSh",
-          "choices": [
-            "kg",
-            "KSh",
-            "hours",
-            "litres"
-          ]
-        },
-        "whys": {
-          "INT-8.04/s1": "You put the dot at 30, on the right side of zero.",
-          "INT-8.04/s2": "You took away a negative, −60, so you moved right.",
-          "INT-8.04/s3": "You counted 60 jumps along the line.",
-          "INT-8.04/s4": "You landed on 90 and read its sign there."
-        },
-        "templateId": "INT-8.04/t-exam-cancelled-debt",
-        "numbers": [
-          "50",
-          "50",
-          "30",
-          "60"
-        ],
-        "distractors": [
-          {
-            "value": "-30",
-            "mistakeId": "INT-8.04/m1",
-            "failingStep": "INT-8.04/s2",
-            "reveals": [
-              "INT-8.03"
-            ]
-          },
-          {
-            "value": "89",
-            "mistakeId": "INT-8.04/m4",
-            "failingStep": "INT-8.04/s3",
-            "reveals": [
-              "ROOT-whole-number-line"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "INT-8.04/f17-01.1",
-        "prompt": "Sarah's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 30 from her. Work out (−60) − (−30) to find her new money position. Type it as an integer, without the units.",
-        "group": "INT-8.04/f17-01",
-        "part": 1,
-        "parts": 2,
-        "stem": "Sarah's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
+        "stem": "Sarah's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
         "context": "cancelled-debt",
         "answer": "-30",
         "accepted": [
@@ -8529,22 +8314,22 @@
           ]
         },
         "whys": {
-          "INT-8.04/s1": "You put the dot at −60, on the left side of zero.",
-          "INT-8.04/s2": "You took away a negative, −30, so you moved right.",
-          "INT-8.04/s3": "You counted 30 jumps along the line.",
+          "INT-8.04/s1": "You put the dot at −70, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −40, so you moved right.",
+          "INT-8.04/s3": "You counted 40 jumps along the line.",
           "INT-8.04/s4": "You landed on −30 and read its sign there."
         },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
-          "60",
-          "60",
-          "30",
-          "60",
-          "30"
+          "70",
+          "70",
+          "40",
+          "70",
+          "40"
         ],
         "distractors": [
           {
-            "value": "-90",
+            "value": "-110",
             "mistakeId": "INT-8.04/m1",
             "failingStep": "INT-8.04/s2",
             "reveals": [
@@ -8552,7 +8337,7 @@
             ]
           },
           {
-            "value": "90",
+            "value": "110",
             "mistakeId": "INT-8.04/m2",
             "failingStep": "INT-8.04/s1",
             "reveals": [
@@ -8570,25 +8355,27 @@
         ]
       },
       {
-        "id": "INT-8.04/f17-01.2",
-        "prompt": "Sarah's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(b) Then a friend takes away another debt of KSh 60. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
-        "group": "INT-8.04/f17-01",
+        "id": "INT-8.04/f15-01.2",
+        "prompt": "Sarah's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(b) Then a friend takes away another debt of KSh 20. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "group": "INT-8.04/f15-01",
         "part": 2,
         "parts": 2,
-        "stem": "Sarah's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
+        "stem": "Sarah's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
         "earlier": [
           {
-            "prompt": "(a) The shop takes away a debt of KSh 30 from her. Work out (−60) − (−30) to find her new money position.",
+            "prompt": "(a) The shop takes away a debt of KSh 40 from her. Work out (−70) − (−40) to find her new money position.",
             "answer": "-30"
           }
         ],
         "context": "cancelled-debt",
-        "answer": "30",
+        "answer": "-10",
         "accepted": [
-          "30",
-          "30.0",
-          "+30",
-          "30.00"
+          "-10",
+          "−10",
+          "-10.0",
+          "−10.0",
+          "-10.00",
+          "−10.00"
         ],
         "form": null,
         "unit": {
@@ -8602,16 +8389,230 @@
         },
         "whys": {
           "INT-8.04/s1": "You put the dot at −30, on the left side of zero.",
-          "INT-8.04/s2": "You took away a negative, −60, so you moved right.",
-          "INT-8.04/s3": "You counted 60 jumps along the line.",
-          "INT-8.04/s4": "You landed on 30 and read its sign there."
+          "INT-8.04/s2": "You took away a negative, −20, so you moved right.",
+          "INT-8.04/s3": "You counted 20 jumps along the line.",
+          "INT-8.04/s4": "You landed on −10 and read its sign there."
+        },
+        "templateId": "INT-8.04/t-exam-cancelled-debt",
+        "numbers": [
+          "70",
+          "70",
+          "30",
+          "20"
+        ],
+        "distractors": [
+          {
+            "value": "-50",
+            "mistakeId": "INT-8.04/m1",
+            "failingStep": "INT-8.04/s2",
+            "reveals": [
+              "INT-8.03"
+            ]
+          },
+          {
+            "value": "-11",
+            "mistakeId": "INT-8.04/m4",
+            "failingStep": "INT-8.04/s3",
+            "reveals": [
+              "ROOT-whole-number-line"
+            ]
+          },
+          {
+            "value": "50",
+            "mistakeId": "INT-8.04/m3",
+            "failingStep": "INT-8.04/s4",
+            "reveals": [
+              "INT-8.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "INT-8.04/f16-01.2",
+        "prompt": "Esther's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(b) Then a friend takes away another debt of KSh 30. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "group": "INT-8.04/f16-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Esther's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
+        "earlier": [
+          {
+            "prompt": "(a) The shop takes away a debt of KSh 10 from her. Work out (−50) − (−10) to find her new money position.",
+            "answer": "-40"
+          }
+        ],
+        "context": "cancelled-debt",
+        "answer": "-10",
+        "accepted": [
+          "-10",
+          "−10",
+          "-10.0",
+          "−10.0",
+          "-10.00",
+          "−10.00"
+        ],
+        "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −40, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −30, so you moved right.",
+          "INT-8.04/s3": "You counted 30 jumps along the line.",
+          "INT-8.04/s4": "You landed on −10 and read its sign there."
+        },
+        "templateId": "INT-8.04/t-exam-cancelled-debt",
+        "numbers": [
+          "50",
+          "50",
+          "40",
+          "30"
+        ],
+        "distractors": [
+          {
+            "value": "-70",
+            "mistakeId": "INT-8.04/m1",
+            "failingStep": "INT-8.04/s2",
+            "reveals": [
+              "INT-8.03"
+            ]
+          },
+          {
+            "value": "-11",
+            "mistakeId": "INT-8.04/m4",
+            "failingStep": "INT-8.04/s3",
+            "reveals": [
+              "ROOT-whole-number-line"
+            ]
+          },
+          {
+            "value": "70",
+            "mistakeId": "INT-8.04/m3",
+            "failingStep": "INT-8.04/s4",
+            "reveals": [
+              "INT-8.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "INT-8.04/f17-01.1",
+        "prompt": "Sarah's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 10 from her. Work out (−60) − (−10) to find her new money position. Type it as an integer, without the units.",
+        "group": "INT-8.04/f17-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Sarah's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
+        "context": "cancelled-debt",
+        "answer": "-50",
+        "accepted": [
+          "-50",
+          "−50",
+          "-50.0",
+          "−50.0",
+          "-50.00",
+          "−50.00"
+        ],
+        "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −60, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −10, so you moved right.",
+          "INT-8.04/s3": "You counted 10 jumps along the line.",
+          "INT-8.04/s4": "You landed on −50 and read its sign there."
         },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
           "60",
           "60",
-          "30",
-          "60"
+          "10",
+          "60",
+          "10"
+        ],
+        "distractors": [
+          {
+            "value": "-70",
+            "mistakeId": "INT-8.04/m1",
+            "failingStep": "INT-8.04/s2",
+            "reveals": [
+              "INT-8.03"
+            ]
+          },
+          {
+            "value": "70",
+            "mistakeId": "INT-8.04/m2",
+            "failingStep": "INT-8.04/s1",
+            "reveals": [
+              "INT-8.02"
+            ]
+          },
+          {
+            "value": "-51",
+            "mistakeId": "INT-8.04/m4",
+            "failingStep": "INT-8.04/s3",
+            "reveals": [
+              "ROOT-whole-number-line"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "INT-8.04/f17-01.2",
+        "prompt": "Sarah's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(b) Then a friend takes away another debt of KSh 40. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "group": "INT-8.04/f17-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Sarah's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
+        "earlier": [
+          {
+            "prompt": "(a) The shop takes away a debt of KSh 10 from her. Work out (−60) − (−10) to find her new money position.",
+            "answer": "-50"
+          }
+        ],
+        "context": "cancelled-debt",
+        "answer": "-10",
+        "accepted": [
+          "-10",
+          "−10",
+          "-10.0",
+          "−10.0",
+          "-10.00",
+          "−10.00"
+        ],
+        "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −50, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −40, so you moved right.",
+          "INT-8.04/s3": "You counted 40 jumps along the line.",
+          "INT-8.04/s4": "You landed on −10 and read its sign there."
+        },
+        "templateId": "INT-8.04/t-exam-cancelled-debt",
+        "numbers": [
+          "60",
+          "60",
+          "50",
+          "40"
         ],
         "distractors": [
           {
@@ -8623,7 +8624,7 @@
             ]
           },
           {
-            "value": "29",
+            "value": "-11",
             "mistakeId": "INT-8.04/m4",
             "failingStep": "INT-8.04/s3",
             "reveals": [
@@ -8812,6 +8813,9 @@
               "ROOT-whole-number-line"
             ]
           }
+        ],
+        "nearOk": [
+          "13"
         ]
       },
       {
@@ -8884,6 +8888,9 @@
               "INT-8.02"
             ]
           }
+        ],
+        "nearOk": [
+          "-93"
         ]
       },
       {
@@ -9076,11 +9083,11 @@
       },
       {
         "id": "INT-8.04/f22-01.1",
-        "prompt": "Esther's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 50 from her. Work out (−70) − (−50) to find her new money position. Type it as an integer, without the units.",
+        "prompt": "Faith's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 50 from her. Work out (−70) − (−50) to find her new money position. Type it as an integer, without the units.",
         "group": "INT-8.04/f22-01",
         "part": 1,
         "parts": 2,
-        "stem": "Esther's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
+        "stem": "Faith's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
         "context": "cancelled-debt",
         "answer": "-20",
         "accepted": [
@@ -9144,11 +9151,11 @@
       },
       {
         "id": "INT-8.04/f22-01.2",
-        "prompt": "Esther's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(b) Then a friend takes away another debt of KSh 20. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Faith's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(b) Then a friend takes away another debt of KSh 10. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
         "group": "INT-8.04/f22-01",
         "part": 2,
         "parts": 2,
-        "stem": "Esther's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
+        "stem": "Faith's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
         "earlier": [
           {
             "prompt": "(a) The shop takes away a debt of KSh 50 from her. Work out (−70) − (−50) to find her new money position.",
@@ -9156,11 +9163,14 @@
           }
         ],
         "context": "cancelled-debt",
-        "answer": "0",
+        "answer": "-10",
         "accepted": [
-          "0",
-          "0.0",
-          "0.00"
+          "-10",
+          "−10",
+          "-10.0",
+          "−10.0",
+          "-10.00",
+          "−10.00"
         ],
         "form": null,
         "unit": {
@@ -9174,20 +9184,20 @@
         },
         "whys": {
           "INT-8.04/s1": "You put the dot at −20, on the left side of zero.",
-          "INT-8.04/s2": "You took away a negative, −20, so you moved right.",
-          "INT-8.04/s3": "You counted 20 jumps along the line.",
-          "INT-8.04/s4": "You landed on 0 and read its sign there."
+          "INT-8.04/s2": "You took away a negative, −10, so you moved right.",
+          "INT-8.04/s3": "You counted 10 jumps along the line.",
+          "INT-8.04/s4": "You landed on −10 and read its sign there."
         },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
           "70",
           "70",
           "20",
-          "20"
+          "10"
         ],
         "distractors": [
           {
-            "value": "-40",
+            "value": "-30",
             "mistakeId": "INT-8.04/m1",
             "failingStep": "INT-8.04/s2",
             "reveals": [
@@ -9195,7 +9205,7 @@
             ]
           },
           {
-            "value": "-1",
+            "value": "-11",
             "mistakeId": "INT-8.04/m4",
             "failingStep": "INT-8.04/s3",
             "reveals": [
@@ -9203,7 +9213,7 @@
             ]
           },
           {
-            "value": "40",
+            "value": "30",
             "mistakeId": "INT-8.04/m3",
             "failingStep": "INT-8.04/s4",
             "reveals": [
@@ -9214,20 +9224,20 @@
       },
       {
         "id": "INT-8.04/f23-01.1",
-        "prompt": "Mary's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 30 from her. Work out (−80) − (−30) to find her new money position. Type it as an integer, without the units.",
+        "prompt": "Ruth's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 10 from her. Work out (−80) − (−10) to find her new money position. Type it as an integer, without the units.",
         "group": "INT-8.04/f23-01",
         "part": 1,
         "parts": 2,
-        "stem": "Mary's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
+        "stem": "Ruth's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
         "context": "cancelled-debt",
-        "answer": "-50",
+        "answer": "-70",
         "accepted": [
-          "-50",
-          "−50",
-          "-50.0",
-          "−50.0",
-          "-50.00",
-          "−50.00"
+          "-70",
+          "−70",
+          "-70.0",
+          "−70.0",
+          "-70.00",
+          "−70.00"
         ],
         "form": null,
         "unit": {
@@ -9241,21 +9251,21 @@
         },
         "whys": {
           "INT-8.04/s1": "You put the dot at −80, on the left side of zero.",
-          "INT-8.04/s2": "You took away a negative, −30, so you moved right.",
-          "INT-8.04/s3": "You counted 30 jumps along the line.",
-          "INT-8.04/s4": "You landed on −50 and read its sign there."
+          "INT-8.04/s2": "You took away a negative, −10, so you moved right.",
+          "INT-8.04/s3": "You counted 10 jumps along the line.",
+          "INT-8.04/s4": "You landed on −70 and read its sign there."
         },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
           "80",
           "80",
-          "30",
+          "10",
           "80",
-          "30"
+          "10"
         ],
         "distractors": [
           {
-            "value": "-110",
+            "value": "-90",
             "mistakeId": "INT-8.04/m1",
             "failingStep": "INT-8.04/s2",
             "reveals": [
@@ -9263,7 +9273,7 @@
             ]
           },
           {
-            "value": "110",
+            "value": "90",
             "mistakeId": "INT-8.04/m2",
             "failingStep": "INT-8.04/s1",
             "reveals": [
@@ -9271,7 +9281,7 @@
             ]
           },
           {
-            "value": "-51",
+            "value": "-71",
             "mistakeId": "INT-8.04/m4",
             "failingStep": "INT-8.04/s3",
             "reveals": [
@@ -9282,17 +9292,84 @@
       },
       {
         "id": "INT-8.04/f23-01.2",
-        "prompt": "Mary's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(b) Then a friend takes away another debt of KSh 10. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Ruth's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(b) Then a friend takes away another debt of KSh 10. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
         "group": "INT-8.04/f23-01",
         "part": 2,
         "parts": 2,
-        "stem": "Mary's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
+        "stem": "Ruth's money position is −80 (she owes KSh 80). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
         "earlier": [
           {
-            "prompt": "(a) The shop takes away a debt of KSh 30 from her. Work out (−80) − (−30) to find her new money position.",
-            "answer": "-50"
+            "prompt": "(a) The shop takes away a debt of KSh 10 from her. Work out (−80) − (−10) to find her new money position.",
+            "answer": "-70"
           }
         ],
+        "context": "cancelled-debt",
+        "answer": "-60",
+        "accepted": [
+          "-60",
+          "−60",
+          "-60.0",
+          "−60.0",
+          "-60.00",
+          "−60.00"
+        ],
+        "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "kg",
+            "KSh",
+            "hours",
+            "litres"
+          ]
+        },
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −70, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −10, so you moved right.",
+          "INT-8.04/s3": "You counted 10 jumps along the line.",
+          "INT-8.04/s4": "You landed on −60 and read its sign there."
+        },
+        "templateId": "INT-8.04/t-exam-cancelled-debt",
+        "numbers": [
+          "80",
+          "80",
+          "70",
+          "10"
+        ],
+        "distractors": [
+          {
+            "value": "-80",
+            "mistakeId": "INT-8.04/m1",
+            "failingStep": "INT-8.04/s2",
+            "reveals": [
+              "INT-8.03"
+            ]
+          },
+          {
+            "value": "-61",
+            "mistakeId": "INT-8.04/m4",
+            "failingStep": "INT-8.04/s3",
+            "reveals": [
+              "ROOT-whole-number-line"
+            ]
+          },
+          {
+            "value": "80",
+            "mistakeId": "INT-8.04/m3",
+            "failingStep": "INT-8.04/s4",
+            "reveals": [
+              "INT-8.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "INT-8.04/f24-01.1",
+        "prompt": "Faith's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 30 from her. Work out (−70) − (−30) to find her new money position. Type it as an integer, without the units.",
+        "group": "INT-8.04/f24-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Faith's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
         "context": "cancelled-debt",
         "answer": "-40",
         "accepted": [
@@ -9307,32 +9384,41 @@
         "unit": {
           "want": "KSh",
           "choices": [
-            "kg",
             "KSh",
-            "hours",
-            "litres"
+            "litres",
+            "kg",
+            "hours"
           ]
         },
         "whys": {
-          "INT-8.04/s1": "You put the dot at −50, on the left side of zero.",
-          "INT-8.04/s2": "You took away a negative, −10, so you moved right.",
-          "INT-8.04/s3": "You counted 10 jumps along the line.",
+          "INT-8.04/s1": "You put the dot at −70, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −30, so you moved right.",
+          "INT-8.04/s3": "You counted 30 jumps along the line.",
           "INT-8.04/s4": "You landed on −40 and read its sign there."
         },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
-          "80",
-          "80",
-          "50",
-          "10"
+          "70",
+          "70",
+          "30",
+          "70",
+          "30"
         ],
         "distractors": [
           {
-            "value": "-60",
+            "value": "-100",
             "mistakeId": "INT-8.04/m1",
             "failingStep": "INT-8.04/s2",
             "reveals": [
               "INT-8.03"
+            ]
+          },
+          {
+            "value": "100",
+            "mistakeId": "INT-8.04/m2",
+            "failingStep": "INT-8.04/s1",
+            "reveals": [
+              "INT-8.02"
             ]
           },
           {
@@ -9342,37 +9428,31 @@
             "reveals": [
               "ROOT-whole-number-line"
             ]
-          },
-          {
-            "value": "60",
-            "mistakeId": "INT-8.04/m3",
-            "failingStep": "INT-8.04/s4",
-            "reveals": [
-              "INT-8.02"
-            ]
           }
         ]
       },
       {
         "id": "INT-8.04/f24-01.2",
-        "prompt": "Faith's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(b) Then a friend takes away another debt of KSh 50. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Faith's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(b) Then a friend takes away another debt of KSh 30. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
         "group": "INT-8.04/f24-01",
         "part": 2,
         "parts": 2,
         "stem": "Faith's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
         "earlier": [
           {
-            "prompt": "(a) The shop takes away a debt of KSh 50 from her. Work out (−70) − (−50) to find her new money position.",
-            "answer": "-20"
+            "prompt": "(a) The shop takes away a debt of KSh 30 from her. Work out (−70) − (−30) to find her new money position.",
+            "answer": "-40"
           }
         ],
         "context": "cancelled-debt",
-        "answer": "30",
+        "answer": "-10",
         "accepted": [
-          "30",
-          "30.0",
-          "+30",
-          "30.00"
+          "-10",
+          "−10",
+          "-10.0",
+          "−10.0",
+          "-10.00",
+          "−10.00"
         ],
         "form": null,
         "unit": {
@@ -9385,17 +9465,17 @@
           ]
         },
         "whys": {
-          "INT-8.04/s1": "You put the dot at −20, on the left side of zero.",
-          "INT-8.04/s2": "You took away a negative, −50, so you moved right.",
-          "INT-8.04/s3": "You counted 50 jumps along the line.",
-          "INT-8.04/s4": "You landed on 30 and read its sign there."
+          "INT-8.04/s1": "You put the dot at −40, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −30, so you moved right.",
+          "INT-8.04/s3": "You counted 30 jumps along the line.",
+          "INT-8.04/s4": "You landed on −10 and read its sign there."
         },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
           "70",
           "70",
-          "20",
-          "50"
+          "40",
+          "30"
         ],
         "distractors": [
           {
@@ -9407,7 +9487,7 @@
             ]
           },
           {
-            "value": "29",
+            "value": "-11",
             "mistakeId": "INT-8.04/m4",
             "failingStep": "INT-8.04/s3",
             "reveals": [
@@ -9790,80 +9870,12 @@
         ]
       },
       {
-        "id": "INT-8.04/f29-01.1",
-        "prompt": "Sarah's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 10 from her. Work out (−60) − (−10) to find her new money position. Type it as an integer, without the units.",
-        "group": "INT-8.04/f29-01",
-        "part": 1,
-        "parts": 2,
-        "stem": "Sarah's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
-        "context": "cancelled-debt",
-        "answer": "-50",
-        "accepted": [
-          "-50",
-          "−50",
-          "-50.0",
-          "−50.0",
-          "-50.00",
-          "−50.00"
-        ],
-        "form": null,
-        "unit": {
-          "want": "KSh",
-          "choices": [
-            "KSh",
-            "litres",
-            "kg",
-            "hours"
-          ]
-        },
-        "whys": {
-          "INT-8.04/s1": "You put the dot at −60, on the left side of zero.",
-          "INT-8.04/s2": "You took away a negative, −10, so you moved right.",
-          "INT-8.04/s3": "You counted 10 jumps along the line.",
-          "INT-8.04/s4": "You landed on −50 and read its sign there."
-        },
-        "templateId": "INT-8.04/t-exam-cancelled-debt",
-        "numbers": [
-          "60",
-          "60",
-          "10",
-          "60",
-          "10"
-        ],
-        "distractors": [
-          {
-            "value": "-70",
-            "mistakeId": "INT-8.04/m1",
-            "failingStep": "INT-8.04/s2",
-            "reveals": [
-              "INT-8.03"
-            ]
-          },
-          {
-            "value": "70",
-            "mistakeId": "INT-8.04/m2",
-            "failingStep": "INT-8.04/s1",
-            "reveals": [
-              "INT-8.02"
-            ]
-          },
-          {
-            "value": "-51",
-            "mistakeId": "INT-8.04/m4",
-            "failingStep": "INT-8.04/s3",
-            "reveals": [
-              "ROOT-whole-number-line"
-            ]
-          }
-        ]
-      },
-      {
         "id": "INT-8.04/f29-01.2",
-        "prompt": "Sarah's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(b) Then a friend takes away another debt of KSh 20. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Mary's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(b) Then a friend takes away another debt of KSh 10. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
         "group": "INT-8.04/f29-01",
         "part": 2,
         "parts": 2,
-        "stem": "Sarah's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
+        "stem": "Mary's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
         "earlier": [
           {
             "prompt": "(a) The shop takes away a debt of KSh 10 from her. Work out (−60) − (−10) to find her new money position.",
@@ -9871,14 +9883,14 @@
           }
         ],
         "context": "cancelled-debt",
-        "answer": "-30",
+        "answer": "-40",
         "accepted": [
-          "-30",
-          "−30",
-          "-30.0",
-          "−30.0",
-          "-30.00",
-          "−30.00"
+          "-40",
+          "−40",
+          "-40.0",
+          "−40.0",
+          "-40.00",
+          "−40.00"
         ],
         "form": null,
         "unit": {
@@ -9892,20 +9904,20 @@
         },
         "whys": {
           "INT-8.04/s1": "You put the dot at −50, on the left side of zero.",
-          "INT-8.04/s2": "You took away a negative, −20, so you moved right.",
-          "INT-8.04/s3": "You counted 20 jumps along the line.",
-          "INT-8.04/s4": "You landed on −30 and read its sign there."
+          "INT-8.04/s2": "You took away a negative, −10, so you moved right.",
+          "INT-8.04/s3": "You counted 10 jumps along the line.",
+          "INT-8.04/s4": "You landed on −40 and read its sign there."
         },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
           "60",
           "60",
           "50",
-          "20"
+          "10"
         ],
         "distractors": [
           {
-            "value": "-70",
+            "value": "-60",
             "mistakeId": "INT-8.04/m1",
             "failingStep": "INT-8.04/s2",
             "reveals": [
@@ -9913,7 +9925,7 @@
             ]
           },
           {
-            "value": "-31",
+            "value": "-41",
             "mistakeId": "INT-8.04/m4",
             "failingStep": "INT-8.04/s3",
             "reveals": [
@@ -9921,7 +9933,7 @@
             ]
           },
           {
-            "value": "70",
+            "value": "60",
             "mistakeId": "INT-8.04/m3",
             "failingStep": "INT-8.04/s4",
             "reveals": [
@@ -10048,80 +10060,12 @@
         ]
       },
       {
-        "id": "INT-8.04/f31-01.1",
-        "prompt": "Ruth's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 30 from her. Work out (−70) − (−30) to find her new money position. Type it as an integer, without the units.",
-        "group": "INT-8.04/f31-01",
-        "part": 1,
-        "parts": 2,
-        "stem": "Ruth's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
-        "context": "cancelled-debt",
-        "answer": "-40",
-        "accepted": [
-          "-40",
-          "−40",
-          "-40.0",
-          "−40.0",
-          "-40.00",
-          "−40.00"
-        ],
-        "form": null,
-        "unit": {
-          "want": "KSh",
-          "choices": [
-            "KSh",
-            "litres",
-            "kg",
-            "hours"
-          ]
-        },
-        "whys": {
-          "INT-8.04/s1": "You put the dot at −70, on the left side of zero.",
-          "INT-8.04/s2": "You took away a negative, −30, so you moved right.",
-          "INT-8.04/s3": "You counted 30 jumps along the line.",
-          "INT-8.04/s4": "You landed on −40 and read its sign there."
-        },
-        "templateId": "INT-8.04/t-exam-cancelled-debt",
-        "numbers": [
-          "70",
-          "70",
-          "30",
-          "70",
-          "30"
-        ],
-        "distractors": [
-          {
-            "value": "-100",
-            "mistakeId": "INT-8.04/m1",
-            "failingStep": "INT-8.04/s2",
-            "reveals": [
-              "INT-8.03"
-            ]
-          },
-          {
-            "value": "100",
-            "mistakeId": "INT-8.04/m2",
-            "failingStep": "INT-8.04/s1",
-            "reveals": [
-              "INT-8.02"
-            ]
-          },
-          {
-            "value": "-41",
-            "mistakeId": "INT-8.04/m4",
-            "failingStep": "INT-8.04/s3",
-            "reveals": [
-              "ROOT-whole-number-line"
-            ]
-          }
-        ]
-      },
-      {
         "id": "INT-8.04/f31-01.2",
-        "prompt": "Ruth's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(b) Then a friend takes away another debt of KSh 40. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
+        "prompt": "Sarah's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(b) Then a friend takes away another debt of KSh 20. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
         "group": "INT-8.04/f31-01",
         "part": 2,
         "parts": 2,
-        "stem": "Ruth's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
+        "stem": "Sarah's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
         "earlier": [
           {
             "prompt": "(a) The shop takes away a debt of KSh 30 from her. Work out (−70) − (−30) to find her new money position.",
@@ -10129,11 +10073,14 @@
           }
         ],
         "context": "cancelled-debt",
-        "answer": "0",
+        "answer": "-20",
         "accepted": [
-          "0",
-          "0.0",
-          "0.00"
+          "-20",
+          "−20",
+          "-20.0",
+          "−20.0",
+          "-20.00",
+          "−20.00"
         ],
         "form": null,
         "unit": {
@@ -10147,88 +10094,20 @@
         },
         "whys": {
           "INT-8.04/s1": "You put the dot at −40, on the left side of zero.",
-          "INT-8.04/s2": "You took away a negative, −40, so you moved right.",
-          "INT-8.04/s3": "You counted 40 jumps along the line.",
-          "INT-8.04/s4": "You landed on 0 and read its sign there."
+          "INT-8.04/s2": "You took away a negative, −20, so you moved right.",
+          "INT-8.04/s3": "You counted 20 jumps along the line.",
+          "INT-8.04/s4": "You landed on −20 and read its sign there."
         },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
           "70",
           "70",
           "40",
-          "40"
-        ],
-        "distractors": [
-          {
-            "value": "-80",
-            "mistakeId": "INT-8.04/m1",
-            "failingStep": "INT-8.04/s2",
-            "reveals": [
-              "INT-8.03"
-            ]
-          },
-          {
-            "value": "-1",
-            "mistakeId": "INT-8.04/m4",
-            "failingStep": "INT-8.04/s3",
-            "reveals": [
-              "ROOT-whole-number-line"
-            ]
-          },
-          {
-            "value": "80",
-            "mistakeId": "INT-8.04/m3",
-            "failingStep": "INT-8.04/s4",
-            "reveals": [
-              "INT-8.02"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "INT-8.04/f32-01.1",
-        "prompt": "Mary's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 20 from her. Work out (−50) − (−20) to find her new money position. Type it as an integer, without the units.",
-        "group": "INT-8.04/f32-01",
-        "part": 1,
-        "parts": 2,
-        "stem": "Mary's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
-        "context": "cancelled-debt",
-        "answer": "-30",
-        "accepted": [
-          "-30",
-          "−30",
-          "-30.0",
-          "−30.0",
-          "-30.00",
-          "−30.00"
-        ],
-        "form": null,
-        "unit": {
-          "want": "KSh",
-          "choices": [
-            "KSh",
-            "litres",
-            "kg",
-            "hours"
-          ]
-        },
-        "whys": {
-          "INT-8.04/s1": "You put the dot at −50, on the left side of zero.",
-          "INT-8.04/s2": "You took away a negative, −20, so you moved right.",
-          "INT-8.04/s3": "You counted 20 jumps along the line.",
-          "INT-8.04/s4": "You landed on −30 and read its sign there."
-        },
-        "templateId": "INT-8.04/t-exam-cancelled-debt",
-        "numbers": [
-          "50",
-          "50",
-          "20",
-          "50",
           "20"
         ],
         "distractors": [
           {
-            "value": "-70",
+            "value": "-60",
             "mistakeId": "INT-8.04/m1",
             "failingStep": "INT-8.04/s2",
             "reveals": [
@@ -10236,80 +10115,7 @@
             ]
           },
           {
-            "value": "70",
-            "mistakeId": "INT-8.04/m2",
-            "failingStep": "INT-8.04/s1",
-            "reveals": [
-              "INT-8.02"
-            ]
-          },
-          {
-            "value": "-31",
-            "mistakeId": "INT-8.04/m4",
-            "failingStep": "INT-8.04/s3",
-            "reveals": [
-              "ROOT-whole-number-line"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "INT-8.04/f32-01.2",
-        "prompt": "Mary's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(b) Then a friend takes away another debt of KSh 20. Write a subtraction starting from your answer to (a) and find her money position. Type it as an integer.",
-        "group": "INT-8.04/f32-01",
-        "part": 2,
-        "parts": 2,
-        "stem": "Mary's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
-        "earlier": [
-          {
-            "prompt": "(a) The shop takes away a debt of KSh 20 from her. Work out (−50) − (−20) to find her new money position.",
-            "answer": "-30"
-          }
-        ],
-        "context": "cancelled-debt",
-        "answer": "-10",
-        "accepted": [
-          "-10",
-          "−10",
-          "-10.0",
-          "−10.0",
-          "-10.00",
-          "−10.00"
-        ],
-        "form": null,
-        "unit": {
-          "want": "KSh",
-          "choices": [
-            "kg",
-            "KSh",
-            "hours",
-            "litres"
-          ]
-        },
-        "whys": {
-          "INT-8.04/s1": "You put the dot at −30, on the left side of zero.",
-          "INT-8.04/s2": "You took away a negative, −20, so you moved right.",
-          "INT-8.04/s3": "You counted 20 jumps along the line.",
-          "INT-8.04/s4": "You landed on −10 and read its sign there."
-        },
-        "templateId": "INT-8.04/t-exam-cancelled-debt",
-        "numbers": [
-          "50",
-          "50",
-          "30",
-          "20"
-        ],
-        "distractors": [
-          {
-            "value": "-50",
-            "mistakeId": "INT-8.04/m1",
-            "failingStep": "INT-8.04/s2",
-            "reveals": [
-              "INT-8.03"
-            ]
-          },
-          {
-            "value": "-11",
+            "value": "-21",
             "mistakeId": "INT-8.04/m4",
             "failingStep": "INT-8.04/s3",
             "reveals": [
@@ -10317,7 +10123,7 @@
             ]
           },
           {
-            "value": "50",
+            "value": "60",
             "mistakeId": "INT-8.04/m3",
             "failingStep": "INT-8.04/s4",
             "reveals": [
@@ -10382,6 +10188,256 @@
           },
           {
             "value": "21",
+            "mistakeId": "INT-8.04/m4",
+            "failingStep": "INT-8.04/s3",
+            "reveals": [
+              "ROOT-whole-number-line"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "INT-8.04/f34-01.2",
+        "prompt": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 4 is above the ground and floor −2 is a basement.\n(b) A lift starts on floor 6 and goes down the same number of floors as your answer to (a). Write a subtraction and find the floor it reaches. Use your answer to (a).",
+        "group": "INT-8.04/f34-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 4 is above the ground and floor −2 is a basement.",
+        "earlier": [
+          {
+            "prompt": "(a) How many floors higher is floor 4 than floor −2? Work out 4 − (−2).",
+            "answer": "6"
+          }
+        ],
+        "context": "tower-lift",
+        "answer": "0",
+        "accepted": [
+          "0",
+          "0.0",
+          "0.00"
+        ],
+        "form": null,
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 6, on the right side of zero.",
+          "INT-8.04/s2": "You took away 6, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 6 jumps along the line.",
+          "INT-8.04/s4": "You landed on 0 and read its sign there."
+        },
+        "templateId": "INT-8.04/t-exam-tower-lift",
+        "numbers": [
+          "0",
+          "4",
+          "2",
+          "6",
+          "6"
+        ],
+        "distractors": [
+          {
+            "value": "12",
+            "mistakeId": "INT-8.04/m1",
+            "failingStep": "INT-8.04/s2",
+            "reveals": [
+              "INT-8.03"
+            ]
+          },
+          {
+            "value": "1",
+            "mistakeId": "INT-8.04/m4",
+            "failingStep": "INT-8.04/s3",
+            "reveals": [
+              "ROOT-whole-number-line"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "INT-8.04/f35-01.1",
+        "prompt": "Imagine Nairobi is 23 °C at noon and the top of Mt Kenya is −5 °C.\n(a) How many degrees warmer is Nairobi than the top of Mt Kenya? Work out 23 − (−5). Type the number of degrees.",
+        "group": "INT-8.04/f35-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine Nairobi is 23 °C at noon and the top of Mt Kenya is −5 °C.",
+        "context": "nairobi-mt-kenya",
+        "answer": "28",
+        "accepted": [
+          "28",
+          "28.0",
+          "+28",
+          "28.00"
+        ],
+        "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "hours",
+            "°C",
+            "KSh",
+            "m"
+          ]
+        },
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 23, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −5, so you moved right.",
+          "INT-8.04/s3": "You counted 5 jumps along the line.",
+          "INT-8.04/s4": "You landed on 28 and read its sign there."
+        },
+        "templateId": "INT-8.04/t-exam-nairobi",
+        "numbers": [
+          "23",
+          "5",
+          "23",
+          "5"
+        ],
+        "distractors": [
+          {
+            "value": "18",
+            "mistakeId": "INT-8.04/m1",
+            "failingStep": "INT-8.04/s2",
+            "reveals": [
+              "INT-8.03"
+            ]
+          },
+          {
+            "value": "27",
+            "mistakeId": "INT-8.04/m4",
+            "failingStep": "INT-8.04/s3",
+            "reveals": [
+              "ROOT-whole-number-line"
+            ]
+          }
+        ],
+        "nearOk": [
+          "82"
+        ]
+      },
+      {
+        "id": "INT-8.04/f35-01.2",
+        "prompt": "Imagine Nairobi is 23 °C at noon and the top of Mt Kenya is −5 °C.\n(b) Later the temperature on Mt Kenya falls by the same number of degrees as your answer to (a). Write a subtraction and find the new temperature. Use your answer to (a). Type the temperature, without the units.",
+        "group": "INT-8.04/f35-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine Nairobi is 23 °C at noon and the top of Mt Kenya is −5 °C.",
+        "earlier": [
+          {
+            "prompt": "(a) How many degrees warmer is Nairobi than the top of Mt Kenya? Work out 23 − (−5).",
+            "answer": "28"
+          }
+        ],
+        "context": "nairobi-mt-kenya",
+        "answer": "-33",
+        "accepted": [
+          "-33",
+          "−33",
+          "-33.0",
+          "−33.0",
+          "-33.00",
+          "−33.00"
+        ],
+        "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "m",
+            "KSh",
+            "°C",
+            "hours"
+          ]
+        },
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −5, on the left side of zero.",
+          "INT-8.04/s2": "You took away 28, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 28 jumps along the line.",
+          "INT-8.04/s4": "You landed on −33 and read its sign there."
+        },
+        "templateId": "INT-8.04/t-exam-nairobi",
+        "numbers": [
+          "23",
+          "5",
+          "28"
+        ],
+        "distractors": [
+          {
+            "value": "23",
+            "mistakeId": "INT-8.04/m1",
+            "failingStep": "INT-8.04/s2",
+            "reveals": [
+              "INT-8.03"
+            ]
+          },
+          {
+            "value": "-23",
+            "mistakeId": "INT-8.04/m2",
+            "failingStep": "INT-8.04/s1",
+            "reveals": [
+              "INT-8.02"
+            ]
+          },
+          {
+            "value": "33",
+            "mistakeId": "INT-8.04/m3",
+            "failingStep": "INT-8.04/s4",
+            "reveals": [
+              "INT-8.02"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "INT-8.04/f36-01.2",
+        "prompt": "Imagine the temperature at 6 a.m. in Nyahururu is −4 °C.\n(b) At noon it is 12 °C. Write a subtraction to find how many degrees higher noon is than 7 a.m. Use your answer to (a). Type the number of degrees.",
+        "group": "INT-8.04/f36-01",
+        "part": 2,
+        "parts": 2,
+        "stem": "Imagine the temperature at 6 a.m. in Nyahururu is −4 °C.",
+        "earlier": [
+          {
+            "prompt": "(a) It falls by 5 degrees by 7 a.m. Write this as a subtraction and find the temperature.",
+            "answer": "-9"
+          }
+        ],
+        "context": "nyahururu",
+        "answer": "21",
+        "accepted": [
+          "21",
+          "21.0",
+          "+21",
+          "21.00"
+        ],
+        "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "m",
+            "hours",
+            "KSh",
+            "°C"
+          ]
+        },
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 12, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −9, so you moved right.",
+          "INT-8.04/s3": "You counted 9 jumps along the line.",
+          "INT-8.04/s4": "You landed on 21 and read its sign there."
+        },
+        "templateId": "INT-8.04/t-exam-nyahururu",
+        "numbers": [
+          "6",
+          "4",
+          "9",
+          "12",
+          "7"
+        ],
+        "distractors": [
+          {
+            "value": "3",
+            "mistakeId": "INT-8.04/m1",
+            "failingStep": "INT-8.04/s2",
+            "reveals": [
+              "INT-8.03"
+            ]
+          },
+          {
+            "value": "20",
             "mistakeId": "INT-8.04/m4",
             "failingStep": "INT-8.04/s3",
             "reveals": [
@@ -10464,6 +10520,74 @@
         ]
       },
       {
+        "id": "INT-8.04/f16-01.1",
+        "prompt": "Esther's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 10 from her. Work out (−50) − (−10) to find her new money position. Type it as an integer, without the units.",
+        "group": "INT-8.04/f16-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Esther's money position is −50 (she owes KSh 50). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
+        "context": "cancelled-debt",
+        "answer": "-40",
+        "accepted": [
+          "-40",
+          "−40",
+          "-40.0",
+          "−40.0",
+          "-40.00",
+          "−40.00"
+        ],
+        "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −50, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −10, so you moved right.",
+          "INT-8.04/s3": "You counted 10 jumps along the line.",
+          "INT-8.04/s4": "You landed on −40 and read its sign there."
+        },
+        "templateId": "INT-8.04/t-exam-cancelled-debt",
+        "numbers": [
+          "50",
+          "50",
+          "10",
+          "50",
+          "10"
+        ],
+        "distractors": [
+          {
+            "value": "-60",
+            "mistakeId": "INT-8.04/m1",
+            "failingStep": "INT-8.04/s2",
+            "reveals": [
+              "INT-8.03"
+            ]
+          },
+          {
+            "value": "60",
+            "mistakeId": "INT-8.04/m2",
+            "failingStep": "INT-8.04/s1",
+            "reveals": [
+              "INT-8.02"
+            ]
+          },
+          {
+            "value": "-41",
+            "mistakeId": "INT-8.04/m4",
+            "failingStep": "INT-8.04/s3",
+            "reveals": [
+              "ROOT-whole-number-line"
+            ]
+          }
+        ]
+      },
+      {
         "id": "INT-8.04/f21-01.1",
         "prompt": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 6 is above the ground and floor −4 is a basement.\n(a) How many floors higher is floor 6 than floor −4? Work out 6 − (−4). Type the number of floors.",
         "group": "INT-8.04/f21-01",
@@ -10524,21 +10648,89 @@
         ]
       },
       {
-        "id": "INT-8.04/f24-01.1",
-        "prompt": "Faith's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 50 from her. Work out (−70) − (−50) to find her new money position. Type it as an integer, without the units.",
-        "group": "INT-8.04/f24-01",
+        "id": "INT-8.04/f29-01.1",
+        "prompt": "Mary's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 10 from her. Work out (−60) − (−10) to find her new money position. Type it as an integer, without the units.",
+        "group": "INT-8.04/f29-01",
         "part": 1,
         "parts": 2,
-        "stem": "Faith's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
+        "stem": "Mary's money position is −60 (she owes KSh 60). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
         "context": "cancelled-debt",
-        "answer": "-20",
+        "answer": "-50",
         "accepted": [
-          "-20",
-          "−20",
-          "-20.0",
-          "−20.0",
-          "-20.00",
-          "−20.00"
+          "-50",
+          "−50",
+          "-50.0",
+          "−50.0",
+          "-50.00",
+          "−50.00"
+        ],
+        "form": null,
+        "unit": {
+          "want": "KSh",
+          "choices": [
+            "KSh",
+            "litres",
+            "kg",
+            "hours"
+          ]
+        },
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −60, on the left side of zero.",
+          "INT-8.04/s2": "You took away a negative, −10, so you moved right.",
+          "INT-8.04/s3": "You counted 10 jumps along the line.",
+          "INT-8.04/s4": "You landed on −50 and read its sign there."
+        },
+        "templateId": "INT-8.04/t-exam-cancelled-debt",
+        "numbers": [
+          "60",
+          "60",
+          "10",
+          "60",
+          "10"
+        ],
+        "distractors": [
+          {
+            "value": "-70",
+            "mistakeId": "INT-8.04/m1",
+            "failingStep": "INT-8.04/s2",
+            "reveals": [
+              "INT-8.03"
+            ]
+          },
+          {
+            "value": "70",
+            "mistakeId": "INT-8.04/m2",
+            "failingStep": "INT-8.04/s1",
+            "reveals": [
+              "INT-8.02"
+            ]
+          },
+          {
+            "value": "-51",
+            "mistakeId": "INT-8.04/m4",
+            "failingStep": "INT-8.04/s3",
+            "reveals": [
+              "ROOT-whole-number-line"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "INT-8.04/f31-01.1",
+        "prompt": "Sarah's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.\n(a) The shop takes away a debt of KSh 30 from her. Work out (−70) − (−30) to find her new money position. Type it as an integer, without the units.",
+        "group": "INT-8.04/f31-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Sarah's money position is −70 (she owes KSh 70). A debt is a negative amount. When a debt is taken away, you subtract a negative number.",
+        "context": "cancelled-debt",
+        "answer": "-40",
+        "accepted": [
+          "-40",
+          "−40",
+          "-40.0",
+          "−40.0",
+          "-40.00",
+          "−40.00"
         ],
         "form": null,
         "unit": {
@@ -10552,21 +10744,21 @@
         },
         "whys": {
           "INT-8.04/s1": "You put the dot at −70, on the left side of zero.",
-          "INT-8.04/s2": "You took away a negative, −50, so you moved right.",
-          "INT-8.04/s3": "You counted 50 jumps along the line.",
-          "INT-8.04/s4": "You landed on −20 and read its sign there."
+          "INT-8.04/s2": "You took away a negative, −30, so you moved right.",
+          "INT-8.04/s3": "You counted 30 jumps along the line.",
+          "INT-8.04/s4": "You landed on −40 and read its sign there."
         },
         "templateId": "INT-8.04/t-exam-cancelled-debt",
         "numbers": [
           "70",
           "70",
-          "50",
+          "30",
           "70",
-          "50"
+          "30"
         ],
         "distractors": [
           {
-            "value": "-120",
+            "value": "-100",
             "mistakeId": "INT-8.04/m1",
             "failingStep": "INT-8.04/s2",
             "reveals": [
@@ -10574,7 +10766,7 @@
             ]
           },
           {
-            "value": "120",
+            "value": "100",
             "mistakeId": "INT-8.04/m2",
             "failingStep": "INT-8.04/s1",
             "reveals": [
@@ -10582,7 +10774,7 @@
             ]
           },
           {
-            "value": "-21",
+            "value": "-41",
             "mistakeId": "INT-8.04/m4",
             "failingStep": "INT-8.04/s3",
             "reveals": [
@@ -10650,6 +10842,133 @@
           },
           {
             "value": "-10",
+            "mistakeId": "INT-8.04/m4",
+            "failingStep": "INT-8.04/s3",
+            "reveals": [
+              "ROOT-whole-number-line"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "INT-8.04/f34-01.1",
+        "prompt": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 4 is above the ground and floor −2 is a basement.\n(a) How many floors higher is floor 4 than floor −2? Work out 4 − (−2). Type the number of floors.",
+        "group": "INT-8.04/f34-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "The ground floor of a tower is 0. Floors below it have a minus sign. Floor 4 is above the ground and floor −2 is a basement.",
+        "context": "tower-lift",
+        "answer": "6",
+        "accepted": [
+          "6",
+          "6.0",
+          "+6",
+          "6.00"
+        ],
+        "form": null,
+        "unit": {
+          "want": "floors",
+          "choices": [
+            "floors",
+            "KSh",
+            "hours",
+            "kg"
+          ]
+        },
+        "whys": {
+          "INT-8.04/s1": "You put the dot at 4, on the right side of zero.",
+          "INT-8.04/s2": "You took away a negative, −2, so you moved right.",
+          "INT-8.04/s3": "You counted 2 jumps along the line.",
+          "INT-8.04/s4": "You landed on 6 and read its sign there."
+        },
+        "templateId": "INT-8.04/t-exam-tower-lift",
+        "numbers": [
+          "0",
+          "4",
+          "2",
+          "4",
+          "2",
+          "4",
+          "2"
+        ],
+        "distractors": [
+          {
+            "value": "2",
+            "mistakeId": "INT-8.04/m1",
+            "failingStep": "INT-8.04/s2",
+            "reveals": [
+              "INT-8.03"
+            ]
+          },
+          {
+            "value": "5",
+            "mistakeId": "INT-8.04/m4",
+            "failingStep": "INT-8.04/s3",
+            "reveals": [
+              "ROOT-whole-number-line"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "INT-8.04/f36-01.1",
+        "prompt": "Imagine the temperature at 6 a.m. in Nyahururu is −4 °C.\n(a) It falls by 5 degrees by 7 a.m. Write this as a subtraction and find the temperature. Type the temperature, without the units.",
+        "group": "INT-8.04/f36-01",
+        "part": 1,
+        "parts": 2,
+        "stem": "Imagine the temperature at 6 a.m. in Nyahururu is −4 °C.",
+        "context": "nyahururu",
+        "answer": "-9",
+        "accepted": [
+          "-9",
+          "−9",
+          "-9.0",
+          "−9.0",
+          "-9.00",
+          "−9.00"
+        ],
+        "form": null,
+        "unit": {
+          "want": "°C",
+          "choices": [
+            "°C",
+            "m",
+            "hours",
+            "KSh"
+          ]
+        },
+        "whys": {
+          "INT-8.04/s1": "You put the dot at −4, on the left side of zero.",
+          "INT-8.04/s2": "You took away 5, a positive, so you moved left.",
+          "INT-8.04/s3": "You counted 5 jumps along the line.",
+          "INT-8.04/s4": "You landed on −9 and read its sign there."
+        },
+        "templateId": "INT-8.04/t-exam-nyahururu",
+        "numbers": [
+          "6",
+          "4",
+          "5",
+          "7"
+        ],
+        "distractors": [
+          {
+            "value": "1",
+            "mistakeId": "INT-8.04/m1",
+            "failingStep": "INT-8.04/s2",
+            "reveals": [
+              "INT-8.03"
+            ]
+          },
+          {
+            "value": "-1",
+            "mistakeId": "INT-8.04/m2",
+            "failingStep": "INT-8.04/s1",
+            "reveals": [
+              "INT-8.02"
+            ]
+          },
+          {
+            "value": "-8",
             "mistakeId": "INT-8.04/m4",
             "failingStep": "INT-8.04/s3",
             "reveals": [

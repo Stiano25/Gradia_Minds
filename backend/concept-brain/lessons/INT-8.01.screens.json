@@ -153,6 +153,7 @@
    }
   },
   {
+   "steps": ["s3"],
    "instruction": "Count 4 marks down from 0.",
    "check": {
     "question": "Where do you land?",
@@ -257,6 +258,7 @@
    ]
   },
   {
+   "steps": ["s3"],
    "instruction": "Think before counting.",
    "check": {
     "question": "Will the lift end above or below the ground floor?",
@@ -278,6 +280,7 @@
    }
   },
   {
+   "steps": ["s1"],
    "instruction": "Press the buttons to follow the lift.",
    "reveal": [
     {
@@ -329,6 +332,7 @@
    ]
   },
   {
+   "steps": ["s2"],
    "instruction": "Quick check.",
    "check": {
     "question": "A lift starts on floor 3 and goes down 7. How many floors below ground?",
@@ -350,6 +354,7 @@
    }
   },
   {
+   "steps": ["s2"],
    "instruction": "Find the rule yourself.",
    "check": {
     "question": "What did we do with 3 and 7 to get the size 4?",
@@ -373,7 +378,7 @@
   {"instruction":"[[Build]] 4 below zero with minus counters.","counters":{"mode":"build","groups":1,"size":4,"sign":"neg","done":"−4 is 4 below zero."}},
   {
    "instruction": "Here is the rule. Press the buttons.",
-   "rule": {"text":"Below zero or owing: minus sign.\nSize = the gap between the numbers.\nWent past zero? Minus.","say":"Below zero or owing gives a minus sign."},
+   "rule": {"text":"Below zero, or owing more than you have: minus sign.\nSize = the gap between the numbers.\nWent past zero? Minus.","say":"Below zero, or owing more than you have, gives a minus sign."},
    "reveal": [
     {
      "button": "The size",
@@ -403,20 +408,21 @@
       ]
      ],
      "lines": [
-      "Below zero, owing, down past ground all give a minus sign."
+      "Below zero, owing more than you have, and down past ground give a minus sign."
      ]
     }
    ]
   },
   {
+   "steps": ["s3"],
    "instruction": "When is the answer not below zero?",
    "check": {
-    "question": "Imagine Peter has KSh 8 and owes KSh 3. Is his position below zero?",
+    "question": "Imagine Peter has KSh 8 and owes KSh 3. Money position is money you have minus money you owe. Is his position below zero?",
     "choices": [
      {
       "t": "No. He has more than he owes: +5",
       "ok": true,
-      "why": "Yes. His KSh 8 pays the KSh 3 debt. KSh 5 is left over."
+      "why": "Yes. His KSh 8 pays the KSh 3 debt. No minus sign: KSh 5 is left over."
      },
      {
       "t": "Yes, because he owes money",
@@ -427,15 +433,12 @@
       "why": "It would be zero only if he had KSh 3."
      }
     ]
-   },
-   "lines": [
-    "No minus sign when you have more than you owe."
-   ]
+   }
   },
   {
    "instruction": "Try one with money.",
    "check": {
-    "question": "Imagine Grace has KSh 4 and owes KSh 9. What is her money position?",
+    "question": "Money position is money you have minus money you owe. Imagine Grace has KSh 4 and owes KSh 9. What is her money position?",
     "choices": [
      {
       "t": "−5",
@@ -463,7 +466,7 @@
     "question": "Which sentence is true?",
     "choices": [
      {
-      "t": "Below zero and owing both give a minus sign.",
+      "t": "Below zero, and owing more than you have, give a minus sign.",
       "ok": true,
       "why": "Yes. Both mean less than zero."
      },
@@ -479,7 +482,7 @@
    }
   }
 ,
-  {"instruction":"Stage done. Here is what you found.","big":[[{"t":"4 degrees below zero"},{"t":" = −4","id":"r1"}],[{"t":"2 − 5"},{"t":" = −3","id":"r2"}]],"recap":[{"text":"below zero and owing get a minus sign","targets":["r1"],"side":"above","tilt":-3},{"text":"size = the gap between the numbers","targets":["r1","r2"],"tone":"green","side":"below","tilt":2},{"text":"went past zero: the answer is negative","targets":["r2"],"tone":"green","side":"below","tilt":-2,"show":1}]}
+  {"instruction":"Stage done. Here is what you found.","big":[[{"t":"4 degrees below zero"},{"t":" = −4","id":"r1"}],[{"t":"2 − 5"},{"t":" = −3","id":"r2"}]],"recap":[{"text":"below zero, or owing more than you have: minus sign","targets":["r1"],"side":"above","tilt":-3},{"text":"size = the gap between the numbers","targets":["r2"],"tone":"green","side":"below","tilt":2,"show":1},{"text":"went past zero: the answer is negative","targets":["r2"],"tone":"green","side":"below","tilt":-2}]}
  ],
  "youDoInstruction": "Write it as an integer. Use a minus sign for below zero.",
  "weDoInstructions": [

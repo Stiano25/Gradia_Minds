@@ -14,6 +14,7 @@ function divFW(a, k, prompt, extra = {}) {
   // second route: cancel the whole number against the top first, then multiply what is left
   const g = gcd(ans.n, ans.d);
   const check = rat(ans.n / g, ans.d / g);
+  const cancelled = gcd(A.n, A.d * k);
   const why = {
     [S(1)]:
       a.w > 0
@@ -24,8 +25,8 @@ function divFW(a, k, prompt, extra = {}) {
         : `You kept ${top(a)}/${a.d} as it was and flipped ${k}/1 to 1/${k}, and ÷ became ×.`,
     [S(3)]: `${show(a)} ÷ ${k} = ${top(a)}/${a.d} × 1/${k} = ${A.n}/${A.d * k}.`,
     [S(4)]:
-      g > 1
-        ? `${show(a)} ÷ ${k} = ${A.n}/${A.d * k}. Cancel ${g} to get ${pair(ans)}.`
+      cancelled > 1
+        ? `${show(a)} ÷ ${k} = ${A.n}/${A.d * k}. ${A.n}/${A.d * k} simplifies to ${pair(ans)}.`
         : `${show(a)} ÷ ${k} = ${pair(ans)}. Nothing cancels, so it is already simplest.`,
   };
   const cands = [
@@ -184,7 +185,7 @@ export default {
             divFW(
               a,
               k,
-              `Quick method: multiply the bottom of ${show(a)} by ${k}. Work out ${show(a)} ÷ ${k} that way and type the answer.`,
+              `Quick method: multiply the bottom of ${show(a)} by ${k}. Work out ${show(a)} ÷ ${k} that way. Type the answer.`,
             ),
           ],
         };

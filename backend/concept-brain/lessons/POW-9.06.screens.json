@@ -29,6 +29,7 @@
       "build": {"base":"p","count":10,"slots":true,"counter":false,"color":"green","done":"Ten p's: five groups of two.","note":{"text":"five groups of two","targets":["tiles"],"side":"above","tone":"green","tilt":-3,"dist":40}}
     },
     {
+      "steps": ["s2"],
       "instruction": "For (a^3)^2, what happened to 3 and 2?",
       "big": [[{"t":"("},{"t":"a","role":"base","id":"a-base"},{"t":"^3","role":"index","id":"a-idx"},{"t":")"},{"t":"^2","role":"index","id":"b-idx"}]],
       "check": {"choices": [
@@ -39,6 +40,7 @@
       "rule": {"text":"Power of a power?\nMultiply the indices.\n(a^m)^n = a^(m × n)","say":"Multiply the indices, do not add them."}
     },
     {
+      "steps": ["s2"],
       "instruction": "Simplify (p^2)^5.",
       "big": [[{"t":"("},{"t":"p","role":"base","id":"a-base"},{"t":"^2","role":"index","id":"a-idx"},{"t":")"},{"t":"^5","role":"index","id":"b-idx"}]],
       "check": {"choices": [
@@ -51,13 +53,14 @@
     {
       "instruction": "Spot the mistake.",
       "check": {"question":"Ama wrote (p^2)^5 = p^25. What did she do?","choices": [
-        {"t":"worked out 5^2 instead of 2 × 5","ok":true,"why":"Yes. Two groups of five? No: 2 × 5 = 10."},
+        {"t":"worked out 5^2 instead of 2 × 5","ok":true,"why":"Yes. Two groups of five is 2 × 5 = 10, not 5^2."},
         {"t":"added 2 + 5","why":"Adding gives 7, not 25."},
         {"t":"worked out 2^5","why":"2^5 = 32, not 25."}
       ]},
       "mistake": {"wrong":"(p^2)^5 = p^25","note":"Do not raise one index to the other. Multiply: 2 × 5 = 10."}
     },
     {
+      "stepsInExample": ["s1", "s3"],
       "instruction": "Numbers and letters. [[Press]] each button.",
       "big": [[{"t":"("},{"t":"2","role":"base","id":"n-base"},{"t":"a","role":"base","id":"a-base"},{"t":"^3","role":"index","id":"a-idx"},{"t":")"},{"t":"^2","role":"index","id":"b-idx"}]],
       "reveal": [
@@ -114,6 +117,7 @@
       ]}
     },
     {
+      "steps": ["s2"],
       "instruction": "Simplify (a^2)^3 × a^2.",
       "big": [[{"t":"("},{"t":"a","role":"base","id":"a-base"},{"t":"^2","role":"index","id":"a-idx"},{"t":")"},{"t":"^3","role":"index","id":"b-idx"},{"t":" × "},{"t":"a","role":"base","id":"c-base"},{"t":"^2","role":"index","id":"c-idx"}]],
       "check": {"choices": [
@@ -126,11 +130,12 @@
       "instruction": "Stage done. Here is what you found.",
       "big": [
         [{"t":"("},{"t":"p","role":"base","id":"a-base"},{"t":"^2","role":"index","id":"a-idx"},{"t":")"},{"t":"^5","role":"index","id":"b-idx"},{"t":" = "},{"t":"p","role":"base","id":"r-base"},{"t":"^10","role":"index","id":"r-idx"}],
-        [{"t":"a","role":"base","id":"c-base"},{"t":"^3","role":"index","id":"c-idx"},{"t":" × "},{"t":"a","role":"base","id":"d-base"},{"t":"^2","role":"index","id":"d-idx"}]
+        [{"t":"a","role":"base","id":"c-base"},{"t":"^3","role":"index","id":"c-idx"},{"t":" × "},{"t":"a","role":"base","id":"d-base"},{"t":"^2","role":"index","id":"d-idx"}],
+        [{"t":"("},{"t":"2","id":"e-num"},{"t":"a","role":"base","id":"e-base"},{"t":"^3","role":"index","id":"e-idx"},{"t":")"},{"t":"^2","role":"index","id":"f-idx"},{"t":" = "},{"t":"4a^6","id":"e-res"}]
       ],
       "recap": [
         {"text":"multiply the indices: 2 × 5 = 10","targets":["a-idx","b-idx"],"side":"above","tilt":-3},
-        {"text":"give the outside index to the number too","targets":["a-base"],"highlight":["a-base","a-idx","b-idx","r-idx"],"tone":"green","side":"below","tilt":2},
+        {"text":"give the outside index to the number too","targets":["e-num"],"highlight":["e-num","f-idx","e-res"],"tone":"green","side":"below","tilt":2},
         {"text":"side by side? add instead","targets":["c-idx","d-idx"],"tone":"red","side":"below","tilt":-2,"show":1}
       ]
     }

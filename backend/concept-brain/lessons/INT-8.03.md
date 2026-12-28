@@ -50,10 +50,10 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 ## Mistake map
 | ID | Wrong answer (for (−5) + 3) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| INT-8.03/m1 | 8 | ignored the minus and started at +5 | INT-8.03/s1 | INT-8.02 | "Where is −5 on the line, left or right of 0?" |
-| INT-8.03/m2 | −8 | moved left for the 3, so both moves went left | INT-8.03/s2 | INT-8.03 | "You are adding +3. Which way does a plus move you?" |
-| INT-8.03/m3 | 2 | found the gap 5 − 3 = 2 and wrote it without the sign | INT-8.03/s4 | INT-8.02 | "Did you finish left or right of 0? Check your landing point." |
-| INT-8.03/m4 | −3 | counted the starting dot as step 1, so moved only 2 steps | INT-8.03/s3 | ROOT-whole-number-line | "Count jumps, not dots. 3 jumps from −5 is where?" |
+| INT-8.03/m1 | 8 | ignored the minus sign on the first number | INT-8.03/s1 | INT-8.02 | "Where is −5 on the line, left or right of 0?" |
+| INT-8.03/m2 | −8 | moved the wrong way for the number you add | INT-8.03/s2 | INT-8.03 | "You are adding +3. Which way does a plus move you?" |
+| INT-8.03/m3 | 2 | found the size but left off the minus sign | INT-8.03/s4 | INT-8.02 | "Did you finish left or right of 0? Check your landing point." |
+| INT-8.03/m4 | −3 | counted the starting dot as a step, so moved one step too few | INT-8.03/s3 | ROOT-whole-number-line | "Count jumps, not dots. 3 jumps from −5 is where?" |
 
 ## Wording variations
 "Work out", "Find the sum of −5 and 3", "Use the number line to add", "Add −5 and 3", "What is −5 plus 3?", brackets and no brackets: −5 + 3, (−5) + 3, 2 + (−5), "rises by", "gains", "goes up".

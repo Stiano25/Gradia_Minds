@@ -17,7 +17,7 @@
       "id": "DEC-R.01/s2",
       "label": "To multiply, move the point that many places to the right (fill gaps with zeros)",
       "prereq": "ROOT-decimals-to-hundredths",
-      "why": "You moved the point right, filling the gaps with zeros."
+      "why": "You moved the point to the right. Any gap gets a zero."
     },
     {
       "id": "DEC-R.01/s3",
@@ -84,6 +84,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "How many places does × 100 move the point?",
       "check": {
         "choices": [
@@ -104,6 +107,9 @@
       }
     },
     {
+      "stepsInExample": [
+        "s2"
+      ],
       "instruction": "Work 3.4 × 10. [[Press]] the buttons.",
       "big": [
         [
@@ -231,6 +237,9 @@
       }
     },
     {
+      "stepsInExample": [
+        "s3"
+      ],
       "instruction": "25 g in kg. [[Press]] the buttons.",
       "big": [
         [
@@ -532,14 +541,14 @@
       "did": "moved the point one place too many",
       "stepId": "DEC-R.01/s1",
       "prereqNodeId": "ROOT-place-value-of-4-6-digit-numbers",
-      "feedback": "Count the zeros again. 100 has 2, and 1000 has 3. How many does this one have?"
+      "feedback": "Count the zeros again in the number you multiply or divide by. Move one place for each zero."
     },
     {
       "id": "DEC-R.01/m3",
-      "did": "wrote zeros after the point and kept the same number",
+      "did": "kept the same number, so the point did not move",
       "stepId": "DEC-R.01/s2",
       "prereqNodeId": null,
-      "feedback": "Adding a zero after the point does not change the value. Multiplying must make it bigger."
+      "feedback": "That is the same value. Multiplying must make a number bigger, and dividing must make it smaller."
     },
     {
       "id": "DEC-R.01/m4",
@@ -574,6 +583,7 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
+          "DEC-R.01/s2": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 46 ÷ 1000 is 0.046, which is smaller."
         },
@@ -608,6 +618,12 @@
               "DEC-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "0.047",
+          "0.045",
+          "0.406",
+          "0.064"
         ]
       },
       {
@@ -632,6 +648,7 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
+          "DEC-R.01/s2": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 79 ÷ 1000 is 0.079, which is smaller."
         },
@@ -666,6 +683,14 @@
               "DEC-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "0.080",
+          "0.078",
+          "0.089",
+          "0.069",
+          "0.709",
+          "0.097"
         ]
       },
       {
@@ -690,6 +715,7 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
+          "DEC-R.01/s2": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 58 ÷ 1000 is 0.058, which is smaller."
         },
@@ -724,6 +750,14 @@
               "DEC-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "0.059",
+          "0.057",
+          "0.068",
+          "0.048",
+          "0.508",
+          "0.085"
         ]
       },
       {
@@ -740,6 +774,7 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 1 zero in 10.",
+          "DEC-R.01/s2": "You moved the point 1 place to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 1 place to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 64 ÷ 10 is 6.4, which is smaller."
         },
@@ -773,6 +808,12 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "6.5",
+          "6.3",
+          "7.4",
+          "5.4"
         ]
       },
       {
@@ -797,6 +838,7 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
+          "DEC-R.01/s2": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 48 ÷ 1000 is 0.048, which is smaller."
         },
@@ -831,6 +873,12 @@
               "DEC-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "0.049",
+          "0.047",
+          "0.408",
+          "0.084"
         ]
       },
       {
@@ -847,6 +895,7 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 1 zero in 10.",
+          "DEC-R.01/s2": "You moved the point 1 place to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 1 place to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 98 ÷ 10 is 9.8, which is smaller."
         },
@@ -880,6 +929,12 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "9.9",
+          "9.7",
+          "10.8",
+          "8.8"
         ]
       },
       {
@@ -896,7 +951,8 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 1 zero in 10.",
-          "DEC-R.01/s2": "You moved the point 1 place to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 1 place to the right.",
+          "DEC-R.01/s3": "You moved the point 1 place to the right.",
           "DEC-R.01/s4": "You checked it grew: 65.5 x 10 is 655, which is bigger."
         },
         "templateId": "DEC-R.01/e-times10",
@@ -907,10 +963,10 @@
         "distractors": [
           {
             "value": "65.5",
-            "mistakeId": "DEC-R.01/m1",
-            "failingStep": "DEC-R.01/s1",
+            "mistakeId": "DEC-R.01/m3",
+            "failingStep": "DEC-R.01/s2",
             "reveals": [
-              "ROOT-place-value-of-4-6-digit-numbers"
+              "DEC-R.01"
             ]
           },
           {
@@ -929,6 +985,13 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "656",
+          "654",
+          "665",
+          "645",
+          "565"
         ]
       },
       {
@@ -953,6 +1016,7 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
+          "DEC-R.01/s2": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 73 ÷ 1000 is 0.073, which is smaller."
         },
@@ -987,6 +1051,14 @@
               "DEC-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "0.074",
+          "0.072",
+          "0.083",
+          "0.063",
+          "0.703",
+          "0.037"
         ]
       },
       {
@@ -1011,6 +1083,7 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
+          "DEC-R.01/s2": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 28 ÷ 1000 is 0.028, which is smaller."
         },
@@ -1045,6 +1118,12 @@
               "DEC-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "0.029",
+          "0.027",
+          "0.208",
+          "0.082"
         ]
       },
       {
@@ -1062,6 +1141,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 8.6 x 100 is 860, which is bigger."
         },
         "templateId": "DEC-R.01/e-times100",
@@ -1094,6 +1174,14 @@
               "DEC-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "861",
+          "859",
+          "870",
+          "850",
+          "680",
+          "806"
         ]
       },
       {
@@ -1111,6 +1199,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 4.8 x 100 is 480, which is bigger."
         },
         "templateId": "DEC-R.01/e-times100",
@@ -1143,6 +1232,14 @@
               "DEC-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "481",
+          "479",
+          "490",
+          "470",
+          "840",
+          "408"
         ]
       },
       {
@@ -1167,6 +1264,7 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
+          "DEC-R.01/s2": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 63 ÷ 1000 is 0.063, which is smaller."
         },
@@ -1201,6 +1299,14 @@
               "DEC-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "0.064",
+          "0.062",
+          "0.073",
+          "0.053",
+          "0.603",
+          "0.036"
         ]
       },
       {
@@ -1217,7 +1323,8 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 1 zero in 10.",
-          "DEC-R.01/s2": "You moved the point 1 place to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 1 place to the right.",
+          "DEC-R.01/s3": "You moved the point 1 place to the right.",
           "DEC-R.01/s4": "You checked it grew: 92.9 x 10 is 929, which is bigger."
         },
         "templateId": "DEC-R.01/e-times10",
@@ -1228,10 +1335,10 @@
         "distractors": [
           {
             "value": "92.9",
-            "mistakeId": "DEC-R.01/m1",
-            "failingStep": "DEC-R.01/s1",
+            "mistakeId": "DEC-R.01/m3",
+            "failingStep": "DEC-R.01/s2",
             "reveals": [
-              "ROOT-place-value-of-4-6-digit-numbers"
+              "DEC-R.01"
             ]
           },
           {
@@ -1250,6 +1357,14 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "930",
+          "928",
+          "939",
+          "919",
+          "299",
+          "992"
         ]
       },
       {
@@ -1266,6 +1381,7 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 1 zero in 10.",
+          "DEC-R.01/s2": "You moved the point 1 place to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 1 place to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 76 ÷ 10 is 7.6, which is smaller."
         },
@@ -1299,6 +1415,12 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "7.7",
+          "7.5",
+          "8.6",
+          "6.6"
         ]
       },
       {
@@ -1323,6 +1445,7 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
+          "DEC-R.01/s2": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 95 ÷ 1000 is 0.095, which is smaller."
         },
@@ -1357,6 +1480,14 @@
               "DEC-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "0.096",
+          "0.094",
+          "0.105",
+          "0.085",
+          "0.905",
+          "0.059"
         ]
       },
       {
@@ -1374,6 +1505,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 1.3 x 100 is 130, which is bigger."
         },
         "templateId": "DEC-R.01/e-times100",
@@ -1406,6 +1538,14 @@
               "DEC-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "131",
+          "129",
+          "140",
+          "120",
+          "310",
+          "103"
         ]
       },
       {
@@ -1422,7 +1562,8 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 1 zero in 10.",
-          "DEC-R.01/s2": "You moved the point 1 place to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 1 place to the right.",
+          "DEC-R.01/s3": "You moved the point 1 place to the right.",
           "DEC-R.01/s4": "You checked it grew: 20.6 x 10 is 206, which is bigger."
         },
         "templateId": "DEC-R.01/e-times10",
@@ -1433,10 +1574,10 @@
         "distractors": [
           {
             "value": "20.6",
-            "mistakeId": "DEC-R.01/m1",
-            "failingStep": "DEC-R.01/s1",
+            "mistakeId": "DEC-R.01/m3",
+            "failingStep": "DEC-R.01/s2",
             "reveals": [
-              "ROOT-place-value-of-4-6-digit-numbers"
+              "DEC-R.01"
             ]
           },
           {
@@ -1455,6 +1596,13 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "207",
+          "205",
+          "216",
+          "196",
+          "260"
         ]
       },
       {
@@ -1472,6 +1620,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 4.6 x 100 is 460, which is bigger."
         },
         "templateId": "DEC-R.01/e-times100",
@@ -1504,6 +1653,14 @@
               "DEC-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "461",
+          "459",
+          "470",
+          "450",
+          "640",
+          "406"
         ]
       },
       {
@@ -1528,6 +1685,7 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
+          "DEC-R.01/s2": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 86 ÷ 1000 is 0.086, which is smaller."
         },
@@ -1562,6 +1720,14 @@
               "DEC-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "0.087",
+          "0.085",
+          "0.096",
+          "0.076",
+          "0.806",
+          "0.068"
         ]
       },
       {
@@ -1586,6 +1752,7 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
+          "DEC-R.01/s2": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 57 ÷ 1000 is 0.057, which is smaller."
         },
@@ -1620,6 +1787,14 @@
               "DEC-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "0.058",
+          "0.056",
+          "0.067",
+          "0.047",
+          "0.507",
+          "0.075"
         ]
       },
       {
@@ -1637,6 +1812,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 8.5 x 100 is 850, which is bigger."
         },
         "templateId": "DEC-R.01/e-times100",
@@ -1669,6 +1845,14 @@
               "DEC-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "851",
+          "849",
+          "860",
+          "840",
+          "580",
+          "805"
         ]
       },
       {
@@ -1685,7 +1869,8 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 1 zero in 10.",
-          "DEC-R.01/s2": "You moved the point 1 place to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 1 place to the right.",
+          "DEC-R.01/s3": "You moved the point 1 place to the right.",
           "DEC-R.01/s4": "You checked it grew: 1.5 x 10 is 15, which is bigger."
         },
         "templateId": "DEC-R.01/e-times10",
@@ -1696,10 +1881,10 @@
         "distractors": [
           {
             "value": "1.5",
-            "mistakeId": "DEC-R.01/m1",
-            "failingStep": "DEC-R.01/s1",
+            "mistakeId": "DEC-R.01/m3",
+            "failingStep": "DEC-R.01/s2",
             "reveals": [
-              "ROOT-place-value-of-4-6-digit-numbers"
+              "DEC-R.01"
             ]
           },
           {
@@ -1734,6 +1919,7 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 1 zero in 10.",
+          "DEC-R.01/s2": "You moved the point 1 place to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 1 place to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 32 ÷ 10 is 3.2, which is smaller."
         },
@@ -1767,6 +1953,10 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "3.3",
+          "3.1"
         ]
       },
       {
@@ -1791,6 +1981,7 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
+          "DEC-R.01/s2": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 34 ÷ 1000 is 0.034, which is smaller."
         },
@@ -1825,6 +2016,12 @@
               "DEC-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "0.035",
+          "0.033",
+          "0.304",
+          "0.043"
         ]
       },
       {
@@ -1842,6 +2039,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 2.8 x 100 is 280, which is bigger."
         },
         "templateId": "DEC-R.01/e-times100",
@@ -1874,6 +2072,14 @@
               "DEC-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "281",
+          "279",
+          "290",
+          "270",
+          "820",
+          "208"
         ]
       },
       {
@@ -1891,6 +2097,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 1.5 x 100 is 150, which is bigger."
         },
         "templateId": "DEC-R.01/e-times100",
@@ -1923,6 +2130,14 @@
               "DEC-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "151",
+          "149",
+          "160",
+          "140",
+          "510",
+          "105"
         ]
       },
       {
@@ -1939,6 +2154,7 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 1 zero in 10.",
+          "DEC-R.01/s2": "You moved the point 1 place to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 1 place to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 83 ÷ 10 is 8.3, which is smaller."
         },
@@ -1972,6 +2188,12 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "8.4",
+          "8.2",
+          "9.3",
+          "7.3"
         ]
       },
       {
@@ -1988,7 +2210,8 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 1 zero in 10.",
-          "DEC-R.01/s2": "You moved the point 1 place to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 1 place to the right.",
+          "DEC-R.01/s3": "You moved the point 1 place to the right.",
           "DEC-R.01/s4": "You checked it grew: 48.4 x 10 is 484, which is bigger."
         },
         "templateId": "DEC-R.01/e-times10",
@@ -1999,10 +2222,10 @@
         "distractors": [
           {
             "value": "48.4",
-            "mistakeId": "DEC-R.01/m1",
-            "failingStep": "DEC-R.01/s1",
+            "mistakeId": "DEC-R.01/m3",
+            "failingStep": "DEC-R.01/s2",
             "reveals": [
-              "ROOT-place-value-of-4-6-digit-numbers"
+              "DEC-R.01"
             ]
           },
           {
@@ -2021,6 +2244,14 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "485",
+          "483",
+          "494",
+          "474",
+          "844",
+          "448"
         ]
       },
       {
@@ -2037,7 +2268,8 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 1 zero in 10.",
-          "DEC-R.01/s2": "You moved the point 1 place to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 1 place to the right.",
+          "DEC-R.01/s3": "You moved the point 1 place to the right.",
           "DEC-R.01/s4": "You checked it grew: 33.8 x 10 is 338, which is bigger."
         },
         "templateId": "DEC-R.01/e-times10",
@@ -2048,10 +2280,10 @@
         "distractors": [
           {
             "value": "33.8",
-            "mistakeId": "DEC-R.01/m1",
-            "failingStep": "DEC-R.01/s1",
+            "mistakeId": "DEC-R.01/m3",
+            "failingStep": "DEC-R.01/s2",
             "reveals": [
-              "ROOT-place-value-of-4-6-digit-numbers"
+              "DEC-R.01"
             ]
           },
           {
@@ -2070,6 +2302,13 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "339",
+          "337",
+          "348",
+          "328",
+          "383"
         ]
       },
       {
@@ -2086,7 +2325,8 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 1 zero in 10.",
-          "DEC-R.01/s2": "You moved the point 1 place to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 1 place to the right.",
+          "DEC-R.01/s3": "You moved the point 1 place to the right.",
           "DEC-R.01/s4": "You checked it grew: 36.3 x 10 is 363, which is bigger."
         },
         "templateId": "DEC-R.01/e-times10",
@@ -2097,10 +2337,10 @@
         "distractors": [
           {
             "value": "36.3",
-            "mistakeId": "DEC-R.01/m1",
-            "failingStep": "DEC-R.01/s1",
+            "mistakeId": "DEC-R.01/m3",
+            "failingStep": "DEC-R.01/s2",
             "reveals": [
-              "ROOT-place-value-of-4-6-digit-numbers"
+              "DEC-R.01"
             ]
           },
           {
@@ -2119,6 +2359,14 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "364",
+          "362",
+          "373",
+          "353",
+          "633",
+          "336"
         ]
       },
       {
@@ -2136,6 +2384,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 9.5 x 100 is 950, which is bigger."
         },
         "templateId": "DEC-R.01/e-times100",
@@ -2168,6 +2417,14 @@
               "DEC-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "951",
+          "949",
+          "960",
+          "940",
+          "590",
+          "905"
         ]
       },
       {
@@ -2184,7 +2441,8 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 1 zero in 10.",
-          "DEC-R.01/s2": "You moved the point 1 place to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 1 place to the right.",
+          "DEC-R.01/s3": "You moved the point 1 place to the right.",
           "DEC-R.01/s4": "You checked it grew: 2.4 x 10 is 24, which is bigger."
         },
         "templateId": "DEC-R.01/e-times10",
@@ -2195,10 +2453,10 @@
         "distractors": [
           {
             "value": "2.4",
-            "mistakeId": "DEC-R.01/m1",
-            "failingStep": "DEC-R.01/s1",
+            "mistakeId": "DEC-R.01/m3",
+            "failingStep": "DEC-R.01/s2",
             "reveals": [
-              "ROOT-place-value-of-4-6-digit-numbers"
+              "DEC-R.01"
             ]
           },
           {
@@ -2217,6 +2475,11 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "25",
+          "23",
+          "42"
         ]
       },
       {
@@ -2241,6 +2504,7 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
+          "DEC-R.01/s2": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 20 ÷ 1000 is 0.02, which is smaller."
         },
@@ -2291,6 +2555,7 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 1 zero in 10.",
+          "DEC-R.01/s2": "You moved the point 1 place to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 1 place to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 16 ÷ 10 is 1.6, which is smaller."
         },
@@ -2341,6 +2606,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 8.3 x 100 is 830, which is bigger."
         },
         "templateId": "DEC-R.01/e-times100",
@@ -2373,6 +2639,14 @@
               "DEC-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "831",
+          "829",
+          "840",
+          "820",
+          "380",
+          "803"
         ]
       },
       {
@@ -2389,6 +2663,7 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 1 zero in 10.",
+          "DEC-R.01/s2": "You moved the point 1 place to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 1 place to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 51 ÷ 10 is 5.1, which is smaller."
         },
@@ -2422,6 +2697,12 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "5.2",
+          "5.0",
+          "6.1",
+          "4.1"
         ]
       },
       {
@@ -2438,7 +2719,8 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 1 zero in 10.",
-          "DEC-R.01/s2": "You moved the point 1 place to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 1 place to the right.",
+          "DEC-R.01/s3": "You moved the point 1 place to the right.",
           "DEC-R.01/s4": "You checked it grew: 55.4 x 10 is 554, which is bigger."
         },
         "templateId": "DEC-R.01/e-times10",
@@ -2449,10 +2731,10 @@
         "distractors": [
           {
             "value": "55.4",
-            "mistakeId": "DEC-R.01/m1",
-            "failingStep": "DEC-R.01/s1",
+            "mistakeId": "DEC-R.01/m3",
+            "failingStep": "DEC-R.01/s2",
             "reveals": [
-              "ROOT-place-value-of-4-6-digit-numbers"
+              "DEC-R.01"
             ]
           },
           {
@@ -2471,6 +2753,13 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "555",
+          "553",
+          "564",
+          "544",
+          "545"
         ]
       },
       {
@@ -2487,6 +2776,7 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 1 zero in 10.",
+          "DEC-R.01/s2": "You moved the point 1 place to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 1 place to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 14 ÷ 10 is 1.4, which is smaller."
         },
@@ -2544,6 +2834,7 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
+          "DEC-R.01/s2": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 83 ÷ 1000 is 0.083, which is smaller."
         },
@@ -2578,6 +2869,14 @@
               "DEC-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "0.084",
+          "0.082",
+          "0.093",
+          "0.073",
+          "0.803",
+          "0.038"
         ]
       },
       {
@@ -2595,6 +2894,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 3.4 x 100 is 340, which is bigger."
         },
         "templateId": "DEC-R.01/e-times100",
@@ -2627,6 +2927,14 @@
               "DEC-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "341",
+          "339",
+          "350",
+          "330",
+          "430",
+          "304"
         ]
       },
       {
@@ -2644,6 +2952,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 7.6 x 100 is 760, which is bigger."
         },
         "templateId": "DEC-R.01/e-times100",
@@ -2676,6 +2985,14 @@
               "DEC-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "761",
+          "759",
+          "770",
+          "750",
+          "670",
+          "706"
         ]
       },
       {
@@ -2692,6 +3009,7 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 1 zero in 10.",
+          "DEC-R.01/s2": "You moved the point 1 place to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 1 place to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 24 ÷ 10 is 2.4, which is smaller."
         },
@@ -2725,6 +3043,10 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "2.5",
+          "2.3"
         ]
       },
       {
@@ -2741,6 +3063,7 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 1 zero in 10.",
+          "DEC-R.01/s2": "You moved the point 1 place to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 1 place to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 15 ÷ 10 is 1.5, which is smaller."
         },
@@ -2791,6 +3114,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 1.8 x 100 is 180, which is bigger."
         },
         "templateId": "DEC-R.01/e-times100",
@@ -2823,6 +3147,14 @@
               "DEC-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "181",
+          "179",
+          "190",
+          "170",
+          "810",
+          "108"
         ]
       },
       {
@@ -2839,7 +3171,8 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 1 zero in 10.",
-          "DEC-R.01/s2": "You moved the point 1 place to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 1 place to the right.",
+          "DEC-R.01/s3": "You moved the point 1 place to the right.",
           "DEC-R.01/s4": "You checked it grew: 74.3 x 10 is 743, which is bigger."
         },
         "templateId": "DEC-R.01/e-times10",
@@ -2850,10 +3183,10 @@
         "distractors": [
           {
             "value": "74.3",
-            "mistakeId": "DEC-R.01/m1",
-            "failingStep": "DEC-R.01/s1",
+            "mistakeId": "DEC-R.01/m3",
+            "failingStep": "DEC-R.01/s2",
             "reveals": [
-              "ROOT-place-value-of-4-6-digit-numbers"
+              "DEC-R.01"
             ]
           },
           {
@@ -2872,6 +3205,14 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "744",
+          "742",
+          "753",
+          "733",
+          "473",
+          "734"
         ]
       },
       {
@@ -2888,7 +3229,8 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 1 zero in 10.",
-          "DEC-R.01/s2": "You moved the point 1 place to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 1 place to the right.",
+          "DEC-R.01/s3": "You moved the point 1 place to the right.",
           "DEC-R.01/s4": "You checked it grew: 76.2 x 10 is 762, which is bigger."
         },
         "templateId": "DEC-R.01/e-times10",
@@ -2899,10 +3241,10 @@
         "distractors": [
           {
             "value": "76.2",
-            "mistakeId": "DEC-R.01/m1",
-            "failingStep": "DEC-R.01/s1",
+            "mistakeId": "DEC-R.01/m3",
+            "failingStep": "DEC-R.01/s2",
             "reveals": [
-              "ROOT-place-value-of-4-6-digit-numbers"
+              "DEC-R.01"
             ]
           },
           {
@@ -2921,6 +3263,14 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "763",
+          "761",
+          "772",
+          "752",
+          "672",
+          "726"
         ]
       },
       {
@@ -2937,7 +3287,8 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 1 zero in 10.",
-          "DEC-R.01/s2": "You moved the point 1 place to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 1 place to the right.",
+          "DEC-R.01/s3": "You moved the point 1 place to the right.",
           "DEC-R.01/s4": "You checked it grew: 50.7 x 10 is 507, which is bigger."
         },
         "templateId": "DEC-R.01/e-times10",
@@ -2948,10 +3299,10 @@
         "distractors": [
           {
             "value": "50.7",
-            "mistakeId": "DEC-R.01/m1",
-            "failingStep": "DEC-R.01/s1",
+            "mistakeId": "DEC-R.01/m3",
+            "failingStep": "DEC-R.01/s2",
             "reveals": [
-              "ROOT-place-value-of-4-6-digit-numbers"
+              "DEC-R.01"
             ]
           },
           {
@@ -2970,6 +3321,13 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "508",
+          "506",
+          "517",
+          "497",
+          "570"
         ]
       },
       {
@@ -2994,6 +3352,7 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
+          "DEC-R.01/s2": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 74 ÷ 1000 is 0.074, which is smaller."
         },
@@ -3028,6 +3387,14 @@
               "DEC-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "0.075",
+          "0.073",
+          "0.084",
+          "0.064",
+          "0.704",
+          "0.047"
         ]
       },
       {
@@ -3044,7 +3411,8 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 1 zero in 10.",
-          "DEC-R.01/s2": "You moved the point 1 place to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 1 place to the right.",
+          "DEC-R.01/s3": "You moved the point 1 place to the right.",
           "DEC-R.01/s4": "You checked it grew: 33.5 x 10 is 335, which is bigger."
         },
         "templateId": "DEC-R.01/e-times10",
@@ -3055,10 +3423,10 @@
         "distractors": [
           {
             "value": "33.5",
-            "mistakeId": "DEC-R.01/m1",
-            "failingStep": "DEC-R.01/s1",
+            "mistakeId": "DEC-R.01/m3",
+            "failingStep": "DEC-R.01/s2",
             "reveals": [
-              "ROOT-place-value-of-4-6-digit-numbers"
+              "DEC-R.01"
             ]
           },
           {
@@ -3077,6 +3445,13 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "336",
+          "334",
+          "345",
+          "325",
+          "353"
         ]
       },
       {
@@ -3101,6 +3476,7 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
+          "DEC-R.01/s2": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 31 ÷ 1000 is 0.031, which is smaller."
         },
@@ -3135,6 +3511,12 @@
               "DEC-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "0.032",
+          "0.030",
+          "0.301",
+          "0.013"
         ]
       },
       {
@@ -3151,7 +3533,8 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 1 zero in 10.",
-          "DEC-R.01/s2": "You moved the point 1 place to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 1 place to the right.",
+          "DEC-R.01/s3": "You moved the point 1 place to the right.",
           "DEC-R.01/s4": "You checked it grew: 61.2 x 10 is 612, which is bigger."
         },
         "templateId": "DEC-R.01/e-times10",
@@ -3162,10 +3545,10 @@
         "distractors": [
           {
             "value": "61.2",
-            "mistakeId": "DEC-R.01/m1",
-            "failingStep": "DEC-R.01/s1",
+            "mistakeId": "DEC-R.01/m3",
+            "failingStep": "DEC-R.01/s2",
             "reveals": [
-              "ROOT-place-value-of-4-6-digit-numbers"
+              "DEC-R.01"
             ]
           },
           {
@@ -3184,6 +3567,14 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "613",
+          "611",
+          "622",
+          "602",
+          "162",
+          "621"
         ]
       },
       {
@@ -3208,6 +3599,7 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
+          "DEC-R.01/s2": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 84 ÷ 1000 is 0.084, which is smaller."
         },
@@ -3242,6 +3634,14 @@
               "DEC-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "0.085",
+          "0.083",
+          "0.094",
+          "0.074",
+          "0.804",
+          "0.048"
         ]
       },
       {
@@ -3259,6 +3659,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 2.4 x 100 is 240, which is bigger."
         },
         "templateId": "DEC-R.01/e-times100",
@@ -3291,6 +3692,14 @@
               "DEC-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "241",
+          "239",
+          "250",
+          "230",
+          "420",
+          "204"
         ]
       },
       {
@@ -3307,6 +3716,7 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 1 zero in 10.",
+          "DEC-R.01/s2": "You moved the point 1 place to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 1 place to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 90 ÷ 10 is 9, which is smaller."
         },
@@ -3364,6 +3774,7 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
+          "DEC-R.01/s2": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 92 ÷ 1000 is 0.092, which is smaller."
         },
@@ -3398,6 +3809,14 @@
               "DEC-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "0.093",
+          "0.091",
+          "0.102",
+          "0.082",
+          "0.902",
+          "0.029"
         ]
       },
       {
@@ -3414,7 +3833,8 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 1 zero in 10.",
-          "DEC-R.01/s2": "You moved the point 1 place to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 1 place to the right.",
+          "DEC-R.01/s3": "You moved the point 1 place to the right.",
           "DEC-R.01/s4": "You checked it grew: 75.7 x 10 is 757, which is bigger."
         },
         "templateId": "DEC-R.01/e-times10",
@@ -3425,10 +3845,10 @@
         "distractors": [
           {
             "value": "75.7",
-            "mistakeId": "DEC-R.01/m1",
-            "failingStep": "DEC-R.01/s1",
+            "mistakeId": "DEC-R.01/m3",
+            "failingStep": "DEC-R.01/s2",
             "reveals": [
-              "ROOT-place-value-of-4-6-digit-numbers"
+              "DEC-R.01"
             ]
           },
           {
@@ -3447,6 +3867,14 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "758",
+          "756",
+          "767",
+          "747",
+          "577",
+          "775"
         ]
       },
       {
@@ -3463,6 +3891,7 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 1 zero in 10.",
+          "DEC-R.01/s2": "You moved the point 1 place to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 1 place to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 75 ÷ 10 is 7.5, which is smaller."
         },
@@ -3496,6 +3925,12 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "7.6",
+          "7.4",
+          "8.5",
+          "6.5"
         ]
       },
       {
@@ -3512,6 +3947,7 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 1 zero in 10.",
+          "DEC-R.01/s2": "You moved the point 1 place to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 1 place to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 92 ÷ 10 is 9.2, which is smaller."
         },
@@ -3545,6 +3981,12 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "9.3",
+          "9.1",
+          "10.2",
+          "8.2"
         ]
       },
       {
@@ -3562,6 +4004,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 4.5 x 100 is 450, which is bigger."
         },
         "templateId": "DEC-R.01/e-times100",
@@ -3594,6 +4037,14 @@
               "DEC-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "451",
+          "449",
+          "460",
+          "440",
+          "540",
+          "405"
         ]
       },
       {
@@ -3611,6 +4062,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 3.7 x 100 is 370, which is bigger."
         },
         "templateId": "DEC-R.01/e-times100",
@@ -3643,6 +4095,14 @@
               "DEC-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "371",
+          "369",
+          "380",
+          "360",
+          "730",
+          "307"
         ]
       }
     ],
@@ -3662,6 +4122,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 3 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 7.08 x 1000 is 7080, which is bigger."
         },
         "templateId": "DEC-R.01/s-times1000",
@@ -3694,6 +4155,14 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "7081",
+          "7079",
+          "7090",
+          "7070",
+          "7800",
+          "7008"
         ]
       },
       {
@@ -3719,7 +4188,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 7.17 x 100 is 717, which is bigger."
         },
         "templateId": "DEC-R.01/s-cm",
@@ -3753,6 +4223,12 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "727",
+          "707",
+          "177",
+          "771"
         ]
       },
       {
@@ -3770,6 +4246,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 3 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 3.22 x 1000 is 3220, which is bigger."
         },
         "templateId": "DEC-R.01/s-times1000",
@@ -3802,6 +4279,14 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "3221",
+          "3219",
+          "3230",
+          "3210",
+          "2320",
+          "3202"
         ]
       },
       {
@@ -3819,6 +4304,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 3 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 6.39 x 1000 is 6390, which is bigger."
         },
         "templateId": "DEC-R.01/s-times1000",
@@ -3851,6 +4337,15 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "6391",
+          "6389",
+          "6400",
+          "6380",
+          "3690",
+          "6930",
+          "6309"
         ]
       },
       {
@@ -3866,6 +4361,7 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
+          "DEC-R.01/s2": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 57 ÷ 1000 is 0.057, which is smaller."
         },
@@ -3899,6 +4395,14 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "0.058",
+          "0.056",
+          "0.067",
+          "0.047",
+          "0.507",
+          "0.075"
         ]
       },
       {
@@ -3925,6 +4429,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 3 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 4.7 x 1000 is 4700, which is bigger."
         },
         "templateId": "DEC-R.01/s-km",
@@ -3958,6 +4463,12 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "4710",
+          "4690",
+          "7400",
+          "4070"
         ]
       },
       {
@@ -3973,6 +4484,7 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
+          "DEC-R.01/s2": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 98 ÷ 1000 is 0.098, which is smaller."
         },
@@ -4006,6 +4518,14 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "0.099",
+          "0.097",
+          "0.108",
+          "0.088",
+          "0.908",
+          "0.089"
         ]
       },
       {
@@ -4031,7 +4551,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 4.46 x 100 is 446, which is bigger."
         },
         "templateId": "DEC-R.01/s-cm",
@@ -4065,6 +4586,11 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "456",
+          "436",
+          "464"
         ]
       },
       {
@@ -4080,6 +4606,7 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
+          "DEC-R.01/s2": "You moved the point 2 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 2 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 94 ÷ 100 is 0.94, which is smaller."
         },
@@ -4113,6 +4640,13 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "0.95",
+          "0.93",
+          "1.04",
+          "0.84",
+          "0.49"
         ]
       },
       {
@@ -4138,7 +4672,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 6.69 x 100 is 669, which is bigger."
         },
         "templateId": "DEC-R.01/s-cm",
@@ -4172,6 +4707,11 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "679",
+          "659",
+          "696"
         ]
       },
       {
@@ -4197,7 +4737,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 7.14 x 100 is 714, which is bigger."
         },
         "templateId": "DEC-R.01/s-cm",
@@ -4231,6 +4772,12 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "724",
+          "704",
+          "174",
+          "741"
         ]
       },
       {
@@ -4248,6 +4795,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 3 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 9.5 x 1000 is 9500, which is bigger."
         },
         "templateId": "DEC-R.01/s-times1000",
@@ -4280,6 +4828,14 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "9501",
+          "9499",
+          "9510",
+          "9490",
+          "5900",
+          "9050"
         ]
       },
       {
@@ -4295,6 +4851,7 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
+          "DEC-R.01/s2": "You moved the point 2 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 2 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 66 ÷ 100 is 0.66, which is smaller."
         },
@@ -4328,6 +4885,12 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "0.67",
+          "0.65",
+          "0.76",
+          "0.56"
         ]
       },
       {
@@ -4354,6 +4917,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 3 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 8.5 x 1000 is 8500, which is bigger."
         },
         "templateId": "DEC-R.01/s-km",
@@ -4387,6 +4951,12 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "8510",
+          "8490",
+          "5800",
+          "8050"
         ]
       },
       {
@@ -4404,6 +4974,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 3 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 8.08 x 1000 is 8080, which is bigger."
         },
         "templateId": "DEC-R.01/s-times1000",
@@ -4436,6 +5007,14 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "8081",
+          "8079",
+          "8090",
+          "8070",
+          "8800",
+          "8008"
         ]
       },
       {
@@ -4453,6 +5032,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 3 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 8.65 x 1000 is 8650, which is bigger."
         },
         "templateId": "DEC-R.01/s-times1000",
@@ -4485,6 +5065,15 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "8651",
+          "8649",
+          "8660",
+          "8640",
+          "6850",
+          "8560",
+          "8605"
         ]
       },
       {
@@ -4502,6 +5091,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 3 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 7.3 x 1000 is 7300, which is bigger."
         },
         "templateId": "DEC-R.01/s-times1000",
@@ -4534,6 +5124,14 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "7301",
+          "7299",
+          "7310",
+          "7290",
+          "3700",
+          "7030"
         ]
       },
       {
@@ -4549,6 +5147,7 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
+          "DEC-R.01/s2": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 28 ÷ 1000 is 0.028, which is smaller."
         },
@@ -4582,6 +5181,12 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "0.029",
+          "0.027",
+          "0.208",
+          "0.082"
         ]
       },
       {
@@ -4597,6 +5202,7 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
+          "DEC-R.01/s2": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 46 ÷ 1000 is 0.046, which is smaller."
         },
@@ -4630,6 +5236,12 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "0.047",
+          "0.045",
+          "0.406",
+          "0.064"
         ]
       },
       {
@@ -4647,6 +5259,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 3 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 1.54 x 1000 is 1540, which is bigger."
         },
         "templateId": "DEC-R.01/s-times1000",
@@ -4679,6 +5292,15 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "1541",
+          "1539",
+          "1550",
+          "1530",
+          "5140",
+          "1450",
+          "1504"
         ]
       },
       {
@@ -4694,6 +5316,7 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
+          "DEC-R.01/s2": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 35 ÷ 1000 is 0.035, which is smaller."
         },
@@ -4727,6 +5350,12 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "0.036",
+          "0.034",
+          "0.305",
+          "0.053"
         ]
       },
       {
@@ -4752,7 +5381,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 4.81 x 100 is 481, which is bigger."
         },
         "templateId": "DEC-R.01/s-cm",
@@ -4786,6 +5416,12 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "491",
+          "471",
+          "841",
+          "418"
         ]
       },
       {
@@ -4801,6 +5437,7 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
+          "DEC-R.01/s2": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 48 ÷ 1000 is 0.048, which is smaller."
         },
@@ -4834,6 +5471,12 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "0.049",
+          "0.047",
+          "0.408",
+          "0.084"
         ]
       },
       {
@@ -4849,6 +5492,7 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
+          "DEC-R.01/s2": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 66 ÷ 1000 is 0.066, which is smaller."
         },
@@ -4882,6 +5526,13 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "0.067",
+          "0.065",
+          "0.076",
+          "0.056",
+          "0.606"
         ]
       },
       {
@@ -4908,6 +5559,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 4.4 x 100 is 440, which is bigger."
         },
         "templateId": "DEC-R.01/s-cm",
@@ -4941,6 +5593,11 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "450",
+          "430",
+          "404"
         ]
       },
       {
@@ -4956,6 +5613,7 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
+          "DEC-R.01/s2": "You moved the point 2 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 2 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 58 ÷ 100 is 0.58, which is smaller."
         },
@@ -4989,6 +5647,13 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "0.59",
+          "0.57",
+          "0.68",
+          "0.48",
+          "0.85"
         ]
       },
       {
@@ -5006,6 +5671,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 3 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 1.06 x 1000 is 1060, which is bigger."
         },
         "templateId": "DEC-R.01/s-times1000",
@@ -5038,6 +5704,14 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "1061",
+          "1059",
+          "1070",
+          "1050",
+          "1600",
+          "1006"
         ]
       },
       {
@@ -5055,6 +5729,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 3 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 3.41 x 1000 is 3410, which is bigger."
         },
         "templateId": "DEC-R.01/s-times1000",
@@ -5087,6 +5762,15 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "3411",
+          "3409",
+          "3420",
+          "3400",
+          "4310",
+          "3140",
+          "3401"
         ]
       },
       {
@@ -5112,7 +5796,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 5.07 x 100 is 507, which is bigger."
         },
         "templateId": "DEC-R.01/s-cm",
@@ -5146,6 +5831,11 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "517",
+          "497",
+          "570"
         ]
       },
       {
@@ -5161,6 +5851,7 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
+          "DEC-R.01/s2": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 74 ÷ 1000 is 0.074, which is smaller."
         },
@@ -5194,6 +5885,14 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "0.075",
+          "0.073",
+          "0.084",
+          "0.064",
+          "0.704",
+          "0.047"
         ]
       },
       {
@@ -5220,6 +5919,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 9.1 x 100 is 910, which is bigger."
         },
         "templateId": "DEC-R.01/s-cm",
@@ -5253,6 +5953,12 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "920",
+          "900",
+          "190",
+          "901"
         ]
       },
       {
@@ -5268,6 +5974,7 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
+          "DEC-R.01/s2": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 53 ÷ 1000 is 0.053, which is smaller."
         },
@@ -5301,6 +6008,14 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "0.054",
+          "0.052",
+          "0.063",
+          "0.043",
+          "0.503",
+          "0.035"
         ]
       },
       {
@@ -5316,6 +6031,7 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
+          "DEC-R.01/s2": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 47 ÷ 1000 is 0.047, which is smaller."
         },
@@ -5349,6 +6065,12 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "0.048",
+          "0.046",
+          "0.407",
+          "0.074"
         ]
       },
       {
@@ -5375,6 +6097,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 3 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 5.2 x 1000 is 5200, which is bigger."
         },
         "templateId": "DEC-R.01/s-km",
@@ -5408,6 +6131,12 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "5210",
+          "5190",
+          "2500",
+          "5020"
         ]
       },
       {
@@ -5425,6 +6154,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 3 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 5.94 x 1000 is 5940, which is bigger."
         },
         "templateId": "DEC-R.01/s-times1000",
@@ -5457,6 +6187,15 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "5941",
+          "5939",
+          "5950",
+          "5930",
+          "9540",
+          "5490",
+          "5904"
         ]
       },
       {
@@ -5472,6 +6211,7 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
+          "DEC-R.01/s2": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 38 ÷ 1000 is 0.038, which is smaller."
         },
@@ -5505,6 +6245,12 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "0.039",
+          "0.037",
+          "0.308",
+          "0.083"
         ]
       },
       {
@@ -5520,6 +6266,7 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
+          "DEC-R.01/s2": "You moved the point 2 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 2 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 46 ÷ 100 is 0.46, which is smaller."
         },
@@ -5553,6 +6300,11 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "0.47",
+          "0.45",
+          "0.64"
         ]
       },
       {
@@ -5568,6 +6320,7 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
+          "DEC-R.01/s2": "You moved the point 2 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 2 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 24 ÷ 100 is 0.24, which is smaller."
         },
@@ -5601,6 +6354,11 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "0.25",
+          "0.23",
+          "0.42"
         ]
       },
       {
@@ -5627,6 +6385,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 3 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 5.3 x 1000 is 5300, which is bigger."
         },
         "templateId": "DEC-R.01/s-km",
@@ -5660,6 +6419,12 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "5310",
+          "5290",
+          "3500",
+          "5030"
         ]
       },
       {
@@ -5685,7 +6450,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 2.26 x 100 is 226, which is bigger."
         },
         "templateId": "DEC-R.01/s-cm",
@@ -5719,6 +6485,11 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "236",
+          "216",
+          "262"
         ]
       },
       {
@@ -5736,6 +6507,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 3 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 1.78 x 1000 is 1780, which is bigger."
         },
         "templateId": "DEC-R.01/s-times1000",
@@ -5768,6 +6540,15 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "1781",
+          "1779",
+          "1790",
+          "1770",
+          "7180",
+          "1870",
+          "1708"
         ]
       },
       {
@@ -5783,6 +6564,7 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
+          "DEC-R.01/s2": "You moved the point 2 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 2 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 89 ÷ 100 is 0.89, which is smaller."
         },
@@ -5816,6 +6598,13 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "0.90",
+          "0.88",
+          "0.99",
+          "0.79",
+          "0.98"
         ]
       },
       {
@@ -5841,7 +6630,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 7.95 x 100 is 795, which is bigger."
         },
         "templateId": "DEC-R.01/s-cm",
@@ -5875,6 +6665,12 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "805",
+          "785",
+          "975",
+          "759"
         ]
       },
       {
@@ -5901,6 +6697,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 3 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 5.9 x 1000 is 5900, which is bigger."
         },
         "templateId": "DEC-R.01/s-km",
@@ -5934,6 +6731,12 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "5910",
+          "5890",
+          "9500",
+          "5090"
         ]
       },
       {
@@ -5959,7 +6762,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 3.62 x 100 is 362, which is bigger."
         },
         "templateId": "DEC-R.01/s-cm",
@@ -5993,6 +6797,12 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "372",
+          "352",
+          "632",
+          "326"
         ]
       },
       {
@@ -6019,6 +6829,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 3 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 8.4 x 1000 is 8400, which is bigger."
         },
         "templateId": "DEC-R.01/s-km",
@@ -6052,6 +6863,12 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "8410",
+          "8390",
+          "4800",
+          "8040"
         ]
       },
       {
@@ -6067,6 +6884,7 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
+          "DEC-R.01/s2": "You moved the point 2 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 2 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 99 ÷ 100 is 0.99, which is smaller."
         },
@@ -6100,6 +6918,11 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "0.98",
+          "1.09",
+          "0.89"
         ]
       },
       {
@@ -6126,6 +6949,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 3 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 3.8 x 1000 is 3800, which is bigger."
         },
         "templateId": "DEC-R.01/s-km",
@@ -6159,6 +6983,12 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "3810",
+          "3790",
+          "8300",
+          "3080"
         ]
       },
       {
@@ -6185,6 +7015,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 3.6 x 100 is 360, which is bigger."
         },
         "templateId": "DEC-R.01/s-cm",
@@ -6218,6 +7049,12 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "370",
+          "350",
+          "630",
+          "306"
         ]
       },
       {
@@ -6233,6 +7070,7 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
+          "DEC-R.01/s2": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 36 ÷ 1000 is 0.036, which is smaller."
         },
@@ -6266,6 +7104,12 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "0.037",
+          "0.035",
+          "0.306",
+          "0.063"
         ]
       },
       {
@@ -6283,6 +7127,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 3 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 1.14 x 1000 is 1140, which is bigger."
         },
         "templateId": "DEC-R.01/s-times1000",
@@ -6315,6 +7160,14 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "1141",
+          "1139",
+          "1150",
+          "1130",
+          "1410",
+          "1104"
         ]
       },
       {
@@ -6341,6 +7194,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 3 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 2.4 x 1000 is 2400, which is bigger."
         },
         "templateId": "DEC-R.01/s-km",
@@ -6374,6 +7228,12 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "2410",
+          "2390",
+          "4200",
+          "2040"
         ]
       },
       {
@@ -6400,6 +7260,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 3 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 7.8 x 1000 is 7800, which is bigger."
         },
         "templateId": "DEC-R.01/s-km",
@@ -6433,6 +7294,12 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "7810",
+          "7790",
+          "8700",
+          "7080"
         ]
       },
       {
@@ -6459,6 +7326,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 3 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 9.8 x 1000 is 9800, which is bigger."
         },
         "templateId": "DEC-R.01/s-km",
@@ -6492,6 +7360,12 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "9810",
+          "9790",
+          "8900",
+          "9080"
         ]
       },
       {
@@ -6507,6 +7381,7 @@
         "form": null,
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
+          "DEC-R.01/s2": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 3 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 50 ÷ 1000 is 0.05, which is smaller."
         },
@@ -6557,6 +7432,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 3 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 9.1 x 1000 is 9100, which is bigger."
         },
         "templateId": "DEC-R.01/s-times1000",
@@ -6589,6 +7465,14 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "9101",
+          "9099",
+          "9110",
+          "9090",
+          "1900",
+          "9010"
         ]
       },
       {
@@ -6615,6 +7499,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 3 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 1.4 x 1000 is 1400, which is bigger."
         },
         "templateId": "DEC-R.01/s-km",
@@ -6648,6 +7533,12 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "1410",
+          "1390",
+          "4100",
+          "1040"
         ]
       },
       {
@@ -6665,6 +7556,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 3 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 8.88 x 1000 is 8880, which is bigger."
         },
         "templateId": "DEC-R.01/s-times1000",
@@ -6697,6 +7589,13 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "8881",
+          "8879",
+          "8890",
+          "8870",
+          "8808"
         ]
       },
       {
@@ -6723,6 +7622,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 3 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 4.9 x 1000 is 4900, which is bigger."
         },
         "templateId": "DEC-R.01/s-km",
@@ -6756,6 +7656,12 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "4910",
+          "4890",
+          "9400",
+          "4090"
         ]
       },
       {
@@ -6782,6 +7688,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 3 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 5.6 x 1000 is 5600, which is bigger."
         },
         "templateId": "DEC-R.01/s-km",
@@ -6815,6 +7722,12 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "5610",
+          "5590",
+          "6500",
+          "5060"
         ]
       }
     ],
@@ -6846,7 +7759,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 0.03 x 100 is 3, which is bigger."
         },
         "templateId": "DEC-R.01/x-robot",
@@ -6913,7 +7827,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 0.03 x 100 is 3, which is bigger."
         },
         "templateId": "DEC-R.01/x-robot",
@@ -6976,7 +7891,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 0.79 x 100 is 79, which is bigger."
         },
         "templateId": "DEC-R.01/x-robot",
@@ -7008,6 +7924,13 @@
               "DEC-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "80",
+          "78",
+          "89",
+          "69",
+          "97"
         ]
       },
       {
@@ -7043,7 +7966,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 0.79 x 100 is 79, which is bigger."
         },
         "templateId": "DEC-R.01/x-robot",
@@ -7077,6 +8001,13 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "80",
+          "78",
+          "89",
+          "69",
+          "97"
         ]
       },
       {
@@ -7107,6 +8038,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 3 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 2.5 x 1000 is 2500, which is bigger."
         },
         "templateId": "DEC-R.01/x-flour",
@@ -7140,6 +8072,12 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "2510",
+          "2490",
+          "5200",
+          "2050"
         ]
       },
       {
@@ -7176,6 +8114,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 2.5 x 100 is 250, which is bigger."
         },
         "templateId": "DEC-R.01/x-flour",
@@ -7209,6 +8148,14 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "251",
+          "249",
+          "260",
+          "240",
+          "520",
+          "205"
         ]
       },
       {
@@ -7238,7 +8185,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 0.91 x 100 is 91, which is bigger."
         },
         "templateId": "DEC-R.01/x-robot",
@@ -7270,6 +8218,13 @@
               "DEC-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "92",
+          "90",
+          "101",
+          "81",
+          "19"
         ]
       },
       {
@@ -7305,7 +8260,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 0.91 x 100 is 91, which is bigger."
         },
         "templateId": "DEC-R.01/x-robot",
@@ -7339,6 +8295,13 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "92",
+          "90",
+          "101",
+          "81",
+          "19"
         ]
       },
       {
@@ -7368,7 +8331,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 0.29 x 100 is 29, which is bigger."
         },
         "templateId": "DEC-R.01/x-pencil",
@@ -7402,6 +8366,9 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "92"
         ]
       },
       {
@@ -7438,6 +8405,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 29 x 100 is 2900, which is bigger."
         },
         "templateId": "DEC-R.01/x-pencil",
@@ -7471,6 +8439,14 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "2901",
+          "2899",
+          "2910",
+          "2890",
+          "9200",
+          "2090"
         ]
       },
       {
@@ -7510,6 +8486,7 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
+          "DEC-R.01/s2": "You moved the point 2 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 2 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 2900 ÷ 100 is 29, which is smaller."
         },
@@ -7544,6 +8521,11 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "30",
+          "28",
+          "92"
         ]
       },
       {
@@ -7573,7 +8555,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 0.28 x 100 is 28, which is bigger."
         },
         "templateId": "DEC-R.01/x-robot",
@@ -7605,6 +8588,11 @@
               "DEC-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "29",
+          "27",
+          "82"
         ]
       },
       {
@@ -7640,7 +8628,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 0.28 x 100 is 28, which is bigger."
         },
         "templateId": "DEC-R.01/x-robot",
@@ -7674,6 +8663,11 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "29",
+          "27",
+          "82"
         ]
       },
       {
@@ -7704,6 +8698,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 3 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 2.1 x 1000 is 2100, which is bigger."
         },
         "templateId": "DEC-R.01/x-flour",
@@ -7737,6 +8732,12 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "2110",
+          "2090",
+          "1200",
+          "2010"
         ]
       },
       {
@@ -7773,6 +8774,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 2.1 x 100 is 210, which is bigger."
         },
         "templateId": "DEC-R.01/x-flour",
@@ -7806,6 +8808,14 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "211",
+          "209",
+          "220",
+          "200",
+          "120",
+          "201"
         ]
       },
       {
@@ -7835,7 +8845,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 0.24 x 100 is 24, which is bigger."
         },
         "templateId": "DEC-R.01/x-pencil",
@@ -7869,6 +8880,9 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "42"
         ]
       },
       {
@@ -7905,6 +8919,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 24 x 100 is 2400, which is bigger."
         },
         "templateId": "DEC-R.01/x-pencil",
@@ -7938,6 +8953,14 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "2401",
+          "2399",
+          "2410",
+          "2390",
+          "4200",
+          "2040"
         ]
       },
       {
@@ -7977,6 +9000,7 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
+          "DEC-R.01/s2": "You moved the point 2 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 2 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 2400 ÷ 100 is 24, which is smaller."
         },
@@ -8011,6 +9035,11 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "25",
+          "23",
+          "42"
         ]
       },
       {
@@ -8041,6 +9070,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 3 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 2.2 x 1000 is 2200, which is bigger."
         },
         "templateId": "DEC-R.01/x-flour",
@@ -8074,6 +9104,11 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "2210",
+          "2190",
+          "2020"
         ]
       },
       {
@@ -8110,6 +9145,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 2.2 x 100 is 220, which is bigger."
         },
         "templateId": "DEC-R.01/x-flour",
@@ -8143,6 +9179,13 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "221",
+          "219",
+          "230",
+          "210",
+          "202"
         ]
       },
       {
@@ -8172,7 +9215,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 0.35 x 100 is 35, which is bigger."
         },
         "templateId": "DEC-R.01/x-robot",
@@ -8204,6 +9248,11 @@
               "DEC-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "36",
+          "34",
+          "53"
         ]
       },
       {
@@ -8239,7 +9288,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 0.35 x 100 is 35, which is bigger."
         },
         "templateId": "DEC-R.01/x-robot",
@@ -8273,6 +9323,11 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "36",
+          "34",
+          "53"
         ]
       },
       {
@@ -8302,7 +9357,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 0.62 x 100 is 62, which is bigger."
         },
         "templateId": "DEC-R.01/x-pencil",
@@ -8336,6 +9392,11 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "72",
+          "52",
+          "26"
         ]
       },
       {
@@ -8372,6 +9433,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 62 x 100 is 6200, which is bigger."
         },
         "templateId": "DEC-R.01/x-pencil",
@@ -8405,6 +9467,14 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "6201",
+          "6199",
+          "6210",
+          "6190",
+          "2600",
+          "6020"
         ]
       },
       {
@@ -8444,6 +9514,7 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
+          "DEC-R.01/s2": "You moved the point 2 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 2 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 6200 ÷ 100 is 62, which is smaller."
         },
@@ -8478,6 +9549,13 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "63",
+          "61",
+          "72",
+          "52",
+          "26"
         ]
       },
       {
@@ -8507,7 +9585,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 0.26 x 100 is 26, which is bigger."
         },
         "templateId": "DEC-R.01/x-pencil",
@@ -8541,6 +9620,9 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "62"
         ]
       },
       {
@@ -8577,6 +9659,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 26 x 100 is 2600, which is bigger."
         },
         "templateId": "DEC-R.01/x-pencil",
@@ -8610,6 +9693,14 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "2601",
+          "2599",
+          "2610",
+          "2590",
+          "6200",
+          "2060"
         ]
       },
       {
@@ -8649,6 +9740,7 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
+          "DEC-R.01/s2": "You moved the point 2 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 2 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 2600 ÷ 100 is 26, which is smaller."
         },
@@ -8683,6 +9775,11 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "27",
+          "25",
+          "62"
         ]
       },
       {
@@ -8712,7 +9809,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 0.61 x 100 is 61, which is bigger."
         },
         "templateId": "DEC-R.01/x-pencil",
@@ -8746,6 +9844,11 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "71",
+          "51",
+          "16"
         ]
       },
       {
@@ -8782,6 +9885,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 61 x 100 is 6100, which is bigger."
         },
         "templateId": "DEC-R.01/x-pencil",
@@ -8815,6 +9919,14 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "6101",
+          "6099",
+          "6110",
+          "6090",
+          "1600",
+          "6010"
         ]
       },
       {
@@ -8854,6 +9966,7 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
+          "DEC-R.01/s2": "You moved the point 2 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 2 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 6100 ÷ 100 is 61, which is smaller."
         },
@@ -8888,6 +10001,13 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "62",
+          "60",
+          "71",
+          "51",
+          "16"
         ]
       },
       {
@@ -8917,7 +10037,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 0.22 x 100 is 22, which is bigger."
         },
         "templateId": "DEC-R.01/x-robot",
@@ -8949,6 +10070,10 @@
               "DEC-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "23",
+          "21"
         ]
       },
       {
@@ -8984,7 +10109,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 0.22 x 100 is 22, which is bigger."
         },
         "templateId": "DEC-R.01/x-robot",
@@ -9018,6 +10144,10 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "23",
+          "21"
         ]
       },
       {
@@ -9047,7 +10177,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 0.27 x 100 is 27, which is bigger."
         },
         "templateId": "DEC-R.01/x-pencil",
@@ -9081,6 +10212,9 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "72"
         ]
       },
       {
@@ -9117,6 +10251,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 27 x 100 is 2700, which is bigger."
         },
         "templateId": "DEC-R.01/x-pencil",
@@ -9150,6 +10285,14 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "2701",
+          "2699",
+          "2710",
+          "2690",
+          "7200",
+          "2070"
         ]
       },
       {
@@ -9189,6 +10332,7 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
+          "DEC-R.01/s2": "You moved the point 2 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 2 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 2700 ÷ 100 is 27, which is smaller."
         },
@@ -9223,6 +10367,11 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "28",
+          "26",
+          "72"
         ]
       },
       {
@@ -9252,7 +10401,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 0.09 x 100 is 9, which is bigger."
         },
         "templateId": "DEC-R.01/x-robot",
@@ -9319,7 +10469,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 0.09 x 100 is 9, which is bigger."
         },
         "templateId": "DEC-R.01/x-robot",
@@ -9382,7 +10533,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 0.55 x 100 is 55, which is bigger."
         },
         "templateId": "DEC-R.01/x-pencil",
@@ -9416,6 +10568,9 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "65"
         ]
       },
       {
@@ -9452,6 +10607,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 55 x 100 is 5500, which is bigger."
         },
         "templateId": "DEC-R.01/x-pencil",
@@ -9485,6 +10641,13 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "5501",
+          "5499",
+          "5510",
+          "5490",
+          "5050"
         ]
       },
       {
@@ -9524,6 +10687,7 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
+          "DEC-R.01/s2": "You moved the point 2 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 2 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 5500 ÷ 100 is 55, which is smaller."
         },
@@ -9558,6 +10722,12 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "56",
+          "54",
+          "65",
+          "45"
         ]
       },
       {
@@ -9587,7 +10757,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 0.41 x 100 is 41, which is bigger."
         },
         "templateId": "DEC-R.01/x-pencil",
@@ -9621,6 +10792,9 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "14"
         ]
       },
       {
@@ -9657,6 +10831,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 41 x 100 is 4100, which is bigger."
         },
         "templateId": "DEC-R.01/x-pencil",
@@ -9690,6 +10865,14 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "4101",
+          "4099",
+          "4110",
+          "4090",
+          "1400",
+          "4010"
         ]
       },
       {
@@ -9729,6 +10912,7 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
+          "DEC-R.01/s2": "You moved the point 2 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 2 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 4100 ÷ 100 is 41, which is smaller."
         },
@@ -9763,6 +10947,11 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "42",
+          "40",
+          "14"
         ]
       },
       {
@@ -9792,7 +10981,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 0.53 x 100 is 53, which is bigger."
         },
         "templateId": "DEC-R.01/x-robot",
@@ -9824,6 +11014,13 @@
               "DEC-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "54",
+          "52",
+          "63",
+          "43",
+          "35"
         ]
       },
       {
@@ -9859,7 +11056,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 0.53 x 100 is 53, which is bigger."
         },
         "templateId": "DEC-R.01/x-robot",
@@ -9893,6 +11091,13 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "54",
+          "52",
+          "63",
+          "43",
+          "35"
         ]
       },
       {
@@ -9922,7 +11127,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 0.28 x 100 is 28, which is bigger."
         },
         "templateId": "DEC-R.01/x-pencil",
@@ -9956,6 +11162,9 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "82"
         ]
       },
       {
@@ -9992,6 +11201,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 28 x 100 is 2800, which is bigger."
         },
         "templateId": "DEC-R.01/x-pencil",
@@ -10025,6 +11235,14 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "2801",
+          "2799",
+          "2810",
+          "2790",
+          "8200",
+          "2080"
         ]
       },
       {
@@ -10064,6 +11282,7 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
+          "DEC-R.01/s2": "You moved the point 2 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 2 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 2800 ÷ 100 is 28, which is smaller."
         },
@@ -10098,6 +11317,11 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "29",
+          "27",
+          "82"
         ]
       },
       {
@@ -10127,7 +11351,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 0.61 x 100 is 61, which is bigger."
         },
         "templateId": "DEC-R.01/x-robot",
@@ -10159,6 +11384,13 @@
               "DEC-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "62",
+          "60",
+          "71",
+          "51",
+          "16"
         ]
       },
       {
@@ -10194,7 +11426,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 0.61 x 100 is 61, which is bigger."
         },
         "templateId": "DEC-R.01/x-robot",
@@ -10228,6 +11461,13 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "62",
+          "60",
+          "71",
+          "51",
+          "16"
         ]
       },
       {
@@ -10257,7 +11497,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 0.39 x 100 is 39, which is bigger."
         },
         "templateId": "DEC-R.01/x-pencil",
@@ -10291,6 +11532,9 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "93"
         ]
       },
       {
@@ -10327,6 +11571,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 39 x 100 is 3900, which is bigger."
         },
         "templateId": "DEC-R.01/x-pencil",
@@ -10360,6 +11605,14 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "3901",
+          "3899",
+          "3910",
+          "3890",
+          "9300",
+          "3090"
         ]
       },
       {
@@ -10399,6 +11652,7 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
+          "DEC-R.01/s2": "You moved the point 2 places to the left, so the number shrank.",
           "DEC-R.01/s3": "You moved the point 2 places to the left, so the number shrank.",
           "DEC-R.01/s4": "You checked it shrank: 3900 ÷ 100 is 39, which is smaller."
         },
@@ -10433,6 +11687,11 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "40",
+          "38",
+          "93"
         ]
       },
       {
@@ -10463,6 +11722,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 3 zeros in 1000.",
           "DEC-R.01/s2": "You moved the point 3 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 3 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 3.4 x 1000 is 3400, which is bigger."
         },
         "templateId": "DEC-R.01/x-flour",
@@ -10496,6 +11756,12 @@
               "ROOT-decimals-to-hundredths"
             ]
           }
+        ],
+        "nearOk": [
+          "3410",
+          "3390",
+          "4300",
+          "3040"
         ]
       },
       {
@@ -10532,6 +11798,7 @@
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
           "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right, filling the gaps with zeros.",
           "DEC-R.01/s4": "You checked it grew: 3.4 x 100 is 340, which is bigger."
         },
         "templateId": "DEC-R.01/x-flour",
@@ -10565,6 +11832,14 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "341",
+          "339",
+          "350",
+          "330",
+          "430",
+          "304"
         ]
       },
       {
@@ -10594,7 +11869,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 0.58 x 100 is 58, which is bigger."
         },
         "templateId": "DEC-R.01/x-robot",
@@ -10626,6 +11902,13 @@
               "DEC-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "59",
+          "57",
+          "68",
+          "48",
+          "85"
         ]
       },
       {
@@ -10661,7 +11944,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 0.58 x 100 is 58, which is bigger."
         },
         "templateId": "DEC-R.01/x-robot",
@@ -10695,6 +11979,13 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "59",
+          "57",
+          "68",
+          "48",
+          "85"
         ]
       },
       {
@@ -10724,7 +12015,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 0.31 x 100 is 31, which is bigger."
         },
         "templateId": "DEC-R.01/x-robot",
@@ -10756,6 +12048,11 @@
               "DEC-R.01"
             ]
           }
+        ],
+        "nearOk": [
+          "32",
+          "30",
+          "13"
         ]
       },
       {
@@ -10791,7 +12088,8 @@
         },
         "whys": {
           "DEC-R.01/s1": "You counted 2 zeros in 100.",
-          "DEC-R.01/s2": "You moved the point 2 places to the right, filling the gaps with zeros.",
+          "DEC-R.01/s2": "You moved the point 2 places to the right.",
+          "DEC-R.01/s3": "You moved the point 2 places to the right.",
           "DEC-R.01/s4": "You checked it grew: 0.31 x 100 is 31, which is bigger."
         },
         "templateId": "DEC-R.01/x-robot",
@@ -10825,6 +12123,11 @@
               "ROOT-place-value-of-4-6-digit-numbers"
             ]
           }
+        ],
+        "nearOk": [
+          "32",
+          "30",
+          "13"
         ]
       }
     ]

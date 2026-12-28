@@ -14,12 +14,12 @@
   "mistakes": [
     {
       "id": "POW-7.03/m1",
-      "did": "multiplied the number by 2 instead of squaring it",
+      "did": "doubled the number instead of squaring it",
       "step": "POW-7.03/s1",
       "reveals": [
         "POW-7.01"
       ],
-      "feedback": "The small 2 means two copies multiplied, not the number added to itself."
+      "feedback": "Squaring means the number times itself, not the number added to itself."
     },
     {
       "id": "POW-7.03/m2",
@@ -37,7 +37,7 @@
       "reveals": [
         "DEC-7.03"
       ],
-      "feedback": "The number is less than 1, so its square is smaller still. Count the places back in."
+      "feedback": "Put the decimal point back. The answer needs twice as many decimal places as the number you square."
     },
     {
       "id": "POW-7.03/m4",
@@ -46,7 +46,7 @@
       "reveals": [
         "DEC-7.03"
       ],
-      "feedback": "One place doubled is two places, not three. Write the digits and count from the right."
+      "feedback": "Count the places again. The answer has exactly twice as many decimal places as the number you square."
     },
     {
       "id": "POW-7.03/m5",
@@ -64,7 +64,7 @@
       "reveals": [
         "DEC-7.03"
       ],
-      "feedback": "The whole number and the decimal are one length. Square the digits of the whole thing, then place the point."
+      "feedback": "The whole part and the decimal part are one number. Square all the digits together, then place the point."
     },
     {
       "id": "POW-7.03/m7",
@@ -118,7 +118,7 @@
       "reveals": [
         "POW-7.03"
       ],
-      "feedback": "Both the length and the width double, so the area is multiplied by 4, not by 2."
+      "feedback": "Both the length and the width double, so the area is four times as big, not two times."
     },
     {
       "id": "POW-7.03/m13",

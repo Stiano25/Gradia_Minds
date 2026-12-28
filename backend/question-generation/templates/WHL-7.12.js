@@ -74,7 +74,7 @@ function digitPart(mask, extra = {}) {
   const p = plusS(n);
   const wrong = [
     dB(1, sumDigit <= 9 ? sumDigit : null), // made the plain digit sum a multiple of 11
-    dB(2, pairDigit(mask)), // paired 7 + d = 2 + 5
+    dB(2, ints(0, 9).includes(pairDigit(mask)) ? pairDigit(mask) : null), // paired 7 + d = 2 + 5
     dB(3, threeDigit), // used the test for 3
     dB(4, p <= 9 ? p : null), // wrote the plus total as the digit
   ];
@@ -85,7 +85,9 @@ function digitPart(mask, extra = {}) {
       [S(1)]: 'From the left the digits go plus, minus, plus, minus.',
       [S(2)]: `The digits you can see: the plus ones add to ${visPlus(mask)}, the minus ones to ${visMinus(mask)}.`,
       [S(3)]: `The plus digits add to ${plusS(n)} and the minus digits to ${minusS(n)}: ${plusS(n)} − ${minusS(n)} = ${altSum(n)}.`,
-      [S(4)]: `Plus digits take away minus digits: ${plusS(n)} − ${minusS(n)} = ${altSum(n)}, and 11 divides that exactly.`,
+      [S(4)]: even
+        ? `The plus digits must reach ${plusS(n)}, so ■ = ${plusS(n)} − ${visPlus(mask)} = ${A}. ${plusS(n)} − ${minusS(n)} = ${altSum(n)}: 11 divides it.`
+        : `The minus digits must reach ${minusS(n)}, so ■ = ${minusS(n)} − ${visMinus(mask)} = ${A}. ${plusS(n)} − ${minusS(n)} = ${altSum(n)}: 11 divides it.`,
     },
     distractors: take(rat(A), wrong),
     ...extra,
@@ -145,19 +147,19 @@ function remPart(n, extra = {}) {
   // The turns point along the number for an odd count of digits and against it for an even one.
   const A = ((((even ? -a : a) % 11) + 11) % 11);
   const back = n - 11 * Math.floor(n / 11);
-  // the difference of the two totals, then the small step that reaches a multiple of 11
-  const diff = `${plusS(n)} − ${minusS(n)} = ${a}`;
-  const fit = even
-    ? `${a} + ${A} = ${a + A}, a multiple of 11, so the remainder is ${A}.`
-    : `${a} − ${A} = ${a - A}, a multiple of 11, so the remainder is ${A}.`;
+  // For a remainder the plus signs start from the RIGHT, which swaps the totals when the digit count is even.
+  const [first, second] = even ? [minusS(n), plusS(n)] : [plusS(n), minusS(n)];
+  const r = first - second;
+  const diff = `${first} − ${second} = ${r}`;
+  const step = r === A
+    ? `so the remainder is ${A}.`
+    : `${r < 0 ? 'add' : 'take away'} ${Math.abs(A - r)} to get the remainder ${A}.`;
   return {
     prompt: extra.prompt || `Write the remainder when ${fmt(n)} is divided by 11.`,
     answer: rat(A), check: rat(back),
     why: {
-      [S(3)]: `The plus digits add to ${plusS(n)} and the minus digits to ${minusS(n)}: ${diff}.`,
-      [S(4)]: A === 0
-        ? `${diff}, and 11 divides that exactly, so the remainder is 0.`
-        : `Plus digits take away minus digits: ${diff}. Then ${fit}`,
+      [S(3)]: `For a remainder, start the plus signs from the RIGHT: ${diff}.`,
+      [S(4)]: `From the right: ${diff}, ${step}`,
     },
     distractors: take(rat(A), [
       dm(1, digitSum(n) % 11),                                   // added every digit instead
@@ -180,10 +182,10 @@ export default {
   nodeId: N,
   steps: [S(1), S(2), S(3), S(4)],
   mistakes: {
-    [M(1)]: { id: M(1), did: 'added all the digits and looked for a multiple of 11', step: S(1), reveals: [N, 'WHL-7.09'], feedback: 'That is the digit sum test, the one for 3 and 9. For 11 the digits take turns: plus, minus, plus.' },
-    [M(2)]: { id: M(2), did: 'paired the digits the wrong way round', step: S(1), reveals: [N], feedback: 'Alternate: the 1st and 3rd digits go together, the 2nd and 4th go together.' },
-    [M(3)]: { id: M(3), did: 'used the test for 3', step: S(4), reveals: [N, 'WHL-7.09'], feedback: 'A digit sum in the 3 times table says nothing about 11. Subtract the two totals.' },
-    [M(4)]: { id: M(4), did: 'stopped after adding one set of digits and never subtracted', step: S(3), reveals: [N, 'ROOT-add-and-subtract-whole-numbers'], feedback: 'One total is only half the test. Take the minus digits away from the plus digits.' },
+    [M(1)]: { id: M(1), did: 'added all the digits, as in a digit sum test', step: S(1), reveals: [N, 'WHL-7.09'], feedback: 'That is the digit sum. In this test the digits take turns: plus, minus, plus.' },
+    [M(2)]: { id: M(2), did: 'paired the digits the wrong way round', step: S(1), reveals: [N], feedback: 'Take turns from the left: plus, minus, plus, minus. Keep the two groups apart.' },
+    [M(3)]: { id: M(3), did: 'used the test for three', step: S(4), reveals: [N, 'WHL-7.09'], feedback: 'The three times table tells you nothing here. Use the plus total and the minus total.' },
+    [M(4)]: { id: M(4), did: 'stopped after adding one set of digits and never subtracted', step: S(3), reveals: [N, 'ROOT-add-and-subtract-whole-numbers'], feedback: 'One total is only half the test. Take the minus total away from the plus total.' },
   },
   templates: [
     // ---------------- easy (4) ----------------

@@ -31,7 +31,7 @@ export interface LeadInput {
   commonSlip?: string | null
 }
 
-export type LeadKind = 'sameValue' | 'mistake' | 'step'
+export type LeadKind = 'sameValue' | 'mistake' | 'step' | 'part'
 
 export interface Lead {
   kind: LeadKind
@@ -249,7 +249,7 @@ export function firstMissLead(i: LeadInput): Lead {
     } else {
       nudge = i.steps.length
         ? `Start with step 1: ${sentence(fillLabel(i.steps[0].label, i.prompt))} Then check each step in turn.`
-        : 'Try it again, one step at a time.'
+        : 'Work it out again and check each line.'
     }
   }
 
@@ -264,7 +264,9 @@ export function firstMissLead(i: LeadInput): Lead {
   }
   if (i.matched && wrote) {
     const cap = (t: string) => t.replace(/^./, (c) => c.toUpperCase())
-    const saw = i.did ? `I can see ${wrote}. ${cap(didPhrase(i.did))}.` : `I can see ${wrote}.`
+    // The app only saw a number, so the mistake is offered as what it looks like, not stated as fact.
+    const said = i.did ? didPhrase(i.did) : ''
+    const saw = i.did ? `I can see ${wrote}. ${said.startsWith('you ') ? `It looks like ${said}` : cap(said)}.` : `I can see ${wrote}.`
     return { kind: 'mistake', saw, stepNo, nudge }
   }
   return { kind: 'step', saw: line, stepNo, nudge }

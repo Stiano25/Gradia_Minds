@@ -14,6 +14,7 @@
       ]}
     },
     {
+      "stepsInExample": ["s1"],
       "instruction": "Test 2358 for 3 and 9. [[Press]] the buttons.",
       "big": [[{"t":"2358"}]],
       "reveal": [
@@ -61,6 +62,7 @@
       ]
     },
     {
+      "steps": ["s2", "s3"],
       "instruction": "4155: divisible by 3, by 9, or neither?",
       "check": {"choices": [
         {"t":"by 3 only","ok":true,"why":"Yes. Sum 15 is in the 3 table, not the 9 table."},
@@ -69,6 +71,7 @@
       ]}
     },
     {
+      "steps": ["s4"],
       "instruction": "The number 4 7 ■ is divisible by 9. Find ■.",
       "check": {"choices": [
         {"t":"7","ok":true,"why":"Yes. 4 + 7 + 7 = 18, in the 9 table."},
@@ -78,7 +81,7 @@
     },
     {
       "instruction": "Spot the mistake.",
-      "check": {"question":"Ama said ■ = 1. What did she use?","choices": [
+      "check": {"question":"4 7 ■ is divisible by 9. Ama said ■ = 1. What did she use?","choices": [
         {"t":"the 3 test for a 9 question","ok":true,"why":"Yes. Digit sum 12 is in the 3 table."},
         {"t":"the digit 9 itself","why":"That gives 9, not 1."},
         {"t":"took 9 from 11","why":"That gives 2. Ama's 1 comes from sum 12."}
@@ -87,7 +90,7 @@
     },
     {
       "instruction": "Spot the mistake.",
-      "check": {"question":"Ben said ■ = 18. What did he do?","choices": [
+      "check": {"question":"4 7 ■ is divisible by 9. Ben said ■ = 18. What did he do?","choices": [
         {"t":"typed the sum target, not the digit","ok":true,"why":"Yes. 18 is the digit sum needed."},
         {"t":"used the 3 test","why":"That gives 1, not 18."},
         {"t":"took 9 from 11","why":"That gives 2, not 18."}

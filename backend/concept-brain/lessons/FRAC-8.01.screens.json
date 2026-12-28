@@ -69,6 +69,7 @@
    }
   },
   {
+   "steps": ["s3"],
    "instruction": "Multiply them. Press the buttons.",
    "reveal": [
     {
@@ -165,6 +166,7 @@
    ]
   },
   {
+   "steps": ["s1", "s2"],
    "instruction": "Write 7 over 1, then flip it.",
    "check": {
     "question": "What is the reciprocal of 7?",
@@ -212,6 +214,7 @@
    }
   },
   {
+   "steps": ["s1"],
    "instruction": "Think about the two parts.",
    "big": [
     [
@@ -240,6 +243,7 @@
    }
   },
   {
+   "steps": ["s1"],
    "instruction": "Count the halves in 3 1/2.",
    "big": [
     [
@@ -323,6 +327,7 @@
    ]
   },
   {
+   "steps": ["s4"],
    "instruction": "Why do we want reciprocals? Check.",
    "check": {
     "question": "6 ÷ 3 is the same as 6 × what?",
@@ -390,7 +395,7 @@
    }
   }
 ,
-  {"instruction":"Stage done. Here is what you found.","big":[[{"t":"3/4"},{"t":" ↔ 4/3","id":"r1"},{"t":" : product 1"}],[{"t":"3 1/2 = 7/2","id":"r2"},{"t":" : reciprocal 2/7"}]],"recap":[{"text":"swap the top and the bottom","targets":["r1"],"side":"above","tilt":-3},{"text":"whole numbers go over 1 first","targets":["r1","r2"],"tone":"green","side":"below","tilt":2},{"text":"mixed numbers become improper before flipping","targets":["r2"],"tone":"green","side":"below","tilt":-2,"show":1}]}
+  {"instruction":"Stage done. Here is what you found.","big":[[{"t":"5 = 5/1","id":"r1"},{"t":" : reciprocal 1/5"}],[{"t":"3 1/2 = 7/2","id":"r2"},{"t":" : reciprocal 2/7"}]],"recap":[{"text":"swap the top and the bottom","targets":["r1"],"side":"above","tilt":-3},{"text":"whole numbers go over 1 first","targets":["r1"],"tone":"green","side":"below","tilt":2},{"text":"mixed numbers become improper before flipping","targets":["r2"],"tone":"green","side":"below","tilt":-2,"show":1}]}
  ],
  "youDoInstruction": "Find the reciprocal. Type one fraction.",
  "weDoInstructions": [

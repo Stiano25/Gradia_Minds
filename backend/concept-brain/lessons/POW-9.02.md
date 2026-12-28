@@ -47,11 +47,11 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 ## Mistake map
 | ID | Wrong answer (for ∛1728) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| POW-9.02/m1 | 576 | divided the number by 3 | s2 | POW-9.01 | "∛1728 is the number that, multiplied by itself three times, makes 1728. Is 576 × 576 × 576 close?" |
-| POW-9.02/m2 | 6 | kept each prime once and ignored the indices (2 × 3) | s2 | WHL-7.13 | "2⁶ has six 2s, so more than one 2 goes in each group. Divide the index by 3." |
-| POW-9.02/m3 | 24 | halved the indices, as for a square root (2³ × 3) | s2 | POW-9.01 | "For a cube root the indices are divided by 3, not 2. Try 24 × 24 × 24." |
-| POW-9.02/m4 | 4 | worked out 2² and dropped the 3 | s3 | POW-9.02 | "3³ also gives a group: one 3. Multiply every prime you kept." |
-| POW-9.02/m5 | 36 | squared the 2 and the 3 instead of dividing the indices (2² × 3²) | s2 | POW-9.01 | "Divide each index by 3. 3³ becomes 3¹, not 3²." |
+| POW-9.02/m1 | 576 | divided the number by three | s2 | POW-9.01 | "∛1728 is the number that, multiplied by itself three times, makes 1728. Is 576 × 576 × 576 close?" |
+| POW-9.02/m2 | 6 | kept each prime once and ignored the indices | s2 | WHL-7.13 | "2⁶ has six 2s, so more than one 2 goes in each group. Divide the index by 3." |
+| POW-9.02/m3 | 24 | halved the indices, as for a square root | s2 | POW-9.01 | "For a cube root the indices are divided by 3, not 2. Try 24 × 24 × 24." |
+| POW-9.02/m4 | 4 | left out the last prime | s3 | POW-9.02 | "3³ also gives a group: one 3. Multiply every prime you kept." |
+| POW-9.02/m5 | 36 | gave each prime the index two | s2 | POW-9.01 | "Divide each index by 3. 3³ becomes 3¹, not 3²." |
 
 ## Wording variations
 "Find the cube root of", "Evaluate ∛", "Find the edge of a cube whose volume is", "Express as a product of primes, then find the cube root", "Hence find", "Is ... a perfect cube?".

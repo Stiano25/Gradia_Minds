@@ -62,6 +62,46 @@ function pctKit(old, next) {
     }),
   };
 }
+// Half-up to 1 decimal place, in tenths, from a fraction n / d of whole numbers.
+const tenths = (n, d) => rat(Math.floor((n * 20 + d) / (2 * d)), 10);
+
+// The tablet question: the old tablet (`from`) is the original value. The percentage is often not a whole
+// number, so then the question asks for 1 decimal place and the answer and wrong answers are rounded.
+function batteryPart(from, to) {
+  const change = from - to;
+  const exact = rat(change * 100, from);
+  const ask = `Find the percentage decrease in the battery life.`;
+  if (exact.d === 1) return { prompt: `${ask} ${PCT}`, ...pctKit(from, to) };
+  const kit = pctKit(from, to);
+  const answer = tenths(change * 100, from);
+  const cands = [
+    { value: rat(change * 100, to), mistake: M(1) }, // divided by the new value
+    { value: tenths(to * 100, from), mistake: M(2) }, // new / old, change never taken
+    { value: tenths(change, from), mistake: M(3) }, // forgot to multiply by 100
+    { value: rat(change), mistake: M(4) }, // wrote the change itself as the percentage
+    { value: tenths(from * 100, to), mistake: M(5) }, // divided old by new
+  ].filter((c) => c.value.d === 1 || c.value.d === 2 || c.value.d === 5 || c.value.d === 10);
+  const share = (change / from).toFixed(4);
+  const pct = ((change * 100) / from).toFixed(2);
+  return {
+    prompt: `${ask} Give your answer to 1 decimal place. ${PCT}`,
+    round: { places: 1 },
+    dp: 1,
+    exact: (change * 100) / from,
+    answer,
+    // the multiplier route: 100% less the percentage that is left
+    check: rat(Math.round((100 - (to / from) * 100) * 10), 10),
+    distractors: take(answer, cands),
+    why: {
+      ...kit.why,
+      ...whys(N, {
+        s2: `You divided the change by the original ${from}: ${change} ÷ ${from} = ${share}...`,
+        s3: `You multiplied by 100 and got ${pct}..., which is ${dec(answer)} to 1 decimal place. It is a decrease.`,
+      }),
+    },
+  };
+}
+
 export default {
   nodeId: N,
   displayStyle: 'decimal',
@@ -79,21 +119,21 @@ export default {
       did: 'divided the new value by the old one and never took the change',
       step: S(1),
       reveals: [N],
-      feedback: 'That is the whole new amount as a percentage of the old one. The percentage change is only the extra part, so take away the 100% you already had.',
+      feedback: 'That is the whole new amount as a percentage of the old one. The percentage change is only how far this is from one hundred per cent.',
     },
     [M(3)]: {
       id: M(3),
       did: 'forgot to multiply by 100',
       step: S(3),
       reveals: ['RATIO-R.01'],
-      feedback: 'A percentage is out of 100. Write that fraction with 100 underneath.',
+      feedback: 'A percentage is out of a hundred. Multiply your fraction by one hundred.',
     },
     [M(4)]: {
       id: M(4),
       did: 'wrote the change itself as the percentage',
       step: S(2),
       reveals: ['RATIO-R.01'],
-      feedback: 'That is the size of the change, not a percentage. Compare the change with the original first, then multiply by 100.',
+      feedback: 'That is the size of the change, not a percentage. Compare the change with the original first, then multiply by one hundred.',
     },
     [M(5)]: {
       id: M(5),
@@ -222,7 +262,7 @@ export default {
           wording: 'Battery life of a tablet',
           context: 'tablet-battery-life',
           stem: `Imagine a new tablet lasts ${old} minutes on one charge, where the old tablet lasted ${next} minutes.`,
-          parts: [{ prompt: `Find the percentage decrease in the battery life. ${PCT}`, ...pctKit(old, next) }],
+          parts: [batteryPart(next, old)],
         };
       },
     },
@@ -264,7 +304,7 @@ export default {
             {
               label: '(c)',
               marks: 2,
-              prompt: `Find the overall percentage change from ${money(old)} to ${money(end)}. ${PCT}`,
+              prompt: `Find the overall percentage decrease from ${money(old)} to ${money(end)}. ${PCT}`,
               ...pctKit(old, end),
             },
           ],
@@ -323,7 +363,7 @@ export default {
         return {
           wording: 'Exam: a profit and a loss',
           context: 'radio-bought-and-sold',
-          stem: `Imagine a trader buys a radio for ${money(buy)}. He sells it for ${money(sold)}. Later he sells an identical radio for ${money(sold2)}.`,
+          stem: `Imagine a trader buys a radio for ${money(buy)}. He sells it for ${money(sold)}. He buys an identical radio at the same price and sells it for ${money(sold2)}.`,
           parts: [
             { label: '(a)', marks: 2, prompt: `Find the percentage profit on the first radio. ${PCT}`, ...pctKit(buy, sold) },
             { label: '(b)', marks: 2, prompt: `Find the percentage loss on the second radio. ${PCT}`, ...pctKit(buy, sold2) },

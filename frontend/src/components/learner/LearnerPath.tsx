@@ -1,3 +1,4 @@
+import { Fx } from '@/components/learner/lessonplayer/mathFraction'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Check, Flag, Lock, Star } from 'lucide-react'
@@ -102,7 +103,7 @@ const PathNode = ({
         )}
       </span>
       <span className="mt-2 max-w-[9.5rem] text-center text-sm font-bold leading-tight text-ev-ink">
-        {lesson.title}
+        <Fx text={lesson.title} />
       </span>
       <span className="mt-0.5 text-xs font-bold text-ev-muted">{statusWord}</span>
     </>

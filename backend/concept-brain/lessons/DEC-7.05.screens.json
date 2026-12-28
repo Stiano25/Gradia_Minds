@@ -6,6 +6,7 @@
       "tap": {"role":"divisor","done":"0.3 is the number you divide by. One place.","notes":["1 place"],"say":"Make the number you divide by a whole number.","wrong":"That is the 6. Tap 0.3."}
     },
     {
+      "steps": ["s1"],
       "instruction": "How many places to make 0.3 whole?",
       "check": {"choices": [
         {"t":"1 place","ok":true,"why":"Yes. Move once: 0.3 becomes 3."},
@@ -14,6 +15,7 @@
       ]}
     },
     {
+      "stepsInExample": ["s2", "s3"],
       "instruction": "Work 6 ÷ 0.3. [[Press]] the buttons.",
       "big": [[{"t":"6 ÷ 0.3"}]],
       "reveal": [
@@ -23,6 +25,7 @@
       ]
     },
     {
+      "steps": ["s4"],
       "instruction": "Is 6 ÷ 0.3 bigger or smaller than 6?",
       "big": [[{"t":"6 ÷ 0.3"}]],
       "check": {"choices": [
@@ -96,6 +99,7 @@
       "mistake": {"wrong":"7.2 ÷ 0.06 = 0.432","note":"How many 0.06 fit in 7.2? Many: 120."}
     },
     {
+      "steps": ["s4"],
       "instruction": "Careful. Does dividing always make a number smaller?",
       "check": {"choices": [
         {"t":"No: 6 ÷ 0.3 = 20 is bigger","ok":true,"why":"Yes. Dividing by less than 1 makes it bigger."},

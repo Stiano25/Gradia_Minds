@@ -49,12 +49,12 @@
       },
       {
         "kind": "say",
-        "text": "Sense check: 2.4 ÷ 0.4 is about 2 ÷ 0.5 = 4, or a bit more, so 3.6 + 6 is about 9 or 10. 9.6 fits."
+        "text": "Sense check: 2.4 ÷ 0.4 = 6, and 3.6 is about 4, so the total is about 4 + 6 = 10. 9.6 fits."
       }
     ],
     "mistake": {
       "wrong": "(3.6 + 2.4) ÷ 0.4 = 6 ÷ 0.4 = 15",
-      "note": "That adds first. 15 is much too big: the sum is about 4 + 4 = 8, not 15. Divide before you add."
+      "note": "That adds first. 2.4 ÷ 0.4 = 6, so the total is about 4 + 6 = 10, not 15. Divide before you add."
     }
   },
   "iDoScreens": [
@@ -87,6 +87,9 @@
       }
     },
     {
+      "steps": [
+        "s2"
+      ],
       "instruction": "3.6 + 2.4 ÷ 0.4: what comes first?",
       "big": [
         [
@@ -114,6 +117,9 @@
       }
     },
     {
+      "stepsInExample": [
+        "s3"
+      ],
       "instruction": "Work out 3.6 + 2.4 ÷ 0.4. [[Press]] the buttons.",
       "big": [
         [
@@ -175,12 +181,12 @@
             "why": "Yes. 0.6 × 2.5 goes first."
           },
           {
-            "t": "19.5 came from left to right",
-            "why": "Left to right gives 7.8 × 2.5, which is wrong here."
+            "t": "subtract comes before multiply",
+            "why": "No. Multiply comes first."
           },
           {
-            "t": "0.6 × 2.5 is 1.5",
-            "why": "True: 8.4 − 1.5 = 6.9, not 19.5."
+            "t": "0.6 × 2.5 is 15",
+            "why": "0.6 × 2.5 is 1.5, not 15."
           }
         ]
       },
@@ -244,6 +250,9 @@
       }
     },
     {
+      "stepsInExample": [
+        "s1"
+      ],
       "instruction": "4 pencils, 2 erasers, pay 100. [[Press]] the buttons.",
       "big": [
         [
@@ -350,7 +359,7 @@
           {
             "t": "used 0.15 for 0.6 × 2.5",
             "ok": true,
-            "why": "Yes. 6 × 25 = 150, so 2 places: 1.50."
+            "why": "Yes. 8.4 − 0.15 = 8.25. But 0.6 × 2.5 = 1.50."
           },
           {
             "t": "worked left to right",
@@ -418,7 +427,7 @@
       "big": [
         [
           {
-            "t": "3.6 + 2.4 ÷ 0.4 = 9.6",
+            "t": "2.5 × (4.2 − 1.7) = 6.25",
             "id": "res"
           }
         ],
@@ -541,24 +550,24 @@
   "mistakes": [
     {
       "id": "DEC-8.07/m1",
-      "did": "worked left to right instead of multiplying first",
+      "did": "did the steps in the wrong order",
       "stepId": "DEC-8.07/s2",
       "prereqNodeId": null,
-      "feedback": "Multiply comes before adding or subtracting. Do the product on its own first."
+      "feedback": "Check the order: brackets first, then × and ÷, then + and −."
     },
     {
       "id": "DEC-8.07/m2",
-      "did": "forgot the point in the product",
+      "did": "got a place value wrong, often by losing the point",
       "stepId": "DEC-8.07/s2",
       "prereqNodeId": "DEC-7.03",
-      "feedback": "Count the decimal places in both numbers, then put that many back in the product."
+      "feedback": "Estimate the size of the answer. Then check the point and the places."
     },
     {
       "id": "DEC-8.07/m3",
-      "did": "counted too few decimal places in the product",
+      "did": "put the point or the rounding in the wrong place",
       "stepId": "DEC-8.07/s2",
       "prereqNodeId": "DEC-7.03",
-      "feedback": "Add the decimal places of the two numbers you multiplied. Every place has to come back."
+      "feedback": "Check how big the answer should be. Then check the point and any rounding."
     },
     {
       "id": "DEC-8.07/m4",
@@ -580,7 +589,7 @@
     "easy": [
       {
         "id": "DEC-8.07/f1-01",
-        "prompt": "Work out 16.1 - 3 x 3.",
+        "prompt": "Work out 16.1 − 3 x 3.",
         "context": null,
         "answer": "7.1",
         "accepted": [
@@ -592,7 +601,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 3 x 3 = 9.",
-          "DEC-8.07/s3": "3 x 3 = 9, then 16.1 - 9 = 7.1.",
+          "DEC-8.07/s3": "3 x 3 = 9, then 16.1 − 9 = 7.1.",
           "DEC-8.07/s4": "Check: the answer is less than 16.1, as it should be."
         },
         "templateId": "DEC-8.07/e-minus-times",
@@ -626,11 +635,17 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "7.2",
+          "7.0",
+          "8.1",
+          "6.1"
         ]
       },
       {
         "id": "DEC-8.07/f2-01",
-        "prompt": "Work out 21.1 - 3.4 x 4.",
+        "prompt": "Work out 21.1 − 3.4 x 4.",
         "context": null,
         "answer": "7.5",
         "accepted": [
@@ -642,7 +657,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 3.4 x 4 = 13.6.",
-          "DEC-8.07/s3": "3.4 x 4 = 13.6, then 21.1 - 13.6 = 7.5.",
+          "DEC-8.07/s3": "3.4 x 4 = 13.6, then 21.1 − 13.6 = 7.5.",
           "DEC-8.07/s4": "Check: the answer is less than 21.1, as it should be."
         },
         "templateId": "DEC-8.07/e-minus-times",
@@ -676,11 +691,16 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "7.6",
+          "8.5",
+          "6.5"
         ]
       },
       {
         "id": "DEC-8.07/f3-01",
-        "prompt": "Work out 3.2 x (9.4 - 0.5).",
+        "prompt": "Work out 3.2 x (9.4 − 0.5).",
         "context": null,
         "answer": "28.48",
         "accepted": [
@@ -691,9 +711,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-8.07/s1": "You did the bracket first: 9.4 - 0.5 = 8.9.",
-          "DEC-8.07/s2": "9.4 - 0.5 = 8.9, then 3.2 x 8.9 = 28.48.",
-          "DEC-8.07/s4": "Check: 9.4 - 0.5 = 8.9, and 3.2 lots of 8.9 is 28.48."
+          "DEC-8.07/s1": "You did the bracket first: 9.4 − 0.5 = 8.9.",
+          "DEC-8.07/s2": "9.4 − 0.5 = 8.9, then 3.2 x 8.9 = 28.48.",
+          "DEC-8.07/s4": "Check: 9.4 − 0.5 = 8.9, and 3.2 lots of 8.9 is 28.48."
         },
         "templateId": "DEC-8.07/e-bracket",
         "numbers": [
@@ -726,11 +746,19 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "28.49",
+          "28.47",
+          "28.58",
+          "28.38",
+          "82.48",
+          "28.84"
         ]
       },
       {
         "id": "DEC-8.07/f4-01",
-        "prompt": "Work out 6.5 - 1 x 4.",
+        "prompt": "Work out 6.5 − 1 x 4.",
         "context": null,
         "answer": "2.5",
         "accepted": [
@@ -742,7 +770,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 1 x 4 = 4.",
-          "DEC-8.07/s3": "1 x 4 = 4, then 6.5 - 4 = 2.5.",
+          "DEC-8.07/s3": "1 x 4 = 4, then 6.5 − 4 = 2.5.",
           "DEC-8.07/s4": "Check: the answer is less than 6.5, as it should be."
         },
         "templateId": "DEC-8.07/e-minus-times",
@@ -776,6 +804,10 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "2.6",
+          "2.4"
         ]
       },
       {
@@ -801,7 +833,7 @@
         },
         "whys": {
           "DEC-8.07/s2": "You did the product first: 13 x 3 = 39.",
-          "DEC-8.07/s3": "13 x 3 = 39, then 200 - 39 = 161.",
+          "DEC-8.07/s3": "13 x 3 = 39, then 200 − 39 = 161.",
           "DEC-8.07/s4": "Check: the answer is less than 200, as it should be."
         },
         "templateId": "DEC-8.07/e-change-note",
@@ -827,6 +859,14 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "162",
+          "160",
+          "171",
+          "151",
+          "611",
+          "116"
         ]
       },
       {
@@ -852,7 +892,7 @@
         },
         "whys": {
           "DEC-8.07/s2": "You did the product first: 18 x 2 = 36.",
-          "DEC-8.07/s3": "18 x 2 = 36, then 200 - 36 = 164.",
+          "DEC-8.07/s3": "18 x 2 = 36, then 200 − 36 = 164.",
           "DEC-8.07/s4": "Check: the answer is less than 200, as it should be."
         },
         "templateId": "DEC-8.07/e-change-note",
@@ -878,11 +918,19 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "165",
+          "163",
+          "174",
+          "154",
+          "614",
+          "146"
         ]
       },
       {
         "id": "DEC-8.07/f7-01",
-        "prompt": "Work out 11.1 - 1.2 x 3.",
+        "prompt": "Work out 11.1 − 1.2 x 3.",
         "context": null,
         "answer": "7.5",
         "accepted": [
@@ -894,7 +942,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 1.2 x 3 = 3.6.",
-          "DEC-8.07/s3": "1.2 x 3 = 3.6, then 11.1 - 3.6 = 7.5.",
+          "DEC-8.07/s3": "1.2 x 3 = 3.6, then 11.1 − 3.6 = 7.5.",
           "DEC-8.07/s4": "Check: the answer is less than 11.1, as it should be."
         },
         "templateId": "DEC-8.07/e-minus-times",
@@ -928,6 +976,12 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "7.6",
+          "7.4",
+          "8.5",
+          "6.5"
         ]
       },
       {
@@ -953,7 +1007,7 @@
         },
         "whys": {
           "DEC-8.07/s2": "You did the product first: 19 x 3 = 57.",
-          "DEC-8.07/s3": "19 x 3 = 57, then 100 - 57 = 43.",
+          "DEC-8.07/s3": "19 x 3 = 57, then 100 − 57 = 43.",
           "DEC-8.07/s4": "Check: the answer is less than 100, as it should be."
         },
         "templateId": "DEC-8.07/e-change-note",
@@ -979,6 +1033,11 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "44",
+          "42",
+          "34"
         ]
       },
       {
@@ -1004,7 +1063,7 @@
         },
         "whys": {
           "DEC-8.07/s2": "You did the product first: 19 x 5 = 95.",
-          "DEC-8.07/s3": "19 x 5 = 95, then 200 - 95 = 105.",
+          "DEC-8.07/s3": "19 x 5 = 95, then 200 − 95 = 105.",
           "DEC-8.07/s4": "Check: the answer is less than 200, as it should be."
         },
         "templateId": "DEC-8.07/e-change-note",
@@ -1030,11 +1089,17 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "106",
+          "104",
+          "115",
+          "150"
         ]
       },
       {
         "id": "DEC-8.07/f10-01",
-        "prompt": "Work out 1.8 x (6.3 - 1.4).",
+        "prompt": "Work out 1.8 x (6.3 − 1.4).",
         "context": null,
         "answer": "8.82",
         "accepted": [
@@ -1045,9 +1110,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-8.07/s1": "You did the bracket first: 6.3 - 1.4 = 4.9.",
-          "DEC-8.07/s2": "6.3 - 1.4 = 4.9, then 1.8 x 4.9 = 8.82.",
-          "DEC-8.07/s4": "Check: 6.3 - 1.4 = 4.9, and 1.8 lots of 4.9 is 8.82."
+          "DEC-8.07/s1": "You did the bracket first: 6.3 − 1.4 = 4.9.",
+          "DEC-8.07/s2": "6.3 − 1.4 = 4.9, then 1.8 x 4.9 = 8.82.",
+          "DEC-8.07/s4": "Check: 6.3 − 1.4 = 4.9, and 1.8 lots of 4.9 is 8.82."
         },
         "templateId": "DEC-8.07/e-bracket",
         "numbers": [
@@ -1080,11 +1145,18 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "8.83",
+          "8.81",
+          "8.92",
+          "8.72",
+          "8.28"
         ]
       },
       {
         "id": "DEC-8.07/f11-01",
-        "prompt": "Work out 7.6 - 1.6 x 2.",
+        "prompt": "Work out 7.6 − 1.6 x 2.",
         "context": null,
         "answer": "4.4",
         "accepted": [
@@ -1096,7 +1168,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 1.6 x 2 = 3.2.",
-          "DEC-8.07/s3": "1.6 x 2 = 3.2, then 7.6 - 3.2 = 4.4.",
+          "DEC-8.07/s3": "1.6 x 2 = 3.2, then 7.6 − 3.2 = 4.4.",
           "DEC-8.07/s4": "Check: the answer is less than 7.6, as it should be."
         },
         "templateId": "DEC-8.07/e-minus-times",
@@ -1130,6 +1202,10 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "4.5",
+          "4.3"
         ]
       },
       {
@@ -1184,7 +1260,7 @@
       },
       {
         "id": "DEC-8.07/f13-01",
-        "prompt": "Work out 5 - 0.3 x 4.",
+        "prompt": "Work out 5 − 0.3 x 4.",
         "context": null,
         "answer": "3.8",
         "accepted": [
@@ -1196,7 +1272,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 0.3 x 4 = 1.2.",
-          "DEC-8.07/s3": "0.3 x 4 = 1.2, then 5 - 1.2 = 3.8.",
+          "DEC-8.07/s3": "0.3 x 4 = 1.2, then 5 − 1.2 = 3.8.",
           "DEC-8.07/s4": "Check: the answer is less than 5, as it should be."
         },
         "templateId": "DEC-8.07/e-minus-times",
@@ -1230,11 +1306,14 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "3.9"
         ]
       },
       {
         "id": "DEC-8.07/f14-01",
-        "prompt": "Work out 5.6 x (8.4 - 4).",
+        "prompt": "Work out 5.6 x (8.4 − 4).",
         "context": null,
         "answer": "24.64",
         "accepted": [
@@ -1245,9 +1324,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-8.07/s1": "You did the bracket first: 8.4 - 4 = 4.4.",
-          "DEC-8.07/s2": "8.4 - 4 = 4.4, then 5.6 x 4.4 = 24.64.",
-          "DEC-8.07/s4": "Check: 8.4 - 4 = 4.4, and 5.6 lots of 4.4 is 24.64."
+          "DEC-8.07/s1": "You did the bracket first: 8.4 − 4 = 4.4.",
+          "DEC-8.07/s2": "8.4 − 4 = 4.4, then 5.6 x 4.4 = 24.64.",
+          "DEC-8.07/s4": "Check: 8.4 − 4 = 4.4, and 5.6 lots of 4.4 is 24.64."
         },
         "templateId": "DEC-8.07/e-bracket",
         "numbers": [
@@ -1280,6 +1359,14 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "24.65",
+          "24.63",
+          "24.74",
+          "24.54",
+          "42.64",
+          "24.46"
         ]
       },
       {
@@ -1305,7 +1392,7 @@
         },
         "whys": {
           "DEC-8.07/s2": "You did the product first: 14 x 2 = 28.",
-          "DEC-8.07/s3": "14 x 2 = 28, then 50 - 28 = 22.",
+          "DEC-8.07/s3": "14 x 2 = 28, then 50 − 28 = 22.",
           "DEC-8.07/s4": "Check: the answer is less than 50, as it should be."
         },
         "templateId": "DEC-8.07/e-change-note",
@@ -1331,6 +1418,10 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "23",
+          "21"
         ]
       },
       {
@@ -1381,11 +1472,18 @@
               "DEC-8.07"
             ]
           }
+        ],
+        "nearOk": [
+          "17.6",
+          "17.4",
+          "18.5",
+          "16.5",
+          "71.5"
         ]
       },
       {
         "id": "DEC-8.07/f17-01",
-        "prompt": "Work out 11.3 - 2.4 x 2.",
+        "prompt": "Work out 11.3 − 2.4 x 2.",
         "context": null,
         "answer": "6.5",
         "accepted": [
@@ -1397,7 +1495,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 2.4 x 2 = 4.8.",
-          "DEC-8.07/s3": "2.4 x 2 = 4.8, then 11.3 - 4.8 = 6.5.",
+          "DEC-8.07/s3": "2.4 x 2 = 4.8, then 11.3 − 4.8 = 6.5.",
           "DEC-8.07/s4": "Check: the answer is less than 11.3, as it should be."
         },
         "templateId": "DEC-8.07/e-minus-times",
@@ -1431,6 +1529,12 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "6.6",
+          "6.4",
+          "7.5",
+          "5.5"
         ]
       },
       {
@@ -1481,6 +1585,13 @@
               "DEC-8.07"
             ]
           }
+        ],
+        "nearOk": [
+          "15.5",
+          "15.3",
+          "16.4",
+          "14.4",
+          "51.4"
         ]
       },
       {
@@ -1531,11 +1642,17 @@
               "DEC-8.07"
             ]
           }
+        ],
+        "nearOk": [
+          "7.3",
+          "7.1",
+          "8.2",
+          "6.2"
         ]
       },
       {
         "id": "DEC-8.07/f20-01",
-        "prompt": "Work out 13.4 - 2.4 x 4.",
+        "prompt": "Work out 13.4 − 2.4 x 4.",
         "context": null,
         "answer": "3.8",
         "accepted": [
@@ -1547,7 +1664,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 2.4 x 4 = 9.6.",
-          "DEC-8.07/s3": "2.4 x 4 = 9.6, then 13.4 - 9.6 = 3.8.",
+          "DEC-8.07/s3": "2.4 x 4 = 9.6, then 13.4 − 9.6 = 3.8.",
           "DEC-8.07/s4": "Check: the answer is less than 13.4, as it should be."
         },
         "templateId": "DEC-8.07/e-minus-times",
@@ -1581,6 +1698,10 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "3.9",
+          "3.7"
         ]
       },
       {
@@ -1606,7 +1727,7 @@
         },
         "whys": {
           "DEC-8.07/s2": "You did the product first: 16 x 4 = 64.",
-          "DEC-8.07/s3": "16 x 4 = 64, then 200 - 64 = 136.",
+          "DEC-8.07/s3": "16 x 4 = 64, then 200 − 64 = 136.",
           "DEC-8.07/s4": "Check: the answer is less than 200, as it should be."
         },
         "templateId": "DEC-8.07/e-change-note",
@@ -1632,11 +1753,19 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "137",
+          "135",
+          "146",
+          "126",
+          "316",
+          "163"
         ]
       },
       {
         "id": "DEC-8.07/f22-01",
-        "prompt": "Work out 13 - 1.4 x 4.",
+        "prompt": "Work out 13 − 1.4 x 4.",
         "context": null,
         "answer": "7.4",
         "accepted": [
@@ -1648,7 +1777,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 1.4 x 4 = 5.6.",
-          "DEC-8.07/s3": "1.4 x 4 = 5.6, then 13 - 5.6 = 7.4.",
+          "DEC-8.07/s3": "1.4 x 4 = 5.6, then 13 − 5.6 = 7.4.",
           "DEC-8.07/s4": "Check: the answer is less than 13, as it should be."
         },
         "templateId": "DEC-8.07/e-minus-times",
@@ -1682,6 +1811,12 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "7.5",
+          "7.3",
+          "8.4",
+          "6.4"
         ]
       },
       {
@@ -1707,7 +1842,7 @@
         },
         "whys": {
           "DEC-8.07/s2": "You did the product first: 17 x 3 = 51.",
-          "DEC-8.07/s3": "17 x 3 = 51, then 200 - 51 = 149.",
+          "DEC-8.07/s3": "17 x 3 = 51, then 200 − 51 = 149.",
           "DEC-8.07/s4": "Check: the answer is less than 200, as it should be."
         },
         "templateId": "DEC-8.07/e-change-note",
@@ -1733,11 +1868,19 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "150",
+          "148",
+          "159",
+          "139",
+          "419",
+          "194"
         ]
       },
       {
         "id": "DEC-8.07/f24-01",
-        "prompt": "Work out 7.6 x (4.4 - 0.5).",
+        "prompt": "Work out 7.6 x (4.4 − 0.5).",
         "context": null,
         "answer": "29.64",
         "accepted": [
@@ -1748,9 +1891,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-8.07/s1": "You did the bracket first: 4.4 - 0.5 = 3.9.",
-          "DEC-8.07/s2": "4.4 - 0.5 = 3.9, then 7.6 x 3.9 = 29.64.",
-          "DEC-8.07/s4": "Check: 4.4 - 0.5 = 3.9, and 7.6 lots of 3.9 is 29.64."
+          "DEC-8.07/s1": "You did the bracket first: 4.4 − 0.5 = 3.9.",
+          "DEC-8.07/s2": "4.4 − 0.5 = 3.9, then 7.6 x 3.9 = 29.64.",
+          "DEC-8.07/s4": "Check: 4.4 − 0.5 = 3.9, and 7.6 lots of 3.9 is 29.64."
         },
         "templateId": "DEC-8.07/e-bracket",
         "numbers": [
@@ -1783,11 +1926,19 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "29.65",
+          "29.63",
+          "29.74",
+          "29.54",
+          "92.64",
+          "29.46"
         ]
       },
       {
         "id": "DEC-8.07/f25-01",
-        "prompt": "Work out 15.6 - 3.7 x 4.",
+        "prompt": "Work out 15.6 − 3.7 x 4.",
         "context": null,
         "answer": "0.8",
         "accepted": [
@@ -1798,7 +1949,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 3.7 x 4 = 14.8.",
-          "DEC-8.07/s3": "3.7 x 4 = 14.8, then 15.6 - 14.8 = 0.8.",
+          "DEC-8.07/s3": "3.7 x 4 = 14.8, then 15.6 − 14.8 = 0.8.",
           "DEC-8.07/s4": "Check: the answer is less than 15.6, as it should be."
         },
         "templateId": "DEC-8.07/e-minus-times",
@@ -1882,6 +2033,12 @@
               "DEC-8.07"
             ]
           }
+        ],
+        "nearOk": [
+          "9.9",
+          "9.7",
+          "10.8",
+          "8.8"
         ]
       },
       {
@@ -1932,6 +2089,13 @@
               "DEC-8.07"
             ]
           }
+        ],
+        "nearOk": [
+          "15.8",
+          "15.6",
+          "16.7",
+          "14.7",
+          "51.7"
         ]
       },
       {
@@ -1982,6 +2146,12 @@
               "DEC-8.07"
             ]
           }
+        ],
+        "nearOk": [
+          "7.3",
+          "7.1",
+          "8.2",
+          "6.2"
         ]
       },
       {
@@ -2032,6 +2202,12 @@
               "DEC-8.07"
             ]
           }
+        ],
+        "nearOk": [
+          "10.8",
+          "10.6",
+          "11.7",
+          "9.7"
         ]
       },
       {
@@ -2057,7 +2233,7 @@
         },
         "whys": {
           "DEC-8.07/s2": "You did the product first: 18 x 5 = 90.",
-          "DEC-8.07/s3": "18 x 5 = 90, then 200 - 90 = 110.",
+          "DEC-8.07/s3": "18 x 5 = 90, then 200 − 90 = 110.",
           "DEC-8.07/s4": "Check: the answer is less than 200, as it should be."
         },
         "templateId": "DEC-8.07/e-change-note",
@@ -2083,6 +2259,13 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "111",
+          "109",
+          "120",
+          "100",
+          "101"
         ]
       },
       {
@@ -2108,7 +2291,7 @@
         },
         "whys": {
           "DEC-8.07/s2": "You did the product first: 15 x 3 = 45.",
-          "DEC-8.07/s3": "15 x 3 = 45, then 100 - 45 = 55.",
+          "DEC-8.07/s3": "15 x 3 = 45, then 100 − 45 = 55.",
           "DEC-8.07/s4": "Check: the answer is less than 100, as it should be."
         },
         "templateId": "DEC-8.07/e-change-note",
@@ -2134,11 +2317,16 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "56",
+          "54",
+          "65"
         ]
       },
       {
         "id": "DEC-8.07/f32-01",
-        "prompt": "Work out 9.7 x (8.2 - 3.2).",
+        "prompt": "Work out 9.7 x (8.2 − 3.2).",
         "context": null,
         "answer": "48.5",
         "accepted": [
@@ -2149,9 +2337,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-8.07/s1": "You did the bracket first: 8.2 - 3.2 = 5.",
-          "DEC-8.07/s2": "8.2 - 3.2 = 5, then 9.7 x 5 = 48.5.",
-          "DEC-8.07/s4": "Check: 8.2 - 3.2 = 5, and 9.7 lots of 5 is 48.5."
+          "DEC-8.07/s1": "You did the bracket first: 8.2 − 3.2 = 5.",
+          "DEC-8.07/s2": "8.2 − 3.2 = 5, then 9.7 x 5 = 48.5.",
+          "DEC-8.07/s4": "Check: 8.2 − 3.2 = 5, and 9.7 lots of 5 is 48.5."
         },
         "templateId": "DEC-8.07/e-bracket",
         "numbers": [
@@ -2184,11 +2372,18 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "48.6",
+          "48.4",
+          "49.5",
+          "47.5",
+          "84.5"
         ]
       },
       {
         "id": "DEC-8.07/f33-01",
-        "prompt": "Work out 1.4 x (3.5 - 0.9).",
+        "prompt": "Work out 1.4 x (3.5 − 0.9).",
         "context": null,
         "answer": "3.64",
         "accepted": [
@@ -2199,9 +2394,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-8.07/s1": "You did the bracket first: 3.5 - 0.9 = 2.6.",
-          "DEC-8.07/s2": "3.5 - 0.9 = 2.6, then 1.4 x 2.6 = 3.64.",
-          "DEC-8.07/s4": "Check: 3.5 - 0.9 = 2.6, and 1.4 lots of 2.6 is 3.64."
+          "DEC-8.07/s1": "You did the bracket first: 3.5 − 0.9 = 2.6.",
+          "DEC-8.07/s2": "3.5 − 0.9 = 2.6, then 1.4 x 2.6 = 3.64.",
+          "DEC-8.07/s4": "Check: 3.5 − 0.9 = 2.6, and 1.4 lots of 2.6 is 3.64."
         },
         "templateId": "DEC-8.07/e-bracket",
         "numbers": [
@@ -2234,11 +2429,18 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "3.65",
+          "3.63",
+          "3.74",
+          "3.54",
+          "3.46"
         ]
       },
       {
         "id": "DEC-8.07/f34-01",
-        "prompt": "Work out 9.6 x (10.2 - 2.1).",
+        "prompt": "Work out 9.6 x (10.2 − 2.1).",
         "context": null,
         "answer": "77.76",
         "accepted": [
@@ -2249,9 +2451,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-8.07/s1": "You did the bracket first: 10.2 - 2.1 = 8.1.",
-          "DEC-8.07/s2": "10.2 - 2.1 = 8.1, then 9.6 x 8.1 = 77.76.",
-          "DEC-8.07/s4": "Check: 10.2 - 2.1 = 8.1, and 9.6 lots of 8.1 is 77.76."
+          "DEC-8.07/s1": "You did the bracket first: 10.2 − 2.1 = 8.1.",
+          "DEC-8.07/s2": "10.2 − 2.1 = 8.1, then 9.6 x 8.1 = 77.76.",
+          "DEC-8.07/s4": "Check: 10.2 − 2.1 = 8.1, and 9.6 lots of 8.1 is 77.76."
         },
         "templateId": "DEC-8.07/e-bracket",
         "numbers": [
@@ -2284,6 +2486,13 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "77.77",
+          "77.75",
+          "77.86",
+          "77.66",
+          "77.67"
         ]
       },
       {
@@ -2309,7 +2518,7 @@
         },
         "whys": {
           "DEC-8.07/s2": "You did the product first: 19 x 2 = 38.",
-          "DEC-8.07/s3": "19 x 2 = 38, then 50 - 38 = 12.",
+          "DEC-8.07/s3": "19 x 2 = 38, then 50 − 38 = 12.",
           "DEC-8.07/s4": "Check: the answer is less than 50, as it should be."
         },
         "templateId": "DEC-8.07/e-change-note",
@@ -2339,7 +2548,7 @@
       },
       {
         "id": "DEC-8.07/f36-01",
-        "prompt": "Work out 1.3 x (10.4 - 4).",
+        "prompt": "Work out 1.3 x (10.4 − 4).",
         "context": null,
         "answer": "8.32",
         "accepted": [
@@ -2350,9 +2559,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-8.07/s1": "You did the bracket first: 10.4 - 4 = 6.4.",
-          "DEC-8.07/s2": "10.4 - 4 = 6.4, then 1.3 x 6.4 = 8.32.",
-          "DEC-8.07/s4": "Check: 10.4 - 4 = 6.4, and 1.3 lots of 6.4 is 8.32."
+          "DEC-8.07/s1": "You did the bracket first: 10.4 − 4 = 6.4.",
+          "DEC-8.07/s2": "10.4 − 4 = 6.4, then 1.3 x 6.4 = 8.32.",
+          "DEC-8.07/s4": "Check: 10.4 − 4 = 6.4, and 1.3 lots of 6.4 is 8.32."
         },
         "templateId": "DEC-8.07/e-bracket",
         "numbers": [
@@ -2385,11 +2594,18 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "8.33",
+          "8.31",
+          "8.42",
+          "8.22",
+          "8.23"
         ]
       },
       {
         "id": "DEC-8.07/f37-01",
-        "prompt": "Work out 2.1 x (6.2 - 3.7).",
+        "prompt": "Work out 2.1 x (6.2 − 3.7).",
         "context": null,
         "answer": "5.25",
         "accepted": [
@@ -2400,9 +2616,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-8.07/s1": "You did the bracket first: 6.2 - 3.7 = 2.5.",
-          "DEC-8.07/s2": "6.2 - 3.7 = 2.5, then 2.1 x 2.5 = 5.25.",
-          "DEC-8.07/s4": "Check: 6.2 - 3.7 = 2.5, and 2.1 lots of 2.5 is 5.25."
+          "DEC-8.07/s1": "You did the bracket first: 6.2 − 3.7 = 2.5.",
+          "DEC-8.07/s2": "6.2 − 3.7 = 2.5, then 2.1 x 2.5 = 5.25.",
+          "DEC-8.07/s4": "Check: 6.2 − 3.7 = 2.5, and 2.1 lots of 2.5 is 5.25."
         },
         "templateId": "DEC-8.07/e-bracket",
         "numbers": [
@@ -2435,11 +2651,18 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "5.26",
+          "5.24",
+          "5.35",
+          "5.15",
+          "5.52"
         ]
       },
       {
         "id": "DEC-8.07/f38-01",
-        "prompt": "Work out 6.2 x (3.8 - 0.7).",
+        "prompt": "Work out 6.2 x (3.8 − 0.7).",
         "context": null,
         "answer": "19.22",
         "accepted": [
@@ -2450,9 +2673,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-8.07/s1": "You did the bracket first: 3.8 - 0.7 = 3.1.",
-          "DEC-8.07/s2": "3.8 - 0.7 = 3.1, then 6.2 x 3.1 = 19.22.",
-          "DEC-8.07/s4": "Check: 3.8 - 0.7 = 3.1, and 6.2 lots of 3.1 is 19.22."
+          "DEC-8.07/s1": "You did the bracket first: 3.8 − 0.7 = 3.1.",
+          "DEC-8.07/s2": "3.8 − 0.7 = 3.1, then 6.2 x 3.1 = 19.22.",
+          "DEC-8.07/s4": "Check: 3.8 − 0.7 = 3.1, and 6.2 lots of 3.1 is 19.22."
         },
         "templateId": "DEC-8.07/e-bracket",
         "numbers": [
@@ -2485,11 +2708,18 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "19.23",
+          "19.21",
+          "19.32",
+          "19.12",
+          "91.22"
         ]
       },
       {
         "id": "DEC-8.07/f39-01",
-        "prompt": "Work out 12.6 - 1.7 x 3.",
+        "prompt": "Work out 12.6 − 1.7 x 3.",
         "context": null,
         "answer": "7.5",
         "accepted": [
@@ -2501,7 +2731,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 1.7 x 3 = 5.1.",
-          "DEC-8.07/s3": "1.7 x 3 = 5.1, then 12.6 - 5.1 = 7.5.",
+          "DEC-8.07/s3": "1.7 x 3 = 5.1, then 12.6 − 5.1 = 7.5.",
           "DEC-8.07/s4": "Check: the answer is less than 12.6, as it should be."
         },
         "templateId": "DEC-8.07/e-minus-times",
@@ -2535,6 +2765,12 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "7.6",
+          "7.4",
+          "8.5",
+          "6.5"
         ]
       },
       {
@@ -2585,6 +2821,12 @@
               "DEC-8.07"
             ]
           }
+        ],
+        "nearOk": [
+          "13.4",
+          "14.5",
+          "12.5",
+          "31.5"
         ]
       },
       {
@@ -2635,11 +2877,17 @@
               "DEC-8.07"
             ]
           }
+        ],
+        "nearOk": [
+          "9.5",
+          "9.3",
+          "10.4",
+          "8.4"
         ]
       },
       {
         "id": "DEC-8.07/f42-01",
-        "prompt": "Work out 12.6 - 2.3 x 2.",
+        "prompt": "Work out 12.6 − 2.3 x 2.",
         "context": null,
         "answer": "8",
         "accepted": [
@@ -2651,7 +2899,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 2.3 x 2 = 4.6.",
-          "DEC-8.07/s3": "2.3 x 2 = 4.6, then 12.6 - 4.6 = 8.",
+          "DEC-8.07/s3": "2.3 x 2 = 4.6, then 12.6 − 4.6 = 8.",
           "DEC-8.07/s4": "Check: the answer is less than 12.6, as it should be."
         },
         "templateId": "DEC-8.07/e-minus-times",
@@ -2710,7 +2958,7 @@
         },
         "whys": {
           "DEC-8.07/s2": "You did the product first: 13 x 3 = 39.",
-          "DEC-8.07/s3": "13 x 3 = 39, then 50 - 39 = 11.",
+          "DEC-8.07/s3": "13 x 3 = 39, then 50 − 39 = 11.",
           "DEC-8.07/s4": "Check: the answer is less than 50, as it should be."
         },
         "templateId": "DEC-8.07/e-change-note",
@@ -2786,11 +3034,17 @@
               "DEC-8.07"
             ]
           }
+        ],
+        "nearOk": [
+          "9.0",
+          "8.8",
+          "9.9",
+          "7.9"
         ]
       },
       {
         "id": "DEC-8.07/f45-01",
-        "prompt": "Work out 9.7 - 3.6 x 2.",
+        "prompt": "Work out 9.7 − 3.6 x 2.",
         "context": null,
         "answer": "2.5",
         "accepted": [
@@ -2802,7 +3056,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 3.6 x 2 = 7.2.",
-          "DEC-8.07/s3": "3.6 x 2 = 7.2, then 9.7 - 7.2 = 2.5.",
+          "DEC-8.07/s3": "3.6 x 2 = 7.2, then 9.7 − 7.2 = 2.5.",
           "DEC-8.07/s4": "Check: the answer is less than 9.7, as it should be."
         },
         "templateId": "DEC-8.07/e-minus-times",
@@ -2836,11 +3090,15 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "2.6",
+          "2.4"
         ]
       },
       {
         "id": "DEC-8.07/f46-01",
-        "prompt": "Work out 16.8 - 3.3 x 4.",
+        "prompt": "Work out 16.8 − 3.3 x 4.",
         "context": null,
         "answer": "3.6",
         "accepted": [
@@ -2852,7 +3110,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 3.3 x 4 = 13.2.",
-          "DEC-8.07/s3": "3.3 x 4 = 13.2, then 16.8 - 13.2 = 3.6.",
+          "DEC-8.07/s3": "3.3 x 4 = 13.2, then 16.8 − 13.2 = 3.6.",
           "DEC-8.07/s4": "Check: the answer is less than 16.8, as it should be."
         },
         "templateId": "DEC-8.07/e-minus-times",
@@ -2886,11 +3144,15 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "3.7",
+          "3.5"
         ]
       },
       {
         "id": "DEC-8.07/f48-01",
-        "prompt": "Work out 19.7 - 3.5 x 4.",
+        "prompt": "Work out 19.7 − 3.5 x 4.",
         "context": null,
         "answer": "5.7",
         "accepted": [
@@ -2902,7 +3164,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 3.5 x 4 = 14.",
-          "DEC-8.07/s3": "3.5 x 4 = 14, then 19.7 - 14 = 5.7.",
+          "DEC-8.07/s3": "3.5 x 4 = 14, then 19.7 − 14 = 5.7.",
           "DEC-8.07/s4": "Check: the answer is less than 19.7, as it should be."
         },
         "templateId": "DEC-8.07/e-minus-times",
@@ -2936,11 +3198,17 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "5.8",
+          "5.6",
+          "6.7",
+          "4.7"
         ]
       },
       {
         "id": "DEC-8.07/f49-01",
-        "prompt": "Work out 6.5 x (2 - 0.6).",
+        "prompt": "Work out 6.5 x (2 − 0.6).",
         "context": null,
         "answer": "9.1",
         "accepted": [
@@ -2951,9 +3219,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-8.07/s1": "You did the bracket first: 2 - 0.6 = 1.4.",
-          "DEC-8.07/s2": "2 - 0.6 = 1.4, then 6.5 x 1.4 = 9.1.",
-          "DEC-8.07/s4": "Check: 2 - 0.6 = 1.4, and 6.5 lots of 1.4 is 9.1."
+          "DEC-8.07/s1": "You did the bracket first: 2 − 0.6 = 1.4.",
+          "DEC-8.07/s2": "2 − 0.6 = 1.4, then 6.5 x 1.4 = 9.1.",
+          "DEC-8.07/s4": "Check: 2 − 0.6 = 1.4, and 6.5 lots of 1.4 is 9.1."
         },
         "templateId": "DEC-8.07/e-bracket",
         "numbers": [
@@ -2986,6 +3254,12 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "9.2",
+          "9.0",
+          "10.1",
+          "8.1"
         ]
       },
       {
@@ -3036,6 +3310,12 @@
               "DEC-8.07"
             ]
           }
+        ],
+        "nearOk": [
+          "9.3",
+          "9.1",
+          "10.2",
+          "8.2"
         ]
       },
       {
@@ -3061,7 +3341,7 @@
         },
         "whys": {
           "DEC-8.07/s2": "You did the product first: 15 x 5 = 75.",
-          "DEC-8.07/s3": "15 x 5 = 75, then 100 - 75 = 25.",
+          "DEC-8.07/s3": "15 x 5 = 75, then 100 − 75 = 25.",
           "DEC-8.07/s4": "Check: the answer is less than 100, as it should be."
         },
         "templateId": "DEC-8.07/e-change-note",
@@ -3087,11 +3367,16 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "26",
+          "24",
+          "52"
         ]
       },
       {
         "id": "DEC-8.07/f52-01",
-        "prompt": "Work out 7.6 x (4.1 - 1.2).",
+        "prompt": "Work out 7.6 x (4.1 − 1.2).",
         "context": null,
         "answer": "22.04",
         "accepted": [
@@ -3102,9 +3387,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-8.07/s1": "You did the bracket first: 4.1 - 1.2 = 2.9.",
-          "DEC-8.07/s2": "4.1 - 1.2 = 2.9, then 7.6 x 2.9 = 22.04.",
-          "DEC-8.07/s4": "Check: 4.1 - 1.2 = 2.9, and 7.6 lots of 2.9 is 22.04."
+          "DEC-8.07/s1": "You did the bracket first: 4.1 − 1.2 = 2.9.",
+          "DEC-8.07/s2": "4.1 − 1.2 = 2.9, then 7.6 x 2.9 = 22.04.",
+          "DEC-8.07/s4": "Check: 4.1 − 1.2 = 2.9, and 7.6 lots of 2.9 is 22.04."
         },
         "templateId": "DEC-8.07/e-bracket",
         "numbers": [
@@ -3137,11 +3422,18 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "22.05",
+          "22.03",
+          "22.14",
+          "21.94",
+          "22.40"
         ]
       },
       {
         "id": "DEC-8.07/f53-01",
-        "prompt": "Work out 7.3 x (4 - 3.2).",
+        "prompt": "Work out 7.3 x (4 − 3.2).",
         "context": null,
         "answer": "5.84",
         "accepted": [
@@ -3152,9 +3444,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-8.07/s1": "You did the bracket first: 4 - 3.2 = 0.8.",
-          "DEC-8.07/s2": "4 - 3.2 = 0.8, then 7.3 x 0.8 = 5.84.",
-          "DEC-8.07/s4": "Check: 4 - 3.2 = 0.8, and 7.3 lots of 0.8 is 5.84."
+          "DEC-8.07/s1": "You did the bracket first: 4 − 3.2 = 0.8.",
+          "DEC-8.07/s2": "4 − 3.2 = 0.8, then 7.3 x 0.8 = 5.84.",
+          "DEC-8.07/s4": "Check: 4 − 3.2 = 0.8, and 7.3 lots of 0.8 is 5.84."
         },
         "templateId": "DEC-8.07/e-bracket",
         "numbers": [
@@ -3187,11 +3479,18 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "5.85",
+          "5.83",
+          "5.94",
+          "5.74",
+          "5.48"
         ]
       },
       {
         "id": "DEC-8.07/f54-01",
-        "prompt": "Work out 10.7 - 2 x 4.",
+        "prompt": "Work out 10.7 − 2 x 4.",
         "context": null,
         "answer": "2.7",
         "accepted": [
@@ -3203,7 +3502,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 2 x 4 = 8.",
-          "DEC-8.07/s3": "2 x 4 = 8, then 10.7 - 8 = 2.7.",
+          "DEC-8.07/s3": "2 x 4 = 8, then 10.7 − 8 = 2.7.",
           "DEC-8.07/s4": "Check: the answer is less than 10.7, as it should be."
         },
         "templateId": "DEC-8.07/e-minus-times",
@@ -3237,11 +3536,15 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "2.8",
+          "2.6"
         ]
       },
       {
         "id": "DEC-8.07/f55-01",
-        "prompt": "Work out 8.1 x (4.3 - 2.6).",
+        "prompt": "Work out 8.1 x (4.3 − 2.6).",
         "context": null,
         "answer": "13.77",
         "accepted": [
@@ -3252,9 +3555,9 @@
         ],
         "form": null,
         "whys": {
-          "DEC-8.07/s1": "You did the bracket first: 4.3 - 2.6 = 1.7.",
-          "DEC-8.07/s2": "4.3 - 2.6 = 1.7, then 8.1 x 1.7 = 13.77.",
-          "DEC-8.07/s4": "Check: 4.3 - 2.6 = 1.7, and 8.1 lots of 1.7 is 13.77."
+          "DEC-8.07/s1": "You did the bracket first: 4.3 − 2.6 = 1.7.",
+          "DEC-8.07/s2": "4.3 − 2.6 = 1.7, then 8.1 x 1.7 = 13.77.",
+          "DEC-8.07/s4": "Check: 4.3 − 2.6 = 1.7, and 8.1 lots of 1.7 is 13.77."
         },
         "templateId": "DEC-8.07/e-bracket",
         "numbers": [
@@ -3287,6 +3590,13 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "13.78",
+          "13.76",
+          "13.87",
+          "13.67",
+          "31.77"
         ]
       },
       {
@@ -3337,11 +3647,17 @@
               "DEC-8.07"
             ]
           }
+        ],
+        "nearOk": [
+          "11.3",
+          "11.1",
+          "12.2",
+          "10.2"
         ]
       },
       {
         "id": "DEC-8.07/f57-01",
-        "prompt": "Work out 10.1 - 1.4 x 2.",
+        "prompt": "Work out 10.1 − 1.4 x 2.",
         "context": null,
         "answer": "7.3",
         "accepted": [
@@ -3353,7 +3669,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You did the product first: 1.4 x 2 = 2.8.",
-          "DEC-8.07/s3": "1.4 x 2 = 2.8, then 10.1 - 2.8 = 7.3.",
+          "DEC-8.07/s3": "1.4 x 2 = 2.8, then 10.1 − 2.8 = 7.3.",
           "DEC-8.07/s4": "Check: the answer is less than 10.1, as it should be."
         },
         "templateId": "DEC-8.07/e-minus-times",
@@ -3387,6 +3703,12 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "7.4",
+          "7.2",
+          "8.3",
+          "6.3"
         ]
       },
       {
@@ -3412,7 +3734,7 @@
         },
         "whys": {
           "DEC-8.07/s2": "You did the product first: 14 x 5 = 70.",
-          "DEC-8.07/s3": "14 x 5 = 70, then 100 - 70 = 30.",
+          "DEC-8.07/s3": "14 x 5 = 70, then 100 − 70 = 30.",
           "DEC-8.07/s4": "Check: the answer is less than 100, as it should be."
         },
         "templateId": "DEC-8.07/e-change-note",
@@ -3438,6 +3760,10 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "31",
+          "29"
         ]
       },
       {
@@ -3488,6 +3814,13 @@
               "DEC-8.07"
             ]
           }
+        ],
+        "nearOk": [
+          "19.7",
+          "19.5",
+          "20.6",
+          "18.6",
+          "91.6"
         ]
       },
       {
@@ -3513,7 +3846,7 @@
         },
         "whys": {
           "DEC-8.07/s2": "You did the product first: 19 x 3 = 57.",
-          "DEC-8.07/s3": "19 x 3 = 57, then 200 - 57 = 143.",
+          "DEC-8.07/s3": "19 x 3 = 57, then 200 − 57 = 143.",
           "DEC-8.07/s4": "Check: the answer is less than 200, as it should be."
         },
         "templateId": "DEC-8.07/e-change-note",
@@ -3539,6 +3872,14 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "144",
+          "142",
+          "153",
+          "133",
+          "413",
+          "134"
         ]
       },
       {
@@ -3564,7 +3905,7 @@
         },
         "whys": {
           "DEC-8.07/s2": "You did the product first: 14 x 2 = 28.",
-          "DEC-8.07/s3": "14 x 2 = 28, then 200 - 28 = 172.",
+          "DEC-8.07/s3": "14 x 2 = 28, then 200 − 28 = 172.",
           "DEC-8.07/s4": "Check: the answer is less than 200, as it should be."
         },
         "templateId": "DEC-8.07/e-change-note",
@@ -3590,6 +3931,14 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "173",
+          "171",
+          "182",
+          "162",
+          "712",
+          "127"
         ]
       }
     ],
@@ -3642,11 +3991,14 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "partials": [
+          "2.8"
         ]
       },
       {
         "id": "DEC-8.07/f2-01",
-        "prompt": "Work out 13 ÷ 0.5 - 1.3 x 2.",
+        "prompt": "Work out 13 ÷ 0.5 − 1.3 x 2.",
         "context": null,
         "answer": "23.4",
         "accepted": [
@@ -3658,7 +4010,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You divided: 13 ÷ 0.5 = 26, and multiplied: 1.3 x 2 = 2.6.",
-          "DEC-8.07/s3": "13 ÷ 0.5 = 26 and 1.3 x 2 = 2.6. 26 - 2.6 = 23.4.",
+          "DEC-8.07/s3": "13 ÷ 0.5 = 26 and 1.3 x 2 = 2.6. 26 − 2.6 = 23.4.",
           "DEC-8.07/s4": "Check: 23.4 + 1.3 x 2 gives back 13 ÷ 0.5."
         },
         "templateId": "DEC-8.07/s-div-product",
@@ -3693,11 +4045,21 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "23.5",
+          "23.3",
+          "24.4",
+          "22.4",
+          "32.4"
+        ],
+        "partials": [
+          "26"
         ]
       },
       {
         "id": "DEC-8.07/f3-01",
-        "prompt": "Work out 8.4 ÷ 0.4 - 0.6 x 3.",
+        "prompt": "Work out 8.4 ÷ 0.4 − 0.6 x 3.",
         "context": null,
         "answer": "19.2",
         "accepted": [
@@ -3709,7 +4071,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You divided: 8.4 ÷ 0.4 = 21, and multiplied: 0.6 x 3 = 1.8.",
-          "DEC-8.07/s3": "8.4 ÷ 0.4 = 21 and 0.6 x 3 = 1.8. 21 - 1.8 = 19.2.",
+          "DEC-8.07/s3": "8.4 ÷ 0.4 = 21 and 0.6 x 3 = 1.8. 21 − 1.8 = 19.2.",
           "DEC-8.07/s4": "Check: 19.2 + 0.6 x 3 gives back 8.4 ÷ 0.4."
         },
         "templateId": "DEC-8.07/s-div-product",
@@ -3744,6 +4106,16 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "19.3",
+          "19.1",
+          "20.2",
+          "18.2",
+          "91.2"
+        ],
+        "partials": [
+          "21"
         ]
       },
       {
@@ -3794,28 +4166,30 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "partials": [
+          "6"
         ]
       },
       {
         "id": "DEC-8.07/f5-01",
-        "prompt": "Work out 2.22 x 6.8 - 6.6. Give your answer correct to 3 significant figures.",
+        "prompt": "Work out 2.22 x 6.8 − 6.6. Give your answer correct to 3 significant figures.",
         "context": null,
         "answer": "8.50",
         "accepted": [
-          "17/2",
-          "8 1/2",
           "8.5",
           "8.50"
         ],
         "form": null,
         "round": {
-          "nearest": 0.01
+          "nearest": 0.01,
+          "places": 2
         },
         "exact": "8.496",
         "whys": {
           "DEC-8.07/s2": "You multiplied first: 2.22 x 6.8 = 15.096.",
-          "DEC-8.07/s3": "2.22 x 6.8 = 15.096, then 15.096 - 6.6 = 8.496.",
-          "DEC-8.07/s4": "2.22 x 6.8 - 6.6 = 8.496. Round only at the end: 8.5."
+          "DEC-8.07/s3": "2.22 x 6.8 = 15.096, then 15.096 − 6.6 = 8.496.",
+          "DEC-8.07/s4": "2.22 x 6.8 − 6.6 = 8.496. Round only at the end: 8.50."
         },
         "templateId": "DEC-8.07/s-round-sf",
         "numbers": [
@@ -3849,11 +4223,14 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "8.05"
         ]
       },
       {
         "id": "DEC-8.07/f6-01",
-        "prompt": "Work out 7.39 x 1.5 - 2.1. Give your answer correct to 3 significant figures.",
+        "prompt": "Work out 7.39 x 1.5 − 2.1. Give your answer correct to 3 significant figures.",
         "context": null,
         "answer": "8.99",
         "accepted": [
@@ -3869,8 +4246,8 @@
         "exact": "8.985",
         "whys": {
           "DEC-8.07/s2": "You multiplied first: 7.39 x 1.5 = 11.085.",
-          "DEC-8.07/s3": "7.39 x 1.5 = 11.085, then 11.085 - 2.1 = 8.985.",
-          "DEC-8.07/s4": "7.39 x 1.5 - 2.1 = 8.985. Round only at the end: 8.99."
+          "DEC-8.07/s3": "7.39 x 1.5 = 11.085, then 11.085 − 2.1 = 8.985.",
+          "DEC-8.07/s4": "7.39 x 1.5 − 2.1 = 8.985. Round only at the end: 8.99."
         },
         "templateId": "DEC-8.07/s-round-sf",
         "numbers": [
@@ -3964,6 +4341,14 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "169",
+          "167",
+          "178",
+          "158",
+          "618",
+          "186"
         ]
       },
       {
@@ -4024,6 +4409,12 @@
               "DEC-8.07"
             ]
           }
+        ],
+        "nearOk": [
+          "106",
+          "115",
+          "95",
+          "150"
         ]
       },
       {
@@ -4074,11 +4465,17 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "55.45",
+          "55.43",
+          "55.54",
+          "55.34"
         ]
       },
       {
         "id": "DEC-8.07/f10-01",
-        "prompt": "Work out 21 ÷ 0.7 - 1.8 x 2.",
+        "prompt": "Work out 21 ÷ 0.7 − 1.8 x 2.",
         "context": null,
         "answer": "26.4",
         "accepted": [
@@ -4090,7 +4487,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You divided: 21 ÷ 0.7 = 30, and multiplied: 1.8 x 2 = 3.6.",
-          "DEC-8.07/s3": "21 ÷ 0.7 = 30 and 1.8 x 2 = 3.6. 30 - 3.6 = 26.4.",
+          "DEC-8.07/s3": "21 ÷ 0.7 = 30 and 1.8 x 2 = 3.6. 30 − 3.6 = 26.4.",
           "DEC-8.07/s4": "Check: 26.4 + 1.8 x 2 gives back 21 ÷ 0.7."
         },
         "templateId": "DEC-8.07/s-div-product",
@@ -4125,6 +4522,16 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "26.5",
+          "26.3",
+          "27.4",
+          "25.4",
+          "62.4"
+        ],
+        "partials": [
+          "30"
         ]
       },
       {
@@ -4175,6 +4582,14 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "28.57",
+          "28.55",
+          "28.66",
+          "28.46",
+          "82.56",
+          "28.65"
         ]
       },
       {
@@ -4225,11 +4640,14 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "partials": [
+          "8"
         ]
       },
       {
         "id": "DEC-8.07/f13-01",
-        "prompt": "Work out 7.95 x 3.3 - 10.3. Give your answer correct to 3 significant figures.",
+        "prompt": "Work out 7.95 x 3.3 − 10.3. Give your answer correct to 3 significant figures.",
         "context": null,
         "answer": "15.9",
         "accepted": [
@@ -4245,8 +4663,8 @@
         "exact": "15.935",
         "whys": {
           "DEC-8.07/s2": "You multiplied first: 7.95 x 3.3 = 26.235.",
-          "DEC-8.07/s3": "7.95 x 3.3 = 26.235, then 26.235 - 10.3 = 15.935.",
-          "DEC-8.07/s4": "7.95 x 3.3 - 10.3 = 15.935. Round only at the end: 15.9."
+          "DEC-8.07/s3": "7.95 x 3.3 = 26.235, then 26.235 − 10.3 = 15.935.",
+          "DEC-8.07/s4": "7.95 x 3.3 − 10.3 = 15.935. Round only at the end: 15.9."
         },
         "templateId": "DEC-8.07/s-round-sf",
         "numbers": [
@@ -4280,11 +4698,14 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "51.9"
         ]
       },
       {
         "id": "DEC-8.07/f14-01",
-        "prompt": "Work out 7.6 ÷ 0.4 - 0.5 x 2.",
+        "prompt": "Work out 7.6 ÷ 0.4 − 0.5 x 2.",
         "context": null,
         "answer": "18",
         "accepted": [
@@ -4296,7 +4717,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You divided: 7.6 ÷ 0.4 = 19, and multiplied: 0.5 x 2 = 1.",
-          "DEC-8.07/s3": "7.6 ÷ 0.4 = 19 and 0.5 x 2 = 1. 19 - 1 = 18.",
+          "DEC-8.07/s3": "7.6 ÷ 0.4 = 19 and 0.5 x 2 = 1. 19 − 1 = 18.",
           "DEC-8.07/s4": "Check: 18 + 0.5 x 2 gives back 7.6 ÷ 0.4."
         },
         "templateId": "DEC-8.07/s-div-product",
@@ -4331,11 +4752,14 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "partials": [
+          "19"
         ]
       },
       {
         "id": "DEC-8.07/f15-01",
-        "prompt": "Work out 3.6 x 4.6 - 6.2. Give your answer correct to 3 significant figures.",
+        "prompt": "Work out 3.6 x 4.6 − 6.2. Give your answer correct to 3 significant figures.",
         "context": null,
         "answer": "10.4",
         "accepted": [
@@ -4351,8 +4775,8 @@
         "exact": "10.36",
         "whys": {
           "DEC-8.07/s2": "You multiplied first: 3.6 x 4.6 = 16.56.",
-          "DEC-8.07/s3": "3.6 x 4.6 = 16.56, then 16.56 - 6.2 = 10.36.",
-          "DEC-8.07/s4": "3.6 x 4.6 - 6.2 = 10.36. Round only at the end: 10.4."
+          "DEC-8.07/s3": "3.6 x 4.6 = 16.56, then 16.56 − 6.2 = 10.36.",
+          "DEC-8.07/s4": "3.6 x 4.6 − 6.2 = 10.36. Round only at the end: 10.4."
         },
         "templateId": "DEC-8.07/s-round-sf",
         "numbers": [
@@ -4446,6 +4870,13 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "57",
+          "55",
+          "66",
+          "46",
+          "65"
         ]
       },
       {
@@ -4506,6 +4937,12 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "73",
+          "71",
+          "82",
+          "62"
         ]
       },
       {
@@ -4556,11 +4993,18 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "22.55",
+          "22.53",
+          "22.64",
+          "22.44",
+          "22.45"
         ]
       },
       {
         "id": "DEC-8.07/f19-01",
-        "prompt": "Work out 9.23 x 9.5 - 55. Give your answer correct to 3 significant figures.",
+        "prompt": "Work out 9.23 x 9.5 − 55. Give your answer correct to 3 significant figures.",
         "context": null,
         "answer": "32.7",
         "accepted": [
@@ -4576,8 +5020,8 @@
         "exact": "32.685",
         "whys": {
           "DEC-8.07/s2": "You multiplied first: 9.23 x 9.5 = 87.685.",
-          "DEC-8.07/s3": "9.23 x 9.5 = 87.685, then 87.685 - 55 = 32.685.",
-          "DEC-8.07/s4": "9.23 x 9.5 - 55 = 32.685. Round only at the end: 32.7."
+          "DEC-8.07/s3": "9.23 x 9.5 = 87.685, then 87.685 − 55 = 32.685.",
+          "DEC-8.07/s4": "9.23 x 9.5 − 55 = 32.685. Round only at the end: 32.7."
         },
         "templateId": "DEC-8.07/s-round-sf",
         "numbers": [
@@ -4611,6 +5055,9 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "23.7"
         ]
       },
       {
@@ -4653,6 +5100,9 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "partials": [
+          "2.4"
         ]
       },
       {
@@ -4703,11 +5153,14 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "partials": [
+          "4"
         ]
       },
       {
         "id": "DEC-8.07/f22-01",
-        "prompt": "Work out 2.96 x 4.6 - 8.3. Give your answer correct to 3 significant figures.",
+        "prompt": "Work out 2.96 x 4.6 − 8.3. Give your answer correct to 3 significant figures.",
         "context": null,
         "answer": "5.32",
         "accepted": [
@@ -4723,8 +5176,8 @@
         "exact": "5.316",
         "whys": {
           "DEC-8.07/s2": "You multiplied first: 2.96 x 4.6 = 13.616.",
-          "DEC-8.07/s3": "2.96 x 4.6 = 13.616, then 13.616 - 8.3 = 5.316.",
-          "DEC-8.07/s4": "2.96 x 4.6 - 8.3 = 5.316. Round only at the end: 5.32."
+          "DEC-8.07/s3": "2.96 x 4.6 = 13.616, then 13.616 − 8.3 = 5.316.",
+          "DEC-8.07/s4": "2.96 x 4.6 − 8.3 = 5.316. Round only at the end: 5.32."
         },
         "templateId": "DEC-8.07/s-round-sf",
         "numbers": [
@@ -4758,6 +5211,9 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "5.23"
         ]
       },
       {
@@ -4808,6 +5264,13 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "50.17",
+          "50.15",
+          "50.26",
+          "50.06",
+          "50.61"
         ]
       },
       {
@@ -4868,6 +5331,13 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "125",
+          "123",
+          "134",
+          "214",
+          "142"
         ]
       },
       {
@@ -4918,6 +5388,12 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "60.9",
+          "60.7",
+          "61.8",
+          "59.8"
         ]
       },
       {
@@ -4968,6 +5444,14 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "25.93",
+          "25.91",
+          "26.02",
+          "25.82",
+          "52.92",
+          "25.29"
         ]
       },
       {
@@ -5018,6 +5502,9 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "3.8"
         ]
       },
       {
@@ -5068,6 +5555,12 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "8.2",
+          "8.0",
+          "9.1",
+          "7.1"
         ]
       },
       {
@@ -5118,6 +5611,9 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "partials": [
+          "6.4"
         ]
       },
       {
@@ -5168,6 +5664,14 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "24.09",
+          "24.07",
+          "24.18",
+          "23.98",
+          "42.08",
+          "24.80"
         ]
       },
       {
@@ -5228,6 +5732,13 @@
               "DEC-8.07"
             ]
           }
+        ],
+        "nearOk": [
+          "75",
+          "73",
+          "84",
+          "64",
+          "47"
         ]
       },
       {
@@ -5278,6 +5789,9 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "3.7"
         ]
       },
       {
@@ -5338,6 +5852,11 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "206",
+          "215",
+          "250"
         ]
       },
       {
@@ -5388,28 +5907,35 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "49.57",
+          "49.55",
+          "49.66",
+          "49.46",
+          "94.56",
+          "49.65"
         ]
       },
       {
         "id": "DEC-8.07/f35-01",
-        "prompt": "Work out 9.54 x 2.6 - 21.2. Give your answer correct to 3 significant figures.",
+        "prompt": "Work out 9.54 x 2.6 − 21.2. Give your answer correct to 3 significant figures.",
         "context": null,
         "answer": "3.60",
         "accepted": [
-          "18/5",
-          "3 3/5",
           "3.6",
           "3.60"
         ],
         "form": null,
         "round": {
-          "nearest": 0.01
+          "nearest": 0.01,
+          "places": 2
         },
         "exact": "3.604",
         "whys": {
           "DEC-8.07/s2": "You multiplied first: 9.54 x 2.6 = 24.804.",
-          "DEC-8.07/s3": "9.54 x 2.6 = 24.804, then 24.804 - 21.2 = 3.604.",
-          "DEC-8.07/s4": "9.54 x 2.6 - 21.2 = 3.604. Round only at the end: 3.6."
+          "DEC-8.07/s3": "9.54 x 2.6 = 24.804, then 24.804 − 21.2 = 3.604.",
+          "DEC-8.07/s4": "9.54 x 2.6 − 21.2 = 3.604. Round only at the end: 3.60."
         },
         "templateId": "DEC-8.07/s-round-sf",
         "numbers": [
@@ -5443,6 +5969,9 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "3.06"
         ]
       },
       {
@@ -5503,6 +6032,13 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "99",
+          "97",
+          "108",
+          "88",
+          "89"
         ]
       },
       {
@@ -5563,6 +6099,12 @@
               "DEC-8.07"
             ]
           }
+        ],
+        "nearOk": [
+          "61",
+          "59",
+          "70",
+          "50"
         ]
       },
       {
@@ -5623,6 +6165,11 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "71",
+          "69",
+          "80"
         ]
       },
       {
@@ -5673,11 +6220,16 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "7.9",
+          "8.8",
+          "6.8"
         ]
       },
       {
         "id": "DEC-8.07/f40-01",
-        "prompt": "Work out 9.9 ÷ 0.3 - 0.3 x 2.",
+        "prompt": "Work out 9.9 ÷ 0.3 − 0.3 x 2.",
         "context": null,
         "answer": "32.4",
         "accepted": [
@@ -5689,7 +6241,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You divided: 9.9 ÷ 0.3 = 33, and multiplied: 0.3 x 2 = 0.6.",
-          "DEC-8.07/s3": "9.9 ÷ 0.3 = 33 and 0.3 x 2 = 0.6. 33 - 0.6 = 32.4.",
+          "DEC-8.07/s3": "9.9 ÷ 0.3 = 33 and 0.3 x 2 = 0.6. 33 − 0.6 = 32.4.",
           "DEC-8.07/s4": "Check: 32.4 + 0.3 x 2 gives back 9.9 ÷ 0.3."
         },
         "templateId": "DEC-8.07/s-div-product",
@@ -5724,6 +6276,16 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "32.5",
+          "32.3",
+          "33.4",
+          "31.4",
+          "23.4"
+        ],
+        "partials": [
+          "33"
         ]
       },
       {
@@ -5774,6 +6336,9 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "partials": [
+          "15.2"
         ]
       },
       {
@@ -5834,6 +6399,12 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "78",
+          "76",
+          "87",
+          "67"
         ]
       },
       {
@@ -5884,6 +6455,10 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "4.2",
+          "4.0"
         ]
       },
       {
@@ -5944,6 +6519,12 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "73",
+          "71",
+          "82",
+          "62"
         ]
       },
       {
@@ -5994,6 +6575,9 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "partials": [
+          "10.4"
         ]
       },
       {
@@ -6044,11 +6628,14 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "partials": [
+          "7.6"
         ]
       },
       {
         "id": "DEC-8.07/f47-01",
-        "prompt": "Work out 1.78 x 6.5 - 0.9. Give your answer correct to 3 significant figures.",
+        "prompt": "Work out 1.78 x 6.5 − 0.9. Give your answer correct to 3 significant figures.",
         "context": null,
         "answer": "10.7",
         "accepted": [
@@ -6064,8 +6651,8 @@
         "exact": "10.67",
         "whys": {
           "DEC-8.07/s2": "You multiplied first: 1.78 x 6.5 = 11.57.",
-          "DEC-8.07/s3": "1.78 x 6.5 = 11.57, then 11.57 - 0.9 = 10.67.",
-          "DEC-8.07/s4": "1.78 x 6.5 - 0.9 = 10.67. Round only at the end: 10.7."
+          "DEC-8.07/s3": "1.78 x 6.5 = 11.57, then 11.57 − 0.9 = 10.67.",
+          "DEC-8.07/s4": "1.78 x 6.5 − 0.9 = 10.67. Round only at the end: 10.7."
         },
         "templateId": "DEC-8.07/s-round-sf",
         "numbers": [
@@ -6103,7 +6690,7 @@
       },
       {
         "id": "DEC-8.07/f48-01",
-        "prompt": "Work out 4.55 x 5.9 - 8.2. Give your answer correct to 3 significant figures.",
+        "prompt": "Work out 4.55 x 5.9 − 8.2. Give your answer correct to 3 significant figures.",
         "context": null,
         "answer": "18.6",
         "accepted": [
@@ -6119,8 +6706,8 @@
         "exact": "18.645",
         "whys": {
           "DEC-8.07/s2": "You multiplied first: 4.55 x 5.9 = 26.845.",
-          "DEC-8.07/s3": "4.55 x 5.9 = 26.845, then 26.845 - 8.2 = 18.645.",
-          "DEC-8.07/s4": "4.55 x 5.9 - 8.2 = 18.645. Round only at the end: 18.6."
+          "DEC-8.07/s3": "4.55 x 5.9 = 26.845, then 26.845 − 8.2 = 18.645.",
+          "DEC-8.07/s4": "4.55 x 5.9 − 8.2 = 18.645. Round only at the end: 18.6."
         },
         "templateId": "DEC-8.07/s-round-sf",
         "numbers": [
@@ -6154,11 +6741,14 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "81.6"
         ]
       },
       {
         "id": "DEC-8.07/f49-01",
-        "prompt": "Work out 10.8 ÷ 0.9 - 1.9 x 3.",
+        "prompt": "Work out 10.8 ÷ 0.9 − 1.9 x 3.",
         "context": null,
         "answer": "6.3",
         "accepted": [
@@ -6170,7 +6760,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You divided: 10.8 ÷ 0.9 = 12, and multiplied: 1.9 x 3 = 5.7.",
-          "DEC-8.07/s3": "10.8 ÷ 0.9 = 12 and 1.9 x 3 = 5.7. 12 - 5.7 = 6.3.",
+          "DEC-8.07/s3": "10.8 ÷ 0.9 = 12 and 1.9 x 3 = 5.7. 12 − 5.7 = 6.3.",
           "DEC-8.07/s4": "Check: 6.3 + 1.9 x 3 gives back 10.8 ÷ 0.9."
         },
         "templateId": "DEC-8.07/s-div-product",
@@ -6205,11 +6795,20 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "6.4",
+          "6.2",
+          "7.3",
+          "5.3"
+        ],
+        "partials": [
+          "12"
         ]
       },
       {
         "id": "DEC-8.07/f50-01",
-        "prompt": "Work out 8.65 x 3.7 - 20.9. Give your answer correct to 3 significant figures.",
+        "prompt": "Work out 8.65 x 3.7 − 20.9. Give your answer correct to 3 significant figures.",
         "context": null,
         "answer": "11.1",
         "accepted": [
@@ -6225,8 +6824,8 @@
         "exact": "11.105",
         "whys": {
           "DEC-8.07/s2": "You multiplied first: 8.65 x 3.7 = 32.005.",
-          "DEC-8.07/s3": "8.65 x 3.7 = 32.005, then 32.005 - 20.9 = 11.105.",
-          "DEC-8.07/s4": "8.65 x 3.7 - 20.9 = 11.105. Round only at the end: 11.1."
+          "DEC-8.07/s3": "8.65 x 3.7 = 32.005, then 32.005 − 20.9 = 11.105.",
+          "DEC-8.07/s4": "8.65 x 3.7 − 20.9 = 11.105. Round only at the end: 11.1."
         },
         "templateId": "DEC-8.07/s-round-sf",
         "numbers": [
@@ -6310,6 +6909,9 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "partials": [
+          "4"
         ]
       },
       {
@@ -6370,6 +6972,13 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "87",
+          "85",
+          "96",
+          "76",
+          "68"
         ]
       },
       {
@@ -6430,6 +7039,12 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "81",
+          "79",
+          "90",
+          "70"
         ]
       },
       {
@@ -6472,6 +7087,9 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "partials": [
+          "2.1"
         ]
       },
       {
@@ -6522,6 +7140,9 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "partials": [
+          "3.5"
         ]
       },
       {
@@ -6572,6 +7193,14 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "78.73",
+          "78.71",
+          "78.82",
+          "78.62",
+          "87.72",
+          "78.27"
         ]
       },
       {
@@ -6614,11 +7243,14 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "partials": [
+          "3.6"
         ]
       },
       {
         "id": "DEC-8.07/f58-01",
-        "prompt": "Work out 11.4 ÷ 0.6 - 0.7 x 2.",
+        "prompt": "Work out 11.4 ÷ 0.6 − 0.7 x 2.",
         "context": null,
         "answer": "17.6",
         "accepted": [
@@ -6630,7 +7262,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You divided: 11.4 ÷ 0.6 = 19, and multiplied: 0.7 x 2 = 1.4.",
-          "DEC-8.07/s3": "11.4 ÷ 0.6 = 19 and 0.7 x 2 = 1.4. 19 - 1.4 = 17.6.",
+          "DEC-8.07/s3": "11.4 ÷ 0.6 = 19 and 0.7 x 2 = 1.4. 19 − 1.4 = 17.6.",
           "DEC-8.07/s4": "Check: 17.6 + 0.7 x 2 gives back 11.4 ÷ 0.6."
         },
         "templateId": "DEC-8.07/s-div-product",
@@ -6665,6 +7297,16 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "17.7",
+          "17.5",
+          "18.6",
+          "16.6",
+          "71.6"
+        ],
+        "partials": [
+          "19"
         ]
       },
       {
@@ -6715,11 +7357,14 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "partials": [
+          "5"
         ]
       },
       {
         "id": "DEC-8.07/f60-01",
-        "prompt": "Work out 24.8 ÷ 0.8 - 0.5 x 3.",
+        "prompt": "Work out 24.8 ÷ 0.8 − 0.5 x 3.",
         "context": null,
         "answer": "29.5",
         "accepted": [
@@ -6731,7 +7376,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You divided: 24.8 ÷ 0.8 = 31, and multiplied: 0.5 x 3 = 1.5.",
-          "DEC-8.07/s3": "24.8 ÷ 0.8 = 31 and 0.5 x 3 = 1.5. 31 - 1.5 = 29.5.",
+          "DEC-8.07/s3": "24.8 ÷ 0.8 = 31 and 0.5 x 3 = 1.5. 31 − 1.5 = 29.5.",
           "DEC-8.07/s4": "Check: 29.5 + 0.5 x 3 gives back 24.8 ÷ 0.8."
         },
         "templateId": "DEC-8.07/s-div-product",
@@ -6766,6 +7411,15 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "29.6",
+          "29.4",
+          "28.5",
+          "92.5"
+        ],
+        "partials": [
+          "31"
         ]
       }
     ],
@@ -6829,6 +7483,13 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "61.6",
+          "61.4",
+          "62.5",
+          "60.5",
+          "16.5"
         ]
       },
       {
@@ -6863,7 +7524,7 @@
           ]
         },
         "whys": {
-          "DEC-8.07/s3": "You subtracted: 100 - 61.5 = 38.5.",
+          "DEC-8.07/s3": "You subtracted: 100 − 61.5 = 38.5.",
           "DEC-8.07/s4": "Check: 38.5 + 61.5 = 100, so the subtraction is right."
         },
         "templateId": "DEC-8.07/x-rice",
@@ -6898,6 +7559,13 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "38.6",
+          "38.4",
+          "39.5",
+          "37.5",
+          "83.5"
         ]
       },
       {
@@ -7035,6 +7703,12 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "5.8",
+          "5.6",
+          "6.7",
+          "4.7"
         ]
       },
       {
@@ -7102,6 +7776,14 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "136.9",
+          "136.7",
+          "137.8",
+          "135.8",
+          "316.8",
+          "163.8"
         ]
       },
       {
@@ -7163,6 +7845,13 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "78.4",
+          "78.2",
+          "79.3",
+          "77.3",
+          "87.3"
         ]
       },
       {
@@ -7197,7 +7886,7 @@
           ]
         },
         "whys": {
-          "DEC-8.07/s3": "You subtracted: 100 - 78.3 = 21.7.",
+          "DEC-8.07/s3": "You subtracted: 100 − 78.3 = 21.7.",
           "DEC-8.07/s4": "Check: 21.7 + 78.3 = 100, so the subtraction is right."
         },
         "templateId": "DEC-8.07/x-rice",
@@ -7232,6 +7921,13 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "21.8",
+          "21.6",
+          "22.7",
+          "20.7",
+          "12.7"
         ]
       },
       {
@@ -7313,7 +8009,7 @@
       },
       {
         "id": "DEC-8.07/f4-01.1",
-        "prompt": "(a) Work out 8.22 x 4.7 - 8.2.",
+        "prompt": "(a) Work out 8.22 x 4.7 − 8.2.",
         "group": "DEC-8.07/f4-01",
         "part": 1,
         "parts": 2,
@@ -7328,7 +8024,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied first: 8.22 x 4.7 = 38.634.",
-          "DEC-8.07/s3": "8.22 x 4.7 = 38.634, then 38.634 - 8.2 = 30.434.",
+          "DEC-8.07/s3": "8.22 x 4.7 = 38.634, then 38.634 − 8.2 = 30.434.",
           "DEC-8.07/s4": "Check: 30.434 + 8.2 gives back 8.22 x 4.7."
         },
         "templateId": "DEC-8.07/x-round",
@@ -7354,6 +8050,14 @@
               "DEC-8.07"
             ]
           }
+        ],
+        "nearOk": [
+          "30.435",
+          "30.433",
+          "30.444",
+          "30.424",
+          "30.344",
+          "30.443"
         ]
       },
       {
@@ -7364,7 +8068,7 @@
         "parts": 2,
         "earlier": [
           {
-            "prompt": "(a) Work out 8.22 x 4.7 - 8.2.",
+            "prompt": "(a) Work out 8.22 x 4.7 − 8.2.",
             "answer": "30.434"
           }
         ],
@@ -7478,6 +8182,10 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "100",
+          "80"
         ]
       },
       {
@@ -7512,7 +8220,7 @@
           ]
         },
         "whys": {
-          "DEC-8.07/s3": "You subtracted: 500 - 90 = 410.",
+          "DEC-8.07/s3": "You subtracted: 500 − 90 = 410.",
           "DEC-8.07/s4": "Check: 410 + 90 = 500, so the subtraction is right."
         },
         "templateId": "DEC-8.07/x-market",
@@ -7549,6 +8257,14 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "411",
+          "409",
+          "420",
+          "400",
+          "140",
+          "401"
         ]
       },
       {
@@ -7610,6 +8326,12 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "55.6",
+          "55.4",
+          "56.5",
+          "54.5"
         ]
       },
       {
@@ -7644,7 +8366,7 @@
           ]
         },
         "whys": {
-          "DEC-8.07/s3": "You subtracted: 100 - 55.5 = 44.5.",
+          "DEC-8.07/s3": "You subtracted: 100 − 55.5 = 44.5.",
           "DEC-8.07/s4": "Check: 44.5 + 55.5 = 100, so the subtraction is right."
         },
         "templateId": "DEC-8.07/x-rice",
@@ -7679,6 +8401,12 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "44.6",
+          "44.4",
+          "45.5",
+          "43.5"
         ]
       },
       {
@@ -7816,6 +8544,12 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "5.2",
+          "5.0",
+          "6.1",
+          "4.1"
         ]
       },
       {
@@ -7883,11 +8617,18 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "122.5",
+          "122.3",
+          "123.4",
+          "121.4",
+          "212.4"
         ]
       },
       {
         "id": "DEC-8.07/f8-01.1",
-        "prompt": "(a) Work out 3.92 x 3.3 - 3.",
+        "prompt": "(a) Work out 3.92 x 3.3 − 3.",
         "group": "DEC-8.07/f8-01",
         "part": 1,
         "parts": 2,
@@ -7902,7 +8643,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied first: 3.92 x 3.3 = 12.936.",
-          "DEC-8.07/s3": "3.92 x 3.3 = 12.936, then 12.936 - 3 = 9.936.",
+          "DEC-8.07/s3": "3.92 x 3.3 = 12.936, then 12.936 − 3 = 9.936.",
           "DEC-8.07/s4": "Check: 9.936 + 3 gives back 3.92 x 3.3."
         },
         "templateId": "DEC-8.07/x-round",
@@ -7928,6 +8669,14 @@
               "DEC-8.07"
             ]
           }
+        ],
+        "nearOk": [
+          "9.937",
+          "9.935",
+          "9.946",
+          "9.926",
+          "9.396",
+          "9.963"
         ]
       },
       {
@@ -7938,7 +8687,7 @@
         "parts": 2,
         "earlier": [
           {
-            "prompt": "(a) Work out 3.92 x 3.3 - 3.",
+            "prompt": "(a) Work out 3.92 x 3.3 − 3.",
             "answer": "9.936"
           }
         ],
@@ -7988,11 +8737,14 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "9.49"
         ]
       },
       {
         "id": "DEC-8.07/f9-01.1",
-        "prompt": "(a) Work out 1.06 x 2.8 - 0.6.",
+        "prompt": "(a) Work out 1.06 x 2.8 − 0.6.",
         "group": "DEC-8.07/f9-01",
         "part": 1,
         "parts": 2,
@@ -8007,7 +8759,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied first: 1.06 x 2.8 = 2.968.",
-          "DEC-8.07/s3": "1.06 x 2.8 = 2.968, then 2.968 - 0.6 = 2.368.",
+          "DEC-8.07/s3": "1.06 x 2.8 = 2.968, then 2.968 − 0.6 = 2.368.",
           "DEC-8.07/s4": "Check: 2.368 + 0.6 gives back 1.06 x 2.8."
         },
         "templateId": "DEC-8.07/x-round",
@@ -8033,6 +8785,14 @@
               "DEC-8.07"
             ]
           }
+        ],
+        "nearOk": [
+          "2.369",
+          "2.367",
+          "2.378",
+          "2.358",
+          "2.638",
+          "2.386"
         ]
       },
       {
@@ -8043,7 +8803,7 @@
         "parts": 2,
         "earlier": [
           {
-            "prompt": "(a) Work out 1.06 x 2.8 - 0.6.",
+            "prompt": "(a) Work out 1.06 x 2.8 − 0.6.",
             "answer": "2.368"
           }
         ],
@@ -8093,6 +8853,9 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "2.73"
         ]
       },
       {
@@ -8157,6 +8920,12 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "109",
+          "107",
+          "118",
+          "98"
         ]
       },
       {
@@ -8191,7 +8960,7 @@
           ]
         },
         "whys": {
-          "DEC-8.07/s3": "You subtracted: 500 - 108 = 392.",
+          "DEC-8.07/s3": "You subtracted: 500 − 108 = 392.",
           "DEC-8.07/s4": "Check: 392 + 108 = 500, so the subtraction is right."
         },
         "templateId": "DEC-8.07/x-market",
@@ -8228,6 +8997,11 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "393",
+          "391",
+          "329"
         ]
       },
       {
@@ -8288,6 +9062,10 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "2.8",
+          "2.6"
         ]
       },
       {
@@ -8355,6 +9133,13 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "64.9",
+          "64.7",
+          "65.8",
+          "63.8",
+          "46.8"
         ]
       },
       {
@@ -8416,6 +9201,14 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "53.35",
+          "53.33",
+          "53.44",
+          "53.24",
+          "35.34",
+          "53.43"
         ]
       },
       {
@@ -8450,7 +9243,7 @@
           ]
         },
         "whys": {
-          "DEC-8.07/s3": "You subtracted: 100 - 53.34 = 46.66.",
+          "DEC-8.07/s3": "You subtracted: 100 − 53.34 = 46.66.",
           "DEC-8.07/s4": "Check: 46.66 + 53.34 = 100, so the subtraction is right."
         },
         "templateId": "DEC-8.07/x-rice",
@@ -8485,6 +9278,13 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "46.67",
+          "46.65",
+          "46.76",
+          "46.56",
+          "64.66"
         ]
       },
       {
@@ -8622,6 +9422,13 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "3.37",
+          "3.35",
+          "3.46",
+          "3.26",
+          "3.63"
         ]
       },
       {
@@ -8689,11 +9496,18 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "80.65",
+          "80.63",
+          "80.74",
+          "80.54",
+          "80.46"
         ]
       },
       {
         "id": "DEC-8.07/f14-01.1",
-        "prompt": "(a) Work out 5.63 x 3.5 - 2.3.",
+        "prompt": "(a) Work out 5.63 x 3.5 − 2.3.",
         "group": "DEC-8.07/f14-01",
         "part": 1,
         "parts": 2,
@@ -8708,7 +9522,7 @@
         "form": null,
         "whys": {
           "DEC-8.07/s2": "You multiplied first: 5.63 x 3.5 = 19.705.",
-          "DEC-8.07/s3": "5.63 x 3.5 = 19.705, then 19.705 - 2.3 = 17.405.",
+          "DEC-8.07/s3": "5.63 x 3.5 = 19.705, then 19.705 − 2.3 = 17.405.",
           "DEC-8.07/s4": "Check: 17.405 + 2.3 gives back 5.63 x 3.5."
         },
         "templateId": "DEC-8.07/x-round",
@@ -8734,6 +9548,15 @@
               "DEC-8.07"
             ]
           }
+        ],
+        "nearOk": [
+          "17.406",
+          "17.404",
+          "17.415",
+          "17.395",
+          "71.405",
+          "17.045",
+          "17.450"
         ]
       },
       {
@@ -8744,7 +9567,7 @@
         "parts": 2,
         "earlier": [
           {
-            "prompt": "(a) Work out 5.63 x 3.5 - 2.3.",
+            "prompt": "(a) Work out 5.63 x 3.5 − 2.3.",
             "answer": "17.405"
           }
         ],
@@ -8794,6 +9617,9 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "71.4"
         ]
       },
       {
@@ -8855,6 +9681,13 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "50.70",
+          "50.68",
+          "50.79",
+          "50.59",
+          "50.96"
         ]
       },
       {
@@ -8889,7 +9722,7 @@
           ]
         },
         "whys": {
-          "DEC-8.07/s3": "You subtracted: 100 - 50.69 = 49.31.",
+          "DEC-8.07/s3": "You subtracted: 100 − 50.69 = 49.31.",
           "DEC-8.07/s4": "Check: 49.31 + 50.69 = 100, so the subtraction is right."
         },
         "templateId": "DEC-8.07/x-rice",
@@ -8924,6 +9757,14 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "49.32",
+          "49.30",
+          "49.41",
+          "49.21",
+          "94.31",
+          "49.13"
         ]
       },
       {
@@ -9065,6 +9906,10 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "80",
+          "60"
         ]
       },
       {
@@ -9099,7 +9944,7 @@
           ]
         },
         "whys": {
-          "DEC-8.07/s3": "You subtracted: 500 - 70 = 430.",
+          "DEC-8.07/s3": "You subtracted: 500 − 70 = 430.",
           "DEC-8.07/s4": "Check: 430 + 70 = 500, so the subtraction is right."
         },
         "templateId": "DEC-8.07/x-market",
@@ -9136,6 +9981,12 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "429",
+          "440",
+          "340",
+          "403"
         ]
       },
       {
@@ -9196,6 +10047,12 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "5.23",
+          "5.21",
+          "5.32",
+          "5.12"
         ]
       },
       {
@@ -9263,6 +10120,15 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "125.29",
+          "125.27",
+          "125.38",
+          "125.18",
+          "215.28",
+          "152.28",
+          "125.82"
         ]
       },
       {
@@ -9327,6 +10193,12 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "112",
+          "110",
+          "121",
+          "101"
         ]
       },
       {
@@ -9361,7 +10233,7 @@
           ]
         },
         "whys": {
-          "DEC-8.07/s3": "You subtracted: 500 - 111 = 389.",
+          "DEC-8.07/s3": "You subtracted: 500 − 111 = 389.",
           "DEC-8.07/s4": "Check: 389 + 111 = 500, so the subtraction is right."
         },
         "templateId": "DEC-8.07/x-market",
@@ -9398,6 +10270,14 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "390",
+          "388",
+          "399",
+          "379",
+          "839",
+          "398"
         ]
       },
       {
@@ -9458,6 +10338,13 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "2.77",
+          "2.75",
+          "2.86",
+          "2.66",
+          "2.67"
         ]
       },
       {
@@ -9525,6 +10412,13 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "66.25",
+          "66.23",
+          "66.34",
+          "66.14",
+          "66.42"
         ]
       },
       {
@@ -9589,6 +10483,10 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "105",
+          "103"
         ]
       },
       {
@@ -9623,7 +10521,7 @@
           ]
         },
         "whys": {
-          "DEC-8.07/s3": "You subtracted: 500 - 104 = 396.",
+          "DEC-8.07/s3": "You subtracted: 500 − 104 = 396.",
           "DEC-8.07/s4": "Check: 396 + 104 = 500, so the subtraction is right."
         },
         "templateId": "DEC-8.07/x-market",
@@ -9660,6 +10558,14 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "397",
+          "395",
+          "406",
+          "386",
+          "936",
+          "369"
         ]
       },
       {
@@ -9721,6 +10627,13 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "57",
+          "55",
+          "66",
+          "46",
+          "65"
         ]
       },
       {
@@ -9755,7 +10668,7 @@
           ]
         },
         "whys": {
-          "DEC-8.07/s3": "You subtracted: 100 - 56 = 44.",
+          "DEC-8.07/s3": "You subtracted: 100 − 56 = 44.",
           "DEC-8.07/s4": "Check: 44 + 56 = 100, so the subtraction is right."
         },
         "templateId": "DEC-8.07/x-rice",
@@ -9790,6 +10703,10 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "45",
+          "43"
         ]
       },
       {
@@ -9928,6 +10845,13 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "57.7",
+          "57.5",
+          "58.6",
+          "56.6",
+          "75.6"
         ]
       },
       {
@@ -9962,7 +10886,7 @@
           ]
         },
         "whys": {
-          "DEC-8.07/s3": "You subtracted: 100 - 57.6 = 42.4.",
+          "DEC-8.07/s3": "You subtracted: 100 − 57.6 = 42.4.",
           "DEC-8.07/s4": "Check: 42.4 + 57.6 = 100, so the subtraction is right."
         },
         "templateId": "DEC-8.07/x-rice",
@@ -9997,6 +10921,12 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "42.5",
+          "42.3",
+          "43.4",
+          "41.4"
         ]
       },
       {
@@ -10138,6 +11068,14 @@
               "DEC-8.07"
             ]
           }
+        ],
+        "nearOk": [
+          "146",
+          "144",
+          "155",
+          "135",
+          "415",
+          "154"
         ]
       },
       {
@@ -10172,7 +11110,7 @@
           ]
         },
         "whys": {
-          "DEC-8.07/s3": "You subtracted: 500 - 145 = 355.",
+          "DEC-8.07/s3": "You subtracted: 500 − 145 = 355.",
           "DEC-8.07/s4": "Check: 355 + 145 = 500, so the subtraction is right."
         },
         "templateId": "DEC-8.07/x-market",
@@ -10209,6 +11147,11 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "356",
+          "354",
+          "535"
         ]
       },
       {
@@ -10269,6 +11212,13 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "2.95",
+          "2.93",
+          "3.04",
+          "2.84",
+          "2.49"
         ]
       },
       {
@@ -10336,6 +11286,13 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "70.57",
+          "70.55",
+          "70.66",
+          "70.46",
+          "70.65"
         ]
       },
       {
@@ -10400,6 +11357,12 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "216",
+          "214",
+          "205",
+          "251"
         ]
       },
       {
@@ -10434,7 +11397,7 @@
           ]
         },
         "whys": {
-          "DEC-8.07/s3": "You subtracted: 500 - 215 = 285.",
+          "DEC-8.07/s3": "You subtracted: 500 − 215 = 285.",
           "DEC-8.07/s4": "Check: 285 + 215 = 500, so the subtraction is right."
         },
         "templateId": "DEC-8.07/x-market",
@@ -10471,6 +11434,12 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "286",
+          "284",
+          "295",
+          "825"
         ]
       },
       {
@@ -10532,6 +11501,13 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "22.96",
+          "22.94",
+          "23.05",
+          "22.85",
+          "22.59"
         ]
       },
       {
@@ -10566,7 +11542,7 @@
           ]
         },
         "whys": {
-          "DEC-8.07/s3": "You subtracted: 100 - 22.95 = 77.05.",
+          "DEC-8.07/s3": "You subtracted: 100 − 22.95 = 77.05.",
           "DEC-8.07/s4": "Check: 77.05 + 22.95 = 100, so the subtraction is right."
         },
         "templateId": "DEC-8.07/x-rice",
@@ -10601,6 +11577,13 @@
               "DEC-7.03"
             ]
           }
+        ],
+        "nearOk": [
+          "77.06",
+          "77.04",
+          "77.15",
+          "76.95",
+          "77.50"
         ]
       },
       {

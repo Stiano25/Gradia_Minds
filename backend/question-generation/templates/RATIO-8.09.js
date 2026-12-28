@@ -55,6 +55,8 @@ function daysKit(n1, d1, n2, lab) {
   const total = n1 * d1;
   const ans = total / n2;
   const answer = rat(total, n2);
+  // "about" only when two decimal places cannot show the value exactly
+  const shown = (total * 100) % n2 === 0 ? `${Number(ans.toFixed(2))}` : `about ${Number(ans.toFixed(2))}`;
   const all = [
     { value: total % n2 === 0 ? null : rat(total * 10, n2), mistake: M(5) }, // right digits, decimal point one place out
     { value: Number.isInteger((d1 * n2) / n1) ? rat(d1 * n2, n1) : null, mistake: M(1) }, // direct proportion: more crew, more time
@@ -73,8 +75,8 @@ function daysKit(n1, d1, n2, lab) {
     why: whys(N, {
       s1: lab.s1 || `The ${lab.who} go from ${n1} to ${n2}, so the ${lab.what} go the other way: indirect.`,
       s2: `You multiplied the known pair to get the total that stays the same: ${n1} × ${d1} = ${nf(total)} ${lab.unit}.`,
-      s3: `${n1} × ${d1} = ${nf(total)}, and ${nf(total)} ÷ ${n2} = ${Number.isInteger(ans) ? ans : `about ${Number(ans.toFixed(2))}`} ${lab.what}.`,
-      s4: lab.s4 || `Check: ${n2} is ${n2 > n1 ? 'more' : 'fewer'} ${lab.who} than ${n1}, so ${Number.isInteger(ans) ? ans : `about ${Number(ans.toFixed(2))}`} ${lab.what} is ${ans < d1 ? 'fewer' : 'more'} than ${d1}.`,
+      s3: `${n1} × ${d1} = ${nf(total)}, and ${nf(total)} ÷ ${n2} = ${shown} ${lab.what}.`,
+      s4: lab.s4 || `Check: ${n2} is ${n2 > n1 ? 'more' : 'fewer'} ${lab.who} than ${n1}, so ${shown} ${lab.what} is ${ans < d1 ? 'fewer' : 'more'} than ${d1}.`,
     }),
   };
 }
@@ -147,7 +149,7 @@ function pumpSite(rng) {
     const sooner = divisors(total).filter((d) => d < d1 && total / d > n1 && (n1 * d) % d1 === 0);
     const broken = rng.int(1, 2);
     const left3 = n1 - broken;
-    if (!more.length || !sooner.length || left3 < 1) continue;
+    if (!more.length || !sooner.length || left3 < 1 || (total * 100) % left3 !== 0) continue; // (c) ends by 2 decimal places
     const n2 = rng.pick(more);
     if (left3 === n2) continue;
     return { n1, d1, n2, d2: rng.pick(sooner), broken, left3 };
@@ -163,7 +165,7 @@ function foodSite(rng) {
     const sooner = divisors(total).filter((d) => d < d1 && total / d > n1 && (n1 * d) % d1 === 0);
     const extra = rng.int(2, 8);
     const left3 = n1 - extra;
-    if (!more.length || !sooner.length || left3 < 5) continue;
+    if (!more.length || !sooner.length || left3 < 5 || (total * 100) % left3 !== 0) continue; // (c) ends by 2 decimal places
     const n2 = rng.pick(more);
     if (left3 === n2) continue;
     return { n1, d1, n2, d2: rng.pick(sooner), extra, left3 };
@@ -188,7 +190,7 @@ export default {
       did: 'used direct proportion: more of one quantity, so more of the other',
       step: S(1),
       reveals: ['RATIO-8.08'],
-      feedback: 'Here one quantity goes up while the other goes down. More hands finish the same job sooner, so the answer must be smaller, not bigger.',
+      feedback: 'Here one quantity goes up while the other goes down. Check which way the answer should move.',
     },
     [M(2)]: {
       id: M(2),
@@ -216,7 +218,7 @@ export default {
       did: 'got the right digits but put the decimal point in the wrong place',
       step: S(3),
       reveals: [N],
-      feedback: 'The digits are right. Check the size: more workers means fewer hours, so the answer should be smaller than the time you started with. Then place the point.',
+      feedback: 'The digits are right. Check which way the answer should move and how big it should be. Then place the point.',
     },
   },
   templates: [
@@ -417,7 +419,7 @@ export default {
           parts: [
             { label: '(a)', marks: 1, prompt: `How long will ${n2} pumps take to empty the same tank? ${NUM}`, unit: 'hours', ...daysKit(n1, d1, n2, lab) },
             { label: '(b)', marks: 1, prompt: `How many pumps are needed to empty the same tank in ${d2} hours? ${NUM}`, unit: 'pumps', ...crewKit(n1, d1, d2, lab) },
-            { label: '(c)', marks: 2, prompt: `If ${broken} of the ${n1} pumps break down, how long will the remaining pumps take to empty the tank? ${NUM}`, unit: 'hours', ...daysKit(n1, d1, left3, lab) },
+            { label: '(c)', marks: 2, prompt: `If ${broken} of the ${n1} pumps ${broken === 1 ? 'breaks' : 'break'} down, how long will the remaining pumps take to empty the tank? ${NUM}`, unit: 'hours', ...daysKit(n1, d1, left3, lab) },
           ],
         };
       },

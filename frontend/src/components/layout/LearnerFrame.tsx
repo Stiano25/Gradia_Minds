@@ -7,6 +7,7 @@ import { prefetchEngine } from '@/lib/learnerEngineCache'
 import { isGrade1to3, isGrade7to9 } from '@/lib/complexityBands'
 import { SharedPhoneGuard } from '@/components/layout/SharedPhoneGuard'
 import { NotMeSheet } from '@/components/layout/NotMeSheet'
+import { Logo } from '@/components/brand/Logo'
 import { Avatar } from '@/components/avatars'
 import { countEarned } from '@/components/learner/cards/cardData'
 import { useCatalogStore, useNodeCatalog } from '@/components/learner/cards/catalogStore'
@@ -98,8 +99,8 @@ export const LearnerFrame = ({ children }: { children: ReactNode }) => {
   // Picked someone else: same switch the profile picker does (their PIN pad), so go there with them selected
   const handlePick = (profile: FamilyProfile) => {
     setNotMeOpen(false)
-    notMe()
-    navigate('/profiles', { replace: true, state: { pickProfileId: profile.id } })
+    // "Who's learning?" ends this session as it opens. Ending it here would redirect first and forget who was picked.
+    navigate('/profiles', { replace: true, state: { pickProfileId: profile.id, handPhone: true } })
   }
 
   // "Not me": parent phone keeps the account and goes back to the picker; a Gradia ID session signs out fully
@@ -131,11 +132,21 @@ export const LearnerFrame = ({ children }: { children: ReactNode }) => {
     { label: 'Lessons', to: nodeGrade ? '/learner/lessons' : '/learner/learn', icon: I_LESSONS, on: isLessonsPath(pathname) },
   ]
 
+  const links = nav.map((it) => (
+    <Link key={it.label} to={it.to} aria-current={it.on ? 'page' : undefined}>
+      {it.icon}
+      <span>{it.label}</span>
+    </Link>
+  ))
+
   return (
     <div className="lh" data-col={col}>
       {/* the shared-phone "Done" button sits fixed at the top right, so the card count moves left of it */}
       <header className="lh-top" data-guard={!hasAccountSession ? '1' : undefined}>
         <div className="lh-top-in">
+          {/* laptops: logo and the two links up here (CSS), the bottom bar elsewhere */}
+          <Logo variant="mark" tone="dark" className="lh-logo" />
+          <nav className="lh-toplinks" aria-label="Main">{links}</nav>
           <div className="lh-who">
             <button type="button" className="lh-av" onClick={() => setNotMeOpen(true)} aria-label="Not me">
               <span>
@@ -156,14 +167,7 @@ export const LearnerFrame = ({ children }: { children: ReactNode }) => {
       <main className="lh-main">{children}</main>
 
       <nav className="lh-bar print:hidden" aria-label="Main">
-        <div className="lh-bar-in">
-          {nav.map((it) => (
-            <Link key={it.label} to={it.to} aria-current={it.on ? 'page' : undefined}>
-              {it.icon}
-              <span>{it.label}</span>
-            </Link>
-          ))}
-        </div>
+        <div className="lh-bar-in">{links}</div>
       </nav>
       {!hasAccountSession && <SharedPhoneGuard name={name} onSignOut={handleDone} />}
       {notMeOpen && (

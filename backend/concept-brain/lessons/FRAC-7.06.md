@@ -47,7 +47,7 @@ Family: Fractions (FRAC) · Level 7.06 · Hard prerequisites: FRAC-7.05 (multipl
 ## Mistake map
 | ID | Wrong answer (for 2 1/2 × 1 1/3) | What they did | Failing step | Reveals | Feedback |
 |---|---|---|---|---|---|
-| FRAC-7.06/m1 | 2 1/6 | multiplied the wholes (2 × 1) and the fractions (1/2 × 1/3) separately | FRAC-7.06/s1 | FRAC-7.06 | "2 1/2 lots of 1 1/3 must be more than 2 1/2. Is 2 1/6 bigger than 2 1/2? Change both to improper fractions first." |
+| FRAC-7.06/m1 | 2 1/6 | multiplied the whole parts on their own, not together with the fractions | FRAC-7.06/s1 | FRAC-7.06 | "2 1/2 lots of 1 1/3 must be more than 2 1/2. Is 2 1/6 bigger than 2 1/2? Change both to improper fractions first." |
 | FRAC-7.06/m2 | 1 | changed 2 1/2 to 3/2 and 1 1/3 to 2/3 (added the whole to the top) | FRAC-7.06/s1 | ROOT-mixed-numbers-to-improper-fractions | "2 1/2 is 5 halves, not 3. How many halves in 2 wholes?" |
 | FRAC-7.06/m3 | 5/6 | changed 2 1/2 to 5/2 but dropped the whole of the second number (used only 1/3) | FRAC-7.06/s1 | FRAC-7.06 | "1 1/3 is more than 1, so the answer must be bigger than 2 1/2. How many thirds are in 1 1/3?" |
 | FRAC-7.06/m4 | 10 | changed both correctly (5/2 and 4/3) but kept one bottom when multiplying (20/2) | FRAC-7.06/s2 | FRAC-7.05 | "10 is far too big: 2 1/2 × 1 1/3 is about 3. Multiply the bottoms as well as the tops." |

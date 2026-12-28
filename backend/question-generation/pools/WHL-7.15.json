@@ -38,7 +38,7 @@
       "reveals": [
         "WHL-7.13"
       ],
-      "feedback": "An LCM is never smaller than the bigger number. Check that every prime is still there."
+      "feedback": "A prime is missing. Check that every prime is still there, with its power."
     },
     {
       "id": "WHL-7.15/m4",
@@ -79,7 +79,8 @@
           "label": null,
           "prompt": "Find the LCM of 10 and 4.",
           "why": {
-            "WHL-7.15/s4": "The LCM of 10 and 4 is 20."
+            "WHL-7.15/s1": "10 = 2 × 5 and 4 = 2^2.",
+            "WHL-7.15/s4": "Highest powers: 2^2 × 5 = 20, so the LCM of 10 and 4 is 20."
           },
           "answer": {
             "value": {
@@ -331,7 +332,8 @@
           "label": null,
           "prompt": "Find the smallest number that is divisible by both 15 and 10.",
           "why": {
-            "WHL-7.15/s4": "The LCM of 15 and 10 is 30."
+            "WHL-7.15/s1": "15 = 3 × 5 and 10 = 2 × 5.",
+            "WHL-7.15/s4": "Highest powers: 2 × 3 × 5 = 30, so the LCM of 15 and 10 is 30."
           },
           "answer": {
             "value": {
@@ -410,7 +412,8 @@
           "label": null,
           "prompt": "Find the lowest common multiple of 32 and 36.",
           "why": {
-            "WHL-7.15/s4": "The LCM of 32 and 36 is 288."
+            "WHL-7.15/s1": "32 = 2^5 and 36 = 2^2 × 3^2.",
+            "WHL-7.15/s4": "Highest powers: 2^5 × 3^2 = 288, so the LCM of 32 and 36 is 288."
           },
           "answer": {
             "value": {
@@ -492,7 +495,8 @@
           "label": null,
           "prompt": "Find the LCM of 20, 25 and 30.",
           "why": {
-            "WHL-7.15/s4": "The LCM of 20, 25 and 30 is 300."
+            "WHL-7.15/s1": "20 = 2^2 × 5, 25 = 5^2 and 30 = 2 × 3 × 5.",
+            "WHL-7.15/s4": "Highest powers: 2^2 × 3 × 5^2 = 300, so the LCM of 20, 25 and 30 is 300."
           },
           "answer": {
             "value": {
@@ -657,7 +661,8 @@
           "label": null,
           "prompt": "Two matatus leave a stage together at 8:00 am. One leaves every 14 minutes and the other every 12 minutes. After how many minutes do they next leave together? (Leave out the units when you type.)",
           "why": {
-            "WHL-7.15/s4": "The LCM of 14 and 12 is 84."
+            "WHL-7.15/s1": "14 = 2 × 7 and 12 = 2^2 × 3.",
+            "WHL-7.15/s4": "Highest powers: 2^2 × 3 × 7 = 84, so the LCM of 14 and 12 is 84."
           },
           "unit": {
             "want": "minutes",
@@ -745,7 +750,8 @@
           "label": null,
           "prompt": "Find the LCM of 54 and 72.",
           "why": {
-            "WHL-7.15/s4": "The LCM of 54 and 72 is 216."
+            "WHL-7.15/s1": "54 = 2 × 3^3 and 72 = 2^3 × 3^2.",
+            "WHL-7.15/s4": "Highest powers: 2^3 × 3^3 = 216, so the LCM of 54 and 72 is 216."
           },
           "answer": {
             "value": {
@@ -967,7 +973,8 @@
           "prompt": "Hence, find the LCM of 84 and 90.",
           "marks": 1,
           "why": {
-            "WHL-7.15/s4": "The LCM of 84 and 90 is 1260."
+            "WHL-7.15/s1": "84 = 2^2 × 3 × 7 and 90 = 2 × 3^2 × 5.",
+            "WHL-7.15/s4": "Highest powers: 2^2 × 3^2 × 5 × 7 = 1260, so the LCM of 84 and 90 is 1260."
           },
           "answer": {
             "value": {
@@ -1145,7 +1152,8 @@
           "prompt": "Find the LCM of 18, 24 and 30.",
           "marks": 3,
           "why": {
-            "WHL-7.15/s4": "The LCM of 18, 24 and 30 is 360."
+            "WHL-7.15/s1": "18 = 2 × 3^2, 24 = 2^3 × 3 and 30 = 2 × 3 × 5.",
+            "WHL-7.15/s4": "Highest powers: 2^3 × 3^2 × 5 = 360, so the LCM of 18, 24 and 30 is 360."
           },
           "answer": {
             "value": {
@@ -1227,7 +1235,8 @@
           "prompt": "Find the lowest common multiple of 12 and 10.",
           "marks": 2,
           "why": {
-            "WHL-7.15/s4": "The LCM of 12 and 10 is 60."
+            "WHL-7.15/s1": "12 = 2^2 × 3 and 10 = 2 × 5.",
+            "WHL-7.15/s4": "Highest powers: 2^2 × 3 × 5 = 60, so the LCM of 12 and 10 is 60."
           },
           "answer": {
             "value": {

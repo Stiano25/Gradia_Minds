@@ -38,7 +38,7 @@
       "reveals": [
         "ROOT-long-division"
       ],
-      "feedback": "The division does not come out whole. 8 × 12 = 96 leaves 4 over, and 4 out of 8 is a half."
+      "feedback": "The division does not come out whole. Share the remainder too, and write it as a decimal."
     },
     {
       "id": "RATIO-8.04/m4",
@@ -78,7 +78,7 @@
           "label": null,
           "prompt": "What is the price of 1 kg? Type the number only.",
           "why": {
-            "RATIO-8.04/s1": "You found the word per: the kilograms go on the bottom, so you divided by 2.",
+            "RATIO-8.04/s1": "You want the price of 1 kg, so you divided by 2.",
             "RATIO-8.04/s2": "You divided 160 by 2: 160 ÷ 2 = 80.",
             "RATIO-8.04/s3": "You wrote both units: KSh 80 per kilogram."
           },
@@ -168,7 +168,7 @@
           "label": null,
           "prompt": "What is the price of one egg? Type the number only.",
           "why": {
-            "RATIO-8.04/s1": "You found the word per: the eggs go on the bottom, so you divided by 5.",
+            "RATIO-8.04/s1": "You want the price of one egg, so you divided by 5.",
             "RATIO-8.04/s2": "You divided 150 by 5: 150 ÷ 5 = 30.",
             "RATIO-8.04/s3": "You wrote both units: KSh 30 per egg."
           },

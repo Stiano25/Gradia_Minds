@@ -17,7 +17,7 @@ Family: Fractions (FRAC) · Level 7.02 · Hard prerequisites: FRAC-7.01 (compare
 1. Halves and thirds are different-sized pieces. Cut both into sixths (LCM of 2 and 3 is 6).
 2. 1/2 = 3/6 and 1/3 = 2/6
 3. 3/6 + 2/6 = **5/6**
-4. ~~1/2 + 1/3 = 2/5~~ (margin note: "2/5 is smaller than 1/2. Adding can't make a number smaller.")
+4. ~~1/2 + 1/3 = 2/5~~ (margin note: "2/5 is smaller than 1/2. Adding a positive number can never make it smaller.")
 
 **Example B: 2 3/4 + 1 5/6**
 1. LCM of 4 and 6 is 12. 3/4 = 9/12 and 5/6 = 10/12.

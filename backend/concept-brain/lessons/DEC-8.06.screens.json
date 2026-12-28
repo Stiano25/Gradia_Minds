@@ -6,6 +6,7 @@
       "tap": {"role":"first","done":"The 5 is the first digit that is not zero.","notes":["start here"],"say":"The point goes just after the 5.","wrong":"Tap the 5, the first digit not zero."}
     },
     {
+      "steps": ["s2", "s3"],
       "instruction": "0.00052 = 5.2 × what power of 10?",
       "big": [[{"t":"0.00052"}]],
       "check": {"choices": [
@@ -15,6 +16,7 @@
       ]}
     },
     {
+      "stepsInExample": ["s1", "s4"],
       "instruction": "Write 3200000 in standard form. [[Press]] the buttons.",
       "big": [[{"t":"3200000"}]],
       "reveal": [
@@ -25,6 +27,7 @@
       ]
     },
     {
+      "steps": ["s3"],
       "instruction": "0.00052 is below 1. What sign is the power?",
       "check": {"choices": [
         {"t":"negative","ok":true,"why":"Yes. Small numbers below 1 get a negative power."},
@@ -58,7 +61,7 @@
         {"button":"First digit not zero","rows":[[{"t":"7.05"}]]},
         {"button":"Count the places","rows":[[{"t":"the point moved 5 places right"}]]},
         {"button":"Small number","rows":[[{"t":"negative power: 7.05 x 10^-5"}]]},
-        {"button":"Back again","rows":[[{"t":"6.1 x 10^3 = 6100"}]]}
+        {"button":"Back again","rows":[[{"t":"7.05 x 10^-5 = 0.0000705"}]]}
       ]
     },
     {

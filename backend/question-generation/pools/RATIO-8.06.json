@@ -20,7 +20,7 @@
       "reveals": [
         "RATIO-8.06"
       ],
-      "feedback": "It says increase. Is the answer bigger than the old amount? Put the new number on top of the fraction."
+      "feedback": "Check the direction: should the new amount be bigger or smaller? Multiply by new over old."
     },
     {
       "id": "RATIO-8.06/m2",
@@ -1208,7 +1208,7 @@
         "b": 5,
         "qty": 150
       },
-      "stem": "Imagine a solar battery pack stores 150 units of charge. A new pack stores the same charge increased in the ratio 6 : 5.",
+      "stem": "Imagine a solar battery pack stores 150 units of charge. A new pack stores more: the old amount increased in the ratio 6 : 5.",
       "parts": [
         {
           "label": null,

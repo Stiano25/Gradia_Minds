@@ -102,6 +102,7 @@
       }
     },
     {
+      "steps": ["s2"],
       "instruction": "@tap Guess first. [[Join]] them: how many 2s?",
       "big": [
         [
@@ -161,6 +162,7 @@
       }
     },
     {
+      "steps": ["s2"],
       "instruction": "3 twos and 2 twos made 5. What did we do?",
       "big": [
         [
@@ -524,6 +526,7 @@
       }
     },
     {
+      "steps": ["s1"],
       "instruction": "@drag Try this one. [[Drag]] the 3s onto the 2s.",
       "big": [
         [
@@ -590,6 +593,7 @@
       }
     },
     {
+      "steps": ["s1"],
       "id": "same-base-twin",
       "twinOf": "different-bases-lure",
       "instruction": "@point [[Pick]] the pair with the same base.",
@@ -612,6 +616,7 @@
       }
     },
     {
+      "steps": ["s1"],
       "id": "different-bases-lure",
       "lure": true,
       "instruction": "@point [[Pick]] the pair with different bases.",
@@ -659,7 +664,7 @@
     {
       "instruction": "Spot the mistake.",
       "check": {
-        "question": "What did Grace do wrong?",
+        "question": "Grace wrote a^3 × a^2 = a^6. What did she do wrong?",
         "choices": [
           {
             "t": "She multiplied 3 × 2 instead of adding",
@@ -672,12 +677,13 @@
           },
           {
             "t": "a^6 is too small",
-            "why": "It is actually too big: the row has 5 a's."
+            "why": "It is actually too big: there are only 5 a's."
           }
         ]
       }
     },
     {
+      "steps": ["s2"],
       "id": "each-twin",
       "twinOf": "each-lure",
       "instruction": "How many 3s do both groups make?",
@@ -723,6 +729,7 @@
       }
     },
     {
+      "steps": ["s2"],
       "id": "each-lure",
       "lure": true,
       "instruction": "Each power is a group. How many 4s in all?",
@@ -817,6 +824,7 @@
       }
     },
     {
+      "stepsInExample": ["s3"],
       "instruction": "@tap Letters work the same way. [[Press]] the buttons.",
       "reveal": [
         {
@@ -970,6 +978,7 @@
       }
     },
     {
+      "steps": ["s1"],
       "id": "works-twin",
       "twinOf": "not-works-lure",
       "instruction": "@point [[Pick]] the pair the rule works for.",
@@ -992,6 +1001,7 @@
       }
     },
     {
+      "steps": ["s1"],
       "id": "not-works-lure",
       "lure": true,
       "instruction": "@point [[Pick]] the pair the rule does NOT work for.",

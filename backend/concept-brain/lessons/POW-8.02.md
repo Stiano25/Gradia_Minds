@@ -49,7 +49,7 @@ Round 1 is all on this node. From round 2: 3 node + 1 review + 1 probe.
 |---|---|---|---|---|---|
 | POW-8.02/m1 | 233 | the root covered only 8², then added 15² outside it (8 + 225) | s2 | POW-7.04 | "Everything that is under the root sign goes inside the bracket. Did 15² go inside?" |
 | POW-8.02/m2 | 289 | worked out 8² + 15² and never pressed the root key | s1 | POW-7.04 | "289 is the square of the answer. What key takes you back to the side?" |
-| POW-8.02/m3 | 83521 | pressed x² on 289 instead of √ | s1 | POW-7.04 | "The answer should be smaller than 289. Which key makes a number smaller here?" |
+| POW-8.02/m3 | 83521 | pressed the square key where the root key was wanted | s1 | POW-7.04 | "The answer should be smaller than 289. Which key makes a number smaller here?" |
 | POW-8.02/m4 | 23 | took a root of each term separately (√64 + √225) | s2 | POW-7.04 | "A root does not split over a plus sign. Add first, then take one root." |
 
 ## Wording variations

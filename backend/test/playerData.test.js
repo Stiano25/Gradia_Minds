@@ -64,7 +64,7 @@ test('no practice question prints its own answer', async () => {
   const { readdirSync, readFileSync } = await import('node:fs');
   const dir = new URL('../../frontend/public/player-data/', import.meta.url);
   for (const file of readdirSync(dir)) {
-    if (file === 'index.json') continue;
+    if (file === 'index.json' || !file.endsWith('.json')) continue;
     const node = JSON.parse(readFileSync(new URL(file, dir), 'utf8'));
     for (const item of [node.youDoCheck, ...node.weDo]) {
       if (/Answer:/.test(item.prompt)) throw new Error(`${file}: ${item.prompt}`);

@@ -105,10 +105,10 @@ export default {
   nodeId: N,
   steps: [S(1), S(2), S(3), S(4)],
   mistakes: {
-    [M(1)]: { id: M(1), did: 'kept adding the first term, 4', step: S(1), reveals: ['ROOT-number-patterns'], feedback: 'Adding the first term again is a guess. Work out the gap between neighbours and check it is the same each time.' },
-    [M(2)]: { id: M(2), did: 'guessed doubling without testing it', step: S(2), reveals: ['WHL-7.05'], feedback: 'Test your rule on the first pair of terms. Does it turn the first term into the second?' },
-    [M(3)]: { id: M(3), did: 'let the gap grow each time (8, then 9)', step: S(3), reveals: ['ROOT-number-patterns'], feedback: 'Look at the gaps so far. If they are all the same, why would the next one change?' },
-    [M(4)]: { id: M(4), did: 'jumped a whole gap twice, skipping a term', step: S(4), reveals: ['WHL-7.05'], feedback: 'The next term is one step after the last term shown. How many steps did you take?' },
+    [M(1)]: { id: M(1), did: 'used the first term instead of the gap', step: S(1), reveals: ['ROOT-number-patterns'], feedback: 'The first term is not the gap. Work out the gap between neighbours and check it is the same each time.' },
+    [M(2)]: { id: M(2), did: 'used a rule without testing it, such as doubling', step: S(2), reveals: ['WHL-7.05'], feedback: 'Test your rule on the first pair of terms. Does it turn the first term into the second?' },
+    [M(3)]: { id: M(3), did: 'let the gap grow each time', step: S(3), reveals: ['ROOT-number-patterns'], feedback: 'Look at the gaps so far. If they are all the same, why would the next one change?' },
+    [M(4)]: { id: M(4), did: 'counted one step too many or too few', step: S(4), reveals: ['WHL-7.05'], feedback: 'Count your steps again. Each term is one step after the one before. Did you take one too many or too few?' },
   },
   templates: [
     // ---------------- easy (4) ----------------

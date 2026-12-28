@@ -9,7 +9,7 @@
   "steps": [
     {
       "id": "DEC-7.04/s1",
-      "label": "Put the point in the answer straight above the point in the number",
+      "label": "Put the point in the answer straight above the point in the number (a whole number has its point at the end)",
       "prereq": "DEC-7.01",
       "why": "You put the point in the answer straight above the point."
     },
@@ -83,6 +83,9 @@
       }
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "Where does the point in the answer go?",
       "big": [
         [
@@ -114,6 +117,9 @@
       }
     },
     {
+      "stepsInExample": [
+        "s2"
+      ],
       "instruction": "Divide 8.4 by 3. [[Press]] the buttons.",
       "big": [
         [
@@ -128,7 +134,7 @@
           "rows": [
             [
               {
-                "t": "8.4  ->  8.4"
+                "t": "8.4 ÷ 3 = _._"
               }
             ]
           ]
@@ -166,6 +172,9 @@
       ]
     },
     {
+      "steps": [
+        "s1"
+      ],
       "instruction": "756 ÷ 4 = 189. So what is 7.56 ÷ 4?",
       "big": [
         [
@@ -400,6 +409,9 @@
       }
     },
     {
+      "steps": [
+        "s3"
+      ],
       "instruction": "Careful. Does a remainder mean you stop?",
       "check": {
         "choices": [
@@ -431,7 +443,7 @@
         ],
         [
           {
-            "t": "7.56 ÷ 4 = 1.89",
+            "t": "9.3 ÷ 6 = 1.55",
             "id": "res2"
           }
         ]
@@ -545,7 +557,7 @@
       "did": "divided the digits and forgot the point",
       "stepId": "DEC-7.04/s1",
       "prereqNodeId": "DEC-7.01",
-      "feedback": "Put the point in the answer straight above the point in the number you are dividing."
+      "feedback": "Put the point in the answer straight above the point in the number you are dividing. A whole number has its point at the end."
     },
     {
       "id": "DEC-7.04/m2",
@@ -563,10 +575,10 @@
     },
     {
       "id": "DEC-7.04/m4",
-      "did": "divided the whole part and the part after the point separately",
+      "did": "did not carry the remainder on to the next digit",
       "stepId": "DEC-7.04/s2",
       "prereqNodeId": "ROOT-long-division",
-      "feedback": "Bring down the remainder. The digits after the point are not a separate number."
+      "feedback": "Do not split the number or stop at a remainder. Bring it down and carry on. Add a point and zeros if you need to."
     }
   ],
   "nudges": [],
@@ -629,6 +641,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "5.6",
+          "5.4",
+          "6.5",
+          "4.5"
         ]
       },
       {
@@ -679,6 +697,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "6.7",
+          "6.5",
+          "7.6",
+          "5.6"
         ]
       },
       {
@@ -729,6 +753,10 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "3.7",
+          "3.5"
         ]
       },
       {
@@ -771,6 +799,10 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "3.2",
+          "3.0"
         ]
       },
       {
@@ -879,6 +911,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "6.0",
+          "5.8",
+          "6.9",
+          "4.9"
         ]
       },
       {
@@ -938,6 +976,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "8.0",
+          "7.8",
+          "8.9",
+          "6.9"
         ]
       },
       {
@@ -987,6 +1031,12 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "0.89",
+          "0.87",
+          "0.98",
+          "0.78"
         ]
       },
       {
@@ -1002,7 +1052,7 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.04/s1": "You put the point in the answer straight above the point in 47.",
+          "DEC-7.04/s1": "You wrote 47 as 47.0, then put the point in the answer straight above that point.",
           "DEC-7.04/s2": "You divided 47 by 5 one digit at a time, bringing down each digit.",
           "DEC-7.04/s3": "You divided until the answer had 1 decimal place.",
           "DEC-7.04/s4": "You checked 9.4 × 5 = 47."
@@ -1037,6 +1087,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "9.5",
+          "9.3",
+          "10.4",
+          "8.4"
         ]
       },
       {
@@ -1087,6 +1143,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "9.7",
+          "9.5",
+          "10.6",
+          "8.6"
         ]
       },
       {
@@ -1137,6 +1199,10 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "2.9",
+          "2.7"
         ]
       },
       {
@@ -1188,6 +1254,10 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "4.2",
+          "4.0"
         ]
       },
       {
@@ -1230,6 +1300,10 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "4.5",
+          "4.3"
         ]
       },
       {
@@ -1254,7 +1328,7 @@
           ]
         },
         "whys": {
-          "DEC-7.04/s1": "You put the point in the answer straight above the point in 76.",
+          "DEC-7.04/s1": "You wrote 76 as 76.0, then put the point in the answer straight above that point.",
           "DEC-7.04/s2": "You divided 76 by 8 one digit at a time, bringing down each digit.",
           "DEC-7.04/s3": "You divided until the answer had 1 decimal place.",
           "DEC-7.04/s4": "You checked 9.5 × 8 = 76."
@@ -1289,6 +1363,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "9.6",
+          "9.4",
+          "10.5",
+          "8.5"
         ]
       },
       {
@@ -1339,6 +1419,10 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "3.7",
+          "3.5"
         ]
       },
       {
@@ -1389,6 +1473,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "6.9",
+          "6.7",
+          "7.8",
+          "5.8"
         ]
       },
       {
@@ -1454,7 +1544,7 @@
           ]
         },
         "whys": {
-          "DEC-7.04/s1": "You put the point in the answer straight above the point in 21.",
+          "DEC-7.04/s1": "You wrote 21 as 21.0, then put the point in the answer straight above that point.",
           "DEC-7.04/s2": "You divided 21 by 6 one digit at a time, bringing down each digit.",
           "DEC-7.04/s3": "You divided until the answer had 1 decimal place.",
           "DEC-7.04/s4": "You checked 3.5 × 6 = 21."
@@ -1489,6 +1579,10 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "3.6",
+          "3.4"
         ]
       },
       {
@@ -1504,7 +1598,7 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.04/s1": "You put the point in the answer straight above the point in 22.",
+          "DEC-7.04/s1": "You wrote 22 as 22.0, then put the point in the answer straight above that point.",
           "DEC-7.04/s2": "You divided 22 by 4 one digit at a time, bringing down each digit.",
           "DEC-7.04/s3": "You divided until the answer had 1 decimal place.",
           "DEC-7.04/s4": "You checked 5.5 × 4 = 22."
@@ -1539,6 +1633,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "5.6",
+          "5.4",
+          "6.5",
+          "4.5"
         ]
       },
       {
@@ -1581,6 +1681,10 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "3.4",
+          "3.2"
         ]
       },
       {
@@ -1680,6 +1784,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "7.4",
+          "7.2",
+          "8.3",
+          "6.3"
         ]
       },
       {
@@ -1695,7 +1805,7 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.04/s1": "You put the point in the answer straight above the point in 22.",
+          "DEC-7.04/s1": "You wrote 22 as 22.0, then put the point in the answer straight above that point.",
           "DEC-7.04/s2": "You divided 22 by 4 one digit at a time, bringing down each digit.",
           "DEC-7.04/s3": "You divided until the answer had 1 decimal place.",
           "DEC-7.04/s4": "You checked 5.5 × 4 = 22."
@@ -1730,6 +1840,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "5.6",
+          "5.4",
+          "6.5",
+          "4.5"
         ]
       },
       {
@@ -1780,6 +1896,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "8.39",
+          "8.37",
+          "8.48",
+          "8.28",
+          "8.83"
         ]
       },
       {
@@ -1872,6 +1995,10 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "2.7",
+          "2.5"
         ]
       },
       {
@@ -1914,6 +2041,12 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "5.4",
+          "5.2",
+          "6.3",
+          "4.3"
         ]
       },
       {
@@ -2082,6 +2215,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "5.9",
+          "5.7",
+          "6.8",
+          "4.8"
         ]
       },
       {
@@ -2132,6 +2271,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "5.99",
+          "5.97",
+          "6.08",
+          "5.88",
+          "5.89"
         ]
       },
       {
@@ -2222,6 +2368,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "0.73",
+          "0.71",
+          "0.82",
+          "0.62",
+          "0.27"
         ]
       },
       {
@@ -2272,6 +2425,10 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "3.8",
+          "3.6"
         ]
       },
       {
@@ -2314,6 +2471,12 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "8.2",
+          "8.0",
+          "9.1",
+          "7.1"
         ]
       },
       {
@@ -2329,7 +2492,7 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.04/s1": "You put the point in the answer straight above the point in 14.",
+          "DEC-7.04/s1": "You wrote 14 as 14.0, then put the point in the answer straight above that point.",
           "DEC-7.04/s2": "You divided 14 by 4 one digit at a time, bringing down each digit.",
           "DEC-7.04/s3": "You divided until the answer had 1 decimal place.",
           "DEC-7.04/s4": "You checked 3.5 × 4 = 14."
@@ -2364,6 +2527,10 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "3.6",
+          "3.4"
         ]
       },
       {
@@ -2423,6 +2590,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "5.5",
+          "5.3",
+          "6.4",
+          "4.4"
         ]
       },
       {
@@ -2473,6 +2646,10 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "3.8",
+          "3.6"
         ]
       },
       {
@@ -2524,6 +2701,11 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "5.2",
+          "6.1",
+          "4.1"
         ]
       },
       {
@@ -2574,6 +2756,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "8.60",
+          "8.58",
+          "8.69",
+          "8.49",
+          "8.95"
         ]
       },
       {
@@ -2624,6 +2813,10 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "4.7",
+          "4.5"
         ]
       },
       {
@@ -2639,7 +2832,7 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.04/s1": "You put the point in the answer straight above the point in 18.",
+          "DEC-7.04/s1": "You wrote 18 as 18.0, then put the point in the answer straight above that point.",
           "DEC-7.04/s2": "You divided 18 by 4 one digit at a time, bringing down each digit.",
           "DEC-7.04/s3": "You divided until the answer had 1 decimal place.",
           "DEC-7.04/s4": "You checked 4.5 × 4 = 18."
@@ -2674,6 +2867,10 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "4.6",
+          "4.4"
         ]
       },
       {
@@ -2724,6 +2921,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "1.54",
+          "1.52",
+          "1.63",
+          "1.43",
+          "1.35"
         ]
       },
       {
@@ -2774,6 +2978,10 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "3.4",
+          "3.2"
         ]
       },
       {
@@ -2824,6 +3032,10 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "4.9",
+          "4.7"
         ]
       },
       {
@@ -2883,6 +3095,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "7.4",
+          "7.2",
+          "8.3",
+          "6.3"
         ]
       },
       {
@@ -2933,6 +3151,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "6.9",
+          "6.7",
+          "7.8",
+          "5.8"
         ]
       },
       {
@@ -2983,6 +3207,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "2.79",
+          "2.77",
+          "2.88",
+          "2.68",
+          "2.87"
         ]
       },
       {
@@ -3033,6 +3264,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "6.7",
+          "6.5",
+          "7.6",
+          "5.6"
         ]
       },
       {
@@ -3075,6 +3312,12 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "8.3",
+          "8.1",
+          "9.2",
+          "7.2"
         ]
       },
       {
@@ -3125,6 +3368,10 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "3.8",
+          "3.6"
         ]
       },
       {
@@ -3167,6 +3414,12 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "9.3",
+          "9.1",
+          "10.2",
+          "8.2"
         ]
       },
       {
@@ -3226,6 +3479,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "6.7",
+          "6.5",
+          "7.6",
+          "5.6"
         ]
       },
       {
@@ -3276,6 +3535,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "6.0",
+          "5.8",
+          "6.9",
+          "4.9"
         ]
       },
       {
@@ -3384,6 +3649,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "7.0",
+          "6.8",
+          "7.9",
+          "5.9"
         ]
       },
       {
@@ -3484,6 +3755,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "5.8",
+          "5.6",
+          "6.7",
+          "4.7"
         ]
       },
       {
@@ -3534,6 +3811,10 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "5.0",
+          "4.8"
         ]
       },
       {
@@ -3593,6 +3874,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "7.8",
+          "7.6",
+          "8.7",
+          "6.7"
         ]
       }
     ],
@@ -3654,6 +3941,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "8.80",
+          "8.78",
+          "8.89",
+          "8.69",
+          "8.97"
         ]
       },
       {
@@ -3713,6 +4007,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "7.56",
+          "7.54",
+          "7.65",
+          "7.45"
         ]
       },
       {
@@ -3763,6 +4063,14 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "5.569",
+          "5.567",
+          "5.578",
+          "5.558",
+          "5.658",
+          "5.586"
         ]
       },
       {
@@ -3871,6 +4179,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "7.06",
+          "7.04",
+          "7.15",
+          "6.95",
+          "7.50"
         ]
       },
       {
@@ -3921,6 +4236,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "1.15",
+          "1.13",
+          "1.24",
+          "1.04",
+          "1.41"
         ]
       },
       {
@@ -3938,14 +4260,13 @@
         "unit": {
           "want": "km per day",
           "choices": [
-            "km per day",
-            "km",
             "days per km",
+            "km per day",
             "days"
           ]
         },
         "whys": {
-          "DEC-7.04/s1": "You put the point in the answer straight above the point in 10.",
+          "DEC-7.04/s1": "You wrote 10 as 10.0, then put the point in the answer straight above that point.",
           "DEC-7.04/s2": "You divided 10 by 4 one digit at a time, bringing down each digit.",
           "DEC-7.04/s3": "You divided until the answer had 1 decimal place.",
           "DEC-7.04/s4": "You checked 2.5 × 4 = 10."
@@ -3980,6 +4301,10 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "2.6",
+          "2.4"
         ]
       },
       {
@@ -4030,6 +4355,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "3.97",
+          "3.95",
+          "4.06",
+          "3.86",
+          "3.69"
         ]
       },
       {
@@ -4089,6 +4421,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "1.86",
+          "1.84",
+          "1.95",
+          "1.75",
+          "1.58"
         ]
       },
       {
@@ -4139,6 +4478,12 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "2.56",
+          "2.54",
+          "2.65",
+          "2.45"
         ]
       },
       {
@@ -4198,6 +4543,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "6.33",
+          "6.31",
+          "6.42",
+          "6.22",
+          "6.23"
         ]
       },
       {
@@ -4248,6 +4600,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "2.24",
+          "2.22",
+          "2.33",
+          "2.13",
+          "2.32"
         ]
       },
       {
@@ -4307,6 +4666,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "6.66",
+          "6.64",
+          "6.75",
+          "6.55",
+          "6.56"
         ]
       },
       {
@@ -4366,6 +4732,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "3.16",
+          "3.14",
+          "3.25",
+          "3.05",
+          "3.51"
         ]
       },
       {
@@ -4416,6 +4789,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "4.79",
+          "4.77",
+          "4.88",
+          "4.68",
+          "4.87"
         ]
       },
       {
@@ -4440,7 +4820,7 @@
           ]
         },
         "whys": {
-          "DEC-7.04/s1": "You put the point in the answer straight above the point in 46.",
+          "DEC-7.04/s1": "You wrote 46 as 46.00, then put the point in the answer straight above that point.",
           "DEC-7.04/s2": "You divided 46 by 8 one digit at a time, bringing down each digit.",
           "DEC-7.04/s3": "You divided until the answer had 2 decimal places.",
           "DEC-7.04/s4": "You checked 5.75 × 8 = 46."
@@ -4475,6 +4855,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "5.76",
+          "5.74",
+          "5.85",
+          "5.65",
+          "5.57"
         ]
       },
       {
@@ -4492,9 +4879,8 @@
         "unit": {
           "want": "km per day",
           "choices": [
-            "km per day",
-            "km",
             "days per km",
+            "km per day",
             "days"
           ]
         },
@@ -4534,6 +4920,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "9.0",
+          "8.8",
+          "9.9",
+          "7.9"
         ]
       },
       {
@@ -4592,6 +4984,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "0.56",
+          "0.54",
+          "0.65",
+          "0.45"
         ]
       },
       {
@@ -4642,6 +5040,14 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "6.206",
+          "6.204",
+          "6.215",
+          "6.195",
+          "6.025",
+          "6.250"
         ]
       },
       {
@@ -4701,6 +5107,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "1.53",
+          "1.51",
+          "1.62",
+          "1.42",
+          "1.25"
         ]
       },
       {
@@ -4760,6 +5173,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "5.86",
+          "5.84",
+          "5.95",
+          "5.75",
+          "5.58"
         ]
       },
       {
@@ -4809,6 +5229,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "0.98",
+          "0.96",
+          "1.07",
+          "0.87",
+          "0.79"
         ]
       },
       {
@@ -4868,6 +5295,12 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "5.00",
+          "4.98",
+          "5.09",
+          "4.89"
         ]
       },
       {
@@ -4918,6 +5351,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "5.76",
+          "5.74",
+          "5.85",
+          "5.65",
+          "5.57"
         ]
       },
       {
@@ -4968,6 +5408,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "2.33",
+          "2.31",
+          "2.42",
+          "2.22",
+          "2.23"
         ]
       },
       {
@@ -5018,6 +5465,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "5.63",
+          "5.61",
+          "5.72",
+          "5.52",
+          "5.26"
         ]
       },
       {
@@ -5077,6 +5531,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "1.87",
+          "1.85",
+          "1.96",
+          "1.76",
+          "1.68"
         ]
       },
       {
@@ -5127,6 +5588,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "7.4",
+          "7.2",
+          "8.3",
+          "6.3"
         ]
       },
       {
@@ -5186,6 +5653,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "2.65",
+          "2.63",
+          "2.74",
+          "2.54",
+          "2.46"
         ]
       },
       {
@@ -5236,6 +5710,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "6.44",
+          "6.42",
+          "6.53",
+          "6.33",
+          "6.34"
         ]
       },
       {
@@ -5295,6 +5776,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "4.13",
+          "4.11",
+          "4.22",
+          "4.02",
+          "4.21"
         ]
       },
       {
@@ -5345,6 +5833,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "5.46",
+          "5.44",
+          "5.55",
+          "5.35",
+          "5.54"
         ]
       },
       {
@@ -5404,6 +5899,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "1.92",
+          "1.90",
+          "2.01",
+          "1.81",
+          "1.19"
         ]
       },
       {
@@ -5454,6 +5956,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "8.80",
+          "8.78",
+          "8.89",
+          "8.69",
+          "8.97"
         ]
       },
       {
@@ -5504,6 +6013,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "6.26",
+          "6.24",
+          "6.35",
+          "6.15",
+          "6.52"
         ]
       },
       {
@@ -5563,6 +6079,10 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "3.7",
+          "3.5"
         ]
       },
       {
@@ -5613,6 +6133,14 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "2.549",
+          "2.547",
+          "2.558",
+          "2.538",
+          "2.458",
+          "2.584"
         ]
       },
       {
@@ -5672,6 +6200,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "6.16",
+          "6.14",
+          "6.25",
+          "6.05",
+          "6.51"
         ]
       },
       {
@@ -5731,6 +6266,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "8.46",
+          "8.44",
+          "8.55",
+          "8.35",
+          "8.54"
         ]
       },
       {
@@ -5781,6 +6323,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "1.18",
+          "1.16",
+          "1.27",
+          "1.07",
+          "1.71"
         ]
       },
       {
@@ -5805,7 +6354,7 @@
           ]
         },
         "whys": {
-          "DEC-7.04/s1": "You put the point in the answer straight above the point in 9.",
+          "DEC-7.04/s1": "You wrote 9 as 9.0, then put the point in the answer straight above that point.",
           "DEC-7.04/s2": "You divided 9 by 6 one digit at a time, bringing down each digit.",
           "DEC-7.04/s3": "You divided until the answer had 1 decimal place.",
           "DEC-7.04/s4": "You checked 1.5 × 6 = 9."
@@ -5890,6 +6439,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "7.86",
+          "7.84",
+          "7.95",
+          "7.75",
+          "7.58"
         ]
       },
       {
@@ -5907,9 +6463,8 @@
         "unit": {
           "want": "km per day",
           "choices": [
-            "km per day",
-            "km",
             "days per km",
+            "km per day",
             "days"
           ]
         },
@@ -5941,6 +6496,12 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "8.2",
+          "8.0",
+          "9.1",
+          "7.1"
         ]
       },
       {
@@ -6000,6 +6561,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "2.94",
+          "2.92",
+          "3.03",
+          "2.83",
+          "2.39"
         ]
       },
       {
@@ -6024,7 +6592,7 @@
           ]
         },
         "whys": {
-          "DEC-7.04/s1": "You put the point in the answer straight above the point in 39.",
+          "DEC-7.04/s1": "You wrote 39 as 39.0, then put the point in the answer straight above that point.",
           "DEC-7.04/s2": "You divided 39 by 6 one digit at a time, bringing down each digit.",
           "DEC-7.04/s3": "You divided until the answer had 1 decimal place.",
           "DEC-7.04/s4": "You checked 6.5 × 6 = 39."
@@ -6059,6 +6627,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "6.6",
+          "6.4",
+          "7.5",
+          "5.5"
         ]
       },
       {
@@ -6109,6 +6683,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "2.59",
+          "2.57",
+          "2.68",
+          "2.48",
+          "2.85"
         ]
       },
       {
@@ -6168,6 +6749,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "5.28",
+          "5.26",
+          "5.37",
+          "5.17",
+          "5.72"
         ]
       },
       {
@@ -6218,6 +6806,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "6.62",
+          "6.60",
+          "6.71",
+          "6.51",
+          "6.16"
         ]
       },
       {
@@ -6277,6 +6872,12 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "6.89",
+          "6.87",
+          "6.98",
+          "6.78"
         ]
       },
       {
@@ -6294,9 +6895,8 @@
         "unit": {
           "want": "km per day",
           "choices": [
-            "km per day",
-            "km",
             "days per km",
+            "km per day",
             "days"
           ]
         },
@@ -6336,6 +6936,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "8.90",
+          "8.88",
+          "8.99",
+          "8.79",
+          "8.98"
         ]
       },
       {
@@ -6395,6 +7002,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "6.73",
+          "6.71",
+          "6.82",
+          "6.62",
+          "6.27"
         ]
       },
       {
@@ -6445,6 +7059,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "1.39",
+          "1.37",
+          "1.48",
+          "1.28",
+          "1.83"
         ]
       },
       {
@@ -6503,6 +7124,11 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "0.26",
+          "0.24",
+          "0.52"
         ]
       },
       {
@@ -6553,6 +7179,12 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "8.23",
+          "8.21",
+          "8.32",
+          "8.12"
         ]
       },
       {
@@ -6569,9 +7201,8 @@
         "unit": {
           "want": "km per day",
           "choices": [
-            "km per day",
-            "km",
             "days per km",
+            "km per day",
             "days"
           ]
         },
@@ -6628,9 +7259,8 @@
         "unit": {
           "want": "km per day",
           "choices": [
-            "km per day",
-            "km",
             "days per km",
+            "km per day",
             "days"
           ]
         },
@@ -6670,6 +7300,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "8.0",
+          "7.8",
+          "8.9",
+          "6.9"
         ]
       },
       {
@@ -6720,6 +7356,10 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "2.7",
+          "2.5"
         ]
       },
       {
@@ -6779,6 +7419,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "2.67",
+          "2.65",
+          "2.76",
+          "2.56"
         ]
       },
       {
@@ -6796,9 +7442,8 @@
         "unit": {
           "want": "km per day",
           "choices": [
-            "km per day",
-            "km",
             "days per km",
+            "km per day",
             "days"
           ]
         },
@@ -6838,6 +7483,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "6.57",
+          "6.55",
+          "6.66",
+          "6.46",
+          "6.65"
         ]
       },
       {
@@ -6888,6 +7540,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "2.84",
+          "2.82",
+          "2.93",
+          "2.73",
+          "2.38"
         ]
       }
     ],
@@ -6944,6 +7603,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "3.06",
+          "3.04",
+          "3.15",
+          "2.95",
+          "3.50"
         ]
       },
       {
@@ -6968,6 +7634,12 @@
           "30.50"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 3.05 × 10 = 30.5.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 3.05 × 10 = 30.5.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 3.05 × 10 = 30.5.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 3.05 × 10 = 30.5."
+        },
         "templateId": "DEC-7.04/t-exam-sessions",
         "numbers": [
           "12.2",
@@ -7000,6 +7672,12 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "30.6",
+          "30.4",
+          "31.5",
+          "29.5"
         ]
       },
       {
@@ -7053,6 +7731,12 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "0.67",
+          "0.65",
+          "0.76",
+          "0.56"
         ]
       },
       {
@@ -7077,6 +7761,12 @@
           "6.60"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 0.66 × 10 = 6.6.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 0.66 × 10 = 6.6.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 0.66 × 10 = 6.6.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 0.66 × 10 = 6.6."
+        },
         "templateId": "DEC-7.04/t-exam-sessions",
         "numbers": [
           "3.3",
@@ -7109,6 +7799,10 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "7.6",
+          "5.6"
         ]
       },
       {
@@ -7163,6 +7857,12 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "3.56",
+          "3.54",
+          "3.65",
+          "3.45"
         ]
       },
       {
@@ -7187,6 +7887,12 @@
           "35.50"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 3.55 × 10 = 35.5.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 3.55 × 10 = 35.5.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 3.55 × 10 = 35.5.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 3.55 × 10 = 35.5."
+        },
         "templateId": "DEC-7.04/t-exam-sessions",
         "numbers": [
           "28.4",
@@ -7219,6 +7925,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "35.6",
+          "35.4",
+          "36.5",
+          "34.5",
+          "53.5"
         ]
       },
       {
@@ -7274,6 +7987,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "7.15",
+          "7.13",
+          "7.24",
+          "7.04",
+          "7.41"
         ]
       },
       {
@@ -7298,6 +8018,12 @@
           "71.40"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 7.14 × 10 = 71.4.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 7.14 × 10 = 71.4.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 7.14 × 10 = 71.4.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 7.14 × 10 = 71.4."
+        },
         "templateId": "DEC-7.04/t-exam-ten-times",
         "numbers": [
           "42.84",
@@ -7329,6 +8055,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "71.5",
+          "71.3",
+          "72.4",
+          "70.4",
+          "17.4"
         ]
       },
       {
@@ -7384,6 +8117,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "7.73",
+          "7.71",
+          "7.82",
+          "7.62",
+          "7.27"
         ]
       },
       {
@@ -7408,6 +8148,12 @@
           "772.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 100: 7.72 × 100 = 772.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 100: 7.72 × 100 = 772.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 100: 7.72 × 100 = 772.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 100: 7.72 × 100 = 772."
+        },
         "templateId": "DEC-7.04/t-exam-hundred-times",
         "numbers": [
           "46.32",
@@ -7439,6 +8185,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "773",
+          "771",
+          "782",
+          "762",
+          "727"
         ]
       },
       {
@@ -7493,6 +8246,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "3.13",
+          "3.11",
+          "3.22",
+          "3.02",
+          "3.21"
         ]
       },
       {
@@ -7517,6 +8277,12 @@
           "31.20"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 3.12 × 10 = 31.2.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 3.12 × 10 = 31.2.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 3.12 × 10 = 31.2.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 3.12 × 10 = 31.2."
+        },
         "templateId": "DEC-7.04/t-exam-sessions",
         "numbers": [
           "15.6",
@@ -7549,6 +8315,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "31.3",
+          "31.1",
+          "32.2",
+          "30.2",
+          "13.2"
         ]
       },
       {
@@ -7603,6 +8376,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "4.47",
+          "4.45",
+          "4.56",
+          "4.36",
+          "4.64"
         ]
       },
       {
@@ -7627,6 +8407,12 @@
           "44.60"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 4.46 × 10 = 44.6.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 4.46 × 10 = 44.6.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 4.46 × 10 = 44.6.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 4.46 × 10 = 44.6."
+        },
         "templateId": "DEC-7.04/t-exam-sessions",
         "numbers": [
           "22.3",
@@ -7659,6 +8445,12 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "44.7",
+          "44.5",
+          "45.6",
+          "43.6"
         ]
       },
       {
@@ -7713,6 +8505,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "0.54",
+          "0.52",
+          "0.63",
+          "0.43",
+          "0.35"
         ]
       },
       {
@@ -7737,6 +8536,12 @@
           "5.30"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 0.53 × 10 = 5.3.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 0.53 × 10 = 5.3.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 0.53 × 10 = 5.3.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 0.53 × 10 = 5.3."
+        },
         "templateId": "DEC-7.04/t-exam-ten-times",
         "numbers": [
           "4.24",
@@ -7768,6 +8573,12 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "5.4",
+          "5.2",
+          "6.3",
+          "4.3"
         ]
       },
       {
@@ -7823,6 +8634,12 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "8.7",
+          "8.5",
+          "9.6",
+          "7.6"
         ]
       },
       {
@@ -7847,6 +8664,12 @@
           "860.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 100: 8.6 × 100 = 860.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 100: 8.6 × 100 = 860.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 100: 8.6 × 100 = 860.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 100: 8.6 × 100 = 860."
+        },
         "templateId": "DEC-7.04/t-exam-hundred-times",
         "numbers": [
           "34.4",
@@ -7878,6 +8701,14 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "861",
+          "859",
+          "870",
+          "850",
+          "680",
+          "806"
         ]
       },
       {
@@ -7933,6 +8764,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "6.19",
+          "6.17",
+          "6.28",
+          "6.08",
+          "6.81"
         ]
       },
       {
@@ -7957,6 +8795,12 @@
           "61.80"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 6.18 × 10 = 61.8.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 6.18 × 10 = 61.8.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 6.18 × 10 = 61.8.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 6.18 × 10 = 61.8."
+        },
         "templateId": "DEC-7.04/t-exam-ten-times",
         "numbers": [
           "49.44",
@@ -7988,6 +8832,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "61.9",
+          "61.7",
+          "62.8",
+          "60.8",
+          "16.8"
         ]
       },
       {
@@ -8051,11 +8902,18 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "5.30",
+          "5.28",
+          "5.39",
+          "5.19",
+          "5.92"
         ]
       },
       {
         "id": "DEC-7.04/f11-01.2",
-        "prompt": "Imagine a rope is 31.74 m long and is cut into 6 equal pieces.\n(b) Hence, find the length of twice as many pieces.",
+        "prompt": "Imagine a rope is 31.74 m long and is cut into 6 equal pieces.\n(b) Hence, find the total length of 2 pieces.",
         "group": "DEC-7.04/f11-01",
         "part": 2,
         "parts": 2,
@@ -8075,11 +8933,27 @@
           "10.580"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "cm",
+            "km"
+          ]
+        },
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 2: 5.29 × 2 = 10.58.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 2: 5.29 × 2 = 10.58.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 2: 5.29 × 2 = 10.58.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 2: 5.29 × 2 = 10.58."
+        },
         "templateId": "DEC-7.04/t-exam-rope",
         "numbers": [
           "31.74",
           "6",
-          "5.29"
+          "5.29",
+          "2"
         ],
         "distractors": [
           {
@@ -8106,6 +8980,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "10.59",
+          "10.57",
+          "10.68",
+          "10.48",
+          "10.85"
         ]
       },
       {
@@ -8161,6 +9042,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "4.20",
+          "4.18",
+          "4.29",
+          "4.09",
+          "4.91"
         ]
       },
       {
@@ -8185,6 +9073,12 @@
           "41.90"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 4.19 × 10 = 41.9.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 4.19 × 10 = 41.9.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 4.19 × 10 = 41.9.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 4.19 × 10 = 41.9."
+        },
         "templateId": "DEC-7.04/t-exam-ten-times",
         "numbers": [
           "29.33",
@@ -8216,6 +9110,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "42.0",
+          "41.8",
+          "42.9",
+          "40.9",
+          "14.9"
         ]
       },
       {
@@ -8271,6 +9172,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "2.56",
+          "2.54",
+          "2.65",
+          "2.45"
         ]
       },
       {
@@ -8295,6 +9202,12 @@
           "25.50"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 2.55 × 10 = 25.5.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 2.55 × 10 = 25.5.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 2.55 × 10 = 25.5.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 2.55 × 10 = 25.5."
+        },
         "templateId": "DEC-7.04/t-exam-ten-times",
         "numbers": [
           "7.65",
@@ -8326,6 +9239,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "25.6",
+          "25.4",
+          "26.5",
+          "24.5",
+          "52.5"
         ]
       },
       {
@@ -8380,6 +9300,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "4.29",
+          "4.27",
+          "4.38",
+          "4.18",
+          "4.82"
         ]
       },
       {
@@ -8404,6 +9331,12 @@
           "42.80"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 4.28 × 10 = 42.8.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 4.28 × 10 = 42.8.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 4.28 × 10 = 42.8.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 4.28 × 10 = 42.8."
+        },
         "templateId": "DEC-7.04/t-exam-sessions",
         "numbers": [
           "21.4",
@@ -8436,6 +9369,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "42.9",
+          "42.7",
+          "43.8",
+          "41.8",
+          "24.8"
         ]
       },
       {
@@ -8491,6 +9431,12 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "8.34",
+          "8.32",
+          "8.43",
+          "8.23"
         ]
       },
       {
@@ -8515,6 +9461,12 @@
           "83.30"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 8.33 × 10 = 83.3.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 8.33 × 10 = 83.3.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 8.33 × 10 = 83.3.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 8.33 × 10 = 83.3."
+        },
         "templateId": "DEC-7.04/t-exam-ten-times",
         "numbers": [
           "49.98",
@@ -8546,6 +9498,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "83.4",
+          "83.2",
+          "84.3",
+          "82.3",
+          "38.3"
         ]
       },
       {
@@ -8565,7 +9524,7 @@
         ],
         "form": null,
         "whys": {
-          "DEC-7.04/s1": "You put the point in the answer straight above the point in 14.",
+          "DEC-7.04/s1": "You wrote 14 as 14.0, then put the point in the answer straight above that point.",
           "DEC-7.04/s2": "You divided 14 by 4 one digit at a time, bringing down each digit.",
           "DEC-7.04/s3": "You divided until the answer had 1 decimal place.",
           "DEC-7.04/s4": "You checked 3.5 × 4 = 14."
@@ -8601,6 +9560,10 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "3.6",
+          "3.4"
         ]
       },
       {
@@ -8625,6 +9588,12 @@
           "35.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 3.5 × 10 = 35.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 3.5 × 10 = 35.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 3.5 × 10 = 35.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 3.5 × 10 = 35."
+        },
         "templateId": "DEC-7.04/t-exam-ten-times",
         "numbers": [
           "14",
@@ -8656,6 +9625,11 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "36",
+          "34",
+          "53"
         ]
       },
       {
@@ -8711,6 +9685,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "3.53",
+          "3.51",
+          "3.62",
+          "3.42",
+          "3.25"
         ]
       },
       {
@@ -8735,6 +9716,12 @@
           "35.20"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 3.52 × 10 = 35.2.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 3.52 × 10 = 35.2.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 3.52 × 10 = 35.2.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 3.52 × 10 = 35.2."
+        },
         "templateId": "DEC-7.04/t-exam-ten-times",
         "numbers": [
           "28.16",
@@ -8766,6 +9753,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "35.3",
+          "35.1",
+          "36.2",
+          "34.2",
+          "53.2"
         ]
       },
       {
@@ -8821,6 +9815,12 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "4.67",
+          "4.65",
+          "4.76",
+          "4.56"
         ]
       },
       {
@@ -8845,6 +9845,12 @@
           "466.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 100: 4.66 × 100 = 466.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 100: 4.66 × 100 = 466.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 100: 4.66 × 100 = 466.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 100: 4.66 × 100 = 466."
+        },
         "templateId": "DEC-7.04/t-exam-hundred-times",
         "numbers": [
           "13.98",
@@ -8876,6 +9882,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "467",
+          "465",
+          "476",
+          "456",
+          "646"
         ]
       },
       {
@@ -8931,6 +9944,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "7.24",
+          "7.22",
+          "7.33",
+          "7.13",
+          "7.32"
         ]
       },
       {
@@ -8955,6 +9975,12 @@
           "723.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 100: 7.23 × 100 = 723.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 100: 7.23 × 100 = 723.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 100: 7.23 × 100 = 723.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 100: 7.23 × 100 = 723."
+        },
         "templateId": "DEC-7.04/t-exam-hundred-times",
         "numbers": [
           "28.92",
@@ -8986,6 +10012,14 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "724",
+          "722",
+          "733",
+          "713",
+          "273",
+          "732"
         ]
       },
       {
@@ -9041,6 +10075,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "3.60",
+          "3.58",
+          "3.69",
+          "3.49",
+          "3.95"
         ]
       },
       {
@@ -9065,6 +10106,12 @@
           "35.90"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 3.59 × 10 = 35.9.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 3.59 × 10 = 35.9.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 3.59 × 10 = 35.9.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 3.59 × 10 = 35.9."
+        },
         "templateId": "DEC-7.04/t-exam-ten-times",
         "numbers": [
           "21.54",
@@ -9096,6 +10143,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "36.0",
+          "35.8",
+          "36.9",
+          "34.9",
+          "53.9"
         ]
       },
       {
@@ -9151,6 +10205,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "3.15",
+          "3.13",
+          "3.24",
+          "3.04",
+          "3.41"
         ]
       },
       {
@@ -9175,6 +10236,12 @@
           "31.40"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 3.14 × 10 = 31.4.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 3.14 × 10 = 31.4.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 3.14 × 10 = 31.4.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 3.14 × 10 = 31.4."
+        },
         "templateId": "DEC-7.04/t-exam-ten-times",
         "numbers": [
           "25.12",
@@ -9206,6 +10273,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "31.5",
+          "31.3",
+          "32.4",
+          "30.4",
+          "13.4"
         ]
       },
       {
@@ -9261,6 +10335,12 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "5.8",
+          "5.6",
+          "6.7",
+          "4.7"
         ]
       },
       {
@@ -9285,6 +10365,12 @@
           "570.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 100: 5.7 × 100 = 570.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 100: 5.7 × 100 = 570.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 100: 5.7 × 100 = 570.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 100: 5.7 × 100 = 570."
+        },
         "templateId": "DEC-7.04/t-exam-hundred-times",
         "numbers": [
           "28.5",
@@ -9316,6 +10402,14 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "571",
+          "569",
+          "580",
+          "560",
+          "750",
+          "507"
         ]
       },
       {
@@ -9370,6 +10464,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "3.16",
+          "3.14",
+          "3.25",
+          "3.05",
+          "3.51"
         ]
       },
       {
@@ -9394,6 +10495,12 @@
           "31.50"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 3.15 × 10 = 31.5.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 3.15 × 10 = 31.5.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 3.15 × 10 = 31.5.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 3.15 × 10 = 31.5."
+        },
         "templateId": "DEC-7.04/t-exam-sessions",
         "numbers": [
           "12.6",
@@ -9426,6 +10533,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "31.6",
+          "31.4",
+          "32.5",
+          "30.5",
+          "13.5"
         ]
       },
       {
@@ -9505,6 +10619,12 @@
           "190.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 100: 1.9 × 100 = 190.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 100: 1.9 × 100 = 190.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 100: 1.9 × 100 = 190.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 100: 1.9 × 100 = 190."
+        },
         "templateId": "DEC-7.04/t-exam-hundred-times",
         "numbers": [
           "3.8",
@@ -9536,6 +10656,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "191",
+          "189",
+          "180",
+          "910",
+          "109"
         ]
       },
       {
@@ -9591,6 +10718,10 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "2.4",
+          "2.2"
         ]
       },
       {
@@ -9615,6 +10746,12 @@
           "230.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 100: 2.3 × 100 = 230.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 100: 2.3 × 100 = 230.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 100: 2.3 × 100 = 230.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 100: 2.3 × 100 = 230."
+        },
         "templateId": "DEC-7.04/t-exam-hundred-times",
         "numbers": [
           "13.8",
@@ -9646,6 +10783,14 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "231",
+          "229",
+          "240",
+          "220",
+          "320",
+          "203"
         ]
       },
       {
@@ -9700,6 +10845,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "1.16",
+          "1.14",
+          "1.25",
+          "1.05",
+          "1.51"
         ]
       },
       {
@@ -9724,6 +10876,12 @@
           "11.50"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 1.15 × 10 = 11.5.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 1.15 × 10 = 11.5.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 1.15 × 10 = 11.5.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 1.15 × 10 = 11.5."
+        },
         "templateId": "DEC-7.04/t-exam-sessions",
         "numbers": [
           "9.2",
@@ -9756,6 +10914,12 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "11.6",
+          "11.4",
+          "12.5",
+          "10.5"
         ]
       },
       {
@@ -9811,6 +10975,13 @@
               "ROOT-long-division"
             ]
           }
+        ],
+        "nearOk": [
+          "3.46",
+          "3.44",
+          "3.55",
+          "3.35",
+          "3.54"
         ]
       },
       {
@@ -9835,6 +11006,12 @@
           "34.50"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 3.45 × 10 = 34.5.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 3.45 × 10 = 34.5.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 3.45 × 10 = 34.5.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 3.45 × 10 = 34.5."
+        },
         "templateId": "DEC-7.04/t-exam-ten-times",
         "numbers": [
           "31.05",
@@ -9866,6 +11043,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "34.6",
+          "34.4",
+          "35.5",
+          "33.5",
+          "43.5"
         ]
       },
       {
@@ -9920,6 +11104,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "1.37",
+          "1.35",
+          "1.46",
+          "1.26",
+          "1.63"
         ]
       },
       {
@@ -9944,6 +11135,12 @@
           "13.60"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 10: 1.36 × 10 = 13.6.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 10: 1.36 × 10 = 13.6.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 10: 1.36 × 10 = 13.6.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 10: 1.36 × 10 = 13.6."
+        },
         "templateId": "DEC-7.04/t-exam-sessions",
         "numbers": [
           "6.8",
@@ -9976,6 +11173,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "13.7",
+          "13.5",
+          "14.6",
+          "12.6",
+          "31.6"
         ]
       },
       {
@@ -10031,6 +11235,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "8.80",
+          "8.78",
+          "8.89",
+          "8.69",
+          "8.97"
         ]
       },
       {
@@ -10055,6 +11266,12 @@
           "879.00"
         ],
         "form": null,
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 100: 8.79 × 100 = 879.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 100: 8.79 × 100 = 879.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 100: 8.79 × 100 = 879.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 100: 8.79 × 100 = 879."
+        },
         "templateId": "DEC-7.04/t-exam-hundred-times",
         "numbers": [
           "43.95",
@@ -10086,6 +11303,14 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "880",
+          "878",
+          "889",
+          "869",
+          "789",
+          "897"
         ]
       },
       {
@@ -10149,11 +11374,18 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "2.17",
+          "2.15",
+          "2.26",
+          "2.06",
+          "2.61"
         ]
       },
       {
         "id": "DEC-7.04/f30-01.2",
-        "prompt": "Imagine a rope is 10.8 m long and is cut into 5 equal pieces.\n(b) Hence, find the length of twice as many pieces.",
+        "prompt": "Imagine a rope is 10.8 m long and is cut into 5 equal pieces.\n(b) Hence, find the total length of 2 pieces.",
         "group": "DEC-7.04/f30-01",
         "part": 2,
         "parts": 2,
@@ -10173,11 +11405,27 @@
           "4.320"
         ],
         "form": null,
+        "unit": {
+          "want": "m",
+          "choices": [
+            "m",
+            "mm",
+            "cm",
+            "km"
+          ]
+        },
+        "whys": {
+          "DEC-7.04/s1": "You multiplied your answer to (a) by 2: 2.16 × 2 = 4.32.",
+          "DEC-7.04/s2": "You multiplied your answer to (a) by 2: 2.16 × 2 = 4.32.",
+          "DEC-7.04/s3": "You multiplied your answer to (a) by 2: 2.16 × 2 = 4.32.",
+          "DEC-7.04/s4": "You multiplied your answer to (a) by 2: 2.16 × 2 = 4.32."
+        },
         "templateId": "DEC-7.04/t-exam-rope",
         "numbers": [
           "10.8",
           "5",
-          "2.16"
+          "2.16",
+          "2"
         ],
         "distractors": [
           {
@@ -10204,6 +11452,13 @@
               "DEC-7.01"
             ]
           }
+        ],
+        "nearOk": [
+          "4.33",
+          "4.31",
+          "4.42",
+          "4.22",
+          "4.23"
         ]
       }
     ]

@@ -74,6 +74,18 @@ export interface TileNote {
   dist?: number
 }
 
+/** A cut-out of the printed table of squares or square roots (written by the player export). */
+export interface TablePiece {
+  kind: 'square' | 'root'
+  title: string
+  /** Column heads (third digit). Where they skip, a break is drawn. */
+  cols: number[]
+  /** Squares have one part; roots have "1 to 10" and "10 to 100". `hit`: the row with the question's digits. */
+  sections: { label?: string; hit: number; rows: { r: string; cells: string[] }[] }[]
+  /** The cell the question needs: part, row and column positions. */
+  target: { s: number; r: number; c: number }
+}
+
 /** One "understand first" I do screen: one idea, one instruction line, Next to move on. */
 export interface IDoScreen {
   /** Optional screen id. Needed on lure screens and their twins; shown in the review log. */
@@ -82,6 +94,10 @@ export interface IDoScreen {
   lure?: boolean
   /** Reading-first pilot: this is the plain twin (same kind of task, no lure) of the lure screen with this id. */
   twinOf?: string
+  /** The lesson steps ("s1", "s2") this screen teaches. */
+  steps?: string[]
+  /** Steps a worked example shows on its own button; used when no screen is the step's own. */
+  stepsInExample?: string[]
   /** The single plain instruction line, always shown first. */
   instruction: string
   /** Optional short explanation lines. */
@@ -97,7 +113,9 @@ export interface IDoScreen {
    */
   tap?: { role: string; done: string; notes?: string[]; say?: string; wrong?: string }
   /** Reveal steps. Each button press adds rows and lines. All must be pressed before Next works. */
-  reveal?: { button: string; rows?: ScreenPart[][]; lines?: string[] }[]
+  reveal?: { button: string; rows?: ScreenPart[][]; lines?: string[]; /** Marks the table: its row, column or meeting cell, in part `part` (default: the target's). */ mark?: 'row' | 'col' | 'cell'; part?: number }[]
+  /** The piece of the printed table this screen reads. */
+  table?: TablePiece
   /** A check: must be answered correctly before Next works. A wrong choice shows why, then retry. */
   check?: { question?: string; choices: ScreenChoice[]; /** Instruction shown once the check is answered right. */ say?: string }
   /** After a correct check: the big row is replaced by these parts; a part with `rollTo` rolls to it. */
@@ -194,8 +212,15 @@ export interface PQ {
   /** Rounding questions: how it rounds and the exact value before rounding, so a rounding slip can be spotted. */
   round?: { places?: number; nearest?: number } | null
   exact?: string | null
+  /** Written by the player export: wrong answers that are a small slip, and part-way results. */
+  nearOk?: string[]
+  partials?: string[]
   /** Unit chips: the unit the answer is in and the wrong chips to pick from. */
   unit?: QuestionUnit
+  /** Questions that need a lookup: the piece of the printed table. */
+  /** What a right answer is told, when the lesson writes it: every step to the answer. */
+  whyRight?: string
+  table?: TablePiece
   /** Why-lines written for this exact question, by step id (numbers already filled in). */
   whys?: Record<string, string> | null
   distractors: Distractor[]
@@ -220,6 +245,7 @@ export interface WeDoItem {
   exact?: string | null
   /** Unit chips: the unit the answer is in and the wrong chips to pick from. */
   unit?: QuestionUnit
+  table?: TablePiece
 }
 
 export interface PlayerNode {
@@ -238,7 +264,7 @@ export interface PlayerNode {
   }
   /** Understand-first I do. When present it replaces the watch-only iDo lines. */
   iDoScreens?: IDoScreen[]
-  youDoCheck: { instruction?: string; prompt: string; answer: string; accepted: string[]; form: string; distractors?: Distractor[]; unit?: QuestionUnit }
+  youDoCheck: { instruction?: string; prompt: string; answer: string; accepted: string[]; form: string; distractors?: Distractor[]; unit?: QuestionUnit; table?: TablePiece }
   weDo: WeDoItem[]
   mistakes: PlayerMistake[]
   nudges: { match: string; text: string }[]
