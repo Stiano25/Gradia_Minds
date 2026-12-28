@@ -10,7 +10,11 @@ yarn-error.log*
 
 # Environment files
 backend/.env
+backend/.env.*
+!backend/.env.example
 frontend/.env.local
+frontend/.env.*
+!frontend/.env.example
 
 # Temp / test artifacts
 tmp-playwright/

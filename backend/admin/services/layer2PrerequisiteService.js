@@ -138,9 +138,6 @@ export const maybeQueueLayer2Proposal = async ({
   }
 
   const job = mapJob(data);
-  console.log(
-    `Layer 2: queued job ${job.id.slice(0, 8)} for outcome ${outcome.id.slice(0, 8)} (streak=${consecutiveFails})`
-  );
 
   if (processAsync) {
     setImmediate(() => {
@@ -302,10 +299,6 @@ export const processEdgeProposalJob = async (jobId) => {
       return { skipped: true, reason: 'no_candidates' };
     }
 
-    console.log(
-      `Layer 2: proposing edges for "${failed.outcomeText.slice(0, 80)}" against ${candidates.length} candidates…`
-    );
-
     const { text, inputTokens, outputTokens } = await generateContent({
       prompt: buildProposalPrompt(failedDecorated, candidates),
       maxTokens: 2048,
@@ -345,9 +338,6 @@ export const processEdgeProposalJob = async (jobId) => {
       })
       .eq('id', jobId);
 
-    console.log(
-      `Layer 2: stored ${inserted.length} pending_review edge(s) (tokens in=${inputTokens} out=${outputTokens})`
-    );
     return { inserted, jobId, inputTokens, outputTokens };
   } catch (err) {
     await db

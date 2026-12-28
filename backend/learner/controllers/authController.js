@@ -127,7 +127,6 @@ export const registerParent = async (
       }
     }
 
-    logger.info(`Parent registered successfully: ${user.id} (${user.email}) [role: parent]`);
     res.status(201).json(authResponse(user, 'User registered successfully'));
   } catch (error) {
     logger.error('Error registering learner:', error.message || error);
@@ -176,7 +175,6 @@ export const loginLearner = async (req, res) => {
       return res.status(401).json({ error: 'Invalid email or password' });
     }
 
-    logger.info(`User logged in: ${user.id} (${user.email}) [${user.role}]`);
     res.json(authResponse(user, 'Login successful'));
   } catch (error) {
     logger.error('Error logging in:', error.message || error);
@@ -211,7 +209,6 @@ export const refreshToken = async (req, res) => {
     const newToken = signToken(user);
     const newRefreshToken = signRefreshToken(user);
 
-    logger.debug(`Token refreshed for user ${user.id}`);
     res.json({
       message: 'Token refreshed successfully',
       token: newToken,

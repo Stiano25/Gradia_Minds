@@ -177,7 +177,6 @@ export const getModel = (options = {}) => {
         'AI_PROVIDER=groq but GROQ_API_KEY is missing. Get a free key at https://console.groq.com/keys'
       );
     }
-    console.log(`AI provider: groq (${groqModel})`);
     return openAiCompatibleModel({
       baseUrl: groqBase,
       apiKey: groqKey,
@@ -189,7 +188,6 @@ export const getModel = (options = {}) => {
   }
 
   if (provider === 'ollama') {
-    console.log(`AI provider: ollama (${ollamaModel} @ ${ollamaBase})`);
     return openAiCompatibleModel({
       baseUrl: `${ollamaBase}/v1`,
       apiKey: process.env.OLLAMA_API_KEY || 'ollama',
@@ -200,7 +198,6 @@ export const getModel = (options = {}) => {
     });
   }
 
-  console.log(`AI provider: gemini (${geminiModel})`);
   return geminiModelWrapper(options);
 };
 

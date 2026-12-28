@@ -296,15 +296,11 @@ export const segmentAndTagQuestions = async (extractedText) => {
 
   const all = [];
   for (let i = 0; i < windows.length; i++) {
-    console.log(`Knowledge classify: window ${i + 1}/${windows.length} (${windows[i].length} chars)`);
     const units = await classifyWindow(windows[i]);
     all.push(...units);
   }
 
   const deduped = dedupeUnits(all);
-  console.log(
-    `Knowledge classify: ${all.length} raw units → ${deduped.length} after filter/dedupe`
-  );
   return deduped;
 };
 

@@ -52,7 +52,7 @@ export const SubscriptionBanner = () => {
   if (!access.allowed && access.reason === 'none') {
     return (
       <Link to="/parent/plans" role="status" className="pl-strip is-ink print:hidden">
-        <span className="min-w-0">No plan yet. Start a plan or the 1-day free trial.</span>
+        <span className="min-w-0">No plan yet. Start a plan or the 3-day free trial.</span>
         <b>View plans</b>
       </Link>
     )
