@@ -225,14 +225,14 @@ BEGIN
   INSERT INTO subscriptions (
     parent_id, children_count, status, starts_at, ends_at, is_trial
   ) VALUES (
-    p_parent_id, v_children_count, 'active', NOW(), NOW() + INTERVAL '1 day', TRUE
+    p_parent_id, v_children_count, 'active', NOW(), NOW() + INTERVAL '3 days', TRUE
   )
   RETURNING id INTO v_subscription_id;
 
   RETURN jsonb_build_object(
     'success', TRUE,
     'subscription_id', v_subscription_id,
-    'ends_at', NOW() + INTERVAL '1 day'
+    'ends_at', NOW() + INTERVAL '3 days'
   );
 END;
 $$;

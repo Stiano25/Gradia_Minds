@@ -7,8 +7,9 @@ import { DarkStage } from '@/components/stage/DarkStage'
 
 export const SubscriptionRequired = () => {
   const navigate = useNavigate()
-  const { logout, notMe, hasAccountSession, profileToken, user } = useAuthStore()
+  const { logout, notMe, hasAccountSession, accountUser, profileToken, user } = useAuthStore()
   const [subscription, setSubscription] = useState<SubscriptionStatus | null>(null)
+  const isParentDevice = hasAccountSession && accountUser?.role !== 'learner'
 
   useEffect(() => {
     if (!profileToken) return
@@ -23,12 +24,22 @@ export const SubscriptionRequired = () => {
     return () => { active = false }
   }, [profileToken])
 
-  const switchToParent = () => {
-    if (hasAccountSession) {
-      notMe()
-      navigate('/profiles', { replace: true })
-      return
-    }
+  const renewAsParent = () => {
+    notMe()
+    navigate('/profiles', { replace: true, state: { openParentTo: '/parent/plans' } })
+  }
+
+  const backToProfiles = () => {
+    notMe()
+    navigate('/profiles', { replace: true })
+  }
+
+  const loginAsParent = () => {
+    logout()
+    navigate('/login/parent', { replace: true })
+  }
+
+  const backToLogin = () => {
     logout()
     navigate('/login', { replace: true })
   }
@@ -36,23 +47,36 @@ export const SubscriptionRequired = () => {
   return (
     <DarkStage
       footer={
-        <>
-          <button type="button" onClick={switchToParent} className="gs-ghost">
-            {hasAccountSession ? 'Back to profiles' : 'Switch to parent'}
-          </button>
-          {!hasAccountSession && (
-            <button type="button" onClick={() => navigate('/login', { replace: true })} className="gs-ghost">
+        isParentDevice ? (
+          <>
+            <button type="button" onClick={renewAsParent} className="gs-btn">
+              Renew plan
+            </button>
+            <button type="button" onClick={backToProfiles} className="gs-ghost">
+              Back to profiles
+            </button>
+          </>
+        ) : (
+          <>
+            <button type="button" onClick={loginAsParent} className="gs-btn">
+              Log in as parent
+            </button>
+            <button type="button" onClick={backToLogin} className="gs-ghost">
               Back to login
             </button>
-          )}
-        </>
+          </>
+        )
       }
     >
       <div className="gs-big">
-        <Avatar id={user?.avatar} name={user?.name} size={120} />
+        <Avatar id={isParentDevice ? accountUser?.avatar || user?.avatar : user?.avatar} name={isParentDevice ? accountUser?.name || user?.name : user?.name} size={120} />
       </div>
-      <h1 className="gs-h">Your lessons are paused</h1>
-      <p className="gs-p">Ask your parent to renew the plan.</p>
+      <h1 className="gs-h">{isParentDevice ? 'Your family plan has ended' : 'Your lessons are paused'}</h1>
+      <p className="gs-p">
+        {isParentDevice
+          ? 'Enter your Parent PIN to renew your plan and unlock lessons.'
+          : 'Ask your parent to renew the plan.'}
+      </p>
       {subscription && (
         <p className="gs-note">
           {subscription.plan?.name || (subscription.is_trial ? 'Free trial' : 'Family subscription')} · {subscription.status} · ended{' '}

@@ -27,9 +27,7 @@ const parseGradeNumber = (grade) => {
   return Number.isFinite(n) ? n : null;
 };
 
-const logRetrieval = (payload) => {
-  console.log('[knowledge-retrieve]', JSON.stringify(payload));
-};
+const logRetrieval = () => {};
 
 const logRetrievalFallback = (params) => {
   console.warn(

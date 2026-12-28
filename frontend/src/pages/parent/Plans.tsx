@@ -386,13 +386,13 @@ export const Plans = () => {
               <div className="gp-trial-main">
                 <span className="gp-calm-ico" aria-hidden="true"><Clock3 className="h-5 w-5" strokeWidth={2.25} /></span>
                 <div className="min-w-0">
-                  <h2 className="gp-h text-xl">One-day free trial</h2>
+                  <h2 className="gp-h text-xl">3-day free trial</h2>
                   <p className="mt-1 text-[14px] text-[#B9B6C6]">
                     {access?.hasUsedTrial
-                      ? 'You have already used your one-day free trial.'
+                      ? 'You have already used your 3-day free trial.'
                       : access?.allowed && !access.isPilot
                         ? 'Your family already has an active subscription.'
-                        : 'Try Gradia for a day. You can use it once. It is separate from pilot access.'}
+                        : 'Try Gradia free for 3 days with up to 6 children. You can use it once.'}
                   </p>
                 </div>
               </div>

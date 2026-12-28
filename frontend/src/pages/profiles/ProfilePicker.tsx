@@ -36,6 +36,9 @@ export const ProfilePicker = () => {
   // Adding a child needs the parent PIN first: the server wants the parent profile token
   const [parentUnlockToken, setParentUnlockToken] = useState<string | null>(null)
 
+  // Where to send the parent after entering their PIN ('/parent' normally, '/parent/plans' when renewing)
+  const parentNextRef = useRef<'/parent' | '/parent/plans'>('/parent')
+
   // Step-by-step onboarding (set PIN, then add the first learner) shown after sign-up
   const [onboard, setOnboard] = useState(false)
   const [needsPin, setNeedsPin] = useState(false)
@@ -101,17 +104,28 @@ export const ProfilePicker = () => {
     }
   }
 
-  // Came from "Not me" behind a learner's picture with a family member picked: open that profile's PIN straight away
+  // Came from "Not me" or "Renew plan" on the subscription screen: open that profile's PIN straight away
   const pickedFromNotMe = useRef(false)
   useEffect(() => {
-    const id = (location.state as { pickProfileId?: string } | null)?.pickProfileId
-    if (!id || loading || pickedFromNotMe.current) return
+    if (loading || pickedFromNotMe.current) return
+    const navState = location.state as { pickProfileId?: string; openParentTo?: '/parent' | '/parent/plans' } | null
+    if (navState?.openParentTo && parentProfile && !isAdminProfile(parentProfile)) {
+      pickedFromNotMe.current = true
+      parentNextRef.current = navState.openParentTo
+      handleProfileClick(parentProfile, navState.openParentTo)
+      return
+    }
+    const id = navState?.pickProfileId
+    if (!id) return
     pickedFromNotMe.current = true
     const profile = profiles.find((p) => p.id === id)
     if (profile) handleProfileClick(profile)
-  }, [loading, profiles])
+  }, [loading, profiles, parentProfile])
 
-  const handleProfileClick = (profile: FamilyProfile) => {
+  const handleProfileClick = (profile: FamilyProfile, parentTarget: '/parent' | '/parent/plans' = '/parent') => {
+    if (profile.role === 'parent') {
+      parentNextRef.current = parentTarget
+    }
     // If parent has no PIN, set it up first
     if ((profile.role === 'parent' || isAdminProfile(profile)) && !profile.hasPin) {
       setShowSetupParentPinModal(true)
@@ -192,7 +206,9 @@ export const ProfilePicker = () => {
     if (isAdminProfile(selectedProfile)) {
       navigate('/admin', { replace: true })
     } else if (selectedProfile.role === 'parent') {
-      navigate('/parent', { replace: true })
+      const nextPath = parentNextRef.current
+      parentNextRef.current = '/parent'
+      navigate(nextPath, { replace: true })
     } else {
       navigate('/learner', { replace: true })
     }
@@ -388,7 +404,10 @@ export const ProfilePicker = () => {
         name={selectedProfile.name}
         showInitial={isAdminSel}
         backLabel={isParentSel || isAdminSel ? 'Back' : `Not ${firstName}?`}
-        onBack={() => setSelectedProfile(null)}
+        onBack={() => {
+          parentNextRef.current = '/parent'
+          setSelectedProfile(null)
+        }}
       >
         <LoginPinPad
           key={selectedProfile.id}
@@ -468,8 +487,8 @@ export const ProfilePicker = () => {
               <p className="gs-redline" role="alert">
                 {addBlockedMessage}
                 {parentProfile && (
-                  <button type="button" className="gs-show" style={{ position: 'static', height: 'auto', padding: '0 0 0 8px' }} onClick={() => handleProfileClick(parentProfile)}>
-                    Parent area
+                  <button type="button" className="gs-show" style={{ position: 'static', height: 'auto', padding: '0 0 0 8px' }} onClick={() => handleProfileClick(parentProfile, '/parent/plans')}>
+                    Renew plan
                   </button>
                 )}
               </p>
@@ -517,7 +536,7 @@ export const ProfilePicker = () => {
                 Try again
               </button>
             ) : learnersLocked && parentProfile ? (
-              <button type="button" className="gs-btn" onClick={() => handleProfileClick(parentProfile)}>
+              <button type="button" className="gs-btn" onClick={() => handleProfileClick(parentProfile, '/parent/plans')}>
                 Renew plan
               </button>
             ) : null}

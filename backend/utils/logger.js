@@ -7,7 +7,7 @@ const LOG_LEVELS = {
 
 const currentLevel = process.env.LOG_LEVEL 
   ? (LOG_LEVELS[process.env.LOG_LEVEL.toLowerCase()] ?? 1)
-  : (process.env.NODE_ENV === 'production' ? 1 : 0);
+  : (process.env.NODE_ENV === 'production' ? 2 : 0);
 
 function formatMessage(level, message, ...args) {
   const timestamp = new Date().toISOString();
