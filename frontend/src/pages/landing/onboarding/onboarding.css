@@ -94,3 +94,14 @@
 @media (max-width:374px){
  .ob-note p{font-size:17px}
 }
+
+/* Small phones with a browser bar top and bottom (about 560px of height or less). */
+@media (max-height:560px){
+ .ob-pic{padding-top:4px}
+ .ob-namecard{width:128px;height:150px;gap:4px}
+ .ob-namecard b{font-size:24px}
+}
+/* Very little height (keyboard open, or a narrow phone with both bars): the button follows the page, so it never sits on a field. */
+@media (max-height:500px){
+ .ob-foot{position:static}
+}
