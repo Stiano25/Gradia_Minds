@@ -251,6 +251,7 @@ export const Plans = () => {
   }
 
   const errorLine = error && <p role="alert" className="pl-msg pl-err">{error}</p>
+  const trialPending = access?.reason === 'trial_pending'
 
   return (
     <Stage className="ph-w-plans">
@@ -396,23 +397,27 @@ export const Plans = () => {
           <p>
             {access?.hasUsedTrial
               ? 'You have already used your 3-day free trial.'
-              : access?.allowed && !access.isPilot
-                ? 'Your family already has an active subscription.'
-                : 'Try Gradia free for 3 days with up to 6 children. You can use it once.'}
+              : trialPending
+                ? "Your 3 free days start with your child's first answer. No money is taken."
+                : access?.allowed && !access.isPilot
+                  ? 'Your family already has an active subscription.'
+                  : 'Try Gradia free for 3 days with up to 6 children. You can use it once.'}
           </p>
           <MainButton
             tone="outline"
             arrow={false}
             onClick={() => void activateTrial()}
-            disabled={activatingTrial || Boolean(access?.hasUsedTrial) || Boolean(access?.allowed && !access?.isPilot)}
+            disabled={activatingTrial || trialPending || Boolean(access?.hasUsedTrial) || Boolean(access?.allowed && !access?.isPilot)}
           >
             {access?.hasUsedTrial
               ? 'Free trial used'
-              : access?.allowed && !access.isPilot
-                ? 'Plan active'
-                : activatingTrial
-                  ? 'Activating…'
-                  : 'Activate free trial'}
+              : trialPending
+                ? 'Starts with the first lesson'
+                : access?.allowed && !access.isPilot
+                  ? 'Plan active'
+                  : activatingTrial
+                    ? 'Activating…'
+                    : 'Activate free trial'}
           </MainButton>
         </section>
       </div>

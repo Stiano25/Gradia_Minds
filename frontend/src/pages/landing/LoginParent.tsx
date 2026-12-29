@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { useAuthStore } from '@/store/useAuthStore'
 import { useSignedInRedirect } from './LoginParts'
 import { Logo } from '@/components/brand/Logo'
@@ -16,6 +16,8 @@ export const LoginParent = () => {
   const holding = useRef(false)
   const { login } = useAuthStore()
   const navigate = useNavigate()
+  // Set by the "plan ended" screen, so the profile picker goes on to the plans
+  const { state: nextState } = useLocation()
   const redirecting = useSignedInRedirect(holding)
 
   if (redirecting) return null
@@ -34,7 +36,7 @@ export const LoginParent = () => {
         if (currentUser?.role === 'admin') {
           navigate('/admin', { replace: true })
         } else if (currentUser) {
-          navigate('/profiles', { replace: true })
+          navigate('/profiles', { replace: true, state: nextState })
         } else {
           setError('Login succeeded, but account information was not found. Please try again.')
           setLoading(false)

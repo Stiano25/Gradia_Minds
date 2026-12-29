@@ -32,6 +32,7 @@ import { subscriptionGate } from '../../middleware/subscriptionGate.js';
 import { authLimiter } from '../../middleware/rateLimiter.js';
 import { validateRegister, validateLogin, sanitizeBody } from '../../middleware/validate.js';
 import { blockOldPlayerForNodeGrades } from '../middleware/blockOldPlayerForNodeGrades.js';
+import { startTrialOnAnswerBatch, startTrialOnFirstAnswer } from '../middleware/startTrialOnFirstAnswer.js';
 
 const router = express.Router();
 
@@ -45,7 +46,7 @@ router.get('/health', (req, res) => {
 
 // Authenticated learner routes
 router.use(authenticate, requireRole('learner'), subscriptionGate);
-router.post('/answers', postAnswers);
+router.post('/answers', startTrialOnAnswerBatch, postAnswers);
 router.post('/round-checkins', postRoundCheckins);
 
 // Learner model / adaptive
@@ -62,12 +63,12 @@ router.get('/family-certificate', getLessonFamilyCertificate);
 router.use('/lessons', blockOldPlayerForNodeGrades);
 router.get('/lessons/:lessonId', getLesson);
 router.post('/lessons/:lessonId/start', postLessonStart);
-router.post('/lessons/:lessonId/answer', postLessonAnswer);
+router.post('/lessons/:lessonId/answer', startTrialOnFirstAnswer, postLessonAnswer);
 router.get('/path', getLearnerPath);
 router.get('/path/next', getPathNext);
 router.get('/path/map', getPathMap);
-router.post('/path/round', postPathRound);
-router.post('/path/review', postPathReview);
+router.post('/path/round', startTrialOnFirstAnswer, postPathRound);
+router.post('/path/review', startTrialOnFirstAnswer, postPathReview);
 router.post('/path/why', postPathWhy);
 router.get('/rewards', getRewards);
 

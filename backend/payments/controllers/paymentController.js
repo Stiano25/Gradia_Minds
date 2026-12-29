@@ -392,7 +392,7 @@ export const activateFreeTrial = async (req, res) => {
     if (access.hasUsedTrial) {
       return res.status(409).json({ error: 'Free trial has already been used' });
     }
-    if (access.allowed && !access.isPilot) {
+    if (access.allowed && !access.isPilot && access.reason !== 'trial_pending') {
       return res.status(409).json({ error: 'You already have an active subscription' });
     }
 

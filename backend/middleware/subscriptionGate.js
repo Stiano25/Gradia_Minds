@@ -5,6 +5,33 @@ export const MAX_CHILDREN_PER_FAMILY = 6;
 
 export const isSubscriptionGateEnabled = () => process.env.SUBSCRIPTION_GATE_ENABLED === 'true';
 
+// Gate on, not a pilot, trial never used and no plan of any kind: the free trial
+// waits for the child's first answer.
+export const isTrialPending = async (parentId, client = getDbClient(), now = new Date()) => {
+  if (!isSubscriptionGateEnabled()) return false;
+
+  const { data: parent, error: parentError } = await client
+    .from('users')
+    .select('is_pilot, pilot_until, has_used_trial')
+    .eq('id', parentId)
+    .eq('role', 'parent')
+    .maybeSingle();
+
+  if (parentError) throw parentError;
+  if (!parent || parent.has_used_trial) return false;
+  if (parent.is_pilot || (parent.pilot_until && new Date(parent.pilot_until) > now)) return false;
+
+  const { data: anySubscription, error: subscriptionError } = await client
+    .from('subscriptions')
+    .select('id')
+    .eq('parent_id', parentId)
+    .limit(1)
+    .maybeSingle();
+
+  if (subscriptionError) throw subscriptionError;
+  return !anySubscription;
+};
+
 export const hasFamilyAccess = async (parentId, client = getDbClient(), now = new Date()) => {
   const nowIso = now.toISOString();
   const graceCutoffIso = new Date(now.getTime() - SUBSCRIPTION_GRACE_PERIOD_MS).toISOString();
@@ -30,7 +57,8 @@ export const hasFamilyAccess = async (parentId, client = getDbClient(), now = ne
     .maybeSingle();
 
   if (subscriptionError) throw subscriptionError;
-  return Boolean(subscription);
+  if (subscription) return true;
+  return isTrialPending(parentId, client, now);
 };
 
 export const getFamilyAccessSummary = async (parentId, client = getDbClient(), now = new Date()) => {
@@ -84,6 +112,15 @@ export const getFamilyAccessSummary = async (parentId, client = getDbClient(), n
   }
 
   if (!subscription) {
+    if (isSubscriptionGateEnabled() && !parent.has_used_trial) {
+      return {
+        ...base,
+        allowed: true,
+        reason: 'trial_pending',
+        inGracePeriod: false,
+        graceEndsAt: null
+      };
+    }
     return {
       ...base,
       allowed: false,
