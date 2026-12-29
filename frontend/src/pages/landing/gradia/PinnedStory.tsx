@@ -28,8 +28,12 @@ export function PinnedStory() {
   const stRef = useRef<HTMLElement>(null)
   const stepRefs = useRef<(HTMLElement | null)[]>([])
   const curRef = useRef(-1)
-  // Reduced motion: no pinned/live mode, plain stacked sections.
-  const [live] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  // Reduced motion (and SSR): no pinned/live mode, plain stacked sections so crawlers see all steps.
+  const [live] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia
+      ? !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false,
+  )
   const [cur, setCur] = useState(0)
 
   const play = (i: number) => {
