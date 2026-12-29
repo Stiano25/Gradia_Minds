@@ -222,3 +222,17 @@
 @media (prefers-reduced-motion: reduce) {
   .lh *, .lh *::before, .lh *::after, .lh-sheet-root * { animation: none !important; transition: none !important; }
 }
+
+/* Short phones: the same home, with a smaller card, so the main button stays above the bottom bar. */
+@media (max-width: 699px) and (max-height: 600px) {
+  .lh-home .lh-h { font-size: 24px; margin-top: 0; }
+  .lh-home .lh-cardwrap { margin-top: 10px; zoom: .72; }
+  .lh-home .lh-fan { margin-top: 16px; zoom: .8; }
+  .lh-home .lh-note { margin-top: 10px; font-size: 16px; }
+  .lh-home { padding-bottom: 8px; }
+}
+@media (max-width: 699px) and (max-height: 500px) {
+  .lh-home .lh-cardwrap { zoom: .58; }
+  .lh-home .lh-fan { zoom: .65; }
+  .lh-home .lh-note { margin-top: 6px; }
+}

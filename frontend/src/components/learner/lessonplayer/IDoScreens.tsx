@@ -486,7 +486,7 @@ export function IDoScreens({ screen, pos, total, lastLabel = 'Your turn', plain,
       </div>
 
       <Dock el={dockEl}>
-      {screen.recap && stageDone && <MoreBelow stageRef={stageRef} />}
+      {(!screen.recap || stageDone) && <MoreBelow stageRef={stageRef} />}
       <div ref={instrRef} className={`tl-instrrow tl-hd ${toast ? 'toasting' : ''}`} onClick={() => reread && endReread()}>
           {/* The short "not that one" message takes the top line's place, so it never covers words on the card. */}
           {toast && (

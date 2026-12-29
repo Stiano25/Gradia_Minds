@@ -3,11 +3,25 @@ import type { RefObject } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { lowestOnCard, reducedMotion, sheetTop } from './Notes'
 
+/** The lowest edge of the card's words (question, maths, table) or notes, on screen. */
+function lowestWords(stage: HTMLElement) {
+  let low = lowestOnCard(stage)
+  const walk = document.createTreeWalker(stage, NodeFilter.SHOW_TEXT)
+  const range = document.createRange()
+  for (let t = walk.nextNode(); t; t = walk.nextNode()) {
+    const el = t.parentElement
+    if (!el || !t.textContent?.trim() || el.checkVisibility?.({ checkOpacity: true, checkVisibilityCSS: true }) === false) continue
+    range.selectNodeContents(t)
+    low = Math.max(low, range.getBoundingClientRect().bottom)
+  }
+  return low
+}
+
 /** Middle first, then right or left: the first place where the cue covers no words of a note or a row. */
 function sideFor(stage: HTMLElement, top: number) {
   const card = stage.getBoundingClientRect()
   const words: DOMRect[] = []
-  stage.querySelectorAll('[data-note], .tl-recap > .tl-eq').forEach((el) => {
+  stage.querySelectorAll('[data-note], .tl-eq, .tl-line, p').forEach((el) => {
     const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
     const range = document.createRange()
     for (let t = walk.nextNode(); t; t = walk.nextNode()) {
@@ -21,7 +35,7 @@ function sideFor(stage: HTMLElement, top: number) {
   return spots.find(([, l]) => !words.some((r) => r.right > l && r.left < l + w && r.bottom > top - 15 && r.top < top + 15))?.[0] ?? ''
 }
 
-/** A small "More below" on the top edge of the sheet, only while a note or a row of the recap is still under it. */
+/** A small "More below" on the top edge of the sheet, only while part of the card is still under it. */
 export function MoreBelow({ stageRef }: { stageRef: RefObject<HTMLDivElement | null> }) {
   const [more, setMore] = useState(false)
   const [side, setSide] = useState('')
@@ -29,7 +43,7 @@ export function MoreBelow({ stageRef }: { stageRef: RefObject<HTMLDivElement | n
     const check = () => {
       const stage = stageRef.current
       const sheet = stage && sheetTop(stage)
-      const hidden = !!sheet && lowestOnCard(stage) > sheet.top + 5
+      const hidden = !!sheet && lowestWords(stage) > sheet.top + 5
       setMore(hidden)
       if (hidden) setSide(sideFor(stage!, sheet!.top))
     }

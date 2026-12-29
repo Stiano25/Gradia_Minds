@@ -147,3 +147,8 @@
   .gs-pinwrap .lg-pin { flex: none; }
   .gs-pinwrap .lg-pin .lg-pad { margin-top: 0; }
 }
+
+/* Little height (browser bars, or the keyboard open): the button follows the page, so it never sits on a field or a note. */
+@media (max-height:560px){
+  .gs-foot { position: static; }
+}
