@@ -31,7 +31,7 @@ function replaceOrThrow(html, pattern, replacement, label) {
   return html.replace(pattern, () => replacement)
 }
 
-function injectHeadAndBody(template, result) {
+function injectHeadAndBody(template, result, route) {
   const { html: appHtml, meta, canonicalUrl, ogImage, ogImageAlt, jsonLd } = result
   let out = template
 
@@ -132,7 +132,13 @@ function injectHeadAndBody(template, result) {
   out = replaceOrThrow(out, /<\/head>/, `${jsonLdTags}\n  </head>`, 'closing head')
 
   // Pre-rendered HTML inside #app
-  out = replaceOrThrow(out, /<div id="app"><\/div>/, `<div id="app">${appHtml}</div>`, 'app root')
+  // dist/index.html is also the server's fallback for /login, /learner and so on. Empty it there,
+  // so those pages don't show the home page (with buttons that do nothing) while the app loads.
+  const guard =
+    route === '/'
+      ? `<script>if(location.pathname!=='/')document.getElementById('app').innerHTML=''</script>`
+      : ''
+  out = replaceOrThrow(out, /<div id="app"><\/div>/, `<div id="app">${appHtml}</div>${guard}`, 'app root')
 
   return out
 }
@@ -174,7 +180,7 @@ async function run() {
 
     for (const route of routes) {
       const result = mod.renderRoute(route)
-      const html = injectHeadAndBody(template, result)
+      const html = injectHeadAndBody(template, result, route)
       const outPath =
         route === '/'
           ? path.join(distDir, 'index.html')
