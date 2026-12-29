@@ -105,3 +105,18 @@
 @media (max-height:500px){
  .ob-foot{position:static}
 }
+
+/* Hand-over on short phones: a smaller picture and tighter text, so the free-days note shows without scrolling. */
+@media (max-width:899px) and (max-height:600px){
+ .ob-stage:has(.ob-who) .ob-pic{padding-top:0}
+ .ob-who{gap:0}
+ .ob-who>span{padding:4px;border-radius:14px}
+ .ob-who>span>*{width:40px!important;height:40px!important}
+ .ob-who .ob-hint{font-size:13px}
+ .ob-stage:has(.ob-who) .ob-q{padding-top:6px;gap:6px}
+ .ob-stage:has(.ob-who) .ob-h{font-size:22px}
+ .ob-stage:has(.ob-who) .ob-lead{font-size:14px;line-height:1.35}
+ .ob-stage:has(.ob-who) .ob-note{margin-top:0;padding:0}
+ .ob-stage:has(.ob-who) .ob-note p{margin-top:0;font-size:15px;line-height:1.25}
+ .ob-stage:has(.ob-who) .ob-foot{padding-top:8px;padding-bottom:8px;gap:2px}
+}
