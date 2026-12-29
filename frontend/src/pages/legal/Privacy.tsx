@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import art3 from '@/pages/landing/gradia/art/p3.svg?raw'
+import { PageMeta } from '@/components/seo/PageMeta'
+import { SEO_ROUTES } from '@/lib/seoConfig'
 import { CONTACT_EMAIL } from '@/pages/landing/gradia/nav'
 import { SitePage } from '@/pages/landing/gradia/SitePage'
 
@@ -37,6 +39,7 @@ export function Privacy() {
 
   return (
     <SitePage>
+      <PageMeta {...SEO_ROUTES.privacy} />
       <div ref={root}>
         <section className="pg-top">
           <h1>Privacy</h1>

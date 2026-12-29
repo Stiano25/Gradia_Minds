@@ -23,6 +23,8 @@ import { Logo } from '@/components/brand/Logo'
 import { startAnswerQueue } from '@/pages/learner/player/answerQueue'
 import { SessionPinSheet, useSlow } from '@/components/learner/states/States'
 import { ChunkErrorBoundary } from '@/components/ui/ChunkErrorBoundary'
+import { PageMeta } from '@/components/seo/PageMeta'
+import { getPrivateRouteSeo, isPrivatePath } from '@/lib/seoConfig'
 
 // Heavy admin/learner pages load only when navigated to
 const AdminDashboard = lazy(() =>
@@ -232,6 +234,13 @@ function AnswerQueueRoot() {
   return <SessionPinSheet />
 }
 
+/** Ensures auth, onboarding, learner, parent, admin, and subscription routes always emit noindex, nofollow. */
+function PrivateRouteMetaGuard() {
+  const { pathname } = useLocation()
+  if (!isPrivatePath(pathname)) return null
+  return <PageMeta {...getPrivateRouteSeo(pathname)} />
+}
+
 function App() {
   const { initializeAuth } = useAuthStore()
 
@@ -241,6 +250,7 @@ function App() {
 
   return (
     <BrowserRouter>
+      <PrivateRouteMetaGuard />
       <SubscriptionRedirectHandler />
       <AnswerQueueRoot />
       <ToastContainer />

@@ -2,6 +2,8 @@ import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import art2 from './art/p2.svg?raw'
 import art3 from './art/p3.svg?raw'
+import { PageMeta } from '@/components/seo/PageMeta'
+import { SEO_ROUTES } from '@/lib/seoConfig'
 import { CONTACT_EMAIL } from './nav'
 import { SitePage } from './SitePage'
 
@@ -45,6 +47,7 @@ export function About() {
 
   return (
     <SitePage>
+      <PageMeta {...SEO_ROUTES.about} />
       <div ref={root}>
         <section className="pg-top">
           <h1>About Gradia</h1>

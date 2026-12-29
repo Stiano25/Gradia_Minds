@@ -1,4 +1,6 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
+import { PageMeta } from '@/components/seo/PageMeta'
+import { getBlogPostSeo } from '@/lib/seoConfig'
 import { POSTS } from './posts'
 import { SitePage } from './SitePage'
 
@@ -10,6 +12,7 @@ export function BlogPost() {
   const next = POSTS[(i + 1) % POSTS.length]
   return (
     <SitePage>
+      <PageMeta {...getBlogPostSeo(post)} />
       <article className="post">
         <Link className="back" to="/blog">
           Blog
