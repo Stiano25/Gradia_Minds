@@ -4,8 +4,14 @@ import art2 from './art/p2.svg?raw'
 import art3 from './art/p3.svg?raw'
 import { PageMeta } from '@/components/seo/PageMeta'
 import { SEO_ROUTES } from '@/lib/seoConfig'
+import { buildBreadcrumbListSchema } from '@/lib/seoSchema'
 import { CONTACT_EMAIL } from './nav'
 import { SitePage } from './SitePage'
+
+const ABOUT_JSON_LD = buildBreadcrumbListSchema([
+  { name: 'Home', path: '/' },
+  { name: 'About', path: '/about' },
+])
 
 const BLOCKS = [
   {
@@ -47,7 +53,7 @@ export function About() {
 
   return (
     <SitePage>
-      <PageMeta {...SEO_ROUTES.about} />
+      <PageMeta {...SEO_ROUTES.about} jsonLd={ABOUT_JSON_LD} />
       <div ref={root}>
         <section className="pg-top">
           <h1>About Gradia</h1>

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-const QUESTIONS = [
+export const FAQ_QUESTIONS = [
   {
     q: 'Which classes can use Gradia?',
     a: 'Grades 7, 8 and 9. Maths is open now. Other subjects will be added once their lessons are ready.',
@@ -57,7 +57,7 @@ export function Faq() {
     <section className="fb" id="faq">
       <h2>Questions parents ask</h2>
       <ul className={`ql${open !== null ? ' has-open' : ''}`} ref={listRef}>
-        {QUESTIONS.map((item, i) => (
+        {FAQ_QUESTIONS.map((item, i) => (
           <li
             key={item.q}
             className={open === i ? 'open' : undefined}

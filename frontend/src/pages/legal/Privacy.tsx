@@ -3,8 +3,14 @@ import { Link } from 'react-router-dom'
 import art3 from '@/pages/landing/gradia/art/p3.svg?raw'
 import { PageMeta } from '@/components/seo/PageMeta'
 import { SEO_ROUTES } from '@/lib/seoConfig'
+import { buildBreadcrumbListSchema } from '@/lib/seoSchema'
 import { CONTACT_EMAIL } from '@/pages/landing/gradia/nav'
 import { SitePage } from '@/pages/landing/gradia/SitePage'
+
+const PRIVACY_JSON_LD = buildBreadcrumbListSchema([
+  { name: 'Home', path: '/' },
+  { name: 'Privacy', path: '/privacy' },
+])
 
 const ANSWERS = [
   {
@@ -39,7 +45,7 @@ export function Privacy() {
 
   return (
     <SitePage>
-      <PageMeta {...SEO_ROUTES.privacy} />
+      <PageMeta {...SEO_ROUTES.privacy} jsonLd={PRIVACY_JSON_LD} />
       <div ref={root}>
         <section className="pg-top">
           <h1>Privacy</h1>
