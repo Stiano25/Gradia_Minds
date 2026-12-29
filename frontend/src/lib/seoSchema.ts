@@ -22,12 +22,6 @@ export interface FaqEntry {
   a: string
 }
 
-export interface PostWithDates extends Post {
-  publishedAt?: string
-  updatedAt?: string
-  author?: string
-}
-
 /** Removes any keys whose value is undefined so JSON-LD never leaks empty/undefined fields. */
 function clean<T extends JsonLdObject>(obj: T): T {
   const out: JsonLdObject = {}
@@ -134,7 +128,7 @@ export function buildBreadcrumbListSchema(items: readonly BreadcrumbItem[]): Jso
   }
 }
 
-export function buildBlogPostingSchema(post: PostWithDates): JsonLdObject {
+export function buildBlogPostingSchema(post: Post): JsonLdObject {
   const url = buildCanonicalUrl(`/blog/${post.slug}`)
   return clean({
     '@context': 'https://schema.org',

@@ -64,7 +64,11 @@ export function About() {
         </section>
         <section className="pg-open">
           <h2>What is open today</h2>
-          <p className="b">Maths for Grades 7, 8 and 9. Other subjects will be added once their lessons are ready.</p>
+          <p className="b">
+            Maths for Grades 7, 8 and 9. Other subjects will be added once their lessons are ready. Read our{' '}
+            <Link to="/blog/grade-7-cbc-maths-topics-kenya">Grade 7 CBC Maths topics guide</Link> or{' '}
+            <Link to="/blog/grade-8-and-9-cbc-maths-common-gaps">Grade 8 &amp; 9 common gaps guide</Link>.
+          </p>
         </section>
         {BLOCKS.map((s) => (
           <article key={s.title} className={`step${s.cls}`}>
@@ -75,6 +79,15 @@ export function About() {
             </div>
           </article>
         ))}
+        <section className="pg-open">
+          <h2>Useful guides for parents</h2>
+          <p className="b">
+            <Link to="/blog/how-a-gradia-lesson-works">How a Gradia lesson works</Link> ·{' '}
+            <Link to="/blog/what-is-in-the-weekly-report">What is in the weekly report</Link> ·{' '}
+            <Link to="/blog/paying-for-online-learning-with-mpesa">How M-Pesa plans work</Link> ·{' '}
+            <Link to="/privacy">Privacy notice (KDPA 2019)</Link>
+          </p>
+        </section>
         <section className="pg-end">
           <p className="b">
             Questions? Write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>

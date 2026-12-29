@@ -113,6 +113,8 @@ for (const post of mod.POSTS) {
   assert.equal(bp.description, post.summary)
   assert.equal(bp.url, `https://gradiaminds.co.ke/blog/${post.slug}`)
   assert.equal(bp.inLanguage, 'en-KE')
+  assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(bp.datePublished), `BlogPosting:${post.slug} missing valid datePublished`)
+  assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(bp.dateModified), `BlogPosting:${post.slug} missing valid dateModified`)
 
   const bc = checkNoForbiddenOrUndefined(
     mod.buildBreadcrumbListSchema([
