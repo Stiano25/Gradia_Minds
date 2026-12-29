@@ -49,6 +49,15 @@ export const SubscriptionBanner = () => {
     )
   }
 
+  if (access.reason === 'trial_pending') {
+    return (
+      <Link to="/parent/plans" role="status" className="pl-strip is-ink print:hidden">
+        <span className="min-w-0">Your 3 free days start with the first lesson.</span>
+        <b>View plans</b>
+      </Link>
+    )
+  }
+
   if (!access.allowed && access.reason === 'none') {
     return (
       <Link to="/parent/plans" role="status" className="pl-strip is-ink print:hidden">

@@ -31,10 +31,24 @@ export function Handover({ name, gradiaId: initialId, onRename, onLater }: Props
   // What the server said about one particular ID. 'unknown': the check failed; saving checks again.
   const [result, setResult] = useState<{ id: string; state: 'free' | 'taken' | 'unknown' } | null>(null)
   const [error, setError] = useState('')
+  const [trialPending, setTrialPending] = useState(false)
   const value = draft ?? ''
   const changed = value !== gradiaId
   const valid = VALID.test(value)
   const state = valid && changed && result?.id === value ? result.state : null
+
+  useEffect(() => {
+    let live = true
+    api.profiles
+      .getProfiles()
+      .then((data) => live && setTrialPending(data.access?.reason === 'trial_pending'))
+      .catch(() => {
+        // Only an extra line in the note
+      })
+    return () => {
+      live = false
+    }
+  }, [])
 
   useEffect(() => {
     if (!VALID.test(value) || value === gradiaId) return
@@ -170,7 +184,15 @@ export function Handover({ name, gradiaId: initialId, onRename, onLater }: Props
       </p>
       {draft === null && (
         <div className="ob-note plain">
-          <p>Your account is ready. Reports start after {name}'s first lesson.</p>
+          <p>
+            Your account is ready. Reports start after {name}'s first lesson.
+            {trialPending && (
+              <>
+                <br />
+                Your 3 free days start when {name} answers the first question. No money is taken.
+              </>
+            )}
+          </p>
         </div>
       )}
     </OnbFrame>

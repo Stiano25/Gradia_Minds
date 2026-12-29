@@ -11,6 +11,10 @@ export const SubscriptionRequired = () => {
   const { logout, notMe, hasAccountSession, accountUser, profileToken, user } = useAuthStore()
   const [subscription, setSubscription] = useState<SubscriptionStatus | null>(null)
   const isParentDevice = hasAccountSession && accountUser?.role !== 'learner'
+  // A parent's phone goes straight to the plans, so the page waits for the status before showing.
+  const autoRenew = isParentDevice && accountUser?.role !== 'admin'
+  const [checked, setChecked] = useState(false)
+  const endedTrial = useRef(false)
 
   // The parent may pay while this screen is open. Read the status when it opens and when the
   // child comes back to the app, at most once every 30 seconds. Never starts a payment check.
@@ -23,18 +27,29 @@ export const SubscriptionRequired = () => {
       if (document.visibilityState === 'hidden' || Date.now() - lastCheck.current < 30_000) return
       lastCheck.current = Date.now()
       try {
+        let allowed: boolean | undefined
         if (profileToken) {
           const { subscription: current, access } = await api.payments.getSubscription()
           if (!active) return
           setSubscription(current)
           setOpen(Boolean(access?.allowed))
+          allowed = access?.allowed
+          endedTrial.current = Boolean(current?.is_trial)
         } else {
           const { access } = await api.profiles.getProfiles()
-          if (active) setOpen(Boolean(access?.allowed))
+          if (!active) return
+          setOpen(Boolean(access?.allowed))
+          allowed = access?.allowed
+          endedTrial.current = Boolean(access?.subscription?.is_trial)
+        }
+        if (autoRenew && allowed === false) {
+          renewAsParent()
+          return
         }
       } catch (error) {
         console.error('Unable to load subscription status:', error)
       }
+      if (active) setChecked(true)
     }
     lastCheck.current = 0
     void check()
@@ -47,9 +62,12 @@ export const SubscriptionRequired = () => {
     }
   }, [profileToken, hasAccountSession])
 
+  // Carried to the parent PIN screen, which says what has ended
+  const plansTarget = () => ({ openParentTo: '/parent/plans', ended: endedTrial.current ? 'trial' : 'plan' })
+
   const renewAsParent = () => {
     notMe()
-    navigate('/profiles', { replace: true, state: { openParentTo: '/parent/plans' } })
+    navigate('/profiles', { replace: true, state: plansTarget() })
   }
 
   const backToProfiles = () => {
@@ -59,13 +77,15 @@ export const SubscriptionRequired = () => {
 
   const loginAsParent = () => {
     logout()
-    navigate('/login/parent', { replace: true })
+    navigate('/login/parent', { replace: true, state: plansTarget() })
   }
 
   const backToLogin = () => {
     logout()
     navigate('/login', { replace: true })
   }
+
+  if (autoRenew && !checked) return <DarkStage>{null}</DarkStage>
 
   return (
     <DarkStage

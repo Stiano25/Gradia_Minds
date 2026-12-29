@@ -40,6 +40,9 @@ export const ProfilePicker = () => {
   // Where to send the parent after entering their PIN ('/parent' normally, '/parent/plans' when renewing)
   const parentNextRef = useRef<'/parent' | '/parent/plans'>('/parent')
 
+  // Set when the plan ended: the parent PIN screen says why it opened
+  const [endedNote, setEndedNote] = useState<'trial' | 'plan' | null>(null)
+
   // Step-by-step onboarding (set PIN, then add the first learner) shown after sign-up
   const [onboard, setOnboard] = useState(false)
   const [needsPin, setNeedsPin] = useState(false)
@@ -131,10 +134,11 @@ export const ProfilePicker = () => {
   const pickedFromNotMe = useRef(false)
   useEffect(() => {
     if (loading || pickedFromNotMe.current) return
-    const navState = location.state as { pickProfileId?: string; openParentTo?: '/parent' | '/parent/plans' } | null
+    const navState = location.state as { pickProfileId?: string; openParentTo?: '/parent' | '/parent/plans'; ended?: 'trial' | 'plan' } | null
     if (navState?.openParentTo && parentProfile && !isAdminProfile(parentProfile)) {
       pickedFromNotMe.current = true
       parentNextRef.current = navState.openParentTo
+      setEndedNote(navState.ended ?? null)
       handleProfileClick(parentProfile, navState.openParentTo)
       return
     }
@@ -429,13 +433,20 @@ export const ProfilePicker = () => {
       <div className="gs-pinwrap">
         <PinScreen
           title={isAdminSel ? 'Admin PIN' : isParentSel ? 'Parent PIN' : `${firstName}'s PIN`}
-          lead={isParentSel || isAdminSel ? undefined : 'Type your 4-digit PIN'}
+          lead={
+            isParentSel && endedNote
+              ? `Your ${endedNote === 'trial' ? 'free trial' : 'plan'} has ended. Enter your Parent PIN to choose a plan.`
+              : isParentSel || isAdminSel
+                ? undefined
+                : 'Type your 4-digit PIN'
+          }
           avatarId={selectedProfile.avatar}
           name={selectedProfile.name}
           showInitial={isAdminSel}
           backLabel={isParentSel || isAdminSel ? 'Back' : `Not ${firstName}?`}
           onBack={() => {
             parentNextRef.current = '/parent'
+            setEndedNote(null)
             setSelectedProfile(null)
           }}
         >
