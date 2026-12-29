@@ -605,9 +605,6 @@
 /* ====================================================================== */
 /* Legacy brand token names (brand-ink etc.) remapped to Gradia Minds. */
 /* ====================================================================== */
-@font-face { font-family: 'Shantell Sans'; font-weight: 400; font-style: normal; font-display: swap; src: url('/fonts/shantell-sans-latin-400-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Shantell Sans'; font-weight: 600; font-style: normal; font-display: swap; src: url('/fonts/shantell-sans-latin-600-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Shantell Sans'; font-weight: 700; font-style: normal; font-display: swap; src: url('/fonts/shantell-sans-latin-700-normal.woff2') format('woff2'); }
 
 @theme {
   --color-brand-ink: #14111F;

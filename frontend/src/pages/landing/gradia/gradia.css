@@ -190,3 +190,33 @@
 .gm-landing .legal-pic{margin:40px auto 0;max-width:340px}.gm-landing .legal-pic svg{width:100%;height:auto;overflow:visible}
 .gm-landing .legal .prose #ask{scroll-margin-top:84px}
 @media (min-width:860px){.gm-landing .legal .prose ul{font-size:19px}}
+/* ---- Phase 5 SEO & blog article structure ---- */
+.gm-landing .fb-more{margin-top:32px;font:400 16px/1.6 Lexend,sans-serif;color:var(--ink);opacity:.85}
+.gm-landing .fb-more a,.gm-landing .pg-open a,.gm-landing .post-links a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.gm-landing .crumbs{margin-bottom:22px}
+.gm-landing .crumbs ol{list-style:none;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 8px;font:500 14px/1.4 Lexend,sans-serif;color:var(--ink);opacity:.72}
+.gm-landing .crumbs li{display:inline-flex;align-items:center;gap:8px}
+.gm-landing .crumbs li+li::before{content:"/";opacity:.55}
+.gm-landing .crumbs a{color:var(--ink);text-decoration:none;padding:6px 0}
+.gm-landing .crumbs a:hover{text-decoration:underline;text-underline-offset:3px}
+.gm-landing .cat-label,.gm-landing .post-cat{display:inline-block;font:600 13px/1.2 Lexend,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#0b4a24;background:#eefaf3;border:1.5px solid #05BE55;border-radius:999px;padding:6px 12px;margin-bottom:14px}
+.gm-landing.dark .cat-label,.gm-landing.dark .post-cat{color:#8bf3b6;background:#16291f;border-color:#05BE55}
+.gm-landing .cat-label{display:table;margin:0 auto 14px}
+.gm-landing .post-meta{text-align:center;margin-top:16px;font:500 15px/1.5 Lexend,sans-serif;color:var(--ink);opacity:.72}
+.gm-landing .takeaway{margin-top:28px;padding:20px 22px;border-radius:20px;background:#eefaf3;border:1.5px solid #05BE55}
+.gm-landing.dark .takeaway{background:#16291f;border-color:#05BE55}
+.gm-landing .takeaway-lbl{font:600 13px/1.2 Lexend,sans-serif;letter-spacing:.03em;text-transform:uppercase;color:#0b4a24;margin-bottom:8px}
+.gm-landing.dark .takeaway-lbl{color:#8bf3b6}
+.gm-landing .takeaway p:last-child{font:500 17px/1.55 Lexend,sans-serif;color:var(--ink)}
+.gm-landing .prose h2{font:600 clamp(22px,5.4vw,28px)/1.2 Lexend,sans-serif;letter-spacing:-.035em;margin:36px 0 12px;color:var(--ink)}
+.gm-landing .prose ul{list-style:disc;margin:0 0 22px;padding-left:22px;font:400 17px/1.68 Lexend,sans-serif;color:var(--ink)}
+.gm-landing .prose ul li{margin-bottom:8px}
+.gm-landing .post-links{margin-top:28px;padding-top:20px;border-top:1.5px solid var(--line);font:400 16px/1.65 Lexend,sans-serif}
+.gm-landing .related{margin-top:34px}
+.gm-landing .related h2{font:600 20px/1.25 Lexend,sans-serif;letter-spacing:-.025em;margin-bottom:14px}
+.gm-landing .related ul{list-style:none;padding:0;display:grid;gap:12px}
+.gm-landing .related a{display:block;padding:16px 18px;border:1.5px solid var(--line);border-radius:16px;text-decoration:none;color:var(--ink);transition:border-color .2s}
+.gm-landing .related a:hover,.gm-landing .related a:focus-visible{border-color:var(--acc);outline:none}
+.gm-landing .related .r-title{display:block;font:600 17px/1.3 Lexend,sans-serif;letter-spacing:-.02em}
+.gm-landing .related .r-sum{display:block;margin-top:4px;font:400 15px/1.45 Lexend,sans-serif;opacity:.76}
+@media (min-width:860px){.gm-landing .prose ul{font-size:18px}}
