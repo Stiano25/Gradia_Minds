@@ -47,7 +47,7 @@ export function buildEducationalOrganizationSchema(): JsonLdObject {
     },
     email: CONTACT_EMAIL,
     description:
-      'Adaptive CBC Maths learning platform for Junior School learners in Kenya (Grades 7, 8, and 9), with weekly progress reports for parents.',
+      'Adaptive CBC learning platform for Junior School learners in Kenya (Grades 7, 8, and 9), with weekly progress reports for parents. Maths is open now, more subjects to follow.',
     areaServed: {
       '@type': 'Country',
       name: 'Kenya',
@@ -87,7 +87,7 @@ export function buildWebApplicationSchema(): JsonLdObject {
     operatingSystem: 'Web',
     inLanguage: 'en-KE',
     description:
-      'Step-by-step CBC Maths lessons for Grades 7, 8, and 9 in Kenya, with quick check questions and weekly parent progress reports in English and Kiswahili.',
+      'Step-by-step CBC lessons for Grades 7, 8, and 9 in Kenya, with quick check questions and weekly parent progress reports in English and Kiswahili. Maths is open now, more subjects to follow.',
     provider: {
       '@id': ORGANIZATION_ID,
     },
