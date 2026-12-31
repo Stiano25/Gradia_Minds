@@ -5,7 +5,7 @@ export const SITE_URL = 'https://gradiaminds.co.ke'
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/brand/og-gradia-minds.png`
 export const DEFAULT_OG_IMAGE_WIDTH = '1200'
 export const DEFAULT_OG_IMAGE_HEIGHT = '630'
-export const DEFAULT_OG_IMAGE_ALT = 'Gradia Minds — CBC Maths learning for Grades 7–9 in Kenya'
+export const DEFAULT_OG_IMAGE_ALT = 'Gradia Minds — CBC lessons for Grades 7–9 in Kenya'
 export const SITE_LOCALE = 'en_KE'
 
 export type JsonLdObject = Record<string, unknown>
@@ -24,17 +24,17 @@ export interface SeoMeta {
 
 export const SEO_ROUTES = {
   home: {
-    title: 'Gradia Minds — CBC Maths Learning for Grades 7–9 in Kenya',
+    title: 'Gradia Minds — CBC Lessons for Grades 7–9 in Kenya',
     description:
-      'CBC Maths learning for Grades 7–9 in Kenya. Step-by-step lessons, weekly parent reports in English & Kiswahili, M-Pesa billing, and a 3-day free trial.',
+      'Step-by-step CBC lessons for Grades 7–9 in Kenya. Maths is open now, more subjects to follow. Weekly parent reports in English & Kiswahili. 3 days free.',
     path: '/',
     robots: 'index, follow',
     ogType: 'website',
   },
   about: {
-    title: 'About Gradia Minds — How Our CBC Maths Platform Works',
+    title: 'About Gradia Minds — How Our CBC Lessons Work',
     description:
-      'Learn how Gradia Minds teaches Grades 7–9 CBC Maths in Kenya with short step-by-step screens, quick checks, and weekly Monday–Sunday parent reports.',
+      'How Gradia Minds teaches CBC lessons for Grades 7–9 in Kenya with short screens and quick checks. Maths is open now, more subjects to follow.',
     path: '/about',
     robots: 'index, follow',
     ogType: 'website',
@@ -42,7 +42,7 @@ export const SEO_ROUTES = {
   blog: {
     title: 'Gradia Minds Blog — Guides for Kenyan Parents & Learners',
     description:
-      'Plain-English guides for Kenyan parents and Junior School learners explaining how Gradia Minds Maths lessons, weekly reports, and topic catch-up work.',
+      'Plain-English guides for Kenyan parents and Junior School learners explaining how Gradia Minds lessons, weekly reports, and topic catch-up work.',
     path: '/blog',
     robots: 'index, follow',
     ogType: 'website',
@@ -72,7 +72,7 @@ export function buildCanonicalUrl(path: string): string {
 export function getBlogPostSeo(post: Post): SeoMeta {
   const fullTitle = `${post.title} — Gradia Minds`
   const title = fullTitle.length <= 65 ? fullTitle : post.title
-  const fallbackSuffix = ' Read how Gradia Minds supports Grades 7–9 CBC Maths learners and parents in Kenya.'
+  const fallbackSuffix = ' Read how Gradia Minds supports Grades 7–9 CBC learners and parents in Kenya.'
   const description =
     post.summary.length >= 110
       ? post.summary.slice(0, 160)
